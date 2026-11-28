@@ -390,6 +390,19 @@ pub struct Task {
     pub creator_id: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<User>,
+    /// Who gave the task its current assignee (ADEV-393; the server reads it from its
+    /// `TaskEvent` trail). The creator says nothing here: an agent working through its owner's
+    /// credentials creates tasks as that owner. `None` from a server older than the field.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assigned_by: Option<User>,
+    /// When that assignment was made.
+    #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+    #[serde(
+        default,
+        with = "date::optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub assigned_at: Option<Timestamp>,
     /// The single source of truth for when the task is due. See [`super::date`] for what this
     /// means when [`Task::is_all_day`] is set.
     #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
@@ -643,6 +656,8 @@ impl Task {
             assignee_ids: None,
             creator_id: None,
             creator: None,
+            assigned_by: None,
+            assigned_at: None,
             blocked_by: None,
             blocks: None,
             due_date_time: None,
@@ -779,6 +794,26 @@ mod tests {
         .expect("decodes");
         let stored = serde_json::to_value(&decoded).expect("encodes");
         assert_eq!(stored["assigneeIds"], serde_json::json!(["u1", "u2"]));
+    }
+
+    /// ADEV-393: who gave the task its current assignee, and when. The hand-back button needs it
+    /// for a task an agent assigned without a comment, so the cache must not drop it.
+    #[test]
+    fn adev_393_assigned_by_and_at_survive_the_round_trip_through_the_cache_shape() {
+        let decoded: Task = serde_json::from_str(
+            r#"{"id":"t1","title":"x","assigneeId":"u1",
+                "assignedBy":{"id":"ai-agent-claude","name":"Claude Agent","isAIAgent":true},
+                "assignedAt":"2026-11-28T17:11:15.015Z"}"#,
+        )
+        .expect("decodes");
+        let stored = serde_json::to_value(&decoded).expect("encodes");
+        assert_eq!(stored["assignedBy"]["id"], "ai-agent-claude");
+        assert_eq!(stored["assignedBy"]["isAIAgent"], true);
+        assert_eq!(stored["assignedAt"], "2026-11-28T17:11:15.015Z");
+
+        let older: Task = serde_json::from_str(r#"{"id":"t1","title":"x"}"#).expect("decodes");
+        let stored = serde_json::to_value(&older).expect("encodes");
+        assert!(stored.get("assignedBy").is_none() && stored.get("assignedAt").is_none());
     }
 
     #[test]
