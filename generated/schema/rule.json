@@ -102,6 +102,29 @@
       ],
       "type": "object"
     },
+    "Assigner": {
+      "description": "Who gave the task its current assignee.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "isAIAgent": {
+          "default": false,
+          "type": "boolean"
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "Attachment": {
       "description": "A legacy file attachment. Superseded by [`SecureFile`]; still returned on older tasks.",
       "properties": {
@@ -828,6 +851,91 @@
             {
               "type": "null"
             }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "HandBackComment": {
+      "description": "One comment, flattened: replies are sent alongside their parents.",
+      "properties": {
+        "authorId": {
+          "default": null,
+          "description": "`null` for a system line.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "authorIsAgent": {
+          "default": false,
+          "type": "boolean"
+        },
+        "authorName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "default": "",
+          "type": "string"
+        },
+        "createdAt": {
+          "default": null,
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "HandBackInput": {
+      "description": "Everything [`target`] reads.",
+      "properties": {
+        "assignedAt": {
+          "default": null,
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assignedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Assigner"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assigneeId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "comments": {
+          "items": {
+            "$ref": "#/$defs/HandBackComment"
+          },
+          "type": "array"
+        },
+        "completed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "currentUserId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
           ]
         }
       },
@@ -3879,6 +3987,20 @@
       "required": [
         "kind",
         "comment"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/HandBackInput",
+      "description": "Reply, Reassign & Ready: whom the comment composer hands the task back to, or `null` when\nit offers no hand-back — [`crate::reply_hand_back::target`] (ADEV-399). Answers\n`{ userId, name, isAgent, statusRole }`. In every build: the browser's composer asks it.",
+      "properties": {
+        "kind": {
+          "const": "replyHandBack",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },

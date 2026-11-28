@@ -9,9 +9,10 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 16 rules are `board`, `boardMove`,
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 17 rules are `board`, `boardMove`,
 `boardPresets`, `boardRow`, `boardRows`, `identifierFormat`, `identifierLinks`, `identifierParse`,
-`listAccess`, `manualOrder`, `palette`, `reminderSnooze`, `rows`, `searchParse`, `smartParse` and
+`listAccess`, `manualOrder`, `palette`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
+composer asks it client-side, so it is in no group), `rows`, `searchParse`, `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.
