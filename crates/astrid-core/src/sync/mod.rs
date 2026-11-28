@@ -800,8 +800,9 @@ impl TaskWalk {
             .query("leanListMembers", Some("1".to_string()))
             // Each row's trade-off label and sort key, which the `policy` sort compares and the
             // list route sends only on request (ADEV-324). Older servers ignore it, and a row
-            // without one is unlabelled.
-            .query("include", Some("estimate".to_string()))
+            // without one is unlabelled. And who gave each task its assignee, which the
+            // hand-back button weighs (ADEV-393), likewise sent only on request.
+            .query("include", Some("estimate,assignedBy".to_string()))
             .query("updatedSince", self.since.clone());
         request = match &self.cursor {
             Some(value) => request.query("cursor", Some(value.clone())),
@@ -1086,6 +1087,44 @@ mod tests {
         let held = fixture.store.tasks().expect("reads");
         let estimate = held[0].estimate.as_ref().expect("the estimate is kept");
         assert_eq!(estimate.sort_key, vec![0, 1, 5]);
+    }
+
+    /// ADEV-393: who assigned each task, which the hand-back button weighs for a task an agent
+    /// assigned without a comment. The list route sends it only on `?include=assignedBy`.
+    #[tokio::test]
+    async fn adev_393_the_task_walk_asks_who_assigned_each_task_and_keeps_it() {
+        let (fixture, transport) = fixture_with_transport(
+            StubTransport::new()
+                .push_json("/api/v1/lists", 200, json!({ "lists": [] }))
+                .push_json(
+                    "/api/v1/tasks",
+                    200,
+                    json!({ "tasks": [{
+                        "id": "t1",
+                        "title": "Answer this",
+                        "assignedBy": { "id": "ai-agent-claude", "name": "Claude Agent", "isAIAgent": true },
+                        "assignedAt": "2026-11-28T17:11:15.015Z"
+                    }] }),
+                )
+                .push_json("/api/v1/tasks", 200, json!({ "tasks": [] })),
+        );
+
+        fixture.sync.sync().await;
+
+        let urls = task_urls(&transport);
+        assert!(!urls.is_empty());
+        assert!(
+            urls.iter()
+                .all(|url| url.contains("assignedBy") && url.contains("estimate")),
+            "every task page asks for both: {urls:?}"
+        );
+        let held = fixture.store.tasks().expect("reads");
+        let by = held[0]
+            .assigned_by
+            .as_ref()
+            .expect("who assigned it is kept");
+        assert_eq!(by.id, "ai-agent-claude");
+        assert!(held[0].assigned_at.is_some());
     }
 
     #[tokio::test]
