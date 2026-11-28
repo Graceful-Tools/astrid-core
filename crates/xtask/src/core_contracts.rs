@@ -31,6 +31,7 @@ pub const CORE_OWNED: &[&str] = &[
     "orchestration.json",
     "tradeoff.json",
     "questions.json",
+    "hand-back.json",
     "search.json",
     "permissions.json",
 ];
@@ -2585,6 +2586,267 @@ pub fn questions_fixture() -> Result<String, String> {
     )
 }
 
+fn hb_comment(
+    by: Option<&str>,
+    name: Option<&str>,
+    agent: bool,
+    at: Option<&str>,
+    content: &str,
+) -> Value {
+    json!({ "authorId": by, "authorName": name, "authorIsAgent": agent, "content": content, "createdAt": at })
+}
+
+fn hb_request(comments: Value, rest: Value) -> Value {
+    let mut request = json!({
+        "kind": "replyHandBack", "assigneeId": "me", "currentUserId": "me", "completed": false,
+        "comments": comments,
+    });
+    if let (Value::Object(request), Value::Object(rest)) = (&mut request, rest) {
+        request.extend(rest);
+    }
+    request
+}
+
+fn hb_target(user_id: &str, name: &str, is_agent: bool) -> Value {
+    ok(json!({
+        "userId": user_id, "name": name, "isAgent": is_agent,
+        "statusRole": if is_agent { json!("ready") } else { Value::Null },
+    }))
+}
+
+const T0: &str = "2026-11-28T10:00:00.000Z";
+const T1: &str = "2026-11-28T10:00:10.000Z";
+const T2: &str = "2026-11-28T10:00:20.000Z";
+
+fn claude_assigner() -> Value {
+    json!({ "id": "ai-agent-claude", "name": "Claude Agent", "isAIAgent": true })
+}
+
+/// The cases `hand-back.json` records (ADEV-399): the astrid-ios `ReplyHandBackTests`, which
+/// were the specification while iOS and web each kept a copy of the rule.
+fn hand_back_cases() -> Vec<Case> {
+    let agent_asked = json!([
+        hb_comment(
+            Some("ai-agent-claude"),
+            Some("Claude Agent"),
+            true,
+            Some(T0),
+            "Which one?"
+        ),
+        hb_comment(
+            None,
+            None,
+            false,
+            Some("2026-11-28T10:00:05.000Z"),
+            "Status changed"
+        ),
+        hb_comment(Some("me"), Some("Jon"), false, Some(T1), "This one"),
+    ]);
+    let sam_at_t1 = json!([hb_comment(Some("sam"), Some("Sam"), false, Some(T1), "?")]);
+    vec![
+        case(
+            "asker/an-agents-question-goes-back-to-the-agent-in-ready",
+            "replyHandBack",
+            hb_request(agent_asked.clone(), json!({})),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "asker/a-person-gets-it-back-without-a-column-change",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(Some("sam"), Some("Sam"), false, Some(T0), "?"),
+                    hb_comment(Some("me"), None, false, Some(T1), "!"),
+                ]),
+                json!({}),
+            ),
+            hb_target("sam", "Sam", false),
+        ),
+        case(
+            "asker/the-newest-other-author-by-time-not-position",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(Some("sam"), Some("Sam"), false, Some(T2), "?"),
+                    hb_comment(Some("ai-agent-claude"), None, true, Some(T0), "?"),
+                ]),
+                json!({}),
+            ),
+            hb_target("sam", "Sam", false),
+        ),
+        case(
+            "asker/an-untimed-comment-sorts-before-the-timed-ones",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(Some("ana"), Some("Ana"), false, Some(T0), "?"),
+                    hb_comment(Some("sam"), Some("Sam"), false, None, "?"),
+                ]),
+                json!({}),
+            ),
+            hb_target("ana", "Ana", false),
+        ),
+        case(
+            "asker/a-name-falls-back-to-the-id",
+            "replyHandBack",
+            hb_request(
+                json!([hb_comment(Some("sam"), None, false, Some(T0), "?")]),
+                json!({}),
+            ),
+            hb_target("sam", "sam", false),
+        ),
+        case(
+            "offered/not-on-someone-elses-task",
+            "replyHandBack",
+            hb_request(agent_asked.clone(), json!({ "assigneeId": "sam" })),
+            ok(Value::Null),
+        ),
+        case(
+            "offered/not-on-a-done-task",
+            "replyHandBack",
+            hb_request(agent_asked.clone(), json!({ "completed": true })),
+            ok(Value::Null),
+        ),
+        case(
+            "offered/not-signed-out",
+            "replyHandBack",
+            hb_request(
+                agent_asked,
+                json!({ "assigneeId": null, "currentUserId": null }),
+            ),
+            ok(Value::Null),
+        ),
+        case(
+            "offered/not-when-only-you-and-the-system-have-spoken",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(None, None, false, Some(T0), "Status changed"),
+                    hb_comment(Some("me"), None, false, Some(T1), "note"),
+                ]),
+                json!({}),
+            ),
+            ok(Value::Null),
+        ),
+        case(
+            "assigned/an-agent-that-assigned-it-without-a-word-gets-it-back",
+            "replyHandBack",
+            hb_request(
+                json!([hb_comment(Some("me"), Some("Jon"), false, Some(T2), "note")]),
+                json!({ "assignedBy": claude_assigner(), "assignedAt": T0 }),
+            ),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "assigned/no-comments-at-all",
+            "replyHandBack",
+            hb_request(
+                json!([]),
+                json!({ "assignedBy": claude_assigner(), "assignedAt": T0 }),
+            ),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "assigned/a-newer-assignment-beats-an-older-comment",
+            "replyHandBack",
+            hb_request(
+                sam_at_t1.clone(),
+                json!({ "assignedBy": claude_assigner(), "assignedAt": T2 }),
+            ),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "assigned/a-tie-goes-to-the-assignment",
+            "replyHandBack",
+            hb_request(
+                sam_at_t1.clone(),
+                json!({ "assignedBy": claude_assigner(), "assignedAt": T1 }),
+            ),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "assigned/a-newer-comment-beats-an-older-assignment",
+            "replyHandBack",
+            hb_request(
+                sam_at_t1,
+                json!({ "assignedBy": claude_assigner(), "assignedAt": T0 }),
+            ),
+            hb_target("sam", "Sam", false),
+        ),
+        case(
+            "assigned/assigning-it-to-yourself-is-nobody-to-hand-back-to",
+            "replyHandBack",
+            hb_request(
+                json!([hb_comment(Some("me"), None, false, Some(T0), "note")]),
+                json!({ "assignedBy": { "id": "me", "name": "Jon" }, "assignedAt": T0 }),
+            ),
+            ok(Value::Null),
+        ),
+        case(
+            "marker/an-agent-question-signed-with-your-name-goes-back-to-the-agent",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(
+                        Some("me"),
+                        Some("Jon"),
+                        false,
+                        Some(T0),
+                        "**Decision:** Which?\n\n- **1.** This\n\nAGENT-HANDBACK: claude"
+                    ),
+                    hb_comment(Some("me"), None, false, Some(T1), "1 — This"),
+                ]),
+                json!({}),
+            ),
+            hb_target("ai-agent-claude", "Claude Agent", true),
+        ),
+        case(
+            "marker/an-agent-signed-as-itself-keeps-its-own-name",
+            "replyHandBack",
+            hb_request(
+                json!([hb_comment(
+                    Some("ai-agent-codex"),
+                    Some("Codex"),
+                    true,
+                    Some(T0),
+                    "Which?\n\nAGENT-HANDBACK: codex"
+                )]),
+                json!({}),
+            ),
+            hb_target("ai-agent-codex", "Codex", true),
+        ),
+        case(
+            "marker/a-marker-naming-you-is-your-own-comment",
+            "replyHandBack",
+            hb_request(
+                json!([
+                    hb_comment(Some("ana"), Some("Ana"), false, Some(T0), "?"),
+                    hb_comment(
+                        Some("sam"),
+                        Some("Sam"),
+                        false,
+                        Some(T1),
+                        "AGENT-HANDBACK: codex"
+                    ),
+                ]),
+                json!({ "assigneeId": "ai-agent-codex", "currentUserId": "ai-agent-codex" }),
+            ),
+            hb_target("ana", "Ana", false),
+        ),
+    ]
+}
+
+/// The text of `hand-back.json` (ADEV-399).
+pub fn hand_back_fixture() -> Result<String, String> {
+    render(
+        hand_back_cases(),
+        "crates/astrid-rules/src/reply_hand_back.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/reply_hand_back.rs — core-first (ADEV-399). Whom the comment composer's Reply, Reassign & Ready button hands a task back to; astrid-ios ReplyHandBack and astrid-web lib/reply-hand-back.ts ask it instead of keeping copies. Clients flatten replies into `comments` and resolve display names themselves.",
+        }),
+    )
+}
+
 /// The queries `search.json` records, each with the part of the parse a person wrote down
 /// (defaults — empty text, null, `[]` — are left out). Generation fails when the core parses
 /// otherwise. These were web's queries while web's parser generated the fixture (AWTD-1062); the
@@ -2841,6 +3103,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("orchestration.json", orchestration_fixture()?),
         ("tradeoff.json", tradeoff_fixture()?),
         ("questions.json", questions_fixture()?),
+        ("hand-back.json", hand_back_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),
     ])

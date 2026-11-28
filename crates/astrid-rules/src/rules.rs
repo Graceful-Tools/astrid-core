@@ -322,6 +322,10 @@ pub enum Rule {
     /// Q5: the mailbox a comment's `AGENT-HANDBACK:` line names, or `null`.
     #[cfg(feature = "rules-waiting")]
     QuestionMarker { comment: String },
+    /// Reply, Reassign & Ready: whom the comment composer hands the task back to, or `null` when
+    /// it offers no hand-back — [`crate::reply_hand_back::target`] (ADEV-399). Answers
+    /// `{ userId, name, isAgent, statusRole }`. In every build: the browser's composer asks it.
+    ReplyHandBack(Box<crate::reply_hand_back::HandBackInput>),
     /// O1 of [`crate::orchestration`]: the effective policy for a list — the default, then the
     /// project's stored override, then the list's (AWTD-1685). Either may be absent or `null`.
     /// Gone without the `orchestration` feature (the browser build), like `renderMarkdown`.
@@ -1247,6 +1251,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::QuestionMarker { comment } => {
             Response::ok(crate::questions::marker_mailbox(&comment))
         }
+        Rule::ReplyHandBack(input) => Response::ok(crate::reply_hand_back::target(&input)),
         #[cfg(feature = "orchestration")]
         Rule::OrchestrationPolicy { project, list } => Response::ok(crate::orchestration::resolve(
             project.as_ref(),
