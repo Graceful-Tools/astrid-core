@@ -2071,6 +2071,25 @@
     },
     "Task": {
       "properties": {
+        "assignedAt": {
+          "description": "When that assignment was made.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "assignedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/User"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who gave the task its current assignee (ADEV-393; the server reads it from its\n`TaskEvent` trail). The creator says nothing here: an agent working through its owner's\ncredentials creates tasks as that owner. `None` from a server older than the field."
+        },
         "assignee": {
           "anyOf": [
             {
