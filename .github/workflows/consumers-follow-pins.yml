@@ -38,11 +38,29 @@ jobs:
   follow:
     name: follow consumer pins
     runs-on: ubuntu-latest
+    # ADEV-410: the Astrid Agent CI app key lives in this environment (main-only), not in org
+    # secrets. A push and PR made with GITHUB_TOKEN start no `pull_request` run, so the PR never
+    # got the required Socket check (core#140 sat for a day with none). The app token's push
+    # and PR do start CI.
+    environment: pins
     # The same secret, and the same reason, as the `pins` job in ci.yml: five of the six consumer
     # repositories are private. Without it there is nothing to follow but astrid-web.
     env:
       HAS_PINS_TOKEN: ${{ secrets.CONSUMER_PINS_TOKEN != '' }}
+      HAS_APP_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY != '' }}
     steps:
+      - name: Mint the Astrid Agent CI token
+        id: app-token
+        if: env.HAS_APP_KEY == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: Graceful-Tools
+          repositories: astrid-core
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Say whether the pins token is set
         run: |
           if [ "$HAS_PINS_TOKEN" != 'true' ]; then
@@ -54,6 +72,8 @@ jobs:
         with:
           fetch-depth: 0
           path: astrid-core
+          # The branch push below uses this; the app token's push starts CI (ADEV-410).
+          token: ${{ steps.app-token.outputs.token || github.token }}
 
       - uses: actions/checkout@v7
         with:
@@ -111,7 +131,11 @@ jobs:
       - name: Open or update the pull request
         working-directory: astrid-core
         env:
-          GH_TOKEN: ${{ github.token }}
+          # ADEV-410: the app token when the key is set, so the PR's own `pull_request` CI runs
+          # (including the required Socket check); GITHUB_TOKEN otherwise.
+          GH_TOKEN: ${{ steps.app-token.outputs.token || github.token }}
+          JOB_TOKEN: ${{ github.token }}
+          USED_APP: ${{ steps.app-token.outputs.token != '' }}
         run: |
           if git diff --quiet -- CONSUMERS.md; then
             echo "CONSUMERS.md is level with every consumer it can read. Nothing to open."
@@ -146,7 +170,10 @@ jobs:
               --body-file "$body"
           fi
 
-          # The push above was made with GITHUB_TOKEN, which triggers no `pull_request` run, so the
-          # PR would sit with no checks. Dispatch the gate on the branch instead; its check runs
-          # attach to the branch's head commit, which is the PR's.
-          gh workflow run ci.yml --ref "$BRANCH"
+          # With the app token, the push and PR start the PR's own CI. Without it (key not set),
+          # fall back to dispatching ci.yml on the branch. That does not run the required Socket
+          # gate, so such a PR still needs the key (ADEV-410).
+          if [ "${USED_APP}" != true ]; then
+            echo "::warning title=No Astrid Agent CI key::the PR gets no pull_request CI; set AGENT_APP_ID/AGENT_APP_PRIVATE_KEY in the pins environment"
+            GH_TOKEN="${JOB_TOKEN}" gh workflow run ci.yml --ref "$BRANCH"
+          fi
