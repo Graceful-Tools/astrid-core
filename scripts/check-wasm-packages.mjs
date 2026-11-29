@@ -71,7 +71,7 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 const browserKinds = [
   'board', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'manualOrder', 'palette', 'reminderSnooze',
-  'rows', 'searchParse', 'smartParse', 'theme',
+  'replyHandBack', 'rows', 'searchParse', 'smartParse', 'theme',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']
 const webKinds = [...webPkg.kinds()]
