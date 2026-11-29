@@ -1184,9 +1184,11 @@ pub enum Command {
     /// keyPreview, isValid, lastTested, error } } }`; a service with no key is absent. Never the
     /// key. Online-only.
     AgentCredentials,
-    /// The agents' modes, on its own (AWTD-1610): `{ agents, modes }` as
+    /// The agents' modes, on its own (AWTD-1610): `{ agents, modes, lastWorkedAt }` as
     /// `/users/me/agent-modes` answers — `agents` the server's mailbox rows (`{ mailbox, email,
-    /// mode, locked }`), `modes` the map of mailbox to mode. Online-only.
+    /// mode, locked }`), `modes` the map of mailbox to mode, `lastWorkedAt` the map of mailbox to
+    /// the ISO instant a connection of the user last worked as it (ADEV-437, ADEV-459; `{}` when
+    /// the route omits it — no work evidence, never an error). Online-only.
     AgentModes,
     /// Whether Copilot is connected, on its own (AWTD-1610): `{ connected }`. Online-only.
     CopilotStatus,
