@@ -31,6 +31,8 @@
     <string name="actions_submit">Absenden</string>
     <string name="actions_update">Aktualisieren</string>
     <string name="add">Hinzufügen</string>
+    <string name="agents_status_connected">Verbunden</string>
+    <string name="agents_status_not_connected">Nicht verbunden</string>
     <string name="appearance">Erscheinungsbild</string>
     <string name="assignee">Zugewiesen an</string>
     <string name="assignee_clear">Zuweisung aufheben</string>

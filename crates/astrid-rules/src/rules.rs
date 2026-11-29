@@ -326,6 +326,30 @@ pub enum Rule {
     /// it offers no hand-back — [`crate::reply_hand_back::target`] (ADEV-399). Answers
     /// `{ userId, name, isAgent, statusRole }`. In every build: the browser's composer asks it.
     ReplyHandBack(Box<crate::reply_hand_back::HandBackInput>),
+    /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
+    /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
+    /// [`crate::agent_connections::section`]. Answers `{section, rowKey?}`.
+    AgentSection {
+        connection_kind: String,
+        #[serde(default)]
+        acts_as: Option<String>,
+        agent_domain: String,
+    },
+    /// Connected or not for one agent row, and when it was last seen —
+    /// [`crate::agent_connections::row_status`]. Answers `{connected, lastSeen}`.
+    AgentRowStatus(Box<crate::agent_connections::StatusInput>),
+    /// The agents that cannot work for this user, as mailboxes —
+    /// [`crate::agent_connections::not_connected`].
+    AgentNotConnected(Box<crate::agent_connections::NotConnectedInput>),
+    /// The agent rows and the mailboxes each can author as — [`crate::agent_connections::rows`].
+    AgentRows {},
+    /// The mailbox a row shows and answers as in `mode` — [`crate::agent_connections::identity`].
+    AgentIdentity {
+        row_key: String,
+        mode: crate::agent_connections::Mode,
+    },
+    /// The connection catalog as data — [`crate::agent_connections::catalog`].
+    ConnectionCatalog { app: String, agent_domain: String },
     /// O1 of [`crate::orchestration`]: the effective policy for a list — the default, then the
     /// project's stored override, then the list's (AWTD-1685). Either may be absent or `null`.
     /// Gone without the `orchestration` feature (the browser build), like `renderMarkdown`.
@@ -1252,6 +1276,26 @@ pub fn run(rule: Rule) -> Response {
             Response::ok(crate::questions::marker_mailbox(&comment))
         }
         Rule::ReplyHandBack(input) => Response::ok(crate::reply_hand_back::target(&input)),
+        Rule::AgentSection {
+            connection_kind,
+            acts_as,
+            agent_domain,
+        } => Response::ok(crate::agent_connections::section(
+            &connection_kind,
+            acts_as.as_deref(),
+            &agent_domain,
+        )),
+        Rule::AgentRowStatus(input) => Response::ok(crate::agent_connections::row_status(&input)),
+        Rule::AgentNotConnected(input) => {
+            Response::ok(crate::agent_connections::not_connected(&input))
+        }
+        Rule::AgentRows {} => Response::ok(crate::agent_connections::rows()),
+        Rule::AgentIdentity { row_key, mode } => {
+            Response::ok(crate::agent_connections::identity(&row_key, mode))
+        }
+        Rule::ConnectionCatalog { app, agent_domain } => {
+            Response::ok(crate::agent_connections::catalog(&app, &agent_domain))
+        }
         #[cfg(feature = "orchestration")]
         Rule::OrchestrationPolicy { project, list } => Response::ok(crate::orchestration::resolve(
             project.as_ref(),

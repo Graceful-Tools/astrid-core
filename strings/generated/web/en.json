@@ -30,6 +30,8 @@
   "actions_submit": "Submit",
   "actions_update": "Update",
   "add": "Add",
+  "agents_status_connected": "Connected",
+  "agents_status_not_connected": "Not connected",
   "appearance": "Appearance",
   "assignee": "Assignee",
   "assignee_clear": "Unassign",

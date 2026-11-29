@@ -30,6 +30,8 @@
   "actions_submit": "Soumettre",
   "actions_update": "Mettre à jour",
   "add": "Ajouter",
+  "agents_status_connected": "Connecté",
+  "agents_status_not_connected": "Non connecté",
   "appearance": "Apparence",
   "assignee": "Assigné à",
   "assignee_clear": "Désassigner",
