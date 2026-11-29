@@ -491,12 +491,27 @@ fn follow_pins() -> ExitCode {
     };
     let checkouts = consumer_checkouts(&root);
     let (followed, moved) = follow_table(&root, main, &table, CONSUMERS, &checkouts);
+    // ADEV-466: a pin at a commit nobody merged is not "level". Say so first and exit non-zero
+    // at the end, so the workflow still opens the PR for the rows it could move, then goes red.
+    let off_main = evaluate_pins(&root, main, &table, CONSUMERS, &checkouts).off_main;
+    for problem in &off_main {
+        eprintln!("{problem}");
+    }
+    let verdict = if off_main.is_empty() {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::FAILURE
+    };
 
     if moved.is_empty() {
-        println!(
-            "Every row is level with its consumer's pin, or cannot be followed. Nothing to do."
-        );
-        return ExitCode::SUCCESS;
+        if off_main.is_empty() {
+            println!(
+                "Every row is level with its consumer's pin, or cannot be followed. Nothing to do."
+            );
+        } else {
+            println!("No row could be moved, and the pins above are not on {main}.");
+        }
+        return verdict;
     }
     let table_path = root.join("CONSUMERS.md");
     if let Err(err) = std::fs::write(&table_path, followed) {
@@ -507,7 +522,7 @@ fn follow_pins() -> ExitCode {
     for behind in &moved {
         println!("- `{}`: {} -> {}", behind.key, behind.row, behind.found);
     }
-    ExitCode::SUCCESS
+    verdict
 }
 
 /// `CONSUMERS.md` and the ref ancestry is asked against, or `None` with the reason printed.
@@ -549,6 +564,10 @@ struct PinsReport {
     behind: Vec<RowBehind>,
     /// Everything else reported and not failed: unread manifests, stale siblings, toolchains.
     unchecked: Vec<String>,
+    /// Rows, or consumers named on the command line, pinned at a commit that is not on `main`
+    /// (ADEV-466). Each is also in `failed`; `follow-pins` has no failures of its own, so this is
+    /// how it says so instead of reporting the table level.
+    off_main: Vec<String>,
 }
 
 /// A row behind its consumer: the manifest pins a newer commit of `main` than the row says.
@@ -588,6 +607,9 @@ fn evaluate_pins(
             report
                 .failed
                 .push(format!("{key} is pinned at '{revision}', which {why}."));
+            report.off_main.push(format!(
+                "pin not on main: CONSUMERS.md pins {key} at '{revision}', which {why}."
+            ));
             continue;
         }
 
@@ -628,6 +650,12 @@ fn evaluate_pins(
                         path.display()
                     );
                     if checkout.named {
+                        if let Err(off) = on_main(root, main, &found) {
+                            report.off_main.push(format!(
+                                "pin not on main: {key} pins {found} in {}, which {off}.",
+                                path.display()
+                            ));
+                        }
                         report.lines.push(format!("{shape}  MISMATCH"));
                         report.failed.push(problem);
                     } else {
@@ -1811,6 +1839,29 @@ mod follow_tests {
             "only the behind row's revision changes, to the full sha"
         );
         assert!(after.contains(&format!("`{}`", h.c3)));
+    }
+
+    /// ADEV-466: web #1106 pinned a commit that lived only on an unmerged branch, and the daily
+    /// follow-pins run said CONSUMERS.md was level. It must name the consumer and the rev.
+    #[test]
+    fn follow_pins_reports_a_consumer_pinned_off_main_adev_466() {
+        let h = history("off-main-follow");
+        let mut checkouts = HashMap::new();
+        consumer(&h, &mut checkouts, WEB, &h.s1, true); // off main
+        consumer(&h, &mut checkouts, CODE, &h.c1, true); // level
+        let keys = [WEB, CODE];
+        let rows = table(&[(WEB, &h.c1), (CODE, &h.c1)]);
+
+        let report = evaluate_pins(&h.core, "main", &rows, &keys, &checkouts);
+
+        assert_eq!(report.off_main.len(), 1, "{:?}", report.off_main);
+        assert!(
+            report.off_main[0].starts_with("pin not on main"),
+            "{:?}",
+            report.off_main
+        );
+        assert!(report.off_main[0].contains(WEB), "{:?}", report.off_main);
+        assert!(report.off_main[0].contains(&h.s1), "{:?}", report.off_main);
     }
 
     #[test]

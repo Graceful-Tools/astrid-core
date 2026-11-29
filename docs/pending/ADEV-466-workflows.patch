@@ -1,0 +1,86 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 3f6608d..8a5166b 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -175,6 +175,31 @@ jobs:
+           cargo clippy -p astrid-rules --no-default-features --all-targets
+           --target wasm32-unknown-unknown -- -D warnings
+ 
++      # ADEV-466: `scripts/check-wasm-packages.mjs` lists the rules the browser build answers, and
++      # core#156 added six browser kinds without updating it. Nothing here ran it, so core merged
++      # green and astrid-web's rebuild of astrid-rules failed at that step. It reads the built
++      # packages, so this runs `scripts/build-wasm.sh` (which ends in the check) with the
++      # wasm-bindgen CLI at the version Cargo.lock pins, cached so only a bump pays for the install.
++      - name: Read the wasm-bindgen version Cargo.lock pins
++        id: bindgen
++        run: >
++          echo "version=$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' Cargo.lock)"
++          >> "$GITHUB_OUTPUT"
++
++      - name: Cache the wasm-bindgen CLI
++        id: bindgen-cache
++        uses: actions/cache@v4
++        with:
++          path: ~/.cargo/bin/wasm-bindgen
++          key: wasm-bindgen-cli-${{ steps.bindgen.outputs.version }}
++
++      - name: Install the wasm-bindgen CLI
++        if: steps.bindgen-cache.outputs.cache-hit != 'true'
++        run: cargo install wasm-bindgen-cli --version "${{ steps.bindgen.outputs.version }}" --locked
++
++      - name: Check the wasm packages answer what astrid-web expects
++        run: scripts/build-wasm.sh "$RUNNER_TEMP/wasm-packages"
++
+   # astrid-android builds this crate for Android through the NDK. A dependency that cannot target
+   # it — the system OpenSSL that native-tls wants, for one — is caught here, the day it lands
+   # (AATD-4).
+diff --git a/.github/workflows/consumers-follow-pins.yml b/.github/workflows/consumers-follow-pins.yml
+index 657ebd8..9e63737 100644
+--- a/.github/workflows/consumers-follow-pins.yml
++++ b/.github/workflows/consumers-follow-pins.yml
+@@ -123,10 +123,19 @@ jobs:
+           key: pins
+ 
+       # The logic is the xtask's, and tested there; this workflow only moves its output into a PR.
++      #
++      # ADEV-466: it exits non-zero when a consumer or row is pinned at a commit that is not on
++      # main, naming the consumer and the rev on stderr. The step keeps going so the rows it could
++      # move still get their PR, and the last step turns the run red, rather than the whole
++      # workflow reporting "level" over a pin nobody merged.
+       - name: Move the rows that are behind their consumer
++        id: follow
+         working-directory: astrid-core
+         run: |
+-          cargo xtask follow-pins ../astrid-web ../astrid-windows ../astrid-ios ../astrid-android ../astrid-vscode ../astrid-code | tee "$RUNNER_TEMP/moved.md"
++          set +e
++          cargo xtask follow-pins ../astrid-web ../astrid-windows ../astrid-ios ../astrid-android ../astrid-vscode ../astrid-code 2> >(tee "$RUNNER_TEMP/off-main.txt" >&2) | tee "$RUNNER_TEMP/moved.md"
++          status=${PIPESTATUS[0]}
++          echo "status=$status" >> "$GITHUB_OUTPUT"
+ 
+       - name: Open or update the pull request
+         working-directory: astrid-core
+@@ -138,7 +147,11 @@ jobs:
+           USED_APP: ${{ steps.app-token.outputs.token != '' }}
+         run: |
+           if git diff --quiet -- CONSUMERS.md; then
+-            echo "CONSUMERS.md is level with every consumer it can read. Nothing to open."
++            if [ "${{ steps.follow.outputs.status }}" = "0" ]; then
++              echo "CONSUMERS.md is level with every consumer it can read. Nothing to open."
++            else
++              echo "No rows to move, but a pin is not on main; the next step fails the run."
++            fi
+             exit 0
+           fi
+ 
+@@ -177,3 +190,11 @@ jobs:
+             echo "::warning title=No Astrid Agent CI key::the PR gets no pull_request CI; set AGENT_APP_ID/AGENT_APP_PRIVATE_KEY in the pins environment"
+             GH_TOKEN="${JOB_TOKEN}" gh workflow run ci.yml --ref "$BRANCH"
+           fi
++
++      - name: Fail loudly when a pin is not on main
++        if: steps.follow.outputs.status != '0'
++        run: |
++          while IFS= read -r line; do
++            case "$line" in "pin not on main"*) echo "::error title=pin not on main::$line" ;; esac
++          done < "$RUNNER_TEMP/off-main.txt"
++          exit 1
