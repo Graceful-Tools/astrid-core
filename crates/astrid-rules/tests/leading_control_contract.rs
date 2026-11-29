@@ -49,29 +49,57 @@ fn the_fixture_covers_every_combination() {
 #[test]
 fn for_row_draws_the_mark_web_draws() {
     for case in cases() {
-        let control = LeadingControl::for_row(
-            case["assigneeId"].as_str(),
-            case["currentUserId"].as_str(),
-            case["completed"].as_bool().expect("completed"),
-        );
-        assert_eq!(
-            kind(&control),
-            case["kind"].as_str().expect("kind"),
-            "{}",
-            label(&case)
-        );
+        for (surface, key) in [
+            (Surface::ListRow, "listRow"),
+            (Surface::BoardCard, "boardCard"),
+        ] {
+            let control = LeadingControl::for_row(
+                case["assigneeId"].as_str(),
+                case["currentUserId"].as_str(),
+                case["completed"].as_bool().expect("completed"),
+                surface,
+            );
+            assert_eq!(
+                kind(&control),
+                case["kindBySurface"][key].as_str().expect("kindBySurface"),
+                "{} {key}",
+                label(&case)
+            );
+        }
     }
+}
+
+/// ADEV-457: on a board card your own OPEN task wears your photo; everywhere else, and once
+/// completed, it is still the checkbox.
+#[test]
+fn adev_457_my_open_task_is_my_photo_on_a_board_card_only() {
+    assert_eq!(
+        LeadingControl::for_row(Some("me"), Some("me"), false, Surface::BoardCard),
+        LeadingControl::Avatar("me".to_string())
+    );
+    assert_eq!(
+        LeadingControl::for_row(Some("me"), Some("me"), false, Surface::ListRow),
+        LeadingControl::Checkbox
+    );
+    assert_eq!(
+        LeadingControl::for_row(Some("me"), Some("me"), false, Surface::Detail),
+        LeadingControl::Checkbox
+    );
+    assert_eq!(
+        LeadingControl::for_row(Some("me"), Some("me"), true, Surface::BoardCard),
+        LeadingControl::Checkbox
+    );
 }
 
 #[test]
 fn a_completed_task_of_someone_elses_is_the_checkbox() {
     // ADEV-147 by name, so the one case Jon reported cannot be lost in the table.
     assert_eq!(
-        LeadingControl::for_row(Some("other"), Some("me"), true),
+        LeadingControl::for_row(Some("other"), Some("me"), true, Surface::ListRow),
         LeadingControl::Checkbox
     );
     assert_eq!(
-        LeadingControl::for_row(Some("other"), Some("me"), false),
+        LeadingControl::for_row(Some("other"), Some("me"), false, Surface::ListRow),
         LeadingControl::Avatar("other".to_string())
     );
 }
@@ -106,7 +134,7 @@ fn a_built_row_draws_and_acts_as_web_does() {
             let row = TaskRow::build(&task, &context);
             assert_eq!(
                 kind(&row.leading),
-                case["kind"].as_str().unwrap(),
+                case["kindBySurface"][key].as_str().unwrap(),
                 "{} {key}",
                 label(&case)
             );
