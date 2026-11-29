@@ -123,10 +123,20 @@ jobs:
           key: pins
 
       # The logic is the xtask's, and tested there; this workflow only moves its output into a PR.
+      # follow-pins exits non-zero when a consumer pins something it cannot follow — a commit off
+      # main, say (ADEV-458). The rows it could move still get their PR; the last step fails the run.
       - name: Move the rows that are behind their consumer
+        id: follow
         working-directory: astrid-core
         run: |
-          cargo xtask follow-pins ../astrid-web ../astrid-windows ../astrid-ios ../astrid-android ../astrid-vscode ../astrid-code | tee "$RUNNER_TEMP/moved.md"
+          set +e
+          cargo xtask follow-pins ../astrid-web ../astrid-windows ../astrid-ios ../astrid-android ../astrid-vscode ../astrid-code \
+            > "$RUNNER_TEMP/moved.md" 2> "$RUNNER_TEMP/stuck.md"
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/moved.md"
+          cat "$RUNNER_TEMP/stuck.md" >&2
+          echo "status=$status" >> "$GITHUB_OUTPUT"
 
       - name: Open or update the pull request
         working-directory: astrid-core
@@ -138,7 +148,7 @@ jobs:
           USED_APP: ${{ steps.app-token.outputs.token != '' }}
         run: |
           if git diff --quiet -- CONSUMERS.md; then
-            echo "CONSUMERS.md is level with every consumer it can read. Nothing to open."
+            echo "No row moved, so there is no pull request to open."
             exit 0
           fi
 
@@ -177,3 +187,13 @@ jobs:
             echo "::warning title=No Astrid Agent CI key::the PR gets no pull_request CI; set AGENT_APP_ID/AGENT_APP_PRIVATE_KEY in the pins environment"
             GH_TOKEN="${JOB_TOKEN}" gh workflow run ci.yml --ref "$BRANCH"
           fi
+
+      # ADEV-458: a pin follow-pins cannot move is the same row `check-pins` fails on every core
+      # PR. The run used to end green and say "level"; now it ends red and names the row.
+      - name: Fail on the rows that cannot be followed
+        if: steps.follow.outputs.status != '0'
+        run: |
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::error title=Consumer pin cannot be followed::$line"
+          done < "$RUNNER_TEMP/stuck.md"
+          exit 1
