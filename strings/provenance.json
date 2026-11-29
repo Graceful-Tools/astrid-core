@@ -73,6 +73,8 @@
     "tasks.tradeoffRatings.poor"
   ],
   "authored": [
+    "agents.status.connected",
+    "agents.status.not_connected",
     "filter.any",
     "filter.assignee",
     "filter.assignee.nobody",

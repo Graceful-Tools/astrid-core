@@ -30,6 +30,8 @@
   "actions_submit": "Verzenden",
   "actions_update": "Bijwerken",
   "add": "Toevoegen",
+  "agents_status_connected": "Verbonden",
+  "agents_status_not_connected": "Niet verbonden",
   "appearance": "Uiterlijk",
   "assignee": "Toegewezen aan",
   "assignee_clear": "Toewijzing opheffen",

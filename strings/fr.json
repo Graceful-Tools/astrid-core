@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "Connecté",
+  "agents.status.not_connected": "Non connecté",
   "board.empty.custom": "Rien ici pour l'instant ! Faites glisser une tâche pour la faire avancer.",
   "board.empty.doing": "Rien en cours. Choisissez quelque chose dans Prêt et lancez-vous !",
   "board.empty.done": "Aucune tâche terminée pour l'instant. Terminez-en une et fêtez ça ici !",

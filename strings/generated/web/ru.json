@@ -30,6 +30,8 @@
   "actions_submit": "Отправить",
   "actions_update": "Обновить",
   "add": "Добавить",
+  "agents_status_connected": "Подключён",
+  "agents_status_not_connected": "Не подключён",
   "appearance": "Внешний вид",
   "assignee": "Исполнитель",
   "assignee_clear": "Снять назначение",

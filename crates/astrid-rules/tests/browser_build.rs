@@ -229,6 +229,13 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "manualOrder",
         "palette",
         "reminderSnooze",
+        // ADEV-441: the Agents & Connections page's shared rules.
+        "agentIdentity",
+        "agentNotConnected",
+        "agentRowStatus",
+        "agentRows",
+        "agentSection",
+        "connectionCatalog",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         "rows",

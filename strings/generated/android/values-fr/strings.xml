@@ -31,6 +31,8 @@
     <string name="actions_submit">Soumettre</string>
     <string name="actions_update">Mettre à jour</string>
     <string name="add">Ajouter</string>
+    <string name="agents_status_connected">Connecté</string>
+    <string name="agents_status_not_connected">Non connecté</string>
     <string name="appearance">Apparence</string>
     <string name="assignee">Assigné à</string>
     <string name="assignee_clear">Désassigner</string>

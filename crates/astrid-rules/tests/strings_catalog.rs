@@ -124,6 +124,8 @@ const NOT_COPY: &[&str] = &[
     "notes.pdf",
     "b.pdf",
     "www.example.com",
+    // `agent_connections` tests: the brand's agent address domain, passed in as an argument.
+    "astrid.cc",
     "v1.0",
     "v2.1",
 ];

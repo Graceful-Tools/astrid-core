@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "연결됨",
+  "agents.status.not_connected": "연결 안 됨",
   "board.empty.custom": "아직 아무것도 없어요! 작업을 끌어다 놓아 진행시키세요.",
   "board.empty.doing": "진행 중인 작업이 없어요. 준비됨에서 하나 골라 시작해 보세요!",
   "board.empty.done": "아직 끝낸 작업이 없어요. 하나 완료하고 여기서 축하하세요!",

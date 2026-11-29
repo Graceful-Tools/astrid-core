@@ -31,6 +31,8 @@
     <string name="actions_submit">Verzenden</string>
     <string name="actions_update">Bijwerken</string>
     <string name="add">Toevoegen</string>
+    <string name="agents_status_connected">Verbonden</string>
+    <string name="agents_status_not_connected">Niet verbonden</string>
     <string name="appearance">Uiterlijk</string>
     <string name="assignee">Toegewezen aan</string>
     <string name="assignee_clear">Toewijzing opheffen</string>

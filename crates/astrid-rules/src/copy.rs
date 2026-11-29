@@ -130,6 +130,13 @@ pub fn keys() -> Vec<String> {
             .map(|leaf| format!("{RATING_KEY_PREFIX}.{leaf}")),
     );
 
+    // Connected / Not connected on an agent row (ADEV-441).
+    keys.extend(
+        crate::agent_connections::STATUS_KEYS
+            .iter()
+            .map(|key| (*key).to_string()),
+    );
+
     // What an empty board column says (ADEV-221).
     keys.extend(EMPTY_MESSAGE_KEYS.iter().map(|key| (*key).to_string()));
 

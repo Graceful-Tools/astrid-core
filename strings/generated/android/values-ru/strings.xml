@@ -31,6 +31,8 @@
     <string name="actions_submit">Отправить</string>
     <string name="actions_update">Обновить</string>
     <string name="add">Добавить</string>
+    <string name="agents_status_connected">Подключён</string>
+    <string name="agents_status_not_connected">Не подключён</string>
     <string name="appearance">Внешний вид</string>
     <string name="assignee">Исполнитель</string>
     <string name="assignee_clear">Снять назначение</string>
