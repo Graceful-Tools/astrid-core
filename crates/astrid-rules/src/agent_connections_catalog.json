@@ -1,0 +1,598 @@
+[
+  {
+    "capability": "integrationMcp",
+    "description": "Work your assigned Ready tasks from Claude Code.",
+    "direction": "inbound",
+    "id": "claude-code",
+    "loopTab": "claude-code",
+    "method": "sign-in",
+    "name": "Claude Code",
+    "snippet": {
+      "harness": "claude-code",
+      "kind": "loopConnect"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Run the connect command and approve {app} in the browser."
+      },
+      {
+        "kind": "do",
+        "text": "Install the queue skill and choose how it runs."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to run the connection check; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "claude"
+      ],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationMcp",
+    "description": "Work your assigned Ready tasks from the GitHub Copilot CLI or VS Code.",
+    "direction": "inbound",
+    "id": "copilot",
+    "loopTab": "copilot",
+    "method": "sign-in",
+    "name": "Copilot / VS Code",
+    "redirectUris": [
+      "http://127.0.0.1:33418",
+      "https://vscode.dev/redirect"
+    ],
+    "snippet": {
+      "harness": "copilot",
+      "kind": "loopConnect"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Run the connect command and approve {app} in the browser."
+      },
+      {
+        "kind": "do",
+        "text": "Install the queue skill and choose how it runs."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to run the connection check; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "copilot"
+      ],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationMcp",
+    "description": "Work your assigned Ready tasks from Codex.",
+    "direction": "inbound",
+    "id": "codex",
+    "loopTab": "codex",
+    "method": "sign-in",
+    "name": "Codex",
+    "snippet": {
+      "harness": "codex",
+      "kind": "loopConnect"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Run the connect command and approve {app} in the browser."
+      },
+      {
+        "kind": "do",
+        "text": "Install the queue skill and choose how it runs."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to run the connection check; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "codex"
+      ],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationMcp",
+    "description": "Work your assigned Ready tasks from Muse Code.",
+    "direction": "inbound",
+    "id": "muse",
+    "loopTab": "muse",
+    "method": "sign-in",
+    "name": "Muse Code",
+    "snippet": {
+      "harness": "muse",
+      "kind": "loopConnect"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Run the connect command and approve {app} in the browser."
+      },
+      {
+        "kind": "do",
+        "text": "Install the queue skill and choose how it runs."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to run the connection check; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "muse"
+      ],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationMcp",
+    "description": "Work your assigned Ready tasks from the Gemini CLI.",
+    "direction": "inbound",
+    "id": "gemini-cli",
+    "loopTab": "gemini",
+    "method": "sign-in",
+    "name": "Gemini CLI",
+    "snippet": {
+      "kind": "mcpUrl"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Add the MCP URL as a server in the tool."
+      },
+      {
+        "kind": "do",
+        "text": "Sign in and approve {app}."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to list your lists."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "gemini"
+      ],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationMcp",
+    "description": "Use {app} from Cursor.",
+    "direction": "inbound",
+    "id": "cursor",
+    "loopTab": "cursor",
+    "method": "sign-in",
+    "name": "Cursor",
+    "snippet": {
+      "kind": "mcpUrl"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Add the MCP URL as a server in the tool."
+      },
+      {
+        "kind": "do",
+        "text": "Sign in and approve {app}."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the tool to list your lists."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "claude"
+      ],
+      "user": true
+    }
+  },
+  {
+    "credential": {
+      "kind": "oauth-client",
+      "preset": "githubActions"
+    },
+    "description": "Run an agent from a repository workflow when work arrives.",
+    "direction": "inbound",
+    "id": "github-actions",
+    "loopTab": "github",
+    "method": "access-key",
+    "name": "GitHub Actions",
+    "snippet": {
+      "kind": "template",
+      "text": "{actionsQueueGate}"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create an access key and save it as the ASTRID_CLIENT_ID and ASTRID_CLIENT_SECRET repository secrets."
+      },
+      {
+        "kind": "do",
+        "text": "Commit the workflow file."
+      },
+      {
+        "kind": "test",
+        "text": "Run the workflow by hand; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "copilot",
+        "claude",
+        "codex"
+      ],
+      "user": false
+    }
+  },
+  {
+    "credential": {
+      "kind": "oauth-client",
+      "preset": "webhookServer"
+    },
+    "description": "A server you host that receives work as soon as it is assigned.",
+    "direction": "inbound",
+    "id": "webhook-server",
+    "method": "access-key",
+    "name": "Webhook server",
+    "snippet": {
+      "kind": "template",
+      "text": "{origin}/api/v1/oauth/token"
+    },
+    "somethingElse": true,
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create an access key for the server."
+      },
+      {
+        "kind": "do",
+        "text": "Give the server its URL and key."
+      },
+      {
+        "kind": "test",
+        "text": "Assign the agent a task and check the server receives it."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "claude"
+      ],
+      "user": false
+    }
+  },
+  {
+    "capability": "integrationChatGptActions",
+    "description": "Power custom GPTs with {app} data.",
+    "direction": "inbound",
+    "discovery": {
+      "audience": "ChatGPT users, GPT builders",
+      "description": "Use {app}'s OpenAPI spec and OAuth consent screen to create custom GPT actions. Users connect via OAuth to manage tasks from ChatGPT.",
+      "docsPath": "/docs/connections/chatgpt-actions",
+      "icon": "MessageSquare",
+      "tagline": "Power custom GPTs with {app} data"
+    },
+    "id": "chatgpt-actions",
+    "method": "sign-in",
+    "name": "ChatGPT Actions",
+    "snippet": {
+      "kind": "template",
+      "text": "{origin}/.well-known/astrid-openapi.yaml"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Import the OpenAPI spec into a custom GPT."
+      },
+      {
+        "kind": "do",
+        "text": "Sign in and approve {app}."
+      },
+      {
+        "kind": "test",
+        "text": "Ask the GPT to list your tasks."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": true
+    }
+  },
+  {
+    "capability": "integrationCustomAgents",
+    "credential": {
+      "kind": "oauth-client",
+      "preset": "webhookServer"
+    },
+    "description": "An agent you build, with its own address and a live event stream.",
+    "direction": "inbound",
+    "discovery": {
+      "audience": "AI agent developers, custom integrations",
+      "description": "Open protocol for connecting autonomous AI agents. Your agent gets an @{agentDomain} identity, OAuth credentials, and real-time SSE event stream.",
+      "docsPath": "/docs/custom-agents",
+      "icon": "Bot",
+      "tagline": "Build custom AI agents with SSE events"
+    },
+    "id": "custom-agent",
+    "method": "access-key",
+    "name": "Custom Agents",
+    "snippet": {
+      "kind": "template",
+      "text": "{origin}/api/v1/agent-queue"
+    },
+    "somethingElse": true,
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Register the agent and create its access key."
+      },
+      {
+        "kind": "do",
+        "text": "Open the event stream from your agent."
+      },
+      {
+        "kind": "test",
+        "text": "Assign the agent a task and check the event arrives."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "custom"
+      ],
+      "user": false
+    }
+  },
+  {
+    "credential": {
+      "kind": "oauth-client",
+      "preset": "webhookServer"
+    },
+    "description": "Scripts and your own apps: tasks, lists and comments over HTTP.",
+    "direction": "inbound",
+    "discovery": {
+      "audience": "Backend developers, scripts, automation",
+      "description": "Full REST API with OAuth2 authentication. Create, read, update, and delete tasks, lists, comments, and members programmatically.",
+      "docsPath": "/docs/endpoints",
+      "icon": "Code2",
+      "tagline": "CRUD for tasks, lists, and comments"
+    },
+    "id": "rest-api",
+    "method": "access-key",
+    "name": "REST API",
+    "snippet": {
+      "kind": "template",
+      "text": "{origin}/api/v1/oauth/token"
+    },
+    "somethingElse": true,
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create an access key."
+      },
+      {
+        "kind": "do",
+        "text": "Exchange it for a bearer token."
+      },
+      {
+        "kind": "test",
+        "text": "Call GET /api/v1/lists with the token."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": true
+    }
+  },
+  {
+    "credential": {
+      "kind": "oauth-client",
+      "preset": "webhookServer"
+    },
+    "description": "The agent runner and a typed client for services you operate.",
+    "direction": "inbound",
+    "discovery": {
+      "audience": "Developers operating a Custom Agent runtime",
+      "description": "npm package for an agent service you operate: the astrid-agent command (check the queue, claim, release) for schedulers and CI, and a typed REST client for the queue, claims and comments. Real-time delivery for OpenClaw is the OpenClaw channel plugin. Coding harnesses connect through \"Connect my coding agent\" instead.",
+      "externalUrl": "https://www.npmjs.com/package/@gracefultools/astrid-sdk",
+      "icon": "Terminal",
+      "tagline": "Agent runner and typed client for Custom Agents"
+    },
+    "id": "astrid-sdk",
+    "method": "access-key",
+    "name": "{app} SDK",
+    "snippet": {
+      "kind": "literal",
+      "text": "npm install @gracefultools/astrid-sdk"
+    },
+    "somethingElse": true,
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install the package."
+      },
+      {
+        "kind": "do",
+        "text": "Set the access key in the environment."
+      },
+      {
+        "kind": "test",
+        "text": "Run astrid-agent queue; an empty queue is a success."
+      }
+    ],
+    "worksAs": {
+      "agents": [
+        "custom"
+      ],
+      "user": false
+    }
+  },
+  {
+    "capability": "githubConnection",
+    "description": "Repositories and projects {app} reads and opens pull requests in.",
+    "direction": "outbound",
+    "id": "github",
+    "method": "authorize",
+    "name": "GitHub",
+    "snippet": {
+      "kind": "template",
+      "text": "{origin}/settings/agents-connections"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Install the {app} GitHub app on your account or organization."
+      },
+      {
+        "kind": "do",
+        "text": "Choose the repositories it may use."
+      },
+      {
+        "kind": "test",
+        "text": "Check the repositories appear under GitHub."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": false
+    }
+  },
+  {
+    "description": "Lets {app} run Claude for you.",
+    "direction": "outbound",
+    "id": "provider-claude",
+    "keyDocsUrl": "https://docs.anthropic.com/claude/reference/getting-started",
+    "keyPlaceholder": "sk-ant-...",
+    "method": "provider-key",
+    "name": "Anthropic key",
+    "service": "claude",
+    "snippet": {
+      "kind": "literal",
+      "text": "https://docs.anthropic.com/claude/reference/getting-started"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create a key in your Anthropic account."
+      },
+      {
+        "kind": "do",
+        "text": "Paste it here and save it."
+      },
+      {
+        "kind": "test",
+        "text": "Test the key."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": false
+    }
+  },
+  {
+    "description": "Lets {app} run Codex for you.",
+    "direction": "outbound",
+    "id": "provider-openai",
+    "keyDocsUrl": "https://platform.openai.com/docs/api-reference",
+    "keyPlaceholder": "sk-...",
+    "method": "provider-key",
+    "name": "OpenAI key",
+    "service": "openai",
+    "snippet": {
+      "kind": "literal",
+      "text": "https://platform.openai.com/docs/api-reference"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create a key in your OpenAI account."
+      },
+      {
+        "kind": "do",
+        "text": "Paste it here and save it."
+      },
+      {
+        "kind": "test",
+        "text": "Test the key."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": false
+    }
+  },
+  {
+    "description": "Lets {app} run Gemini for you.",
+    "direction": "outbound",
+    "id": "provider-gemini",
+    "keyDocsUrl": "https://aistudio.google.com/apikey",
+    "keyPlaceholder": "AIza...",
+    "method": "provider-key",
+    "name": "Google Gemini key",
+    "service": "gemini",
+    "snippet": {
+      "kind": "literal",
+      "text": "https://aistudio.google.com/apikey"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create a key in your Google Gemini account."
+      },
+      {
+        "kind": "do",
+        "text": "Paste it here and save it."
+      },
+      {
+        "kind": "test",
+        "text": "Test the key."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": false
+    }
+  },
+  {
+    "description": "Lets {app} run Muse for you.",
+    "direction": "outbound",
+    "id": "provider-muse",
+    "keyDocsUrl": "https://developer.meta.com/ai/",
+    "method": "provider-key",
+    "name": "Meta Model API key",
+    "service": "muse",
+    "snippet": {
+      "kind": "literal",
+      "text": "https://developer.meta.com/ai/"
+    },
+    "steps": [
+      {
+        "kind": "do",
+        "text": "Create a key in your Meta Model API account."
+      },
+      {
+        "kind": "do",
+        "text": "Paste it here and save it."
+      },
+      {
+        "kind": "test",
+        "text": "Test the key."
+      }
+    ],
+    "worksAs": {
+      "agents": [],
+      "user": false
+    }
+  }
+]

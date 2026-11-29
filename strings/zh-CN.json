@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "已连接",
+  "agents.status.not_connected": "未连接",
   "board.empty.custom": "这里还没有任务！把任务拖进来，让它向前推进。",
   "board.empty.doing": "没有进行中的任务。从“就绪”中选一个开始吧！",
   "board.empty.done": "还没有完成的任务。完成一个，在这里庆祝一下吧！",

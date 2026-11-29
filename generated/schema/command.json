@@ -5673,7 +5673,7 @@
       "type": "object"
     },
     {
-      "description": "The agents' modes, on its own (AWTD-1610): `{ agents, modes }` as\n`/users/me/agent-modes` answers — `agents` the server's mailbox rows (`{ mailbox, email,\nmode, locked }`), `modes` the map of mailbox to mode. Online-only.",
+      "description": "The agents' modes, on its own (AWTD-1610): `{ agents, modes, lastWorkedAt }` as\n`/users/me/agent-modes` answers — `agents` the server's mailbox rows (`{ mailbox, email,\nmode, locked }`), `modes` the map of mailbox to mode, `lastWorkedAt` the map of mailbox to\nthe ISO instant a connection of the user last worked as it (ADEV-437, ADEV-459; `{}` when\nthe route omits it — no work evidence, never an error). Online-only.",
       "properties": {
         "kind": {
           "const": "agentModes",

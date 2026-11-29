@@ -30,6 +30,8 @@
   "actions_submit": "Enviar",
   "actions_update": "Atualizar",
   "add": "Adicionar",
+  "agents_status_connected": "Conectado",
+  "agents_status_not_connected": "Não conectado",
   "appearance": "Aparência",
   "assignee": "Responsável",
   "assignee_clear": "Remover atribuição",

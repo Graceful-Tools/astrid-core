@@ -100,6 +100,12 @@
   <data name="add" xml:space="preserve">
     <value>Add</value>
   </data>
+  <data name="agents_status_connected" xml:space="preserve">
+    <value>Connected</value>
+  </data>
+  <data name="agents_status_not_connected" xml:space="preserve">
+    <value>Not connected</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>

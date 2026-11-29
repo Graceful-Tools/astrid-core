@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "Verbunden",
+  "agents.status.not_connected": "Nicht verbunden",
   "board.empty.custom": "Noch nichts hier! Ziehe eine Aufgabe hinein, um sie voranzubringen.",
   "board.empty.doing": "Nichts in Arbeit. Wähle etwas aus „Bereit“ und leg los!",
   "board.empty.done": "Noch keine erledigten Aufgaben. Schließe eine ab und feiere sie hier!",

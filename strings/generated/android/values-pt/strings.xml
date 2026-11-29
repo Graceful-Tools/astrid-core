@@ -31,6 +31,8 @@
     <string name="actions_submit">Enviar</string>
     <string name="actions_update">Atualizar</string>
     <string name="add">Adicionar</string>
+    <string name="agents_status_connected">Conectado</string>
+    <string name="agents_status_not_connected">Não conectado</string>
     <string name="appearance">Aparência</string>
     <string name="assignee">Responsável</string>
     <string name="assignee_clear">Remover atribuição</string>

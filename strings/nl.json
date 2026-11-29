@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "Verbonden",
+  "agents.status.not_connected": "Niet verbonden",
   "board.empty.custom": "Hier is nog niets! Sleep een taak hierheen om hem verder te helpen.",
   "board.empty.doing": "Niets in uitvoering. Kies iets uit Klaar en ga aan de slag!",
   "board.empty.done": "Nog geen afgeronde taken. Rond er een af en vier het hier!",

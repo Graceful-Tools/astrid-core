@@ -30,6 +30,8 @@
   "actions_submit": "提交",
   "actions_update": "更新",
   "add": "添加",
+  "agents_status_connected": "已连接",
+  "agents_status_not_connected": "未连接",
   "appearance": "外观",
   "assignee": "负责人",
   "assignee_clear": "取消分配",

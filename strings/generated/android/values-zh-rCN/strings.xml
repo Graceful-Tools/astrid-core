@@ -31,6 +31,8 @@
     <string name="actions_submit">提交</string>
     <string name="actions_update">更新</string>
     <string name="add">添加</string>
+    <string name="agents_status_connected">已连接</string>
+    <string name="agents_status_not_connected">未连接</string>
     <string name="appearance">外观</string>
     <string name="assignee">负责人</string>
     <string name="assignee_clear">取消分配</string>

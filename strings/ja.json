@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "接続済み",
+  "agents.status.not_connected": "未接続",
   "board.empty.custom": "まだ何もありません！タスクをドラッグして進めましょう。",
   "board.empty.doing": "進行中のタスクはありません。準備完了から選んで始めましょう！",
   "board.empty.done": "完了したタスクはまだありません。1つ完了して、ここでお祝いしましょう！",
