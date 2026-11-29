@@ -30,6 +30,8 @@
   "actions_submit": "Invia",
   "actions_update": "Aggiorna",
   "add": "Aggiungi",
+  "agents_status_connected": "Collegato",
+  "agents_status_not_connected": "Non collegato",
   "appearance": "Aspetto",
   "assignee": "Assegnatario",
   "assignee_clear": "Rimuovi assegnazione",

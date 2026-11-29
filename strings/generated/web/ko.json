@@ -30,6 +30,8 @@
   "actions_submit": "제출",
   "actions_update": "업데이트",
   "add": "추가",
+  "agents_status_connected": "연결됨",
+  "agents_status_not_connected": "연결 안 됨",
   "appearance": "테마",
   "assignee": "담당자",
   "assignee_clear": "할당 해제",

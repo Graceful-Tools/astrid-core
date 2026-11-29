@@ -31,6 +31,8 @@
     <string name="actions_submit">送信</string>
     <string name="actions_update">更新</string>
     <string name="add">追加</string>
+    <string name="agents_status_connected">接続済み</string>
+    <string name="agents_status_not_connected">未接続</string>
     <string name="appearance">外観</string>
     <string name="assignee">担当者</string>
     <string name="assignee_clear">割り当てを解除</string>

@@ -125,6 +125,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Ok(answer) => Response::ok(serde_json::json!({
                 "agents": answer.get("agents").cloned().unwrap_or_else(|| serde_json::json!([])),
                 "modes": answer.get("modes").cloned().unwrap_or_else(|| serde_json::json!({})),
+                "lastWorkedAt": last_worked_at(&answer),
             })),
             Err(error) => Response::failed(error.into()),
         },
@@ -638,6 +639,16 @@ pub(super) fn update_reminder_settings(
     Ok(())
 }
 
+/// When a connection of the user last worked as each mailbox (ADEV-437), as the `agent-modes`
+/// route answers it: mailbox → ISO instant. `{}` when the route omits it or the read failed — no
+/// work evidence, which is today's behaviour and never an error (ADEV-459).
+fn last_worked_at(answer: &serde_json::Value) -> serde_json::Value {
+    match answer.get("lastWorkedAt") {
+        Some(map) if map.is_object() => map.clone(),
+        _ => serde_json::json!({}),
+    }
+}
+
 /// The Agent Hub in one answer: the agents, their modes, the credentials, and Copilot.
 ///
 /// Each part is allowed to be missing. A deployment without Copilot answers 404 for it, and a hub
@@ -674,6 +685,7 @@ pub(super) async fn agents(app: &App) -> Response {
         // locked agent may be offered.
         "agents": rows::agent::rows(&modes),
         "modes": modes.get("modes").cloned().unwrap_or(serde_json::json!({})),
+        "lastWorkedAt": last_worked_at(&modes),
         // Projected, not passed through: the endpoint answers with a MAP of the services a key
         // has already been stored for, and a service with no key — the row somebody opened this
         // screen to fill in — is simply absent from it. See `rows::credential`.

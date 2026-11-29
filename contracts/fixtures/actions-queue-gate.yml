@@ -1,0 +1,53 @@
+name: {app} queue gate
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [astrid-wake]
+
+jobs:
+  queue-gate:
+    if: ${{ github.event_name != 'repository_dispatch' || contains(fromJSON('["{mailbox}","any"]'), github.event.client_payload.mailbox) }}
+    runs-on: ubuntu-latest
+    outputs:
+      has-work: ${{ steps.queue.outputs.has-work }}
+    steps:
+      - name: Restore the replies this gate already woke for
+        uses: actions/cache/restore@v4
+        with:
+          path: .astrid-wake
+          key: astrid-wake-{mailbox}-${{ github.run_id }}
+          restore-keys: astrid-wake-{mailbox}-
+      - name: Read the queue
+        id: queue
+        env:
+          ASTRID_CLIENT_ID: ${{ secrets.ASTRID_CLIENT_ID }}
+          ASTRID_CLIENT_SECRET: ${{ secrets.ASTRID_CLIENT_SECRET }}
+          ASTRID_API_URL: {origin}
+        run: |
+          mkdir -p .astrid-wake
+          CODE=0
+          npx --yes --package=@gracefultools/astrid-sdk@1 astrid-agent queue --agent {mailbox} \
+            --seen .astrid-wake/seen.json --write-seen > queue.json || CODE=$?
+          case "$CODE" in
+            0) echo "has-work=true" >> "$GITHUB_OUTPUT" ;;
+            3) echo "has-work=false" >> "$GITHUB_OUTPUT" ;;
+            *) echo "::error::astrid-agent queue could not read the queue (exit $CODE)"; exit "$CODE" ;;
+          esac
+      - name: Remember them for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .astrid-wake
+          key: astrid-wake-{mailbox}-${{ github.run_id }}
+
+  run-your-agent:
+    needs: queue-gate
+    if: needs.queue-gate.outputs.has-work == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Replace this step with your existing supported agent job — the gate
+      # only decides whether that job starts.
+      - run: echo "Queue has Ready work or a new reply - start your agent job"
