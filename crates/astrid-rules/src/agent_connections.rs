@@ -487,9 +487,10 @@ pub fn not_connected(input: &NotConnectedInput) -> Vec<String> {
 /// Each entry carries `id`, `name`, `description`, `direction` (`inbound`: the tool can access the
 /// app; `outbound`: the app can access the tool), `method` (`sign-in`, `access-key`, `provider-key`,
 /// `authorize`), `worksAs`, at most three `steps` (the last is the test) and a `snippet` descriptor.
-/// A `snippet` is `{kind: "loopConnect", harness}`, `{kind: "mcpUrl"}`, `{kind: "actionsQueueGate"}`
-/// (the workflow for the entry's mailbox), `{kind: "template", text}` (`{origin}` is the server's
-/// base URL) or `{kind: "literal", text}`; the client renders it. Optional: `credential`,
+/// A `snippet` is `{kind: "loopConnect", harness}`, `{kind: "mcpUrl"}`, `{kind: "template", text}`
+/// (`{origin}` is the server's base URL and `{mailbox}` the agent mailbox the snippet is for,
+/// `claude` when the client has none) or `{kind: "literal", text}`; the client renders it. The
+/// GitHub Actions entry is a template holding the whole queue-gate workflow (ADEV-465). Optional: `credential`,
 /// `capability` (a brand capability switch gating the entry), `service`, `keyPlaceholder`,
 /// `keyDocsUrl`, `somethingElse`, `loopTab`, `redirectUris` and `discovery`.
 pub fn catalog(app: &str, agent_domain: &str) -> Value {
@@ -500,13 +501,20 @@ pub fn catalog(app: &str, agent_domain: &str) -> Value {
         let quoted = serde_json::to_string(text).expect("a string serializes");
         quoted[1..quoted.len() - 1].to_string()
     };
+    let gate = ACTIONS_QUEUE_GATE.trim_end().replace("{app}", app);
     let filled = CATALOG_TEMPLATE
+        .replace("{actionsQueueGate}", &escaped(&gate))
         .replace("{app}", &escaped(app))
         .replace("{agentDomain}", &escaped(agent_domain));
     serde_json::from_str(&filled).expect("the catalog template is valid JSON")
 }
 
 const CATALOG_TEMPLATE: &str = include_str!("agent_connections_catalog.json");
+
+/// The GitHub Actions queue-gate workflow: `{app}` is filled by [`catalog`], `{origin}` and
+/// `{mailbox}` by the client. It is `contracts/fixtures/actions-queue-gate.yml`, the text web's
+/// `actionsQueueGateWorkflow` generates (ADEV-465).
+const ACTIONS_QUEUE_GATE: &str = include_str!("../../../contracts/fixtures/actions-queue-gate.yml");
 
 #[cfg(test)]
 mod tests {
@@ -516,6 +524,29 @@ mod tests {
 
     fn now() -> Timestamp {
         date::parse("2026-11-29T12:00:00Z").unwrap()
+    }
+
+    #[test]
+    fn the_github_actions_entry_carries_the_workflow_text_for_a_native_client_adev_465() {
+        let catalog = catalog("Astrid", DOMAIN);
+        let entry = catalog
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["id"] == "github-actions")
+            .unwrap();
+        assert_eq!(entry["snippet"]["kind"], "template");
+        let text = entry["snippet"]["text"].as_str().unwrap();
+        assert!(text.starts_with("name: Astrid queue gate\n"), "{text}");
+        assert!(!text.contains("{app}"));
+        // The client fills the origin and the mailbox, wherever they appear.
+        let rendered = text
+            .replace("{origin}", "https://www.astrid.cc")
+            .replace("{mailbox}", "codex");
+        assert!(rendered.contains("ASTRID_API_URL: https://www.astrid.cc\n"));
+        assert!(rendered.contains("astrid-agent queue --agent codex "));
+        assert!(rendered.contains(r#"fromJSON('["codex","any"]')"#));
+        assert!(!rendered.contains("{mailbox}") && !rendered.contains("{origin}"));
     }
 
     #[test]
