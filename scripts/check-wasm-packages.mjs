@@ -69,9 +69,10 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 // code calls, and says which through kinds(). The node package keeps every rule, since astrid-web's
 // server answers all of them.
 const browserKinds = [
-  'board', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
+  'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
+  'connectionCatalog', 'board', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'manualOrder', 'palette', 'reminderSnooze',
-  'rows', 'searchParse', 'smartParse', 'theme',
+  'replyHandBack', 'rows', 'searchParse', 'smartParse', 'theme',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']
 const webKinds = [...webPkg.kinds()]

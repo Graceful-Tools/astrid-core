@@ -9,7 +9,9 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 17 rules are `board`, `boardMove`,
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 23 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
+`agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
+client-side, so they are in no group), `board`, `boardMove`,
 `boardPresets`, `boardRow`, `boardRows`, `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `manualOrder`, `palette`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `smartParse` and

@@ -117,6 +117,8 @@ const NOT_COPY: &[&str] = &[
     // `decisions::RATING_KEY_PREFIX` — the namespace the five rating words hang under, not a key
     // of its own. `copy::keys()` names `tasks.tradeoffRatings.veryGood` and its four siblings.
     "tasks.tradeoffRatings",
+    // `agent_connections::CATALOG_TEMPLATE`'s `include_str!` path: a file name (ADEV-441).
+    "agent_connections_catalog.json",
     // Fixture data in tests: file names, a host, and two version strings.
     "shot.png",
     "shot.PNG",
@@ -124,6 +126,8 @@ const NOT_COPY: &[&str] = &[
     "notes.pdf",
     "b.pdf",
     "www.example.com",
+    // `agent_connections` tests: the brand's agent address domain, passed in as an argument.
+    "astrid.cc",
     "v1.0",
     "v2.1",
 ];

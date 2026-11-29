@@ -30,6 +30,8 @@
   "actions_submit": "Absenden",
   "actions_update": "Aktualisieren",
   "add": "Hinzufügen",
+  "agents_status_connected": "Verbunden",
+  "agents_status_not_connected": "Nicht verbunden",
   "appearance": "Erscheinungsbild",
   "assignee": "Zugewiesen an",
   "assignee_clear": "Zuweisung aufheben",

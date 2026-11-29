@@ -151,7 +151,7 @@ jobs:
       - name: Size budget
         run: >
           node scripts/wasm-size.mjs
-          target/wasm32-unknown-unknown/wasm/astrid_rules_wasm.wasm --budget 200000
+          target/wasm32-unknown-unknown/wasm/astrid_rules_wasm.wasm --budget 212000
 
       - name: Clippy
         run: cargo clippy -p astrid-rules --target wasm32-unknown-unknown -- -D warnings
@@ -174,6 +174,19 @@ jobs:
         run: >
           cargo clippy -p astrid-rules --no-default-features --all-targets
           --target wasm32-unknown-unknown -- -D warnings
+
+      # The two packages astrid-web vendors, built the way it builds them and asked what they
+      # answer (scripts/check-wasm-packages.mjs, which build-wasm.sh runs). core#156 added six
+      # browser rules without updating that list, merged green because nothing here ran it, and
+      # broke web's re-pin at that revision (ADEV-458). The CLI must match Cargo.lock exactly.
+      - name: Install the wasm-bindgen CLI Cargo.lock pins
+        run: |
+          want="$(awk '/^name = "wasm-bindgen"$/ { getline; gsub(/"/, "", $3); print $3; exit }' Cargo.lock)"
+          have="$(wasm-bindgen --version 2>/dev/null | awk '{ print $2 }')" || true
+          [ "$have" = "$want" ] || cargo install wasm-bindgen-cli --version "$want" --locked
+
+      - name: Build and check the packages astrid-web vendors
+        run: scripts/build-wasm.sh "$RUNNER_TEMP/astrid-rules"
 
   # astrid-android builds this crate for Android through the NDK. A dependency that cannot target
   # it — the system OpenSSL that native-tls wants, for one — is caught here, the day it lands

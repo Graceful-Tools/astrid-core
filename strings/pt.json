@@ -1,4 +1,6 @@
 {
+  "agents.status.connected": "Conectado",
+  "agents.status.not_connected": "Não conectado",
   "board.empty.custom": "Nada aqui ainda! Arraste uma tarefa para fazê-la avançar.",
   "board.empty.doing": "Nada em andamento. Escolha algo em Pronto e mãos à obra!",
   "board.empty.done": "Ainda não há tarefas concluídas. Conclua uma e comemore aqui!",

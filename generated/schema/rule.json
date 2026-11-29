@@ -125,6 +125,27 @@
       ],
       "type": "object"
     },
+    "Attached": {
+      "description": "A connection filed on an agent row, as the status reads it.",
+      "properties": {
+        "lastUsedAt": {
+          "default": null,
+          "description": "ISO instant of its latest use.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "description": "`active`, or something else (revoked, expired).",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object"
+    },
     "Attachment": {
       "description": "A legacy file attachment. Superseded by [`SecureFile`]; still returned on older tasks.",
       "properties": {
@@ -1378,6 +1399,31 @@
       },
       "type": "object"
     },
+    "Mode": {
+      "description": "Who runs an agent, as the user chose it.",
+      "oneOf": [
+        {
+          "const": "api",
+          "description": "Astrid runs it, on a provider key it holds.",
+          "type": "string"
+        },
+        {
+          "const": "polling",
+          "description": "The user's own harness reads the queue.",
+          "type": "string"
+        },
+        {
+          "const": "webhook",
+          "description": "The user's own server is pushed the work.",
+          "type": "string"
+        },
+        {
+          "const": "off",
+          "description": "Not in use.",
+          "type": "string"
+        }
+      ]
+    },
     "MonthWeekday": {
       "properties": {
         "weekOfMonth": {
@@ -1437,6 +1483,59 @@
           "type": "object"
         }
       ]
+    },
+    "NotConnectedInput": {
+      "description": "Everything [`not_connected`] reads. Mailboxes are local parts on the brand's agent domain.",
+      "properties": {
+        "activeActsAs": {
+          "default": [],
+          "description": "Mailboxes some active connection of the user works as.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "harness": {
+          "default": [],
+          "description": "Polling-only local harness mailboxes: always on offer, with no key to hold.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "keyed": {
+          "default": [],
+          "description": "Mailboxes the user holds a valid provider key for.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lastWorkedAt": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "Last time a connection of the user worked as each mailbox, ISO.",
+          "type": "object"
+        },
+        "modes": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Mode"
+          },
+          "description": "The user's resolved mode per mailbox.",
+          "type": "object"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "modes",
+        "now"
+      ],
+      "type": "object"
     },
     "PolicyOverride": {
       "description": "What a project or a list stores: any subset of a [`Policy`]. An absent key inherits.\n\nFor the two routing fields `null` is a value — \"any agent\" — so it overrides an inherited one;\nonly an absent key inherits.",
@@ -2175,6 +2274,48 @@
           ]
         }
       },
+      "type": "object"
+    },
+    "StatusInput": {
+      "description": "Everything [`row_status`] reads.",
+      "properties": {
+        "attached": {
+          "description": "Connections filed on this row.",
+          "items": {
+            "$ref": "#/$defs/Attached"
+          },
+          "type": "array"
+        },
+        "credentialConfigured": {
+          "default": false,
+          "description": "Whether Astrid's own credential for this agent is in place (api mode).",
+          "type": "boolean"
+        },
+        "lastWorkedAt": {
+          "default": null,
+          "description": "Last time a connection of the user worked as this agent, ISO (ADEV-437).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "webhookActive": {
+          "default": false,
+          "description": "Whether the webhook server connection is active (webhook mode).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode",
+        "now"
+      ],
       "type": "object"
     },
     "Task": {
@@ -4001,6 +4142,117 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.\nWhich section a connection of `connectionKind` that works as `actsAs` is shown in —\n[`crate::agent_connections::section`]. Answers `{section, rowKey?}`.",
+      "properties": {
+        "actsAs": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agentDomain": {
+          "type": "string"
+        },
+        "connectionKind": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "agentSection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "connectionKind",
+        "agentDomain"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/StatusInput",
+      "description": "Connected or not for one agent row, and when it was last seen —\n[`crate::agent_connections::row_status`]. Answers `{connected, lastSeen}`.",
+      "properties": {
+        "kind": {
+          "const": "agentRowStatus",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/NotConnectedInput",
+      "description": "The agents that cannot work for this user, as mailboxes —\n[`crate::agent_connections::not_connected`].",
+      "properties": {
+        "kind": {
+          "const": "agentNotConnected",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The agent rows and the mailboxes each can author as — [`crate::agent_connections::rows`].",
+      "properties": {
+        "kind": {
+          "const": "agentRows",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The mailbox a row shows and answers as in `mode` — [`crate::agent_connections::identity`].",
+      "properties": {
+        "kind": {
+          "const": "agentIdentity",
+          "type": "string"
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        },
+        "rowKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "rowKey",
+        "mode"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The connection catalog as data — [`crate::agent_connections::catalog`].",
+      "properties": {
+        "agentDomain": {
+          "type": "string"
+        },
+        "app": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "connectionCatalog",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "app",
+        "agentDomain"
       ],
       "type": "object"
     },

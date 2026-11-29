@@ -1,6 +1,8 @@
 {
   "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md.",
   "keys": {
+    "agents.status.connected": {},
+    "agents.status.not_connected": {},
     "board.empty.custom": {},
     "board.empty.doing": {},
     "board.empty.done": {},

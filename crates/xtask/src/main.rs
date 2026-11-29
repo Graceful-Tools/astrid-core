@@ -490,22 +490,36 @@ fn follow_pins() -> ExitCode {
         return ExitCode::FAILURE;
     };
     let checkouts = consumer_checkouts(&root);
-    let (followed, moved) = follow_table(&root, main, &table, CONSUMERS, &checkouts);
+    let Followed {
+        table: followed,
+        moved,
+        stuck,
+    } = follow_table(&root, main, &table, CONSUMERS, &checkouts);
 
-    if moved.is_empty() {
-        println!(
-            "Every row is level with its consumer's pin, or cannot be followed. Nothing to do."
-        );
+    if moved.is_empty() && stuck.is_empty() {
+        println!("Every row is level with its consumer's pin. Nothing to do.");
         return ExitCode::SUCCESS;
     }
-    let table_path = root.join("CONSUMERS.md");
-    if let Err(err) = std::fs::write(&table_path, followed) {
-        eprintln!("cannot write {}: {err}", table_path.display());
-        return ExitCode::FAILURE;
+    if !moved.is_empty() {
+        let table_path = root.join("CONSUMERS.md");
+        if let Err(err) = std::fs::write(&table_path, followed) {
+            eprintln!("cannot write {}: {err}", table_path.display());
+            return ExitCode::FAILURE;
+        }
+        println!("Rows moved to their consumer's pin (all on {main}):");
+        for behind in &moved {
+            println!("- `{}`: {} -> {}", behind.key, behind.row, behind.found);
+        }
     }
-    println!("Rows moved to their consumer's pin (all on {main}):");
-    for behind in &moved {
-        println!("- `{}`: {} -> {}", behind.key, behind.row, behind.found);
+    // ADEV-458: a consumer pinned at a commit that is not on main used to end in "level", because
+    // nothing here could move it, while `check-pins` failed every core PR on the same row. Say so,
+    // and fail, so the run is as red as the check it is the safety net for.
+    if !stuck.is_empty() {
+        eprintln!("Rows it cannot follow; `check-pins` fails these until someone fixes them:");
+        for problem in &stuck {
+            eprintln!("- {problem}");
+        }
+        return ExitCode::FAILURE;
     }
     ExitCode::SUCCESS
 }
@@ -697,14 +711,26 @@ fn consumer_moved_forward(
     Ok(())
 }
 
-/// `table` with every followable row moved to its consumer's pin, and the rows that moved.
+/// What [`follow_table`] did to `CONSUMERS.md`.
+struct Followed {
+    /// The table with every followable row moved to its consumer's pin.
+    table: String,
+    /// The rows that moved.
+    moved: Vec<RowBehind>,
+    /// Disagreements with a checkout named on the command line that following cannot fix — a pin
+    /// off main, older than the row, or not a full sha. `check-pins` fails each of them (ADEV-458).
+    stuck: Vec<String>,
+}
+
+/// `table` with every followable row moved to its consumer's pin, the rows that moved, and the
+/// named consumers whose pins it cannot follow.
 fn follow_table(
     root: &std::path::Path,
     main: &str,
     table: &str,
     keys: &[&str],
     checkouts: &std::collections::HashMap<String, Checkout>,
-) -> (String, Vec<RowBehind>) {
+) -> Followed {
     let report = evaluate_pins(root, main, table, keys, checkouts);
     let mut followed = table.to_string();
     let mut moved = Vec::new();
@@ -714,7 +740,11 @@ fn follow_table(
             moved.push(behind);
         }
     }
-    (followed, moved)
+    Followed {
+        table: followed,
+        moved,
+        stuck: report.failed,
+    }
 }
 
 /// `table` with the last cell of `key`'s body row set to `revision`, or `None` if there is no such
@@ -1601,7 +1631,7 @@ uniffi = { git = \"https://github.com/mozilla/uniffi-rs.git\", rev = \"111111111
 /// about history and a fake would only test the fake.
 #[cfg(test)]
 mod follow_tests {
-    use super::{evaluate_pins, follow_table, with_revision, Checkout};
+    use super::{evaluate_pins, follow_table, with_revision, Checkout, Followed};
     use std::collections::HashMap;
     use std::path::{Path, PathBuf};
 
@@ -1800,8 +1830,11 @@ mod follow_tests {
         consumer(&h, &mut checkouts, CODE, &h.c1, true); // level: stays
         let before = table(&[(WEB, &h.c1), (VSCODE, &h.c1), (CODE, &h.c1)]);
 
-        let (after, moved) =
-            follow_table(&h.core, "main", &before, &[WEB, VSCODE, CODE], &checkouts);
+        let Followed {
+            table: after,
+            moved,
+            stuck,
+        } = follow_table(&h.core, "main", &before, &[WEB, VSCODE, CODE], &checkouts);
 
         assert_eq!(moved.len(), 1);
         assert_eq!(moved[0].key, WEB);
@@ -1811,6 +1844,30 @@ mod follow_tests {
             "only the behind row's revision changes, to the full sha"
         );
         assert!(after.contains(&format!("`{}`", h.c3)));
+        assert_eq!(stuck.len(), 1, "{stuck:?}");
+        assert!(stuck[0].starts_with(VSCODE) && stuck[0].contains("NOT an ancestor"));
+    }
+
+    /// ADEV-458: web pinned a core commit nobody had merged. `check-pins` failed every core PR on
+    /// that row while follow-pins said the table was level, because it could not move it. The
+    /// follower must report the row it cannot follow instead of calling the table level.
+    #[test]
+    fn follow_pins_reports_a_pin_off_main_instead_of_level_adev_458() {
+        let h = history("stuck");
+        let mut checkouts = HashMap::new();
+        consumer(&h, &mut checkouts, WEB, &h.s1, true);
+        let before = table(&[(WEB, &h.c1)]);
+
+        let followed = follow_table(&h.core, "main", &before, &[WEB], &checkouts);
+
+        assert!(followed.moved.is_empty());
+        assert_eq!(followed.table, before);
+        assert_eq!(followed.stuck.len(), 1, "{:?}", followed.stuck);
+        assert!(
+            followed.stuck[0].contains(&h.s1) && followed.stuck[0].contains("NOT an ancestor"),
+            "{:?}",
+            followed.stuck
+        );
     }
 
     #[test]
@@ -1820,8 +1877,12 @@ mod follow_tests {
         consumer(&h, &mut checkouts, WEB, &h.c3, true);
         let keys = [WEB];
 
-        let (once, _) = follow_table(&h.core, "main", &table(&[(WEB, &h.c1)]), &keys, &checkouts);
-        let (twice, moved) = follow_table(&h.core, "main", &once, &keys, &checkouts);
+        let once = follow_table(&h.core, "main", &table(&[(WEB, &h.c1)]), &keys, &checkouts).table;
+        let Followed {
+            table: twice,
+            moved,
+            ..
+        } = follow_table(&h.core, "main", &once, &keys, &checkouts);
 
         assert!(moved.is_empty());
         assert_eq!(once, twice);
@@ -1838,9 +1899,14 @@ mod follow_tests {
         consumer(&h, &mut checkouts, WEB, &h.c3, false);
         let before = table(&[(WEB, &h.c1)]);
 
-        let (after, moved) = follow_table(&h.core, "main", &before, &[WEB], &checkouts);
+        let Followed {
+            table: after,
+            moved,
+            stuck,
+        } = follow_table(&h.core, "main", &before, &[WEB], &checkouts);
 
         assert!(moved.is_empty());
+        assert!(stuck.is_empty(), "{stuck:?}");
         assert_eq!(after, before);
     }
 

@@ -303,6 +303,57 @@ async fn the_agent_hub_names_the_servers_mailbox_rows_and_locks_the_harness_ones
     assert_eq!(agents[1]["modes"], json!(["polling", "off"]));
 }
 
+/// ADEV-459: the route's `lastWorkedAt` (mailbox → ISO instant, ADEV-437) is what lets a native
+/// client call `agentRowStatus` and read a polling agent with recent work as Connected. Both
+/// reads of the route pass it through; absent is `{}`, never an error.
+#[tokio::test]
+async fn the_agent_hub_and_modes_pass_last_worked_at_through_adev_459() {
+    let body = json!({
+        "agents": [
+            { "mailbox": "claude", "email": "claude@astrid.cc", "mode": "polling", "locked": false },
+        ],
+        "modes": { "claude": "polling" },
+        "lastWorkedAt": { "claude": "2026-11-29T10:00:00.000Z" },
+    });
+    let app = app_with(
+        StubTransport::new()
+            .push_json("agent-modes", 200, body.clone())
+            .push_json("agent-modes", 200, body),
+    );
+
+    let hub = call(&app, json!({ "kind": "agents" })).await;
+    assert_eq!(hub["ok"], true, "{hub}");
+    assert_eq!(
+        hub["value"]["lastWorkedAt"],
+        json!({ "claude": "2026-11-29T10:00:00.000Z" })
+    );
+
+    let modes = call(&app, json!({ "kind": "agentModes" })).await;
+    assert_eq!(modes["ok"], true, "{modes}");
+    assert_eq!(
+        modes["value"]["lastWorkedAt"],
+        json!({ "claude": "2026-11-29T10:00:00.000Z" })
+    );
+}
+
+/// ADEV-459: no work evidence is `{}` — a route that omits the field, or a failed read.
+#[tokio::test]
+async fn the_agent_hub_and_modes_answer_an_empty_last_worked_at_without_evidence_adev_459() {
+    let app = app_with(StubTransport::new().push_json(
+        "agent-modes",
+        200,
+        json!({ "agents": [], "modes": {} }),
+    ));
+    let modes = call(&app, json!({ "kind": "agentModes" })).await;
+    assert_eq!(modes["ok"], true, "{modes}");
+    assert_eq!(modes["value"]["lastWorkedAt"], json!({}));
+
+    let offline = app_with(StubTransport::new());
+    let hub = call(&offline, json!({ "kind": "agents" })).await;
+    assert_eq!(hub["ok"], true, "{hub}");
+    assert_eq!(hub["value"]["lastWorkedAt"], json!({}));
+}
+
 /// A hub that refused to draw because one of its four requests failed would be a screen
 /// nobody could use to fix the thing that failed.
 #[tokio::test]

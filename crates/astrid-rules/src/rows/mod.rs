@@ -155,15 +155,27 @@ impl LeadingControl {
     /// reopening it: [`TaskRow::build`] decides the action from the assignee, not from this mark.
     /// `contracts/fixtures/leading-control.json` is astrid-web's `taskLeadingControlKind` run over
     /// the same table.
+    ///
+    /// **On a board card your own OPEN task is your photo** (ADEV-457; Jon, iOS ADEV-455), the
+    /// same mark as anyone else's, so a card never mixes your checkbox with other people's faces.
+    /// A completed task stays the checked box, and list rows and detail are unchanged. The tap is
+    /// unchanged too: [`LeadingControl::action`] sends a board card to the picker either way.
     pub fn for_row(
         assignee_id: Option<&str>,
         current_user_id: Option<&str>,
         completed: bool,
+        surface: Surface,
     ) -> LeadingControl {
         if completed {
             return LeadingControl::Checkbox;
         }
-        LeadingControl::for_task(assignee_id, current_user_id)
+        let control = LeadingControl::for_task(assignee_id, current_user_id);
+        if surface == Surface::BoardCard && control == LeadingControl::Checkbox {
+            if let Some(me) = current_user_id {
+                return LeadingControl::Avatar(me.to_string());
+            }
+        }
+        control
     }
 
     /// Whether completing the task should ask first (ADEV-201) — astrid-web's
@@ -497,8 +509,12 @@ impl TaskRow {
             .or(task.assignee.as_ref().map(|user| user.id.as_str()));
         // The mark has to be able to read as checked (ADEV-147): a completed task is the
         // checkbox whoever holds it.
-        let mut leading =
-            LeadingControl::for_row(assignee_id, context.current_user_id, task.completed);
+        let mut leading = LeadingControl::for_row(
+            assignee_id,
+            context.current_user_id,
+            task.completed,
+            context.surface,
+        );
         // A task in a public list the reader cannot edit is copied, not completed (task
         // f6bc59e8): the web swaps the checkbox for its copy control on such rows.
         if copy_only(task, context.lists, context.current_user_id) {

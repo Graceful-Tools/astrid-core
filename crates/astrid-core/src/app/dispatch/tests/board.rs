@@ -686,9 +686,10 @@ async fn a_card_typed_into_a_column_is_mine_straight_away_task_e17707a2() {
         .find(|column| column["id"] == "doing")
         .expect("a doing column");
     assert_eq!(
-        doing["cards"][0]["leading"]["kind"], "checkbox",
-        "the card the board draws is mine, so its mark completes it: {board}"
+        doing["cards"][0]["leading"]["kind"], "avatar",
+        "the card the board draws is mine, so it wears my photo (ADEV-457): {board}"
     );
+    assert_eq!(doing["cards"][0]["leading"]["userId"], "me", "{board}");
 }
 
 /// ...and a board whose list says `unassigned` keeps the unassigned mark, which is the answer to

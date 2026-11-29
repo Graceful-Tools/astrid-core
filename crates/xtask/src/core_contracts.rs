@@ -32,6 +32,7 @@ pub const CORE_OWNED: &[&str] = &[
     "tradeoff.json",
     "questions.json",
     "hand-back.json",
+    "agents-connections.json",
     "search.json",
     "permissions.json",
 ];
@@ -2847,6 +2848,287 @@ pub fn hand_back_fixture() -> Result<String, String> {
     )
 }
 
+const NOW_AC: &str = "2026-11-29T12:00:00.000Z";
+
+fn ac_section(kind: &str, acts_as: Value) -> Value {
+    json!({ "kind": "agentSection", "connectionKind": kind, "actsAs": acts_as, "agentDomain": "astrid.cc" })
+}
+
+fn ac_status(mode: &str, rest: Value) -> Value {
+    let mut request = json!({ "kind": "agentRowStatus", "mode": mode, "now": NOW_AC });
+    if let (Value::Object(request), Value::Object(rest)) = (&mut request, rest) {
+        request.extend(rest);
+    }
+    request
+}
+
+fn ac_not_connected(modes: Value, rest: Value) -> Value {
+    let mut request = json!({ "kind": "agentNotConnected", "modes": modes, "now": NOW_AC });
+    if let (Value::Object(request), Value::Object(rest)) = (&mut request, rest) {
+        request.extend(rest);
+    }
+    request
+}
+
+fn ac_section_answer(section: &str, row_key: Option<&str>) -> Value {
+    match row_key {
+        Some(row_key) => ok(json!({ "section": section, "rowKey": row_key })),
+        None => ok(json!({ "section": section })),
+    }
+}
+
+fn ac_connected(connected: bool, last_seen: Value) -> Value {
+    let key = if connected {
+        "agents.status.connected"
+    } else {
+        "agents.status.not_connected"
+    };
+    ok(json!({ "connected": connected, "statusKey": key, "lastSeen": last_seen }))
+}
+
+/// The cases `agents-connections.json` records (ADEV-441): the rules web's Agents & Connections
+/// page decided in TypeScript (`sectionForConnection`, `agentRowStatus`, `isAgentConnected`,
+/// `getNotConnectedAgentEmails`, the agent rows and the catalog) before they moved here.
+fn agents_connections_cases() -> Vec<Case> {
+    let recent = "2026-11-25T12:00:00.000Z";
+    let stale = "2026-11-01T12:00:00.000Z";
+    vec![
+        // ── 1. which section a connection belongs to ────────────────────────────────────────
+        case(
+            "section/a-webhook-server-is-astrid-calling-out",
+            "agentSection",
+            ac_section("webhook", json!("claude@astrid.cc")),
+            ac_section_answer("astrid-accesses", None),
+        ),
+        case(
+            "section/a-custom-agent-is-its-own-row",
+            "agentSection",
+            ac_section("customAgent", json!("bot.oc@astrid.cc")),
+            ac_section_answer("agent", Some("custom-agents")),
+        ),
+        case(
+            "section/a-token-working-as-claude-is-on-claudes-row",
+            "agentSection",
+            ac_section("accessToken", json!("claude@astrid.cc")),
+            ac_section_answer("agent", Some("claude")),
+        ),
+        case(
+            "section/the-codex-row-holds-codex-and-openai",
+            "agentSection",
+            ac_section("authorizedApp", json!("codex@astrid.cc")),
+            ac_section_answer("agent", Some("codex")),
+        ),
+        case(
+            "section/openai-is-on-the-codex-row-too-in-any-case",
+            "agentSection",
+            ac_section("accessToken", json!("OpenAI@Astrid.cc")),
+            ac_section_answer("agent", Some("codex")),
+        ),
+        case(
+            "section/a-tool-working-as-the-user-can-access-astrid",
+            "agentSection",
+            ac_section("accessToken", Value::Null),
+            ac_section_answer("access-astrid", None),
+        ),
+        case(
+            "section/another-domain-is-not-an-agent-identity",
+            "agentSection",
+            ac_section("oauthClient", json!("claude@example.com")),
+            ac_section_answer("access-astrid", None),
+        ),
+        case(
+            "section/an-unknown-mailbox-is-the-users",
+            "agentSection",
+            ac_section("oauthClient", json!("nobody@astrid.cc")),
+            ac_section_answer("access-astrid", None),
+        ),
+        // ── 2. whether an agent is connected ────────────────────────────────────────────────
+        case(
+            "status/off-is-never-connected",
+            "agentRowStatus",
+            ac_status(
+                "off",
+                json!({ "credentialConfigured": true, "webhookActive": true, "attached": [{ "status": "active" }] }),
+            ),
+            ac_connected(false, Value::Null),
+        ),
+        case(
+            "status/astrid-runs-it-needs-the-key",
+            "agentRowStatus",
+            ac_status("api", json!({ "credentialConfigured": true })),
+            ac_connected(true, Value::Null),
+        ),
+        case(
+            "status/astrid-runs-it-without-a-key-is-not-connected",
+            "agentRowStatus",
+            ac_status("api", json!({ "attached": [{ "status": "active" }] })),
+            ac_connected(false, Value::Null),
+        ),
+        case(
+            "status/a-webhook-agent-needs-its-server",
+            "agentRowStatus",
+            ac_status("webhook", json!({ "webhookActive": true })),
+            ac_connected(true, Value::Null),
+        ),
+        case(
+            "status/i-run-it-with-a-live-connection",
+            "agentRowStatus",
+            ac_status(
+                "polling",
+                json!({ "attached": [{ "status": "revoked", "lastUsedAt": stale }, { "status": "active", "lastUsedAt": recent }] }),
+            ),
+            ac_connected(true, json!(recent)),
+        ),
+        case(
+            "status/i-run-it-with-only-revoked-connections-is-not-connected",
+            "agentRowStatus",
+            ac_status(
+                "polling",
+                json!({ "attached": [{ "status": "revoked", "lastUsedAt": stale }] }),
+            ),
+            ac_connected(false, json!(stale)),
+        ),
+        case(
+            "status/a-harness-that-worked-in-the-last-14-days-is-connected-adev-437",
+            "agentRowStatus",
+            ac_status("polling", json!({ "lastWorkedAt": recent })),
+            ac_connected(true, json!(recent)),
+        ),
+        case(
+            "status/work-older-than-14-days-is-not-a-connection-adev-437",
+            "agentRowStatus",
+            ac_status("polling", json!({ "lastWorkedAt": stale })),
+            ac_connected(false, json!(stale)),
+        ),
+        case(
+            "status/last-seen-is-the-latest-of-connections-and-work",
+            "agentRowStatus",
+            ac_status(
+                "polling",
+                json!({ "lastWorkedAt": "2026-11-27T00:00:00.000Z", "attached": [{ "status": "active", "lastUsedAt": recent }] }),
+            ),
+            ac_connected(true, json!("2026-11-27T00:00:00.000Z")),
+        ),
+        case(
+            "notConnected/off-and-keyless-api-agents-are-named",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "claude": "off", "gemini": "api", "copilot": "api", "muse": "polling" }),
+                json!({ "keyed": ["copilot"], "activeActsAs": ["muse"] }),
+            ),
+            ok(json!(["claude", "gemini"])),
+        ),
+        case(
+            "notConnected/a-polling-agent-with-no-sign-of-life-is-named-adev-437",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "claude": "polling", "gemini": "polling" }),
+                json!({ "lastWorkedAt": { "claude": recent, "gemini": stale } }),
+            ),
+            ok(json!(["gemini"])),
+        ),
+        case(
+            "notConnected/an-active-connection-works-as-the-agent",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "claude": "polling" }),
+                json!({ "activeActsAs": ["Claude"] }),
+            ),
+            ok(json!([])),
+        ),
+        case(
+            "notConnected/codex-polling-leaves-openai-out-of-it",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "openai": "polling", "codex": "polling" }),
+                json!({ "harness": ["codex"] }),
+            ),
+            ok(json!(["codex"])),
+        ),
+        case(
+            "notConnected/codex-polling-is-connected-by-its-own-identity",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "openai": "polling", "codex": "polling" }),
+                json!({ "harness": ["codex"], "activeActsAs": ["codex"] }),
+            ),
+            ok(json!([])),
+        ),
+        case(
+            "notConnected/codex-in-api-mode-leaves-codex-out",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "openai": "api", "codex": "polling" }),
+                json!({ "keyed": ["openai"], "harness": ["codex"] }),
+            ),
+            ok(json!([])),
+        ),
+        case(
+            "notConnected/codex-off-silences-both-identities",
+            "agentNotConnected",
+            ac_not_connected(
+                json!({ "openai": "off", "codex": "polling" }),
+                json!({ "keyed": ["openai"], "harness": ["codex"] }),
+            ),
+            ok(json!(["codex", "openai"])),
+        ),
+        // ── 3. the agent rows and their identities ──────────────────────────────────────────
+        case(
+            "rows/the-rows-in-page-order",
+            "agentRows",
+            json!({ "kind": "agentRows" }),
+            ok(json!([
+                { "key": "claude", "mailboxes": ["claude"] },
+                { "key": "codex", "modeMailbox": "openai", "pollMailbox": "codex", "mailboxes": ["openai", "codex"] },
+                { "key": "muse", "mailboxes": ["muse"] },
+                { "key": "copilot", "oauth": true, "mailboxes": ["copilot"] },
+                { "key": "gemini", "mailboxes": ["gemini"] },
+            ])),
+        ),
+        case(
+            "identity/codex-polling-is-codex",
+            "agentIdentity",
+            json!({ "kind": "agentIdentity", "rowKey": "codex", "mode": "polling" }),
+            ok(json!("codex")),
+        ),
+        case(
+            "identity/codex-run-by-astrid-is-openai",
+            "agentIdentity",
+            json!({ "kind": "agentIdentity", "rowKey": "codex", "mode": "api" }),
+            ok(json!("openai")),
+        ),
+        case(
+            "identity/claude-is-claude-in-every-mode",
+            "agentIdentity",
+            json!({ "kind": "agentIdentity", "rowKey": "claude", "mode": "off" }),
+            ok(json!("claude")),
+        ),
+        case(
+            "identity/an-unknown-row-has-none",
+            "agentIdentity",
+            json!({ "kind": "agentIdentity", "rowKey": "custom-agents", "mode": "api" }),
+            ok(Value::Null),
+        ),
+        // ── 4. the connection catalog ───────────────────────────────────────────────────────
+        case(
+            "catalog/every-tool-and-service-as-data",
+            "connectionCatalog",
+            json!({ "kind": "connectionCatalog", "app": "Astrid", "agentDomain": "astrid.cc" }),
+            json!({ "ok": true }),
+        ),
+    ]
+}
+
+pub fn agents_connections_fixture() -> Result<String, String> {
+    render(
+        agents_connections_cases(),
+        "crates/astrid-rules/src/agent_connections.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/agent_connections.rs — core-first (ADEV-441). Which section a connection is shown in, whether an agent is connected (one rule, ADEV-437), the agent rows and their identities, and the connection catalog. astrid-web's Agents & Connections page asks it instead of deciding in TypeScript; the native apps ask the same rules through UniFFI. `now` and the brand's `app` and `agentDomain` are arguments.",
+        }),
+    )
+}
+
 /// The queries `search.json` records, each with the part of the parse a person wrote down
 /// (defaults — empty text, null, `[]` — are left out). Generation fails when the core parses
 /// otherwise. These were web's queries while web's parser generated the fixture (AWTD-1062); the
@@ -3104,6 +3386,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("tradeoff.json", tradeoff_fixture()?),
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
+        ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),
     ])

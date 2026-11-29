@@ -30,6 +30,8 @@
   "actions_submit": "送信",
   "actions_update": "更新",
   "add": "追加",
+  "agents_status_connected": "接続済み",
+  "agents_status_not_connected": "未接続",
   "appearance": "外観",
   "assignee": "担当者",
   "assignee_clear": "割り当てを解除",
