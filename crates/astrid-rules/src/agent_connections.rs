@@ -22,7 +22,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use jiff::Timestamp;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::Value;
 
 use crate::model::date;
 
@@ -481,80 +481,6 @@ pub fn not_connected(input: &NotConnectedInput) -> Vec<String> {
 // ---------------------------------------------------------------------------------------------
 // 4. The connection catalog
 
-fn step(kind: &str, text: impl Into<String>) -> Value {
-    json!({ "kind": kind, "text": text.into() })
-}
-
-/// A coding harness that signs in to the MCP URL.
-fn coding_harness(
-    harness: &str,
-    id: &str,
-    name: &str,
-    description: &str,
-    mailbox: &str,
-    app: &str,
-    redirect_uris: Option<&[&str]>,
-) -> Value {
-    let mut entry = json!({
-        "id": id,
-        "name": name,
-        "description": description,
-        "direction": "inbound",
-        "method": "sign-in",
-        "capability": "integrationMcp",
-        "worksAs": { "agents": [mailbox], "user": true },
-        "steps": [
-            step("do", format!("Run the connect command and approve {app} in the browser.")),
-            step("do", "Install the queue skill and choose how it runs."),
-            step("test", "Ask the tool to run the connection check; an empty queue is a success."),
-        ],
-        "snippet": { "kind": "loopConnect", "harness": harness },
-        "loopTab": id,
-    });
-    if let Some(uris) = redirect_uris {
-        entry["redirectUris"] = json!(uris);
-    }
-    entry
-}
-
-fn mcp_url_steps(app: &str) -> Value {
-    json!([
-        step("do", "Add the MCP URL as a server in the tool."),
-        step("do", format!("Sign in and approve {app}.")),
-        step("test", "Ask the tool to list your lists."),
-    ])
-}
-
-fn provider_key(
-    service: &str,
-    name: &str,
-    agent: &str,
-    placeholder: Option<&str>,
-    docs_url: &str,
-    app: &str,
-) -> Value {
-    let mut entry = json!({
-        "id": format!("provider-{service}"),
-        "name": format!("{name} key"),
-        "description": format!("Lets {app} run {agent} for you."),
-        "direction": "outbound",
-        "method": "provider-key",
-        "service": service,
-        "keyDocsUrl": docs_url,
-        "worksAs": { "agents": [], "user": false },
-        "steps": [
-            step("do", format!("Create a key in your {name} account.")),
-            step("do", "Paste it here and save it."),
-            step("test", "Test the key."),
-        ],
-        "snippet": { "kind": "literal", "text": docs_url },
-    });
-    if let Some(placeholder) = placeholder {
-        entry["keyPlaceholder"] = json!(placeholder);
-    }
-    entry
-}
-
 /// The connection catalog: one entry per connectable tool or service, in the order the pickers show
 /// them. `app` is the brand's app name and `agent_domain` its agent address domain.
 ///
@@ -567,217 +493,20 @@ fn provider_key(
 /// `capability` (a brand capability switch gating the entry), `service`, `keyPlaceholder`,
 /// `keyDocsUrl`, `somethingElse`, `loopTab`, `redirectUris` and `discovery`.
 pub fn catalog(app: &str, agent_domain: &str) -> Value {
-    let access_key = |preset: &str| json!({ "kind": "oauth-client", "preset": preset });
-    json!([
-        coding_harness(
-            "claude-code",
-            "claude-code",
-            "Claude Code",
-            "Work your assigned Ready tasks from Claude Code.",
-            "claude",
-            app,
-            None
-        ),
-        coding_harness(
-            "copilot",
-            "copilot",
-            "Copilot / VS Code",
-            "Work your assigned Ready tasks from the GitHub Copilot CLI or VS Code.",
-            "copilot",
-            app,
-            Some(&["http://127.0.0.1:33418", "https://vscode.dev/redirect"])
-        ),
-        coding_harness(
-            "codex",
-            "codex",
-            "Codex",
-            "Work your assigned Ready tasks from Codex.",
-            "codex",
-            app,
-            None
-        ),
-        coding_harness(
-            "muse",
-            "muse",
-            "Muse Code",
-            "Work your assigned Ready tasks from Muse Code.",
-            "muse",
-            app,
-            None
-        ),
-        {
-            "id": "gemini-cli",
-            "name": "Gemini CLI",
-            "description": "Work your assigned Ready tasks from the Gemini CLI.",
-            "direction": "inbound",
-            "method": "sign-in",
-            "capability": "integrationMcp",
-            "worksAs": { "agents": ["gemini"], "user": true },
-            "steps": mcp_url_steps(app),
-            "snippet": { "kind": "mcpUrl" },
-            "loopTab": "gemini",
-        },
-        {
-            "id": "cursor",
-            "name": "Cursor",
-            "description": format!("Use {app} from Cursor."),
-            "direction": "inbound",
-            "method": "sign-in",
-            "capability": "integrationMcp",
-            "worksAs": { "agents": ["claude"], "user": true },
-            "steps": mcp_url_steps(app),
-            "snippet": { "kind": "mcpUrl" },
-            "loopTab": "cursor",
-        },
-        {
-            "id": "github-actions",
-            "name": "GitHub Actions",
-            "description": "Run an agent from a repository workflow when work arrives.",
-            "direction": "inbound",
-            "method": "access-key",
-            // One kind of key wherever the user starts: the client_credentials pair the
-            // queue-gate workflow reads, not an MCP access token (spec §4).
-            "credential": access_key("githubActions"),
-            // The first is the one the recipe addresses when no agent is pinned.
-            "worksAs": { "agents": ["copilot", "claude", "codex"], "user": false },
-            "steps": [
-                step("do", "Create an access key and save it as the ASTRID_CLIENT_ID and ASTRID_CLIENT_SECRET repository secrets."),
-                step("do", "Commit the workflow file."),
-                step("test", "Run the workflow by hand; an empty queue is a success."),
-            ],
-            "snippet": { "kind": "actionsQueueGate" },
-            "loopTab": "github",
-        },
-        {
-            "id": "webhook-server",
-            "somethingElse": true,
-            "name": "Webhook server",
-            "description": "A server you host that receives work as soon as it is assigned.",
-            "direction": "inbound",
-            "method": "access-key",
-            "credential": access_key("webhookServer"),
-            "worksAs": { "agents": ["claude"], "user": false },
-            "steps": [
-                step("do", "Create an access key for the server."),
-                step("do", "Give the server its URL and key."),
-                step("test", "Assign the agent a task and check the server receives it."),
-            ],
-            "snippet": { "kind": "template", "text": "{origin}/api/v1/oauth/token" },
-        },
-        {
-            "id": "chatgpt-actions",
-            "name": "ChatGPT Actions",
-            "description": format!("Power custom GPTs with {app} data."),
-            "direction": "inbound",
-            "method": "sign-in",
-            "capability": "integrationChatGptActions",
-            "worksAs": { "agents": [], "user": true },
-            "steps": [
-                step("do", "Import the OpenAPI spec into a custom GPT."),
-                step("do", format!("Sign in and approve {app}.")),
-                step("test", "Ask the GPT to list your tasks."),
-            ],
-            "snippet": { "kind": "template", "text": "{origin}/.well-known/astrid-openapi.yaml" },
-            "discovery": {
-                "tagline": format!("Power custom GPTs with {app} data"),
-                "description": format!("Use {app}'s OpenAPI spec and OAuth consent screen to create custom GPT actions. Users connect via OAuth to manage tasks from ChatGPT."),
-                "audience": "ChatGPT users, GPT builders",
-                "icon": "MessageSquare",
-                "docsPath": "/docs/connections/chatgpt-actions",
-            },
-        },
-        {
-            "id": "custom-agent",
-            "somethingElse": true,
-            "name": "Custom Agents",
-            "description": "An agent you build, with its own address and a live event stream.",
-            "direction": "inbound",
-            "method": "access-key",
-            "capability": "integrationCustomAgents",
-            "credential": access_key("webhookServer"),
-            "worksAs": { "agents": ["custom"], "user": false },
-            "steps": [
-                step("do", "Register the agent and create its access key."),
-                step("do", "Open the event stream from your agent."),
-                step("test", "Assign the agent a task and check the event arrives."),
-            ],
-            "snippet": { "kind": "template", "text": "{origin}/api/v1/agent-queue" },
-            "discovery": {
-                "tagline": "Build custom AI agents with SSE events",
-                "description": format!("Open protocol for connecting autonomous AI agents. Your agent gets an @{agent_domain} identity, OAuth credentials, and real-time SSE event stream."),
-                "audience": "AI agent developers, custom integrations",
-                "icon": "Bot",
-                "docsPath": "/docs/custom-agents",
-            },
-        },
-        {
-            "id": "rest-api",
-            "somethingElse": true,
-            "name": "REST API",
-            "description": "Scripts and your own apps: tasks, lists and comments over HTTP.",
-            "direction": "inbound",
-            "method": "access-key",
-            "credential": access_key("webhookServer"),
-            "worksAs": { "agents": [], "user": true },
-            "steps": [
-                step("do", "Create an access key."),
-                step("do", "Exchange it for a bearer token."),
-                step("test", "Call GET /api/v1/lists with the token."),
-            ],
-            "snippet": { "kind": "template", "text": "{origin}/api/v1/oauth/token" },
-            "discovery": {
-                "tagline": "CRUD for tasks, lists, and comments",
-                "description": "Full REST API with OAuth2 authentication. Create, read, update, and delete tasks, lists, comments, and members programmatically.",
-                "audience": "Backend developers, scripts, automation",
-                "icon": "Code2",
-                "docsPath": "/docs/endpoints",
-            },
-        },
-        {
-            "id": "astrid-sdk",
-            "somethingElse": true,
-            "name": format!("{app} SDK"),
-            "description": "The agent runner and a typed client for services you operate.",
-            "direction": "inbound",
-            "method": "access-key",
-            "credential": access_key("webhookServer"),
-            "worksAs": { "agents": ["custom"], "user": false },
-            "steps": [
-                step("do", "Install the package."),
-                step("do", "Set the access key in the environment."),
-                step("test", "Run astrid-agent queue; an empty queue is a success."),
-            ],
-            "snippet": { "kind": "literal", "text": "npm install @gracefultools/astrid-sdk" },
-            "discovery": {
-                "tagline": "Agent runner and typed client for Custom Agents",
-                "description": "npm package for an agent service you operate: the astrid-agent command (check the queue, claim, release) for schedulers and CI, and a typed REST client for the queue, claims and comments. Real-time delivery for OpenClaw is the OpenClaw channel plugin. Coding harnesses connect through \"Connect my coding agent\" instead.",
-                "audience": "Developers operating a Custom Agent runtime",
-                "icon": "Terminal",
-                "externalUrl": "https://www.npmjs.com/package/@gracefultools/astrid-sdk",
-            },
-        },
-        // "Astrid can access": services the app holds the key or authorization for.
-        {
-            "id": "github",
-            "name": "GitHub",
-            "description": format!("Repositories and projects {app} reads and opens pull requests in."),
-            "direction": "outbound",
-            "method": "authorize",
-            "capability": "githubConnection",
-            "worksAs": { "agents": [], "user": false },
-            "steps": [
-                step("do", format!("Install the {app} GitHub app on your account or organization.")),
-                step("do", "Choose the repositories it may use."),
-                step("test", "Check the repositories appear under GitHub."),
-            ],
-            "snippet": { "kind": "template", "text": "{origin}/settings/agents-connections" },
-        },
-        provider_key("claude", "Anthropic", "Claude", Some("sk-ant-..."), "https://docs.anthropic.com/claude/reference/getting-started", app),
-        provider_key("openai", "OpenAI", "Codex", Some("sk-..."), "https://platform.openai.com/docs/api-reference", app),
-        provider_key("gemini", "Google Gemini", "Gemini", Some("AIza..."), "https://aistudio.google.com/apikey", app),
-        provider_key("muse", "Meta Model API", "Muse", None, "https://developer.meta.com/ai/", app),
-    ])
+    // The catalog is data, so it ships as one JSON template rather than as `json!` builders: the
+    // builders cost the browser build about 10 KB brotli (ADEV-441). `{app}` and `{agentDomain}`
+    // are filled here, JSON-escaped; `{origin}` is left for the client.
+    let escaped = |text: &str| {
+        let quoted = serde_json::to_string(text).expect("a string serializes");
+        quoted[1..quoted.len() - 1].to_string()
+    };
+    let filled = CATALOG_TEMPLATE
+        .replace("{app}", &escaped(app))
+        .replace("{agentDomain}", &escaped(agent_domain));
+    serde_json::from_str(&filled).expect("the catalog template is valid JSON")
 }
+
+const CATALOG_TEMPLATE: &str = include_str!("agent_connections_catalog.json");
 
 #[cfg(test)]
 mod tests {
