@@ -211,7 +211,8 @@
     "method": "access-key",
     "name": "GitHub Actions",
     "snippet": {
-      "kind": "actionsQueueGate"
+      "kind": "template",
+      "text": "{actionsQueueGate}"
     },
     "steps": [
       {
