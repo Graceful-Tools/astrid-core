@@ -41,7 +41,7 @@ repository = "https://github.com/Graceful-Tools/astrid-core"
 # No `serde` either, on purpose: every instant and day on the wire goes through
 # `astrid_rules::model::date`'s adapters, which write exactly what `chrono` wrote, and a field that
 # forgot its adapter should fail to compile instead of quietly writing jiff's spelling.
-jiff = { version = "0.2", default-features = false, features = ["std"] }
+jiff = { version = "1.0", default-features = false, features = ["std"] }
 # The device's zone by name, which is what `jiff::tz::TimeZone::get` needs.
 iana-time-zone = "0.1"
 serde = { version = "1", features = ["derive"] }
