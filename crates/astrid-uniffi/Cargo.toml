@@ -32,7 +32,7 @@ require-base-url = ["astrid-core/require-base-url"]
 
 [dependencies]
 astrid-core = { path = "../astrid-core", version = "0.1.0", default-features = false }
-uniffi = "0.32"
+uniffi = "0.33"
 tokio = { workspace = true }
 async-trait = { workspace = true }
 serde_json = { workspace = true }
