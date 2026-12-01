@@ -303,6 +303,14 @@
       ],
       "type": "object"
     },
+    "ColumnKind": {
+      "enum": [
+        "inbox",
+        "status",
+        "done"
+      ],
+      "type": "string"
+    },
     "Comment": {
       "properties": {
         "attachmentName": {
@@ -5483,6 +5491,27 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Which state symbol leads a board column's header, or null for none -\n[`crate::board::board_column_symbol`] (ADEV-512; register row DS41). `id` and `kind` are\na column's, as [`Rule::Board`] answers them (`kind` is the request's tag, so the column's\nkind is `columnKind`).",
+      "properties": {
+        "columnKind": {
+          "$ref": "#/$defs/ColumnKind"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "boardColumnSymbol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "columnKind"
       ],
       "type": "object"
     }

@@ -40,6 +40,7 @@ pub const VIRTUAL_INBOX_COLUMN_ID: &str = "__virtual_inbox__";
 pub const VIRTUAL_DONE_COLUMN_ID: &str = "__virtual_done__";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "lowercase")]
 pub enum ColumnKind {
     Inbox,
@@ -87,6 +88,39 @@ pub fn empty_message_key(id: &str, kind: ColumnKind) -> &'static str {
             DOING_STATUS_ROLE => EMPTY_MESSAGE_KEYS[2],
             WAITING_STATUS_ROLE => EMPTY_MESSAGE_KEYS[3],
             _ => EMPTY_CUSTOM,
+        },
+    }
+}
+
+/// The state symbol that leads a column's header (ADEV-512; web's `boardColumnSymbol`, iOS's
+/// `BoardColumnSymbol.forColumn`, register row DS41).
+///
+/// The wire name is the asset's name: `design/assets/board-symbols/<name>.svg`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum BoardColumnSymbol {
+    Ideas,
+    Ready,
+    Doing,
+    Waiting,
+    Results,
+    Done,
+}
+
+/// Which symbol leads a column's header, if any. Inbox and Done go by `kind`; ready, doing,
+/// waiting and results go by `id`, because the id of a built-in column is its role. A custom
+/// column, or a renamed built-in (which keeps its id and so its symbol), has none for any other
+/// id: its title starts in the same place, with the symbol's slot left empty.
+pub fn board_column_symbol(id: &str, kind: ColumnKind) -> Option<BoardColumnSymbol> {
+    match kind {
+        ColumnKind::Inbox => Some(BoardColumnSymbol::Ideas),
+        ColumnKind::Done => Some(BoardColumnSymbol::Done),
+        ColumnKind::Status => match id {
+            READY_STATUS_ROLE => Some(BoardColumnSymbol::Ready),
+            DOING_STATUS_ROLE => Some(BoardColumnSymbol::Doing),
+            WAITING_STATUS_ROLE => Some(BoardColumnSymbol::Waiting),
+            RESULTS_STATUS_ROLE => Some(BoardColumnSymbol::Results),
+            _ => None,
         },
     }
 }
@@ -854,6 +888,23 @@ mod tests {
                 (VIRTUAL_DONE_COLUMN_ID.to_string(), "board.empty.done"),
             ]
         );
+    }
+
+    /// ADEV-512: the header symbol goes by kind for Inbox and Done and by id for the roles, so a
+    /// renamed built-in keeps it and a custom column has none.
+    #[test]
+    fn a_column_header_symbol_goes_by_kind_then_id_adev_512() {
+        use BoardColumnSymbol::*;
+        let by = |id: &str, kind| board_column_symbol(id, kind);
+        assert_eq!(by(VIRTUAL_INBOX_COLUMN_ID, ColumnKind::Inbox), Some(Ideas));
+        assert_eq!(by(VIRTUAL_DONE_COLUMN_ID, ColumnKind::Done), Some(Done));
+        assert_eq!(by("ready", ColumnKind::Status), Some(Ready));
+        assert_eq!(by("doing", ColumnKind::Status), Some(Doing));
+        assert_eq!(by("waiting", ColumnKind::Status), Some(Waiting));
+        assert_eq!(by("results", ColumnKind::Status), Some(Results));
+        assert_eq!(by("review", ColumnKind::Status), None);
+        // Kind wins over id: a status column cannot borrow Inbox's bulb by its id.
+        assert_eq!(by("ready", ColumnKind::Done), Some(Done));
     }
 
     #[test]

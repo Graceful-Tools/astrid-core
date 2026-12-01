@@ -838,6 +838,14 @@ pub enum Rule {
         #[serde(default)]
         stored: Option<String>,
     },
+    /// Which state symbol leads a board column's header, or null for none -
+    /// [`crate::board::board_column_symbol`] (ADEV-512; register row DS41). `id` and `kind` are
+    /// a column's, as [`Rule::Board`] answers them (`kind` is the request's tag, so the column's
+    /// kind is `columnKind`).
+    BoardColumnSymbol {
+        id: String,
+        column_kind: crate::board::ColumnKind,
+    },
 }
 
 /// Where a drop happened, as the wire spells it: `{"on": "<id>"}`, `"line"`, `"outdent"` or
@@ -1678,6 +1686,9 @@ pub fn run(rule: Rule) -> Response {
             width,
             height,
         } => Response::ok(crate::rows::callout::place(anchor, viewport, width, height)),
+        Rule::BoardColumnSymbol { id, column_kind } => {
+            Response::ok(crate::board::board_column_symbol(&id, column_kind))
+        }
         Rule::Theme { stored } => {
             Response::ok(crate::theme::Theme::parse(stored.as_deref().unwrap_or_default()).wire())
         }

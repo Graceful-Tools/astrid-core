@@ -59,6 +59,42 @@
       "name": "agent-openclaw",
       "owner": "Astrid. A placeholder drawing (an orange lobster) for OpenClaw agents and custom agents with no image of their own; not OpenClaw's own mark.",
       "sha256": "704f0a5570cde561141b5863d789f0323bad0e8166e3f7038d925290119138b8"
+    },
+    {
+      "file": "board-symbols/ideas.svg",
+      "name": "board-symbol-ideas",
+      "owner": "Astrid. The Ideas column's light bulb, drawn on a 24-unit canvas from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor. The yellow glow and the bright filament are the client's, drawn over this (DS40).",
+      "sha256": "b45004fdb99fe23ff9283b62d019e99fb15e0cb961be0895f561aaa9d2616f00"
+    },
+    {
+      "file": "board-symbols/ready.svg",
+      "name": "board-symbol-ready",
+      "owner": "Astrid. The Ready column's light, from astrid-web's components/board-column-symbol.tsx (ADEV-512): a ring in currentColor around a green lamp (success green, #16a34a here; a client may draw its theme's success token instead).",
+      "sha256": "c768bebd98cd92c8e2f9deb1e196b7e3904b412c452ff8cb81604a3d5dc07bad"
+    },
+    {
+      "file": "board-symbols/doing.svg",
+      "name": "board-symbol-doing",
+      "owner": "Astrid. The Doing column's gear, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor, turned once every 8 seconds by the client (DS40).",
+      "sha256": "fdf0896a055e9d04a34c31ba48e7946b46d480e886e477431abc59ac7b7842e6"
+    },
+    {
+      "file": "board-symbols/waiting.svg",
+      "name": "board-symbol-waiting",
+      "owner": "Astrid. The Waiting column's hourglass, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor; the falling sand is the client's, drawn over this (DS40).",
+      "sha256": "205f3628cec1df587f0bab494ad0430d4efef8997fe738fa9bb6db1bab79d9f6"
+    },
+    {
+      "file": "board-symbols/results.svg",
+      "name": "board-symbol-results",
+      "owner": "Astrid. The Pending results column's A|B, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor.",
+      "sha256": "5bf49b145224485bacb028d170816ef417e6fe648c23c1270ba2b0af65fca750"
+    },
+    {
+      "file": "board-symbols/done.svg",
+      "name": "board-symbol-done",
+      "owner": "Astrid. The Done column's check mark, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor.",
+      "sha256": "15f899b3827303bbc2ca62e8777c40cdb1fcd240f14490c4e0e6dead93e2c21c"
     }
   ],
   "version": 1
