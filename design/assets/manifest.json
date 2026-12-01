@@ -61,40 +61,40 @@
       "sha256": "704f0a5570cde561141b5863d789f0323bad0e8166e3f7038d925290119138b8"
     },
     {
-      "file": "board-symbols/ideas.svg",
-      "name": "board-symbol-ideas",
-      "owner": "Astrid. The Ideas column's light bulb, drawn on a 24-unit canvas from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor. The yellow glow and the bright filament are the client's, drawn over this (DS40).",
-      "sha256": "b45004fdb99fe23ff9283b62d019e99fb15e0cb961be0895f561aaa9d2616f00"
+      "file": "board-state/board-state-ideas.svg",
+      "name": "board-state-ideas",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "b10576de52c4bbda9126fefaaf9785e4e2aabd081f52489272b5b2b63458bf54"
     },
     {
-      "file": "board-symbols/ready.svg",
-      "name": "board-symbol-ready",
-      "owner": "Astrid. The Ready column's light, from astrid-web's components/board-column-symbol.tsx (ADEV-512): a ring in currentColor around a green lamp (success green, #16a34a here; a client may draw its theme's success token instead).",
-      "sha256": "c768bebd98cd92c8e2f9deb1e196b7e3904b412c452ff8cb81604a3d5dc07bad"
+      "file": "board-state/board-state-ready.svg",
+      "name": "board-state-ready",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "f53b2f14366cef683799c548652da4d51547628b5703ee482fcbe4e86d1978bb"
     },
     {
-      "file": "board-symbols/doing.svg",
-      "name": "board-symbol-doing",
-      "owner": "Astrid. The Doing column's gear, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor, turned once every 8 seconds by the client (DS40).",
-      "sha256": "fdf0896a055e9d04a34c31ba48e7946b46d480e886e477431abc59ac7b7842e6"
+      "file": "board-state/board-state-doing.svg",
+      "name": "board-state-doing",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "30e780f5fd2a52f99cd8693df5ee334bdbbd5f2038c9dbbd219787c8fe8e6e06"
     },
     {
-      "file": "board-symbols/waiting.svg",
-      "name": "board-symbol-waiting",
-      "owner": "Astrid. The Waiting column's hourglass, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor; the falling sand is the client's, drawn over this (DS40).",
-      "sha256": "205f3628cec1df587f0bab494ad0430d4efef8997fe738fa9bb6db1bab79d9f6"
+      "file": "board-state/board-state-waiting.svg",
+      "name": "board-state-waiting",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "5795ab1a4a9fa9475781f2cb94594098f3c053c7bf3dd8fb8a7479633d668dad"
     },
     {
-      "file": "board-symbols/results.svg",
-      "name": "board-symbol-results",
-      "owner": "Astrid. The Pending results column's A|B, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor.",
-      "sha256": "5bf49b145224485bacb028d170816ef417e6fe648c23c1270ba2b0af65fca750"
+      "file": "board-state/board-state-results.svg",
+      "name": "board-state-results",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "ed76b77d19b2af88e98d8d627a641c684632f75f8344cd7e07f9235c31754cb9"
     },
     {
-      "file": "board-symbols/done.svg",
-      "name": "board-symbol-done",
-      "owner": "Astrid. The Done column's check mark, from astrid-web's components/board-column-symbol.tsx (ADEV-512): line art in currentColor.",
-      "sha256": "15f899b3827303bbc2ca62e8777c40cdb1fcd240f14490c4e0e6dead93e2c21c"
+      "file": "board-state/board-state-done.svg",
+      "name": "board-state-done",
+      "owner": "Astrid. The board column header symbols, drawn for astrid-ios (ADEV-483, ADEV-511) on a 24-unit canvas: line art stroked in currentColor (the theme's muted ink). The colour and movement are drawn over the art by each client, not in it (DS40): Ready's bottom light filled in `success` with a glow, a `warning` glow behind Ideas' bulb and a lit filament inside it, Waiting's sand falling in the ink, Doing's gear turning.",
+      "sha256": "b1c431dc7c4c4e4921816d1f131f063cd0693fd1b69216bff7ed1422ad9922a6"
     }
   ],
   "version": 1

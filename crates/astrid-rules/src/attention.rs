@@ -1,0 +1,162 @@
+//! Stuck task escalation, as a board draws it (ADEV-513; astrid-web
+//! `docs/specs/STUCK_TASK_ESCALATION.md`, `lib/task-attention.ts`).
+//!
+//! The server puts a task that keeps failing in front of a person: it moves it to the Inbox,
+//! assigns it to the board's escalation target and records why (`attentionReason`,
+//! `attentionAt`). A client draws that as a line under the card title and floats the card to the
+//! top of the Inbox. Web and iOS each wrote the rule; Android was the third client, so it lives
+//! here, and a client holds none of it. The words and the age are the client's to format, except
+//! [`age_label`], which is cheap enough to keep with the rule.
+
+use jiff::Timestamp;
+
+use crate::model::Task;
+
+/// The reasons this core knows. A reason a newer server adds draws nothing here until the core is
+/// taught it, which is the safe way to be old.
+pub const REASONS: [&str; 2] = ["agent_stalled", "agent_wake_capped"];
+
+/// What a card says about why it is in front of a person.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Attention {
+    pub reason: &'static str,
+    /// When the server set it, or `None` when the row carries no time.
+    pub at: Option<Timestamp>,
+}
+
+/// The attention a card shows, or `None`. Answers only for an open Inbox card (no status, not
+/// completed) with a reason this core knows: the server clears the fields when a task leaves the
+/// Inbox, and this guard means a row some other write moved without clearing them draws nothing.
+pub fn task_attention(task: &Task) -> Option<Attention> {
+    if task.completed || task.status_role.as_deref().is_some() {
+        return None;
+    }
+    let reason = task.attention_reason.as_deref()?;
+    let reason = REASONS.iter().find(|known| **known == reason)?;
+    Some(Attention {
+        reason,
+        at: task.attention_at,
+    })
+}
+
+/// Inbox cards that need the viewer first: attention cards, newest first, ahead of the rest, whose
+/// order is kept. Not a sort of the whole column, so the list's own order still decides
+/// everything else. A card with no time goes after the ones that have one.
+pub fn float_attention_first(cards: Vec<&Task>) -> Vec<&Task> {
+    let (mut flagged, rest): (Vec<&Task>, Vec<&Task>) = cards
+        .into_iter()
+        .partition(|card| task_attention(card).is_some());
+    if flagged.is_empty() {
+        return rest;
+    }
+    // Stable, so two cards set in the same instant keep their order.
+    flagged.sort_by_key(|card| std::cmp::Reverse(card.attention_at));
+    flagged.extend(rest);
+    flagged
+}
+
+/// How long ago, as a card says it: whole days `3d`, else whole hours `5h`, else minutes, at least
+/// `1m`. An instant in the future reads as `1m`.
+pub fn age_label(from: Timestamp, now: Timestamp) -> String {
+    let seconds = (now.as_second() - from.as_second()).max(0);
+    let days = seconds / 86_400;
+    if days >= 1 {
+        return format!("{days}d");
+    }
+    let hours = seconds / 3_600;
+    if hours >= 1 {
+        return format!("{hours}h");
+    }
+    format!("{}m", (seconds / 60).max(1))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn task(value: serde_json::Value) -> Task {
+        let mut base = json!({ "id": "t", "title": "t" });
+        for (key, field) in value.as_object().expect("an object") {
+            base[key] = field.clone();
+        }
+        serde_json::from_value(base).expect("a task")
+    }
+
+    fn stalled(extra: serde_json::Value) -> Task {
+        let mut base = json!({ "attentionReason": "agent_stalled",
+                               "attentionAt": "2026-11-30T12:00:00Z" });
+        for (key, field) in extra.as_object().expect("an object") {
+            base[key] = field.clone();
+        }
+        task(base)
+    }
+
+    fn ids(cards: &[&Task]) -> Vec<String> {
+        cards.iter().map(|card| card.id.clone()).collect()
+    }
+
+    #[test]
+    fn adev513_an_open_inbox_card_with_a_known_reason_has_attention() {
+        let attention = task_attention(&stalled(json!({}))).expect("attention");
+        assert_eq!(attention.reason, "agent_stalled");
+        assert_eq!(attention.at, "2026-11-30T12:00:00Z".parse().ok());
+        let capped = task(json!({ "attentionReason": "agent_wake_capped" }));
+        assert_eq!(task_attention(&capped).expect("attention").at, None);
+    }
+
+    #[test]
+    fn adev513_a_completed_card_has_none() {
+        assert_eq!(task_attention(&stalled(json!({ "completed": true }))), None);
+    }
+
+    #[test]
+    fn adev513_a_card_with_a_status_has_none() {
+        assert_eq!(
+            task_attention(&stalled(json!({ "statusRole": "ready" }))),
+            None
+        );
+    }
+
+    #[test]
+    fn adev513_an_unknown_or_missing_reason_has_none() {
+        assert_eq!(
+            task_attention(&stalled(json!({ "attentionReason": "something_newer" }))),
+            None
+        );
+        assert_eq!(task_attention(&task(json!({}))), None);
+    }
+
+    #[test]
+    fn adev513_attention_cards_float_newest_first_and_the_rest_keep_their_order() {
+        let cards = [
+            task(json!({ "id": "a" })),
+            stalled(json!({ "id": "old", "attentionAt": "2026-11-29T00:00:00Z" })),
+            task(json!({ "id": "b" })),
+            stalled(json!({ "id": "new", "attentionAt": "2026-11-30T00:00:00Z" })),
+            stalled(json!({ "id": "undated", "attentionAt": null })),
+        ];
+        let floated = float_attention_first(cards.iter().collect());
+        assert_eq!(ids(&floated), ["new", "old", "undated", "a", "b"]);
+    }
+
+    #[test]
+    fn adev513_no_attention_leaves_the_order_alone() {
+        let cards = [task(json!({ "id": "b" })), task(json!({ "id": "a" }))];
+        assert_eq!(
+            ids(&float_attention_first(cards.iter().collect())),
+            ["b", "a"]
+        );
+    }
+
+    #[test]
+    fn adev513_age_is_days_then_hours_then_at_least_a_minute() {
+        let at = |seconds: i64| Timestamp::from_second(seconds).expect("an instant");
+        let from = at(1_000_000);
+        assert_eq!(age_label(from, at(1_000_000 + 3 * 86_400 + 5)), "3d");
+        assert_eq!(age_label(from, at(1_000_000 + 5 * 3_600 + 59)), "5h");
+        assert_eq!(age_label(from, at(1_000_000 + 7 * 60)), "7m");
+        assert_eq!(age_label(from, at(1_000_000 + 3)), "1m");
+        assert_eq!(age_label(from, at(1_000_000 - 500)), "1m");
+    }
+}

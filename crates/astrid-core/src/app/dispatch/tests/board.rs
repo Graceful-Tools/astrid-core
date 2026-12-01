@@ -1562,6 +1562,65 @@ async fn a_board_row_is_its_list_under_the_projects_columns_awtd_1676() {
     assert_eq!(missing["ok"], false, "{missing}");
 }
 
+/// An escalated card past the row limit still leads the Inbox, and every row says whether it
+/// carries attention (ADEV-513): on the board, its ids and a multi-list board row alike.
+#[tokio::test]
+async fn adev_513_an_attention_card_past_the_row_limit_leads_the_inbox() {
+    let (app, _) = board_rows_app(StubTransport::new());
+    for n in 0..60 {
+        let task =
+            json!({ "id": format!("c{n:02}"), "title": format!("Card {n}"), "listIds": ["web"] });
+        app.store
+            .upsert_task(&serde_json::from_value(task).expect("a task"))
+            .expect("stores");
+    }
+    let stuck = json!({ "id": "stuck", "title": "Stuck", "listIds": ["web"],
+        "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T12:00:00.000Z" });
+    app.store
+        .upsert_task(&serde_json::from_value(stuck).expect("a task"))
+        .expect("stores");
+
+    for command in [
+        json!({ "kind": "board", "listId": "web" }),
+        json!({ "kind": "projectBoardRow", "projectId": "p1", "listId": "web" }),
+    ] {
+        let drawn = call(&app, command).await;
+        assert_eq!(drawn["ok"], true, "{drawn}");
+        let columns = drawn["value"]["columns"].as_array().expect("columns");
+        let inbox = columns
+            .iter()
+            .find(|column| column["id"] == "__virtual_inbox__")
+            .expect("an inbox");
+        let cards = inbox["cards"].as_array().expect("cards");
+        assert_eq!(cards.len(), 50);
+        assert_eq!(cards[0]["id"], "stuck");
+        assert_eq!(
+            cards[0]["attention"],
+            json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z" })
+        );
+        assert!(cards[1]["attention"].is_null(), "present, and null");
+        assert!(cards[1]
+            .as_object()
+            .expect("a row")
+            .contains_key("attention"));
+    }
+
+    for command in [
+        json!({ "kind": "board", "listId": "web", "idsOnly": true }),
+        json!({ "kind": "projectBoardRow", "projectId": "p1", "listId": "web", "idsOnly": true }),
+    ] {
+        let drawn = call(&app, command).await;
+        let inbox = drawn["value"]["columns"]
+            .as_array()
+            .expect("columns")
+            .iter()
+            .find(|column| column["id"] == "__virtual_inbox__")
+            .expect("an inbox")
+            .clone();
+        assert_eq!(inbox["ids"][0], "stuck");
+    }
+}
+
 /// A list's board is THAT list's cards under its project's columns, not every list's in the
 /// project (ADEV-3, Jon: "The Astrid-dev project has all the tasks in each list in
 /// iOS. It should not."). With one list per project the two were the same, so nothing showed it;

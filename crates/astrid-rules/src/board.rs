@@ -95,7 +95,7 @@ pub fn empty_message_key(id: &str, kind: ColumnKind) -> &'static str {
 /// The state symbol that leads a column's header (ADEV-512; web's `boardColumnSymbol`, iOS's
 /// `BoardColumnSymbol.forColumn`, register row DS41).
 ///
-/// The wire name is the asset's name: `design/assets/board-symbols/<name>.svg`.
+/// The wire name is the asset's name: `design/assets/board-state/board-state-<name>.svg`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum BoardColumnSymbol {

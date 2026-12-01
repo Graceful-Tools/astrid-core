@@ -86,6 +86,12 @@ pub fn rows(rows: &[TaskRow]) -> Vec<serde_json::Value> {
                 "isCanceled": row.is_canceled,
                 "syncMark": row.sync_mark,
                 "remote": row.remote_chip.as_ref().map(|(label, url)| serde_json::json!({ "label": label, "url": url })),
+                // Always present; null when there is nothing to draw (ADEV-513). The client owns
+                // the words and the age.
+                "attention": row.attention.as_ref().map(|attention| serde_json::json!({
+                    "reason": attention.reason,
+                    "at": attention.at.map(crate::model::date::format),
+                })),
             })
         })
         .collect()
