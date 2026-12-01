@@ -225,6 +225,10 @@ pub fn column_cards<'a>(
         // Stable, so the cards the order does not name keep their store order.
         held.sort_by_key(|task| place.get(task.id.as_str()).copied().unwrap_or(usize::MAX));
     }
+    if column.kind == ColumnKind::Inbox {
+        // Cards that need a person come first, before any window cuts the column (ADEV-513).
+        return crate::attention::float_attention_first(held);
+    }
     held
 }
 
@@ -369,6 +373,41 @@ mod tests {
         shown.sort();
         assert_eq!(shown, ["old", "recent"]);
         assert!(windowed(Some("hide")).is_empty());
+    }
+
+    /// ADEV-513: attention cards lead the Inbox, even one the manual order puts last, and the
+    /// other columns are untouched.
+    #[test]
+    fn adev513_the_inbox_floats_attention_cards_first() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "a", "title": "a" })),
+            task(
+                json!({ "id": "b", "title": "b", "attentionReason": "agent_stalled",
+                         "attentionAt": "2026-11-30T12:00:00Z" }),
+            ),
+            task(json!({ "id": "c", "title": "c", "statusRole": "ready",
+                         "attentionReason": "agent_stalled" })),
+        ];
+        let columns = columns_with_rows(None, &lists);
+        let arrange = |id: &str| {
+            let order = vec!["a".to_string(), "b".to_string()];
+            ids(&column_cards(
+                &cards(&tasks, &lists, "p1"),
+                &column(&columns, id),
+                &columns,
+                BoardList {
+                    manual_order: Some(&order),
+                    filter: None,
+                    window: None,
+                    done_since: None,
+                },
+                now(),
+                utc(),
+            ))
+        };
+        assert_eq!(arrange(board::VIRTUAL_INBOX_COLUMN_ID), ["b", "a"]);
+        assert_eq!(arrange("ready"), ["c"]);
     }
 
     /// AITD-461: the manual order arranges a column; a card it does not name comes last.

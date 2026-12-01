@@ -15,6 +15,7 @@
 pub mod agent_connections;
 pub mod agent_name;
 pub mod agent_protocol;
+pub mod attention;
 pub mod board;
 pub mod board_cards;
 pub mod board_rows;

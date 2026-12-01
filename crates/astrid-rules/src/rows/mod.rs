@@ -399,6 +399,8 @@ pub struct TaskRow {
     pub sync_mark: Option<&'static str>,
     /// The GitHub issue it is, `repo#N`, and its page (iOS's remote chip).
     pub remote_chip: Option<(String, Option<String>)>,
+    /// Why the server put this card in front of a person, when it did (ADEV-513).
+    pub attention: Option<crate::attention::Attention>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -606,6 +608,7 @@ impl TaskRow {
                 .remote
                 .as_ref()
                 .and_then(|remote| remote.chip_label().map(|label| (label, remote.url.clone()))),
+            attention: crate::attention::task_attention(task),
         }
     }
 
