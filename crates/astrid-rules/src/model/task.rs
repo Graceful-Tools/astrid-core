@@ -403,6 +403,21 @@ pub struct Task {
         skip_serializing_if = "Option::is_none"
     )]
     pub assigned_at: Option<Timestamp>,
+    /// Why the server put this task in front of a person (stuck task escalation, astrid-web
+    /// `docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped`. The server
+    /// decides and clears it; a client only draws it, and only on an open Inbox card. A string,
+    /// not an enum, so a reason a newer server adds survives the cache. `None` from a server
+    /// older than the field, and for every task nobody escalated.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attention_reason: Option<String>,
+    /// When that reason was set.
+    #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+    #[serde(
+        default,
+        with = "date::optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub attention_at: Option<Timestamp>,
     /// The single source of truth for when the task is due. See [`super::date`] for what this
     /// means when [`Task::is_all_day`] is set.
     #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
@@ -658,6 +673,8 @@ impl Task {
             creator: None,
             assigned_by: None,
             assigned_at: None,
+            attention_reason: None,
+            attention_at: None,
             blocked_by: None,
             blocks: None,
             due_date_time: None,
@@ -814,6 +831,30 @@ mod tests {
         let older: Task = serde_json::from_str(r#"{"id":"t1","title":"x"}"#).expect("decodes");
         let stored = serde_json::to_value(&older).expect("encodes");
         assert!(stored.get("assignedBy").is_none() && stored.get("assignedAt").is_none());
+    }
+
+    /// Stuck task escalation: the reason a task was put in front of a person rides the cache, or
+    /// an Inbox card loses its "why" the moment the app reads it back offline.
+    #[test]
+    fn stuck_task_escalation_attention_survives_the_round_trip_through_the_cache_shape() {
+        let decoded: Task = serde_json::from_str(
+            r#"{"id":"t1","title":"x","assigneeId":"u1",
+                "attentionReason":"agent_stalled","attentionAt":"2026-11-30T12:00:00.015Z"}"#,
+        )
+        .expect("decodes");
+        let stored = serde_json::to_value(&decoded).expect("encodes");
+        assert_eq!(stored["attentionReason"], "agent_stalled");
+        assert_eq!(stored["attentionAt"], "2026-11-30T12:00:00.015Z");
+
+        // A reason this build has never heard of is kept, not dropped.
+        let newer: Task =
+            serde_json::from_str(r#"{"id":"t1","title":"x","attentionReason":"something_newer"}"#)
+                .expect("decodes");
+        assert_eq!(newer.attention_reason.as_deref(), Some("something_newer"));
+
+        let older: Task = serde_json::from_str(r#"{"id":"t1","title":"x"}"#).expect("decodes");
+        let stored = serde_json::to_value(&older).expect("encodes");
+        assert!(stored.get("attentionReason").is_none() && stored.get("attentionAt").is_none());
     }
 
     #[test]

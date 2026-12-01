@@ -2374,6 +2374,21 @@
             "null"
           ]
         },
+        "attentionAt": {
+          "description": "When that reason was set.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attentionReason": {
+          "description": "Why the server put this task in front of a person (stuck task escalation, astrid-web\n`docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped`. The server\ndecides and clears it; a client only draws it, and only on an open Inbox card. A string,\nnot an enum, so a reason a newer server adds survives the cache. `None` from a server\nolder than the field, and for every task nobody escalated.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "blockedBy": {
           "description": "The tasks this one is waiting on, by id, and the tasks waiting on it.\n\n`GET /api/v1/tasks/:id` adds both beside `listIds`, and the wire contract\n(`astrid-web/lib/api-contracts/v1-ios-shapes.ts`, `V1TaskBlockerIds`) makes them\n**optional** so the server and each client ship independently: a deployment older than the\nfeature simply does not send them, which reads here as \"nothing known\", never as \"nothing\".\n\nIds only. The titles a chip draws come from `GET /api/v1/tasks/:id/blockers`, because a\nblocker the reader cannot see has an id and nothing else — and the difference between that\nand a blocker that merely has not synced yet is the one thing the row must not get wrong.\nNeeds no cache migration: the store keeps each model's whole JSON and lifts out only the\ncolumns something queries.",
           "items": {
