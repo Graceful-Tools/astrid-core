@@ -24,6 +24,7 @@ pub const CORE_OWNED: &[&str] = &[
     "results.json",
     "list-default-picks.json",
     "board-rows.json",
+    "task-attention.json",
     "list-project-moves.json",
     "repeat-summary-l10n.json",
     "callout-placement.json",
@@ -1731,6 +1732,150 @@ pub fn callout_placement_fixture() -> Result<String, String> {
     )
 }
 
+/// One task through the `rows` door as a board card: its `attention`, as the shell reads it.
+fn attention_row(task: Value, expect: Value) -> (Value, Value) {
+    let id = task["id"].clone();
+    (
+        json!({ "kind": "rows", "tasks": [task], "surface": "boardCard", "now": NOW }),
+        ok(json!({ "rows": [{ "id": id, "attention": expect }] })),
+    )
+}
+
+/// `boardRow` over `web`, whose Inbox column is what a card's attention floats in.
+fn attention_board(tasks: Value, lists: Value) -> Value {
+    json!({ "kind": "boardRow", "rowListId": "web", "lists": lists, "tasks": tasks, "now": NOW })
+}
+
+/// One answered Inbox column of `boardRow`, with the other default columns empty.
+fn attention_inbox(task_ids: Value) -> Value {
+    ok(json!([
+        cell("waiting", json!([])),
+        cell("__virtual_inbox__", task_ids),
+        cell("ready", json!([])),
+        cell("doing", json!([])),
+        cell("__virtual_done__", json!([])),
+    ]))
+}
+
+/// Stuck task escalation on a native board (ADEV-514): who needs a person, and where that card
+/// sits in the Inbox.
+///
+/// Ported from astrid-web `lib/task-attention.ts` (`taskAttention`, `floatAttentionFirst`) and its
+/// spec, `docs/specs/STUCK_TASK_ESCALATION.md`, once a third client would have copied them: the
+/// rules answer here for Windows, Android and the Apple apps alike. Core-first, because web draws
+/// its own copy in TypeScript and replays this file against it.
+fn task_attention_cases() -> Vec<Case> {
+    let rule = "taskAttention";
+    let at = "2026-11-30T12:00:00.000Z";
+    let mut cases = Vec::new();
+    let mut row = |name: &'static str, task: Value, expect: Value| {
+        let (request, answer) = attention_row(task, expect);
+        cases.push(case(name, rule, request, answer));
+    };
+    row(
+        "attention/an-open-inbox-card-with-a-known-reason",
+        json!({ "id": "t", "attentionReason": "agent_stalled", "attentionAt": at }),
+        // The core writes whole seconds when there are no milliseconds (`model::date::format`).
+        json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z" }),
+    );
+    row(
+        "attention/the-other-known-reason",
+        json!({ "id": "t", "attentionReason": "agent_wake_capped", "attentionAt": at }),
+        json!({ "reason": "agent_wake_capped", "at": "2026-11-30T12:00:00Z" }),
+    );
+    row(
+        "attention/a-missing-time-is-still-attention",
+        json!({ "id": "t", "attentionReason": "agent_stalled" }),
+        json!({ "reason": "agent_stalled", "at": null }),
+    );
+    row(
+        "attention/a-card-with-a-status-is-not-in-the-inbox",
+        json!({ "id": "t", "statusRole": "ready", "attentionReason": "agent_stalled", "attentionAt": at }),
+        Value::Null,
+    );
+    row(
+        "attention/an-unknown-reason-draws-nothing",
+        json!({ "id": "t", "attentionReason": "something_newer", "attentionAt": at }),
+        Value::Null,
+    );
+    row(
+        "attention/a-task-nobody-escalated-draws-nothing",
+        json!({ "id": "t" }),
+        Value::Null,
+    );
+    // A finished card is not a row of an open list at all, so the rows door answers none; the
+    // rule itself says `None` for it (`attention::tests`), and a Done card never floats.
+    cases.push(case(
+        "attention/a-completed-card-is-no-row-and-draws-nothing",
+        rule,
+        json!({ "kind": "rows", "surface": "boardCard", "now": NOW, "tasks": [
+            { "id": "t", "completed": true, "attentionReason": "agent_stalled", "attentionAt": at }
+        ] }),
+        ok(json!({ "rows": [] })),
+    ));
+
+    let lists = json!([{ "id": "web", "name": "Web", "projectId": "p1" }]);
+    let in_web = |task: Value| {
+        let mut task = task;
+        task["listIds"] = json!(["web"]);
+        task
+    };
+    cases.push(case(
+        "float/attention-first-newest-first-a-missing-time-last-ties-keep-their-order",
+        rule,
+        attention_board(
+            json!([
+                in_web(json!({ "id": "plain1" })),
+                in_web(json!({ "id": "old", "attentionReason": "agent_stalled", "attentionAt": "2026-11-29T09:00:00.000Z" })),
+                in_web(json!({ "id": "plain2" })),
+                in_web(json!({ "id": "new", "attentionReason": "agent_wake_capped", "attentionAt": "2026-11-30T09:00:00.000Z" })),
+                in_web(json!({ "id": "untimed", "attentionReason": "agent_stalled" })),
+                in_web(json!({ "id": "tie", "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00.000Z" })),
+            ]),
+            lists.clone(),
+        ),
+        attention_inbox(json!(["new", "tie", "old", "untimed", "plain1", "plain2"])),
+    ));
+    cases.push(case(
+        "float/the-rest-keep-the-lists-manual-order",
+        rule,
+        attention_board(
+            json!([
+                in_web(json!({ "id": "plain1" })),
+                in_web(json!({ "id": "esc", "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00.000Z" })),
+                in_web(json!({ "id": "plain2" })),
+            ]),
+            json!([{ "id": "web", "name": "Web", "projectId": "p1", "manualSortOrder": ["plain2", "plain1"] }]),
+        ),
+        attention_inbox(json!(["esc", "plain2", "plain1"])),
+    ));
+    cases.push(case(
+        "float/a-card-that-does-not-qualify-is-not-floated",
+        rule,
+        attention_board(
+            json!([
+                in_web(json!({ "id": "plain" })),
+                in_web(json!({ "id": "unknown", "attentionReason": "something_newer", "attentionAt": "2026-11-30T09:00:00.000Z" })),
+                in_web(json!({ "id": "esc", "attentionReason": "agent_stalled", "attentionAt": "2026-11-29T09:00:00.000Z" })),
+            ]),
+            lists,
+        ),
+        attention_inbox(json!(["esc", "plain", "unknown"])),
+    ));
+    cases
+}
+
+/// The text of `task-attention.json` (ADEV-514).
+pub fn task_attention_fixture() -> Result<String, String> {
+    render(
+        task_attention_cases(),
+        "crates/astrid-rules/src/attention.rs (task_attention, float_attention_first) and board_cards.rs (column_cards)",
+        json!({
+            "canonicalSource": "astrid-web lib/task-attention.ts (taskAttention, floatAttentionFirst) and docs/specs/STUCK_TASK_ESCALATION.md. Generated here, core-first, so the rule is one the native clients ask rather than copy (ADEV-514). The expectations are the web functions' own cases.",
+        }),
+    )
+}
+
 /// The text of `board-rows.json` (AWTD-1676).
 pub fn board_rows_fixture() -> Result<String, String> {
     render(
@@ -3380,6 +3525,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("list-default-picks.json", list_default_picks_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
+        ("task-attention.json", task_attention_fixture()?),
         ("list-project-moves.json", list_project_moves_fixture()?),
         ("sidebar-projects.json", sidebar_projects_fixture()?),
         ("orchestration.json", orchestration_fixture()?),
