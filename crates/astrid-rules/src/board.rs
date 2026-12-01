@@ -811,6 +811,39 @@ pub fn remove_custom_state(
     })
 }
 
+/// The reasons the server puts a task in front of a person (stuck task escalation, astrid-web
+/// `docs/specs/STUCK_TASK_ESCALATION.md`, `lib/task-attention.ts`). A reason a newer server adds is
+/// not in this list, so an older client draws nothing for it.
+pub const TASK_ATTENTION_REASONS: &[&str] = &["agent_stalled", "agent_wake_capped"];
+
+/// Why a card needs a person, and since when.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TaskAttention {
+    /// One of [`TASK_ATTENTION_REASONS`].
+    pub reason: String,
+    /// When the server set it; `None` when the row carries no time.
+    pub at: Option<jiff::Timestamp>,
+}
+
+/// The attention a card shows, or `None` (`taskAttention`, ADEV-514).
+///
+/// Answers only for an open Inbox card (not completed, no status) with a reason it knows. The
+/// server clears the fields when a task leaves the Inbox, and this guard means a row some other
+/// write path moved without clearing them still draws nothing. The stored field survives the
+/// cache whatever this answers.
+pub fn task_attention(task: &Task) -> Option<TaskAttention> {
+    if task.completed || task.status_role.is_some() {
+        return None;
+    }
+    let reason = task.attention_reason.as_deref()?;
+    TASK_ATTENTION_REASONS
+        .contains(&reason)
+        .then(|| TaskAttention {
+            reason: reason.to_string(),
+            at: task.attention_at,
+        })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1077,6 +1110,51 @@ mod tests {
                 .map(|task| task.id.as_str())
                 .collect::<Vec<_>>(),
             vec!["on-board"]
+        );
+    }
+
+    fn flagged(value: serde_json::Value) -> Task {
+        serde_json::from_value(value).expect("a task")
+    }
+
+    /// ADEV-514 (web `lib/task-attention.ts`, `taskAttention`): only an open Inbox card with a
+    /// reason the core knows answers; the time is optional.
+    #[test]
+    fn adev_514_attention_answers_only_for_an_open_inbox_card_with_a_known_reason() {
+        let at = "2026-11-30T12:00:00Z";
+        let stalled =
+            flagged(json!({ "id": "a", "attentionReason": "agent_stalled", "attentionAt": at }));
+        let answer = task_attention(&stalled).expect("an open Inbox card with a reason");
+        assert_eq!(answer.reason, "agent_stalled");
+        assert_eq!(answer.at, Some(at.parse().unwrap()));
+
+        let capped = flagged(json!({ "id": "b", "attentionReason": "agent_wake_capped" }));
+        assert_eq!(
+            task_attention(&capped),
+            Some(TaskAttention {
+                reason: "agent_wake_capped".into(),
+                at: None
+            }),
+            "a missing time is still attention"
+        );
+
+        let done =
+            flagged(json!({ "id": "c", "completed": true, "attentionReason": "agent_stalled" }));
+        assert_eq!(task_attention(&done), None, "a finished card");
+        let moved = flagged(
+            json!({ "id": "d", "statusRole": "ready", "attentionReason": "agent_stalled" }),
+        );
+        assert_eq!(
+            task_attention(&moved),
+            None,
+            "a card with a status is not in the Inbox"
+        );
+        let newer = flagged(json!({ "id": "e", "attentionReason": "something_newer" }));
+        assert_eq!(task_attention(&newer), None, "an unknown reason");
+        assert_eq!(
+            task_attention(&flagged(json!({ "id": "f" }))),
+            None,
+            "no reason"
         );
     }
 }

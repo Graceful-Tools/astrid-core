@@ -225,7 +225,30 @@ pub fn column_cards<'a>(
         // Stable, so the cards the order does not name keep their store order.
         held.sort_by_key(|task| place.get(task.id.as_str()).copied().unwrap_or(usize::MAX));
     }
+    if column.kind == ColumnKind::Inbox {
+        float_attention_first(&mut held);
+    }
     held
+}
+
+/// Inbox cards that need the viewer first: the ones with attention, newest `attentionAt` first, a
+/// missing time last among them, ahead of the rest, whose order is kept (`floatAttentionFirst`,
+/// ADEV-514). Not a sort of the whole column, so the manual order still decides everything else.
+/// Stable, so a tie keeps the order the card already had.
+fn float_attention_first(held: &mut Vec<&Task>) {
+    if !held
+        .iter()
+        .any(|card| board::task_attention(card).is_some())
+    {
+        return;
+    }
+    let (mut flagged, rest): (Vec<&Task>, Vec<&Task>) = held
+        .iter()
+        .copied()
+        .partition(|card| board::task_attention(card).is_some());
+    flagged.sort_by_key(|card| std::cmp::Reverse(card.attention_at));
+    flagged.extend(rest);
+    *held = flagged;
 }
 
 /// What a drop writes (`resolveBoardReorder`): the move itself, and the board list's new manual
@@ -260,7 +283,20 @@ pub fn reorder(
         .copied()
         .filter(|card| card.id != task.id)
         .collect();
-    let in_target = column_cards(&others, target, columns, list, now, offset);
+    let shown = column_cards(&others, target, columns, list, now, offset);
+    // The cards floated to the top of the Inbox are not where the manual order has them, so a drop
+    // is placed among the rest: the float is never written into the order as if a person had
+    // arranged it (ADEV-514). A drop onto a floated slot lands above the first of the rest.
+    let floated = if target.kind == ColumnKind::Inbox {
+        shown
+            .iter()
+            .take_while(|card| board::task_attention(card).is_some())
+            .count()
+    } else {
+        0
+    };
+    let in_target = &shown[floated..];
+    let index = index.saturating_sub(floated);
 
     let mut order: Vec<String> = list
         .manual_order
@@ -441,6 +477,142 @@ mod tests {
             utc(),
         );
         assert_eq!(ids(&drawn), ["newest", "legacy", "oldest"]);
+    }
+
+    fn escalated_inbox() -> Vec<Task> {
+        vec![
+            task(json!({ "id": "plain1", "title": "plain1" })),
+            task(
+                json!({ "id": "old", "title": "old", "attentionReason": "agent_stalled",
+                         "attentionAt": "2026-11-29T09:00:00Z" }),
+            ),
+            task(json!({ "id": "plain2", "title": "plain2" })),
+            task(
+                json!({ "id": "new", "title": "new", "attentionReason": "agent_wake_capped",
+                         "attentionAt": "2026-11-30T09:00:00Z" }),
+            ),
+            task(
+                json!({ "id": "untimed", "title": "untimed", "attentionReason": "agent_stalled" }),
+            ),
+            task(
+                json!({ "id": "tie", "title": "tie", "attentionReason": "agent_stalled",
+                         "attentionAt": "2026-11-30T09:00:00Z" }),
+            ),
+            // Not attention: an unknown reason, and a card with a status.
+            task(
+                json!({ "id": "unknown", "title": "unknown", "attentionReason": "something_newer" }),
+            ),
+            task(
+                json!({ "id": "moved", "title": "moved", "statusRole": "ready",
+                         "attentionReason": "agent_stalled" }),
+            ),
+        ]
+    }
+
+    /// ADEV-514 (web `floatAttentionFirst`): escalated Inbox cards come first, newest first, a
+    /// missing time last among them and a tie in the order it had; the rest keep the manual order.
+    #[test]
+    fn adev_514_the_inbox_floats_attention_cards_first() {
+        let lists = vec![domain()];
+        let tasks = escalated_inbox();
+        let columns = columns_with_rows(None, &lists);
+        let inbox = column(&columns, board::VIRTUAL_INBOX_COLUMN_ID);
+        let order = vec!["plain2".to_string(), "plain1".to_string()];
+        let drawn = |manual_order: Option<&[String]>| {
+            ids(&column_cards(
+                &cards(&tasks, &lists, "p1"),
+                &inbox,
+                &columns,
+                BoardList {
+                    manual_order,
+                    filter: None,
+                    window: None,
+                    done_since: None,
+                },
+                now(),
+                utc(),
+            ))
+        };
+        let floated = drawn(Some(&order));
+        assert_eq!(
+            floated,
+            ["new", "tie", "old", "untimed", "plain2", "plain1", "unknown"]
+        );
+        // The ready card is in Ready, not here; and with no manual order the rest keep store order.
+        assert!(!drawn(None).contains(&"moved".to_string()));
+        assert_eq!(&drawn(None)[..4], ["new", "tie", "old", "untimed"]);
+    }
+
+    /// ADEV-514: only the Inbox floats; the same cards in another column keep their order.
+    #[test]
+    fn adev_514_other_columns_do_not_float() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "a", "title": "a", "statusRole": "ready" })),
+            task(json!({ "id": "b", "title": "b", "statusRole": "ready",
+                         "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00Z" })),
+        ];
+        let columns = columns_with_rows(None, &lists);
+        let ready = column(&columns, "ready");
+        let drawn = column_cards(
+            &cards(&tasks, &lists, "p1"),
+            &ready,
+            &columns,
+            BoardList::of(None),
+            now(),
+            utc(),
+        );
+        assert_eq!(ids(&drawn), ["a", "b"]);
+    }
+
+    /// ADEV-514: a drop into the Inbox writes the card's place among the cards the manual order
+    /// arranges, never relative to a floated card — the float is not a person's arrangement.
+    #[test]
+    fn adev_514_a_drop_into_the_inbox_does_not_write_the_float_into_the_manual_order() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "p", "title": "p" })),
+            task(json!({ "id": "q", "title": "q" })),
+            task(
+                json!({ "id": "esc", "title": "esc", "attentionReason": "agent_stalled",
+                         "attentionAt": "2026-11-30T09:00:00Z" }),
+            ),
+            task(json!({ "id": "x", "title": "x", "statusRole": "doing" })),
+        ];
+        let columns = columns_with_rows(None, &lists);
+        let inbox = column(&columns, board::VIRTUAL_INBOX_COLUMN_ID);
+        let all = cards(&tasks, &lists, "p1");
+        let order: Vec<String> = ["p", "q", "esc", "x"]
+            .iter()
+            .map(|id| id.to_string())
+            .collect();
+        let board_list = BoardList {
+            manual_order: Some(&order),
+            filter: None,
+            window: None,
+            done_since: None,
+        };
+        let drop = |index: usize| {
+            let dragged = tasks.iter().find(|task| task.id == "x").expect("a task");
+            reorder(
+                dragged,
+                &inbox,
+                index,
+                &columns,
+                &all,
+                &lists,
+                board_list,
+                now(),
+                utc(),
+            )
+            .manual_order
+        };
+        // Shown: esc, p, q. Slot 0 is the floated card's; the drop lands above the first of the rest.
+        assert_eq!(drop(0), ["x", "p", "q", "esc"]);
+        // Slot 1 is above p, slot 2 above q, the end below the last card of the order's own.
+        assert_eq!(drop(1), ["x", "p", "q", "esc"]);
+        assert_eq!(drop(2), ["p", "x", "q", "esc"]);
+        assert_eq!(drop(3), ["p", "q", "x", "esc"]);
     }
 
     /// AITD-461: subtasks draw inside their parent, never as cards.

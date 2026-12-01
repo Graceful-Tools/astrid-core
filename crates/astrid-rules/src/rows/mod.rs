@@ -399,6 +399,9 @@ pub struct TaskRow {
     pub sync_mark: Option<&'static str>,
     /// The GitHub issue it is, `repo#N`, and its page (iOS's remote chip).
     pub remote_chip: Option<(String, Option<String>)>,
+    /// Why the server put this card in front of a person, when it did
+    /// ([`crate::board::task_attention`], ADEV-514). Only an open Inbox card answers.
+    pub attention: Option<crate::board::TaskAttention>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -606,6 +609,7 @@ impl TaskRow {
                 .remote
                 .as_ref()
                 .and_then(|remote| remote.chip_label().map(|label| (label, remote.url.clone()))),
+            attention: crate::board::task_attention(task),
         }
     }
 
@@ -708,6 +712,44 @@ mod tests {
         assert_eq!(
             row.remote_chip.as_ref().map(|chip| chip.0.as_str()),
             Some("o/r#7")
+        );
+    }
+
+    /// ADEV-514: a row carries the attention the board draws, only for an open Inbox card, and it
+    /// reaches the wire as `{ reason, at }`.
+    #[test]
+    fn adev_514_a_row_carries_attention() {
+        let lists = Vec::new();
+        let users = Vec::new();
+        let depths = HashMap::new();
+        let counts = HashMap::new();
+        let build = |value: serde_json::Value| {
+            let task: Task = serde_json::from_value(value).expect("decodes");
+            let row = TaskRow::build(&task, &context(&lists, &users, &depths, &counts));
+            let wire = super::json::rows(std::slice::from_ref(&row))[0]["attention"].clone();
+            (row, wire)
+        };
+        let (row, wire) = build(serde_json::json!({
+            "id": "t1", "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T12:00:00Z"
+        }));
+        assert_eq!(
+            row.attention.as_ref().map(|a| a.reason.as_str()),
+            Some("agent_stalled")
+        );
+        assert_eq!(
+            wire,
+            serde_json::json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z" })
+        );
+        let (row, wire) = build(serde_json::json!({
+            "id": "t2", "statusRole": "ready", "attentionReason": "agent_stalled"
+        }));
+        assert_eq!(row.attention, None);
+        assert_eq!(wire, serde_json::Value::Null);
+        let (_, wire) =
+            build(serde_json::json!({ "id": "t3", "attentionReason": "agent_wake_capped" }));
+        assert_eq!(
+            wire,
+            serde_json::json!({ "reason": "agent_wake_capped", "at": null })
         );
     }
 

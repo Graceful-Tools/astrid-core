@@ -1971,3 +1971,23 @@ This is step B of astrid-web's `docs/architecture/CORE_RULES_FALLBACK_RETIREMENT
 - **The grammar is unchanged.** Every query in the fixture parses as it did when web generated it;
   only the generator moved. A change to the grammar is made in `parse::search`, regenerated here,
   and copied by web.
+
+## Stuck-task attention is decided here for native boards (ADEV-514, 2026-12-01)
+
+Canonical for native clients: `astrid_rules::board::task_attention`, the Inbox float in
+`board_cards::column_cards`, and `TaskRow.attention`. Web's `lib/task-attention.ts` is the
+behaviour they were ported from (spec: astrid-web `docs/specs/STUCK_TASK_ESCALATION.md`); the
+fixture `contracts/fixtures/task-attention.json` is generated **here** (core-owned) and records the
+expectations of web's `taskAttention` and `floatAttentionFirst`.
+
+- A card has attention only when it is open, in the Inbox (no `statusRole`) and its
+  `attentionReason` is one the core knows (`agent_stalled`, `agent_wake_capped`). An unknown reason
+  answers none and the stored field survives the cache.
+- The Inbox column draws attention cards first, newest `attentionAt` first, a missing time last
+  among them, ties in the order they had. Every other card keeps the manual order after them.
+  Other columns never float.
+- A drop into the Inbox (`board_cards::reorder`) is placed among the cards the manual order
+  arranges; the float is never written into it.
+- The reason lines and the "Needs you" prefix are the shells' words (web `tasks.board.attention*`,
+  iOS `board.card.attention_*`); no core function returns them, so they are not in `strings/`.
+  `{age}` follows web's `ageLabel` of `attention.at`.
