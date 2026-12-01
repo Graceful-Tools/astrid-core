@@ -250,7 +250,9 @@ mod tests {
 
     /// `at` as the reader's `format` ("2026-09-14 17:00") reads it in `zone`.
     fn reading(at: Timestamp, zone: &TimeZone, format: &str) -> String {
-        at.to_zoned(zone.clone()).strftime(format).to_string()
+        at.to_zoned_datetime(zone.clone())
+            .strftime(format)
+            .to_string()
     }
 
     /// AATD-25. A time picker hands back an hour AND a minute; both are kept.
