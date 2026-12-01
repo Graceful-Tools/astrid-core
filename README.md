@@ -125,7 +125,7 @@ nothing.
 ## The web binding's size is a budget
 
 The browser has to **load** `astrid-rules-wasm`, so its compressed size is a product requirement.
-CI's `wasm` job holds it to **212,000 brotli bytes** (`scripts/wasm-size.mjs`), measured on the
+CI's `wasm` job holds it to **214,000 brotli bytes** (`scripts/wasm-size.mjs`), measured on the
 pre-`wasm-bindgen` `wasm`-profile artifact, which is what that job already builds. **The budget
 ratchets down after each saving.** Raising it is allowed; doing either without saying what it
 bought is not.
@@ -134,6 +134,7 @@ Measured on that artifact (task `4d05306d`):
 
 | | raw | gzip | brotli | |
 |---|---:|---:|---:|---|
+| **Board column symbol** | 1,037,112 | 277,709 | **212,001** | ADEV-512 (core#173): `boardColumnSymbol` in the browser build, so web's board headers ask the core which state symbol leads a column instead of keeping their own table. Main (with ADEV-513/514's attention rules) sat a few hundred bytes under 212,000, and this rule took it 1 byte over. Shrinking it was tried and made it bigger: a `name()` match in place of the `Serialize` derive came to 212,089, and a `Box<str>` id to 212,350. Budget **212,000 → 214,000** (1,999 spare), so the next door rule doesn't turn every core PR red. Needs Jon's merge, since the budget lives in `.github/workflows/ci.yml` |
 | **Agents & Connections rules** | 1,018,073 | 273,803 | **209,260** | ADEV-441 (core#156): the six Agents & Connections rules web's settings page asks client-side (section, row status, not-connected, rows, identity, catalog). Main measured 191,959 on the same machine, so **+17,301** brotli. Most of it is serde: each rule is a `Rule` variant deserialized through the tagged enum, and the row-status and not-connected inputs carry nested connection lists and dates. The catalog ships as one JSON template rather than `json!` builders, which saved 1,531 of it (210,791 → 209,260). Budget **200,000 → 212,000** (2,740 spare). Needs Jon's merge, since the budget lives in `.github/workflows/ci.yml` |
 | **after jiff** | 877,399 | | **187,191** | `chrono` and `chrono-tz` replaced by `jiff` (ADEV-80, both unmaintained: RUSTSEC-2026-0543 / -0555): **+23,111** brotli (+113,605 raw) over the build before it, measured on the same machine with a brotli-11 of the pre-`wasm-bindgen` artifact. The browser build carries no zone table (`rules-repeating` is off), so there was nothing to save on the table: the growth is jiff's own code, and ~87 KB of the raw bytes of it are `jiff`/`jiff_core` — mostly the `Debug`/`Display` of its error types, which any `jiff` call that can `expect` keeps. Wire text is written by this crate (`model::date`), not by `jiff`'s `strftime`, `FromStr` or `serde` (the feature is off), which is worth ~17 KB brotli by itself (204,694 → 187,166 while it was being written). Budget unchanged at 290,000 when it landed |
 | **budget ratchet** | 876,479 | 242,001 | **187,040** | Measured on core `main` `8e03eb6` (task `4d05306d`, 2026-11-17). Budget **290,000 → 200,000**: 12,960 spare, enough that one new door rule doesn't turn every core PR red (see *budget +20 KB* below). Jon accepted this size as the browser build's target on 2026-11-17 (below) |

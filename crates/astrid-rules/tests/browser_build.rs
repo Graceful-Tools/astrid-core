@@ -219,6 +219,7 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
     let mut expected = vec![
         "board",
         "boardMove",
+        "boardColumnSymbol",
         "boardPresets",
         "boardRow",
         "boardRows",

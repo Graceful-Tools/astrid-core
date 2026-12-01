@@ -28,6 +28,7 @@ pub const CORE_OWNED: &[&str] = &[
     "list-project-moves.json",
     "repeat-summary-l10n.json",
     "callout-placement.json",
+    "board-column-symbol.json",
     "sidebar-projects.json",
     "orchestration.json",
     "tradeoff.json",
@@ -1728,6 +1729,41 @@ pub fn callout_placement_fixture() -> Result<String, String> {
             "coordinates": "Logical pixels in the window's space, y increasing downward. The caller has already divided by its scale factor.",
             "gutter": astrid_rules::rows::callout::GUTTER,
             "arrowMargin": astrid_rules::rows::callout::ARROW_MARGIN,
+        }),
+    )
+}
+
+/// Which symbol leads a column's header, by column kind and id (ADEV-512, register row DS41).
+fn board_column_symbol_cases() -> Vec<Case> {
+    let ask =
+        |id: &str, kind: &str| json!({ "kind": "boardColumnSymbol", "id": id, "columnKind": kind });
+    let named = |name, id: &str, kind: &str, symbol: Value| {
+        case(name, "boardColumnSymbol", ask(id, kind), ok(symbol))
+    };
+    vec![
+        named(
+            "inbox/by-kind",
+            "__virtual_inbox__",
+            "inbox",
+            json!("ideas"),
+        ),
+        named("done/by-kind", "__virtual_done__", "done", json!("done")),
+        named("ready/by-id", "ready", "status", json!("ready")),
+        named("doing/by-id", "doing", "status", json!("doing")),
+        named("waiting/by-id", "waiting", "status", json!("waiting")),
+        named("results/by-id", "results", "status", json!("results")),
+        named("custom/has-none", "review", "status", Value::Null),
+        named("done/kind-beats-id", "ready", "done", json!("done")),
+    ]
+}
+
+/// The text of `board-column-symbol.json` (ADEV-512).
+pub fn board_column_symbol_fixture() -> Result<String, String> {
+    render(
+        board_column_symbol_cases(),
+        "crates/astrid-rules/src/board.rs (board_column_symbol)",
+        json!({
+            "canonicalSource": "astrid-core. Core-first since ADEV-512: web's lib/board-column-symbol.ts and iOS's BoardColumnSymbol.forColumn each kept this table; both now read the rule. The symbol's wire name is its asset: design/assets/board-state/board-state-<name>.svg. A custom column answers null.",
         }),
     )
 }
@@ -3524,6 +3560,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("results.json", results_fixture()?),
         ("list-default-picks.json", list_default_picks_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
+        ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
         ("task-attention.json", task_attention_fixture()?),
         ("list-project-moves.json", list_project_moves_fixture()?),
