@@ -2391,7 +2391,7 @@
           ]
         },
         "attentionReason": {
-          "description": "Why the server put this task in front of a person (stuck task escalation, astrid-web\n`docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped`. The server\ndecides and clears it; a client only draws it, and only on an open Inbox card. A string,\nnot an enum, so a reason a newer server adds survives the cache. `None` from a server\nolder than the field, and for every task nobody escalated.",
+          "description": "Why the server put this task in front of a person (stuck task escalation, astrid-web\n`docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped` |\n`agent_question` (an agent's hand-back, ADEV-516). The server decides and clears it; a client only draws it, and only on an open Inbox card. A string,\nnot an enum, so a reason a newer server adds survives the cache. `None` from a server\nolder than the field, and for every task nobody escalated.",
           "type": [
             "string",
             "null"

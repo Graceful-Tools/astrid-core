@@ -12,9 +12,10 @@ use jiff::Timestamp;
 
 use crate::model::Task;
 
-/// The reasons this core knows. A reason a newer server adds draws nothing here until the core is
-/// taught it, which is the safe way to be old.
-pub const REASONS: [&str; 2] = ["agent_stalled", "agent_wake_capped"];
+/// The reasons this core knows, as web's `TASK_ATTENTION_REASONS` lists them. `agent_question` is
+/// an agent's hand-back to a person (ADEV-505 on web, ADEV-516 here). A reason a newer server adds
+/// draws nothing here until the core is taught it, which is the safe way to be old.
+pub const REASONS: [&str; 3] = ["agent_stalled", "agent_wake_capped", "agent_question"];
 
 /// What a card says about why it is in front of a person.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -103,6 +104,21 @@ mod tests {
         assert_eq!(attention.at, "2026-11-30T12:00:00Z".parse().ok());
         let capped = task(json!({ "attentionReason": "agent_wake_capped" }));
         assert_eq!(task_attention(&capped).expect("attention").at, None);
+    }
+
+    #[test]
+    fn adev516_an_agents_question_is_attention_and_floats() {
+        let question = task(json!({ "id": "q", "attentionReason": "agent_question",
+                                    "attentionAt": "2026-12-01T19:22:37Z" }));
+        assert_eq!(
+            task_attention(&question).expect("attention").reason,
+            "agent_question"
+        );
+        let plain = task(json!({ "id": "a" }));
+        assert_eq!(
+            ids(&float_attention_first(vec![&plain, &question])),
+            ["q", "a"]
+        );
     }
 
     #[test]
