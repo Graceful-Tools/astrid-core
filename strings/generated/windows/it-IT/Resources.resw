@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>Tempo mediano di completamento</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>Mostra come bacheca</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>Colore</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>Crea un progetto</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>Elimina elenco</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>Immagine</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>Modello</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>Progetto</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>Chiave del progetto</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>Criteri degli agenti</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>Agente IA</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>Aspetto</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>Colonne della bacheca</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>Righe della bacheca</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>Servizi collegati</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>Zona pericolosa</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>Impostazioni predefinite delle attività</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>Sincronizzazione esterna</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>Obiettivi e limiti</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>Come vengono valutate le idee</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>ID elenco</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>Nome e descrizione</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>Progetto</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>Completate di recente</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>Amministrazione</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>Filtri</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>Statistiche</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>Membri</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>Progetto e agenti</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>Elenchi</value>
   </data>

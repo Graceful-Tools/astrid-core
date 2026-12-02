@@ -843,6 +843,49 @@
       ],
       "type": "object"
     },
+    "GoalSignals": {
+      "description": "`goalSignals` from `/api/v1/capabilities`. Anything missing or malformed offers nothing.",
+      "properties": {
+        "customEndpoints": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "estimators": {
+          "default": null,
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "experimentSources": {
+          "default": null,
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "metricSources": {
+          "default": null,
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "GuardrailImpact": {
       "description": "An estimate's effect on one guardrail.",
       "properties": {
@@ -1210,6 +1253,27 @@
         "id"
       ],
       "type": "object"
+    },
+    "ListKind": {
+      "description": "What kind of list the settings are for.",
+      "oneOf": [
+        {
+          "enum": [
+            "regular"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "savedFilter",
+          "description": "A virtual list, a saved filter: a query, not a place.",
+          "type": "string"
+        },
+        {
+          "const": "status",
+          "description": "A board column's own list.",
+          "type": "string"
+        }
+      ]
     },
     "ListMember": {
       "description": "Someone's membership of a list. Presence IS membership; the role only refines what it allows.",
@@ -2237,6 +2301,22 @@
       },
       "required": [
         "id"
+      ],
+      "type": "object"
+    },
+    "SourceService": {
+      "description": "A service a source may be connected to, as `/api/v1/capabilities` lists it.",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name"
       ],
       "type": "object"
     },
@@ -4706,6 +4786,72 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In `rules-shell` for now: adding it to\nthe browser build costs about 2.5 KB brotli over the wasm budget, and raising that is Jon's\ncall (`.github/workflows/ci.yml`).",
+      "properties": {
+        "canEditSettings": {
+          "default": false,
+          "type": "boolean"
+        },
+        "filtersAsTab": {
+          "default": false,
+          "type": "boolean"
+        },
+        "hasBoard": {
+          "default": false,
+          "type": "boolean"
+        },
+        "inProject": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "listSettings",
+          "type": "string"
+        },
+        "listKind": {
+          "$ref": "#/$defs/ListKind",
+          "default": "regular"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Which services a project may connect, by kind of source, from `/api/v1/capabilities`'\n`goalSignals` — [`crate::rows::list_settings::source_offering`] (ADEV-475, ADEV-528).",
+      "properties": {
+        "kind": {
+          "const": "projectSourceOffering",
+          "type": "string"
+        },
+        "signals": {
+          "$ref": "#/$defs/GoalSignals"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What connecting `serviceKey` asks for — [`crate::rows::list_settings::connect_fields`].",
+      "properties": {
+        "kind": {
+          "const": "projectSourceConnectFields",
+          "type": "string"
+        },
+        "serviceKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "serviceKey"
       ],
       "type": "object"
     },

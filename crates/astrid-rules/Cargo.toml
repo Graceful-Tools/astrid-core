@@ -42,7 +42,8 @@ rules-decisions = []
 # `listProjectMoves`, `sidebar`, `listDefaultPicks`, `nesting`, `mentionTrigger`, `mentionInsert`,
 # `copyOnly`, `commentVisibility`, `capabilities`, `paletteRank`, `shortcut`, `quickAddDefaults`,
 # `reminderTriage`, `pluralCategory`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
-# `listChips`, `dayOffset`. Web has its own component for each.
+# `listChips`, `dayOffset`, `listSettings`, `projectSourceOffering`, `projectSourceConnectFields`.
+# Web has its own component for each (the list-settings three wait on a wasm budget raise, ADEV-528).
 rules-shell = []
 # The markdown renderer, and everything that can only be answered by running it: `renderMarkdown`,
 # the chat transcript, and a comment row's `blocks`. ON by default — every shell draws comments —

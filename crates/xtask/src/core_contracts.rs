@@ -37,6 +37,7 @@ pub const CORE_OWNED: &[&str] = &[
     "agents-connections.json",
     "search.json",
     "permissions.json",
+    "list-settings.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -3558,6 +3559,201 @@ pub fn permissions_fixture() -> Result<String, String> {
         .map_err(|error| error.to_string())
 }
 
+/// `listSettings` for an editor on a regular list in a project with a board, on iOS (Filters is a
+/// tab), with `over` replacing any of those.
+fn settings(over: Value) -> Value {
+    let mut request = json!({
+        "kind": "listSettings",
+        "listKind": "regular",
+        "inProject": true,
+        "hasBoard": true,
+        "canEditSettings": true,
+        "filtersAsTab": true,
+    });
+    if let (Value::Object(request), Value::Object(over)) = (&mut request, over) {
+        request.extend(over);
+    }
+    request
+}
+
+fn tabs(ids: &[&str]) -> Value {
+    ok(json!({ "tabs": ids.iter().map(|id| json!({ "id": id })).collect::<Vec<_>>() }))
+}
+
+fn sections(ids: &[&str]) -> Value {
+    Value::Array(ids.iter().map(|id| json!({ "id": id })).collect())
+}
+
+/// The list-settings layout every client draws (ADEV-528).
+fn list_settings_cases() -> Vec<Case> {
+    let rule = "rows::list_settings";
+    let all_tabs = ["filters", "members", "insights", "admin", "projectAgents"];
+    let admin = [
+        "nameAndDescription",
+        "appearance",
+        "defaultTaskSettings",
+        "externalSync",
+        "recentlyCompleted",
+        "listId",
+        "dangerZone",
+    ];
+    vec![
+        case(
+            "tabs/ios-order-with-project-and-agents-last",
+            rule,
+            settings(json!({})),
+            tabs(&all_tabs),
+        ),
+        case(
+            "tabs/web-keeps-filters-in-its-toolbar",
+            rule,
+            settings(json!({ "filtersAsTab": false })),
+            tabs(&["members", "insights", "admin", "projectAgents"]),
+        ),
+        case(
+            "tabs/a-reader-who-cannot-edit-sees-members-and-insights",
+            rule,
+            settings(json!({ "canEditSettings": false })),
+            tabs(&["filters", "members", "insights"]),
+        ),
+        case(
+            "tabs/a-saved-filter-has-no-insights-and-no-project",
+            rule,
+            settings(json!({ "listKind": "savedFilter" })),
+            tabs(&["filters", "members", "admin"]),
+        ),
+        case(
+            "tabs/a-status-list-has-every-tab",
+            rule,
+            settings(json!({ "listKind": "status" })),
+            tabs(&all_tabs),
+        ),
+        case(
+            "admin/sections-in-order-description-beside-the-name",
+            rule,
+            settings(json!({})),
+            ok(json!({ "tabs": [{}, {}, {}, {
+                "id": "admin",
+                "titleKey": "list_settings.tab.admin",
+                "sections": [
+                    { "id": "nameAndDescription", "rows": [
+                        { "id": "name", "kind": "text", "titleKey": "list_settings.row.name" },
+                        { "id": "description", "kind": "multilineText", "titleKey": "list_settings.row.description" },
+                    ] },
+                    { "id": "appearance" }, { "id": "defaultTaskSettings" }, { "id": "externalSync" },
+                    { "id": "recentlyCompleted" }, { "id": "listId" },
+                    { "id": "dangerZone", "rows": [{ "id": "deleteList", "kind": "destructiveAction" }] },
+                ],
+            }, {}] })),
+        ),
+        case(
+            "admin/a-saved-filter-has-no-external-sync",
+            rule,
+            settings(json!({ "listKind": "savedFilter" })),
+            ok(
+                json!({ "tabs": [{}, {}, { "id": "admin", "sections": sections(&[
+                "nameAndDescription", "appearance", "defaultTaskSettings",
+                "recentlyCompleted", "listId", "dangerZone",
+            ]) }] }),
+            ),
+        ),
+        case(
+            "project/board-columns-and-rows-are-edited-here",
+            rule,
+            settings(json!({})),
+            ok(
+                json!({ "tabs": [{}, {}, {}, { "sections": sections(&admin) }, {
+                "id": "projectAgents",
+                "titleKey": "list_settings.tab.project_agents",
+                "sections": [
+                    { "id": "project", "rows": [
+                        { "id": "project", "kind": "picker" },
+                        { "id": "board", "kind": "toggle" },
+                        { "id": "projectKey", "kind": "text" },
+                    ] },
+                    { "id": "boardColumns", "rows": [{ "id": "boardColumns", "kind": "editor",
+                        "operations": ["add", "rename", "reorder", "remove"] }] },
+                    { "id": "boardRows", "rows": [{ "id": "boardRows", "kind": "editor",
+                        "operations": ["add", "reorder", "remove"] }] },
+                    { "id": "goals", "rows": [
+                        { "id": "goals", "fields": ["description", "metricSource", "metricKey",
+                            "direction", "target", "targetDate", "current"] },
+                        { "id": "guardrails", "fields": ["statement", "enforcement", "metricLimit"] },
+                    ] },
+                    { "id": "connectedServices", "rows": [{ "operations": ["connect", "test", "remove"] }] },
+                    { "id": "ideas" },
+                    { "id": "aiAgent", "rows": [{ "id": "model" }, { "id": "repository" }] },
+                    { "id": "agentPolicy" },
+                ],
+            }] }),
+            ),
+        ),
+        case(
+            "project/no-board-no-board-columns-or-rows",
+            rule,
+            settings(json!({ "hasBoard": false })),
+            ok(json!({ "tabs": [{}, {}, {}, {}, { "sections": sections(&[
+                "project", "goals", "connectedServices", "ideas", "aiAgent", "agentPolicy",
+            ]) }] })),
+        ),
+        case(
+            "project/no-project-offers-to-create-one-adev-476",
+            rule,
+            settings(json!({ "inProject": false, "hasBoard": false })),
+            ok(json!({ "tabs": [{}, {}, {}, {}, { "sections": [
+                { "id": "project", "rows": [{ "id": "createProject", "kind": "action" }] },
+                { "id": "goals" }, { "id": "aiAgent" }, { "id": "agentPolicy" },
+            ] }] })),
+        ),
+        case(
+            "sources/builtin-estimator-is-never-offered-adev-475",
+            "rows::list_settings::source_offering",
+            json!({ "kind": "projectSourceOffering", "signals": {
+                "metricSources": [{ "key": "posthog", "name": "PostHog" }],
+                "estimators": [{ "key": "builtin", "name": "Built in" }, { "key": "linear", "name": "Linear" }],
+                "customEndpoints": true,
+            } }),
+            ok(json!({
+                "metric": [{ "key": "posthog", "name": "PostHog" }],
+                "experiment": [],
+                "estimator": [{ "key": "linear", "name": "Linear" }],
+                "customEndpoints": true,
+            })),
+        ),
+        case(
+            "sources/no-signals-offer-nothing",
+            "rows::list_settings::source_offering",
+            json!({ "kind": "projectSourceOffering" }),
+            ok(
+                json!({ "metric": [], "experiment": [], "estimator": [], "customEndpoints": false }),
+            ),
+        ),
+        case(
+            "sources/a-custom-endpoint-asks-for-its-url",
+            "rows::list_settings::connect_fields",
+            json!({ "kind": "projectSourceConnectFields", "serviceKey": "custom" }),
+            ok(json!({ "required": ["endpointUrl"], "optional": ["credential"] })),
+        ),
+        case(
+            "sources/a-registry-service-asks-for-nothing",
+            "rows::list_settings::connect_fields",
+            json!({ "kind": "projectSourceConnectFields", "serviceKey": "posthog" }),
+            ok(json!({ "required": [], "optional": [] })),
+        ),
+    ]
+}
+
+/// The text of `list-settings.json` (ADEV-528).
+pub fn list_settings_fixture() -> Result<String, String> {
+    render(
+        list_settings_cases(),
+        "crates/astrid-rules/src/rows/list_settings.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/list_settings.rs — core-first (ADEV-528). The tabs, sections and rows of a list's settings, in iOS's order, with keys and kinds rather than English; each client draws them natively. Web asks with filtersAsTab false (its toolbar popover). The source offering is astrid-web hooks/use-project-sources.ts (ADEV-475) as data.",
+        }),
+    )
+}
+
 /// Every core-owned fixture, by file name, with its text.
 pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
     Ok(vec![
@@ -3577,6 +3773,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),
+        ("list-settings.json", list_settings_fixture()?),
     ])
 }
 

@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>완료까지 걸린 시간(중앙값)</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>보드로 표시</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>색상</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>프로젝트 만들기</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>목록 삭제</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>이미지</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>모델</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>프로젝트</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>프로젝트 키</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>에이전트 정책</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>AI 에이전트</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>모양</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>보드 열</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>보드 행</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>연결된 서비스</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>위험 구역</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>기본 작업 설정</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>외부 동기화</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>목표 및 가드레일</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>아이디어 평가 방식</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>목록 ID</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>이름 및 설명</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>프로젝트</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>최근 완료</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>관리</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>인사이트</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>프로젝트 및 에이전트</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>목록</value>
   </data>

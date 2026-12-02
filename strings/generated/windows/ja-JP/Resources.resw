@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>完了までの時間（中央値）</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>ボードとして表示</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>プロジェクトを作成</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>リストを削除</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>プロジェクトキー</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>エージェントのポリシー</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>AIエージェント</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>ボードの列</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>ボードの行</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>接続済みのサービス</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>危険な操作</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>タスクの既定の設定</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>外部同期</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>目標とガードレール</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>アイデアの評価方法</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>リストID</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>名前と説明</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>最近完了</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>インサイト</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>プロジェクトとエージェント</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>リスト</value>
   </data>

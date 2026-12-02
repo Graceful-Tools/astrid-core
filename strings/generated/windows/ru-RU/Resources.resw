@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>Медианное время до выполнения</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>Показывать доской</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>Создать проект</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>Удалить список</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>Проект</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>Ключ проекта</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>Правила агентов</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>ИИ-агент</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>Столбцы доски</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>Строки доски</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>Подключённые сервисы</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>Опасная зона</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>Настройки задач по умолчанию</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>Внешняя синхронизация</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>Цели и ограничения</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>Как оцениваются идеи</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>ID списка</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>Название и описание</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>Проект</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>Недавно завершённые</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>Фильтры</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>Аналитика</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>Участники</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>Проект и агенты</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>Списки</value>
   </data>

@@ -130,6 +130,14 @@ pub fn keys() -> Vec<String> {
             .map(|leaf| format!("{RATING_KEY_PREFIX}.{leaf}")),
     );
 
+    // A list's settings: its tabs, sections and row labels (ADEV-528), read back out of the layout
+    // over every input it can be asked about.
+    keys.extend(
+        crate::rows::list_settings::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // Connected / Not connected on an agent row (ADEV-441).
     keys.extend(
         crate::agent_connections::STATUS_KEYS

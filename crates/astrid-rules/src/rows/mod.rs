@@ -32,6 +32,7 @@ pub mod identifier;
 pub mod json;
 pub mod list_default_picks;
 pub mod list_picks;
+pub mod list_settings;
 pub mod nesting;
 pub mod reminder_picks;
 pub mod repeat;
