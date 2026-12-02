@@ -237,6 +237,10 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "agentRows",
         "agentSection",
         "connectionCatalog",
+        // ADEV-535: list settings' layout and the project-source offering, drawn client-side.
+        "listSettings",
+        "projectSourceOffering",
+        "projectSourceConnectFields",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         "rows",

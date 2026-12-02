@@ -4790,7 +4790,7 @@
       "type": "object"
     },
     {
-      "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In `rules-shell` for now: adding it to\nthe browser build costs about 2.5 KB brotli over the wasm budget, and raising that is Jon's\ncall (`.github/workflows/ci.yml`).",
+      "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
       "properties": {
         "canEditSettings": {
           "default": false,
