@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>完成所需时间（中位数）</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>以看板显示</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>创建项目</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>删除列表</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>项目键</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>代码仓库</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>智能体策略</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>AI 智能体</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>看板列</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>看板行</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>已连接的服务</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>危险区域</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>默认任务设置</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>外部同步</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>目标与护栏</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>如何评估想法</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>列表 ID</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>名称和描述</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>最近完成</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>洞察</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>项目与智能体</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>列表</value>
   </data>

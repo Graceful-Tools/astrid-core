@@ -479,6 +479,29 @@ pub enum Rule {
         #[serde(default)]
         due_time: Option<String>,
     },
+    /// The tabs, sections and rows of a list's settings, in the order every client draws them —
+    /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's included:
+    /// web draws the same layout.
+    ListSettings {
+        #[serde(default)]
+        list_kind: crate::rows::list_settings::ListKind,
+        #[serde(default)]
+        in_project: bool,
+        #[serde(default)]
+        has_board: bool,
+        #[serde(default)]
+        can_edit_settings: bool,
+        #[serde(default)]
+        filters_as_tab: bool,
+    },
+    /// Which services a project may connect, by kind of source, from `/api/v1/capabilities`'
+    /// `goalSignals` — [`crate::rows::list_settings::source_offering`] (ADEV-475, ADEV-528).
+    ProjectSourceOffering {
+        #[serde(default)]
+        signals: crate::rows::list_settings::GoalSignals,
+    },
+    /// What connecting `serviceKey` asks for — [`crate::rows::list_settings::connect_fields`].
+    ProjectSourceConnectFields { service_key: String },
     /// Read `AWTD-1007` into its parts, or `null` when it is not an identifier —
     /// [`crate::identifier::parse_identifier`]. iOS's `Board/TaskIdentifiers.swift` (task
     /// `75a27f7f`), which a search box calls as the person types, so it has to be synchronous.
@@ -1402,6 +1425,27 @@ pub fn run(rule: Rule) -> Response {
                 due_time: due_time.as_deref(),
             },
         )),
+        Rule::ListSettings {
+            list_kind,
+            in_project,
+            has_board,
+            can_edit_settings,
+            filters_as_tab,
+        } => Response::ok(crate::rows::list_settings::layout(
+            crate::rows::list_settings::ListSettingsInput {
+                list_kind,
+                in_project,
+                has_board,
+                can_edit_settings,
+                filters_as_tab,
+            },
+        )),
+        Rule::ProjectSourceOffering { signals } => {
+            Response::ok(crate::rows::list_settings::source_offering(&signals))
+        }
+        Rule::ProjectSourceConnectFields { service_key } => {
+            Response::ok(crate::rows::list_settings::connect_fields(&service_key))
+        }
         Rule::IdentifierParse { value } => {
             Response::ok(crate::identifier::parse_identifier(&value))
         }

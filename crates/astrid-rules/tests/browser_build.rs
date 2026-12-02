@@ -237,6 +237,10 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "agentRows",
         "agentSection",
         "connectionCatalog",
+        // ADEV-528: web draws the list-settings layout the native apps draw.
+        "listSettings",
+        "projectSourceConnectFields",
+        "projectSourceOffering",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         "rows",

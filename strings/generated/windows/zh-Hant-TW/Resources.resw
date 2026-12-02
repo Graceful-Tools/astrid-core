@@ -478,6 +478,99 @@
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>完成所需時間（中位數）</value>
   </data>
+  <data name="list_settings_row_board" xml:space="preserve">
+    <value>以看板顯示</value>
+  </data>
+  <data name="list_settings_row_color" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="list_settings_row_create_project" xml:space="preserve">
+    <value>建立專案</value>
+  </data>
+  <data name="list_settings_row_delete_list" xml:space="preserve">
+    <value>刪除清單</value>
+  </data>
+  <data name="list_settings_row_description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="list_settings_row_image" xml:space="preserve">
+    <value>圖片</value>
+  </data>
+  <data name="list_settings_row_model" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="list_settings_row_name" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="list_settings_row_project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="list_settings_row_project_key" xml:space="preserve">
+    <value>專案代碼</value>
+  </data>
+  <data name="list_settings_row_repository" xml:space="preserve">
+    <value>程式碼倉庫</value>
+  </data>
+  <data name="list_settings_section_agent_policy" xml:space="preserve">
+    <value>代理政策</value>
+  </data>
+  <data name="list_settings_section_ai_agent" xml:space="preserve">
+    <value>AI 代理</value>
+  </data>
+  <data name="list_settings_section_appearance" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="list_settings_section_board_columns" xml:space="preserve">
+    <value>看板欄</value>
+  </data>
+  <data name="list_settings_section_board_rows" xml:space="preserve">
+    <value>看板列</value>
+  </data>
+  <data name="list_settings_section_connected_services" xml:space="preserve">
+    <value>已連接的服務</value>
+  </data>
+  <data name="list_settings_section_danger_zone" xml:space="preserve">
+    <value>危險區域</value>
+  </data>
+  <data name="list_settings_section_default_task_settings" xml:space="preserve">
+    <value>預設任務設定</value>
+  </data>
+  <data name="list_settings_section_external_sync" xml:space="preserve">
+    <value>外部同步</value>
+  </data>
+  <data name="list_settings_section_goals" xml:space="preserve">
+    <value>目標與護欄</value>
+  </data>
+  <data name="list_settings_section_ideas" xml:space="preserve">
+    <value>如何評估想法</value>
+  </data>
+  <data name="list_settings_section_list_id" xml:space="preserve">
+    <value>清單 ID</value>
+  </data>
+  <data name="list_settings_section_name_and_description" xml:space="preserve">
+    <value>名稱和描述</value>
+  </data>
+  <data name="list_settings_section_project" xml:space="preserve">
+    <value>專案</value>
+  </data>
+  <data name="list_settings_section_recently_completed" xml:space="preserve">
+    <value>最近完成</value>
+  </data>
+  <data name="list_settings_tab_admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="list_settings_tab_filters" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="list_settings_tab_insights" xml:space="preserve">
+    <value>洞察</value>
+  </data>
+  <data name="list_settings_tab_members" xml:space="preserve">
+    <value>成員</value>
+  </data>
+  <data name="list_settings_tab_project_agents" xml:space="preserve">
+    <value>專案與代理</value>
+  </data>
   <data name="lists" xml:space="preserve">
     <value>列表</value>
   </data>
