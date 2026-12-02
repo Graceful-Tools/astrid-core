@@ -480,8 +480,10 @@ pub enum Rule {
         due_time: Option<String>,
     },
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
-    /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's included:
-    /// web draws the same layout.
+    /// [`crate::rows::list_settings::layout`] (ADEV-528). In `rules-shell` for now: adding it to
+    /// the browser build costs about 2.5 KB brotli over the wasm budget, and raising that is Jon's
+    /// call (`.github/workflows/ci.yml`).
+    #[cfg(feature = "rules-shell")]
     ListSettings {
         #[serde(default)]
         list_kind: crate::rows::list_settings::ListKind,
@@ -496,11 +498,13 @@ pub enum Rule {
     },
     /// Which services a project may connect, by kind of source, from `/api/v1/capabilities`'
     /// `goalSignals` — [`crate::rows::list_settings::source_offering`] (ADEV-475, ADEV-528).
+    #[cfg(feature = "rules-shell")]
     ProjectSourceOffering {
         #[serde(default)]
         signals: crate::rows::list_settings::GoalSignals,
     },
     /// What connecting `serviceKey` asks for — [`crate::rows::list_settings::connect_fields`].
+    #[cfg(feature = "rules-shell")]
     ProjectSourceConnectFields { service_key: String },
     /// Read `AWTD-1007` into its parts, or `null` when it is not an identifier —
     /// [`crate::identifier::parse_identifier`]. iOS's `Board/TaskIdentifiers.swift` (task
@@ -1425,6 +1429,7 @@ pub fn run(rule: Rule) -> Response {
                 due_time: due_time.as_deref(),
             },
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::ListSettings {
             list_kind,
             in_project,
@@ -1440,9 +1445,11 @@ pub fn run(rule: Rule) -> Response {
                 filters_as_tab,
             },
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::ProjectSourceOffering { signals } => {
             Response::ok(crate::rows::list_settings::source_offering(&signals))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::ProjectSourceConnectFields { service_key } => {
             Response::ok(crate::rows::list_settings::connect_fields(&service_key))
         }
