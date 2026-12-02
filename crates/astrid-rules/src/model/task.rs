@@ -404,8 +404,8 @@ pub struct Task {
     )]
     pub assigned_at: Option<Timestamp>,
     /// Why the server put this task in front of a person (stuck task escalation, astrid-web
-    /// `docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped`. The server
-    /// decides and clears it; a client only draws it, and only on an open Inbox card. A string,
+    /// `docs/specs/STUCK_TASK_ESCALATION.md`): `agent_stalled` | `agent_wake_capped` |
+    /// `agent_question` (an agent's hand-back, ADEV-516). The server decides and clears it; a client only draws it, and only on an open Inbox card. A string,
     /// not an enum, so a reason a newer server adds survives the cache. `None` from a server
     /// older than the field, and for every task nobody escalated.
     #[serde(default, skip_serializing_if = "Option::is_none")]

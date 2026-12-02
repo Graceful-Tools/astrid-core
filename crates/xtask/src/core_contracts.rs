@@ -1820,6 +1820,11 @@ fn task_attention_cases() -> Vec<Case> {
         json!({ "reason": "agent_wake_capped", "at": "2026-11-30T12:00:00Z" }),
     );
     row(
+        "attention/an-agents-question-to-a-person",
+        json!({ "id": "t", "attentionReason": "agent_question", "attentionAt": at }),
+        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z" }),
+    );
+    row(
         "attention/a-missing-time-is-still-attention",
         json!({ "id": "t", "attentionReason": "agent_stalled" }),
         json!({ "reason": "agent_stalled", "at": null }),
