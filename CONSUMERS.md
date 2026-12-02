@@ -19,7 +19,7 @@ by `<checkout>/<copy>`, not by its repository.
 
 | Consumer | Repository | Takes | Pinned in | Revision |
 |---|---|---|---|---|
-| `astrid-web/astrid-rules` | [astrid-web](https://github.com/Graceful-Tools/astrid-web) | `astrid-rules`, as WebAssembly | `packages/astrid-rules/REVISION` | `20d788b3a51c9597d0078023e0338f3eb6e21256` |
+| `astrid-web/astrid-rules` | [astrid-web](https://github.com/Graceful-Tools/astrid-web) | `astrid-rules`, as WebAssembly | `packages/astrid-rules/REVISION` | `7ae1f800e8f58e4f63f97f8b84b60c2fb9efc028` |
 | `astrid-web/astrid-design` | [astrid-web](https://github.com/Graceful-Tools/astrid-web) | the generated design tokens | `packages/astrid-design/REVISION` | `2e5019420aca654895582be8583209655bbb7ad8` |
 | `astrid-web/strings` | [astrid-web](https://github.com/Graceful-Tools/astrid-web) | the generated string catalog (`strings/generated`, web output) | `lib/i18n/core-strings/REVISION` | `7b4dd9f5141bcd1431725a5481fd478bd4a2ab1f` |
 | `astrid-windows/core` | [astrid-windows](https://github.com/Graceful-Tools/astrid-windows) | the whole core, through a C ABI | `crates/astrid-ffi/Cargo.toml` (`rev =`) | `22b5b670b85a54668994d2480d83ad64d525ce3e` |
