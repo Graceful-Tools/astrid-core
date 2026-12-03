@@ -71,7 +71,8 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 const browserKinds = [
   'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
   'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
-  'identifierLinks', 'identifierParse', 'listAccess', 'manualOrder', 'palette', 'reminderSnooze',
+  'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
+  'projectSourceConnectFields', 'projectSourceOffering', 'reminderSnooze',
   'replyHandBack', 'rows', 'searchParse', 'smartParse', 'theme',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']
