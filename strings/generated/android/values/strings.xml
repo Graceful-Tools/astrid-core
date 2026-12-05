@@ -382,6 +382,17 @@
     <string name="profile_title">Profile</string>
     <string name="profile_you">You</string>
     <string name="profile_your_tasks">Your Tasks</string>
+    <string name="recently_completed_description">How long completed tasks stay visible in the default view (and in the Done column on boards). Older completed tasks are filtered out; switch the list to “Completed” or “All” to see them.</string>
+    <string name="recently_completed_label">Advanced — Recently completed window</string>
+    <string name="recently_completed_preset_default_24h">Last 24 hours (default)</string>
+    <string name="recently_completed_preset_last_14_days">Last 14 days</string>
+    <string name="recently_completed_preset_last_28_days">Last 28 days</string>
+    <string name="recently_completed_preset_last_30_days">Last 30 days</string>
+    <string name="recently_completed_preset_last_7_days">Last 7 days</string>
+    <string name="recently_completed_preset_since_first_of_month">Since the 1st of the month</string>
+    <string name="recently_completed_preset_since_last_monday">Since last Monday (this week)</string>
+    <string name="recently_completed_preset_since_last_sunday">Since last Sunday (this week)</string>
+    <string name="recently_completed_preset_since_specific_date">Since a specific date…</string>
     <string name="reminder_15_minutes_before">15 minutes before</string>
     <string name="reminder_2_hours_before">2 hours before</string>
     <string name="reminder_30_minutes_before">30 minutes before</string>

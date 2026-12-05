@@ -4790,6 +4790,30 @@
       "type": "object"
     },
     {
+      "description": "What a list's Recently completed window picker offers, with the list's own window ticked —\n[`crate::rows::recently_completed_picks`] (ADEV-577). `window` absent is the legacy\n24-hour default.",
+      "properties": {
+        "kind": {
+          "const": "recentlyCompletedPicks",
+          "type": "string"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecentlyCompletedWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
       "properties": {
         "canEditSettings": {

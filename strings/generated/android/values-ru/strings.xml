@@ -379,6 +379,17 @@
     <string name="profile_title">Профиль</string>
     <string name="profile_you">Вы</string>
     <string name="profile_your_tasks">Ваши задачи</string>
+    <string name="recently_completed_description">Как долго завершённые задачи остаются видимыми в стандартном виде (и в колонке Done на досках). Более старые завершённые задачи скрываются; переключите список на «Завершённые» или «Все», чтобы их увидеть.</string>
+    <string name="recently_completed_label">Дополнительно — период недавно завершённых</string>
+    <string name="recently_completed_preset_default_24h">Последние 24 часа (по умолчанию)</string>
+    <string name="recently_completed_preset_last_14_days">Последние 14 дней</string>
+    <string name="recently_completed_preset_last_28_days">Последние 28 дней</string>
+    <string name="recently_completed_preset_last_30_days">Последние 30 дней</string>
+    <string name="recently_completed_preset_last_7_days">Последние 7 дней</string>
+    <string name="recently_completed_preset_since_first_of_month">С 1-го числа месяца</string>
+    <string name="recently_completed_preset_since_last_monday">С прошлого понедельника (эта неделя)</string>
+    <string name="recently_completed_preset_since_last_sunday">С прошлого воскресенья (эта неделя)</string>
+    <string name="recently_completed_preset_since_specific_date">С определённой даты…</string>
     <string name="reminder_15_minutes_before">За 15 мин.</string>
     <string name="reminder_2_hours_before">За 2 часа</string>
     <string name="reminder_30_minutes_before">За 30 мин.</string>

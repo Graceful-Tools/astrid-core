@@ -379,6 +379,17 @@
     <string name="profile_title">Profilo</string>
     <string name="profile_you">Tu</string>
     <string name="profile_your_tasks">I tuoi compiti</string>
+    <string name="recently_completed_description">Per quanto tempo le attività completate restano visibili nella vista predefinita (e nella colonna Done delle bacheche). Le attività completate meno recenti vengono filtrate; passa la lista a «Completate» o «Tutte» per vederle.</string>
+    <string name="recently_completed_label">Avanzate — Finestra dei completati di recente</string>
+    <string name="recently_completed_preset_default_24h">Ultime 24 ore (predefinito)</string>
+    <string name="recently_completed_preset_last_14_days">Ultimi 14 giorni</string>
+    <string name="recently_completed_preset_last_28_days">Ultimi 28 giorni</string>
+    <string name="recently_completed_preset_last_30_days">Ultimi 30 giorni</string>
+    <string name="recently_completed_preset_last_7_days">Ultimi 7 giorni</string>
+    <string name="recently_completed_preset_since_first_of_month">Dal 1º del mese</string>
+    <string name="recently_completed_preset_since_last_monday">Da lunedì scorso (questa settimana)</string>
+    <string name="recently_completed_preset_since_last_sunday">Da domenica scorsa (questa settimana)</string>
+    <string name="recently_completed_preset_since_specific_date">Da una data specifica…</string>
     <string name="reminder_15_minutes_before">15 minuti prima</string>
     <string name="reminder_2_hours_before">2 ore prima</string>
     <string name="reminder_30_minutes_before">30 minuti prima</string>

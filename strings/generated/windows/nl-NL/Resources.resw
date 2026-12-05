@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Stille uren</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>Hoe lang voltooide taken zichtbaar blijven in de standaardweergave (en in de Done-kolom op borden). Oudere voltooide taken worden weggefilterd; zet de lijst op ‘Voltooid’ of ‘Alle’ om ze te zien.</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>Geavanceerd — Venster voor recent voltooid</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>Afgelopen 24 uur (standaard)</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>Afgelopen 14 dagen</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>Afgelopen 28 dagen</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>Afgelopen 30 dagen</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>Afgelopen 7 dagen</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>Sinds de 1e van de maand</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>Sinds afgelopen maandag (deze week)</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>Sinds afgelopen zondag (deze week)</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>Sinds een specifieke datum…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>Opnieuw verbinden</value>
   </data>

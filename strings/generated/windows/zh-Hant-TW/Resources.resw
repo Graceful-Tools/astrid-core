@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>勿擾時段</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>已完成的任務在預設檢視（以及看板的 Done 欄）中保持可見的時間。更早完成的任務會被篩除；將列表切換到「已完成」或「全部」即可查看。</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>進階 — 最近完成的顯示時段</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>最近 24 小時（預設）</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>最近 14 天</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>最近 28 天</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>最近 30 天</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>最近 7 天</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>自本月 1 日起</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>自上週一起（本週）</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>自上週日起（本週）</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>自指定日期起…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>重新連線</value>
   </data>

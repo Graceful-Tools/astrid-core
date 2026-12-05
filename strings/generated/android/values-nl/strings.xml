@@ -379,6 +379,17 @@
     <string name="profile_title">Profiel</string>
     <string name="profile_you">Jij</string>
     <string name="profile_your_tasks">Jouw taken</string>
+    <string name="recently_completed_description">Hoe lang voltooide taken zichtbaar blijven in de standaardweergave (en in de Done-kolom op borden). Oudere voltooide taken worden weggefilterd; zet de lijst op ‘Voltooid’ of ‘Alle’ om ze te zien.</string>
+    <string name="recently_completed_label">Geavanceerd — Venster voor recent voltooid</string>
+    <string name="recently_completed_preset_default_24h">Afgelopen 24 uur (standaard)</string>
+    <string name="recently_completed_preset_last_14_days">Afgelopen 14 dagen</string>
+    <string name="recently_completed_preset_last_28_days">Afgelopen 28 dagen</string>
+    <string name="recently_completed_preset_last_30_days">Afgelopen 30 dagen</string>
+    <string name="recently_completed_preset_last_7_days">Afgelopen 7 dagen</string>
+    <string name="recently_completed_preset_since_first_of_month">Sinds de 1e van de maand</string>
+    <string name="recently_completed_preset_since_last_monday">Sinds afgelopen maandag (deze week)</string>
+    <string name="recently_completed_preset_since_last_sunday">Sinds afgelopen zondag (deze week)</string>
+    <string name="recently_completed_preset_since_specific_date">Sinds een specifieke datum…</string>
     <string name="reminder_15_minutes_before">15 minuten van tevoren</string>
     <string name="reminder_2_hours_before">2 uur eerder</string>
     <string name="reminder_30_minutes_before">30 minuten van tevoren</string>

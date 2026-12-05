@@ -479,6 +479,14 @@ pub enum Rule {
         #[serde(default)]
         due_time: Option<String>,
     },
+    /// What a list's Recently completed window picker offers, with the list's own window ticked —
+    /// [`crate::rows::recently_completed_picks`] (ADEV-577). `window` absent is the legacy
+    /// 24-hour default.
+    #[cfg(feature = "rules-shell")]
+    RecentlyCompletedPicks {
+        #[serde(default)]
+        window: Option<crate::model::RecentlyCompletedWindow>,
+    },
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
     /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web
     /// draws the same layout client-side (ADEV-535).
@@ -1425,6 +1433,10 @@ pub fn run(rule: Rule) -> Response {
                 due_time: due_time.as_deref(),
             },
         )),
+        #[cfg(feature = "rules-shell")]
+        Rule::RecentlyCompletedPicks { window } => Response::ok(
+            crate::rows::recently_completed_picks::picks(window.as_ref()),
+        ),
         Rule::ListSettings {
             list_kind,
             in_project,

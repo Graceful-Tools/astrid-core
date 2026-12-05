@@ -2494,6 +2494,34 @@
       ],
       "type": "object"
     },
+    "RecentlyCompletedPick": {
+      "description": "One row of the picker.",
+      "properties": {
+        "isSelected": {
+          "type": "boolean"
+        },
+        "key": {
+          "description": "The string-catalog key for its label.",
+          "type": "string"
+        },
+        "window": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RecentlyCompletedWindow"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What choosing this row stores on the list. `None` for the default (store no window) and for\nthe specific-date row (the shell collects the date and builds a `since-date` window)."
+        }
+      },
+      "required": [
+        "key",
+        "isSelected"
+      ],
+      "type": "object"
+    },
     "RecentlyCompletedWindow": {
       "description": "How far back \"Recently completed\" reaches for one list.\n\nMirrors `astrid-web/lib/recently-completed-window.ts`, discriminated by `kind`. The same\nsetting drives the list view's default completion filter and the board's Done column, so the\ntwo views can never disagree. `None` on the list means the legacy 24-hour default.",
       "oneOf": [
@@ -4097,6 +4125,9 @@
     "projectGoals": {
       "$ref": "#/$defs/ProjectGoals"
     },
+    "recentlyCompletedPick": {
+      "$ref": "#/$defs/RecentlyCompletedPick"
+    },
     "reminderPick": {
       "$ref": "#/$defs/ReminderPick"
     },
@@ -4167,6 +4198,7 @@
     "listPicks",
     "listToggles",
     "listDefaultPicks",
+    "recentlyCompletedPick",
     "listSettingsLayout",
     "settingsTab",
     "settingsSection",

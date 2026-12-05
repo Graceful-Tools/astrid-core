@@ -23,6 +23,7 @@ pub const CORE_OWNED: &[&str] = &[
     "waiting.json",
     "results.json",
     "list-default-picks.json",
+    "recently-completed-picks.json",
     "board-rows.json",
     "task-attention.json",
     "list-project-moves.json",
@@ -1650,6 +1651,111 @@ pub fn list_default_picks_fixture() -> Result<String, String> {
             "canonicalSource": "astrid-web components/list-admin/DefaultTaskSettingsSection.tsx — its repeat and when options are inline SelectItems, so there is no table to export and the rule is core-first. Web's TimePicker is free-form, so the hours are the native clients'.",
         }),
     )
+}
+
+/// The text of `recently-completed-picks.json` (ADEV-577).
+pub fn recently_completed_picks_fixture() -> Result<String, String> {
+    render(
+        recently_completed_picks_cases(),
+        "crates/astrid-rules/src/rows/recently_completed_picks.rs",
+        json!({
+            "canonicalSource": "astrid-web lib/recently-completed-presets.ts (RECENTLY_COMPLETED_PRESETS, findPresetForWindow) — its table written out by hand, in its order. No exporter driver reads it yet, so the rule is core-first and web's table should be compared against this file.",
+        }),
+    )
+}
+
+/// The Recently completed window picker (ADEV-577): web's `RECENTLY_COMPLETED_PRESETS` written out
+/// in its order, with the row each stored window ticks.
+///
+/// The rows are spelled out rather than computed, so the fixture cannot agree with the rule by
+/// sharing its table.
+fn recently_completed_picks_cases() -> Vec<Case> {
+    let rule = "rows::recently_completed_picks";
+    let days = |amount: i64| json!({ "kind": "duration", "amount": amount, "unit": "day" });
+    let rows = |selected: Option<usize>| {
+        let table = [
+            ("recently_completed.preset.default_24h", Value::Null),
+            ("recently_completed.preset.last_7_days", days(7)),
+            ("recently_completed.preset.last_14_days", days(14)),
+            ("recently_completed.preset.last_28_days", days(28)),
+            ("recently_completed.preset.last_30_days", days(30)),
+            (
+                "recently_completed.preset.since_last_sunday",
+                json!({ "kind": "since-weekday", "weekday": 0 }),
+            ),
+            (
+                "recently_completed.preset.since_last_monday",
+                json!({ "kind": "since-weekday", "weekday": 1 }),
+            ),
+            (
+                "recently_completed.preset.since_first_of_month",
+                json!({ "kind": "since-day-of-month", "day": 1 }),
+            ),
+            ("recently_completed.preset.since_specific_date", Value::Null),
+        ];
+        Value::Array(
+            table
+                .into_iter()
+                .enumerate()
+                .map(|(at, (key, window))| {
+                    json!({ "key": key, "window": window, "isSelected": selected == Some(at) })
+                })
+                .collect(),
+        )
+    };
+    let ask = |window: Value| {
+        let mut request = json!({ "kind": "recentlyCompletedPicks" });
+        if !window.is_null() {
+            request["window"] = window;
+        }
+        request
+    };
+    vec![
+        case(
+            "unset/the-legacy-24-hour-default",
+            rule,
+            ask(Value::Null),
+            ok(rows(Some(0))),
+        ),
+        case("duration/7-days", rule, ask(days(7)), ok(rows(Some(1)))),
+        case("duration/30-days", rule, ask(days(30)), ok(rows(Some(4)))),
+        case(
+            "weekday/since-last-sunday",
+            rule,
+            ask(json!({ "kind": "since-weekday", "weekday": 0 })),
+            ok(rows(Some(5))),
+        ),
+        case(
+            "weekday/since-last-monday",
+            rule,
+            ask(json!({ "kind": "since-weekday", "weekday": 1 })),
+            ok(rows(Some(6))),
+        ),
+        case(
+            "day-of-month/the-1st",
+            rule,
+            ask(json!({ "kind": "since-day-of-month", "day": 1 })),
+            ok(rows(Some(7))),
+        ),
+        case(
+            "date/any-date-is-the-specific-date-row",
+            rule,
+            ask(json!({ "kind": "since-date", "date": "2026-11-01" })),
+            ok(rows(Some(8))),
+        ),
+        case(
+            "unrecognised/a-window-no-row-offers-ticks-nothing",
+            rule,
+            ask(days(3)),
+            ok(rows(None)),
+        ),
+        case(
+            "unrecognised/the-15th-is-not-the-1st",
+            rule,
+            ask(json!({ "kind": "since-day-of-month", "day": 15 })),
+            ok(rows(None)),
+        ),
+    ]
 }
 
 /// Where a task callout opens, and where its arrow points (task `011080d4`); it touches its
@@ -3760,6 +3866,10 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("waiting.json", waiting_fixture()?),
         ("results.json", results_fixture()?),
         ("list-default-picks.json", list_default_picks_fixture()?),
+        (
+            "recently-completed-picks.json",
+            recently_completed_picks_fixture()?,
+        ),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),

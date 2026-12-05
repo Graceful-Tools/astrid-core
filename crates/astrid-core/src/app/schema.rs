@@ -118,6 +118,7 @@ pub struct WireModels {
     list_picks: astrid_rules::rows::list_picks::ListPicks,
     list_toggles: astrid_rules::rows::list_picks::ListToggles,
     list_default_picks: astrid_rules::rows::list_default_picks::ListDefaultPicks,
+    recently_completed_pick: astrid_rules::rows::recently_completed_picks::RecentlyCompletedPick,
     list_settings_layout: astrid_rules::rows::list_settings::ListSettingsLayout,
     settings_tab: astrid_rules::rows::list_settings::SettingsTab,
     settings_section: astrid_rules::rows::list_settings::SettingsSection,

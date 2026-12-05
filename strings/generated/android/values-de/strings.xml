@@ -379,6 +379,17 @@
     <string name="profile_title">Profil</string>
     <string name="profile_you">Du</string>
     <string name="profile_your_tasks">Deine Aufgaben</string>
+    <string name="recently_completed_description">Wie lange erledigte Aufgaben in der Standardansicht (und in der Done-Spalte auf Boards) sichtbar bleiben. Ältere erledigte Aufgaben werden ausgeblendet; stelle die Liste auf „Erledigt“ oder „Alle“ um, um sie zu sehen.</string>
+    <string name="recently_completed_label">Erweitert – Zeitfenster für kürzlich Erledigtes</string>
+    <string name="recently_completed_preset_default_24h">Letzte 24 Stunden (Standard)</string>
+    <string name="recently_completed_preset_last_14_days">Letzte 14 Tage</string>
+    <string name="recently_completed_preset_last_28_days">Letzte 28 Tage</string>
+    <string name="recently_completed_preset_last_30_days">Letzte 30 Tage</string>
+    <string name="recently_completed_preset_last_7_days">Letzte 7 Tage</string>
+    <string name="recently_completed_preset_since_first_of_month">Seit dem 1. des Monats</string>
+    <string name="recently_completed_preset_since_last_monday">Seit letztem Montag (diese Woche)</string>
+    <string name="recently_completed_preset_since_last_sunday">Seit letztem Sonntag (diese Woche)</string>
+    <string name="recently_completed_preset_since_specific_date">Seit einem bestimmten Datum…</string>
     <string name="reminder_15_minutes_before">15 Minuten vorher</string>
     <string name="reminder_2_hours_before">2 Stunden vorher</string>
     <string name="reminder_30_minutes_before">30 Minuten vorher</string>

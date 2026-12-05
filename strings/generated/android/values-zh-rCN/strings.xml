@@ -379,6 +379,17 @@
     <string name="profile_title">个人资料</string>
     <string name="profile_you">你</string>
     <string name="profile_your_tasks">您的任务</string>
+    <string name="recently_completed_description">已完成的任务在默认视图（以及看板的 Done 列）中保持可见的时长。更早完成的任务会被筛除；将列表切换到“已完成”或“全部”即可查看。</string>
+    <string name="recently_completed_label">高级 — 最近完成的显示时段</string>
+    <string name="recently_completed_preset_default_24h">最近 24 小时（默认）</string>
+    <string name="recently_completed_preset_last_14_days">最近 14 天</string>
+    <string name="recently_completed_preset_last_28_days">最近 28 天</string>
+    <string name="recently_completed_preset_last_30_days">最近 30 天</string>
+    <string name="recently_completed_preset_last_7_days">最近 7 天</string>
+    <string name="recently_completed_preset_since_first_of_month">自本月 1 日起</string>
+    <string name="recently_completed_preset_since_last_monday">自上周一起（本周）</string>
+    <string name="recently_completed_preset_since_last_sunday">自上周日起（本周）</string>
+    <string name="recently_completed_preset_since_specific_date">自指定日期起…</string>
     <string name="reminder_15_minutes_before">15 分钟前</string>
     <string name="reminder_2_hours_before">提前2小时</string>
     <string name="reminder_30_minutes_before">30 分钟前</string>

@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Heures calmes</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>Durée pendant laquelle les tâches terminées restent visibles dans la vue par défaut (et dans la colonne Done des tableaux). Les tâches terminées plus anciennes sont filtrées ; passez la liste sur « Terminées » ou « Toutes » pour les voir.</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>Avancé — Fenêtre des tâches récemment terminées</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>Dernières 24 heures (par défaut)</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>14 derniers jours</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>28 derniers jours</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>Depuis le 1er du mois</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>Depuis lundi dernier (cette semaine)</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>Depuis dimanche dernier (cette semaine)</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>Depuis une date précise…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>Reconnecter</value>
   </data>
