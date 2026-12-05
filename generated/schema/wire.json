@@ -161,6 +161,145 @@
       ],
       "type": "object"
     },
+    "Autonomy": {
+      "description": "What an agent may do about one action class. Ordered from most to least autonomous, so the\nstricter of two is the greater.",
+      "oneOf": [
+        {
+          "const": "allowed",
+          "description": "Do it.",
+          "type": "string"
+        },
+        {
+          "const": "ask",
+          "description": "Ask the escalation target first, and do it once a person approves.",
+          "type": "string"
+        },
+        {
+          "const": "never",
+          "description": "Never; a person does it.",
+          "type": "string"
+        }
+      ]
+    },
+    "AutonomyOverride": {
+      "description": "[`AutonomyPolicy`], each field optional.",
+      "properties": {
+        "deploy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experimentStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experimentStop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "merge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "migrate": {
+          "$ref": "#/$defs/MigrationOverride"
+        },
+        "promoteIdea": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spend": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "AutonomyPolicy": {
+      "description": "An answer per action class (O4).",
+      "properties": {
+        "deploy": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "experimentStart": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "experimentStop": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "merge": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "migrate": {
+          "$ref": "#/$defs/MigrationAutonomy"
+        },
+        "promoteIdea": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "release": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "spend": {
+          "$ref": "#/$defs/Autonomy"
+        }
+      },
+      "required": [
+        "merge",
+        "deploy",
+        "migrate",
+        "release",
+        "spend",
+        "promoteIdea",
+        "experimentStart",
+        "experimentStop"
+      ],
+      "type": "object"
+    },
     "Block": {
       "description": "One block of a rendered text, top to bottom.",
       "oneOf": [
@@ -794,6 +933,179 @@
       ],
       "type": "object"
     },
+    "Connector": {
+      "description": "One connector, as the server answers it. Never carries the credential.",
+      "properties": {
+        "createdAt": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endpointUrl": {
+          "default": null,
+          "description": "Only a custom connector has one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "hasCredential": {
+          "default": false,
+          "description": "A credential is stored. The credential itself is never returned.",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "default": "",
+          "description": "`metric`, `experiment` or `estimator`. Kept as the server sent it, so a kind a newer server\nadds survives.",
+          "type": "string"
+        },
+        "lastError": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lastOkAt": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "default": "",
+          "type": "string"
+        },
+        "projectId": {
+          "default": "",
+          "type": "string"
+        },
+        "serviceKey": {
+          "default": "",
+          "description": "A service the environment defines, or `custom`.",
+          "type": "string"
+        },
+        "state": {
+          "default": "",
+          "description": "How the last call went (`ok`, `error`, or not yet called), as the server words it.",
+          "type": "string"
+        },
+        "usedBy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConnectorUsage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What reads this source. Only the list read fills it, so a write's answer leaves it out."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "ConnectorReading": {
+      "description": "A reading a test asked for (`metric_key` given).",
+      "properties": {
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "key",
+        "status"
+      ],
+      "type": "object"
+    },
+    "ConnectorTest": {
+      "description": "What `TestProjectConnector` answers. A service that did not answer is `ok: false` with the\nreason in `error`: the request itself worked, so it is not a failed command.",
+      "properties": {
+        "connector": {
+          "$ref": "#/$defs/Connector"
+        },
+        "error": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "reading": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ConnectorReading"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "ok",
+        "connector"
+      ],
+      "type": "object"
+    },
+    "ConnectorUsage": {
+      "description": "How many goals, enforced guardrails and task experiments read one connector.",
+      "properties": {
+        "goals": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "guardrails": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tasks": {
+          "default": 0,
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "CountForm": {
       "description": "What a number in a message is counting — and so which of CLDR's two sets of rules applies.\n\nThey are genuinely different rules, not two uses of one: English's *cardinal* 3 is `other`\n(\"3 weeks\") while its *ordinal* 3 is `few` (\"3rd\"). Nothing can pick the right form without\nbeing told which question is being asked, and the arm that chose the key already knows.",
       "oneOf": [
@@ -999,6 +1311,57 @@
       ],
       "type": "string"
     },
+    "Escalation": {
+      "description": "Who receives a question or an approval request (O5).",
+      "oneOf": [
+        {
+          "description": "The owner of the list the task is on.",
+          "properties": {
+            "to": {
+              "const": "listOwner",
+              "type": "string"
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Whoever created the task; the list owner when that is unknown.",
+          "properties": {
+            "to": {
+              "const": "taskCreator",
+              "type": "string"
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "These people (by user id), in order; the first is handed the task.",
+          "properties": {
+            "to": {
+              "const": "people",
+              "type": "string"
+            },
+            "userIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "to",
+            "userIds"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Estimate": {
       "description": "One estimate, as the server answers it. A missing section is \"not estimated\", never zero.",
       "properties": {
@@ -1074,6 +1437,48 @@
         "label",
         "sortKey"
       ],
+      "type": "object"
+    },
+    "ExperimentFirst": {
+      "description": "When an idea runs an experiment first: confidence below one level and risk at or above another.",
+      "properties": {
+        "confidenceBelow": {
+          "$ref": "#/$defs/Level"
+        },
+        "riskAtLeast": {
+          "$ref": "#/$defs/Level"
+        }
+      },
+      "required": [
+        "confidenceBelow",
+        "riskAtLeast"
+      ],
+      "type": "object"
+    },
+    "ExperimentFirstOverride": {
+      "description": "[`ExperimentFirst`], each field optional.",
+      "properties": {
+        "confidenceBelow": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "riskAtLeast": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "type": "object"
     },
     "ExperimentLink": {
@@ -1592,6 +1997,50 @@
       ],
       "type": "string"
     },
+    "GuardrailOverride": {
+      "description": "[`GuardrailThresholds`], each field optional.",
+      "properties": {
+        "refuseAtBreachProbability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Probability"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewAtBreachProbability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Probability"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "GuardrailThresholds": {
+      "description": "Where a guardrail's breach probability sends an idea.",
+      "properties": {
+        "refuseAtBreachProbability": {
+          "$ref": "#/$defs/Probability",
+          "description": "At or above: `dont`."
+        },
+        "reviewAtBreachProbability": {
+          "$ref": "#/$defs/Probability",
+          "description": "At or above: `needs-review`."
+        }
+      },
+      "required": [
+        "reviewAtBreachProbability",
+        "refuseAtBreachProbability"
+      ],
+      "type": "object"
+    },
     "Inline": {
       "description": "One run inside a block.",
       "oneOf": [
@@ -1717,6 +2166,15 @@
         "suspended"
       ],
       "type": "object"
+    },
+    "Level": {
+      "description": "A three-step scale: risk, and confidence.",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "type": "string"
     },
     "ListAgentConfig": {
       "description": "`{ enabledTypes, defaultAgentId, allowMemberAssignment }` — the shape the server stores and,\nsince 2026-08-29, emits as `aiAgentConfig` beside the plain `aiAgentsEnabled` array. It carries\nthe default agent the array cannot express.",
@@ -1970,6 +2428,67 @@
       ],
       "type": "object"
     },
+    "ListPolicy": {
+      "description": "What `GetListOrchestrationPolicy` answers: both stored layers and the policy agents on the list\nrun under.",
+      "properties": {
+        "canEdit": {
+          "$ref": "#/$defs/PolicyCanEdit",
+          "default": {
+            "list": false,
+            "project": false
+          }
+        },
+        "effective": {
+          "$ref": "#/$defs/Policy",
+          "description": "The default, then the project's layer, then the list's. `effective.tradeoff` absent means\nno layer states a trade-off: no policy, and no label is drawn."
+        },
+        "engine": {
+          "default": "",
+          "description": "Which engine resolved it on the server (`core`, or `typescript` when the mirror answered).",
+          "type": "string"
+        },
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The list's own override. `None` inherits everything."
+        },
+        "listId": {
+          "type": "string"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The project's override. `None`: the default, or no project."
+        },
+        "projectId": {
+          "default": null,
+          "description": "`None` for a list in no project.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "listId",
+        "effective"
+      ],
+      "type": "object"
+    },
     "ListRemote": {
       "description": "`list.remote`: which GitHub Project a GitHub-backed list mirrors (web\n`lib/backends/list-wire.ts`).\n\nThe counterpart of [`super::task::TaskRemote`] one level up, and a simpler shape: web fills all\nthree keys or sends `null` for the whole object, never a partial one — `null` for a classic\nlist, for an iteration list, which is a tag rather than a bound board, and for a board whose\nGitHub installation row has gone. They are still `#[serde(default)]`, for the same reason every\nfield in this module is: a thinner payload from a server this build does not know must not fail\nthe whole list.",
       "properties": {
@@ -2199,6 +2718,48 @@
       ],
       "type": "object"
     },
+    "MigrationAutonomy": {
+      "description": "The two migration answers.",
+      "properties": {
+        "additive": {
+          "$ref": "#/$defs/Autonomy"
+        },
+        "destructive": {
+          "$ref": "#/$defs/Autonomy"
+        }
+      },
+      "required": [
+        "additive",
+        "destructive"
+      ],
+      "type": "object"
+    },
+    "MigrationOverride": {
+      "description": "[`MigrationAutonomy`], each field optional.",
+      "properties": {
+        "additive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destructive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "MonthWeekday": {
       "properties": {
         "weekOfMonth": {
@@ -2302,6 +2863,85 @@
       ],
       "type": "object"
     },
+    "Policy": {
+      "description": "A policy with every field decided: what [`resolve`] answers.",
+      "properties": {
+        "autonomy": {
+          "$ref": "#/$defs/AutonomyPolicy"
+        },
+        "escalation": {
+          "$ref": "#/$defs/Escalation"
+        },
+        "routing": {
+          "$ref": "#/$defs/Routing"
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TradeoffPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "How an estimate is labelled and ordered. Absent when no layer stores one: no policy, so no\nlabel is drawn (ADEV-273, [`crate::tradeoff`] T1)."
+        }
+      },
+      "required": [
+        "routing",
+        "autonomy",
+        "escalation"
+      ],
+      "type": "object"
+    },
+    "PolicyCanEdit": {
+      "description": "Who may change what, as the server decides it for this caller.",
+      "properties": {
+        "list": {
+          "type": "boolean"
+        },
+        "project": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "list",
+        "project"
+      ],
+      "type": "object"
+    },
+    "PolicyOverride": {
+      "description": "What a project or a list stores: any subset of a [`Policy`]. An absent key inherits.\n\nFor the two routing fields `null` is a value — \"any agent\" — so it overrides an inherited one;\nonly an absent key inherits.",
+      "properties": {
+        "autonomy": {
+          "$ref": "#/$defs/AutonomyOverride"
+        },
+        "escalation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Escalation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routing": {
+          "$ref": "#/$defs/RoutingOverride"
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TradeoffOverride"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Priority": {
       "description": "How urgent, 0-3.\n\n**Decoded leniently.** The server's schema puts no cap on `priority`, and two production tasks\nwere observed carrying `4`. Swift's default enum decode threw on those, which failed the decode\nof the WHOLE tasks array and silently broke sync for that account. An unknown value reads as\n[`Priority::None`] so the task stays usable.",
       "enum": [
@@ -2319,6 +2959,11 @@
         "PUBLIC"
       ],
       "type": "string"
+    },
+    "Probability": {
+      "description": "A probability: a number from 0 to 1. Anything else is refused when the policy is read.",
+      "format": "double",
+      "type": "number"
     },
     "Project": {
       "properties": {
@@ -2409,6 +3054,23 @@
       "required": [
         "id"
       ],
+      "type": "object"
+    },
+    "ProjectConnectors": {
+      "description": "What `GetProjectConnectors` answers: the project's connectors.",
+      "properties": {
+        "connectors": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Connector"
+          },
+          "type": "array"
+        },
+        "projectId": {
+          "default": "",
+          "type": "string"
+        }
+      },
       "type": "object"
     },
     "ProjectGoals": {
@@ -2505,6 +3167,42 @@
       },
       "required": [
         "userId"
+      ],
+      "type": "object"
+    },
+    "ProjectPolicy": {
+      "description": "What `SetProjectTradeoff` answers: the project's view after the write.",
+      "properties": {
+        "canEdit": {
+          "default": false,
+          "type": "boolean"
+        },
+        "effective": {
+          "$ref": "#/$defs/Policy",
+          "description": "The project's layer over the default, before any list's override."
+        },
+        "engine": {
+          "default": "",
+          "type": "string"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "projectId",
+        "effective"
       ],
       "type": "object"
     },
@@ -2721,6 +3419,96 @@
       "required": [
         "ok"
       ],
+      "type": "object"
+    },
+    "RiskOverride": {
+      "description": "[`RiskThresholds`], each field optional.",
+      "properties": {
+        "refuseAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "RiskThresholds": {
+      "description": "Where the risk level sends an idea.",
+      "properties": {
+        "refuseAt": {
+          "$ref": "#/$defs/Level",
+          "description": "At or above: `dont`."
+        },
+        "reviewAt": {
+          "$ref": "#/$defs/Level",
+          "description": "At or above: `needs-review`."
+        }
+      },
+      "required": [
+        "reviewAt",
+        "refuseAt"
+      ],
+      "type": "object"
+    },
+    "Routing": {
+      "description": "Who takes unassigned Ready work on a list (O3).",
+      "properties": {
+        "agents": {
+          "default": null,
+          "description": "The agents (by mailbox) that may work this list. `null`: any agent.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "assignTo": {
+          "default": null,
+          "description": "The one agent (by mailbox, e.g. `claude`) that takes an unassigned Ready task. `null`: any\nadmitted agent, and the claim decides.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "RoutingOverride": {
+      "description": "[`Routing`], each field absent (inherit), `null` (any) or set.",
+      "properties": {
+        "agents": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "assignTo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "RowKind": {
@@ -3972,6 +4760,73 @@
       },
       "type": "object"
     },
+    "TradeoffOverride": {
+      "description": "What a project or a list stores under `tradeoff`: any subset of a [`TradeoffPolicy`].",
+      "properties": {
+        "experimentFirst": {
+          "$ref": "#/$defs/ExperimentFirstOverride"
+        },
+        "goalOrder": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "guardrail": {
+          "$ref": "#/$defs/GuardrailOverride"
+        },
+        "minConfidenceToAct": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Level"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskOverride"
+        }
+      },
+      "type": "object"
+    },
+    "TradeoffPolicy": {
+      "description": "A trade-off policy with every field decided.",
+      "properties": {
+        "experimentFirst": {
+          "$ref": "#/$defs/ExperimentFirst"
+        },
+        "goalOrder": {
+          "description": "The goals, most important first. They order ideas that tie on everything above them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "guardrail": {
+          "$ref": "#/$defs/GuardrailThresholds"
+        },
+        "minConfidenceToAct": {
+          "$ref": "#/$defs/Level",
+          "description": "The least confidence an agent may promote an idea on (`PromoteIdea`'s floor)."
+        },
+        "risk": {
+          "$ref": "#/$defs/RiskThresholds"
+        }
+      },
+      "required": [
+        "goalOrder",
+        "risk",
+        "guardrail",
+        "experimentFirst",
+        "minConfidenceToAct"
+      ],
+      "type": "object"
+    },
     "User": {
       "properties": {
         "aiAgentType": {
@@ -4097,6 +4952,12 @@
     "connectFields": {
       "$ref": "#/$defs/ConnectFields"
     },
+    "connector": {
+      "$ref": "#/$defs/Connector"
+    },
+    "connectorTest": {
+      "$ref": "#/$defs/ConnectorTest"
+    },
     "credentialRow": {
       "$ref": "#/$defs/CredentialRow"
     },
@@ -4118,6 +4979,9 @@
     "listGoalLinks": {
       "$ref": "#/$defs/ListGoalLinks"
     },
+    "listOrchestrationPolicy": {
+      "$ref": "#/$defs/ListPolicy"
+    },
     "listPicks": {
       "$ref": "#/$defs/ListPicks"
     },
@@ -4136,8 +5000,14 @@
     "project": {
       "$ref": "#/$defs/Project"
     },
+    "projectConnectors": {
+      "$ref": "#/$defs/ProjectConnectors"
+    },
     "projectGoals": {
       "$ref": "#/$defs/ProjectGoals"
+    },
+    "projectOrchestrationPolicy": {
+      "$ref": "#/$defs/ProjectPolicy"
     },
     "recentlyCompletedPick": {
       "$ref": "#/$defs/RecentlyCompletedPick"
@@ -4222,6 +5092,11 @@
     "reminderPick",
     "githubApp",
     "projectGoals",
+    "projectConnectors",
+    "connector",
+    "connectorTest",
+    "listOrchestrationPolicy",
+    "projectOrchestrationPolicy",
     "taskGoalLinks",
     "listGoalLinks",
     "taskEstimates",

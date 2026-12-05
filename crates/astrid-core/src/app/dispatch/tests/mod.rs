@@ -24,6 +24,7 @@ mod goals;
 mod list_filters;
 mod lists;
 mod network;
+mod project_settings;
 mod reminders;
 mod row_json;
 mod shell;

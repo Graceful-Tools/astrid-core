@@ -331,7 +331,7 @@ pub fn optimistic(
 }
 
 /// The server's refusal code, rather than the whole body, so a shell can pick its words.
-fn refusal(error: ApiError) -> ServiceError {
+pub(super) fn refusal(error: ApiError) -> ServiceError {
     match error {
         ApiError::Http { status, message } => {
             let code = serde_json::from_str::<Value>(&message)

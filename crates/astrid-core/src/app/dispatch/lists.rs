@@ -27,6 +27,71 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         },
         Command::ResolveShortcode { code } => answer(app.context.share().resolve(&code).await),
         Command::ListAgentOptions { list_id } => list_agent_options(app, &list_id).await,
+        Command::GetProjectConnectors { project_id } => answer(
+            app.context
+                .project_sources()
+                .refresh(&project_id)
+                .await
+                .map(|answer| answer.connectors),
+        ),
+        Command::ConnectProjectSource {
+            project_id,
+            source_kind,
+            service_key,
+            endpoint_url,
+            credential,
+        } => answer(
+            app.context
+                .project_sources()
+                .connect(
+                    &project_id,
+                    crate::services::project_sources::ConnectDraft {
+                        kind: source_kind,
+                        service_key,
+                        endpoint_url,
+                        credential,
+                    },
+                )
+                .await
+                .map(|(connector, _)| connector),
+        ),
+        Command::TestProjectConnector {
+            project_id,
+            connector_id,
+            metric_key,
+        } => answer(
+            app.context
+                .project_sources()
+                .test(&project_id, &connector_id, metric_key.as_deref())
+                .await
+                .map(|(tested, _)| tested),
+        ),
+        Command::RemoveProjectConnector {
+            project_id,
+            connector_id,
+        } => answer(
+            app.context
+                .project_sources()
+                .remove(&project_id, &connector_id)
+                .await
+                .map(|answer| answer.connectors),
+        ),
+        Command::GetListOrchestrationPolicy { list_id } => answer(
+            app.context
+                .orchestration_policy()
+                .refresh_list(&list_id)
+                .await
+                .map(|answer| answer.policy),
+        ),
+        Command::SetProjectTradeoff {
+            project_id,
+            tradeoff,
+        } => answer(
+            app.context
+                .orchestration_policy()
+                .set_project_tradeoff(&project_id, tradeoff)
+                .await,
+        ),
         Command::ListInsights {
             list_id,
             days,
