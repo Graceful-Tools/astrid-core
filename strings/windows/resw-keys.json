@@ -899,5 +899,20 @@
     "your_data_2.Text",
     "your_own_agents.Text",
     "your_tasks_on_this_machine_and.Text"
-  ]
+  ],
+  "positions": {
+    "repeat_on_month_and_day": [
+      0,
+      1
+    ],
+    "stats_completed": [
+      0
+    ],
+    "stats_inspired": [
+      0
+    ],
+    "stats_supported": [
+      0
+    ]
+  }
 }

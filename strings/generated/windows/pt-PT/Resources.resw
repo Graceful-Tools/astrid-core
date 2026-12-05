@@ -3869,13 +3869,13 @@
     <value>Data de vencimento</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>Concluídas</value>
+    <value>{0} concluídas</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>Inspiradas</value>
+    <value>{0} inspiradas</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>Apoiadas</value>
+    <value>{0} apoiadas</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>Tentar novamente</value>

@@ -1,1 +1,5 @@
-{}
+{
+  "stats_completed": "{arg0} abgeschlossen",
+  "stats_inspired": "{arg0} inspiriert",
+  "stats_supported": "{arg0} unterstützt"
+}

@@ -404,7 +404,7 @@
   "repeat_from_due_date": "ab Fälligkeitsdatum",
   "repeat_on_day_of_month": "am {ordinal}",
   "repeat_on_last_weekday": "am letzten {weekday}",
-  "repeat_on_month_and_day": "am {month} {ordinal}",
+  "repeat_on_month_and_day": "am {ordinal} {month}",
   "repeat_on_nth_weekday": "am {ordinal} {weekday}",
   "repeat_on_weekdays": "am {weekdays}",
   "repeating_1st": "1.",

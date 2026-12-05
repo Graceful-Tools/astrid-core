@@ -946,6 +946,21 @@
     "smart_subtasks": {},
     "smart_subtasks_hint": {},
     "smart_title": {},
+    "stats_completed": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "stats_inspired": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "stats_supported": {
+      "args": [
+        "arg0"
+      ]
+    },
     "status_live_updates_off.Text": {},
     "status_offline.Text": {},
     "statuses.Text": {},

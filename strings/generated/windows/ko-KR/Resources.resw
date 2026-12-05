@@ -3869,13 +3869,13 @@
     <value>기한</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>완료</value>
+    <value>{0}개 완료</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>영감</value>
+    <value>{0}개 영감</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>지원</value>
+    <value>{0}개 지원</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>재시도</value>

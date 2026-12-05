@@ -3869,13 +3869,13 @@
     <value>По сроку</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>Завершено</value>
+    <value>{0} завершено</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>Вдохновлено</value>
+    <value>{0} вдохновлено</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>Поддержано</value>
+    <value>{0} поддержано</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>Повторить</value>

@@ -170,6 +170,12 @@ fn positions(text: &str) -> Vec<usize> {
     found.into_iter().collect()
 }
 
+/// Whether a generated English string is not Windows' own: different `{0}` positions, or different
+/// words once case, a trailing ellipsis and the placeholder syntax are set aside.
+fn means_something_else(windows: &str, generated: &str) -> bool {
+    positions(windows) != positions(generated) || same_words(windows) != same_words(generated)
+}
+
 /// `{0}` → `{arg0}`: the catalog is ICU with named arguments, and Windows' positions are named.
 fn named(text: &str) -> String {
     let mut out = String::new();
@@ -357,9 +363,17 @@ fn run(root: &Path, windows_repo: &Path, web_repo: &Path) -> Result<(), String> 
                 .map(|keys| keys.keys().cloned().collect())
         })
         .unwrap_or_default();
+    // A name the other sections generate is still Windows' own when Windows' English means
+    // something else (ADEV-564): `{0} finished` under a shared `Completed` lost the count in every
+    // language. Windows' word then shadows the shared one in the Windows resw.
     let mine: Vec<&String> = english
         .keys()
-        .filter(|name| !generated.contains_key(*name) || previous.contains(*name))
+        .filter(|name| {
+            previous.contains(*name)
+                || generated
+                    .get(*name)
+                    .is_none_or(|theirs| means_something_else(&english[*name], theirs))
+        })
         .collect();
 
     let mut core_english = strings_of(&strings.join("en.json"));
@@ -531,6 +545,20 @@ fn run(root: &Path, windows_repo: &Path, web_repo: &Path) -> Result<(), String> 
                 )),
             ),
             ("keys".to_string(), strs(english.keys().cloned())),
+            (
+                "positions".to_string(),
+                object(english.iter().filter_map(|(name, text)| {
+                    let spots = positions(text);
+                    (!spots.is_empty()).then(|| {
+                        (
+                            name.clone(),
+                            Value::Array(
+                                spots.into_iter().map(|n| Value::from(n as u64)).collect(),
+                            ),
+                        )
+                    })
+                })),
+            ),
         ]),
     )?;
 

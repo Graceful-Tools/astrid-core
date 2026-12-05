@@ -55,7 +55,7 @@
 //! resource at all, so an ordinal key reaches them as one flat resource per category and the client
 //! picks. See [`KeySpec::ordinal`].
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
@@ -151,6 +151,10 @@ struct Catalog {
     /// language has to carry (`strings/windows/resw-keys.json`). Empty when there is no Windows
     /// section.
     resw_keys: Vec<String>,
+    /// The `{0}`-style positions Windows' own English uses, by name, for the names that have any
+    /// (`strings/windows/resw-keys.json`'s `positions`). `check-strings` holds each generated
+    /// language to them (ADEV-564).
+    resw_positions: BTreeMap<String, Vec<usize>>,
 }
 
 // ── Reading the source ──────────────────────────────────────────────────────────────────────────
@@ -206,6 +210,7 @@ fn read_catalog(root: &Path) -> Result<Catalog, String> {
     let windows_dir = dir.join(WINDOWS);
     let has_windows = windows_dir.join("catalog.json").is_file();
     let mut resw_keys = Vec::new();
+    let mut resw_positions = BTreeMap::new();
     if has_windows {
         for (key, spec) in read_keys(&windows_dir.join("catalog.json"), Section::Windows)? {
             if keys.contains_key(&key) {
@@ -225,6 +230,18 @@ fn read_catalog(root: &Path) -> Result<Catalog, String> {
             .filter_map(Value::as_str)
             .map(str::to_string)
             .collect();
+        if let Some(Value::Object(positions)) = listed.get("positions") {
+            for (name, spots) in positions {
+                let spots = spots
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_u64)
+                    .map(|n| n as usize)
+                    .collect();
+                resw_positions.insert(name.clone(), spots);
+            }
+        }
     }
 
     let mut messages = BTreeMap::new();
@@ -264,6 +281,7 @@ fn read_catalog(root: &Path) -> Result<Catalog, String> {
         keys,
         messages,
         resw_keys,
+        resw_positions,
     })
 }
 
@@ -404,13 +422,13 @@ fn problems(catalog: &Catalog) -> Vec<String> {
     // (AITD-662). Only Apple would tell them apart.
     let mut flat: BTreeMap<String, Vec<&str>> = BTreeMap::new();
     for (key, spec) in &catalog.keys {
-        // A Windows-section name is already a resource name, and exists nowhere else.
-        let name = if spec.section == Section::Windows {
-            key.clone()
-        } else {
-            underscored(key)
-        };
-        flat.entry(name).or_default().push(key);
+        // A Windows-section name is already a resource name, and exists nowhere else. It may
+        // share one with a portable key: that is the override (ADEV-564), and the Windows resw
+        // carries the Windows word.
+        if spec.section == Section::Windows {
+            continue;
+        }
+        flat.entry(underscored(key)).or_default().push(key);
     }
     for (name, keys) in flat {
         if keys.len() > 1 {
@@ -434,6 +452,26 @@ fn problems(catalog: &Catalog) -> Vec<String> {
                      would not carry it",
                     locale.windows
                 ));
+            }
+        }
+    }
+
+    // 1c. A name Windows' English gives `{0}`s is generated with the same ones, in every language
+    //     (ADEV-564). A shared "Completed" under Windows' `{0} finished` dropped the count in all
+    //     twelve, and nothing said so.
+    for locale in &catalog.locales {
+        let rows: BTreeMap<String, String> = windows_rows(catalog, locale).into_iter().collect();
+        for (name, want) in &catalog.resw_positions {
+            if let Some(text) = rows.get(name) {
+                let got = numbered(text);
+                if &got != want {
+                    problems.push(format!(
+                        "{name} in strings/generated/windows/{}/Resources.resw uses positions \
+                         {got:?}, but astrid-windows' Strings/en-US/Resources.resw uses {want:?}; \
+                         give Windows its own word in strings/{WINDOWS}/ (ADEV-564)",
+                        locale.windows
+                    ));
+                }
             }
         }
     }
@@ -607,6 +645,21 @@ fn placeholders(message: &str) -> Vec<&str> {
     found
 }
 
+/// The distinct `{0}`-style positions in a message, in order.
+fn numbered(message: &str) -> Vec<usize> {
+    let mut found = BTreeSet::new();
+    let mut rest = message;
+    while let Some(open) = rest.find('{') {
+        rest = &rest[open + 1..];
+        let Some(close) = rest.find('}') else { break };
+        if let Ok(n) = rest[..close].parse::<usize>() {
+            found.insert(n);
+        }
+        rest = &rest[close + 1..];
+    }
+    found.into_iter().collect()
+}
+
 // ── Respelling a key and a message for one platform ─────────────────────────────────────────────
 
 /// A dotted key as a flat resource name. The swap astrid-windows' `Strings.Get` already makes.
@@ -687,11 +740,31 @@ fn resw_forms(
     every
 }
 
+/// The names the Windows section spells for itself.
+fn windows_owned(catalog: &Catalog) -> BTreeSet<&str> {
+    catalog
+        .keys
+        .iter()
+        .filter(|(_, spec)| spec.section == Section::Windows)
+        .map(|(key, _)| key.as_str())
+        .collect()
+}
+
+/// Whether Windows' own word replaces this portable key's in the resw: the Windows section has a
+/// name that is the same resource (`stats_completed` for `stats.completed`, ADEV-564).
+fn shadowed(key: &str, spec: &KeySpec, owned: &BTreeSet<&str>) -> bool {
+    spec.section != Section::Windows && owned.contains(resw_name(key, spec).as_str())
+}
+
 /// Every resource name `windows()` writes for a language — plural keys as one name per category.
 fn windows_names(catalog: &Catalog, locale: &Locale) -> Vec<String> {
     let table = &catalog.messages[&locale.tag];
+    let owned = windows_owned(catalog);
     let mut names = Vec::new();
     for (key, spec) in &catalog.keys {
+        if shadowed(key, spec, &owned) {
+            continue;
+        }
         let name = resw_name(key, spec);
         match table.get(key) {
             None => {}
@@ -905,33 +978,42 @@ fn android(catalog: &Catalog, locale: &Locale) -> String {
 /// Windows has no plural resource, so a plural key becomes one resource per category — named
 /// `<key>_one`, `<key>_other` — and the shell picks. That is what astrid-windows already does by
 /// hand with its separate `repeat.every_day` and `repeat.every_n_days`.
-fn windows(catalog: &Catalog, locale: &Locale) -> String {
+fn windows_rows(catalog: &Catalog, locale: &Locale) -> Vec<(String, String)> {
     let table = &catalog.messages[&locale.tag];
-    let mut body = String::new();
+    let owned = windows_owned(catalog);
     let render = |index: usize| format!("{{{index}}}");
-    let mut row = |name: &str, text: &str| {
-        body.push_str(&format!(
-            "  <data name=\"{}\" xml:space=\"preserve\">\n    <value>{}</value>\n  </data>\n",
-            escape_xml(name),
-            escape_xml(text)
-        ));
-    };
+    let mut rows = Vec::new();
     for (key, spec) in &catalog.keys {
         let Some(message) = table.get(key) else {
             continue;
         };
+        if shadowed(key, spec, &owned) {
+            continue;
+        }
         let name = resw_name(key, spec);
         match message {
-            Message::Simple(text) => row(&name, &positional(text, &spec.args, render)),
+            Message::Simple(text) => rows.push((name, positional(text, &spec.args, render))),
             Message::Plural(forms) => {
                 for (category, text) in resw_forms(catalog, key, forms) {
-                    row(
-                        &format!("{name}_{category}"),
-                        &positional(&text, &spec.args, render),
-                    );
+                    rows.push((
+                        format!("{name}_{category}"),
+                        positional(&text, &spec.args, render),
+                    ));
                 }
             }
         }
+    }
+    rows
+}
+
+fn windows(catalog: &Catalog, locale: &Locale) -> String {
+    let mut body = String::new();
+    for (name, text) in windows_rows(catalog, locale) {
+        body.push_str(&format!(
+            "  <data name=\"{}\" xml:space=\"preserve\">\n    <value>{}</value>\n  </data>\n",
+            escape_xml(&name),
+            escape_xml(&text)
+        ));
     }
     format!(
         "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<root>\n  <!--\n    GENERATED by `cargo xtask gen-strings` from astrid-core strings/ ({}, {}). Do not edit.\n\n    A resource name cannot contain a dot and a slash makes a scope, so the core's dotted keys\n    are stored flat with underscores — the swap Strings.Get already makes.\n  -->\n  <resheader name=\"resmimetype\"><value>text/microsoft-resx</value></resheader>\n  <resheader name=\"version\"><value>2.0</value></resheader>\n  <resheader name=\"reader\"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a2c561934e089</value></resheader>\n  <resheader name=\"writer\"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a2c561934e089</value></resheader>\n{body}</root>\n",
@@ -1271,6 +1353,7 @@ mod tests {
                 BTreeMap::from([(key.to_string(), message)]),
             )]),
             resw_keys: Vec::new(),
+            resw_positions: BTreeMap::new(),
         }
     }
 
@@ -1324,6 +1407,54 @@ mod tests {
             !found
                 .iter()
                 .any(|p| p.contains("account_2.Text is in astrid-windows")),
+            "{found:?}"
+        );
+    }
+
+    /// ADEV-564: a shared `stats.completed` ("Completed") and Windows' own `stats_completed`
+    /// ("{0} finished") are one resource name. The Windows word wins in the resw, the portable word
+    /// stays on every other platform, and the collision is not a problem.
+    #[test]
+    fn a_windows_name_shadows_a_shared_key_of_the_same_resource_adev564() {
+        let catalog = catalog_of(&[
+            ("stats.completed", shared(&[]), "Completed"),
+            (
+                "stats_completed",
+                windows_spec(&["arg0"]),
+                "{arg0} finished",
+            ),
+        ]);
+        let locale = &catalog.locales[0];
+        let resw = windows(&catalog, locale);
+        assert!(resw.contains("<value>{0} finished</value>"), "{resw}");
+        assert!(!resw.contains("<value>Completed</value>"), "{resw}");
+        assert_eq!(
+            resw.matches("name=\"stats_completed\"").count(),
+            1,
+            "{resw}"
+        );
+        assert!(web(&catalog, locale).contains("Completed"));
+        assert!(windows_names(&catalog, locale).contains(&"stats_completed".to_string()));
+        let found = problems(&catalog);
+        assert!(
+            about(&found, "are all `stats_completed`").is_empty(),
+            "{found:?}"
+        );
+    }
+
+    /// ADEV-564: a generated value whose `{0}`s are not Windows' own fails the gate, so a shared
+    /// word cannot silently drop a count again.
+    #[test]
+    fn a_placeholder_mismatch_with_windows_english_fails_adev564() {
+        let mut catalog = catalog_of(&[("stats.completed", shared(&[]), "Completed")]);
+        catalog
+            .resw_positions
+            .insert("stats_completed".into(), vec![0]);
+        let found = problems(&catalog);
+        assert!(
+            found
+                .iter()
+                .any(|p| p.contains("stats_completed") && p.contains("positions")),
             "{found:?}"
         );
     }

@@ -115,7 +115,7 @@
   "repeat.from_due_date": "ab Fälligkeitsdatum",
   "repeat.on_day_of_month": "am {ordinal}",
   "repeat.on_last_weekday": "am letzten {weekday}",
-  "repeat.on_month_and_day": "am {month} {ordinal}",
+  "repeat.on_month_and_day": "am {ordinal} {month}",
   "repeat.on_nth_weekday": "am {ordinal} {weekday}",
   "repeat.on_weekdays": "am {weekdays}",
   "repeating.custom": "Benutzerdefiniert…",

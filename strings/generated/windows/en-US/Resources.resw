@@ -3869,13 +3869,13 @@
     <value>When it is due</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>Completed</value>
+    <value>{0} finished</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>Inspired</value>
+    <value>{0} inspired</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>Supported</value>
+    <value>{0} supported</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>Retry</value>
