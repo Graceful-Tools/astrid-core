@@ -86,6 +86,12 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::ShareList { .. }
         | Command::ResolveShortcode { .. }
         | Command::ListAgentOptions { .. }
+        | Command::GetProjectConnectors { .. }
+        | Command::ConnectProjectSource { .. }
+        | Command::TestProjectConnector { .. }
+        | Command::RemoveProjectConnector { .. }
+        | Command::GetListOrchestrationPolicy { .. }
+        | Command::SetProjectTradeoff { .. }
         | Command::ListInsights { .. }
         | Command::CreateList { .. }
         | Command::UpdateList { .. }

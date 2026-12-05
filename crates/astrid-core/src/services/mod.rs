@@ -32,10 +32,12 @@ pub mod list;
 pub mod list_defaults;
 pub mod members;
 pub mod notifications;
+pub mod orchestration_policy;
 /// Task detail's GitHub project fields, and so the whole of what `github-project-fields` removes
 /// from a partner build (task `86a95710`).
 #[cfg(feature = "github-project-fields")]
 pub mod project_fields;
+pub mod project_sources;
 pub mod search;
 pub mod share;
 pub mod task;
@@ -110,6 +112,16 @@ impl Context {
     /// A project's goals and guardrails (ADEV-187).
     pub fn goals(&self) -> goals::GoalsService {
         goals::GoalsService::new(self.clone())
+    }
+
+    /// A project's connectors to outside services. Online-only writes (ADEV-590).
+    pub fn project_sources(&self) -> project_sources::ProjectSourcesService {
+        project_sources::ProjectSourcesService::new(self.clone())
+    }
+
+    /// A list's effective orchestration policy, and a project's trade-off half (ADEV-590).
+    pub fn orchestration_policy(&self) -> orchestration_policy::OrchestrationPolicyService {
+        orchestration_policy::OrchestrationPolicyService::new(self.clone())
     }
 
     /// A task's goal links, estimate and experiment results, read-only (ADEV-285).

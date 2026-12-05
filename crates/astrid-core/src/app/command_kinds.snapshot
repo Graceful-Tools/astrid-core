@@ -31,6 +31,7 @@ commitAllEditing
 completeSignIn
 completeTask
 connectCopilot
+connectProjectSource
 connectProvider
 connections
 contacts
@@ -77,6 +78,8 @@ filterOptions
 forgetChatMessage
 getListGoalLinks
 getListGoals
+getListOrchestrationPolicy
+getProjectConnectors
 getProjectGoals
 getTaskEstimate
 getTaskExperiment
@@ -144,6 +147,7 @@ reminderTriageDeck
 remindersDue
 removeBoardStatus
 removeMember
+removeProjectConnector
 removeTaskBlocker
 removeTaskFromList
 renameBoardStatus
@@ -186,6 +190,7 @@ setManualOrder
 setMemberRole
 setMyTasksFilters
 setProjectGoals
+setProjectTradeoff
 setTaskGoalLinks
 setTaskLists
 setTaskProjectField
@@ -213,6 +218,7 @@ taskProjectFields
 taskStatusOptions
 tasks
 testAgentCredential
+testProjectConnector
 testWebhook
 theme
 titleDisplay

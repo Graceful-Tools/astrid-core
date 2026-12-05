@@ -359,6 +359,37 @@ pub fn project_goals(project_id: &str) -> String {
     format!("{}/goals", project(project_id))
 }
 
+/// A project's connectors to outside services: `GET`, and `POST { kind, serviceKey, … }` for an
+/// owner or admin, never an agent (web ADEV-277; ADEV-590).
+pub fn project_connectors(project_id: &str) -> String {
+    format!("{}/connectors", project(project_id))
+}
+
+/// One connector: `DELETE` removes it (ADEV-590).
+pub fn project_connector(project_id: &str, connector_id: &str) -> String {
+    format!(
+        "{}/{}",
+        project_connectors(project_id),
+        escaped_path_component(connector_id)
+    )
+}
+
+/// `POST { metricKey? }`: call the connector's service once and record how it went (ADEV-590).
+pub fn project_connector_test(project_id: &str, connector_id: &str) -> String {
+    format!("{}/test", project_connector(project_id, connector_id))
+}
+
+/// A project's orchestration policy: `GET`, and `PUT { policy }` for an owner or admin, never an
+/// agent (web AWTD-1693; ADEV-590).
+pub fn project_orchestration_policy(project_id: &str) -> String {
+    format!("{}/orchestration-policy", project(project_id))
+}
+
+/// A list's effective orchestration policy and the layers under it (read; web AWTD-1693).
+pub fn list_orchestration_policy(list_id: &str) -> String {
+    format!("{}/orchestration-policy", list(list_id))
+}
+
 /// The goals of the project a list is in (read-only; web ADEV-179).
 pub fn list_goals(list_id: &str) -> String {
     format!("{}/goals", list(list_id))

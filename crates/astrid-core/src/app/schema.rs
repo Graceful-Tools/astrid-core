@@ -130,6 +130,11 @@ pub struct WireModels {
 
     // ── Goals and guardrails, which the clients show and edit (ADEV-187) ──────────────────────
     project_goals: crate::services::goals::ProjectGoals,
+    project_connectors: crate::services::project_sources::ProjectConnectors,
+    connector: crate::services::project_sources::Connector,
+    connector_test: crate::services::project_sources::ConnectorTest,
+    list_orchestration_policy: crate::services::orchestration_policy::ListPolicy,
+    project_orchestration_policy: crate::services::orchestration_policy::ProjectPolicy,
     task_goal_links: crate::services::goal_signals::TaskGoalLinks,
     list_goal_links: crate::services::goal_signals::ListGoalLinks,
     task_estimates: crate::services::goal_signals::TaskEstimates,

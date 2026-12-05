@@ -286,6 +286,58 @@ pub enum Command {
         #[serde(default)]
         guardrails: Vec<crate::services::goals::GuardrailDraft>,
     },
+    /// A project's connectors to outside services, cached (ADEV-590; web ADEV-277). Answers
+    /// `{ projectId, connectors }`; offline, the cache answers. A refusal (an agent, not an owner
+    /// or admin, the capability off) is a failure: draw no section. A connector never carries its
+    /// credential, only `hasCredential`.
+    GetProjectConnectors {
+        project_id: String,
+    },
+    /// Connect a service to a project. `endpointUrl` and `credential` only when the service asks
+    /// for them (`projectSourceConnectFields`). Online only and never journalled: a credential
+    /// is not kept in the journal. Answers the new connector; a refusal is a plain failure.
+    ConnectProjectSource {
+        project_id: String,
+        /// `metric`, `experiment` or `estimator`. Not `kind`, which names the command; it is the
+        /// connector's `kind` on the wire.
+        source_kind: String,
+        service_key: String,
+        #[serde(default)]
+        endpoint_url: Option<String>,
+        #[serde(default)]
+        credential: Option<String>,
+    },
+    /// Call a connector's service once and record how it went. With a `metricKey` the reading for
+    /// that key comes back. Online only. A service that did not answer is `ok: false`, not a
+    /// failed command. Answers `{ ok, error, reading, connector }`.
+    TestProjectConnector {
+        project_id: String,
+        connector_id: String,
+        #[serde(default)]
+        metric_key: Option<String>,
+    },
+    /// Remove a connector. Online only. Answers the project's remaining connectors, as
+    /// `getProjectConnectors` does.
+    RemoveProjectConnector {
+        project_id: String,
+        connector_id: String,
+    },
+    /// A list's orchestration policy (ADEV-590; web AWTD-1693): `{ listId, projectId, list,
+    /// project, effective, engine, canEdit }`. `effective.tradeoff` absent means no layer states a
+    /// trade-off. Cached; offline, the cache answers, and with none cached it fails.
+    GetListOrchestrationPolicy {
+        list_id: String,
+    },
+    /// Save a project's `tradeoff` policy (the "How ideas are judged" switch and thresholds); a
+    /// missing or null `tradeoff` switches it off. Only that key is written: the project's other
+    /// policy keys are kept as stored. Online only. Answers `{ projectId, project, effective,
+    /// engine, canEdit }`. A `403` (an agent, not an owner or admin) or a `400` (a threshold the
+    /// rules do not know) is a plain failure.
+    SetProjectTradeoff {
+        project_id: String,
+        #[serde(default)]
+        tradeoff: Option<astrid_rules::tradeoff::TradeoffOverride>,
+    },
     /// Which of its project's goals a task serves, its own links and its lists' (ADEV-285; web
     /// ADEV-271). Read-only and cached; offline, the cache answers. A refusal (the capability
     /// off, not granted) is a failure: draw no section.
