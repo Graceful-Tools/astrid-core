@@ -1801,3 +1801,67 @@ async fn adev_69_a_refused_edit_rolls_the_cache_back() {
         assert_eq!(cached.color.as_deref(), Some("#111111"), "{code}");
     }
 }
+
+/// ADEV-586: `key` rides the same edit — sent as `{ key }`, applied to the cached board, and the
+/// server's 403 puts it back like any other field.
+#[tokio::test]
+async fn adev_586_an_edit_can_rename_the_project_key() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/projects/p1",
+        200,
+        json!({ "project": { "id": "p1", "key": "WEB" }, "key": "WEB", "previousKey": "AWTD" }),
+    );
+    let (app, transport) = app_and_transport(transport);
+    app.store
+        .upsert_projects(&[serde_json::from_value(
+            json!({ "id": "p1", "name": "Work", "key": "AWTD" }),
+        )
+        .expect("a project")])
+        .expect("stores");
+
+    let updated = call(
+        &app,
+        json!({ "kind": "updateProject", "projectId": "p1", "key": " web " }),
+    )
+    .await;
+
+    assert!(updated.get("error").is_none(), "{updated}");
+    let cached = app.store.projects().expect("reads").remove(0);
+    assert_eq!(cached.key.as_deref(), Some("WEB"));
+    assert_eq!(cached.name, "Work");
+    let sent = transport.requests();
+    let patch = sent
+        .iter()
+        .find(|r| r.method == crate::api::Method::Patch)
+        .expect("a PATCH");
+    let body: serde_json::Value =
+        serde_json::from_slice(patch.body.as_deref().unwrap_or(b"{}")).expect("json body");
+    assert_eq!(body, json!({ "key": " web " }));
+}
+
+/// ADEV-586: the owner-only 403 is surfaced and the cached key is put back.
+#[tokio::test]
+async fn adev_586_a_refused_key_rename_rolls_the_cache_back() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/projects/p1",
+        403,
+        json!({ "error": "Only the owner can rename a project key" }),
+    );
+    let app = app_with(transport);
+    app.store
+        .upsert_projects(&[serde_json::from_value(
+            json!({ "id": "p1", "name": "Work", "key": "AWTD" }),
+        )
+        .expect("a project")])
+        .expect("stores");
+
+    let refused = call(
+        &app,
+        json!({ "kind": "updateProject", "projectId": "p1", "key": "WEB" }),
+    )
+    .await;
+
+    assert!(refused.get("error").is_some(), "{refused}");
+    let cached = app.store.projects().expect("reads").remove(0);
+    assert_eq!(cached.key.as_deref(), Some("AWTD"));
+}

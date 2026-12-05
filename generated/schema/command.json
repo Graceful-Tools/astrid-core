@@ -7426,7 +7426,7 @@
       "type": "object"
     },
     {
-      "description": "Edit a board's name, description and colour (ADEV-69; web `PATCH /api/v1/projects/{id}`,\nthe owner or a project admin). Only the fields named are sent and changed; an empty\n`description` clears it. The cache takes the edit first and is put back if the server\nrefuses (403 `PROJECT_RENAME_FORBIDDEN`, 400 `PROJECT_COLOR_INVALID` /\n`PROJECT_NAME_REQUIRED`). Online only. Answers the board as cached.",
+      "description": "Edit a board's name, description, colour and task-id key (ADEV-69, ADEV-586; web\n`PATCH /api/v1/projects/{id}`, the owner or a project admin; `key` is the owner's alone).\nOnly the fields named are sent and changed; an empty `description` clears it. The cache\ntakes the edit first and is put back if the server refuses (403 `PROJECT_RENAME_FORBIDDEN`\nor the owner-only key 403, 400 `PROJECT_COLOR_INVALID` / `PROJECT_NAME_REQUIRED`, 409 for\na key already taken). Online only. Answers the board as cached.",
       "properties": {
         "color": {
           "default": null,
@@ -7436,6 +7436,13 @@
           ]
         },
         "description": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
           "default": null,
           "type": [
             "string",
