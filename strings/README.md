@@ -117,6 +117,31 @@ clients converge; it rewrites `shared/` whole.
 A shared argument reaches Apple as `%n$@` like every other, so an iOS lookup that passed an `Int`
 for a `%d` passes a string once it switches over.
 
+## The Windows section
+
+`windows/` holds **astrid-windows' own resw names** that neither of the other two sections
+generates (ADEV-554): `account_2.Text`, `foo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name`
+and the plain strings. They are spelled exactly as Windows spells them, are never flattened, and
+are generated **into the Windows resw only** — web, Apple and Android never see them. Using
+Windows' names means `generated/windows/<lang>/Resources.resw` has Windows' full key set, and
+Windows takes it by copying folders with no `x:Uid` renames.
+
+| File | What it is |
+|---|---|
+| `windows/catalog.json`, `<tag>.json`, `provenance.json` | the same shape as the other sections; arguments are `arg0`, `arg1` for Windows' `{0}`, `{1}` |
+| `windows/resw-keys.json` | the names of Windows' `Strings/en-US/Resources.resw`. `check-strings` fails when any generated Windows language lacks one |
+| `windows/agent-translations/<tag>.json` | the words an agent wrote where no reviewed translation exists. **Every entry wants a native speaker's spot-check** |
+| `windows/review.json` | the same entries as a list per language, for whoever does the spot-check |
+
+`cargo xtask hoist-windows-strings [--windows <astrid-windows>] [--web <astrid-web>]` rewrites the
+section from Windows' resw. Words come, in order, from Windows' reviewed `de-DE` (German only), the
+core and shared catalogs' entry with the same English, astrid-web's locale entry with the same
+English, and then the agent files. A name with no words in some language is listed in
+`windows/todo.json` (deleted when empty) and falls back to English until it has some.
+
+First run (2026-12-05, astrid-windows `main` and astrid-web `main`): 898 names, 113 already generated
+by the other two sections, 785 hoisted.
+
 ## Key spelling per platform
 
 The core's keys cannot be nested: `filter.due` is a filter's own title **and** the parent of

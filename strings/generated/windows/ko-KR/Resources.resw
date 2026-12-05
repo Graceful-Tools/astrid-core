@@ -16,8 +16,92 @@
   <data name="account" xml:space="preserve">
     <value>계정</value>
   </data>
+  <data name="account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="account_2.Text" xml:space="preserve">
+    <value>계정</value>
+  </data>
   <data name="account_access" xml:space="preserve">
     <value>계정 및 액세스</value>
+  </data>
+  <data name="account_account_id" xml:space="preserve">
+    <value>계정 ID</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>계정 및 설정</value>
+  </data>
+  <data name="account_change_email" xml:space="preserve">
+    <value>이메일 변경</value>
+  </data>
+  <data name="account_change_photo" xml:space="preserve">
+    <value>사진 변경</value>
+  </data>
+  <data name="account_created" xml:space="preserve">
+    <value>계정 생성일</value>
+  </data>
+  <data name="account_delete_button" xml:space="preserve">
+    <value>계정 영구 삭제</value>
+  </data>
+  <data name="account_delete_title" xml:space="preserve">
+    <value>계정 삭제</value>
+  </data>
+  <data name="account_delete_warning" xml:space="preserve">
+    <value>작업, 목록, 댓글, 파일, 연동 및 설정과 공유 목록에 대한 접근 권한이 영구적으로 삭제됩니다. 되돌릴 수 없어요. 먼저 내 데이터에서 데이터를 내보내는 것을 고려해 보세요.</value>
+  </data>
+  <data name="account_display_name" xml:space="preserve">
+    <value>표시 이름</value>
+  </data>
+  <data name="account_email_change_sent" xml:space="preserve">
+    <value>새 주소로 보낸 확인 링크를 확인해 주세요. 링크를 누르면 위의 주소가 변경됩니다.</value>
+  </data>
+  <data name="account_information" xml:space="preserve">
+    <value>계정 정보</value>
+  </data>
+  <data name="account_last_updated" xml:space="preserve">
+    <value>최종 업데이트</value>
+  </data>
+  <data name="account_new_email" xml:space="preserve">
+    <value>새 이메일 주소</value>
+  </data>
+  <data name="account_not_verified" xml:space="preserve">
+    <value>미인증</value>
+  </data>
+  <data name="account_passkeys" xml:space="preserve">
+    <value>패스키</value>
+  </data>
+  <data name="account_photo_hint" xml:space="preserve">
+    <value>PNG, JPEG, GIF 또는 WebP, 최대 10MB</value>
+  </data>
+  <data name="account_profile" xml:space="preserve">
+    <value>프로필</value>
+  </data>
+  <data name="account_resend" xml:space="preserve">
+    <value>인증 이메일 다시 보내기</value>
+  </data>
+  <data name="account_save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="account_type_to_confirm" xml:space="preserve">
+    <value>확인하려면 DELETE MY ACCOUNT를 입력하세요</value>
+  </data>
+  <data name="account_verification" xml:space="preserve">
+    <value>이메일 인증</value>
+  </data>
+  <data name="account_verification_sent" xml:space="preserve">
+    <value>인증 이메일을 보냈어요. 받은 편지함에서 링크를 눌러 주세요.</value>
+  </data>
+  <data name="account_verified" xml:space="preserve">
+    <value>확인됨</value>
+  </data>
+  <data name="account_verified_via_provider" xml:space="preserve">
+    <value>로그인 제공업체를 통해 인증되었어요</value>
+  </data>
+  <data name="account_waiting_for" xml:space="preserve">
+    <value>인증 대기 중: </value>
   </data>
   <data name="actions_add" xml:space="preserve">
     <value>추가</value>
@@ -97,8 +181,68 @@
   <data name="actions_update" xml:space="preserve">
     <value>업데이트</value>
   </data>
+  <data name="acts_as.Text" xml:space="preserve">
+    <value>실행 주체</value>
+  </data>
   <data name="add" xml:space="preserve">
     <value>추가</value>
+  </data>
+  <data name="add.Content" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>상태 추가</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>작업 추가...</value>
+  </data>
+  <data name="add_board_row.Content" xml:space="preserve">
+    <value>목록 추가</value>
+  </data>
+  <data name="add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 추가</value>
+  </data>
+  <data name="add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>카드 설정</value>
+  </data>
+  <data name="add_card_to_column.PlaceholderText" xml:space="preserve">
+    <value>작업 추가</value>
+  </data>
+  <data name="add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 추가</value>
+  </data>
+  <data name="add_connection.Content" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>추가됨</value>
+  </data>
+  <data name="agent.Header" xml:space="preserve">
+    <value>에이전트</value>
+  </data>
+  <data name="agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 에이전트</value>
+  </data>
+  <data name="agent_modes.Text" xml:space="preserve">
+    <value>에이전트</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>연결됨</value>
@@ -106,11 +250,98 @@
   <data name="agents_status_not_connected" xml:space="preserve">
     <value>연결 안 됨</value>
   </data>
+  <data name="agents_connect" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="agents_connections_agents_line" xml:space="preserve">
+    <value>Each agent has its own address and one connection. Without the connection it cannot be given tasks.</value>
+  </data>
+  <data name="agents_connections_agents_title" xml:space="preserve">
+    <value>에이전트</value>
+  </data>
+  <data name="agents_connections_app_can_access_line" xml:space="preserve">
+    <value>Services {0} uses for you: GitHub, model provider keys, and servers it calls.</value>
+  </data>
+  <data name="agents_connections_app_can_access_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_connections_can_access_app_line" xml:space="preserve">
+    <value>Tools that act as you. Revoke any of them here.</value>
+  </data>
+  <data name="agents_connections_can_access_app_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_how_api" xml:space="preserve">
+    <value>{0}이(가) 실행</value>
+  </data>
+  <data name="agents_how_off" xml:space="preserve">
+    <value>사용 안 함</value>
+  </data>
+  <data name="agents_how_polling" xml:space="preserve">
+    <value>직접 실행해요</value>
+  </data>
+  <data name="agents_how_webhook" xml:space="preserve">
+    <value>내 서버에서 실행해요</value>
+  </data>
+  <data name="agents_key_set" xml:space="preserve">
+    <value>설정됨</value>
+  </data>
+  <data name="agents_last_seen" xml:space="preserve">
+    <value>마지막 확인 {0}</value>
+  </data>
+  <data name="agents_manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="agents_never_seen" xml:space="preserve">
+    <value>Never seen</value>
+  </data>
+  <data name="agents_no_key" xml:space="preserve">
+    <value>키 없음</value>
+  </data>
+  <data name="agents_secret_title" xml:space="preserve">
+    <value>지금 복사하세요. 다시 표시되지 않아요</value>
+  </data>
+  <data name="ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="ai_agents_2.Text" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="all_filters.Header" xml:space="preserve">
+    <value>모든 필터</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>테마</value>
   </data>
+  <data name="appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="appearance_2.Text" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="appearance_apply" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="appearance_hotkey" xml:space="preserve">
+    <value>빠른 추가 단축키</value>
+  </data>
+  <data name="appearance_hotkey_hint" xml:space="preserve">
+    <value>어디에서든 {0}을(를) 앞으로 가져와 새 작업을 바로 추가할 수 있어요. Ctrl, Alt 또는 Win과 문자 또는 숫자 하나를 사용하세요.</value>
+  </data>
+  <data name="apply_hotkey.Content" xml:space="preserve">
+    <value>적용</value>
+  </data>
+  <data name="apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>단축키 적용</value>
+  </data>
   <data name="assignee" xml:space="preserve">
     <value>담당자</value>
+  </data>
+  <data name="assignee.Header" xml:space="preserve">
+    <value>담당자</value>
+  </data>
+  <data name="assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 담당자</value>
   </data>
   <data name="assignee_clear" xml:space="preserve">
     <value>할당 해제</value>
@@ -121,7 +352,19 @@
   <data name="assignee_you" xml:space="preserve">
     <value>나</value>
   </data>
+  <data name="assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>담당자</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>추가</value>
+  </data>
   <data name="attachments" xml:space="preserve">
+    <value>첨부 파일</value>
+  </data>
+  <data name="attachments.Text" xml:space="preserve">
     <value>첨부 파일</value>
   </data>
   <data name="attachments_saving" xml:space="preserve">
@@ -147,6 +390,24 @@
   </data>
   <data name="auth_sign_in_short" xml:space="preserve">
     <value>로그인</value>
+  </data>
+  <data name="auth_method_apple" xml:space="preserve">
+    <value>Apple</value>
+  </data>
+  <data name="auth_method_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="auth_method_google" xml:space="preserve">
+    <value>Google</value>
+  </data>
+  <data name="auth_method_magic_link" xml:space="preserve">
+    <value>매직 링크</value>
+  </data>
+  <data name="auth_method_passkey" xml:space="preserve">
+    <value>패스키</value>
+  </data>
+  <data name="auth_method_sso" xml:space="preserve">
+    <value>조직의 싱글 사인온</value>
   </data>
   <data name="board_empty_custom" xml:space="preserve">
     <value>아직 아무것도 없어요! 작업을 끌어다 놓아 진행시키세요.</value>
@@ -181,8 +442,125 @@
   <data name="board_status_waiting" xml:space="preserve">
     <value>대기 중</value>
   </data>
+  <data name="board_card_attention_agent_stalled" xml:space="preserve">
+    <value>에이전트가 완료하지 못하고 멈춤 · {0}</value>
+  </data>
+  <data name="board_card_attention_agent_wake_capped" xml:space="preserve">
+    <value>에이전트들이 서로를 계속 깨움 · {0}</value>
+  </data>
+  <data name="board_card_attention_label" xml:space="preserve">
+    <value>확인이 필요함</value>
+  </data>
+  <data name="board_card_completed_on" xml:space="preserve">
+    <value>{0}에 완료됨</value>
+  </data>
+  <data name="board_card_completed_pill" xml:space="preserve">
+    <value>✓ {0}</value>
+  </data>
+  <data name="board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보드 상태</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보드 보기</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>보드 보기</value>
+  </data>
+  <data name="brand_agent_model_auto" xml:space="preserve">
+    <value>{0}이(가) 선택하게 하기</value>
+  </data>
+  <data name="brand_agent_model_heading" xml:space="preserve">
+    <value>@{0}의 모델</value>
+  </data>
+  <data name="brand_agent_model_hint" xml:space="preserve">
+    <value>내 작업과 비공개 목록에서 {0}을(를) 구동할 모델을 선택하세요.</value>
+  </data>
+  <data name="brand_agent_model_none" xml:space="preserve">
+    <value>{0}을(를) 구동하려면 아래에서 API 키를 추가하거나 사용자 지정 에이전트를 등록하세요.</value>
+  </data>
+  <data name="brand_board_turn_one_on" xml:space="preserve">
+    <value>{0}에서 이 목록의 보드를 켜면 열이 여기에 표시돼요.</value>
+  </data>
+  <data name="brand_connections_web_session" xml:space="preserve">
+    <value>이 작업은 서버에서 로그인된 브라우저가 필요해요. {0}에서 설정, 연결 순서로 열어 주세요.</value>
+  </data>
+  <data name="brand_sign_in_methods" xml:space="preserve">
+    <value>{0} 모두 그곳에서 사용할 수 있어요. 이후에는 여기에서도 로그인 상태가 유지돼요.</value>
+  </data>
+  <data name="brand_tour_hotkey" xml:space="preserve">
+    <value>Ctrl+Shift+A를 누르면 어디에서든 {0}이(가) 앞으로 나와 새 작업을 바로 추가할 수 있어요.</value>
+  </data>
+  <data name="calendar_all" xml:space="preserve">
+    <value>모든 작업</value>
+  </data>
+  <data name="calendar_all_desc" xml:space="preserve">
+    <value>마감일이 없는 작업을 포함해 모든 작업이 캘린더에 표시됩니다</value>
+  </data>
+  <data name="calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>캘린더 피드 주소</value>
+  </data>
+  <data name="calendar_feed_hint.Text" xml:space="preserve">
+    <value>이 주소를 캘린더 앱에 붙여넣어 구독하세요. 작업이 바뀌면 자동으로 업데이트돼요.</value>
+  </data>
+  <data name="calendar_heading.Text" xml:space="preserve">
+    <value>캘린더</value>
+  </data>
+  <data name="calendar_none" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="calendar_none_desc" xml:space="preserve">
+    <value>캘린더에 동기화되는 작업이 없습니다</value>
+  </data>
+  <data name="calendar_sync_toggle.Header" xml:space="preserve">
+    <value>캘린더와 동기화</value>
+  </data>
+  <data name="calendar_sync_toggle.OffContent" xml:space="preserve">
+    <value>끄기</value>
+  </data>
+  <data name="calendar_sync_toggle.OnContent" xml:space="preserve">
+    <value>켜짐</value>
+  </data>
+  <data name="calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>캘린더 동기화</value>
+  </data>
+  <data name="calendar_sync_type_box.Header" xml:space="preserve">
+    <value>포함할 항목</value>
+  </data>
+  <data name="calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>캘린더에 포함할 항목</value>
+  </data>
+  <data name="calendar_with_due_times" xml:space="preserve">
+    <value>마감일 또는 시간이 있는 작업만</value>
+  </data>
+  <data name="calendar_with_due_times_desc" xml:space="preserve">
+    <value>마감일 또는 시간이 있는 작업만 캘린더에 표시돼요.</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>취소</value>
+  </data>
+  <data name="cancel.Content" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="cancel_2.Content" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>편집 취소</value>
+  </data>
+  <data name="cancel_3.Content" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>답글 취소</value>
+  </data>
+  <data name="cancel_edit.Content" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>새 이메일 주소</value>
+  </data>
+  <data name="chat.Text" xml:space="preserve">
+    <value>채팅</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>메시지 숨기기</value>
@@ -196,6 +574,72 @@
   <data name="chat_toggle_tasks" xml:space="preserve">
     <value>작업</value>
   </data>
+  <data name="chat_box.PlaceholderText" xml:space="preserve">
+    <value>메시지를 입력하세요</value>
+  </data>
+  <data name="chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>메시지</value>
+  </data>
+  <data name="chat_sending" xml:space="preserve">
+    <value>{0} · 보내는 중</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>채팅</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>채팅</value>
+  </data>
+  <data name="choose_list_image.Content" xml:space="preserve">
+    <value>이미지 선택…</value>
+  </data>
+  <data name="choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 이미지 선택</value>
+  </data>
+  <data name="clear_due.Content" xml:space="preserve">
+    <value>마감일 없음</value>
+  </data>
+  <data name="clear_due_time.Content" xml:space="preserve">
+    <value>하루 종일</value>
+  </data>
+  <data name="client_description_box.PlaceholderText" xml:space="preserve">
+    <value>간단한 설명, 선택 사항</value>
+  </data>
+  <data name="client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>클라이언트 설명</value>
+  </data>
+  <data name="client_id.Header" xml:space="preserve">
+    <value>클라이언트 ID</value>
+  </data>
+  <data name="client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>클라이언트 ID</value>
+  </data>
+  <data name="client_secret.Header" xml:space="preserve">
+    <value>클라이언트 시크릿</value>
+  </data>
+  <data name="client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>클라이언트 시크릿</value>
+  </data>
+  <data name="cloud_agent_token.Header" xml:space="preserve">
+    <value>클라우드 에이전트 토큰</value>
+  </data>
+  <data name="cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>클라우드 에이전트 토큰</value>
+  </data>
+  <data name="coding_agent.Text" xml:space="preserve">
+    <value>코딩 에이전트</value>
+  </data>
+  <data name="colour.Text" xml:space="preserve">
+    <value>색상</value>
+  </data>
+  <data name="comment_ask_decision.Text" xml:space="preserve">
+    <value>결정 요청</value>
+  </data>
+  <data name="comment_attach_file.Text" xml:space="preserve">
+    <value>파일 첨부</value>
+  </data>
+  <data name="comment_box.PlaceholderText" xml:space="preserve">
+    <value>댓글 추가...</value>
+  </data>
   <data name="comments" xml:space="preserve">
     <value>댓글</value>
   </data>
@@ -205,14 +649,272 @@
   <data name="comments_count" xml:space="preserve">
     <value>댓글 ({0})</value>
   </data>
+  <data name="comments_delete_confirm" xml:space="preserve">
+    <value>이 댓글을 삭제할까요?</value>
+  </data>
+  <data name="comments_delete_yes" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="comments_heading" xml:space="preserve">
+    <value>댓글 ({0})</value>
+  </data>
+  <data name="comments_heading_none" xml:space="preserve">
+    <value>댓글 (0)</value>
+  </data>
+  <data name="common_cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="common_complete" xml:space="preserve">
+    <value>완료</value>
+  </data>
   <data name="complete" xml:space="preserve">
     <value>완료</value>
+  </data>
+  <data name="complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이 작업 완료</value>
+  </data>
+  <data name="connect.Content" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="connect_copilot.Content" xml:space="preserve">
+    <value>Copilot 연결</value>
+  </data>
+  <data name="connect_github_under_mirrored_to_below.Text" xml:space="preserve">
+    <value>저장소를 선택하려면 아래 미러링 대상에서 GitHub를 연결하세요.</value>
+  </data>
+  <data name="connections_acts_as_you" xml:space="preserve">
+    <value>나</value>
+  </data>
+  <data name="connections_category_app" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="connections_category_token" xml:space="preserve">
+    <value>액세스 토큰</value>
+  </data>
+  <data name="connections_category_unknown" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="connections_category_webhook" xml:space="preserve">
+    <value>웹훅 서버</value>
+  </data>
+  <data name="connections_empty.Text" xml:space="preserve">
+    <value>아직 계정에 연결된 것이 없습니다.</value>
+  </data>
+  <data name="connections_grant_authorization_code" xml:space="preserve">
+    <value>인가 코드</value>
+  </data>
+  <data name="connections_grant_authorization_code_hint" xml:space="preserve">
+    <value>사용자가 브라우저에서 동의하면 리디렉션 URI로 돌아와요.</value>
+  </data>
+  <data name="connections_grant_client_credentials" xml:space="preserve">
+    <value>클라이언트 자격 증명</value>
+  </data>
+  <data name="connections_grant_client_credentials_hint" xml:space="preserve">
+    <value>기기 자체의 키 쌍이에요. 브라우저도, 사용자도 필요 없어요.</value>
+  </data>
+  <data name="connections_grant_refresh_token" xml:space="preserve">
+    <value>리프레시 토큰</value>
+  </data>
+  <data name="connections_grant_refresh_token_hint" xml:space="preserve">
+    <value>인증을 유지해 줘요. 인증 코드와 함께 전달돼요.</value>
+  </data>
+  <data name="connections_kind_accessToken" xml:space="preserve">
+    <value>액세스 토큰</value>
+  </data>
+  <data name="connections_kind_authorizedApp" xml:space="preserve">
+    <value>승인된 앱</value>
+  </data>
+  <data name="connections_kind_customAgent" xml:space="preserve">
+    <value>사용자 지정 에이전트</value>
+  </data>
+  <data name="connections_kind_oauthClient" xml:space="preserve">
+    <value>OAuth 클라이언트</value>
+  </data>
+  <data name="connections_kind_unknown" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="connections_kind_webhook" xml:space="preserve">
+    <value>웹훅 서버</value>
+  </data>
+  <data name="connections_never" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="connections_owner_agent" xml:space="preserve">
+    <value>에이전트</value>
+  </data>
+  <data name="connections_owner_thirdParty" xml:space="preserve">
+    <value>서드파티</value>
+  </data>
+  <data name="connections_owner_you" xml:space="preserve">
+    <value>내 것</value>
+  </data>
+  <data name="connections_problem_grantRequired" xml:space="preserve">
+    <value>허용 유형을 하나 이상 선택하세요.</value>
+  </data>
+  <data name="connections_problem_nameMissing" xml:space="preserve">
+    <value>클라이언트 이름을 입력하세요.</value>
+  </data>
+  <data name="connections_problem_redirectInvalid" xml:space="preserve">
+    <value>{0}은(는) 절대 http 또는 https 주소가 아니에요.</value>
+  </data>
+  <data name="connections_problem_redirectRequired" xml:space="preserve">
+    <value>인증 코드 허용 방식에는 리디렉션 URI가 필요해요.</value>
+  </data>
+  <data name="connections_remove_agent_confirm" xml:space="preserve">
+    <value>{0}을(를) 제거할까요? 에이전트와 자격 증명이 삭제됩니다.</value>
+  </data>
+  <data name="connections_remove_agent_title" xml:space="preserve">
+    <value>이 에이전트를 제거할까요?</value>
+  </data>
+  <data name="connections_remove_yes" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="connections_review_idle" xml:space="preserve">
+    <value>{0}일 동안 사용되지 않음</value>
+  </data>
+  <data name="connections_review_neverUsed" xml:space="preserve">
+    <value>사용된 적 없음, {0}일 전 생성</value>
+  </data>
+  <data name="connections_review_summary_many" xml:space="preserve">
+    <value>사용하지 않는 것으로 보이는 연결이 {0}개 있어요. 더 이상 필요 없는 연결은 해지하세요.</value>
+  </data>
+  <data name="connections_review_summary_one" xml:space="preserve">
+    <value>사용하지 않는 것으로 보이는 연결이 1개 있어요. 더 이상 필요 없다면 해지하세요.</value>
+  </data>
+  <data name="connections_revoke_confirm" xml:space="preserve">
+    <value>{0}을(를) 취소할까요? 이를 사용하는 모든 것이 즉시 작동을 멈춥니다.</value>
+  </data>
+  <data name="connections_revoke_title" xml:space="preserve">
+    <value>이 연결을 해지할까요?</value>
+  </data>
+  <data name="connections_revoke_yes" xml:space="preserve">
+    <value>해지</value>
+  </data>
+  <data name="connections_status_active" xml:space="preserve">
+    <value>활성</value>
+  </data>
+  <data name="connections_status_disabled" xml:space="preserve">
+    <value>비활성화됨</value>
+  </data>
+  <data name="connections_status_expired" xml:space="preserve">
+    <value>만료됨</value>
+  </data>
+  <data name="connections_status_unknown" xml:space="preserve">
+    <value>알 수 없음</value>
+  </data>
+  <data name="connections_web_session.Title" xml:space="preserve">
+    <value>웹에서 진행하세요</value>
   </data>
   <data name="contacts" xml:space="preserve">
     <value>연락처</value>
   </data>
+  <data name="contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>연락처</value>
+  </data>
   <data name="contacts_synced_contacts" xml:space="preserve">
     <value>동기화된 연락처</value>
+  </data>
+  <data name="contacts_clear" xml:space="preserve">
+    <value>모든 연락처 삭제</value>
+  </data>
+  <data name="contacts_clear_confirm" xml:space="preserve">
+    <value>가져온 연락처를 모두 제거할까요? 되돌릴 수 없어요.</value>
+  </data>
+  <data name="contacts_clear_yes" xml:space="preserve">
+    <value>연락처 삭제</value>
+  </data>
+  <data name="contacts_count_suffix" xml:space="preserve">
+    <value>연락처</value>
+  </data>
+  <data name="contacts_description" xml:space="preserve">
+    <value>목록을 공유할 때 공동 작업자로 추천할 가져온 사람들이에요. Windows에는 가져올 주소록이 없으니 웹이나 휴대폰에서 가져오면 여기에 표시돼요.</value>
+  </data>
+  <data name="contacts_empty" xml:space="preserve">
+    <value>가져온 연락처가 아직 없어요.</value>
+  </data>
+  <data name="contacts_nav_label.Text" xml:space="preserve">
+    <value>연락처</value>
+  </data>
+  <data name="contacts_title" xml:space="preserve">
+    <value>연락처</value>
+  </data>
+  <data name="copilot_cloud_token_line.Text" xml:space="preserve">
+    <value>Copilot의 클라우드 에이전트가 내 계정으로 작업하려면 토큰이 필요해요. 여기에서 발급하세요. 한 번만 표시돼요.</value>
+  </data>
+  <data name="copy.Content" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="copy_button" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="copy_calendar_feed.Content" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>캘린더 피드 복사</value>
+  </data>
+  <data name="copy_done" xml:space="preserve">
+    <value>복사됨</value>
+  </data>
+  <data name="copy_include_comments" xml:space="preserve">
+    <value>댓글 포함</value>
+  </data>
+  <data name="copy_same_list" xml:space="preserve">
+    <value>같은 목록</value>
+  </data>
+  <data name="copy_task_id.Text" xml:space="preserve">
+    <value>작업 ID 복사</value>
+  </data>
+  <data name="copy_the_pair.Content" xml:space="preserve">
+    <value>키 쌍 복사</value>
+  </data>
+  <data name="copy_the_secret_now_it_is.Text" xml:space="preserve">
+    <value>지금 시크릿을 복사하세요. 다시 표시되지 않아요.</value>
+  </data>
+  <data name="copy_the_token.Content" xml:space="preserve">
+    <value>토큰 복사</value>
+  </data>
+  <data name="copy_the_token_now_it_is.Text" xml:space="preserve">
+    <value>지금 토큰을 복사하세요. 다시 표시되지 않아요.</value>
+  </data>
+  <data name="copy_this_now.Title" xml:space="preserve">
+    <value>지금 복사하세요</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이 작업 복사</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>내 작업으로 복사</value>
+  </data>
+  <data name="copy_title" xml:space="preserve">
+    <value>목록으로 복사</value>
+  </data>
+  <data name="copy_to_a_list.Text" xml:space="preserve">
+    <value>목록으로 복사...</value>
+  </data>
+  <data name="create_credentials.Content" xml:space="preserve">
+    <value>자격 증명 만들기</value>
+  </data>
+  <data name="create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 만들기</value>
+  </data>
+  <data name="create_quot.Text" xml:space="preserve">
+    <value>만들기 "</value>
+  </data>
+  <data name="created.Text" xml:space="preserve">
+    <value>생성됨</value>
+  </data>
+  <data name="ctrl_k_finds_a_list_a.Text" xml:space="preserve">
+    <value>Ctrl+K로 목록, 작업 또는 명령을 찾을 수 있어요.</value>
+  </data>
+  <data name="custom.Text" xml:space="preserve">
+    <value>사용자 지정</value>
+  </data>
+  <data name="daily_digest.Text" xml:space="preserve">
+    <value>일일 요약</value>
+  </data>
+  <data name="days.Content" xml:space="preserve">
+    <value>일</value>
   </data>
   <data name="debug_reminder_debug_mode" xml:space="preserve">
     <value>알림 디버그 모드</value>
@@ -226,14 +928,263 @@
   <data name="decision_recommended" xml:space="preserve">
     <value>추천</value>
   </data>
+  <data name="decision_composer_add_criterion" xml:space="preserve">
+    <value>기준 추가</value>
+  </data>
+  <data name="decision_composer_add_option" xml:space="preserve">
+    <value>선택지 추가</value>
+  </data>
+  <data name="decision_composer_as_comment" xml:space="preserve">
+    <value>댓글</value>
+  </data>
+  <data name="decision_composer_comment_hint" xml:space="preserve">
+    <value>댓글로 게시돼요. 옵션을 누르면 스레드에서 답변해요.</value>
+  </data>
+  <data name="decision_composer_criteria" xml:space="preserve">
+    <value>장단점 (선택)</value>
+  </data>
+  <data name="decision_composer_criteria_hint" xml:space="preserve">
+    <value>각 기준에서 선택지를 빨강부터 초록까지 평가하세요. 점수는 없습니다. 결정은 당신이 합니다.</value>
+  </data>
+  <data name="decision_composer_criterion_detail_placeholder" xml:space="preserve">
+    <value>의미(선택)</value>
+  </data>
+  <data name="decision_composer_criterion_placeholder" xml:space="preserve">
+    <value>기준, 예: 비용</value>
+  </data>
+  <data name="decision_composer_description_hint" xml:space="preserve">
+    <value>설명 끝에 추가됩니다.</value>
+  </data>
+  <data name="decision_composer_in_description" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="decision_composer_needs_two_options" xml:space="preserve">
+    <value>선택지를 두 개 이상 입력하세요.</value>
+  </data>
+  <data name="decision_composer_option_placeholder" xml:space="preserve">
+    <value>선택지</value>
+  </data>
+  <data name="decision_composer_options" xml:space="preserve">
+    <value>선택지</value>
+  </data>
+  <data name="decision_composer_post" xml:space="preserve">
+    <value>게시</value>
+  </data>
+  <data name="decision_composer_post_to" xml:space="preserve">
+    <value>게시 위치</value>
+  </data>
+  <data name="decision_composer_preview" xml:space="preserve">
+    <value>미리보기</value>
+  </data>
+  <data name="decision_composer_question" xml:space="preserve">
+    <value>질문</value>
+  </data>
+  <data name="decision_composer_question_placeholder" xml:space="preserve">
+    <value>무엇을 결정해야 하나요?</value>
+  </data>
+  <data name="decision_composer_reason_needs_colour" xml:space="preserve">
+    <value>입력한 이유마다 색을 고르세요.</value>
+  </data>
+  <data name="decision_composer_reason_placeholder" xml:space="preserve">
+    <value>메모(선택), 예: 작업 2일</value>
+  </data>
+  <data name="decision_composer_recommend_hint" xml:space="preserve">
+    <value>별을 눌러 하나를 추천하세요.</value>
+  </data>
+  <data name="decision_composer_remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="decision_composer_title" xml:space="preserve">
+    <value>결정 요청</value>
+  </data>
+  <data name="default_offset_box.Header" xml:space="preserve">
+    <value>기본 미리 알림</value>
+  </data>
+  <data name="default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 미리 알림</value>
+  </data>
   <data name="defaults_all_day" xml:space="preserve">
     <value>하루 종일</value>
+  </data>
+  <data name="defaults_account_agent" xml:space="preserve">
+    <value>계정 기본값</value>
+  </data>
+  <data name="defaults_for_new_tasks.Text" xml:space="preserve">
+    <value>새 작업 기본값</value>
+  </data>
+  <data name="defaults_no_repository" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="defaults_task_creator" xml:space="preserve">
+    <value>작업 생성자</value>
   </data>
   <data name="delete" xml:space="preserve">
     <value>삭제</value>
   </data>
+  <data name="delete.Text" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="delete_2.Content" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글 삭제</value>
+  </data>
+  <data name="delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>삭제 확인</value>
+  </data>
+  <data name="delete_it.Content" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="delete_list.Content" xml:space="preserve">
+    <value>목록 삭제</value>
+  </data>
+  <data name="delete_this_list_and_its_tasks.Text" xml:space="preserve">
+    <value>이 목록과 목록의 작업을 공유 중인 모든 사람에게서 삭제할까요?</value>
+  </data>
+  <data name="detail_chrome_title.Text" xml:space="preserve">
+    <value>작업 세부 정보</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="detail_copy_link" xml:space="preserve">
+    <value>링크 복사</value>
+  </data>
+  <data name="detail_copy_task_id" xml:space="preserve">
+    <value>작업 ID 복사</value>
+  </data>
+  <data name="detail_description_box.PlaceholderText" xml:space="preserve">
+    <value>설명 추가...</value>
+  </data>
+  <data name="detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>설명</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>전체 화면 종료</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>전체 화면 종료</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>전체 화면</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>전체 화면</value>
+  </data>
+  <data name="detail_reopen" xml:space="preserve">
+    <value>다시 열기</value>
+  </data>
+  <data name="detail_share" xml:space="preserve">
+    <value>공유</value>
+  </data>
+  <data name="detail_share_copied" xml:space="preserve">
+    <value>공유 링크를 복사했어요</value>
+  </data>
+  <data name="detail_status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>제목</value>
+  </data>
+  <data name="detail_waiting_on_error" xml:space="preserve">
+    <value>해당 작업을 대기 대상으로 추가하지 못했습니다</value>
+  </data>
+  <data name="detail_wont_do" xml:space="preserve">
+    <value>하지 않음</value>
+  </data>
+  <data name="detail_wont_do_chip" xml:space="preserve">
+    <value>하지 않음</value>
+  </data>
+  <data name="developer_heading.Text" xml:space="preserve">
+    <value>개발자</value>
+  </data>
+  <data name="developer_line.Text" xml:space="preserve">
+    <value>이 기기가 아닌 다른 기기(CI, 스크립트, 러너)를 위해 직접 만든 OAuth 클라이언트예요. OAuth를 지원하는 어시스턴트는 연결할 때 스스로 등록해요.</value>
+  </data>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="dialog_close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="digest_time_box.Header" xml:space="preserve">
+    <value>시간</value>
+  </data>
+  <data name="digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>요약 시간</value>
+  </data>
+  <data name="digest_toggle.Header" xml:space="preserve">
+    <value>일일 요약 보내기</value>
+  </data>
+  <data name="digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>일일 요약</value>
+  </data>
+  <data name="disconnect_copilot.Content" xml:space="preserve">
+    <value>Copilot 연결 해제</value>
+  </data>
+  <data name="display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>표시 이름</value>
+  </data>
   <data name="done" xml:space="preserve">
     <value>완료</value>
+  </data>
+  <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>마감일</value>
+  </data>
+  <data name="due_day_picker.PlaceholderText" xml:space="preserve">
+    <value>날짜 선택…</value>
+  </data>
+  <data name="due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>날짜 선택…</value>
+  </data>
+  <data name="due_none" xml:space="preserve">
+    <value>마감일 없음</value>
+  </data>
+  <data name="due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 마감일</value>
+  </data>
+  <data name="due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 마감 시간</value>
+  </data>
+  <data name="due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>시간 선택</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
+  <data name="due_tomorrow" xml:space="preserve">
+    <value>내일</value>
+  </data>
+  <data name="due_yesterday" xml:space="preserve">
+    <value>어제</value>
+  </data>
+  <data name="edit.Content" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글 편집</value>
+  </data>
+  <data name="edit_client.Content" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글 편집</value>
+  </data>
+  <data name="email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이메일에서 작업</value>
+  </data>
+  <data name="email_toggle.Header" xml:space="preserve">
+    <value>이메일 알림</value>
+  </data>
+  <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이메일 알림</value>
   </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>"{0}" 목록을 채워보세요! 첫 번째 작업을 추가하여 시작해 보세요.</value>
@@ -252,6 +1203,42 @@
   </data>
   <data name="empty_state_today" xml:space="preserve">
     <value>오늘 예정된 일정이 없습니다! 자유 시간을 즐기거나 새 작업을 추가해 보세요.</value>
+  </data>
+  <data name="ends_after.Content" xml:space="preserve">
+    <value>다음 이후 종료</value>
+  </data>
+  <data name="ends_on.Content" xml:space="preserve">
+    <value>다음 날짜에 종료</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>프로젝트의 목록 표시</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>프로젝트의 목록 표시</value>
+  </data>
+  <data name="expires.Text" xml:space="preserve">
+    <value>만료: </value>
+  </data>
+  <data name="export_as_csv.Content" xml:space="preserve">
+    <value>CSV로 내보내기</value>
+  </data>
+  <data name="export_as_json.Content" xml:space="preserve">
+    <value>JSON으로 내보내기</value>
+  </data>
+  <data name="external_link_arrow.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="f.Content" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="favourites.Text" xml:space="preserve">
+    <value>즐겨찾기</value>
+  </data>
+  <data name="feedback_nav_label.Text" xml:space="preserve">
+    <value>문제 신고</value>
+  </data>
+  <data name="feedback_title" xml:space="preserve">
+    <value>문제 신고</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>모두</value>
@@ -331,6 +1318,15 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>반복 안 함</value>
   </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>필터 적용됨</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>전체</value>
   </data>
@@ -376,20 +1372,251 @@
   <data name="filters_who" xml:space="preserve">
     <value>담당자</value>
   </data>
+  <data name="flows_add_connect" xml:space="preserve">
+    <value>{0} 연결</value>
+  </data>
+  <data name="flows_add_description_inbound" xml:space="preserve">
+    <value>Pick the tool you want to connect to {0}.</value>
+  </data>
+  <data name="flows_add_description_outbound" xml:space="preserve">
+    <value>Pick the service you want {0} to use.</value>
+  </data>
+  <data name="flows_add_empty" xml:space="preserve">
+    <value>Nothing matches. Try "Something else".</value>
+  </data>
+  <data name="flows_add_search_placeholder" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="flows_add_title_inbound" xml:space="preserve">
+    <value>Add a tool that can access {0}</value>
+  </data>
+  <data name="flows_add_title_outbound" xml:space="preserve">
+    <value>Add a service {0} can access</value>
+  </data>
+  <data name="flows_astrid_runs" xml:space="preserve">
+    <value>{0}이(가) 실행</value>
+  </data>
+  <data name="flows_back" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="flows_connect_agent_astrid_description" xml:space="preserve">
+    <value>{0} does the work with a key you give it.</value>
+  </data>
+  <data name="flows_connect_agent_description" xml:space="preserve">
+    <value>{0} works as {1}. Who runs it?</value>
+  </data>
+  <data name="flows_connect_agent_key_in_use" xml:space="preserve">
+    <value>A key for {0} is already under "{1} can access". {1} will use it.</value>
+  </data>
+  <data name="flows_connect_agent_key_needed" xml:space="preserve">
+    <value>{0} needs a key for {1}. Paste one to connect it.</value>
+  </data>
+  <data name="flows_connect_agent_no_steps" xml:space="preserve">
+    <value>No setup steps are available for {0} here.</value>
+  </data>
+  <data name="flows_connect_agent_self_description" xml:space="preserve">
+    <value>Your own {0} tool does the work and reaches into {1}.</value>
+  </data>
+  <data name="flows_connect_agent_title" xml:space="preserve">
+    <value>{0} 연결</value>
+  </data>
+  <data name="flows_copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="flows_create_key" xml:space="preserve">
+    <value>액세스 키 만들기</value>
+  </data>
+  <data name="flows_done" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="flows_key_saved" xml:space="preserve">
+    <value>저장됨</value>
+  </data>
+  <data name="flows_paste_key" xml:space="preserve">
+    <value>키를 붙여넣고 Enter를 누르세요</value>
+  </data>
+  <data name="flows_secret_once" xml:space="preserve">
+    <value>지금 시크릿을 복사하세요. 다시 표시되지 않아요.</value>
+  </data>
+  <data name="flows_self_runs" xml:space="preserve">
+    <value>직접 실행</value>
+  </data>
+  <data name="flows_snippet" xml:space="preserve">
+    <value>Paste this</value>
+  </data>
+  <data name="flows_something_else_description" xml:space="preserve">
+    <value>A script, a server, a custom agent or your own app.</value>
+  </data>
+  <data name="flows_something_else_title" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="flows_test" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="flows_works_as_agent" xml:space="preserve">
+    <value>Works as {0}</value>
+  </data>
+  <data name="flows_works_as_agent_description" xml:space="preserve">
+    <value>Its actions show as this agent, and the connection is filed on the agent.</value>
+  </data>
+  <data name="flows_works_as_me" xml:space="preserve">
+    <value>Works as me</value>
+  </data>
+  <data name="flows_works_as_me_description" xml:space="preserve">
+    <value>It can do what you can do, and its actions show as yours.</value>
+  </data>
+  <data name="flows_works_as_title" xml:space="preserve">
+    <value>Does {0} work as you or as an agent?</value>
+  </data>
+  <data name="format_ordinal_few" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="format_ordinal_one" xml:space="preserve">
+    <value>{0}</value>
+  </data>
   <data name="format_ordinal_other" xml:space="preserve">
     <value>{0}</value>
+  </data>
+  <data name="format_ordinal_two" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="google_sync_mode_box.Header" xml:space="preserve">
+    <value>Google 목록</value>
+  </data>
+  <data name="google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google 목록 연결</value>
+  </data>
+  <data name="got_it.Content" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>확인</value>
+  </data>
+  <data name="grant_types_heading.Text" xml:space="preserve">
+    <value>권한 부여 유형</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="help_nav_label.Text" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="help_title" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>메시지 숨기기</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>메시지 숨기기</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>사이드바 숨기기</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>사이드바 숨기기</value>
   </data>
   <data name="high" xml:space="preserve">
     <value>높음</value>
   </data>
+  <data name="hotkey_box.Header" xml:space="preserve">
+    <value>빠른 추가 단축키</value>
+  </data>
+  <data name="hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>빠른 추가 단축키</value>
+  </data>
   <data name="image_picker_uploading" xml:space="preserve">
     <value>업로드 중...</value>
+  </data>
+  <data name="insights_activity.Text" xml:space="preserve">
+    <value>활동</value>
+  </data>
+  <data name="insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>AI 에이전트</value>
+  </data>
+  <data name="insights_completed.Text" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="insights_contributors.Text" xml:space="preserve">
+    <value>주요 기여자</value>
+  </data>
+  <data name="insights_failed.Text" xml:space="preserve">
+    <value>인사이트를 불러오지 못했습니다</value>
+  </data>
+  <data name="insights_lane_history_note.Text" xml:space="preserve">
+    <value>열 이동은 지금부터 기록됩니다. 카드가 이동하면 채워집니다.</value>
+  </data>
+  <data name="insights_loading.Text" xml:space="preserve">
+    <value>인사이트 불러오는 중…</value>
+  </data>
+  <data name="insights_new.Text" xml:space="preserve">
+    <value>새 작업</value>
+  </data>
+  <data name="insights_no_activity.Text" xml:space="preserve">
+    <value>이 기간에 활동이 없습니다</value>
+  </data>
+  <data name="insights_not_enough_history.Text" xml:space="preserve">
+    <value>아직 기록이 충분하지 않습니다</value>
+  </data>
+  <data name="insights_time_in_lane.Text" xml:space="preserve">
+    <value>열별 머문 시간(중앙값)</value>
+  </data>
+  <data name="insights_time_to_complete.Text" xml:space="preserve">
+    <value>완료까지 걸린 시간(중앙값)</value>
+  </data>
+  <data name="integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>통합</value>
+  </data>
+  <data name="integrations_2.Text" xml:space="preserve">
+    <value>통합</value>
+  </data>
+  <data name="integrations_connected_as" xml:space="preserve">
+    <value>연결된 계정: </value>
+  </data>
+  <data name="integrations_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="integrations_github_not_connected" xml:space="preserve">
+    <value>연결된 GitHub 계정이 없어요.</value>
+  </data>
+  <data name="integrations_google" xml:space="preserve">
+    <value>Google Tasks</value>
+  </data>
+  <data name="integrations_google_not_connected" xml:space="preserve">
+    <value>연결된 Google 계정이 없어요.</value>
+  </data>
+  <data name="integrations_new_list" xml:space="preserve">
+    <value>새 목록</value>
+  </data>
+  <data name="integrations_no_links" xml:space="preserve">
+    <value>연결된 목록이 아직 없어요.</value>
+  </data>
+  <data name="invite.Content" xml:space="preserve">
+    <value>초대</value>
+  </data>
+  <data name="invite_box.PlaceholderText" xml:space="preserve">
+    <value>이메일로 초대</value>
+  </data>
+  <data name="invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이메일로 초대</value>
   </data>
   <data name="language" xml:space="preserve">
     <value>언어</value>
   </data>
   <data name="language_settings" xml:space="preserve">
     <value>언어</value>
+  </data>
+  <data name="last_used.Text" xml:space="preserve">
+    <value>마지막 사용</value>
+  </data>
+  <data name="leave_list.Content" xml:space="preserve">
+    <value>목록 나가기</value>
   </data>
   <data name="list_danger_zone" xml:space="preserve">
     <value>위험 구역</value>
@@ -408,6 +1635,63 @@
   </data>
   <data name="list_task_creator" xml:space="preserve">
     <value>작업 생성자</value>
+  </data>
+  <data name="listInsights_activityCounts" xml:space="preserve">
+    <value>생성 {0} · 편집 {1} · 댓글 {2}</value>
+  </data>
+  <data name="listInsights_completedTotal" xml:space="preserve">
+    <value>{0}개 완료</value>
+  </data>
+  <data name="listInsights_createdTotal" xml:space="preserve">
+    <value>{0}개 신규</value>
+  </data>
+  <data name="listInsights_days30" xml:space="preserve">
+    <value>30일</value>
+  </data>
+  <data name="listInsights_days7" xml:space="preserve">
+    <value>7일</value>
+  </data>
+  <data name="listInsights_days90" xml:space="preserve">
+    <value>90일</value>
+  </data>
+  <data name="listInsights_duration_days" xml:space="preserve">
+    <value>{0}일</value>
+  </data>
+  <data name="listInsights_duration_hours" xml:space="preserve">
+    <value>{0}시간</value>
+  </data>
+  <data name="listInsights_duration_minutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="listInsights_profileCounts" xml:space="preserve">
+    <value>완료 {0} · 영감 {1} · 지원 {2}</value>
+  </data>
+  <data name="listInsights_sampleSize" xml:space="preserve">
+    <value>{0}개 기준</value>
+  </data>
+  <data name="list_conjunction" xml:space="preserve">
+    <value>{0} 및 {1}</value>
+  </data>
+  <data name="list_favorite_switch.Header" xml:space="preserve">
+    <value>즐겨찾기</value>
+  </data>
+  <data name="list_favorite_switch.OffContent" xml:space="preserve">
+    <value>즐겨찾기 아님</value>
+  </data>
+  <data name="list_favorite_switch.OnContent" xml:space="preserve">
+    <value>즐겨찾기에 있음</value>
+  </data>
+  <data name="list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>즐겨찾기</value>
+  </data>
+  <data name="list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 이미지</value>
+  </data>
+  <data name="list_image_caption.Text" xml:space="preserve">
+    <value>이미지</value>
+  </data>
+  <data name="list_insights.Header" xml:space="preserve">
+    <value>인사이트</value>
   </data>
   <data name="list_insights_activity" xml:space="preserve">
     <value>활동</value>
@@ -477,6 +1761,24 @@
   </data>
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>완료까지 걸린 시간(중앙값)</value>
+  </data>
+  <data name="list_name_box.Header" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 이름</value>
+  </data>
+  <data name="list_search_box.PlaceholderText" xml:space="preserve">
+    <value>목록 검색...</value>
+  </data>
+  <data name="list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 검색...</value>
+  </data>
+  <data name="list_separator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="list_settings.Text" xml:space="preserve">
+    <value>목록 설정</value>
   </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>보드로 표시</value>
@@ -571,7 +1873,34 @@
   <data name="list_settings_tab_project_agents" xml:space="preserve">
     <value>프로젝트 및 에이전트</value>
   </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 설정</value>
+  </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>목록 설정</value>
+  </data>
+  <data name="list_settings_tab_admin.Text" xml:space="preserve">
+    <value>관리</value>
+  </data>
+  <data name="list_settings_tab_list.Text" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="list_settings_tab_members.Text" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="list_transfer_confirm" xml:space="preserve">
+    <value>{0}님이 소유자가 되고 나는 목록에서 나가요. 되돌릴 수 없어요.</value>
+  </data>
+  <data name="list_transfer_title" xml:space="preserve">
+    <value>이 목록을 이전할까요?</value>
+  </data>
+  <data name="list_transfer_yes" xml:space="preserve">
+    <value>이전하고 나가기</value>
+  </data>
   <data name="lists" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="lists.Text" xml:space="preserve">
     <value>목록</value>
   </data>
   <data name="lists_add_list" xml:space="preserve">
@@ -775,8 +2104,17 @@
   <data name="lists_yearly" xml:space="preserve">
     <value>매년</value>
   </data>
+  <data name="lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록</value>
+  </data>
+  <data name="lists_every_keyboard_shortcut_they_work.Text" xml:space="preserve">
+    <value>?를 누르면 모든 키보드 단축키가 표시돼요. 보조 키 없이 사용할 수 있어요. n은 새 작업, x는 작업 완료예요.</value>
+  </data>
   <data name="low" xml:space="preserve">
     <value>낮음</value>
+  </data>
+  <data name="m.Content" xml:space="preserve">
+    <value>M</value>
   </data>
   <data name="mac_add_subtask" xml:space="preserve">
     <value>하위 작업 추가</value>
@@ -949,6 +2287,12 @@
   <data name="mac_view_board" xml:space="preserve">
     <value>보드 보기</value>
   </data>
+  <data name="mark_all_read.Content" xml:space="preserve">
+    <value>모두 읽음으로 표시</value>
+  </data>
+  <data name="mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>모두 읽음으로 표시</value>
+  </data>
   <data name="medium" xml:space="preserve">
     <value>보통</value>
   </data>
@@ -991,6 +2335,12 @@
   <data name="messages_updated" xml:space="preserve">
     <value>업데이트됨</value>
   </data>
+  <data name="mint_copilot_token.Content" xml:space="preserve">
+    <value>클라우드 에이전트 토큰 발급</value>
+  </data>
+  <data name="mirrored_to.Text" xml:space="preserve">
+    <value>미러링 대상</value>
+  </data>
   <data name="misc_cancel" xml:space="preserve">
     <value>취소</value>
   </data>
@@ -999,6 +2349,9 @@
   </data>
   <data name="misc_save" xml:space="preserve">
     <value>저장</value>
+  </data>
+  <data name="months.Content" xml:space="preserve">
+    <value>월</value>
   </data>
   <data name="navigation_add_list" xml:space="preserve">
     <value>목록 추가</value>
@@ -1030,8 +2383,74 @@
   <data name="never" xml:space="preserve">
     <value>없음</value>
   </data>
+  <data name="never_ends.Content" xml:space="preserve">
+    <value>종료 안 함</value>
+  </data>
+  <data name="new_agent_name_box.PlaceholderText" xml:space="preserve">
+    <value>이름, 소문자</value>
+  </data>
+  <data name="new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>새 에이전트 이름</value>
+  </data>
+  <data name="new_client.Content" xml:space="preserve">
+    <value>새 클라이언트</value>
+  </data>
+  <data name="new_google_list_box.Header" xml:space="preserve">
+    <value>Google 목록 만들기 대상</value>
+  </data>
+  <data name="new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google 목록을 만들 목록</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>새 목록</value>
+  </data>
+  <data name="new_list_box.PlaceholderText" xml:space="preserve">
+    <value>새 목록</value>
+  </data>
+  <data name="new_secret.Content" xml:space="preserve">
+    <value>새 시크릿</value>
+  </data>
+  <data name="new_status_box.PlaceholderText" xml:space="preserve">
+    <value>새 상태 이름</value>
+  </data>
+  <data name="new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>새 상태 이름</value>
+  </data>
+  <data name="no_public_lists.Text" xml:space="preserve">
+    <value>아직 둘러볼 항목이 없어요.</value>
+  </data>
   <data name="none" xml:space="preserve">
     <value>없음</value>
+  </data>
+  <data name="not_mirrored.PlaceholderText" xml:space="preserve">
+    <value>미러링 안 함</value>
+  </data>
+  <data name="not_synced_yet.Text" xml:space="preserve">
+    <value>아직 동기화되지 않았어요</value>
+  </data>
+  <data name="nothing_new.Text" xml:space="preserve">
+    <value>새로운 항목이 없어요.</value>
+  </data>
+  <data name="notification_assigned" xml:space="preserve">
+    <value>나에게 할당됨</value>
+  </data>
+  <data name="notification_commented" xml:space="preserve">
+    <value>댓글</value>
+  </data>
+  <data name="notification_completed" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="notification_mentioned" xml:space="preserve">
+    <value>나를 언급했어요</value>
+  </data>
+  <data name="notification_replied" xml:space="preserve">
+    <value>나에게 답글을 남겼어요</value>
+  </data>
+  <data name="notification_status_changed" xml:space="preserve">
+    <value>상태 변경됨</value>
   </data>
   <data name="notifications" xml:space="preserve">
     <value>알림</value>
@@ -1042,8 +2461,86 @@
   <data name="notifications_enable_push" xml:space="preserve">
     <value>푸시 알림 활성화</value>
   </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="notifications_empty" xml:space="preserve">
+    <value>새로운 항목이 없어요.</value>
+  </data>
+  <data name="notifications_heading.Text" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="notifications_mark_all_read" xml:space="preserve">
+    <value>모두 읽음으로 표시</value>
+  </data>
+  <data name="notifications_title" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 열기</value>
+  </data>
+  <data name="outbox_refused" xml:space="preserve">
+    <value>{0}개 거부됨</value>
+  </data>
+  <data name="outbox_retry_none" xml:space="preserve">
+    <value>다시 시도할 항목이 없어요</value>
+  </data>
+  <data name="outbox_retry_sent" xml:space="preserve">
+    <value>{0}개 다시 보냈어요</value>
+  </data>
+  <data name="palette_box.PlaceholderText" xml:space="preserve">
+    <value>목록으로 이동, 작업 열기, 명령 실행</value>
+  </data>
+  <data name="palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>명령 팔레트</value>
+  </data>
   <data name="passkey_error_not_supported" xml:space="preserve">
     <value>이 기기에서는 패스키를 지원하지 않습니다</value>
+  </data>
+  <data name="passkeys_add" xml:space="preserve">
+    <value>패스키 추가</value>
+  </data>
+  <data name="passkeys_added" xml:space="preserve">
+    <value>추가됨: </value>
+  </data>
+  <data name="passkeys_hello_failed" xml:space="preserve">
+    <value>Windows Hello에서 패스키를 추가하지 못했어요: {0}</value>
+  </data>
+  <data name="passkeys_hello_options" xml:space="preserve">
+    <value>이 서버의 패스키 챌린지를 읽을 수 없었어요: {0}</value>
+  </data>
+  <data name="passkeys_manage_on_the_web" xml:space="preserve">
+    <value>웹에서 관리</value>
+  </data>
+  <data name="passkeys_none" xml:space="preserve">
+    <value>아직 등록된 패스키가 없습니다</value>
+  </data>
+  <data name="passkeys_note" xml:space="preserve">
+    <value>패스키를 사용하면 비밀번호 없이 로그인할 수 있어요. Windows Hello로 얼굴, 지문 또는 PIN을 사용해 여기에서 추가할 수 있어요.</value>
+  </data>
+  <data name="passkeys_rename" xml:space="preserve">
+    <value>이름 변경</value>
+  </data>
+  <data name="passkeys_rename_prompt" xml:space="preserve">
+    <value>이 패스키의 이름을 입력하세요</value>
+  </data>
+  <data name="passkeys_revoke" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="passkeys_revoke_confirm" xml:space="preserve">
+    <value>이 패스키를 해지할까요? 더 이상 이 패스키로 로그인할 수 없어요.</value>
+  </data>
+  <data name="passkeys_revoke_yes" xml:space="preserve">
+    <value>해지</value>
+  </data>
+  <data name="passkeys_synced" xml:space="preserve">
+    <value>동기화됨</value>
+  </data>
+  <data name="paste_a_key_then_enter.PlaceholderText" xml:space="preserve">
+    <value>키를 붙여넣고 Enter를 누르세요</value>
   </data>
   <data name="picker_afternoon" xml:space="preserve">
     <value>오후</value>
@@ -1081,11 +2578,32 @@
   <data name="picker_tomorrow" xml:space="preserve">
     <value>내일</value>
   </data>
+  <data name="picker_assignee" xml:space="preserve">
+    <value>담당자</value>
+  </data>
+  <data name="picker_options_for" xml:space="preserve">
+    <value>{0} 옵션</value>
+  </data>
+  <data name="picker_priority" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="picker_status" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="powered_by.Text" xml:space="preserve">
+    <value>제공: </value>
+  </data>
   <data name="preferences" xml:space="preserve">
     <value>기본 설정</value>
   </data>
   <data name="priority" xml:space="preserve">
     <value>우선순위</value>
+  </data>
+  <data name="priority.Header" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 우선순위</value>
   </data>
   <data name="priority_high" xml:space="preserve">
     <value>높음</value>
@@ -1101,6 +2619,36 @@
   </data>
   <data name="priority_urgent" xml:space="preserve">
     <value>긴급</value>
+  </data>
+  <data name="priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="privacy.Text" xml:space="preserve">
+    <value>개인정보 보호</value>
+  </data>
+  <data name="privacy_nav_label.Text" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="privacy_title" xml:space="preserve">
+    <value>개인정보 처리방침</value>
+  </data>
+  <data name="private.Content" xml:space="preserve">
+    <value>비공개</value>
   </data>
   <data name="profile_ai_agent" xml:space="preserve">
     <value>AI 에이전트</value>
@@ -1144,6 +2692,207 @@
   <data name="profile_your_tasks" xml:space="preserve">
     <value>내 작업</value>
   </data>
+  <data name="profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>프로필 사진</value>
+  </data>
+  <data name="projectMode_goals_addGoal" xml:space="preserve">
+    <value>목표 추가</value>
+  </data>
+  <data name="projectMode_goals_addGuardrail" xml:space="preserve">
+    <value>가드레일 추가</value>
+  </data>
+  <data name="projectMode_goals_counts" xml:space="preserve">
+    <value>목표: {0} · 가드레일: {1}</value>
+  </data>
+  <data name="projectMode_goals_currentPlaceholder" xml:space="preserve">
+    <value>현재</value>
+  </data>
+  <data name="projectMode_goals_currentValue" xml:space="preserve">
+    <value>현재: {0}</value>
+  </data>
+  <data name="projectMode_goals_edit" xml:space="preserve">
+    <value>편집</value>
+  </data>
+  <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
+    <value>목표 (예: 장기 수익 극대화)</value>
+  </data>
+  <data name="projectMode_goals_goalsHeading" xml:space="preserve">
+    <value>목표</value>
+  </data>
+  <data name="projectMode_goals_guardrailPlaceholder" xml:space="preserve">
+    <value>가드레일 (예: 관련 법률을 위반하지 않기)</value>
+  </data>
+  <data name="projectMode_goals_guardrailsHeading" xml:space="preserve">
+    <value>가드레일</value>
+  </data>
+  <data name="projectMode_goals_intro" xml:space="preserve">
+    <value>이 프로젝트의 목적과 해서는 안 되는 일입니다. 여기서 일하는 사람과 에이전트 모두 둘 다 읽으므로 지침은 짧게 유지할 수 있습니다.</value>
+  </data>
+  <data name="projectMode_goals_kindEnforced" xml:space="preserve">
+    <value>강제</value>
+  </data>
+  <data name="projectMode_goals_kindHint" xml:space="preserve">
+    <value>명시형: 사람과 에이전트가 판단해요. 강제형: 프로그램이 확인해요.</value>
+  </data>
+  <data name="projectMode_goals_kindLabel" xml:space="preserve">
+    <value>확인 방식</value>
+  </data>
+  <data name="projectMode_goals_kindStated" xml:space="preserve">
+    <value>지정됨</value>
+  </data>
+  <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
+    <value>지표</value>
+  </data>
+  <data name="projectMode_goals_remove" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="projectMode_goals_saveFailed" xml:space="preserve">
+    <value>목표와 가드레일을 저장하지 못했습니다. 다시 시도하세요.</value>
+  </data>
+  <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
+    <value>목표</value>
+  </data>
+  <data name="projectMode_goals_targetValue" xml:space="preserve">
+    <value>목표치: {0}</value>
+  </data>
+  <data name="projectMode_goals_title" xml:space="preserve">
+    <value>목표 및 가드레일</value>
+  </data>
+  <data name="project_board_emptied.Text" xml:space="preserve">
+    <value>이 보드에는 행이 없어요</value>
+  </data>
+  <data name="project_board_emptied_hint.Text" xml:space="preserve">
+    <value>목록을 추가하면 행이 다시 생겨요. 삭제된 항목은 없어요.</value>
+  </data>
+  <data name="project_board_hint.Text" xml:space="preserve">
+    <value>사이드바에서 목록을 끌어다 놓아 행을 추가하세요</value>
+  </data>
+  <data name="project_board_no_rows.Text" xml:space="preserve">
+    <value>이 프로젝트에는 아직 목록이 없어요</value>
+  </data>
+  <data name="project_board_no_rows_hint.Text" xml:space="preserve">
+    <value>이 프로젝트의 목록은 보드의 행이 돼요.</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>프로젝트 보드</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>프로젝트 보드</value>
+  </data>
+  <data name="projects.Text" xml:space="preserve">
+    <value>프로젝트</value>
+  </data>
+  <data name="provider_key_manage.Content" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="provider_key_used_by.Text" xml:space="preserve">
+    <value>사용처: </value>
+  </data>
+  <data name="provider_keys_empty.Text" xml:space="preserve">
+    <value>No provider keys stored.</value>
+  </data>
+  <data name="provider_keys_title.Text" xml:space="preserve">
+    <value>Provider keys</value>
+  </data>
+  <data name="public.Content" xml:space="preserve">
+    <value>공개</value>
+  </data>
+  <data name="public_list_close.Content" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="public_list_opening.Text" xml:space="preserve">
+    <value>목록을 여는 중…</value>
+  </data>
+  <data name="public_list_report_on_web.Content" xml:space="preserve">
+    <value>웹에서 신고</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>공개 목록</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>공개 목록 둘러보기</value>
+  </data>
+  <data name="public_lists_heading.Text" xml:space="preserve">
+    <value>공개 목록</value>
+  </data>
+  <data name="push_toggle.Header" xml:space="preserve">
+    <value>푸시 미리 알림</value>
+  </data>
+  <data name="push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>푸시 미리 알림</value>
+  </data>
+  <data name="quick_add_box.PlaceholderText" xml:space="preserve">
+    <value>작업 추가...</value>
+  </data>
+  <data name="quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>우선순위</value>
+  </data>
+  <data name="quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>높음</value>
+  </data>
+  <data name="quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>낮음</value>
+  </data>
+  <data name="quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 설정</value>
+  </data>
+  <data name="quickadd_added" xml:space="preserve">
+    <value>추가됨: </value>
+  </data>
+  <data name="quiet_end_box.Header" xml:space="preserve">
+    <value>종료일</value>
+  </data>
+  <data name="quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>방해 금지 종료 시간</value>
+  </data>
+  <data name="quiet_hours.Text" xml:space="preserve">
+    <value>방해 금지 시간</value>
+  </data>
+  <data name="quiet_start_box.Header" xml:space="preserve">
+    <value>시작</value>
+  </data>
+  <data name="quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>방해 금지 시작 시간</value>
+  </data>
+  <data name="quiet_toggle.Header" xml:space="preserve">
+    <value>밤사이 미리 알림 끄기</value>
+  </data>
+  <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>방해 금지 시간</value>
+  </data>
+  <data name="reconnect_stream.Content" xml:space="preserve">
+    <value>다시 연결</value>
+  </data>
+  <data name="reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>지금 실시간 스트림 다시 연결 시도</value>
+  </data>
+  <data name="redirect_uris_box.Header" xml:space="preserve">
+    <value>리디렉션 URI, 한 줄에 하나씩</value>
+  </data>
+  <data name="redirect_uris_box.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/callback</value>
+  </data>
+  <data name="redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>리디렉션 URI</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글 새로고침</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>댓글 새로고침</value>
+  </data>
+  <data name="refresh_comments_label.Text" xml:space="preserve">
+    <value>새로 고침</value>
+  </data>
+  <data name="register.Content" xml:space="preserve">
+    <value>등록</value>
+  </data>
   <data name="reminder_15_minutes_before" xml:space="preserve">
     <value>15분 전</value>
   </data>
@@ -1155,6 +2904,9 @@
   </data>
   <data name="reminder_5_minutes_before" xml:space="preserve">
     <value>5분 전</value>
+  </data>
+  <data name="reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>알림</value>
   </data>
   <data name="reminder_at_due_time" xml:space="preserve">
     <value>마감 시간</value>
@@ -1171,7 +2923,19 @@
   <data name="reminder_week_before" xml:space="preserve">
     <value>1주일 전</value>
   </data>
+  <data name="reminder_set" xml:space="preserve">
+    <value>미리 알림 설정됨</value>
+  </data>
+  <data name="reminder_toast_complete" xml:space="preserve">
+    <value>완료</value>
+  </data>
+  <data name="reminder_toast_snooze" xml:space="preserve">
+    <value>{0}분 후 다시 알림</value>
+  </data>
   <data name="reminders" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>알림</value>
   </data>
   <data name="reminders_complete" xml:space="preserve">
@@ -1195,20 +2959,59 @@
   <data name="reminders_unlink" xml:space="preserve">
     <value>연결 해제</value>
   </data>
+  <data name="reminders_2.Text" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="remove.Content" xml:space="preserve">
+    <value>제거</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이 행 제거</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>이 행 제거</value>
+  </data>
+  <data name="remove_list_image.Content" xml:space="preserve">
+    <value>이미지 제거</value>
+  </data>
+  <data name="remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>목록 이미지 제거</value>
+  </data>
+  <data name="rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>패스키 이름 변경</value>
+  </data>
+  <data name="repeat.Header" xml:space="preserve">
+    <value>반복</value>
+  </data>
+  <data name="repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 반복</value>
+  </data>
   <data name="repeat_ends_after" xml:space="preserve">
     <value>({0}x)</value>
   </data>
   <data name="repeat_ends_on" xml:space="preserve">
     <value>{0}까지</value>
   </data>
+  <data name="repeat_every_n_days_one" xml:space="preserve">
+    <value>{0}일마다</value>
+  </data>
   <data name="repeat_every_n_days_other" xml:space="preserve">
     <value>{0}일마다</value>
+  </data>
+  <data name="repeat_every_n_months_one" xml:space="preserve">
+    <value>{0}개월마다</value>
   </data>
   <data name="repeat_every_n_months_other" xml:space="preserve">
     <value>{0}개월마다</value>
   </data>
+  <data name="repeat_every_n_weeks_one" xml:space="preserve">
+    <value>{0}주마다</value>
+  </data>
   <data name="repeat_every_n_weeks_other" xml:space="preserve">
     <value>{0}주마다</value>
+  </data>
+  <data name="repeat_every_n_years_one" xml:space="preserve">
+    <value>{0}년마다</value>
   </data>
   <data name="repeat_every_n_years_other" xml:space="preserve">
     <value>{0}년마다</value>
@@ -1230,6 +3033,54 @@
   </data>
   <data name="repeat_on_weekdays" xml:space="preserve">
     <value>{0}에</value>
+  </data>
+  <data name="repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>반복</value>
+  </data>
+  <data name="repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>반복 횟수</value>
+  </data>
+  <data name="repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>종료일</value>
+  </data>
+  <data name="repeat_from_due_date_2.Header" xml:space="preserve">
+    <value>마감일부터 계산</value>
+  </data>
+  <data name="repeat_from_due_date_2.OffContent" xml:space="preserve">
+    <value>완료했을 때</value>
+  </data>
+  <data name="repeat_from_due_date_2.OnContent" xml:space="preserve">
+    <value>마감일</value>
+  </data>
+  <data name="repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>반복 간격</value>
+  </data>
+  <data name="repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>월의 일</value>
+  </data>
+  <data name="repeat_month_same_date.Content" xml:space="preserve">
+    <value>매월 같은 날짜</value>
+  </data>
+  <data name="repeat_month_same_weekday.Content" xml:space="preserve">
+    <value>매월 같은 요일</value>
+  </data>
+  <data name="repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>반복 기준</value>
+  </data>
+  <data name="repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>월의 주</value>
+  </data>
+  <data name="repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>요일</value>
+  </data>
+  <data name="repeat_none" xml:space="preserve">
+    <value>반복 안 함</value>
+  </data>
+  <data name="repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="repeating_1st" xml:space="preserve">
     <value>첫째</value>
@@ -1333,17 +3184,107 @@
   <data name="repeating_years" xml:space="preserve">
     <value>년</value>
   </data>
+  <data name="reply.Content" xml:space="preserve">
+    <value>답장</value>
+  </data>
+  <data name="reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글에 답글 달기</value>
+  </data>
+  <data name="reply_2.PlaceholderText" xml:space="preserve">
+    <value>답장</value>
+  </data>
+  <data name="reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>답장</value>
+  </data>
+  <data name="report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>문제 신고</value>
+  </data>
+  <data name="repository.Header" xml:space="preserve">
+    <value>저장소</value>
+  </data>
+  <data name="repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>코딩 에이전트 저장소</value>
+  </data>
   <data name="retry" xml:space="preserve">
     <value>다시 시도</value>
+  </data>
+  <data name="retry_refused_writes.Content" xml:space="preserve">
+    <value>다시 시도</value>
+  </data>
+  <data name="retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>거부된 쓰기 요청을 다시 보내기</value>
+  </data>
+  <data name="revoke.Content" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>패스키 해지</value>
+  </data>
+  <data name="role_admin" xml:space="preserve">
+    <value>관리</value>
+  </data>
+  <data name="role_member" xml:space="preserve">
+    <value>멤버</value>
+  </data>
+  <data name="role_owner" xml:space="preserve">
+    <value>소유자</value>
+  </data>
+  <data name="role_viewer" xml:space="preserve">
+    <value>뷰어</value>
+  </data>
+  <data name="rows_empty" xml:space="preserve">
+    <value>정리할 시간입니다! 첫 번째 작업을 추가하여 시작하세요.</value>
+  </data>
+  <data name="s.Content" xml:space="preserve">
+    <value>S</value>
   </data>
   <data name="save" xml:space="preserve">
     <value>저장</value>
   </data>
+  <data name="save.Content" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="save_2.Content" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>댓글 저장</value>
+  </data>
+  <data name="save_custom_repeat.Content" xml:space="preserve">
+    <value>사용자 지정 반복 저장</value>
+  </data>
+  <data name="scopes_heading.Text" xml:space="preserve">
+    <value>범위</value>
+  </data>
   <data name="search_placeholder" xml:space="preserve">
     <value>작업 및 사용자 검색</value>
   </data>
+  <data name="search_box.PlaceholderText" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
+  <data name="search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>보내기</value>
+  </data>
+  <data name="send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>보내기</value>
+  </data>
+  <data name="send_2.Content" xml:space="preserve">
+    <value>보내기</value>
+  </data>
+  <data name="send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>답글 보내기</value>
+  </data>
+  <data name="send_a_test.Content" xml:space="preserve">
+    <value>테스트 보내기</value>
   </data>
   <data name="settings" xml:space="preserve">
     <value>설정</value>
@@ -1711,6 +3652,93 @@
   <data name="settings_task_display_project" xml:space="preserve">
     <value>프로젝트</value>
   </data>
+  <data name="settings_account" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="settings_account_line" xml:space="preserve">
+    <value>프로필, 이메일 인증 및 액세스 설정</value>
+  </data>
+  <data name="settings_agents" xml:space="preserve">
+    <value>AI 에이전트</value>
+  </data>
+  <data name="settings_agents_connections" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="settings_agents_connections_line" xml:space="preserve">
+    <value>Agents, and what can access {0} or be accessed by it</value>
+  </data>
+  <data name="settings_agents_line" xml:space="preserve">
+    <value>AI 어시스턴트와 코딩 에이전트, 내 API 키 사용</value>
+  </data>
+  <data name="settings_appearance" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="settings_appearance_line" xml:space="preserve">
+    <value>테마, 색상, 빠른 추가 단축키</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="settings_connections" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="settings_connections_line" xml:space="preserve">
+    <value>내 계정으로 동작할 수 있는 모든 것</value>
+  </data>
+  <data name="settings_contacts_line" xml:space="preserve">
+    <value>협업자 제안을 위한 연락처 가져오기</value>
+  </data>
+  <data name="settings_data" xml:space="preserve">
+    <value>내 데이터</value>
+  </data>
+  <data name="settings_data_line" xml:space="preserve">
+    <value>모든 작업, 목록 및 계정 데이터 다운로드</value>
+  </data>
+  <data name="settings_feedback_line" xml:space="preserve">
+    <value>문제점이나 부족한 점을 알려 주세요</value>
+  </data>
+  <data name="settings_heading.Text" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="settings_help_line" xml:space="preserve">
+    <value>문제 해결 가이드 및 지원팀 문의</value>
+  </data>
+  <data name="settings_integrations" xml:space="preserve">
+    <value>통합</value>
+  </data>
+  <data name="settings_integrations_line" xml:space="preserve">
+    <value>Google 목록, 웹훅, Copilot</value>
+  </data>
+  <data name="settings_privacy_line" xml:space="preserve">
+    <value>데이터가 처리되는 방식</value>
+  </data>
+  <data name="settings_reminders" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="settings_reminders_line" xml:space="preserve">
+    <value>미리 알림, 푸시 알림, 캘린더 동기화</value>
+  </data>
+  <data name="settings_section_title.Text" xml:space="preserve">
+    <value>계정</value>
+  </data>
+  <data name="settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>설정 섹션</value>
+  </data>
+  <data name="settings_subtitle.Text" xml:space="preserve">
+    <value>계정 및 환경설정 관리</value>
+  </data>
+  <data name="settings_tasks_line" xml:space="preserve">
+    <value>기본 작업 동작 및 이메일로 작업 만들기 설정</value>
+  </data>
+  <data name="settings_terms_line" xml:space="preserve">
+    <value>동의한 약관</value>
+  </data>
+  <data name="settings_title.Text" xml:space="preserve">
+    <value>설정</value>
+  </data>
   <data name="share_generating_link" xml:space="preserve">
     <value>링크 생성 중...</value>
   </data>
@@ -1722,6 +3750,36 @@
   </data>
   <data name="share_share_task" xml:space="preserve">
     <value>작업 공유</value>
+  </data>
+  <data name="shared.Content" xml:space="preserve">
+    <value>공유</value>
+  </data>
+  <data name="shared_with.Text" xml:space="preserve">
+    <value>공유 대상</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>메시지 표시</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>메시지 표시</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>사이드바 표시</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>사이드바 표시</value>
+  </data>
+  <data name="show_system_comments.Content" xml:space="preserve">
+    <value>시스템 표시</value>
+  </data>
+  <data name="show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>시스템 댓글 표시</value>
+  </data>
+  <data name="sign_in_button.Content" xml:space="preserve">
+    <value>브라우저로 로그인</value>
+  </data>
+  <data name="sign_out.Content" xml:space="preserve">
+    <value>로그아웃</value>
   </data>
   <data name="smart_offset_1_day" xml:space="preserve">
     <value>1일</value>
@@ -1753,8 +3811,44 @@
   <data name="smart_time_20_00" xml:space="preserve">
     <value>오후 8:00</value>
   </data>
+  <data name="smart_default_due_date" xml:space="preserve">
+    <value>기본 마감일</value>
+  </data>
+  <data name="smart_default_due_date_hint" xml:space="preserve">
+    <value>이메일로 만든 작업은 보낸 시점으로부터 이만큼 지난 후가 마감일이에요.</value>
+  </data>
+  <data name="smart_default_due_time" xml:space="preserve">
+    <value>기본 마감 시간</value>
+  </data>
+  <data name="smart_default_due_time_hint" xml:space="preserve">
+    <value>이메일로 만든 작업의 마감 시각이에요.</value>
+  </data>
+  <data name="smart_email_to_task" xml:space="preserve">
+    <value>이메일에서 작업</value>
+  </data>
+  <data name="smart_email_to_task_hint" xml:space="preserve">
+    <value>다음 주소로 이메일을 보내 작업 만들기</value>
+  </data>
+  <data name="smart_parsing" xml:space="preserve">
+    <value>스마트 작업 생성</value>
+  </data>
+  <data name="smart_parsing_hint" xml:space="preserve">
+    <value>추가 입력란에 입력한 내용에서 목록 해시태그를 읽어요. "Pushups #health"는 작업을 Health에 넣고 이름을 Pushups로 지정해요. 모든 기기에서 동기화돼요.</value>
+  </data>
+  <data name="smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>스마트 작업 생성</value>
+  </data>
+  <data name="smart_subtasks" xml:space="preserve">
+    <value>하위 작업</value>
+  </data>
+  <data name="smart_subtasks_hint" xml:space="preserve">
+    <value>목록에서 하위 작업이 표시되는 방식이에요. 모든 기기에서 동기화돼요.</value>
+  </data>
   <data name="smart_task_creations" xml:space="preserve">
     <value>스마트 작업 생성</value>
+  </data>
+  <data name="smart_title" xml:space="preserve">
+    <value>작업</value>
   </data>
   <data name="sort" xml:space="preserve">
     <value>정렬 기준</value>
@@ -1786,11 +3880,29 @@
   <data name="status_retry_now" xml:space="preserve">
     <value>재시도</value>
   </data>
+  <data name="status_live_updates_off.Text" xml:space="preserve">
+    <value>실시간 업데이트가 꺼져 있어요</value>
+  </data>
+  <data name="status_offline.Text" xml:space="preserve">
+    <value>오프라인</value>
+  </data>
+  <data name="statuses.Text" xml:space="preserve">
+    <value>상태</value>
+  </data>
+  <data name="subtask_box.PlaceholderText" xml:space="preserve">
+    <value>하위 작업 추가</value>
+  </data>
   <data name="subtasks" xml:space="preserve">
+    <value>하위 작업</value>
+  </data>
+  <data name="subtasks.Text" xml:space="preserve">
     <value>하위 작업</value>
   </data>
   <data name="subtasks_promote_drop_target" xml:space="preserve">
     <value>여기에 놓아 상위 작업에서 빼기</value>
+  </data>
+  <data name="subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>하위 작업</value>
   </data>
   <data name="sync_account" xml:space="preserve">
     <value>계정</value>
@@ -1810,6 +3922,15 @@
   <data name="sync_unlink" xml:space="preserve">
     <value>연결 해제</value>
   </data>
+  <data name="sync_now.Content" xml:space="preserve">
+    <value>지금 동기화</value>
+  </data>
+  <data name="t.Content" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 동작</value>
+  </data>
   <data name="task_detail_description_preview" xml:space="preserve">
     <value>미리보기</value>
   </data>
@@ -1821,6 +3942,12 @@
   </data>
   <data name="task_edit_copy_to_lists" xml:space="preserve">
     <value>내 목록에 복사</value>
+  </data>
+  <data name="task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 ID</value>
+  </data>
+  <data name="tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업</value>
   </data>
   <data name="tasks_addNewTask" xml:space="preserve">
     <value>새 작업 추가</value>
@@ -1990,6 +4117,33 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>하지 않음</value>
   </data>
+  <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
+    <value>{0}에게 할당됨</value>
+  </data>
+  <data name="tasks_confirmCompleteUnassigned" xml:space="preserve">
+    <value>담당: 없음</value>
+  </data>
+  <data name="tasks_markAsDone" xml:space="preserve">
+    <value>완료로 표시</value>
+  </data>
+  <data name="tasks_markAsTodo" xml:space="preserve">
+    <value>할 일로 표시</value>
+  </data>
+  <data name="tasks_nav_label.Text" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="tasks_unassigned_mark" xml:space="preserve">
+    <value>미</value>
+  </data>
+  <data name="terms_nav_label.Text" xml:space="preserve">
+    <value>서비스 약관</value>
+  </data>
+  <data name="terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>서비스 약관</value>
+  </data>
+  <data name="terms_title" xml:space="preserve">
+    <value>서비스 약관</value>
+  </data>
   <data name="theme_auto" xml:space="preserve">
     <value>자동</value>
   </data>
@@ -2001,6 +4155,24 @@
   </data>
   <data name="theme_ocean" xml:space="preserve">
     <value>오션</value>
+  </data>
+  <data name="theme_box.Header" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="this_list_has_no_board.Text" xml:space="preserve">
+    <value>이 목록에는 보드가 없어요</value>
+  </data>
+  <data name="this_list_has_no_conversation_yet.Text" xml:space="preserve">
+    <value>이 목록에는 아직 대화가 없어요.</value>
+  </data>
+  <data name="three_things_worth_knowing.Text" xml:space="preserve">
+    <value>알아 두면 좋은 세 가지</value>
+  </data>
+  <data name="time.Text" xml:space="preserve">
+    <value>시간</value>
   </data>
   <data name="time_at_due_time" xml:space="preserve">
     <value>마감 시간</value>
@@ -2047,6 +4219,42 @@
   <data name="timer_tap_to_change" xml:space="preserve">
     <value>시간을 탭하여 기간 변경</value>
   </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>타이머</value>
+  </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>타이머</value>
+  </data>
+  <data name="timer_hours_minutes" xml:space="preserve">
+    <value>{0}시간 {1}분</value>
+  </data>
+  <data name="timer_logged" xml:space="preserve">
+    <value>{0} 기록됨</value>
+  </data>
+  <data name="timer_minutes" xml:space="preserve">
+    <value>{0}분</value>
+  </data>
+  <data name="timer_start" xml:space="preserve">
+    <value>타이머 시작</value>
+  </data>
+  <data name="timer_stop" xml:space="preserve">
+    <value>타이머 중지</value>
+  </data>
+  <data name="title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 제목</value>
+  </data>
+  <data name="titles_oneLine" xml:space="preserve">
+    <value>한 줄</value>
+  </data>
+  <data name="titles_setting" xml:space="preserve">
+    <value>작업 제목</value>
+  </data>
+  <data name="titles_twoLines" xml:space="preserve">
+    <value>두 줄</value>
+  </data>
+  <data name="titles_wrap" xml:space="preserve">
+    <value>줄바꿈</value>
+  </data>
   <data name="tradeoff_good" xml:space="preserve">
     <value>좋음</value>
   </data>
@@ -2062,6 +4270,18 @@
   <data name="tradeoff_very_poor" xml:space="preserve">
     <value>탈락</value>
   </data>
+  <data name="transfer_nobody.Text" xml:space="preserve">
+    <value>넘겨줄 사람이 아직 없어요. 먼저 누군가를 초대하세요.</value>
+  </data>
+  <data name="transfer_ownership.Content" xml:space="preserve">
+    <value>소유권 이전</value>
+  </data>
+  <data name="transfer_ownership_line.Text" xml:space="preserve">
+    <value>이 목록을 다른 멤버에게 넘겨요. 동시에 나는 목록에서 나가요.</value>
+  </data>
+  <data name="transfer_unavailable.Text" xml:space="preserve">
+    <value>아직 여기에서는 사용할 수 없어요. 웹 앱을 이용하세요.</value>
+  </data>
   <data name="update_action" xml:space="preserve">
     <value>업데이트</value>
   </data>
@@ -2070,6 +4290,39 @@
   </data>
   <data name="user_menu_refresh_data" xml:space="preserve">
     <value>데이터 새로고침</value>
+  </data>
+  <data name="user_unknown" xml:space="preserve">
+    <value>알 수 없는 사용자</value>
+  </data>
+  <data name="verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>인증 상태</value>
+  </data>
+  <data name="w.Content" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wait_confirm" xml:space="preserve">
+    <value>대기로 이동</value>
+  </data>
+  <data name="wait_explanation" xml:space="preserve">
+    <value>{0}은(는) 날짜나 다른 작업을 기다린다는 뜻이에요. 사람이 조치하기를 기다리는 것은 대기가 아니에요. 대신 그 사람의 받은 편지함으로 보내세요.</value>
+  </data>
+  <data name="wait_keep_assigned" xml:space="preserve">
+    <value>할당 유지</value>
+  </data>
+  <data name="wait_on_label" xml:space="preserve">
+    <value>대기 중인 작업</value>
+  </data>
+  <data name="wait_on_placeholder" xml:space="preserve">
+    <value>작업 찾기</value>
+  </data>
+  <data name="wait_title" xml:space="preserve">
+    <value>무엇을 기다리나요?</value>
+  </data>
+  <data name="wait_until_label" xml:space="preserve">
+    <value>날짜까지 대기…</value>
+  </data>
+  <data name="wait_until_placeholder" xml:space="preserve">
+    <value>날짜 선택…</value>
   </data>
   <data name="waiting_prompt_confirm" xml:space="preserve">
     <value>대기로 이동</value>
@@ -2110,7 +4363,130 @@
   <data name="waiting_prompt_until" xml:space="preserve">
     <value>날짜까지 대기…</value>
   </data>
+  <data name="waiting_for_your_browser.Text" xml:space="preserve">
+    <value>브라우저를 기다리는 중…</value>
+  </data>
+  <data name="waiting_on_add.Content" xml:space="preserve">
+    <value>대기할 작업 추가</value>
+  </data>
+  <data name="waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>대기할 작업 추가</value>
+  </data>
+  <data name="waiting_on_empty.Text" xml:space="preserve">
+    <value>대기 중인 작업이 없습니다</value>
+  </data>
+  <data name="waiting_on_hidden.Text" xml:space="preserve">
+    <value>볼 수 없는 작업</value>
+  </data>
+  <data name="waiting_on_no_results.Text" xml:space="preserve">
+    <value>일치하는 작업이 없습니다</value>
+  </data>
+  <data name="waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>이 작업 대기 해제</value>
+  </data>
+  <data name="waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>대기 중인 작업</value>
+  </data>
+  <data name="waiting_on_search.PlaceholderText" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
+  <data name="waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>작업 검색…</value>
+  </data>
+  <data name="webhook_credentials_line.Text" xml:space="preserve">
+    <value>웹훅 서버는 서명 시크릿과 함께 클라이언트 자격 증명 쌍으로도 콜백해요. 여기에서 발급하세요. 한 번만 표시돼요.</value>
+  </data>
+  <data name="webhook_manage_line.Text" xml:space="preserve">
+    <value>This agent receives work at a webhook server you host.</value>
+  </data>
+  <data name="webhook_url_box.PlaceholderText" xml:space="preserve">
+    <value>https://your-server.com/webhook</value>
+  </data>
+  <data name="webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Webhook URL</value>
+  </data>
+  <data name="week_fifth.Content" xml:space="preserve">
+    <value>다섯 번째</value>
+  </data>
+  <data name="week_first.Content" xml:space="preserve">
+    <value>첫 번째</value>
+  </data>
+  <data name="week_fourth.Content" xml:space="preserve">
+    <value>네 번째</value>
+  </data>
+  <data name="week_last.Content" xml:space="preserve">
+    <value>마지막</value>
+  </data>
+  <data name="week_second.Content" xml:space="preserve">
+    <value>두 번째</value>
+  </data>
+  <data name="week_third.Content" xml:space="preserve">
+    <value>세 번째</value>
+  </data>
+  <data name="weekday_friday.Content" xml:space="preserve">
+    <value>금요일</value>
+  </data>
+  <data name="weekday_monday.Content" xml:space="preserve">
+    <value>월요일</value>
+  </data>
+  <data name="weekday_saturday.Content" xml:space="preserve">
+    <value>토요일</value>
+  </data>
+  <data name="weekday_sunday.Content" xml:space="preserve">
+    <value>일요일</value>
+  </data>
+  <data name="weekday_thursday.Content" xml:space="preserve">
+    <value>목요일</value>
+  </data>
+  <data name="weekday_tuesday.Content" xml:space="preserve">
+    <value>화요일</value>
+  </data>
+  <data name="weekday_wednesday.Content" xml:space="preserve">
+    <value>수요일</value>
+  </data>
+  <data name="weeks.Content" xml:space="preserve">
+    <value>주</value>
+  </data>
   <data name="welcome_sign_in" xml:space="preserve">
     <value>로그인</value>
+  </data>
+  <data name="what_it_is_for.PlaceholderText" xml:space="preserve">
+    <value>용도</value>
+  </data>
+  <data name="what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>새 클라이언트 이름</value>
+  </data>
+  <data name="when.Header" xml:space="preserve">
+    <value>일시</value>
+  </data>
+  <data name="when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 일시</value>
+  </data>
+  <data name="when_2.Text" xml:space="preserve">
+    <value>일시</value>
+  </data>
+  <data name="when_time.Header" xml:space="preserve">
+    <value>시간 지정</value>
+  </data>
+  <data name="when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>기본 시간</value>
+  </data>
+  <data name="won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>하지 않음</value>
+  </data>
+  <data name="years.Content" xml:space="preserve">
+    <value>년</value>
+  </data>
+  <data name="your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>내 데이터</value>
+  </data>
+  <data name="your_data_2.Text" xml:space="preserve">
+    <value>내 데이터</value>
+  </data>
+  <data name="your_own_agents.Text" xml:space="preserve">
+    <value>내 에이전트</value>
+  </data>
+  <data name="your_tasks_on_this_machine_and.Text" xml:space="preserve">
+    <value>이 기기와 다른 모든 곳의 내 작업이에요.</value>
   </data>
 </root>

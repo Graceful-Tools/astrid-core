@@ -16,8 +16,92 @@
   <data name="account" xml:space="preserve">
     <value>Аккаунт</value>
   </data>
+  <data name="account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="account_2.Text" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
   <data name="account_access" xml:space="preserve">
     <value>Аккаунт и доступ</value>
+  </data>
+  <data name="account_account_id" xml:space="preserve">
+    <value>ID аккаунта</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Аккаунт и настройки</value>
+  </data>
+  <data name="account_change_email" xml:space="preserve">
+    <value>Изменить адрес эл. почты</value>
+  </data>
+  <data name="account_change_photo" xml:space="preserve">
+    <value>Изменить фото</value>
+  </data>
+  <data name="account_created" xml:space="preserve">
+    <value>Аккаунт создан</value>
+  </data>
+  <data name="account_delete_button" xml:space="preserve">
+    <value>Удалить аккаунт навсегда</value>
+  </data>
+  <data name="account_delete_title" xml:space="preserve">
+    <value>Удалить аккаунт</value>
+  </data>
+  <data name="account_delete_warning" xml:space="preserve">
+    <value>Это безвозвратно удалит ваши задачи, списки, комментарии, файлы, интеграции и настройки, а также ваш доступ к общим спискам. Отменить это нельзя. Сначала рассмотрите экспорт данных в разделе «Ваши данные».</value>
+  </data>
+  <data name="account_display_name" xml:space="preserve">
+    <value>Отображаемое имя</value>
+  </data>
+  <data name="account_email_change_sent" xml:space="preserve">
+    <value>Найдите ссылку подтверждения в письме на новый адрес. Адрес выше изменится, когда вы перейдёте по ней.</value>
+  </data>
+  <data name="account_information" xml:space="preserve">
+    <value>Информация об аккаунте</value>
+  </data>
+  <data name="account_last_updated" xml:space="preserve">
+    <value>Последнее обновление</value>
+  </data>
+  <data name="account_new_email" xml:space="preserve">
+    <value>Новый адрес эл. почты</value>
+  </data>
+  <data name="account_not_verified" xml:space="preserve">
+    <value>Не подтверждено</value>
+  </data>
+  <data name="account_passkeys" xml:space="preserve">
+    <value>Ключи доступа</value>
+  </data>
+  <data name="account_photo_hint" xml:space="preserve">
+    <value>PNG, JPEG, GIF или WebP, до 10 МБ</value>
+  </data>
+  <data name="account_profile" xml:space="preserve">
+    <value>Профиль</value>
+  </data>
+  <data name="account_resend" xml:space="preserve">
+    <value>Отправить письмо повторно</value>
+  </data>
+  <data name="account_save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="account_type_to_confirm" xml:space="preserve">
+    <value>Введите DELETE MY ACCOUNT для подтверждения</value>
+  </data>
+  <data name="account_verification" xml:space="preserve">
+    <value>Подтверждение email</value>
+  </data>
+  <data name="account_verification_sent" xml:space="preserve">
+    <value>Письмо для подтверждения отправлено. Проверьте почту и перейдите по ссылке.</value>
+  </data>
+  <data name="account_verified" xml:space="preserve">
+    <value>Проверена</value>
+  </data>
+  <data name="account_verified_via_provider" xml:space="preserve">
+    <value>Подтверждено через вашего провайдера входа</value>
+  </data>
+  <data name="account_waiting_for" xml:space="preserve">
+    <value>Ожидается подтверждение: </value>
   </data>
   <data name="actions_add" xml:space="preserve">
     <value>Добавить</value>
@@ -97,8 +181,68 @@
   <data name="actions_update" xml:space="preserve">
     <value>Обновить</value>
   </data>
+  <data name="acts_as.Text" xml:space="preserve">
+    <value>Действует как</value>
+  </data>
   <data name="add" xml:space="preserve">
     <value>Добавить</value>
+  </data>
+  <data name="add.Content" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить статус</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Добавить задачу...</value>
+  </data>
+  <data name="add_board_row.Content" xml:space="preserve">
+    <value>Добавить список</value>
+  </data>
+  <data name="add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить список</value>
+  </data>
+  <data name="add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Низкий</value>
+  </data>
+  <data name="add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Настройки карточки</value>
+  </data>
+  <data name="add_card_to_column.PlaceholderText" xml:space="preserve">
+    <value>Добавить задачу</value>
+  </data>
+  <data name="add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить задачу</value>
+  </data>
+  <data name="add_connection.Content" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавлено</value>
+  </data>
+  <data name="agent.Header" xml:space="preserve">
+    <value>Агент</value>
+  </data>
+  <data name="agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Агент списка</value>
+  </data>
+  <data name="agent_modes.Text" xml:space="preserve">
+    <value>Агенты</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Подключён</value>
@@ -106,11 +250,98 @@
   <data name="agents_status_not_connected" xml:space="preserve">
     <value>Не подключён</value>
   </data>
+  <data name="agents_connect" xml:space="preserve">
+    <value>Подключить</value>
+  </data>
+  <data name="agents_connections_agents_line" xml:space="preserve">
+    <value>Each agent has its own address and one connection. Without the connection it cannot be given tasks.</value>
+  </data>
+  <data name="agents_connections_agents_title" xml:space="preserve">
+    <value>Агенты</value>
+  </data>
+  <data name="agents_connections_app_can_access_line" xml:space="preserve">
+    <value>Services {0} uses for you: GitHub, model provider keys, and servers it calls.</value>
+  </data>
+  <data name="agents_connections_app_can_access_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_connections_can_access_app_line" xml:space="preserve">
+    <value>Tools that act as you. Revoke any of them here.</value>
+  </data>
+  <data name="agents_connections_can_access_app_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_how_api" xml:space="preserve">
+    <value>Запускает {0}</value>
+  </data>
+  <data name="agents_how_off" xml:space="preserve">
+    <value>Не используется</value>
+  </data>
+  <data name="agents_how_polling" xml:space="preserve">
+    <value>Запускаете вы</value>
+  </data>
+  <data name="agents_how_webhook" xml:space="preserve">
+    <value>Запускает ваш сервер</value>
+  </data>
+  <data name="agents_key_set" xml:space="preserve">
+    <value>Настроено</value>
+  </data>
+  <data name="agents_last_seen" xml:space="preserve">
+    <value>Последний раз замечен {0}</value>
+  </data>
+  <data name="agents_manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="agents_never_seen" xml:space="preserve">
+    <value>Never seen</value>
+  </data>
+  <data name="agents_no_key" xml:space="preserve">
+    <value>Нет ключа</value>
+  </data>
+  <data name="agents_secret_title" xml:space="preserve">
+    <value>Скопируйте это сейчас — больше оно не будет показано</value>
+  </data>
+  <data name="ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="ai_agents_2.Text" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="all_filters.Header" xml:space="preserve">
+    <value>Все фильтры</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>Внешний вид</value>
   </data>
+  <data name="appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="appearance_2.Text" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="appearance_apply" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="appearance_hotkey" xml:space="preserve">
+    <value>Сочетание клавиш для быстрого добавления</value>
+  </data>
+  <data name="appearance_hotkey_hint" xml:space="preserve">
+    <value>Выводит {0} на передний план из любого места, готовый к созданию новой задачи. Ctrl, Alt или Win плюс одна буква или цифра.</value>
+  </data>
+  <data name="apply_hotkey.Content" xml:space="preserve">
+    <value>Применить</value>
+  </data>
+  <data name="apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Применить сочетание клавиш</value>
+  </data>
   <data name="assignee" xml:space="preserve">
     <value>Исполнитель</value>
+  </data>
+  <data name="assignee.Header" xml:space="preserve">
+    <value>Исполнитель</value>
+  </data>
+  <data name="assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Исполнитель по умолчанию</value>
   </data>
   <data name="assignee_clear" xml:space="preserve">
     <value>Снять назначение</value>
@@ -121,7 +352,19 @@
   <data name="assignee_you" xml:space="preserve">
     <value>Вы</value>
   </data>
+  <data name="assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Исполнитель</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
   <data name="attachments" xml:space="preserve">
+    <value>Вложения</value>
+  </data>
+  <data name="attachments.Text" xml:space="preserve">
     <value>Вложения</value>
   </data>
   <data name="attachments_saving" xml:space="preserve">
@@ -147,6 +390,24 @@
   </data>
   <data name="auth_sign_in_short" xml:space="preserve">
     <value>Войти</value>
+  </data>
+  <data name="auth_method_apple" xml:space="preserve">
+    <value>Apple</value>
+  </data>
+  <data name="auth_method_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="auth_method_google" xml:space="preserve">
+    <value>Google</value>
+  </data>
+  <data name="auth_method_magic_link" xml:space="preserve">
+    <value>волшебные ссылки</value>
+  </data>
+  <data name="auth_method_passkey" xml:space="preserve">
+    <value>Ключи доступа</value>
+  </data>
+  <data name="auth_method_sso" xml:space="preserve">
+    <value>единый вход вашей организации</value>
   </data>
   <data name="board_empty_custom" xml:space="preserve">
     <value>Здесь пока пусто! Перетащите сюда задачу, чтобы продвинуть её.</value>
@@ -181,8 +442,125 @@
   <data name="board_status_waiting" xml:space="preserve">
     <value>Ожидание</value>
   </data>
+  <data name="board_card_attention_agent_stalled" xml:space="preserve">
+    <value>Агент остановился, не закончив · {0}</value>
+  </data>
+  <data name="board_card_attention_agent_wake_capped" xml:space="preserve">
+    <value>Агенты будили друг друга · {0}</value>
+  </data>
+  <data name="board_card_attention_label" xml:space="preserve">
+    <value>Нужно ваше участие</value>
+  </data>
+  <data name="board_card_completed_on" xml:space="preserve">
+    <value>Завершено: {0}</value>
+  </data>
+  <data name="board_card_completed_pill" xml:space="preserve">
+    <value>✓ {0}</value>
+  </data>
+  <data name="board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Статус на доске</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Доска</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Доска</value>
+  </data>
+  <data name="brand_agent_model_auto" xml:space="preserve">
+    <value>Пусть {0} выберет сам</value>
+  </data>
+  <data name="brand_agent_model_heading" xml:space="preserve">
+    <value>Модель для @{0}</value>
+  </data>
+  <data name="brand_agent_model_hint" xml:space="preserve">
+    <value>Выберите модель, на которой {0} работает в разделе «Мои задачи» и в ваших личных списках.</value>
+  </data>
+  <data name="brand_agent_model_none" xml:space="preserve">
+    <value>Добавьте API-ключ или зарегистрируйте пользовательского агента ниже, чтобы {0} мог работать.</value>
+  </data>
+  <data name="brand_board_turn_one_on" xml:space="preserve">
+    <value>Включите её для этого списка в {0}, и её столбцы появятся здесь.</value>
+  </data>
+  <data name="brand_connections_web_session" xml:space="preserve">
+    <value>Для этого серверу нужен браузер с выполненным входом. Откройте «Настройки», затем «Подключения» на {0}.</value>
+  </data>
+  <data name="brand_sign_in_methods" xml:space="preserve">
+    <value>Там работают все способы: {0}. После этого вы останетесь в аккаунте и здесь.</value>
+  </data>
+  <data name="brand_tour_hotkey" xml:space="preserve">
+    <value>Ctrl+Shift+A выводит {0} на передний план из любого места, готовый к созданию новой задачи.</value>
+  </data>
+  <data name="calendar_all" xml:space="preserve">
+    <value>Все задачи</value>
+  </data>
+  <data name="calendar_all_desc" xml:space="preserve">
+    <value>В календаре появятся все задачи, включая задачи без срока</value>
+  </data>
+  <data name="calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Адрес ленты календаря</value>
+  </data>
+  <data name="calendar_feed_hint.Text" xml:space="preserve">
+    <value>Вставьте этот адрес в приложение календаря, чтобы подписаться. Лента обновляется по мере изменения ваших задач.</value>
+  </data>
+  <data name="calendar_heading.Text" xml:space="preserve">
+    <value>Календарь</value>
+  </data>
+  <data name="calendar_none" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="calendar_none_desc" xml:space="preserve">
+    <value>Задачи не будут синхронизироваться с календарем</value>
+  </data>
+  <data name="calendar_sync_toggle.Header" xml:space="preserve">
+    <value>Синхронизация с календарём</value>
+  </data>
+  <data name="calendar_sync_toggle.OffContent" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="calendar_sync_toggle.OnContent" xml:space="preserve">
+    <value>Вкл.</value>
+  </data>
+  <data name="calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Синхронизация с календарём</value>
+  </data>
+  <data name="calendar_sync_type_box.Header" xml:space="preserve">
+    <value>Что включать</value>
+  </data>
+  <data name="calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Что включать в календарь</value>
+  </data>
+  <data name="calendar_with_due_times" xml:space="preserve">
+    <value>Только задачи со сроком или временем</value>
+  </data>
+  <data name="calendar_with_due_times_desc" xml:space="preserve">
+    <value>В календаре будут только задачи со сроком или временем.</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>Отмена</value>
+  </data>
+  <data name="cancel.Content" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="cancel_2.Content" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отменить редактирование</value>
+  </data>
+  <data name="cancel_3.Content" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отменить ответ</value>
+  </data>
+  <data name="cancel_edit.Content" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Новый адрес эл. почты</value>
+  </data>
+  <data name="chat.Text" xml:space="preserve">
+    <value>Чат</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Скрыть сообщения</value>
@@ -196,6 +574,72 @@
   <data name="chat_toggle_tasks" xml:space="preserve">
     <value>Задачи</value>
   </data>
+  <data name="chat_box.PlaceholderText" xml:space="preserve">
+    <value>Напишите что-нибудь</value>
+  </data>
+  <data name="chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Сообщение</value>
+  </data>
+  <data name="chat_sending" xml:space="preserve">
+    <value>{0} · отправка</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Чат</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Чат</value>
+  </data>
+  <data name="choose_list_image.Content" xml:space="preserve">
+    <value>Выбрать изображение…</value>
+  </data>
+  <data name="choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Выбрать изображение списка</value>
+  </data>
+  <data name="clear_due.Content" xml:space="preserve">
+    <value>Без срока</value>
+  </data>
+  <data name="clear_due_time.Content" xml:space="preserve">
+    <value>Весь день</value>
+  </data>
+  <data name="client_description_box.PlaceholderText" xml:space="preserve">
+    <value>краткое описание, необязательно</value>
+  </data>
+  <data name="client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Описание клиента</value>
+  </data>
+  <data name="client_id.Header" xml:space="preserve">
+    <value>ID клиента</value>
+  </data>
+  <data name="client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ID клиента</value>
+  </data>
+  <data name="client_secret.Header" xml:space="preserve">
+    <value>Секрет клиента</value>
+  </data>
+  <data name="client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Секрет клиента</value>
+  </data>
+  <data name="cloud_agent_token.Header" xml:space="preserve">
+    <value>Токен облачного агента</value>
+  </data>
+  <data name="cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Токен облачного агента</value>
+  </data>
+  <data name="coding_agent.Text" xml:space="preserve">
+    <value>Агент кода</value>
+  </data>
+  <data name="colour.Text" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="comment_ask_decision.Text" xml:space="preserve">
+    <value>Запросить решение</value>
+  </data>
+  <data name="comment_attach_file.Text" xml:space="preserve">
+    <value>Прикрепить файл</value>
+  </data>
+  <data name="comment_box.PlaceholderText" xml:space="preserve">
+    <value>Добавить комментарий...</value>
+  </data>
   <data name="comments" xml:space="preserve">
     <value>Комментарии</value>
   </data>
@@ -205,14 +649,272 @@
   <data name="comments_count" xml:space="preserve">
     <value>Комментарии ({0})</value>
   </data>
+  <data name="comments_delete_confirm" xml:space="preserve">
+    <value>Удалить этот комментарий?</value>
+  </data>
+  <data name="comments_delete_yes" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="comments_heading" xml:space="preserve">
+    <value>Комментарии ({0})</value>
+  </data>
+  <data name="comments_heading_none" xml:space="preserve">
+    <value>Комментарии (0)</value>
+  </data>
+  <data name="common_cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="common_complete" xml:space="preserve">
+    <value>Завершить</value>
+  </data>
   <data name="complete" xml:space="preserve">
     <value>Завершить</value>
+  </data>
+  <data name="complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Завершить эту задачу</value>
+  </data>
+  <data name="connect.Content" xml:space="preserve">
+    <value>Подключить</value>
+  </data>
+  <data name="connect_copilot.Content" xml:space="preserve">
+    <value>Подключить Copilot</value>
+  </data>
+  <data name="connect_github_under_mirrored_to_below.Text" xml:space="preserve">
+    <value>Подключите GitHub в разделе «Зеркалируется в» ниже, чтобы выбрать репозиторий.</value>
+  </data>
+  <data name="connections_acts_as_you" xml:space="preserve">
+    <value>Вы</value>
+  </data>
+  <data name="connections_category_app" xml:space="preserve">
+    <value>Приложения</value>
+  </data>
+  <data name="connections_category_token" xml:space="preserve">
+    <value>Токены доступа</value>
+  </data>
+  <data name="connections_category_unknown" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="connections_category_webhook" xml:space="preserve">
+    <value>Сервер вебхуков</value>
+  </data>
+  <data name="connections_empty.Text" xml:space="preserve">
+    <value>К вашему аккаунту пока ничего не подключено.</value>
+  </data>
+  <data name="connections_grant_authorization_code" xml:space="preserve">
+    <value>Код авторизации</value>
+  </data>
+  <data name="connections_grant_authorization_code_hint" xml:space="preserve">
+    <value>Человек даёт согласие в браузере и возвращается на URI перенаправления.</value>
+  </data>
+  <data name="connections_grant_client_credentials" xml:space="preserve">
+    <value>Учётные данные клиента</value>
+  </data>
+  <data name="connections_grant_client_credentials_hint" xml:space="preserve">
+    <value>Собственная пара ключей машины. Без браузера и без человека.</value>
+  </data>
+  <data name="connections_grant_refresh_token" xml:space="preserve">
+    <value>Токен обновления</value>
+  </data>
+  <data name="connections_grant_refresh_token_hint" xml:space="preserve">
+    <value>Поддерживает авторизацию активной. Используется вместе с кодом авторизации.</value>
+  </data>
+  <data name="connections_kind_accessToken" xml:space="preserve">
+    <value>Токены доступа</value>
+  </data>
+  <data name="connections_kind_authorizedApp" xml:space="preserve">
+    <value>Одобренные приложения</value>
+  </data>
+  <data name="connections_kind_customAgent" xml:space="preserve">
+    <value>Пользовательские агенты</value>
+  </data>
+  <data name="connections_kind_oauthClient" xml:space="preserve">
+    <value>Клиенты OAuth</value>
+  </data>
+  <data name="connections_kind_unknown" xml:space="preserve">
+    <value>Другое</value>
+  </data>
+  <data name="connections_kind_webhook" xml:space="preserve">
+    <value>Сервер вебхуков</value>
+  </data>
+  <data name="connections_never" xml:space="preserve">
+    <value>Никогда</value>
+  </data>
+  <data name="connections_owner_agent" xml:space="preserve">
+    <value>Агент</value>
+  </data>
+  <data name="connections_owner_thirdParty" xml:space="preserve">
+    <value>Сторонние</value>
+  </data>
+  <data name="connections_owner_you" xml:space="preserve">
+    <value>Ваши</value>
+  </data>
+  <data name="connections_problem_grantRequired" xml:space="preserve">
+    <value>Выберите хотя бы один тип разрешения.</value>
+  </data>
+  <data name="connections_problem_nameMissing" xml:space="preserve">
+    <value>Задайте клиенту имя.</value>
+  </data>
+  <data name="connections_problem_redirectInvalid" xml:space="preserve">
+    <value>{0} не является абсолютным адресом http или https.</value>
+  </data>
+  <data name="connections_problem_redirectRequired" xml:space="preserve">
+    <value>Для разрешения с кодом авторизации нужен URI перенаправления.</value>
+  </data>
+  <data name="connections_remove_agent_confirm" xml:space="preserve">
+    <value>Удалить {0}? Агент и его учётные данные будут удалены.</value>
+  </data>
+  <data name="connections_remove_agent_title" xml:space="preserve">
+    <value>Удалить этого агента?</value>
+  </data>
+  <data name="connections_remove_yes" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="connections_review_idle" xml:space="preserve">
+    <value>Не используется {0} дн.</value>
+  </data>
+  <data name="connections_review_neverUsed" xml:space="preserve">
+    <value>Ни разу не использовалось, создано {0} дн. назад</value>
+  </data>
+  <data name="connections_review_summary_many" xml:space="preserve">
+    <value>Неиспользуемых подключений: {0} - отзовите те, которые вам больше не нужны.</value>
+  </data>
+  <data name="connections_review_summary_one" xml:space="preserve">
+    <value>Одно подключение выглядит неиспользуемым - отзовите его, если оно вам больше не нужно.</value>
+  </data>
+  <data name="connections_revoke_confirm" xml:space="preserve">
+    <value>Отозвать {0}? Всё, что его использует, немедленно перестанет работать.</value>
+  </data>
+  <data name="connections_revoke_title" xml:space="preserve">
+    <value>Отозвать это подключение?</value>
+  </data>
+  <data name="connections_revoke_yes" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="connections_status_active" xml:space="preserve">
+    <value>Активно</value>
+  </data>
+  <data name="connections_status_disabled" xml:space="preserve">
+    <value>Отключено</value>
+  </data>
+  <data name="connections_status_expired" xml:space="preserve">
+    <value>Истекло</value>
+  </data>
+  <data name="connections_status_unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="connections_web_session.Title" xml:space="preserve">
+    <value>Сделайте это в вебе</value>
   </data>
   <data name="contacts" xml:space="preserve">
     <value>Контакты</value>
   </data>
+  <data name="contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Контакты</value>
+  </data>
   <data name="contacts_synced_contacts" xml:space="preserve">
     <value>Синхронизированные контакты</value>
+  </data>
+  <data name="contacts_clear" xml:space="preserve">
+    <value>Удалить все контакты</value>
+  </data>
+  <data name="contacts_clear_confirm" xml:space="preserve">
+    <value>Удалить все импортированные контакты? Это нельзя отменить.</value>
+  </data>
+  <data name="contacts_clear_yes" xml:space="preserve">
+    <value>Удалить контакты</value>
+  </data>
+  <data name="contacts_count_suffix" xml:space="preserve">
+    <value>Контакты</value>
+  </data>
+  <data name="contacts_description" xml:space="preserve">
+    <value>Импортированные люди, которых предлагают как соавторов при предоставлении доступа к списку. В Windows нет адресной книги для импорта; импортируйте в вебе или с телефона, и контакты появятся здесь.</value>
+  </data>
+  <data name="contacts_empty" xml:space="preserve">
+    <value>Контакты ещё не импортированы.</value>
+  </data>
+  <data name="contacts_nav_label.Text" xml:space="preserve">
+    <value>Контакты</value>
+  </data>
+  <data name="contacts_title" xml:space="preserve">
+    <value>Контакты</value>
+  </data>
+  <data name="copilot_cloud_token_line.Text" xml:space="preserve">
+    <value>Облачному агенту Copilot нужен токен, чтобы действовать от имени вашего аккаунта. Создайте его здесь; он показывается один раз.</value>
+  </data>
+  <data name="copy.Content" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="copy_button" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="copy_calendar_feed.Content" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Копировать ленту календаря</value>
+  </data>
+  <data name="copy_done" xml:space="preserve">
+    <value>Скопировано</value>
+  </data>
+  <data name="copy_include_comments" xml:space="preserve">
+    <value>Включить комментарии</value>
+  </data>
+  <data name="copy_same_list" xml:space="preserve">
+    <value>Те же списки</value>
+  </data>
+  <data name="copy_task_id.Text" xml:space="preserve">
+    <value>Копировать ID задачи</value>
+  </data>
+  <data name="copy_the_pair.Content" xml:space="preserve">
+    <value>Копировать пару</value>
+  </data>
+  <data name="copy_the_secret_now_it_is.Text" xml:space="preserve">
+    <value>Скопируйте секрет сейчас — больше он не будет показан.</value>
+  </data>
+  <data name="copy_the_token.Content" xml:space="preserve">
+    <value>Копировать токен</value>
+  </data>
+  <data name="copy_the_token_now_it_is.Text" xml:space="preserve">
+    <value>Скопируйте токен сейчас - больше он не будет показан.</value>
+  </data>
+  <data name="copy_this_now.Title" xml:space="preserve">
+    <value>Скопируйте это сейчас</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Копировать эту задачу</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Копировать в мои задачи</value>
+  </data>
+  <data name="copy_title" xml:space="preserve">
+    <value>Копировать в список</value>
+  </data>
+  <data name="copy_to_a_list.Text" xml:space="preserve">
+    <value>Копировать в список...</value>
+  </data>
+  <data name="create_credentials.Content" xml:space="preserve">
+    <value>Создать учётные данные</value>
+  </data>
+  <data name="create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Создать список</value>
+  </data>
+  <data name="create_quot.Text" xml:space="preserve">
+    <value>Создать "</value>
+  </data>
+  <data name="created.Text" xml:space="preserve">
+    <value>Создано</value>
+  </data>
+  <data name="ctrl_k_finds_a_list_a.Text" xml:space="preserve">
+    <value>Ctrl+K находит список, задачу или команду.</value>
+  </data>
+  <data name="custom.Text" xml:space="preserve">
+    <value>Пользовательский</value>
+  </data>
+  <data name="daily_digest.Text" xml:space="preserve">
+    <value>Ежедневный обзор</value>
+  </data>
+  <data name="days.Content" xml:space="preserve">
+    <value>Дней</value>
   </data>
   <data name="debug_reminder_debug_mode" xml:space="preserve">
     <value>Режим отладки напоминаний</value>
@@ -226,14 +928,263 @@
   <data name="decision_recommended" xml:space="preserve">
     <value>Рекомендуется</value>
   </data>
+  <data name="decision_composer_add_criterion" xml:space="preserve">
+    <value>Добавить критерий</value>
+  </data>
+  <data name="decision_composer_add_option" xml:space="preserve">
+    <value>Добавить вариант</value>
+  </data>
+  <data name="decision_composer_as_comment" xml:space="preserve">
+    <value>Комментарий</value>
+  </data>
+  <data name="decision_composer_comment_hint" xml:space="preserve">
+    <value>Публикуется как комментарий. Нажатие на вариант отвечает на него в обсуждении.</value>
+  </data>
+  <data name="decision_composer_criteria" xml:space="preserve">
+    <value>Плюсы и минусы (необязательно)</value>
+  </data>
+  <data name="decision_composer_criteria_hint" xml:space="preserve">
+    <value>Оцените каждый вариант по каждому критерию от красного до зелёного. Баллов нет: решаете вы.</value>
+  </data>
+  <data name="decision_composer_criterion_detail_placeholder" xml:space="preserve">
+    <value>Что это значит (необязательно)</value>
+  </data>
+  <data name="decision_composer_criterion_placeholder" xml:space="preserve">
+    <value>Критерий, напр. Стоимость</value>
+  </data>
+  <data name="decision_composer_description_hint" xml:space="preserve">
+    <value>Добавляется в конец описания.</value>
+  </data>
+  <data name="decision_composer_in_description" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="decision_composer_needs_two_options" xml:space="preserve">
+    <value>Укажите хотя бы два варианта.</value>
+  </data>
+  <data name="decision_composer_option_placeholder" xml:space="preserve">
+    <value>Вариант</value>
+  </data>
+  <data name="decision_composer_options" xml:space="preserve">
+    <value>Варианты</value>
+  </data>
+  <data name="decision_composer_post" xml:space="preserve">
+    <value>Опубликовать</value>
+  </data>
+  <data name="decision_composer_post_to" xml:space="preserve">
+    <value>Опубликовать в</value>
+  </data>
+  <data name="decision_composer_preview" xml:space="preserve">
+    <value>Просмотр</value>
+  </data>
+  <data name="decision_composer_question" xml:space="preserve">
+    <value>Вопрос</value>
+  </data>
+  <data name="decision_composer_question_placeholder" xml:space="preserve">
+    <value>Что нужно решить?</value>
+  </data>
+  <data name="decision_composer_reason_needs_colour" xml:space="preserve">
+    <value>Выберите цвет для каждой указанной причины.</value>
+  </data>
+  <data name="decision_composer_reason_placeholder" xml:space="preserve">
+    <value>Заметка (необязательно), напр. 2 дня работы</value>
+  </data>
+  <data name="decision_composer_recommend_hint" xml:space="preserve">
+    <value>Нажмите на звёздочку, чтобы порекомендовать вариант.</value>
+  </data>
+  <data name="decision_composer_remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="decision_composer_title" xml:space="preserve">
+    <value>Запросить решение</value>
+  </data>
+  <data name="default_offset_box.Header" xml:space="preserve">
+    <value>Напоминать по умолчанию</value>
+  </data>
+  <data name="default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Напоминание по умолчанию</value>
+  </data>
   <data name="defaults_all_day" xml:space="preserve">
     <value>Весь день</value>
+  </data>
+  <data name="defaults_account_agent" xml:space="preserve">
+    <value>По умолчанию для аккаунта</value>
+  </data>
+  <data name="defaults_for_new_tasks.Text" xml:space="preserve">
+    <value>Значения по умолчанию для новых задач</value>
+  </data>
+  <data name="defaults_no_repository" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="defaults_task_creator" xml:space="preserve">
+    <value>Создатель задачи</value>
   </data>
   <data name="delete" xml:space="preserve">
     <value>Удалить</value>
   </data>
+  <data name="delete.Text" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="delete_2.Content" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Удалить комментарий</value>
+  </data>
+  <data name="delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Подтверждение удаления</value>
+  </data>
+  <data name="delete_it.Content" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="delete_list.Content" xml:space="preserve">
+    <value>Удалить список</value>
+  </data>
+  <data name="delete_this_list_and_its_tasks.Text" xml:space="preserve">
+    <value>Удалить этот список и его задачи для всех, с кем он общий?</value>
+  </data>
+  <data name="detail_chrome_title.Text" xml:space="preserve">
+    <value>Сведения о задаче</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="detail_copy_link" xml:space="preserve">
+    <value>Копировать ссылку</value>
+  </data>
+  <data name="detail_copy_task_id" xml:space="preserve">
+    <value>Копировать ID задачи</value>
+  </data>
+  <data name="detail_description_box.PlaceholderText" xml:space="preserve">
+    <value>Добавить описание...</value>
+  </data>
+  <data name="detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Выйти из полноэкранного режима</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Выйти из полноэкранного режима</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Во весь экран</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Во весь экран</value>
+  </data>
+  <data name="detail_reopen" xml:space="preserve">
+    <value>Открыть снова</value>
+  </data>
+  <data name="detail_share" xml:space="preserve">
+    <value>Поделиться</value>
+  </data>
+  <data name="detail_share_copied" xml:space="preserve">
+    <value>Ссылка для общего доступа скопирована</value>
+  </data>
+  <data name="detail_status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="detail_waiting_on_error" xml:space="preserve">
+    <value>Не удалось добавить ожидание этой задачи</value>
+  </data>
+  <data name="detail_wont_do" xml:space="preserve">
+    <value>Не будет сделано</value>
+  </data>
+  <data name="detail_wont_do_chip" xml:space="preserve">
+    <value>Не будет сделано</value>
+  </data>
+  <data name="developer_heading.Text" xml:space="preserve">
+    <value>Разработчик</value>
+  </data>
+  <data name="developer_line.Text" xml:space="preserve">
+    <value>Клиент OAuth, созданный вручную, для другой машины - CI, скрипта, раннера. Помощник с поддержкой OAuth регистрируется сам при подключении.</value>
+  </data>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="dialog_close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="digest_time_box.Header" xml:space="preserve">
+    <value>В</value>
+  </data>
+  <data name="digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Время сводки</value>
+  </data>
+  <data name="digest_toggle.Header" xml:space="preserve">
+    <value>Отправлять ежедневную сводку</value>
+  </data>
+  <data name="digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ежедневный обзор</value>
+  </data>
+  <data name="disconnect_copilot.Content" xml:space="preserve">
+    <value>Отключить Copilot</value>
+  </data>
+  <data name="display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отображаемое имя</value>
+  </data>
   <data name="done" xml:space="preserve">
     <value>Готово</value>
+  </data>
+  <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Срок выполнения</value>
+  </data>
+  <data name="due_day_picker.PlaceholderText" xml:space="preserve">
+    <value>Выбрать дату…</value>
+  </data>
+  <data name="due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Выбрать дату…</value>
+  </data>
+  <data name="due_none" xml:space="preserve">
+    <value>Без срока</value>
+  </data>
+  <data name="due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Срок по умолчанию</value>
+  </data>
+  <data name="due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Время срока по умолчанию</value>
+  </data>
+  <data name="due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Выбрать время</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
+  <data name="due_tomorrow" xml:space="preserve">
+    <value>Завтра</value>
+  </data>
+  <data name="due_yesterday" xml:space="preserve">
+    <value>Вчера</value>
+  </data>
+  <data name="edit.Content" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Изменить комментарий</value>
+  </data>
+  <data name="edit_client.Content" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Изменить комментарий</value>
+  </data>
+  <data name="email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Email в задачу</value>
+  </data>
+  <data name="email_toggle.Header" xml:space="preserve">
+    <value>Напоминания по эл. почте</value>
+  </data>
+  <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Напоминания по эл. почте</value>
   </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Давайте заполним "{0}"! Добавьте свою первую задачу.</value>
@@ -252,6 +1203,42 @@
   </data>
   <data name="empty_state_today" xml:space="preserve">
     <value>На сегодня ничего не запланировано! Наслаждайтесь свободным временем.</value>
+  </data>
+  <data name="ends_after.Content" xml:space="preserve">
+    <value>заканчивается после</value>
+  </data>
+  <data name="ends_on.Content" xml:space="preserve">
+    <value>заканчивается</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Показать списки проекта</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показать списки проекта</value>
+  </data>
+  <data name="expires.Text" xml:space="preserve">
+    <value>Истекает </value>
+  </data>
+  <data name="export_as_csv.Content" xml:space="preserve">
+    <value>Экспорт в CSV</value>
+  </data>
+  <data name="export_as_json.Content" xml:space="preserve">
+    <value>Экспорт в JSON</value>
+  </data>
+  <data name="external_link_arrow.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="f.Content" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="favourites.Text" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="feedback_nav_label.Text" xml:space="preserve">
+    <value>Сообщить о проблеме</value>
+  </data>
+  <data name="feedback_title" xml:space="preserve">
+    <value>Сообщить о проблеме</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>Любой</value>
@@ -331,6 +1318,15 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Не повторяется</value>
   </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Фильтры</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>Фильтр включён</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>Все</value>
   </data>
@@ -376,20 +1372,251 @@
   <data name="filters_who" xml:space="preserve">
     <value>Кто</value>
   </data>
+  <data name="flows_add_connect" xml:space="preserve">
+    <value>Подключить {0}</value>
+  </data>
+  <data name="flows_add_description_inbound" xml:space="preserve">
+    <value>Pick the tool you want to connect to {0}.</value>
+  </data>
+  <data name="flows_add_description_outbound" xml:space="preserve">
+    <value>Pick the service you want {0} to use.</value>
+  </data>
+  <data name="flows_add_empty" xml:space="preserve">
+    <value>Nothing matches. Try "Something else".</value>
+  </data>
+  <data name="flows_add_search_placeholder" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="flows_add_title_inbound" xml:space="preserve">
+    <value>Add a tool that can access {0}</value>
+  </data>
+  <data name="flows_add_title_outbound" xml:space="preserve">
+    <value>Add a service {0} can access</value>
+  </data>
+  <data name="flows_astrid_runs" xml:space="preserve">
+    <value>Запускает {0}</value>
+  </data>
+  <data name="flows_back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="flows_connect_agent_astrid_description" xml:space="preserve">
+    <value>{0} does the work with a key you give it.</value>
+  </data>
+  <data name="flows_connect_agent_description" xml:space="preserve">
+    <value>{0} works as {1}. Who runs it?</value>
+  </data>
+  <data name="flows_connect_agent_key_in_use" xml:space="preserve">
+    <value>A key for {0} is already under "{1} can access". {1} will use it.</value>
+  </data>
+  <data name="flows_connect_agent_key_needed" xml:space="preserve">
+    <value>{0} needs a key for {1}. Paste one to connect it.</value>
+  </data>
+  <data name="flows_connect_agent_no_steps" xml:space="preserve">
+    <value>No setup steps are available for {0} here.</value>
+  </data>
+  <data name="flows_connect_agent_self_description" xml:space="preserve">
+    <value>Your own {0} tool does the work and reaches into {1}.</value>
+  </data>
+  <data name="flows_connect_agent_title" xml:space="preserve">
+    <value>Подключить {0}</value>
+  </data>
+  <data name="flows_copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="flows_create_key" xml:space="preserve">
+    <value>Создать ключ доступа</value>
+  </data>
+  <data name="flows_done" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="flows_key_saved" xml:space="preserve">
+    <value>Сохранено</value>
+  </data>
+  <data name="flows_paste_key" xml:space="preserve">
+    <value>Вставьте ключ, затем нажмите Enter</value>
+  </data>
+  <data name="flows_secret_once" xml:space="preserve">
+    <value>Скопируйте секрет сейчас - больше он не будет показан.</value>
+  </data>
+  <data name="flows_self_runs" xml:space="preserve">
+    <value>Запускаю я</value>
+  </data>
+  <data name="flows_snippet" xml:space="preserve">
+    <value>Paste this</value>
+  </data>
+  <data name="flows_something_else_description" xml:space="preserve">
+    <value>A script, a server, a custom agent or your own app.</value>
+  </data>
+  <data name="flows_something_else_title" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="flows_test" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="flows_works_as_agent" xml:space="preserve">
+    <value>Works as {0}</value>
+  </data>
+  <data name="flows_works_as_agent_description" xml:space="preserve">
+    <value>Its actions show as this agent, and the connection is filed on the agent.</value>
+  </data>
+  <data name="flows_works_as_me" xml:space="preserve">
+    <value>Works as me</value>
+  </data>
+  <data name="flows_works_as_me_description" xml:space="preserve">
+    <value>It can do what you can do, and its actions show as yours.</value>
+  </data>
+  <data name="flows_works_as_title" xml:space="preserve">
+    <value>Does {0} work as you or as an agent?</value>
+  </data>
+  <data name="format_ordinal_few" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="format_ordinal_one" xml:space="preserve">
+    <value>{0}</value>
+  </data>
   <data name="format_ordinal_other" xml:space="preserve">
     <value>{0}</value>
+  </data>
+  <data name="format_ordinal_two" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="google_sync_mode_box.Header" xml:space="preserve">
+    <value>Списки Google</value>
+  </data>
+  <data name="google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Связывание списков Google</value>
+  </data>
+  <data name="got_it.Content" xml:space="preserve">
+    <value>Понятно</value>
+  </data>
+  <data name="got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Понятно</value>
+  </data>
+  <data name="grant_types_heading.Text" xml:space="preserve">
+    <value>Типы грантов</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Справка и поддержка</value>
+  </data>
+  <data name="help_nav_label.Text" xml:space="preserve">
+    <value>Помощь и поддержка</value>
+  </data>
+  <data name="help_title" xml:space="preserve">
+    <value>Помощь и поддержка</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Скрыть сообщения</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Скрыть сообщения</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Скрыть боковую панель</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Скрыть боковую панель</value>
   </data>
   <data name="high" xml:space="preserve">
     <value>Высокий</value>
   </data>
+  <data name="hotkey_box.Header" xml:space="preserve">
+    <value>Сочетание клавиш для быстрого добавления</value>
+  </data>
+  <data name="hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Сочетание клавиш для быстрого добавления</value>
+  </data>
   <data name="image_picker_uploading" xml:space="preserve">
     <value>Загрузка...</value>
+  </data>
+  <data name="insights_activity.Text" xml:space="preserve">
+    <value>Активность</value>
+  </data>
+  <data name="insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ИИ-агент</value>
+  </data>
+  <data name="insights_completed.Text" xml:space="preserve">
+    <value>Выполненные</value>
+  </data>
+  <data name="insights_contributors.Text" xml:space="preserve">
+    <value>Самые активные участники</value>
+  </data>
+  <data name="insights_failed.Text" xml:space="preserve">
+    <value>Не удалось загрузить статистику</value>
+  </data>
+  <data name="insights_lane_history_note.Text" xml:space="preserve">
+    <value>Перемещения между колонками записываются с этого момента; данные появятся по мере перемещения карточек.</value>
+  </data>
+  <data name="insights_loading.Text" xml:space="preserve">
+    <value>Загрузка статистики…</value>
+  </data>
+  <data name="insights_new.Text" xml:space="preserve">
+    <value>Новые</value>
+  </data>
+  <data name="insights_no_activity.Text" xml:space="preserve">
+    <value>Нет активности за этот период</value>
+  </data>
+  <data name="insights_not_enough_history.Text" xml:space="preserve">
+    <value>Пока недостаточно истории</value>
+  </data>
+  <data name="insights_time_in_lane.Text" xml:space="preserve">
+    <value>Медианное время в каждой колонке</value>
+  </data>
+  <data name="insights_time_to_complete.Text" xml:space="preserve">
+    <value>Медианное время до выполнения</value>
+  </data>
+  <data name="integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Интеграции</value>
+  </data>
+  <data name="integrations_2.Text" xml:space="preserve">
+    <value>Интеграции</value>
+  </data>
+  <data name="integrations_connected_as" xml:space="preserve">
+    <value>Подключено как </value>
+  </data>
+  <data name="integrations_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="integrations_github_not_connected" xml:space="preserve">
+    <value>Аккаунт GitHub не подключён.</value>
+  </data>
+  <data name="integrations_google" xml:space="preserve">
+    <value>Google Tasks</value>
+  </data>
+  <data name="integrations_google_not_connected" xml:space="preserve">
+    <value>Аккаунт Google не подключён.</value>
+  </data>
+  <data name="integrations_new_list" xml:space="preserve">
+    <value>Новый список</value>
+  </data>
+  <data name="integrations_no_links" xml:space="preserve">
+    <value>Связанных списков пока нет.</value>
+  </data>
+  <data name="invite.Content" xml:space="preserve">
+    <value>Пригласить</value>
+  </data>
+  <data name="invite_box.PlaceholderText" xml:space="preserve">
+    <value>Пригласить по эл. почте</value>
+  </data>
+  <data name="invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Пригласить по эл. почте</value>
   </data>
   <data name="language" xml:space="preserve">
     <value>Язык</value>
   </data>
   <data name="language_settings" xml:space="preserve">
     <value>Язык</value>
+  </data>
+  <data name="last_used.Text" xml:space="preserve">
+    <value>Последнее использование</value>
+  </data>
+  <data name="leave_list.Content" xml:space="preserve">
+    <value>Покинуть список</value>
   </data>
   <data name="list_danger_zone" xml:space="preserve">
     <value>Опасная зона</value>
@@ -408,6 +1635,63 @@
   </data>
   <data name="list_task_creator" xml:space="preserve">
     <value>Создатель задачи</value>
+  </data>
+  <data name="listInsights_activityCounts" xml:space="preserve">
+    <value>Создано {0} · Правок {1} · Комментариев {2}</value>
+  </data>
+  <data name="listInsights_completedTotal" xml:space="preserve">
+    <value>Завершено: {0}</value>
+  </data>
+  <data name="listInsights_createdTotal" xml:space="preserve">
+    <value>Новых: {0}</value>
+  </data>
+  <data name="listInsights_days30" xml:space="preserve">
+    <value>30 дней</value>
+  </data>
+  <data name="listInsights_days7" xml:space="preserve">
+    <value>7 дней</value>
+  </data>
+  <data name="listInsights_days90" xml:space="preserve">
+    <value>90 дней</value>
+  </data>
+  <data name="listInsights_duration_days" xml:space="preserve">
+    <value>{0} д</value>
+  </data>
+  <data name="listInsights_duration_hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="listInsights_duration_minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="listInsights_profileCounts" xml:space="preserve">
+    <value>Выполнено {0} · Вдохновлено {1} · Поддержано {2}</value>
+  </data>
+  <data name="listInsights_sampleSize" xml:space="preserve">
+    <value>из {0}</value>
+  </data>
+  <data name="list_conjunction" xml:space="preserve">
+    <value>{0} и {1}</value>
+  </data>
+  <data name="list_favorite_switch.Header" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="list_favorite_switch.OffContent" xml:space="preserve">
+    <value>Не в избранном</value>
+  </data>
+  <data name="list_favorite_switch.OnContent" xml:space="preserve">
+    <value>В избранном</value>
+  </data>
+  <data name="list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Изображение списка</value>
+  </data>
+  <data name="list_image_caption.Text" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="list_insights.Header" xml:space="preserve">
+    <value>Статистика</value>
   </data>
   <data name="list_insights_activity" xml:space="preserve">
     <value>Активность</value>
@@ -477,6 +1761,24 @@
   </data>
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>Медианное время до выполнения</value>
+  </data>
+  <data name="list_name_box.Header" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Название списка</value>
+  </data>
+  <data name="list_search_box.PlaceholderText" xml:space="preserve">
+    <value>Поиск списков...</value>
+  </data>
+  <data name="list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Поиск списков...</value>
+  </data>
+  <data name="list_separator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="list_settings.Text" xml:space="preserve">
+    <value>Настройки списка</value>
   </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Показывать доской</value>
@@ -571,7 +1873,34 @@
   <data name="list_settings_tab_project_agents" xml:space="preserve">
     <value>Проект и агенты</value>
   </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Настройки списка</value>
+  </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Настройки списка</value>
+  </data>
+  <data name="list_settings_tab_admin.Text" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="list_settings_tab_list.Text" xml:space="preserve">
+    <value>Список</value>
+  </data>
+  <data name="list_settings_tab_members.Text" xml:space="preserve">
+    <value>Участники</value>
+  </data>
+  <data name="list_transfer_confirm" xml:space="preserve">
+    <value>{0} становится владельцем, а вы покидаете список. Отменить это нельзя.</value>
+  </data>
+  <data name="list_transfer_title" xml:space="preserve">
+    <value>Передать этот список?</value>
+  </data>
+  <data name="list_transfer_yes" xml:space="preserve">
+    <value>Передать и выйти</value>
+  </data>
   <data name="lists" xml:space="preserve">
+    <value>Списки</value>
+  </data>
+  <data name="lists.Text" xml:space="preserve">
     <value>Списки</value>
   </data>
   <data name="lists_add_list" xml:space="preserve">
@@ -775,8 +2104,17 @@
   <data name="lists_yearly" xml:space="preserve">
     <value>Ежегодно</value>
   </data>
+  <data name="lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Списки</value>
+  </data>
+  <data name="lists_every_keyboard_shortcut_they_work.Text" xml:space="preserve">
+    <value>? показывает все сочетания клавиш. Они работают без модификаторов: n для новой задачи, x для завершения задачи.</value>
+  </data>
   <data name="low" xml:space="preserve">
     <value>Низкий</value>
+  </data>
+  <data name="m.Content" xml:space="preserve">
+    <value>M</value>
   </data>
   <data name="mac_add_subtask" xml:space="preserve">
     <value>Добавить подзадачу</value>
@@ -949,6 +2287,12 @@
   <data name="mac_view_board" xml:space="preserve">
     <value>Доска</value>
   </data>
+  <data name="mark_all_read.Content" xml:space="preserve">
+    <value>Отметить все как прочитанные</value>
+  </data>
+  <data name="mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отметить все как прочитанные</value>
+  </data>
   <data name="medium" xml:space="preserve">
     <value>Средний</value>
   </data>
@@ -991,6 +2335,12 @@
   <data name="messages_updated" xml:space="preserve">
     <value>Обновлено</value>
   </data>
+  <data name="mint_copilot_token.Content" xml:space="preserve">
+    <value>Создать токен облачного агента</value>
+  </data>
+  <data name="mirrored_to.Text" xml:space="preserve">
+    <value>Зеркалируется в</value>
+  </data>
   <data name="misc_cancel" xml:space="preserve">
     <value>Отмена</value>
   </data>
@@ -999,6 +2349,9 @@
   </data>
   <data name="misc_save" xml:space="preserve">
     <value>Сохранить</value>
+  </data>
+  <data name="months.Content" xml:space="preserve">
+    <value>Месяцев</value>
   </data>
   <data name="navigation_add_list" xml:space="preserve">
     <value>Добавить список</value>
@@ -1030,8 +2383,74 @@
   <data name="never" xml:space="preserve">
     <value>Никогда</value>
   </data>
+  <data name="never_ends.Content" xml:space="preserve">
+    <value>не заканчивается</value>
+  </data>
+  <data name="new_agent_name_box.PlaceholderText" xml:space="preserve">
+    <value>имя, строчными буквами</value>
+  </data>
+  <data name="new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Имя нового агента</value>
+  </data>
+  <data name="new_client.Content" xml:space="preserve">
+    <value>Новый клиент</value>
+  </data>
+  <data name="new_google_list_box.Header" xml:space="preserve">
+    <value>Создать список Google для</value>
+  </data>
+  <data name="new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Список, для которого создаётся список Google</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Новый список</value>
+  </data>
+  <data name="new_list_box.PlaceholderText" xml:space="preserve">
+    <value>Новый список</value>
+  </data>
+  <data name="new_secret.Content" xml:space="preserve">
+    <value>Новый секрет</value>
+  </data>
+  <data name="new_status_box.PlaceholderText" xml:space="preserve">
+    <value>Название нового статуса</value>
+  </data>
+  <data name="new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Название нового статуса</value>
+  </data>
+  <data name="no_public_lists.Text" xml:space="preserve">
+    <value>Пока нечего просматривать.</value>
+  </data>
   <data name="none" xml:space="preserve">
     <value>Нет</value>
+  </data>
+  <data name="not_mirrored.PlaceholderText" xml:space="preserve">
+    <value>Не зеркалируется</value>
+  </data>
+  <data name="not_synced_yet.Text" xml:space="preserve">
+    <value>Ещё не синхронизировано</value>
+  </data>
+  <data name="nothing_new.Text" xml:space="preserve">
+    <value>Ничего нового.</value>
+  </data>
+  <data name="notification_assigned" xml:space="preserve">
+    <value>Назначено вам</value>
+  </data>
+  <data name="notification_commented" xml:space="preserve">
+    <value>Комментарий</value>
+  </data>
+  <data name="notification_completed" xml:space="preserve">
+    <value>Выполненные</value>
+  </data>
+  <data name="notification_mentioned" xml:space="preserve">
+    <value>Упомянул(а) вас</value>
+  </data>
+  <data name="notification_replied" xml:space="preserve">
+    <value>Ответил(а) вам</value>
+  </data>
+  <data name="notification_status_changed" xml:space="preserve">
+    <value>Статус изменён</value>
   </data>
   <data name="notifications" xml:space="preserve">
     <value>Уведомления</value>
@@ -1042,8 +2461,86 @@
   <data name="notifications_enable_push" xml:space="preserve">
     <value>Включить push-уведомления</value>
   </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="notifications_empty" xml:space="preserve">
+    <value>Ничего нового.</value>
+  </data>
+  <data name="notifications_heading.Text" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="notifications_mark_all_read" xml:space="preserve">
+    <value>Отметить все как прочитанные</value>
+  </data>
+  <data name="notifications_title" xml:space="preserve">
+    <value>Уведомления</value>
+  </data>
+  <data name="open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Открыть задачу</value>
+  </data>
+  <data name="outbox_refused" xml:space="preserve">
+    <value>Отклонено: {0}</value>
+  </data>
+  <data name="outbox_retry_none" xml:space="preserve">
+    <value>Нечего повторять</value>
+  </data>
+  <data name="outbox_retry_sent" xml:space="preserve">
+    <value>Отправлено повторно: {0}</value>
+  </data>
+  <data name="palette_box.PlaceholderText" xml:space="preserve">
+    <value>Перейти к списку, открыть задачу, выполнить команду</value>
+  </data>
+  <data name="palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Палитра команд</value>
+  </data>
   <data name="passkey_error_not_supported" xml:space="preserve">
     <value>Ключи доступа не поддерживаются на этом устройстве</value>
+  </data>
+  <data name="passkeys_add" xml:space="preserve">
+    <value>Добавить ключ</value>
+  </data>
+  <data name="passkeys_added" xml:space="preserve">
+    <value>Добавлен </value>
+  </data>
+  <data name="passkeys_hello_failed" xml:space="preserve">
+    <value>Windows Hello не удалось добавить ключ доступа: {0}</value>
+  </data>
+  <data name="passkeys_hello_options" xml:space="preserve">
+    <value>Не удалось прочитать запрос ключа доступа от этого сервера: {0}</value>
+  </data>
+  <data name="passkeys_manage_on_the_web" xml:space="preserve">
+    <value>Управлять в вебе</value>
+  </data>
+  <data name="passkeys_none" xml:space="preserve">
+    <value>Ключей пока нет</value>
+  </data>
+  <data name="passkeys_note" xml:space="preserve">
+    <value>Ключи доступа позволяют входить без пароля. Windows Hello может добавить его здесь с помощью лица, отпечатка пальца или PIN-кода.</value>
+  </data>
+  <data name="passkeys_rename" xml:space="preserve">
+    <value>Переименовать</value>
+  </data>
+  <data name="passkeys_rename_prompt" xml:space="preserve">
+    <value>Назовите этот ключ доступа</value>
+  </data>
+  <data name="passkeys_revoke" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="passkeys_revoke_confirm" xml:space="preserve">
+    <value>Отозвать этот ключ доступа? Вы больше не сможете входить с его помощью.</value>
+  </data>
+  <data name="passkeys_revoke_yes" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="passkeys_synced" xml:space="preserve">
+    <value>Синхронизирован</value>
+  </data>
+  <data name="paste_a_key_then_enter.PlaceholderText" xml:space="preserve">
+    <value>Вставьте ключ, затем нажмите Enter</value>
   </data>
   <data name="picker_afternoon" xml:space="preserve">
     <value>День</value>
@@ -1081,11 +2578,32 @@
   <data name="picker_tomorrow" xml:space="preserve">
     <value>Завтра</value>
   </data>
+  <data name="picker_assignee" xml:space="preserve">
+    <value>Кому назначено</value>
+  </data>
+  <data name="picker_options_for" xml:space="preserve">
+    <value>Параметры для {0}</value>
+  </data>
+  <data name="picker_priority" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="picker_status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="powered_by.Text" xml:space="preserve">
+    <value>Работает на </value>
+  </data>
   <data name="preferences" xml:space="preserve">
     <value>Предпочтения</value>
   </data>
   <data name="priority" xml:space="preserve">
     <value>Приоритет</value>
+  </data>
+  <data name="priority.Header" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Приоритет по умолчанию</value>
   </data>
   <data name="priority_high" xml:space="preserve">
     <value>Высокий</value>
@@ -1101,6 +2619,36 @@
   </data>
   <data name="priority_urgent" xml:space="preserve">
     <value>Срочный</value>
+  </data>
+  <data name="priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Низкий</value>
+  </data>
+  <data name="priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="privacy.Text" xml:space="preserve">
+    <value>Конфиденциальность</value>
+  </data>
+  <data name="privacy_nav_label.Text" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="privacy_title" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="private.Content" xml:space="preserve">
+    <value>Личный</value>
   </data>
   <data name="profile_ai_agent" xml:space="preserve">
     <value>AI-агент</value>
@@ -1144,6 +2692,207 @@
   <data name="profile_your_tasks" xml:space="preserve">
     <value>Ваши задачи</value>
   </data>
+  <data name="profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Фото профиля</value>
+  </data>
+  <data name="projectMode_goals_addGoal" xml:space="preserve">
+    <value>Добавить цель</value>
+  </data>
+  <data name="projectMode_goals_addGuardrail" xml:space="preserve">
+    <value>Добавить ограничение</value>
+  </data>
+  <data name="projectMode_goals_counts" xml:space="preserve">
+    <value>Цели: {0} · Ограничения: {1}</value>
+  </data>
+  <data name="projectMode_goals_currentPlaceholder" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="projectMode_goals_currentValue" xml:space="preserve">
+    <value>Сейчас: {0}</value>
+  </data>
+  <data name="projectMode_goals_edit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
+    <value>Цель, например: Максимизировать долгосрочную доходность</value>
+  </data>
+  <data name="projectMode_goals_goalsHeading" xml:space="preserve">
+    <value>Цели</value>
+  </data>
+  <data name="projectMode_goals_guardrailPlaceholder" xml:space="preserve">
+    <value>Ограничение, например: Не нарушать применимые законы</value>
+  </data>
+  <data name="projectMode_goals_guardrailsHeading" xml:space="preserve">
+    <value>Ограничения</value>
+  </data>
+  <data name="projectMode_goals_intro" xml:space="preserve">
+    <value>Зачем нужен этот проект и чего он не должен делать. Все, кто здесь работает, люди и агенты, читают и то и другое, поэтому инструкции могут быть краткими.</value>
+  </data>
+  <data name="projectMode_goals_kindEnforced" xml:space="preserve">
+    <value>Принудительное</value>
+  </data>
+  <data name="projectMode_goals_kindHint" xml:space="preserve">
+    <value>Заявленная: оценивают люди и агенты. Контролируемая: проверяет программа.</value>
+  </data>
+  <data name="projectMode_goals_kindLabel" xml:space="preserve">
+    <value>Как проверяется</value>
+  </data>
+  <data name="projectMode_goals_kindStated" xml:space="preserve">
+    <value>Задана</value>
+  </data>
+  <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
+    <value>Показатель</value>
+  </data>
+  <data name="projectMode_goals_remove" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="projectMode_goals_saveFailed" xml:space="preserve">
+    <value>Не удалось сохранить цели и ограничения. Попробуйте ещё раз.</value>
+  </data>
+  <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
+    <value>Цель</value>
+  </data>
+  <data name="projectMode_goals_targetValue" xml:space="preserve">
+    <value>Цель: {0}</value>
+  </data>
+  <data name="projectMode_goals_title" xml:space="preserve">
+    <value>Цели и ограничения</value>
+  </data>
+  <data name="project_board_emptied.Text" xml:space="preserve">
+    <value>На этой доске нет строк</value>
+  </data>
+  <data name="project_board_emptied_hint.Text" xml:space="preserve">
+    <value>Добавьте список, чтобы вернуть строку. Ничего не было удалено.</value>
+  </data>
+  <data name="project_board_hint.Text" xml:space="preserve">
+    <value>Перетащите список из боковой панели, чтобы добавить строку</value>
+  </data>
+  <data name="project_board_no_rows.Text" xml:space="preserve">
+    <value>В этом проекте пока нет списков</value>
+  </data>
+  <data name="project_board_no_rows_hint.Text" xml:space="preserve">
+    <value>Список в этом проекте становится строкой на его доске.</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Доска проекта</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Доска проекта</value>
+  </data>
+  <data name="projects.Text" xml:space="preserve">
+    <value>Проекты</value>
+  </data>
+  <data name="provider_key_manage.Content" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="provider_key_used_by.Text" xml:space="preserve">
+    <value>Используется: </value>
+  </data>
+  <data name="provider_keys_empty.Text" xml:space="preserve">
+    <value>No provider keys stored.</value>
+  </data>
+  <data name="provider_keys_title.Text" xml:space="preserve">
+    <value>Provider keys</value>
+  </data>
+  <data name="public.Content" xml:space="preserve">
+    <value>Публичный</value>
+  </data>
+  <data name="public_list_close.Content" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="public_list_opening.Text" xml:space="preserve">
+    <value>Открываем список…</value>
+  </data>
+  <data name="public_list_report_on_web.Content" xml:space="preserve">
+    <value>Пожаловаться в вебе</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Публичные списки</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Обзор публичных списков</value>
+  </data>
+  <data name="public_lists_heading.Text" xml:space="preserve">
+    <value>Публичные списки</value>
+  </data>
+  <data name="push_toggle.Header" xml:space="preserve">
+    <value>Push-напоминания</value>
+  </data>
+  <data name="push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Push-напоминания</value>
+  </data>
+  <data name="quick_add_box.PlaceholderText" xml:space="preserve">
+    <value>Добавить задачу...</value>
+  </data>
+  <data name="quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Приоритет</value>
+  </data>
+  <data name="quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Низкий</value>
+  </data>
+  <data name="quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Настройки задач</value>
+  </data>
+  <data name="quickadd_added" xml:space="preserve">
+    <value>Добавлено </value>
+  </data>
+  <data name="quiet_end_box.Header" xml:space="preserve">
+    <value>До</value>
+  </data>
+  <data name="quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Тишина до</value>
+  </data>
+  <data name="quiet_hours.Text" xml:space="preserve">
+    <value>Тихие часы</value>
+  </data>
+  <data name="quiet_start_box.Header" xml:space="preserve">
+    <value>С</value>
+  </data>
+  <data name="quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Тишина с</value>
+  </data>
+  <data name="quiet_toggle.Header" xml:space="preserve">
+    <value>Без напоминаний ночью</value>
+  </data>
+  <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Тихие часы</value>
+  </data>
+  <data name="reconnect_stream.Content" xml:space="preserve">
+    <value>Переподключить</value>
+  </data>
+  <data name="reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Повторить подключение к живому потоку сейчас</value>
+  </data>
+  <data name="redirect_uris_box.Header" xml:space="preserve">
+    <value>URI перенаправления, по одному в строке</value>
+  </data>
+  <data name="redirect_uris_box.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/callback</value>
+  </data>
+  <data name="redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>URI перенаправления</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Обновить комментарии</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Обновить комментарии</value>
+  </data>
+  <data name="refresh_comments_label.Text" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="register.Content" xml:space="preserve">
+    <value>Зарегистрировать</value>
+  </data>
   <data name="reminder_15_minutes_before" xml:space="preserve">
     <value>За 15 мин.</value>
   </data>
@@ -1155,6 +2904,9 @@
   </data>
   <data name="reminder_5_minutes_before" xml:space="preserve">
     <value>За 5 мин.</value>
+  </data>
+  <data name="reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Напоминание</value>
   </data>
   <data name="reminder_at_due_time" xml:space="preserve">
     <value>В срок</value>
@@ -1171,7 +2923,19 @@
   <data name="reminder_week_before" xml:space="preserve">
     <value>За 1 неделю</value>
   </data>
+  <data name="reminder_set" xml:space="preserve">
+    <value>Напоминание задано</value>
+  </data>
+  <data name="reminder_toast_complete" xml:space="preserve">
+    <value>Завершить</value>
+  </data>
+  <data name="reminder_toast_snooze" xml:space="preserve">
+    <value>Отложить на {0} мин</value>
+  </data>
   <data name="reminders" xml:space="preserve">
+    <value>Напоминания</value>
+  </data>
+  <data name="reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Напоминания</value>
   </data>
   <data name="reminders_complete" xml:space="preserve">
@@ -1195,20 +2959,59 @@
   <data name="reminders_unlink" xml:space="preserve">
     <value>Отвязать</value>
   </data>
+  <data name="reminders_2.Text" xml:space="preserve">
+    <value>Напоминания</value>
+  </data>
+  <data name="remove.Content" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Удалить эту строку</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Удалить эту строку</value>
+  </data>
+  <data name="remove_list_image.Content" xml:space="preserve">
+    <value>Удалить изображение</value>
+  </data>
+  <data name="remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Удалить изображение списка</value>
+  </data>
+  <data name="rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Переименовать ключ доступа</value>
+  </data>
+  <data name="repeat.Header" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+  <data name="repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Повтор по умолчанию</value>
+  </data>
   <data name="repeat_ends_after" xml:space="preserve">
     <value>({0}x)</value>
   </data>
   <data name="repeat_ends_on" xml:space="preserve">
     <value>до {0}</value>
   </data>
+  <data name="repeat_every_n_days_one" xml:space="preserve">
+    <value>Каждый {0}-й день</value>
+  </data>
   <data name="repeat_every_n_days_other" xml:space="preserve">
     <value>Каждый {0}-й день</value>
+  </data>
+  <data name="repeat_every_n_months_one" xml:space="preserve">
+    <value>Каждый {0}-й месяц</value>
   </data>
   <data name="repeat_every_n_months_other" xml:space="preserve">
     <value>Каждый {0}-й месяц</value>
   </data>
+  <data name="repeat_every_n_weeks_one" xml:space="preserve">
+    <value>Каждую {0}-ю неделю</value>
+  </data>
   <data name="repeat_every_n_weeks_other" xml:space="preserve">
     <value>Каждую {0}-ю неделю</value>
+  </data>
+  <data name="repeat_every_n_years_one" xml:space="preserve">
+    <value>Каждый {0}-й год</value>
   </data>
   <data name="repeat_every_n_years_other" xml:space="preserve">
     <value>Каждый {0}-й год</value>
@@ -1230,6 +3033,54 @@
   </data>
   <data name="repeat_on_weekdays" xml:space="preserve">
     <value>по {0}</value>
+  </data>
+  <data name="repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Повтор</value>
+  </data>
+  <data name="repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Окончание</value>
+  </data>
+  <data name="repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Число повторений</value>
+  </data>
+  <data name="repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Заканчивается</value>
+  </data>
+  <data name="repeat_from_due_date_2.Header" xml:space="preserve">
+    <value>Отсчитывать от срока</value>
+  </data>
+  <data name="repeat_from_due_date_2.OffContent" xml:space="preserve">
+    <value>После завершения</value>
+  </data>
+  <data name="repeat_from_due_date_2.OnContent" xml:space="preserve">
+    <value>Срок выполнения</value>
+  </data>
+  <data name="repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Каждые</value>
+  </data>
+  <data name="repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>День месяца</value>
+  </data>
+  <data name="repeat_month_same_date.Content" xml:space="preserve">
+    <value>в то же число каждый месяц</value>
+  </data>
+  <data name="repeat_month_same_weekday.Content" xml:space="preserve">
+    <value>в тот же день недели каждый месяц</value>
+  </data>
+  <data name="repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Повторяется</value>
+  </data>
+  <data name="repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Неделя месяца</value>
+  </data>
+  <data name="repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>День недели</value>
+  </data>
+  <data name="repeat_none" xml:space="preserve">
+    <value>Не повторяется</value>
+  </data>
+  <data name="repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="repeating_1st" xml:space="preserve">
     <value>1-я</value>
@@ -1333,17 +3184,107 @@
   <data name="repeating_years" xml:space="preserve">
     <value>Лет</value>
   </data>
+  <data name="reply.Content" xml:space="preserve">
+    <value>Ответить</value>
+  </data>
+  <data name="reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ответить на комментарий</value>
+  </data>
+  <data name="reply_2.PlaceholderText" xml:space="preserve">
+    <value>Ответить</value>
+  </data>
+  <data name="reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ответить</value>
+  </data>
+  <data name="report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Сообщить о проблеме</value>
+  </data>
+  <data name="repository.Header" xml:space="preserve">
+    <value>Репозиторий</value>
+  </data>
+  <data name="repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Репозиторий агента для кода</value>
+  </data>
   <data name="retry" xml:space="preserve">
     <value>Повторить</value>
+  </data>
+  <data name="retry_refused_writes.Content" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Отправить отклонённые изменения повторно</value>
+  </data>
+  <data name="revoke.Content" xml:space="preserve">
+    <value>Отозвать</value>
+  </data>
+  <data name="revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отозвать ключ доступа</value>
+  </data>
+  <data name="role_admin" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="role_member" xml:space="preserve">
+    <value>Участник</value>
+  </data>
+  <data name="role_owner" xml:space="preserve">
+    <value>Владелец</value>
+  </data>
+  <data name="role_viewer" xml:space="preserve">
+    <value>наблюдатель</value>
+  </data>
+  <data name="rows_empty" xml:space="preserve">
+    <value>Пора организоваться! Добавьте первую задачу, чтобы начать.</value>
+  </data>
+  <data name="s.Content" xml:space="preserve">
+    <value>S</value>
   </data>
   <data name="save" xml:space="preserve">
     <value>Сохранить</value>
   </data>
+  <data name="save.Content" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="save_2.Content" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Сохранить комментарий</value>
+  </data>
+  <data name="save_custom_repeat.Content" xml:space="preserve">
+    <value>Сохранить свой повтор</value>
+  </data>
+  <data name="scopes_heading.Text" xml:space="preserve">
+    <value>Области доступа</value>
+  </data>
   <data name="search_placeholder" xml:space="preserve">
     <value>Поиск задач и пользователей</value>
   </data>
+  <data name="search_box.PlaceholderText" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
+  <data name="search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Отправить</value>
+  </data>
+  <data name="send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+  <data name="send_2.Content" xml:space="preserve">
+    <value>Отправить</value>
+  </data>
+  <data name="send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Отправить ответ</value>
+  </data>
+  <data name="send_a_test.Content" xml:space="preserve">
+    <value>Отправить тест</value>
   </data>
   <data name="settings" xml:space="preserve">
     <value>Настройки</value>
@@ -1711,6 +3652,93 @@
   <data name="settings_task_display_project" xml:space="preserve">
     <value>Проект</value>
   </data>
+  <data name="settings_account" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="settings_account_line" xml:space="preserve">
+    <value>Профиль, подтверждение email и настройки доступа</value>
+  </data>
+  <data name="settings_agents" xml:space="preserve">
+    <value>ИИ-агенты</value>
+  </data>
+  <data name="settings_agents_connections" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="settings_agents_connections_line" xml:space="preserve">
+    <value>Agents, and what can access {0} or be accessed by it</value>
+  </data>
+  <data name="settings_agents_line" xml:space="preserve">
+    <value>ИИ-помощники и агенты для кода с вашими ключами API</value>
+  </data>
+  <data name="settings_appearance" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="settings_appearance_line" xml:space="preserve">
+    <value>Тема, цвета и сочетание клавиш для быстрого добавления</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="settings_connections" xml:space="preserve">
+    <value>Подключения</value>
+  </data>
+  <data name="settings_connections_line" xml:space="preserve">
+    <value>Всё, что может действовать от имени вашего аккаунта</value>
+  </data>
+  <data name="settings_contacts_line" xml:space="preserve">
+    <value>Импортируйте контакты для предложений соавторов</value>
+  </data>
+  <data name="settings_data" xml:space="preserve">
+    <value>Ваши данные</value>
+  </data>
+  <data name="settings_data_line" xml:space="preserve">
+    <value>Скачайте все задачи, списки и данные аккаунта</value>
+  </data>
+  <data name="settings_feedback_line" xml:space="preserve">
+    <value>Расскажите, что пошло не так или чего не хватает</value>
+  </data>
+  <data name="settings_heading.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="settings_help_line" xml:space="preserve">
+    <value>Руководства по устранению неполадок и связь с поддержкой</value>
+  </data>
+  <data name="settings_integrations" xml:space="preserve">
+    <value>Интеграции</value>
+  </data>
+  <data name="settings_integrations_line" xml:space="preserve">
+    <value>Списки Google, вебхук и Copilot</value>
+  </data>
+  <data name="settings_privacy_line" xml:space="preserve">
+    <value>Как обрабатываются ваши данные</value>
+  </data>
+  <data name="settings_reminders" xml:space="preserve">
+    <value>Напоминания</value>
+  </data>
+  <data name="settings_reminders_line" xml:space="preserve">
+    <value>Напоминания, push-уведомления и синхронизация с календарём</value>
+  </data>
+  <data name="settings_section_title.Text" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Разделы настроек</value>
+  </data>
+  <data name="settings_subtitle.Text" xml:space="preserve">
+    <value>Управляйте аккаунтом и предпочтениями</value>
+  </data>
+  <data name="settings_tasks_line" xml:space="preserve">
+    <value>Поведение задач по умолчанию и параметры задач из писем</value>
+  </data>
+  <data name="settings_terms_line" xml:space="preserve">
+    <value>Условия, с которыми вы согласились</value>
+  </data>
+  <data name="settings_title.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
   <data name="share_generating_link" xml:space="preserve">
     <value>Создание ссылки...</value>
   </data>
@@ -1722,6 +3750,36 @@
   </data>
   <data name="share_share_task" xml:space="preserve">
     <value>Поделиться задачей</value>
+  </data>
+  <data name="shared.Content" xml:space="preserve">
+    <value>Общий</value>
+  </data>
+  <data name="shared_with.Text" xml:space="preserve">
+    <value>Общий доступ у</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Показать сообщения</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показать сообщения</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Показать боковую панель</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Показать боковую панель</value>
+  </data>
+  <data name="show_system_comments.Content" xml:space="preserve">
+    <value>Показать системные</value>
+  </data>
+  <data name="show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Показать системные комментарии</value>
+  </data>
+  <data name="sign_in_button.Content" xml:space="preserve">
+    <value>Войти через браузер</value>
+  </data>
+  <data name="sign_out.Content" xml:space="preserve">
+    <value>Выйти</value>
   </data>
   <data name="smart_offset_1_day" xml:space="preserve">
     <value>1 день</value>
@@ -1753,8 +3811,44 @@
   <data name="smart_time_20_00" xml:space="preserve">
     <value>20:00</value>
   </data>
+  <data name="smart_default_due_date" xml:space="preserve">
+    <value>Срок по умолчанию</value>
+  </data>
+  <data name="smart_default_due_date_hint" xml:space="preserve">
+    <value>Срок задач, созданных из писем, наступает через столько времени после отправки.</value>
+  </data>
+  <data name="smart_default_due_time" xml:space="preserve">
+    <value>Время срока по умолчанию</value>
+  </data>
+  <data name="smart_default_due_time_hint" xml:space="preserve">
+    <value>Время суток для задач, созданных из писем.</value>
+  </data>
+  <data name="smart_email_to_task" xml:space="preserve">
+    <value>Email в задачу</value>
+  </data>
+  <data name="smart_email_to_task_hint" xml:space="preserve">
+    <value>Создавайте задачи, отправляя письма на</value>
+  </data>
+  <data name="smart_parsing" xml:space="preserve">
+    <value>Умное создание задач</value>
+  </data>
+  <data name="smart_parsing_hint" xml:space="preserve">
+    <value>Распознавать хештеги списков в том, что вы вводите в поле добавления: «Отжимания #здоровье» помещает задачу в список «Здоровье» и называет её «Отжимания». Синхронизируется между вашими устройствами.</value>
+  </data>
+  <data name="smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Умное создание задач</value>
+  </data>
+  <data name="smart_subtasks" xml:space="preserve">
+    <value>Подзадачи</value>
+  </data>
+  <data name="smart_subtasks_hint" xml:space="preserve">
+    <value>Как подзадачи отображаются в ваших списках. Синхронизируется между вашими устройствами.</value>
+  </data>
   <data name="smart_task_creations" xml:space="preserve">
     <value>Умное создание задач</value>
+  </data>
+  <data name="smart_title" xml:space="preserve">
+    <value>Задачи</value>
   </data>
   <data name="sort" xml:space="preserve">
     <value>Сортировать по</value>
@@ -1786,11 +3880,29 @@
   <data name="status_retry_now" xml:space="preserve">
     <value>Повторить</value>
   </data>
+  <data name="status_live_updates_off.Text" xml:space="preserve">
+    <value>Живые обновления выключены</value>
+  </data>
+  <data name="status_offline.Text" xml:space="preserve">
+    <value>Не в сети</value>
+  </data>
+  <data name="statuses.Text" xml:space="preserve">
+    <value>Статусы</value>
+  </data>
+  <data name="subtask_box.PlaceholderText" xml:space="preserve">
+    <value>Добавить подзадачу</value>
+  </data>
   <data name="subtasks" xml:space="preserve">
+    <value>Подзадачи</value>
+  </data>
+  <data name="subtasks.Text" xml:space="preserve">
     <value>Подзадачи</value>
   </data>
   <data name="subtasks_promote_drop_target" xml:space="preserve">
     <value>Перетащите сюда, чтобы вынести из родительской задачи</value>
+  </data>
+  <data name="subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Подзадачи</value>
   </data>
   <data name="sync_account" xml:space="preserve">
     <value>Аккаунт</value>
@@ -1810,6 +3922,15 @@
   <data name="sync_unlink" xml:space="preserve">
     <value>Отвязать</value>
   </data>
+  <data name="sync_now.Content" xml:space="preserve">
+    <value>Синхронизировать</value>
+  </data>
+  <data name="t.Content" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Действия с задачей</value>
+  </data>
   <data name="task_detail_description_preview" xml:space="preserve">
     <value>Просмотр</value>
   </data>
@@ -1821,6 +3942,12 @@
   </data>
   <data name="task_edit_copy_to_lists" xml:space="preserve">
     <value>Копировать в Мои списки</value>
+  </data>
+  <data name="task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ID задачи</value>
+  </data>
+  <data name="tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Задачи</value>
   </data>
   <data name="tasks_addNewTask" xml:space="preserve">
     <value>Добавить новую задачу</value>
@@ -1990,6 +4117,33 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>Не будет сделано</value>
   </data>
+  <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
+    <value>Назначено: {0}</value>
+  </data>
+  <data name="tasks_confirmCompleteUnassigned" xml:space="preserve">
+    <value>Никому не назначено</value>
+  </data>
+  <data name="tasks_markAsDone" xml:space="preserve">
+    <value>Отметить сделанной</value>
+  </data>
+  <data name="tasks_markAsTodo" xml:space="preserve">
+    <value>Вернуть в список дел</value>
+  </data>
+  <data name="tasks_nav_label.Text" xml:space="preserve">
+    <value>Задачи</value>
+  </data>
+  <data name="tasks_unassigned_mark" xml:space="preserve">
+    <value>Н</value>
+  </data>
+  <data name="terms_nav_label.Text" xml:space="preserve">
+    <value>Условия использования</value>
+  </data>
+  <data name="terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Условия использования</value>
+  </data>
+  <data name="terms_title" xml:space="preserve">
+    <value>Условия использования</value>
+  </data>
   <data name="theme_auto" xml:space="preserve">
     <value>Авто</value>
   </data>
@@ -2001,6 +4155,24 @@
   </data>
   <data name="theme_ocean" xml:space="preserve">
     <value>Океан</value>
+  </data>
+  <data name="theme_box.Header" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="this_list_has_no_board.Text" xml:space="preserve">
+    <value>У этого списка нет доски</value>
+  </data>
+  <data name="this_list_has_no_conversation_yet.Text" xml:space="preserve">
+    <value>В этом списке пока нет обсуждений.</value>
+  </data>
+  <data name="three_things_worth_knowing.Text" xml:space="preserve">
+    <value>Три вещи, которые стоит знать</value>
+  </data>
+  <data name="time.Text" xml:space="preserve">
+    <value>Время</value>
   </data>
   <data name="time_at_due_time" xml:space="preserve">
     <value>В срок</value>
@@ -2047,6 +4219,42 @@
   <data name="timer_tap_to_change" xml:space="preserve">
     <value>Нажмите на время для изменения длительности</value>
   </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Таймер</value>
+  </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Таймер</value>
+  </data>
+  <data name="timer_hours_minutes" xml:space="preserve">
+    <value>{0} ч {1} мин</value>
+  </data>
+  <data name="timer_logged" xml:space="preserve">
+    <value>Записано: {0}</value>
+  </data>
+  <data name="timer_minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="timer_start" xml:space="preserve">
+    <value>Запустить таймер</value>
+  </data>
+  <data name="timer_stop" xml:space="preserve">
+    <value>Остановить таймер</value>
+  </data>
+  <data name="title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Названия задач</value>
+  </data>
+  <data name="titles_oneLine" xml:space="preserve">
+    <value>Одна строка</value>
+  </data>
+  <data name="titles_setting" xml:space="preserve">
+    <value>Названия задач</value>
+  </data>
+  <data name="titles_twoLines" xml:space="preserve">
+    <value>Две строки</value>
+  </data>
+  <data name="titles_wrap" xml:space="preserve">
+    <value>Переносить</value>
+  </data>
   <data name="tradeoff_good" xml:space="preserve">
     <value>Хорошо</value>
   </data>
@@ -2062,6 +4270,18 @@
   <data name="tradeoff_very_poor" xml:space="preserve">
     <value>Исключающее</value>
   </data>
+  <data name="transfer_nobody.Text" xml:space="preserve">
+    <value>Пока некому передать - сначала пригласите кого-нибудь.</value>
+  </data>
+  <data name="transfer_ownership.Content" xml:space="preserve">
+    <value>Передать владение</value>
+  </data>
+  <data name="transfer_ownership_line.Text" xml:space="preserve">
+    <value>Передайте этот список другому участнику. Вы одновременно покинете его.</value>
+  </data>
+  <data name="transfer_unavailable.Text" xml:space="preserve">
+    <value>Пока недоступно здесь - используйте веб-приложение.</value>
+  </data>
   <data name="update_action" xml:space="preserve">
     <value>Обновить</value>
   </data>
@@ -2070,6 +4290,39 @@
   </data>
   <data name="user_menu_refresh_data" xml:space="preserve">
     <value>Обновить данные</value>
+  </data>
+  <data name="user_unknown" xml:space="preserve">
+    <value>Неизвестный пользователь</value>
+  </data>
+  <data name="verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Состояние подтверждения</value>
+  </data>
+  <data name="w.Content" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wait_confirm" xml:space="preserve">
+    <value>Переместить в ожидание</value>
+  </data>
+  <data name="wait_explanation" xml:space="preserve">
+    <value>{0} означает ожидание даты или другой задачи. Ожидание действий человека - это не ожидание: отправьте задачу в его входящие.</value>
+  </data>
+  <data name="wait_keep_assigned" xml:space="preserve">
+    <value>Оставить назначенной</value>
+  </data>
+  <data name="wait_on_label" xml:space="preserve">
+    <value>Ожидает</value>
+  </data>
+  <data name="wait_on_placeholder" xml:space="preserve">
+    <value>Найти задачу</value>
+  </data>
+  <data name="wait_title" xml:space="preserve">
+    <value>Чего ждём?</value>
+  </data>
+  <data name="wait_until_label" xml:space="preserve">
+    <value>Ждать до…</value>
+  </data>
+  <data name="wait_until_placeholder" xml:space="preserve">
+    <value>Выбрать дату…</value>
   </data>
   <data name="waiting_prompt_confirm" xml:space="preserve">
     <value>Переместить в ожидание</value>
@@ -2110,7 +4363,130 @@
   <data name="waiting_prompt_until" xml:space="preserve">
     <value>Ждать до…</value>
   </data>
+  <data name="waiting_for_your_browser.Text" xml:space="preserve">
+    <value>Ожидание браузера…</value>
+  </data>
+  <data name="waiting_on_add.Content" xml:space="preserve">
+    <value>Ожидать задачу…</value>
+  </data>
+  <data name="waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ожидать задачу…</value>
+  </data>
+  <data name="waiting_on_empty.Text" xml:space="preserve">
+    <value>Не ожидает ни одной задачи</value>
+  </data>
+  <data name="waiting_on_hidden.Text" xml:space="preserve">
+    <value>Задача, недоступная для просмотра</value>
+  </data>
+  <data name="waiting_on_no_results.Text" xml:space="preserve">
+    <value>Подходящих задач нет</value>
+  </data>
+  <data name="waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Не ожидать эту задачу</value>
+  </data>
+  <data name="waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ожидает</value>
+  </data>
+  <data name="waiting_on_search.PlaceholderText" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
+  <data name="waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Поиск задач…</value>
+  </data>
+  <data name="webhook_credentials_line.Text" xml:space="preserve">
+    <value>Ваш вебхук-сервер обращается обратно с парой учётных данных клиента, а также с секретом подписи. Создайте пару здесь; она показывается один раз.</value>
+  </data>
+  <data name="webhook_manage_line.Text" xml:space="preserve">
+    <value>This agent receives work at a webhook server you host.</value>
+  </data>
+  <data name="webhook_url_box.PlaceholderText" xml:space="preserve">
+    <value>https://your-server.com/webhook</value>
+  </data>
+  <data name="webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>URL webhook</value>
+  </data>
+  <data name="week_fifth.Content" xml:space="preserve">
+    <value>пятая</value>
+  </data>
+  <data name="week_first.Content" xml:space="preserve">
+    <value>первая</value>
+  </data>
+  <data name="week_fourth.Content" xml:space="preserve">
+    <value>четвёртая</value>
+  </data>
+  <data name="week_last.Content" xml:space="preserve">
+    <value>Последняя</value>
+  </data>
+  <data name="week_second.Content" xml:space="preserve">
+    <value>вторая</value>
+  </data>
+  <data name="week_third.Content" xml:space="preserve">
+    <value>третья</value>
+  </data>
+  <data name="weekday_friday.Content" xml:space="preserve">
+    <value>Пятница</value>
+  </data>
+  <data name="weekday_monday.Content" xml:space="preserve">
+    <value>Понедельник</value>
+  </data>
+  <data name="weekday_saturday.Content" xml:space="preserve">
+    <value>Суббота</value>
+  </data>
+  <data name="weekday_sunday.Content" xml:space="preserve">
+    <value>Воскресенье</value>
+  </data>
+  <data name="weekday_thursday.Content" xml:space="preserve">
+    <value>Четверг</value>
+  </data>
+  <data name="weekday_tuesday.Content" xml:space="preserve">
+    <value>Вторник</value>
+  </data>
+  <data name="weekday_wednesday.Content" xml:space="preserve">
+    <value>Среда</value>
+  </data>
+  <data name="weeks.Content" xml:space="preserve">
+    <value>Недель</value>
+  </data>
   <data name="welcome_sign_in" xml:space="preserve">
     <value>Войти</value>
+  </data>
+  <data name="what_it_is_for.PlaceholderText" xml:space="preserve">
+    <value>для чего он нужен</value>
+  </data>
+  <data name="what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Имя нового клиента</value>
+  </data>
+  <data name="when.Header" xml:space="preserve">
+    <value>Когда</value>
+  </data>
+  <data name="when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Когда по умолчанию</value>
+  </data>
+  <data name="when_2.Text" xml:space="preserve">
+    <value>Когда</value>
+  </data>
+  <data name="when_time.Header" xml:space="preserve">
+    <value>Время «когда»</value>
+  </data>
+  <data name="when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Время по умолчанию</value>
+  </data>
+  <data name="won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Не будет сделано</value>
+  </data>
+  <data name="years.Content" xml:space="preserve">
+    <value>Лет</value>
+  </data>
+  <data name="your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ваши данные</value>
+  </data>
+  <data name="your_data_2.Text" xml:space="preserve">
+    <value>Ваши данные</value>
+  </data>
+  <data name="your_own_agents.Text" xml:space="preserve">
+    <value>Ваши собственные агенты</value>
+  </data>
+  <data name="your_tasks_on_this_machine_and.Text" xml:space="preserve">
+    <value>Ваши задачи - на этом компьютере и везде.</value>
   </data>
 </root>

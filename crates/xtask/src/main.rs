@@ -13,6 +13,7 @@ mod design;
 mod icons;
 mod schema;
 mod strings;
+mod windows_strings;
 
 const COMMANDS: &[(&str, &str)] = &[
     (
@@ -54,6 +55,10 @@ const COMMANDS: &[(&str, &str)] = &[
     (
         "strings-keys",
         "print every string-catalog key this core emits, one per line",
+    ),
+    (
+        "hoist-windows-strings",
+        "rewrite strings/windows from astrid-windows' resw [--windows <dir>] [--web <dir>]",
     ),
     (
         "gen-strings",
@@ -108,6 +113,10 @@ fn main() -> ExitCode {
             }
             ExitCode::SUCCESS
         }
+        "hoist-windows-strings" => windows_strings::hoist(
+            &repo_root(),
+            &std::env::args().skip(2).collect::<Vec<String>>(),
+        ),
         "gen-strings" => strings::generate(&repo_root()),
         "check-strings" => strings::check(&repo_root()),
         "gen-schema" => schema::generate(&repo_root()),
