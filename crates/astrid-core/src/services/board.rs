@@ -257,9 +257,10 @@ impl BoardService {
         Ok(project)
     }
 
-    /// Edit a board's name, description and colour (ADEV-69). Only the fields given are sent. The
-    /// cache is written first so the header redraws at once, and restored if the server refuses —
-    /// 403 `PROJECT_RENAME_FORBIDDEN`, 400 `PROJECT_COLOR_INVALID` or `PROJECT_NAME_REQUIRED` — or
+    /// Edit a board's name, description, colour and task-id key (ADEV-69, ADEV-586). Only the
+    /// fields given are sent. The cache is written first so the header redraws at once, and
+    /// restored if the server refuses — 403 `PROJECT_RENAME_FORBIDDEN` (or the owner-only key
+    /// 403), 400 `PROJECT_COLOR_INVALID` or `PROJECT_NAME_REQUIRED`, 409 for a taken key — or
     /// cannot be reached. An empty `description` clears it, here and on the server.
     pub async fn update_project(
         &self,
@@ -267,6 +268,7 @@ impl BoardService {
         name: Option<&str>,
         description: Option<&str>,
         color: Option<&str>,
+        key: Option<&str>,
     ) -> Result<Project> {
         let before = self
             .context
@@ -279,6 +281,7 @@ impl BoardService {
             ("name", name),
             ("description", description),
             ("color", color),
+            ("key", key),
         ] {
             if let Some(value) = value {
                 body.insert(field.into(), json!(value));
@@ -295,6 +298,11 @@ impl BoardService {
             }
             if let Some(color) = color {
                 project.color = Some(color.to_string());
+            }
+            if let Some(key) = key {
+                // The server upper-cases it (`normalizeProjectKey`); the refresh below settles
+                // anything this guess gets wrong.
+                project.key = Some(key.trim().to_uppercase());
             }
             self.context
                 .store

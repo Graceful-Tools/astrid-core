@@ -1718,11 +1718,12 @@ pub enum Command {
         #[serde(default)]
         image_url: Option<String>,
     },
-    /// Edit a board's name, description and colour (ADEV-69; web `PATCH /api/v1/projects/{id}`,
-    /// the owner or a project admin). Only the fields named are sent and changed; an empty
-    /// `description` clears it. The cache takes the edit first and is put back if the server
-    /// refuses (403 `PROJECT_RENAME_FORBIDDEN`, 400 `PROJECT_COLOR_INVALID` /
-    /// `PROJECT_NAME_REQUIRED`). Online only. Answers the board as cached.
+    /// Edit a board's name, description, colour and task-id key (ADEV-69, ADEV-586; web
+    /// `PATCH /api/v1/projects/{id}`, the owner or a project admin; `key` is the owner's alone).
+    /// Only the fields named are sent and changed; an empty `description` clears it. The cache
+    /// takes the edit first and is put back if the server refuses (403 `PROJECT_RENAME_FORBIDDEN`
+    /// or the owner-only key 403, 400 `PROJECT_COLOR_INVALID` / `PROJECT_NAME_REQUIRED`, 409 for
+    /// a key already taken). Online only. Answers the board as cached.
     UpdateProject {
         project_id: String,
         #[serde(default)]
@@ -1731,6 +1732,8 @@ pub enum Command {
         description: Option<String>,
         #[serde(default)]
         color: Option<String>,
+        #[serde(default)]
+        key: Option<String>,
     },
     /// Turn a list into a board in one request. Online only.
     CreateBoardForList {

@@ -126,6 +126,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             name,
             description,
             color,
+            key,
         } => answer(
             app.context
                 .boards()
@@ -134,6 +135,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                     name.as_deref(),
                     description.as_deref(),
                     color.as_deref(),
+                    key.as_deref(),
                 )
                 .await,
         ),
