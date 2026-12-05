@@ -118,6 +118,12 @@ pub struct WireModels {
     list_picks: astrid_rules::rows::list_picks::ListPicks,
     list_toggles: astrid_rules::rows::list_picks::ListToggles,
     list_default_picks: astrid_rules::rows::list_default_picks::ListDefaultPicks,
+    list_settings_layout: astrid_rules::rows::list_settings::ListSettingsLayout,
+    settings_tab: astrid_rules::rows::list_settings::SettingsTab,
+    settings_section: astrid_rules::rows::list_settings::SettingsSection,
+    settings_row: astrid_rules::rows::list_settings::SettingsRow,
+    sources_offering: astrid_rules::rows::list_settings::SourcesOffering,
+    connect_fields: astrid_rules::rows::list_settings::ConnectFields,
     reminder_pick: astrid_rules::rows::reminder_picks::ReminderPick,
     github_app: astrid_rules::rows::github_app::GithubApp,
 
@@ -259,6 +265,24 @@ mod tests {
                 "{name} names only {} properties; the derive has stopped seeing fields",
                 property_names(&document).len()
             );
+        }
+    }
+
+    /// The list-settings layout types are reachable from the wire root (ADEV-569), so a client
+    /// can pair its decoder records with them as it does `ListDefaultPicks`.
+    #[test]
+    fn the_list_settings_layout_types_are_in_the_wire_schema_adev_569() {
+        let wire = wire();
+        let defs = wire.get("$defs").expect("wire has $defs");
+        for name in [
+            "ListSettingsLayout",
+            "SettingsTab",
+            "SettingsSection",
+            "SettingsRow",
+            "SourcesOffering",
+            "ConnectFields",
+        ] {
+            assert!(defs.get(name).is_some(), "{name} is not in the wire schema");
         }
     }
 

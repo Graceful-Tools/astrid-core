@@ -770,6 +770,30 @@
       ],
       "type": "string"
     },
+    "ConnectFields": {
+      "description": "What connecting a service asks for.",
+      "properties": {
+        "optional": {
+          "description": "Fields that may be left empty. A credential is sent once and never read back.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required": {
+          "description": "Fields that must be filled before connecting.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "required",
+        "optional"
+      ],
+      "type": "object"
+    },
     "CountForm": {
       "description": "What a number in a message is counting — and so which of CLDR's two sets of rules applies.\n\nThey are genuinely different rules, not two uses of one: English's *cardinal* 3 is `other`\n(\"3 weeks\") while its *ordinal* 3 is `few` (\"3rd\"). Nothing can pick the right form without\nbeing told which question is being asked, and the arm that chose the key already knows.",
       "oneOf": [
@@ -1954,6 +1978,21 @@
       },
       "type": "object"
     },
+    "ListSettingsLayout": {
+      "description": "The whole layout, tabs in the order they are drawn.",
+      "properties": {
+        "tabs": {
+          "items": {
+            "$ref": "#/$defs/SettingsTab"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "tabs"
+      ],
+      "type": "object"
+    },
     "ListSupports": {
       "description": "`list.supports` on the wire: what a list's backend can do that a client would otherwise have\nto guess. Every key is at its classic value when absent, and the web adds a key as each\ncapability lands (`lib/backends/supports.ts`) — so a key this build does not know is ignored\nrather than refused.",
       "properties": {
@@ -2642,6 +2681,42 @@
       ],
       "type": "object"
     },
+    "RowKind": {
+      "description": "The control a row is drawn as.",
+      "oneOf": [
+        {
+          "enum": [
+            "text",
+            "multilineText",
+            "image",
+            "color",
+            "toggle",
+            "action"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "picker",
+          "description": "Choose one from options the shell already has (projects, models, windows).",
+          "type": "string"
+        },
+        {
+          "const": "copyValue",
+          "description": "A value shown read-only, with a copy action.",
+          "type": "string"
+        },
+        {
+          "const": "destructiveAction",
+          "description": "An action that destroys something, drawn as such and confirmed first.",
+          "type": "string"
+        },
+        {
+          "const": "editor",
+          "description": "A whole editor the shell draws natively. `id` names which one, and `operations` and\n`fields` say what it must offer.",
+          "type": "string"
+        }
+      ]
+    },
     "Sections": {
       "description": "The sidebar's sections, in the order they are drawn down the side.",
       "properties": {
@@ -2712,6 +2787,95 @@
       ],
       "type": "object"
     },
+    "SettingsRow": {
+      "description": "One row of a section.",
+      "properties": {
+        "fields": {
+          "description": "The fields an editor edits for each item, in order.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "Stable id the shell switches on, such as `boardColumns`. Never shown.",
+          "type": "string"
+        },
+        "kind": {
+          "$ref": "#/$defs/RowKind"
+        },
+        "operations": {
+          "description": "What an editor must let the reader do, in the order it offers them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "titleKey": {
+          "description": "The label's catalog key, or `None` when the section's title already labels it (an editor\nthat fills its section).",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "operations",
+        "fields"
+      ],
+      "type": "object"
+    },
+    "SettingsSection": {
+      "description": "One section of a tab.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/SettingsRow"
+          },
+          "type": "array"
+        },
+        "titleKey": {
+          "description": "`None` for a tab that is one editor, whose tab title says it all.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "rows"
+      ],
+      "type": "object"
+    },
+    "SettingsTab": {
+      "description": "One tab.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/$defs/SettingsSection"
+          },
+          "type": "array"
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "titleKey",
+        "sections"
+      ],
+      "type": "object"
+    },
     "SidebarProject": {
       "description": "One project in the sidebar's Projects section (AWTD-1681): tapping it opens the project's\nboard, and its chevron expands to `lists`.",
       "properties": {
@@ -2739,6 +2903,55 @@
         "name",
         "color",
         "lists"
+      ],
+      "type": "object"
+    },
+    "SourceService": {
+      "description": "A service a source may be connected to, as `/api/v1/capabilities` lists it.",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name"
+      ],
+      "type": "object"
+    },
+    "SourcesOffering": {
+      "description": "What a project may connect, by kind of source.",
+      "properties": {
+        "customEndpoints": {
+          "type": "boolean"
+        },
+        "estimator": {
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": "array"
+        },
+        "experiment": {
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": "array"
+        },
+        "metric": {
+          "items": {
+            "$ref": "#/$defs/SourceService"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "metric",
+        "experiment",
+        "estimator",
+        "customEndpoints"
       ],
       "type": "object"
     },
@@ -3839,6 +4052,9 @@
     "commentRow": {
       "$ref": "#/$defs/CommentRow"
     },
+    "connectFields": {
+      "$ref": "#/$defs/ConnectFields"
+    },
     "credentialRow": {
       "$ref": "#/$defs/CredentialRow"
     },
@@ -3862,6 +4078,9 @@
     },
     "listPicks": {
       "$ref": "#/$defs/ListPicks"
+    },
+    "listSettingsLayout": {
+      "$ref": "#/$defs/ListSettingsLayout"
     },
     "listToggles": {
       "$ref": "#/$defs/ListToggles"
@@ -3890,8 +4109,20 @@
     "response": {
       "$ref": "#/$defs/Response"
     },
+    "settingsRow": {
+      "$ref": "#/$defs/SettingsRow"
+    },
+    "settingsSection": {
+      "$ref": "#/$defs/SettingsSection"
+    },
+    "settingsTab": {
+      "$ref": "#/$defs/SettingsTab"
+    },
     "sidebarSections": {
       "$ref": "#/$defs/Sections"
+    },
+    "sourcesOffering": {
+      "$ref": "#/$defs/SourcesOffering"
     },
     "task": {
       "$ref": "#/$defs/Task"
@@ -3936,6 +4167,12 @@
     "listPicks",
     "listToggles",
     "listDefaultPicks",
+    "listSettingsLayout",
+    "settingsTab",
+    "settingsSection",
+    "settingsRow",
+    "sourcesOffering",
+    "connectFields",
     "reminderPick",
     "githubApp",
     "projectGoals",
