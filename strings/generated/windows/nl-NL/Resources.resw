@@ -3869,13 +3869,13 @@
     <value>Vervaldatum</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>Voltooid</value>
+    <value>{0} voltooid</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>Geïnspireerd</value>
+    <value>{0} geïnspireerd</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>Ondersteund</value>
+    <value>{0} ondersteund</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>Opnieuw proberen</value>

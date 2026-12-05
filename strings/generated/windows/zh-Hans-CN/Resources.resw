@@ -3869,13 +3869,13 @@
     <value>到期时间</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>已完成</value>
+    <value>已完成 {0} 项</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>受启发</value>
+    <value>已启发 {0} 项</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>受支持</value>
+    <value>已支持 {0} 项</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>重试</value>

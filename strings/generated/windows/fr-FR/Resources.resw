@@ -3869,13 +3869,13 @@
     <value>Date d'échéance</value>
   </data>
   <data name="stats_completed" xml:space="preserve">
-    <value>Terminées</value>
+    <value>{0} terminées</value>
   </data>
   <data name="stats_inspired" xml:space="preserve">
-    <value>Inspirées</value>
+    <value>{0} inspirées</value>
   </data>
   <data name="stats_supported" xml:space="preserve">
-    <value>Soutenues</value>
+    <value>{0} soutenues</value>
   </data>
   <data name="status_retry_now" xml:space="preserve">
     <value>Réessayer</value>
