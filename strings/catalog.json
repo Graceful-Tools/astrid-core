@@ -1,5 +1,4 @@
 {
-  "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md.",
   "keys": {
     "agents.status.connected": {},
     "agents.status.not_connected": {},
@@ -40,9 +39,41 @@
       "args": [
         "count"
       ],
-      "plural": true,
-      "ordinal": true
+      "ordinal": true,
+      "plural": true
     },
+    "list_settings.ideas.confidence_below": {},
+    "list_settings.ideas.default": {
+      "args": [
+        "value"
+      ]
+    },
+    "list_settings.ideas.experiment_risk_at_least": {},
+    "list_settings.ideas.goal_order": {},
+    "list_settings.ideas.goal_order_help": {},
+    "list_settings.ideas.goal_order_reset": {},
+    "list_settings.ideas.guardrail_refuse_at": {},
+    "list_settings.ideas.guardrail_review_at": {},
+    "list_settings.ideas.help": {},
+    "list_settings.ideas.inherited": {
+      "args": [
+        "value"
+      ]
+    },
+    "list_settings.ideas.min_confidence_to_act": {},
+    "list_settings.ideas.move_down": {
+      "args": [
+        "goal"
+      ]
+    },
+    "list_settings.ideas.move_up": {
+      "args": [
+        "goal"
+      ]
+    },
+    "list_settings.ideas.risk_refuse_at": {},
+    "list_settings.ideas.risk_review_at": {},
+    "list_settings.ideas.switch": {},
     "list_settings.row.board": {},
     "list_settings.row.color": {},
     "list_settings.row.create_project": {},
@@ -69,6 +100,12 @@
     "list_settings.section.name_and_description": {},
     "list_settings.section.project": {},
     "list_settings.section.recently_completed": {},
+    "list_settings.services.credential": {},
+    "list_settings.services.custom": {},
+    "list_settings.services.endpoint_url": {},
+    "list_settings.services.kind.estimator": {},
+    "list_settings.services.kind.experiment": {},
+    "list_settings.services.kind.metric": {},
     "list_settings.tab.admin": {},
     "list_settings.tab.filters": {},
     "list_settings.tab.insights": {},
@@ -209,5 +246,6 @@
     "tasks.tradeoffRatings.poor": {},
     "tasks.tradeoffRatings.veryGood": {},
     "tasks.tradeoffRatings.veryPoor": {}
-  }
+  },
+  "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md."
 }

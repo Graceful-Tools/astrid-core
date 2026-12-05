@@ -387,9 +387,47 @@ pub fn every_input() -> Vec<ListSettingsInput> {
     inputs
 }
 
+/// The words inside the `ideas` editor, "How ideas are judged" (ADEV-591): the on/off switch and
+/// its description, the seven thresholds in the order [`TradeoffOverride`] lists them, the goal
+/// priority order and its move up/down and reset actions, and the inherited/default wording a
+/// field shows when it follows the project. Web's `OrchestrationPolicySection` is the source.
+///
+/// [`TradeoffOverride`]: crate::tradeoff::TradeoffOverride
+pub const IDEAS_KEYS: [&str; 16] = [
+    "list_settings.ideas.switch",
+    "list_settings.ideas.help",
+    "list_settings.ideas.risk_review_at",
+    "list_settings.ideas.risk_refuse_at",
+    "list_settings.ideas.guardrail_review_at",
+    "list_settings.ideas.guardrail_refuse_at",
+    "list_settings.ideas.confidence_below",
+    "list_settings.ideas.experiment_risk_at_least",
+    "list_settings.ideas.min_confidence_to_act",
+    "list_settings.ideas.goal_order",
+    "list_settings.ideas.goal_order_help",
+    "list_settings.ideas.goal_order_reset",
+    "list_settings.ideas.move_up",
+    "list_settings.ideas.move_down",
+    "list_settings.ideas.inherited",
+    "list_settings.ideas.default",
+];
+
+/// The words inside the `connectedServices` editor (ADEV-591): a heading for each kind of source,
+/// the custom endpoint's name, and the labels of the two fields [`connect_fields`] asks for.
+pub const SERVICES_KEYS: [&str; 6] = [
+    "list_settings.services.kind.metric",
+    "list_settings.services.kind.experiment",
+    "list_settings.services.kind.estimator",
+    "list_settings.services.custom",
+    "list_settings.services.endpoint_url",
+    "list_settings.services.credential",
+];
+
 /// Every catalog key [`layout`] can return, sorted and without repeats.
 pub fn keys() -> Vec<&'static str> {
     let mut keys = std::collections::BTreeSet::new();
+    keys.extend(IDEAS_KEYS);
+    keys.extend(SERVICES_KEYS);
     for input in every_input() {
         for tab in layout(input).tabs {
             keys.insert(tab.title_key);
@@ -651,6 +689,16 @@ mod tests {
             !keys.contains(&""),
             "no empty key leaks out of an untitled row"
         );
+    }
+
+    /// ADEV-591: the words of "How ideas are judged" and a custom connector are core keys, so no
+    /// client writes them by hand.
+    #[test]
+    fn adev_591_ideas_and_services_words_are_core_keys() {
+        let keys = keys();
+        for key in IDEAS_KEYS.iter().chain(SERVICES_KEYS.iter()) {
+            assert!(keys.contains(key), "{key} is not a core key");
+        }
     }
 
     /// ADEV-475 as data: the built-in estimator is never offered, a custom endpoint only on `true`,

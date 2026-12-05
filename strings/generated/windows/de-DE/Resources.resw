@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Listeneinstellungen</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>Erst experimentieren bei einem Vertrauen unter</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>Standard ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…und das Risiko mindestens</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>Zielpriorität</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>Ideen, die bei allem oben gleichauf liegen, werden danach geordnet, wie sie sich auf diese Ziele auswirken, das wichtigste zuerst.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>Standardreihenfolge verwenden</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>Nicht tun bei Überschreitungswahrscheinlichkeit</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>Prüfen bei Überschreitungswahrscheinlichkeit</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>Kennzeichnet jede geschätzte Idee (jetzt erledigen, erst experimentieren, Prüfung nötig, nicht tun) und bestimmt die Reihenfolge der Richtlinien-Sortierung. Ohne festgelegte Richtlinie wird nichts gekennzeichnet und es gibt keine Richtlinien-Sortierung.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>Geerbt ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>Ein Agent darf befördern ab einem Vertrauen von mindestens</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>{0} nach unten verschieben</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>{0} nach oben verschieben</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>Nicht tun bei einem Risiko von mindestens</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>Prüfen bei einem Risiko von mindestens</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>Eine Abwägungsrichtlinie festlegen</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Als Board anzeigen</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Kürzlich erledigt</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>Schlüssel (verschlüsselt gespeichert, wird nie wieder angezeigt)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>Benutzerdefinierter Endpunkt</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>Endpunkt-URL (https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>Schätzungen</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>Experimente</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>Messwerte</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>Verwaltung</value>
