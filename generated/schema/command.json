@@ -538,6 +538,13 @@
             "string",
             "null"
           ]
+        },
+        "targetDate": {
+          "description": "`YYYY-MM-DD`. The server replaces goals whole, so a client that does not send the date back\nerases it (ADEV-588).",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -586,6 +593,13 @@
           "format": "double",
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "state": {
+          "description": "`ok` or `breached`, for a source that answers a state (ADEV-445). The server's: a write\nnever changes it and it is kept on omit, so this is a read field. Kept as the server sent\nit, so a state a newer server adds survives.",
+          "type": [
+            "string",
             "null"
           ]
         },
@@ -2810,7 +2824,7 @@
       "type": "object"
     },
     {
-      "description": "The goals of the project a list is in. `projectId` and `projectName` are null for a list in\nno project. Read-only: there is no list write.",
+      "description": "The goals of the project a list is in. `projectId` and `projectName` are null for a list in\nno project. Written by `setListGoals`.",
       "properties": {
         "kind": {
           "const": "getListGoals",
@@ -2854,6 +2868,37 @@
       "required": [
         "kind",
         "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Replace the goals and guardrails of the project a list is in, from the list (ADEV-588; web\nADEV-476). On a list in no project the first save that states anything gives it a\ngoals-only project, and the answer's `projectId` then fills in. Journalled and answered\nlike `setProjectGoals`; a `403` or `400` is a plain failure. Answers as `getListGoals`.",
+      "properties": {
+        "goals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GoalDraft"
+          },
+          "type": "array"
+        },
+        "guardrails": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/GuardrailDraft"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "setListGoals",
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "listId"
       ],
       "type": "object"
     },

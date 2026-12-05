@@ -1386,6 +1386,13 @@
             "string",
             "null"
           ]
+        },
+        "targetDate": {
+          "description": "The day the target should be hit, `YYYY-MM-DD` (web ADEV-359, ADEV-588). Absent means no\ndate.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -1478,6 +1485,13 @@
           "format": "double",
           "type": [
             "number",
+            "null"
+          ]
+        },
+        "state": {
+          "description": "`ok` or `breached`, for a source that answers a state (ADEV-445). The server's: a write\nnever changes it and it is kept on omit, so this is a read field. Kept as the server sent\nit, so a state a newer server adds survives.",
+          "type": [
+            "string",
             "null"
           ]
         },

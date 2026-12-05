@@ -94,6 +94,9 @@ pub mod kind {
     /// replaces the whole value, so a replay settles on the same state. A `400`/`403` is
     /// dead-lettered, not retried.
     pub const SET_PROJECT_GOALS: &str = "setProjectGoals";
+    /// The same write made from a list (`services::goals::set_list_now`, web ADEV-476). The echo
+    /// names the project, which a list in none gets on its first save.
+    pub const SET_LIST_GOALS: &str = "setListGoals";
     /// Who is on a list, changed while offline (`services::members`). Online these are sent at
     /// once and never journalled, so a refusal reaches the person who asked.
     pub const INVITE_TO_LIST: &str = "inviteToList";

@@ -90,6 +90,11 @@ pub struct GoalMetric {
     pub source: Option<MetricSource>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stale_after_hours: Option<f64>,
+    /// `ok` or `breached`, for a source that answers a state (ADEV-445). The server's: a write
+    /// never changes it and it is kept on omit, so this is a read field. Kept as the server sent
+    /// it, so a state a newer server adds survives.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub state: Option<String>,
 }
 
 /// One goal, as the server answers it.
@@ -108,6 +113,10 @@ pub struct Goal {
     /// Where it is now, e.g. "6.1%".
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current: Option<String>,
+    /// The day the target should be hit, `YYYY-MM-DD` (web ADEV-359, ADEV-588). Absent means no
+    /// date.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target_date: Option<String>,
     /// The typed number behind the free text. Absent on a prose goal.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metric: Option<GoalMetric>,
@@ -172,6 +181,10 @@ pub struct GoalDraft {
     pub target: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub current: Option<String>,
+    /// `YYYY-MM-DD`. The server replaces goals whole, so a client that does not send the date back
+    /// erases it (ADEV-588).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target_date: Option<String>,
     /// Sent back whole by a client that holds it. Left out, the server keeps the stored block.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub metric: Option<GoalMetric>,
@@ -202,6 +215,17 @@ pub fn list_key(list_id: &str) -> String {
 /// Keep the server's answer for a project, and say whether it moved the cached value.
 pub fn store_project(store: &Store, project_id: &str, value: &ProjectGoals) -> bool {
     write(store, &project_key(project_id), value)
+}
+
+/// Keep the server's answer for a list, and the project's too when the answer names one.
+pub fn store_list(store: &Store, list_id: &str, value: &ProjectGoals) -> bool {
+    let changed = write(store, &list_key(list_id), value);
+    if let Some(project_id) = value.project_id.as_deref() {
+        let mut project = value.clone();
+        project.list_id = None;
+        write(store, &project_key(project_id), &project);
+    }
+    changed
 }
 
 fn write(store: &Store, key: &str, value: &ProjectGoals) -> bool {
@@ -288,6 +312,7 @@ pub fn optimistic(
                 measure: trimmed(g.measure.clone()),
                 target: trimmed(g.target.clone()),
                 current: trimmed(g.current.clone()),
+                target_date: trimmed(g.target_date.clone()),
                 metric: g.metric.clone(),
             })
             .collect(),
@@ -441,6 +466,78 @@ impl GoalsService {
             Err(ApiError::Transport(_)) => self.enqueue(project_id, &goals, &guardrails, body),
             Err(error) => Err(refusal(error)),
         }
+    }
+
+    /// Is a goals write for this list still waiting in the journal?
+    fn queued_list(&self, list_id: &str) -> Result<bool> {
+        Ok(journal::all(&self.context.store)?.iter().any(|entry| {
+            entry.kind == kind::SET_LIST_GOALS
+                && matches!(
+                    entry.status,
+                    crate::outbox::Status::Pending | crate::outbox::Status::Running
+                )
+                && entry.payload.get("listId").and_then(Value::as_str) == Some(list_id)
+        }))
+    }
+
+    /// Replace the goals and guardrails of a list's project, from the list (web ADEV-476). A list
+    /// in no project gets a goals-only project on its first save; the echo then names it. Sent at
+    /// once and queued only when the network failed, like [`Self::set_now`]; the echo is cached
+    /// under the list, and under its project when it names one.
+    pub async fn set_list_now(
+        &self,
+        list_id: &str,
+        goals: Vec<GoalDraft>,
+        guardrails: Vec<GuardrailDraft>,
+    ) -> Result<Answer> {
+        let body = json!({ "goals": goals, "guardrails": guardrails });
+        if self.queued_list(list_id)? {
+            return self.enqueue_list(list_id, &goals, &guardrails, body);
+        }
+        let request = self
+            .context
+            .client
+            .put(endpoints::list_goals(list_id))
+            .value(body.clone());
+        match self.context.client.send(request).await {
+            Ok(answer) => {
+                let mut stored = Self::decode(&answer)?;
+                stored.list_id = Some(list_id.to_string());
+                let changed = store_list(&self.context.store, list_id, &stored);
+                Ok(Answer {
+                    goals: stored,
+                    changed,
+                })
+            }
+            Err(ApiError::Transport(_)) => self.enqueue_list(list_id, &goals, &guardrails, body),
+            Err(error) => Err(refusal(error)),
+        }
+    }
+
+    fn enqueue_list(
+        &self,
+        list_id: &str,
+        goals: &[GoalDraft],
+        guardrails: &[GuardrailDraft],
+        body: Value,
+    ) -> Result<Answer> {
+        let base = read(&self.context.store, &list_key(list_id)).unwrap_or_else(|| ProjectGoals {
+            list_id: Some(list_id.to_string()),
+            ..ProjectGoals::default()
+        });
+        let shown = optimistic(&base, goals, guardrails);
+        let changed = write(&self.context.store, &list_key(list_id), &shown);
+        let entry = outbox::build(
+            kind::SET_LIST_GOALS,
+            json!({ "listId": list_id, "body": body }),
+            &outbox::new_temp_id(),
+            self.context.clock.now(),
+        );
+        journal::enqueue(&self.context.store, &entry)?;
+        Ok(Answer {
+            goals: shown,
+            changed,
+        })
     }
 
     fn enqueue(

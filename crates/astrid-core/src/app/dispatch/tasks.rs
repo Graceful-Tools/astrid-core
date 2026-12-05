@@ -90,6 +90,23 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 .await;
             goals_answer(app, &project_id, answer)
         }
+        Command::SetListGoals {
+            list_id,
+            goals,
+            guardrails,
+        } => {
+            let answer = app
+                .context
+                .goals()
+                .set_list_now(&list_id, goals, guardrails)
+                .await;
+            let project_id = answer
+                .as_ref()
+                .ok()
+                .and_then(|answer| answer.goals.project_id.clone())
+                .unwrap_or_default();
+            goals_answer(app, &project_id, answer)
+        }
         Command::GetTaskGoalLinks { task_id } => {
             let answer = app.context.goal_signals().refresh_links(&task_id).await;
             signals_answer(app, &task_id, answer)

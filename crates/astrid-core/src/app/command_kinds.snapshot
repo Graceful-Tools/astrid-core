@@ -179,6 +179,7 @@ setHotkey
 setInvitationRole
 setListFavorite
 setListGoalLinks
+setListGoals
 setListImage
 setListProject
 setManualOrder

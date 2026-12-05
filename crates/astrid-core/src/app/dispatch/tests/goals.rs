@@ -234,3 +234,161 @@ async fn adev_187_a_write_refused_on_delivery_is_dead_lettered() {
     assert_eq!(journal.len(), 1);
     assert_eq!(journal[0].status, crate::outbox::Status::FailedPermanent);
 }
+
+/// ADEV-588: a list in no project saves its first goal; the echo names the goals-only project the
+/// server made, and the answer is cached under the list and under that project.
+#[tokio::test]
+async fn adev_588_a_list_write_keeps_the_echo_under_the_list_and_its_project() {
+    let transport = StubTransport::new()
+        .push_json(
+            "/api/v1/lists/l2/goals",
+            200,
+            json!({
+                "listId": "l2", "projectId": "p9", "projectName": "Goals",
+                "goals": [{ "id": "g1", "statement": "Grow", "targetDate": "2027-03-01" }],
+                "guardrails": [], "canEdit": true
+            }),
+        )
+        .push("/api/v1/projects/p9/goals", offline());
+    let app = app_with(transport);
+    let heard = heard(&app);
+
+    let saved = call(
+        &app,
+        json!({ "kind": "setListGoals", "listId": "l2",
+                "goals": [{ "statement": "Grow", "targetDate": "2027-03-01" }], "guardrails": [] }),
+    )
+    .await;
+    assert_eq!(saved["ok"], true, "{saved}");
+    assert_eq!(saved["value"]["projectId"], "p9");
+    assert_eq!(saved["value"]["goals"][0]["targetDate"], "2027-03-01");
+    assert!(crate::outbox::journal::all(&app.store)
+        .expect("reads")
+        .is_empty());
+
+    let project = call(
+        &app,
+        json!({ "kind": "getProjectGoals", "projectId": "p9" }),
+    )
+    .await;
+    assert_eq!(project["value"]["goals"][0]["id"], "g1", "{project}");
+    assert_eq!(
+        heard.lock().expect("lock").clone(),
+        [r#"{"change":"projectGoals","id":"p9"}"#]
+    );
+}
+
+/// ADEV-588: the date a goal carries is sent back on a write, so a save no longer erases it, and
+/// a metric's `state` is readable.
+#[tokio::test]
+async fn adev_588_target_date_and_metric_state_round_trip() {
+    use crate::services::goals::{optimistic, Goal, GoalDraft, ProjectGoals};
+    let goal: Goal = serde_json::from_value(json!({
+        "id": "g1", "statement": "x", "targetDate": "2027-01-31",
+        "metric": { "direction": "up", "state": "breached" }
+    }))
+    .expect("decodes");
+    assert_eq!(goal.target_date.as_deref(), Some("2027-01-31"));
+    assert_eq!(
+        goal.metric.as_ref().and_then(|m| m.state.as_deref()),
+        Some("breached")
+    );
+    let draft = GoalDraft {
+        statement: "x".into(),
+        target_date: goal.target_date.clone(),
+        ..GoalDraft::default()
+    };
+    assert_eq!(
+        serde_json::to_value(&draft).unwrap()["targetDate"],
+        "2027-01-31"
+    );
+    let shown = optimistic(
+        &ProjectGoals::default(),
+        &[GoalDraft {
+            target_date: Some(" 2027-01-31 ".into()),
+            ..draft
+        }],
+        &[],
+    );
+    assert_eq!(shown.goals[0].target_date.as_deref(), Some("2027-01-31"));
+}
+
+/// ADEV-588: offline, a list write is journalled; on delivery the echo replaces it and the project
+/// it names is announced.
+#[tokio::test]
+async fn adev_588_an_offline_list_write_is_journalled_and_announces_its_project() {
+    let transport = StubTransport::new()
+        .push("/api/v1/lists/l2/goals", offline())
+        .push_json(
+            "/api/v1/lists/l2/goals",
+            200,
+            json!({
+                "listId": "l2", "projectId": "p9", "projectName": "Goals",
+                "goals": [{ "id": "g1", "statement": "Grow" }],
+                "guardrails": [], "canEdit": true
+            }),
+        );
+    let app = app_with(transport);
+    let heard = heard(&app);
+    let shown = call(
+        &app,
+        json!({ "kind": "setListGoals", "listId": "l2",
+                "goals": [{ "statement": "Grow" }], "guardrails": [] }),
+    )
+    .await;
+    assert_eq!(shown["ok"], true, "{shown}");
+    assert_eq!(shown["value"]["goals"][0]["id"], "g1");
+    let journal = crate::outbox::journal::all(&app.store).expect("reads");
+    assert_eq!(journal.len(), 1);
+    assert_eq!(journal[0].kind, "setListGoals");
+
+    let report = app.runner.drain().await.expect("drains");
+    crate::app::background::announce_delivery(&app, report.delivered);
+    let events = heard.lock().expect("lock").clone();
+    assert!(
+        events
+            .iter()
+            .any(|event| event.as_str() == r#"{"change":"projectGoals","id":"p9"}"#),
+        "{events:?}"
+    );
+    let kept = app.context.goals().cached_project("p9");
+    assert_eq!(kept.goals.len(), 1);
+}
+
+/// ADEV-588: a list write the server refuses is a plain failure, never queued.
+#[tokio::test]
+async fn adev_588_a_refused_list_write_is_not_queued() {
+    let transport =
+        StubTransport::new().push_json("/api/v1/lists/l2/goals", 403, json!({ "error": "no" }));
+    let app = app_with(transport);
+    let answer = call(
+        &app,
+        json!({ "kind": "setListGoals", "listId": "l2",
+                "goals": [{ "statement": "Grow" }], "guardrails": [] }),
+    )
+    .await;
+    assert_eq!(answer["ok"], false, "{answer}");
+    assert!(crate::outbox::journal::all(&app.store)
+        .expect("reads")
+        .is_empty());
+}
+
+/// ADEV-588: the capabilities answer carries `goalSignals` whole, for a client to pass to
+/// `projectSourceOffering`.
+#[tokio::test]
+async fn adev_588_capabilities_carry_goal_signals() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/capabilities",
+        200,
+        json!({ "capabilities": { "goalSignals": {
+            "metricSources": [{ "key": "posthog", "name": "PostHog" }], "customEndpoints": true
+        } } }),
+    );
+    let app = app_with(transport);
+    let answer = call(&app, json!({ "kind": "refreshCapabilities" })).await;
+    assert_eq!(answer["ok"], true, "{answer}");
+    assert_eq!(
+        answer["value"]["goalSignals"]["metricSources"][0]["key"],
+        "posthog"
+    );
+}
