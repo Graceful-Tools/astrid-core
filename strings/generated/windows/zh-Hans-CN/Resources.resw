@@ -16,8 +16,92 @@
   <data name="account" xml:space="preserve">
     <value>账号</value>
   </data>
+  <data name="account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="account_2.Text" xml:space="preserve">
+    <value>账号</value>
+  </data>
   <data name="account_access" xml:space="preserve">
     <value>账号与访问</value>
+  </data>
+  <data name="account_account_id" xml:space="preserve">
+    <value>账户 ID</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>账户和设置</value>
+  </data>
+  <data name="account_change_email" xml:space="preserve">
+    <value>更改邮箱</value>
+  </data>
+  <data name="account_change_photo" xml:space="preserve">
+    <value>更换照片</value>
+  </data>
+  <data name="account_created" xml:space="preserve">
+    <value>账户创建于</value>
+  </data>
+  <data name="account_delete_button" xml:space="preserve">
+    <value>永久删除账户</value>
+  </data>
+  <data name="account_delete_title" xml:space="preserve">
+    <value>删除账户</value>
+  </data>
+  <data name="account_delete_warning" xml:space="preserve">
+    <value>这将永久删除你的任务、列表、评论、文件、集成和设置，以及你对共享列表的访问权限。此操作无法撤销。建议先在“你的数据”中导出数据。</value>
+  </data>
+  <data name="account_display_name" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="account_email_change_sent" xml:space="preserve">
+    <value>请查看新地址收到的确认链接。点击链接后，上方的地址才会更改。</value>
+  </data>
+  <data name="account_information" xml:space="preserve">
+    <value>账户信息</value>
+  </data>
+  <data name="account_last_updated" xml:space="preserve">
+    <value>最后更新</value>
+  </data>
+  <data name="account_new_email" xml:space="preserve">
+    <value>新邮箱地址</value>
+  </data>
+  <data name="account_not_verified" xml:space="preserve">
+    <value>未验证</value>
+  </data>
+  <data name="account_passkeys" xml:space="preserve">
+    <value>通行密钥</value>
+  </data>
+  <data name="account_photo_hint" xml:space="preserve">
+    <value>PNG、JPEG、GIF 或 WebP，最大 10 MB</value>
+  </data>
+  <data name="account_profile" xml:space="preserve">
+    <value>个人资料</value>
+  </data>
+  <data name="account_resend" xml:space="preserve">
+    <value>重新发送验证邮件</value>
+  </data>
+  <data name="account_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="account_type_to_confirm" xml:space="preserve">
+    <value>输入 DELETE MY ACCOUNT 以确认</value>
+  </data>
+  <data name="account_verification" xml:space="preserve">
+    <value>邮箱验证</value>
+  </data>
+  <data name="account_verification_sent" xml:space="preserve">
+    <value>验证邮件已发送。请查看收件箱并点击链接。</value>
+  </data>
+  <data name="account_verified" xml:space="preserve">
+    <value>已验证</value>
+  </data>
+  <data name="account_verified_via_provider" xml:space="preserve">
+    <value>已通过你的登录提供方验证</value>
+  </data>
+  <data name="account_waiting_for" xml:space="preserve">
+    <value>等待验证：</value>
   </data>
   <data name="actions_add" xml:space="preserve">
     <value>添加</value>
@@ -97,8 +181,68 @@
   <data name="actions_update" xml:space="preserve">
     <value>更新</value>
   </data>
+  <data name="acts_as.Text" xml:space="preserve">
+    <value>身份</value>
+  </data>
   <data name="add" xml:space="preserve">
     <value>添加</value>
+  </data>
+  <data name="add.Content" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加状态</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>添加任务...</value>
+  </data>
+  <data name="add_board_row.Content" xml:space="preserve">
+    <value>添加清单</value>
+  </data>
+  <data name="add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加清单</value>
+  </data>
+  <data name="add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>卡片设置</value>
+  </data>
+  <data name="add_card_to_column.PlaceholderText" xml:space="preserve">
+    <value>添加任务</value>
+  </data>
+  <data name="add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加任务</value>
+  </data>
+  <data name="add_connection.Content" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已添加</value>
+  </data>
+  <data name="agent.Header" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>列表智能体</value>
+  </data>
+  <data name="agent_modes.Text" xml:space="preserve">
+    <value>智能体</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>已连接</value>
@@ -106,11 +250,98 @@
   <data name="agents_status_not_connected" xml:space="preserve">
     <value>未连接</value>
   </data>
+  <data name="agents_connect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="agents_connections_agents_line" xml:space="preserve">
+    <value>Each agent has its own address and one connection. Without the connection it cannot be given tasks.</value>
+  </data>
+  <data name="agents_connections_agents_title" xml:space="preserve">
+    <value>智能体</value>
+  </data>
+  <data name="agents_connections_app_can_access_line" xml:space="preserve">
+    <value>Services {0} uses for you: GitHub, model provider keys, and servers it calls.</value>
+  </data>
+  <data name="agents_connections_app_can_access_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_connections_can_access_app_line" xml:space="preserve">
+    <value>Tools that act as you. Revoke any of them here.</value>
+  </data>
+  <data name="agents_connections_can_access_app_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_how_api" xml:space="preserve">
+    <value>由 {0} 运行</value>
+  </data>
+  <data name="agents_how_off" xml:space="preserve">
+    <value>未使用</value>
+  </data>
+  <data name="agents_how_polling" xml:space="preserve">
+    <value>由你运行</value>
+  </data>
+  <data name="agents_how_webhook" xml:space="preserve">
+    <value>由你的服务器运行</value>
+  </data>
+  <data name="agents_key_set" xml:space="preserve">
+    <value>已设置</value>
+  </data>
+  <data name="agents_last_seen" xml:space="preserve">
+    <value>最后出现 {0}</value>
+  </data>
+  <data name="agents_manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="agents_never_seen" xml:space="preserve">
+    <value>Never seen</value>
+  </data>
+  <data name="agents_no_key" xml:space="preserve">
+    <value>无密钥</value>
+  </data>
+  <data name="agents_secret_title" xml:space="preserve">
+    <value>请立即复制，此内容不会再次显示</value>
+  </data>
+  <data name="ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="ai_agents_2.Text" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="all_filters.Header" xml:space="preserve">
+    <value>所有筛选器</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>外观</value>
   </data>
+  <data name="appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="appearance_2.Text" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="appearance_apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="appearance_hotkey" xml:space="preserve">
+    <value>快速添加快捷键</value>
+  </data>
+  <data name="appearance_hotkey_hint" xml:space="preserve">
+    <value>在任何位置将 {0} 调到前台，随时新建任务。Ctrl、Alt 或 Win，加一个字母或数字。</value>
+  </data>
+  <data name="apply_hotkey.Content" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>应用快捷键</value>
+  </data>
   <data name="assignee" xml:space="preserve">
     <value>负责人</value>
+  </data>
+  <data name="assignee.Header" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认负责人</value>
   </data>
   <data name="assignee_clear" xml:space="preserve">
     <value>取消分配</value>
@@ -121,7 +352,19 @@
   <data name="assignee_you" xml:space="preserve">
     <value>您</value>
   </data>
+  <data name="assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>负责人</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>添加</value>
+  </data>
   <data name="attachments" xml:space="preserve">
+    <value>附件</value>
+  </data>
+  <data name="attachments.Text" xml:space="preserve">
     <value>附件</value>
   </data>
   <data name="attachments_saving" xml:space="preserve">
@@ -147,6 +390,24 @@
   </data>
   <data name="auth_sign_in_short" xml:space="preserve">
     <value>登录</value>
+  </data>
+  <data name="auth_method_apple" xml:space="preserve">
+    <value>Apple</value>
+  </data>
+  <data name="auth_method_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="auth_method_google" xml:space="preserve">
+    <value>Google</value>
+  </data>
+  <data name="auth_method_magic_link" xml:space="preserve">
+    <value>魔法链接</value>
+  </data>
+  <data name="auth_method_passkey" xml:space="preserve">
+    <value>通行密钥</value>
+  </data>
+  <data name="auth_method_sso" xml:space="preserve">
+    <value>你所在组织的单点登录</value>
   </data>
   <data name="board_empty_custom" xml:space="preserve">
     <value>这里还没有任务！把任务拖进来，让它向前推进。</value>
@@ -181,8 +442,125 @@
   <data name="board_status_waiting" xml:space="preserve">
     <value>等待中</value>
   </data>
+  <data name="board_card_attention_agent_stalled" xml:space="preserve">
+    <value>代理未完成就停止了 · {0}</value>
+  </data>
+  <data name="board_card_attention_agent_wake_capped" xml:space="preserve">
+    <value>代理不断互相唤醒 · {0}</value>
+  </data>
+  <data name="board_card_attention_label" xml:space="preserve">
+    <value>需要你处理</value>
+  </data>
+  <data name="board_card_completed_on" xml:space="preserve">
+    <value>完成于 {0}</value>
+  </data>
+  <data name="board_card_completed_pill" xml:space="preserve">
+    <value>✓ {0}</value>
+  </data>
+  <data name="board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>看板状态</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>看板视图</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>看板视图</value>
+  </data>
+  <data name="brand_agent_model_auto" xml:space="preserve">
+    <value>让 {0} 自动选择</value>
+  </data>
+  <data name="brand_agent_model_heading" xml:space="preserve">
+    <value>@{0} 背后的模型</value>
+  </data>
+  <data name="brand_agent_model_hint" xml:space="preserve">
+    <value>选择在“我的任务”和你的私人列表中为 {0} 提供支持的模型。</value>
+  </data>
+  <data name="brand_agent_model_none" xml:space="preserve">
+    <value>在下方添加 API 密钥或注册自定义智能体，为 {0} 提供支持。</value>
+  </data>
+  <data name="brand_board_turn_one_on" xml:space="preserve">
+    <value>在 {0} 中为此列表开启后，其列将显示在这里。</value>
+  </data>
+  <data name="brand_connections_web_session" xml:space="preserve">
+    <value>服务器需要已登录的浏览器来完成此操作。请前往 {0}，打开“设置”，然后选择“连接”。</value>
+  </data>
+  <data name="brand_sign_in_methods" xml:space="preserve">
+    <value>{0} 均可在那里使用。之后你会在此保持登录状态。</value>
+  </data>
+  <data name="brand_tour_hotkey" xml:space="preserve">
+    <value>Ctrl+Shift+A 可在任何位置将 {0} 调到前台，随时新建任务。</value>
+  </data>
+  <data name="calendar_all" xml:space="preserve">
+    <value>所有任务</value>
+  </data>
+  <data name="calendar_all_desc" xml:space="preserve">
+    <value>所有任务都会显示在日历中，包括没有截止日期的任务</value>
+  </data>
+  <data name="calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>日历订阅地址</value>
+  </data>
+  <data name="calendar_feed_hint.Text" xml:space="preserve">
+    <value>将此地址粘贴到你的日历应用中即可订阅。它会随任务变化而更新。</value>
+  </data>
+  <data name="calendar_heading.Text" xml:space="preserve">
+    <value>日历</value>
+  </data>
+  <data name="calendar_none" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="calendar_none_desc" xml:space="preserve">
+    <value>不会有任务同步到日历</value>
+  </data>
+  <data name="calendar_sync_toggle.Header" xml:space="preserve">
+    <value>与你的日历同步</value>
+  </data>
+  <data name="calendar_sync_toggle.OffContent" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="calendar_sync_toggle.OnContent" xml:space="preserve">
+    <value>开</value>
+  </data>
+  <data name="calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>日历同步</value>
+  </data>
+  <data name="calendar_sync_type_box.Header" xml:space="preserve">
+    <value>包含内容</value>
+  </data>
+  <data name="calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>日历中包含的内容</value>
+  </data>
+  <data name="calendar_with_due_times" xml:space="preserve">
+    <value>仅包含有截止日期或时间的任务</value>
+  </data>
+  <data name="calendar_with_due_times_desc" xml:space="preserve">
+    <value>只有设置了截止日期或时间的任务才会显示在你的日历中。</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>取消</value>
+  </data>
+  <data name="cancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="cancel_2.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>取消编辑</value>
+  </data>
+  <data name="cancel_3.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>取消回复</value>
+  </data>
+  <data name="cancel_edit.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新邮箱地址</value>
+  </data>
+  <data name="chat.Text" xml:space="preserve">
+    <value>聊天</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>隐藏消息</value>
@@ -196,6 +574,72 @@
   <data name="chat_toggle_tasks" xml:space="preserve">
     <value>任务</value>
   </data>
+  <data name="chat_box.PlaceholderText" xml:space="preserve">
+    <value>说点什么</value>
+  </data>
+  <data name="chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>消息</value>
+  </data>
+  <data name="chat_sending" xml:space="preserve">
+    <value>{0} · 发送中</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>聊天</value>
+  </data>
+  <data name="choose_list_image.Content" xml:space="preserve">
+    <value>选择图片…</value>
+  </data>
+  <data name="choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>选择列表图片</value>
+  </data>
+  <data name="clear_due.Content" xml:space="preserve">
+    <value>无截止日期</value>
+  </data>
+  <data name="clear_due_time.Content" xml:space="preserve">
+    <value>全天</value>
+  </data>
+  <data name="client_description_box.PlaceholderText" xml:space="preserve">
+    <value>简短说明，可选</value>
+  </data>
+  <data name="client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>客户端说明</value>
+  </data>
+  <data name="client_id.Header" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
+  <data name="client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>客户端 ID</value>
+  </data>
+  <data name="client_secret.Header" xml:space="preserve">
+    <value>客户端密钥</value>
+  </data>
+  <data name="client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>客户端密钥</value>
+  </data>
+  <data name="cloud_agent_token.Header" xml:space="preserve">
+    <value>云智能体令牌</value>
+  </data>
+  <data name="cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>云智能体令牌</value>
+  </data>
+  <data name="coding_agent.Text" xml:space="preserve">
+    <value>代码助手</value>
+  </data>
+  <data name="colour.Text" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="comment_ask_decision.Text" xml:space="preserve">
+    <value>请求决定</value>
+  </data>
+  <data name="comment_attach_file.Text" xml:space="preserve">
+    <value>附加文件</value>
+  </data>
+  <data name="comment_box.PlaceholderText" xml:space="preserve">
+    <value>添加评论...</value>
+  </data>
   <data name="comments" xml:space="preserve">
     <value>评论</value>
   </data>
@@ -205,14 +649,272 @@
   <data name="comments_count" xml:space="preserve">
     <value>评论（{0}）</value>
   </data>
+  <data name="comments_delete_confirm" xml:space="preserve">
+    <value>删除此评论？</value>
+  </data>
+  <data name="comments_delete_yes" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="comments_heading" xml:space="preserve">
+    <value>评论（{0}）</value>
+  </data>
+  <data name="comments_heading_none" xml:space="preserve">
+    <value>评论 (0)</value>
+  </data>
+  <data name="common_cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="common_complete" xml:space="preserve">
+    <value>完成</value>
+  </data>
   <data name="complete" xml:space="preserve">
     <value>完成</value>
+  </data>
+  <data name="complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>完成此任务</value>
+  </data>
+  <data name="connect.Content" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="connect_copilot.Content" xml:space="preserve">
+    <value>连接 Copilot</value>
+  </data>
+  <data name="connect_github_under_mirrored_to_below.Text" xml:space="preserve">
+    <value>请在下方“镜像到”中连接 GitHub，以选择仓库。</value>
+  </data>
+  <data name="connections_acts_as_you" xml:space="preserve">
+    <value>您</value>
+  </data>
+  <data name="connections_category_app" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="connections_category_token" xml:space="preserve">
+    <value>访问令牌</value>
+  </data>
+  <data name="connections_category_unknown" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="connections_category_webhook" xml:space="preserve">
+    <value>Webhook 服务器</value>
+  </data>
+  <data name="connections_empty.Text" xml:space="preserve">
+    <value>您的账户尚未连接任何内容。</value>
+  </data>
+  <data name="connections_grant_authorization_code" xml:space="preserve">
+    <value>授权码</value>
+  </data>
+  <data name="connections_grant_authorization_code_hint" xml:space="preserve">
+    <value>用户在浏览器中同意授权，然后被重定向回重定向 URI。</value>
+  </data>
+  <data name="connections_grant_client_credentials" xml:space="preserve">
+    <value>客户端凭证</value>
+  </data>
+  <data name="connections_grant_client_credentials_hint" xml:space="preserve">
+    <value>机器自己的凭据对。无需浏览器，无需用户。</value>
+  </data>
+  <data name="connections_grant_refresh_token" xml:space="preserve">
+    <value>刷新令牌</value>
+  </data>
+  <data name="connections_grant_refresh_token_hint" xml:space="preserve">
+    <value>使授权保持有效。与授权码一起使用。</value>
+  </data>
+  <data name="connections_kind_accessToken" xml:space="preserve">
+    <value>访问令牌</value>
+  </data>
+  <data name="connections_kind_authorizedApp" xml:space="preserve">
+    <value>已批准的应用</value>
+  </data>
+  <data name="connections_kind_customAgent" xml:space="preserve">
+    <value>自定义智能体</value>
+  </data>
+  <data name="connections_kind_oauthClient" xml:space="preserve">
+    <value>OAuth 客户端</value>
+  </data>
+  <data name="connections_kind_unknown" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="connections_kind_webhook" xml:space="preserve">
+    <value>Webhook 服务器</value>
+  </data>
+  <data name="connections_never" xml:space="preserve">
+    <value>从不</value>
+  </data>
+  <data name="connections_owner_agent" xml:space="preserve">
+    <value>代理</value>
+  </data>
+  <data name="connections_owner_thirdParty" xml:space="preserve">
+    <value>第三方</value>
+  </data>
+  <data name="connections_owner_you" xml:space="preserve">
+    <value>你的</value>
+  </data>
+  <data name="connections_problem_grantRequired" xml:space="preserve">
+    <value>请至少选择一种授权类型。</value>
+  </data>
+  <data name="connections_problem_nameMissing" xml:space="preserve">
+    <value>请为客户端命名。</value>
+  </data>
+  <data name="connections_problem_redirectInvalid" xml:space="preserve">
+    <value>{0} 不是绝对的 http 或 https 地址。</value>
+  </data>
+  <data name="connections_problem_redirectRequired" xml:space="preserve">
+    <value>授权码授权需要一个重定向 URI。</value>
+  </data>
+  <data name="connections_remove_agent_confirm" xml:space="preserve">
+    <value>移除 {0}？该代理及其凭据将被删除。</value>
+  </data>
+  <data name="connections_remove_agent_title" xml:space="preserve">
+    <value>移除此智能体？</value>
+  </data>
+  <data name="connections_remove_yes" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="connections_review_idle" xml:space="preserve">
+    <value>已 {0} 天未使用</value>
+  </data>
+  <data name="connections_review_neverUsed" xml:space="preserve">
+    <value>从未使用，创建于 {0} 天前</value>
+  </data>
+  <data name="connections_review_summary_many" xml:space="preserve">
+    <value>有 {0} 个连接看起来未被使用，请撤销不再需要的连接。</value>
+  </data>
+  <data name="connections_review_summary_one" xml:space="preserve">
+    <value>有 1 个连接看起来未被使用，如果不再需要，请将其撤销。</value>
+  </data>
+  <data name="connections_revoke_confirm" xml:space="preserve">
+    <value>撤销 {0}？使用它的一切将立即停止工作。</value>
+  </data>
+  <data name="connections_revoke_title" xml:space="preserve">
+    <value>撤销此连接？</value>
+  </data>
+  <data name="connections_revoke_yes" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="connections_status_active" xml:space="preserve">
+    <value>活跃</value>
+  </data>
+  <data name="connections_status_disabled" xml:space="preserve">
+    <value>已禁用</value>
+  </data>
+  <data name="connections_status_expired" xml:space="preserve">
+    <value>已过期</value>
+  </data>
+  <data name="connections_status_unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="connections_web_session.Title" xml:space="preserve">
+    <value>请在网页上操作</value>
   </data>
   <data name="contacts" xml:space="preserve">
     <value>联系人</value>
   </data>
+  <data name="contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>联系人</value>
+  </data>
   <data name="contacts_synced_contacts" xml:space="preserve">
     <value>已同步联系人</value>
+  </data>
+  <data name="contacts_clear" xml:space="preserve">
+    <value>删除所有联系人</value>
+  </data>
+  <data name="contacts_clear_confirm" xml:space="preserve">
+    <value>移除所有已导入的联系人？此操作无法撤销。</value>
+  </data>
+  <data name="contacts_clear_yes" xml:space="preserve">
+    <value>删除联系人</value>
+  </data>
+  <data name="contacts_count_suffix" xml:space="preserve">
+    <value>联系人</value>
+  </data>
+  <data name="contacts_description" xml:space="preserve">
+    <value>导入的联系人会在你共享列表时作为协作者建议。Windows 没有可供导入的通讯录；请在网页或手机上导入，联系人会显示在这里。</value>
+  </data>
+  <data name="contacts_empty" xml:space="preserve">
+    <value>尚未导入联系人。</value>
+  </data>
+  <data name="contacts_nav_label.Text" xml:space="preserve">
+    <value>联系人</value>
+  </data>
+  <data name="contacts_title" xml:space="preserve">
+    <value>联系人</value>
+  </data>
+  <data name="copilot_cloud_token_line.Text" xml:space="preserve">
+    <value>Copilot 的云智能体需要令牌才能以你的账户身份操作。请在此生成一个；它只会显示一次。</value>
+  </data>
+  <data name="copy.Content" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="copy_button" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="copy_calendar_feed.Content" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>复制日历订阅</value>
+  </data>
+  <data name="copy_done" xml:space="preserve">
+    <value>已复制</value>
+  </data>
+  <data name="copy_include_comments" xml:space="preserve">
+    <value>包含评论</value>
+  </data>
+  <data name="copy_same_list" xml:space="preserve">
+    <value>相同的列表</value>
+  </data>
+  <data name="copy_task_id.Text" xml:space="preserve">
+    <value>复制任务 ID</value>
+  </data>
+  <data name="copy_the_pair.Content" xml:space="preserve">
+    <value>复制凭据对</value>
+  </data>
+  <data name="copy_the_secret_now_it_is.Text" xml:space="preserve">
+    <value>请立即复制密钥，它不会再次显示。</value>
+  </data>
+  <data name="copy_the_token.Content" xml:space="preserve">
+    <value>复制令牌</value>
+  </data>
+  <data name="copy_the_token_now_it_is.Text" xml:space="preserve">
+    <value>请立即复制令牌，它不会再次显示。</value>
+  </data>
+  <data name="copy_this_now.Title" xml:space="preserve">
+    <value>请立即复制</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>复制此任务</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制到我的任务</value>
+  </data>
+  <data name="copy_title" xml:space="preserve">
+    <value>复制到列表</value>
+  </data>
+  <data name="copy_to_a_list.Text" xml:space="preserve">
+    <value>复制到列表...</value>
+  </data>
+  <data name="create_credentials.Content" xml:space="preserve">
+    <value>创建凭据</value>
+  </data>
+  <data name="create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>创建列表</value>
+  </data>
+  <data name="create_quot.Text" xml:space="preserve">
+    <value>创建 "</value>
+  </data>
+  <data name="created.Text" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="ctrl_k_finds_a_list_a.Text" xml:space="preserve">
+    <value>Ctrl+K 可查找列表、任务或命令。</value>
+  </data>
+  <data name="custom.Text" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="daily_digest.Text" xml:space="preserve">
+    <value>每日摘要</value>
+  </data>
+  <data name="days.Content" xml:space="preserve">
+    <value>天</value>
   </data>
   <data name="debug_reminder_debug_mode" xml:space="preserve">
     <value>提醒调试模式</value>
@@ -226,14 +928,263 @@
   <data name="decision_recommended" xml:space="preserve">
     <value>推荐</value>
   </data>
+  <data name="decision_composer_add_criterion" xml:space="preserve">
+    <value>添加标准</value>
+  </data>
+  <data name="decision_composer_add_option" xml:space="preserve">
+    <value>添加选项</value>
+  </data>
+  <data name="decision_composer_as_comment" xml:space="preserve">
+    <value>评论</value>
+  </data>
+  <data name="decision_composer_comment_hint" xml:space="preserve">
+    <value>将作为评论发布。点击选项即可在讨论串中作答。</value>
+  </data>
+  <data name="decision_composer_criteria" xml:space="preserve">
+    <value>权衡（可选）</value>
+  </data>
+  <data name="decision_composer_criteria_hint" xml:space="preserve">
+    <value>按每个标准将每个选项从红到绿评级。没有分数：由你决定。</value>
+  </data>
+  <data name="decision_composer_criterion_detail_placeholder" xml:space="preserve">
+    <value>含义（可选）</value>
+  </data>
+  <data name="decision_composer_criterion_placeholder" xml:space="preserve">
+    <value>标准，例如：成本</value>
+  </data>
+  <data name="decision_composer_description_hint" xml:space="preserve">
+    <value>添加到描述末尾。</value>
+  </data>
+  <data name="decision_composer_in_description" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="decision_composer_needs_two_options" xml:space="preserve">
+    <value>请至少写两个选项。</value>
+  </data>
+  <data name="decision_composer_option_placeholder" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="decision_composer_options" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="decision_composer_post" xml:space="preserve">
+    <value>发布</value>
+  </data>
+  <data name="decision_composer_post_to" xml:space="preserve">
+    <value>发布到</value>
+  </data>
+  <data name="decision_composer_preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="decision_composer_question" xml:space="preserve">
+    <value>问题</value>
+  </data>
+  <data name="decision_composer_question_placeholder" xml:space="preserve">
+    <value>需要决定什么？</value>
+  </data>
+  <data name="decision_composer_reason_needs_colour" xml:space="preserve">
+    <value>请为每条理由选择颜色。</value>
+  </data>
+  <data name="decision_composer_reason_placeholder" xml:space="preserve">
+    <value>备注（可选），如：2 天工作量</value>
+  </data>
+  <data name="decision_composer_recommend_hint" xml:space="preserve">
+    <value>点击星标可推荐其中一项。</value>
+  </data>
+  <data name="decision_composer_remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="decision_composer_title" xml:space="preserve">
+    <value>请求决定</value>
+  </data>
+  <data name="default_offset_box.Header" xml:space="preserve">
+    <value>默认提前提醒</value>
+  </data>
+  <data name="default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认提醒</value>
+  </data>
   <data name="defaults_all_day" xml:space="preserve">
     <value>全天</value>
+  </data>
+  <data name="defaults_account_agent" xml:space="preserve">
+    <value>账户默认</value>
+  </data>
+  <data name="defaults_for_new_tasks.Text" xml:space="preserve">
+    <value>新任务的默认设置</value>
+  </data>
+  <data name="defaults_no_repository" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="defaults_task_creator" xml:space="preserve">
+    <value>任务创建者</value>
   </data>
   <data name="delete" xml:space="preserve">
     <value>删除</value>
   </data>
+  <data name="delete.Text" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="delete_2.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>删除评论</value>
+  </data>
+  <data name="delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>删除确认</value>
+  </data>
+  <data name="delete_it.Content" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="delete_list.Content" xml:space="preserve">
+    <value>删除列表</value>
+  </data>
+  <data name="delete_this_list_and_its_tasks.Text" xml:space="preserve">
+    <value>删除此列表及其任务，并对所有共享者生效？</value>
+  </data>
+  <data name="detail_chrome_title.Text" xml:space="preserve">
+    <value>任务详情</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="detail_copy_link" xml:space="preserve">
+    <value>复制链接</value>
+  </data>
+  <data name="detail_copy_task_id" xml:space="preserve">
+    <value>复制任务 ID</value>
+  </data>
+  <data name="detail_description_box.PlaceholderText" xml:space="preserve">
+    <value>添加描述...</value>
+  </data>
+  <data name="detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="detail_reopen" xml:space="preserve">
+    <value>重新打开</value>
+  </data>
+  <data name="detail_share" xml:space="preserve">
+    <value>分享</value>
+  </data>
+  <data name="detail_share_copied" xml:space="preserve">
+    <value>分享链接已复制</value>
+  </data>
+  <data name="detail_status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="detail_waiting_on_error" xml:space="preserve">
+    <value>无法等待该任务</value>
+  </data>
+  <data name="detail_wont_do" xml:space="preserve">
+    <value>不做</value>
+  </data>
+  <data name="detail_wont_do_chip" xml:space="preserve">
+    <value>不做</value>
+  </data>
+  <data name="developer_heading.Text" xml:space="preserve">
+    <value>开发者</value>
+  </data>
+  <data name="developer_line.Text" xml:space="preserve">
+    <value>手动创建的 OAuth 客户端，供非本机的机器使用，例如 CI、脚本或运行器。支持 OAuth 的助手在连接时会自行注册。</value>
+  </data>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="dialog_close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="digest_time_box.Header" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>摘要时间</value>
+  </data>
+  <data name="digest_toggle.Header" xml:space="preserve">
+    <value>发送每日摘要</value>
+  </data>
+  <data name="digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>每日摘要</value>
+  </data>
+  <data name="disconnect_copilot.Content" xml:space="preserve">
+    <value>断开 Copilot</value>
+  </data>
+  <data name="display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
   <data name="done" xml:space="preserve">
     <value>完成</value>
+  </data>
+  <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
+  <data name="due_day_picker.PlaceholderText" xml:space="preserve">
+    <value>选择日期…</value>
+  </data>
+  <data name="due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>选择日期…</value>
+  </data>
+  <data name="due_none" xml:space="preserve">
+    <value>无截止日期</value>
+  </data>
+  <data name="due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认截止日期</value>
+  </data>
+  <data name="due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认截止时间</value>
+  </data>
+  <data name="due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>选择时间</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>今天</value>
+  </data>
+  <data name="due_tomorrow" xml:space="preserve">
+    <value>明天</value>
+  </data>
+  <data name="due_yesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="edit.Content" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>编辑评论</value>
+  </data>
+  <data name="edit_client.Content" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>编辑评论</value>
+  </data>
+  <data name="email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>邮件转任务</value>
+  </data>
+  <data name="email_toggle.Header" xml:space="preserve">
+    <value>邮件提醒</value>
+  </data>
+  <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>邮件提醒</value>
   </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>让我们填满 "{0}"！添加您的第一个任务开始吧。</value>
@@ -252,6 +1203,42 @@
   </data>
   <data name="empty_state_today" xml:space="preserve">
     <value>今天没有安排！享受空闲时间，或添加新任务。</value>
+  </data>
+  <data name="ends_after.Content" xml:space="preserve">
+    <value>在此次数后结束</value>
+  </data>
+  <data name="ends_on.Content" xml:space="preserve">
+    <value>结束于</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示项目的列表</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示项目的列表</value>
+  </data>
+  <data name="expires.Text" xml:space="preserve">
+    <value>到期时间 </value>
+  </data>
+  <data name="export_as_csv.Content" xml:space="preserve">
+    <value>导出为 CSV</value>
+  </data>
+  <data name="export_as_json.Content" xml:space="preserve">
+    <value>导出为 JSON</value>
+  </data>
+  <data name="external_link_arrow.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="f.Content" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="favourites.Text" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="feedback_nav_label.Text" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="feedback_title" xml:space="preserve">
+    <value>报告问题</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>任意</value>
@@ -331,6 +1318,15 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>不重复</value>
   </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>筛选</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>已筛选</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>全部</value>
   </data>
@@ -376,20 +1372,251 @@
   <data name="filters_who" xml:space="preserve">
     <value>负责人</value>
   </data>
+  <data name="flows_add_connect" xml:space="preserve">
+    <value>连接 {0}</value>
+  </data>
+  <data name="flows_add_description_inbound" xml:space="preserve">
+    <value>Pick the tool you want to connect to {0}.</value>
+  </data>
+  <data name="flows_add_description_outbound" xml:space="preserve">
+    <value>Pick the service you want {0} to use.</value>
+  </data>
+  <data name="flows_add_empty" xml:space="preserve">
+    <value>Nothing matches. Try "Something else".</value>
+  </data>
+  <data name="flows_add_search_placeholder" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="flows_add_title_inbound" xml:space="preserve">
+    <value>Add a tool that can access {0}</value>
+  </data>
+  <data name="flows_add_title_outbound" xml:space="preserve">
+    <value>Add a service {0} can access</value>
+  </data>
+  <data name="flows_astrid_runs" xml:space="preserve">
+    <value>由 {0} 运行</value>
+  </data>
+  <data name="flows_back" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="flows_connect_agent_astrid_description" xml:space="preserve">
+    <value>{0} does the work with a key you give it.</value>
+  </data>
+  <data name="flows_connect_agent_description" xml:space="preserve">
+    <value>{0} works as {1}. Who runs it?</value>
+  </data>
+  <data name="flows_connect_agent_key_in_use" xml:space="preserve">
+    <value>A key for {0} is already under "{1} can access". {1} will use it.</value>
+  </data>
+  <data name="flows_connect_agent_key_needed" xml:space="preserve">
+    <value>{0} needs a key for {1}. Paste one to connect it.</value>
+  </data>
+  <data name="flows_connect_agent_no_steps" xml:space="preserve">
+    <value>No setup steps are available for {0} here.</value>
+  </data>
+  <data name="flows_connect_agent_self_description" xml:space="preserve">
+    <value>Your own {0} tool does the work and reaches into {1}.</value>
+  </data>
+  <data name="flows_connect_agent_title" xml:space="preserve">
+    <value>连接 {0}</value>
+  </data>
+  <data name="flows_copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="flows_create_key" xml:space="preserve">
+    <value>创建访问密钥</value>
+  </data>
+  <data name="flows_done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="flows_key_saved" xml:space="preserve">
+    <value>已保存</value>
+  </data>
+  <data name="flows_paste_key" xml:space="preserve">
+    <value>粘贴密钥，然后按 Enter</value>
+  </data>
+  <data name="flows_secret_once" xml:space="preserve">
+    <value>请立即复制密钥，它不会再次显示。</value>
+  </data>
+  <data name="flows_self_runs" xml:space="preserve">
+    <value>由我运行</value>
+  </data>
+  <data name="flows_snippet" xml:space="preserve">
+    <value>Paste this</value>
+  </data>
+  <data name="flows_something_else_description" xml:space="preserve">
+    <value>A script, a server, a custom agent or your own app.</value>
+  </data>
+  <data name="flows_something_else_title" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="flows_test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="flows_works_as_agent" xml:space="preserve">
+    <value>Works as {0}</value>
+  </data>
+  <data name="flows_works_as_agent_description" xml:space="preserve">
+    <value>Its actions show as this agent, and the connection is filed on the agent.</value>
+  </data>
+  <data name="flows_works_as_me" xml:space="preserve">
+    <value>Works as me</value>
+  </data>
+  <data name="flows_works_as_me_description" xml:space="preserve">
+    <value>It can do what you can do, and its actions show as yours.</value>
+  </data>
+  <data name="flows_works_as_title" xml:space="preserve">
+    <value>Does {0} work as you or as an agent?</value>
+  </data>
+  <data name="format_ordinal_few" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="format_ordinal_one" xml:space="preserve">
+    <value>{0}</value>
+  </data>
   <data name="format_ordinal_other" xml:space="preserve">
     <value>{0}</value>
+  </data>
+  <data name="format_ordinal_two" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="google_sync_mode_box.Header" xml:space="preserve">
+    <value>Google 列表</value>
+  </data>
+  <data name="google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google 列表关联</value>
+  </data>
+  <data name="got_it.Content" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="grant_types_heading.Text" xml:space="preserve">
+    <value>授权类型</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>帮助和支持</value>
+  </data>
+  <data name="help_nav_label.Text" xml:space="preserve">
+    <value>帮助与支持</value>
+  </data>
+  <data name="help_title" xml:space="preserve">
+    <value>帮助与支持</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>隐藏消息</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>隐藏消息</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>隐藏侧边栏</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>隐藏侧边栏</value>
   </data>
   <data name="high" xml:space="preserve">
     <value>高</value>
   </data>
+  <data name="hotkey_box.Header" xml:space="preserve">
+    <value>快速添加快捷键</value>
+  </data>
+  <data name="hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>快速添加快捷键</value>
+  </data>
   <data name="image_picker_uploading" xml:space="preserve">
     <value>上传中...</value>
+  </data>
+  <data name="insights_activity.Text" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>AI 智能体</value>
+  </data>
+  <data name="insights_completed.Text" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="insights_contributors.Text" xml:space="preserve">
+    <value>主要贡献者</value>
+  </data>
+  <data name="insights_failed.Text" xml:space="preserve">
+    <value>无法加载洞察</value>
+  </data>
+  <data name="insights_lane_history_note.Text" xml:space="preserve">
+    <value>从现在开始记录列的移动，随着卡片移动这里会逐渐有数据。</value>
+  </data>
+  <data name="insights_loading.Text" xml:space="preserve">
+    <value>正在加载洞察…</value>
+  </data>
+  <data name="insights_new.Text" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="insights_no_activity.Text" xml:space="preserve">
+    <value>此期间没有活动</value>
+  </data>
+  <data name="insights_not_enough_history.Text" xml:space="preserve">
+    <value>历史记录还不够</value>
+  </data>
+  <data name="insights_time_in_lane.Text" xml:space="preserve">
+    <value>各列停留时间（中位数）</value>
+  </data>
+  <data name="insights_time_to_complete.Text" xml:space="preserve">
+    <value>完成所需时间（中位数）</value>
+  </data>
+  <data name="integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="integrations_2.Text" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="integrations_connected_as" xml:space="preserve">
+    <value>已连接为 </value>
+  </data>
+  <data name="integrations_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="integrations_github_not_connected" xml:space="preserve">
+    <value>未连接 GitHub 账户。</value>
+  </data>
+  <data name="integrations_google" xml:space="preserve">
+    <value>Google Tasks</value>
+  </data>
+  <data name="integrations_google_not_connected" xml:space="preserve">
+    <value>未连接 Google 账户。</value>
+  </data>
+  <data name="integrations_new_list" xml:space="preserve">
+    <value>新清单</value>
+  </data>
+  <data name="integrations_no_links" xml:space="preserve">
+    <value>尚未关联任何列表。</value>
+  </data>
+  <data name="invite.Content" xml:space="preserve">
+    <value>邀请</value>
+  </data>
+  <data name="invite_box.PlaceholderText" xml:space="preserve">
+    <value>通过邮箱邀请</value>
+  </data>
+  <data name="invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>通过邮箱邀请</value>
   </data>
   <data name="language" xml:space="preserve">
     <value>语言</value>
   </data>
   <data name="language_settings" xml:space="preserve">
     <value>语言</value>
+  </data>
+  <data name="last_used.Text" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="leave_list.Content" xml:space="preserve">
+    <value>离开列表</value>
   </data>
   <data name="list_danger_zone" xml:space="preserve">
     <value>危险区域</value>
@@ -408,6 +1635,63 @@
   </data>
   <data name="list_task_creator" xml:space="preserve">
     <value>任务创建者</value>
+  </data>
+  <data name="listInsights_activityCounts" xml:space="preserve">
+    <value>创建 {0} · 编辑 {1} · 评论 {2}</value>
+  </data>
+  <data name="listInsights_completedTotal" xml:space="preserve">
+    <value>已完成 {0} 项</value>
+  </data>
+  <data name="listInsights_createdTotal" xml:space="preserve">
+    <value>新增 {0} 项</value>
+  </data>
+  <data name="listInsights_days30" xml:space="preserve">
+    <value>30 天</value>
+  </data>
+  <data name="listInsights_days7" xml:space="preserve">
+    <value>7 天</value>
+  </data>
+  <data name="listInsights_days90" xml:space="preserve">
+    <value>90 天</value>
+  </data>
+  <data name="listInsights_duration_days" xml:space="preserve">
+    <value>{0} 天</value>
+  </data>
+  <data name="listInsights_duration_hours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="listInsights_duration_minutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="listInsights_profileCounts" xml:space="preserve">
+    <value>完成 {0} · 启发 {1} · 支持 {2}</value>
+  </data>
+  <data name="listInsights_sampleSize" xml:space="preserve">
+    <value>基于 {0} 项</value>
+  </data>
+  <data name="list_conjunction" xml:space="preserve">
+    <value>{0}和{1}</value>
+  </data>
+  <data name="list_favorite_switch.Header" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="list_favorite_switch.OffContent" xml:space="preserve">
+    <value>未收藏</value>
+  </data>
+  <data name="list_favorite_switch.OnContent" xml:space="preserve">
+    <value>已在收藏中</value>
+  </data>
+  <data name="list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>列表图片</value>
+  </data>
+  <data name="list_image_caption.Text" xml:space="preserve">
+    <value>图片</value>
+  </data>
+  <data name="list_insights.Header" xml:space="preserve">
+    <value>洞察</value>
   </data>
   <data name="list_insights_activity" xml:space="preserve">
     <value>活动</value>
@@ -477,6 +1761,24 @@
   </data>
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>完成所需时间（中位数）</value>
+  </data>
+  <data name="list_name_box.Header" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>清单名称</value>
+  </data>
+  <data name="list_search_box.PlaceholderText" xml:space="preserve">
+    <value>搜索列表...</value>
+  </data>
+  <data name="list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索列表...</value>
+  </data>
+  <data name="list_separator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="list_settings.Text" xml:space="preserve">
+    <value>列表设置</value>
   </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>以看板显示</value>
@@ -571,7 +1873,34 @@
   <data name="list_settings_tab_project_agents" xml:space="preserve">
     <value>项目与智能体</value>
   </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>列表设置</value>
+  </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>列表设置</value>
+  </data>
+  <data name="list_settings_tab_admin.Text" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="list_settings_tab_list.Text" xml:space="preserve">
+    <value>清单</value>
+  </data>
+  <data name="list_settings_tab_members.Text" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="list_transfer_confirm" xml:space="preserve">
+    <value>{0} 将成为所有者，而你将退出该列表。此操作无法撤销。</value>
+  </data>
+  <data name="list_transfer_title" xml:space="preserve">
+    <value>转让此列表？</value>
+  </data>
+  <data name="list_transfer_yes" xml:space="preserve">
+    <value>转让并退出</value>
+  </data>
   <data name="lists" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="lists.Text" xml:space="preserve">
     <value>列表</value>
   </data>
   <data name="lists_add_list" xml:space="preserve">
@@ -775,8 +2104,17 @@
   <data name="lists_yearly" xml:space="preserve">
     <value>每年</value>
   </data>
+  <data name="lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>列表</value>
+  </data>
+  <data name="lists_every_keyboard_shortcut_they_work.Text" xml:space="preserve">
+    <value>? 可列出所有键盘快捷键。它们无需修饰键即可使用：n 新建任务，x 完成任务。</value>
+  </data>
   <data name="low" xml:space="preserve">
     <value>低</value>
+  </data>
+  <data name="m.Content" xml:space="preserve">
+    <value>M</value>
   </data>
   <data name="mac_add_subtask" xml:space="preserve">
     <value>添加子任务</value>
@@ -949,6 +2287,12 @@
   <data name="mac_view_board" xml:space="preserve">
     <value>看板视图</value>
   </data>
+  <data name="mark_all_read.Content" xml:space="preserve">
+    <value>全部标为已读</value>
+  </data>
+  <data name="mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>全部标为已读</value>
+  </data>
   <data name="medium" xml:space="preserve">
     <value>中</value>
   </data>
@@ -991,6 +2335,12 @@
   <data name="messages_updated" xml:space="preserve">
     <value>已更新</value>
   </data>
+  <data name="mint_copilot_token.Content" xml:space="preserve">
+    <value>生成云智能体令牌</value>
+  </data>
+  <data name="mirrored_to.Text" xml:space="preserve">
+    <value>镜像到</value>
+  </data>
   <data name="misc_cancel" xml:space="preserve">
     <value>取消</value>
   </data>
@@ -999,6 +2349,9 @@
   </data>
   <data name="misc_save" xml:space="preserve">
     <value>保存</value>
+  </data>
+  <data name="months.Content" xml:space="preserve">
+    <value>月</value>
   </data>
   <data name="navigation_add_list" xml:space="preserve">
     <value>添加清单</value>
@@ -1030,8 +2383,74 @@
   <data name="never" xml:space="preserve">
     <value>从不</value>
   </data>
+  <data name="never_ends.Content" xml:space="preserve">
+    <value>永不结束</value>
+  </data>
+  <data name="new_agent_name_box.PlaceholderText" xml:space="preserve">
+    <value>名称，小写</value>
+  </data>
+  <data name="new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新智能体名称</value>
+  </data>
+  <data name="new_client.Content" xml:space="preserve">
+    <value>新建客户端</value>
+  </data>
+  <data name="new_google_list_box.Header" xml:space="preserve">
+    <value>为以下列表创建 Google 列表</value>
+  </data>
+  <data name="new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>要创建 Google 列表的列表</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>新清单</value>
+  </data>
+  <data name="new_list_box.PlaceholderText" xml:space="preserve">
+    <value>新清单</value>
+  </data>
+  <data name="new_secret.Content" xml:space="preserve">
+    <value>新密钥</value>
+  </data>
+  <data name="new_status_box.PlaceholderText" xml:space="preserve">
+    <value>新状态名称</value>
+  </data>
+  <data name="new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新状态名称</value>
+  </data>
+  <data name="no_public_lists.Text" xml:space="preserve">
+    <value>暂无可浏览的内容。</value>
+  </data>
   <data name="none" xml:space="preserve">
     <value>无</value>
+  </data>
+  <data name="not_mirrored.PlaceholderText" xml:space="preserve">
+    <value>未镜像</value>
+  </data>
+  <data name="not_synced_yet.Text" xml:space="preserve">
+    <value>尚未同步</value>
+  </data>
+  <data name="nothing_new.Text" xml:space="preserve">
+    <value>没有新内容。</value>
+  </data>
+  <data name="notification_assigned" xml:space="preserve">
+    <value>已分配给你</value>
+  </data>
+  <data name="notification_commented" xml:space="preserve">
+    <value>已评论</value>
+  </data>
+  <data name="notification_completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="notification_mentioned" xml:space="preserve">
+    <value>提到了你</value>
+  </data>
+  <data name="notification_replied" xml:space="preserve">
+    <value>回复了你</value>
+  </data>
+  <data name="notification_status_changed" xml:space="preserve">
+    <value>状态已更改</value>
   </data>
   <data name="notifications" xml:space="preserve">
     <value>通知</value>
@@ -1042,8 +2461,86 @@
   <data name="notifications_enable_push" xml:space="preserve">
     <value>启用推送通知</value>
   </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_empty" xml:space="preserve">
+    <value>没有新内容。</value>
+  </data>
+  <data name="notifications_heading.Text" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_mark_all_read" xml:space="preserve">
+    <value>全部标为已读</value>
+  </data>
+  <data name="notifications_title" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开任务</value>
+  </data>
+  <data name="outbox_refused" xml:space="preserve">
+    <value>{0} 项被拒绝</value>
+  </data>
+  <data name="outbox_retry_none" xml:space="preserve">
+    <value>没有需要重试的内容</value>
+  </data>
+  <data name="outbox_retry_sent" xml:space="preserve">
+    <value>{0} 项已重新发送</value>
+  </data>
+  <data name="palette_box.PlaceholderText" xml:space="preserve">
+    <value>前往列表、打开任务、运行命令</value>
+  </data>
+  <data name="palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>命令面板</value>
+  </data>
   <data name="passkey_error_not_supported" xml:space="preserve">
     <value>此设备不支持通行密钥</value>
+  </data>
+  <data name="passkeys_add" xml:space="preserve">
+    <value>添加通行密钥</value>
+  </data>
+  <data name="passkeys_added" xml:space="preserve">
+    <value>已添加 </value>
+  </data>
+  <data name="passkeys_hello_failed" xml:space="preserve">
+    <value>Windows Hello 无法添加通行密钥：{0}</value>
+  </data>
+  <data name="passkeys_hello_options" xml:space="preserve">
+    <value>无法读取此服务器的通行密钥质询：{0}</value>
+  </data>
+  <data name="passkeys_manage_on_the_web" xml:space="preserve">
+    <value>在网页上管理</value>
+  </data>
+  <data name="passkeys_none" xml:space="preserve">
+    <value>还没有注册通行密钥</value>
+  </data>
+  <data name="passkeys_note" xml:space="preserve">
+    <value>通行密钥让你无需密码即可登录。Windows Hello 可在此通过面部、指纹或 PIN 添加通行密钥。</value>
+  </data>
+  <data name="passkeys_rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="passkeys_rename_prompt" xml:space="preserve">
+    <value>为此通行密钥命名</value>
+  </data>
+  <data name="passkeys_revoke" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="passkeys_revoke_confirm" xml:space="preserve">
+    <value>撤销此通行密钥？撤销后你将无法再使用它登录。</value>
+  </data>
+  <data name="passkeys_revoke_yes" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="passkeys_synced" xml:space="preserve">
+    <value>已同步</value>
+  </data>
+  <data name="paste_a_key_then_enter.PlaceholderText" xml:space="preserve">
+    <value>粘贴密钥，然后按 Enter</value>
   </data>
   <data name="picker_afternoon" xml:space="preserve">
     <value>下午</value>
@@ -1081,11 +2578,32 @@
   <data name="picker_tomorrow" xml:space="preserve">
     <value>明天</value>
   </data>
+  <data name="picker_assignee" xml:space="preserve">
+    <value>指派给</value>
+  </data>
+  <data name="picker_options_for" xml:space="preserve">
+    <value>{0} 的选项</value>
+  </data>
+  <data name="picker_priority" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="picker_status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="powered_by.Text" xml:space="preserve">
+    <value>技术支持：</value>
+  </data>
   <data name="preferences" xml:space="preserve">
     <value>偏好设置</value>
   </data>
   <data name="priority" xml:space="preserve">
     <value>优先级</value>
+  </data>
+  <data name="priority.Header" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认优先级</value>
   </data>
   <data name="priority_high" xml:space="preserve">
     <value>高</value>
@@ -1101,6 +2619,36 @@
   </data>
   <data name="priority_urgent" xml:space="preserve">
     <value>紧急</value>
+  </data>
+  <data name="priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="privacy.Text" xml:space="preserve">
+    <value>隐私</value>
+  </data>
+  <data name="privacy_nav_label.Text" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="privacy_title" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="private.Content" xml:space="preserve">
+    <value>私密</value>
   </data>
   <data name="profile_ai_agent" xml:space="preserve">
     <value>AI 代理</value>
@@ -1144,6 +2692,207 @@
   <data name="profile_your_tasks" xml:space="preserve">
     <value>您的任务</value>
   </data>
+  <data name="profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>头像</value>
+  </data>
+  <data name="projectMode_goals_addGoal" xml:space="preserve">
+    <value>添加目标</value>
+  </data>
+  <data name="projectMode_goals_addGuardrail" xml:space="preserve">
+    <value>添加护栏</value>
+  </data>
+  <data name="projectMode_goals_counts" xml:space="preserve">
+    <value>目标:{0} · 护栏:{1}</value>
+  </data>
+  <data name="projectMode_goals_currentPlaceholder" xml:space="preserve">
+    <value>当前</value>
+  </data>
+  <data name="projectMode_goals_currentValue" xml:space="preserve">
+    <value>当前:{0}</value>
+  </data>
+  <data name="projectMode_goals_edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
+    <value>一个目标,例如:最大化长期回报</value>
+  </data>
+  <data name="projectMode_goals_goalsHeading" xml:space="preserve">
+    <value>目标</value>
+  </data>
+  <data name="projectMode_goals_guardrailPlaceholder" xml:space="preserve">
+    <value>一条护栏,例如:不违反任何适用法律</value>
+  </data>
+  <data name="projectMode_goals_guardrailsHeading" xml:space="preserve">
+    <value>护栏</value>
+  </data>
+  <data name="projectMode_goals_intro" xml:space="preserve">
+    <value>这个项目要实现什么,以及不能做什么。在这里工作的人和智能体都会阅读两者,因此指令可以保持简短。</value>
+  </data>
+  <data name="projectMode_goals_kindEnforced" xml:space="preserve">
+    <value>强制</value>
+  </data>
+  <data name="projectMode_goals_kindHint" xml:space="preserve">
+    <value>声明型：由人和智能体判断。强制型：由程序检查。</value>
+  </data>
+  <data name="projectMode_goals_kindLabel" xml:space="preserve">
+    <value>检查方式</value>
+  </data>
+  <data name="projectMode_goals_kindStated" xml:space="preserve">
+    <value>已设定</value>
+  </data>
+  <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
+    <value>指标</value>
+  </data>
+  <data name="projectMode_goals_remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="projectMode_goals_saveFailed" xml:space="preserve">
+    <value>无法保存目标与护栏。请重试。</value>
+  </data>
+  <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
+    <value>目标</value>
+  </data>
+  <data name="projectMode_goals_targetValue" xml:space="preserve">
+    <value>目标值:{0}</value>
+  </data>
+  <data name="projectMode_goals_title" xml:space="preserve">
+    <value>目标与护栏</value>
+  </data>
+  <data name="project_board_emptied.Text" xml:space="preserve">
+    <value>此看板没有行</value>
+  </data>
+  <data name="project_board_emptied_hint.Text" xml:space="preserve">
+    <value>添加列表即可恢复一行。没有任何内容被删除。</value>
+  </data>
+  <data name="project_board_hint.Text" xml:space="preserve">
+    <value>从侧边栏拖入列表以添加一行</value>
+  </data>
+  <data name="project_board_no_rows.Text" xml:space="preserve">
+    <value>此项目还没有列表</value>
+  </data>
+  <data name="project_board_no_rows_hint.Text" xml:space="preserve">
+    <value>此项目中的每个列表都会成为其看板上的一行。</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>项目看板</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>项目看板</value>
+  </data>
+  <data name="projects.Text" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="provider_key_manage.Content" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="provider_key_used_by.Text" xml:space="preserve">
+    <value>使用者：</value>
+  </data>
+  <data name="provider_keys_empty.Text" xml:space="preserve">
+    <value>No provider keys stored.</value>
+  </data>
+  <data name="provider_keys_title.Text" xml:space="preserve">
+    <value>Provider keys</value>
+  </data>
+  <data name="public.Content" xml:space="preserve">
+    <value>公开</value>
+  </data>
+  <data name="public_list_close.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="public_list_opening.Text" xml:space="preserve">
+    <value>正在打开列表…</value>
+  </data>
+  <data name="public_list_report_on_web.Content" xml:space="preserve">
+    <value>在网页上举报</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>公开清单</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>浏览公开列表</value>
+  </data>
+  <data name="public_lists_heading.Text" xml:space="preserve">
+    <value>公开清单</value>
+  </data>
+  <data name="push_toggle.Header" xml:space="preserve">
+    <value>推送提醒</value>
+  </data>
+  <data name="push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>推送提醒</value>
+  </data>
+  <data name="quick_add_box.PlaceholderText" xml:space="preserve">
+    <value>添加任务...</value>
+  </data>
+  <data name="quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>优先级</value>
+  </data>
+  <data name="quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务设置</value>
+  </data>
+  <data name="quickadd_added" xml:space="preserve">
+    <value>已添加 </value>
+  </data>
+  <data name="quiet_end_box.Header" xml:space="preserve">
+    <value>直到</value>
+  </data>
+  <data name="quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>免打扰截止时间</value>
+  </data>
+  <data name="quiet_hours.Text" xml:space="preserve">
+    <value>免打扰时段</value>
+  </data>
+  <data name="quiet_start_box.Header" xml:space="preserve">
+    <value>从</value>
+  </data>
+  <data name="quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>免打扰开始时间</value>
+  </data>
+  <data name="quiet_toggle.Header" xml:space="preserve">
+    <value>夜间不提醒</value>
+  </data>
+  <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>免打扰时段</value>
+  </data>
+  <data name="reconnect_stream.Content" xml:space="preserve">
+    <value>重新连接</value>
+  </data>
+  <data name="reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>立即重试实时连接</value>
+  </data>
+  <data name="redirect_uris_box.Header" xml:space="preserve">
+    <value>重定向 URI，每行一个</value>
+  </data>
+  <data name="redirect_uris_box.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/callback</value>
+  </data>
+  <data name="redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重定向 URI</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>刷新评论</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>刷新评论</value>
+  </data>
+  <data name="refresh_comments_label.Text" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="register.Content" xml:space="preserve">
+    <value>注册</value>
+  </data>
   <data name="reminder_15_minutes_before" xml:space="preserve">
     <value>15 分钟前</value>
   </data>
@@ -1155,6 +2904,9 @@
   </data>
   <data name="reminder_5_minutes_before" xml:space="preserve">
     <value>5 分钟前</value>
+  </data>
+  <data name="reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>提醒</value>
   </data>
   <data name="reminder_at_due_time" xml:space="preserve">
     <value>截止时</value>
@@ -1171,7 +2923,19 @@
   <data name="reminder_week_before" xml:space="preserve">
     <value>1 周前</value>
   </data>
+  <data name="reminder_set" xml:space="preserve">
+    <value>已设置提醒</value>
+  </data>
+  <data name="reminder_toast_complete" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="reminder_toast_snooze" xml:space="preserve">
+    <value>推迟 {0} 分钟</value>
+  </data>
   <data name="reminders" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>提醒</value>
   </data>
   <data name="reminders_complete" xml:space="preserve">
@@ -1195,20 +2959,59 @@
   <data name="reminders_unlink" xml:space="preserve">
     <value>取消链接</value>
   </data>
+  <data name="reminders_2.Text" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="remove.Content" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>移除此行</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>移除此行</value>
+  </data>
+  <data name="remove_list_image.Content" xml:space="preserve">
+    <value>移除图片</value>
+  </data>
+  <data name="remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>移除列表图片</value>
+  </data>
+  <data name="rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重命名通行密钥</value>
+  </data>
+  <data name="repeat.Header" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认重复</value>
+  </data>
   <data name="repeat_ends_after" xml:space="preserve">
     <value>({0}x)</value>
   </data>
   <data name="repeat_ends_on" xml:space="preserve">
     <value>直到 {0}</value>
   </data>
+  <data name="repeat_every_n_days_one" xml:space="preserve">
+    <value>每 {0} 天</value>
+  </data>
   <data name="repeat_every_n_days_other" xml:space="preserve">
     <value>每 {0} 天</value>
+  </data>
+  <data name="repeat_every_n_months_one" xml:space="preserve">
+    <value>每 {0} 个月</value>
   </data>
   <data name="repeat_every_n_months_other" xml:space="preserve">
     <value>每 {0} 个月</value>
   </data>
+  <data name="repeat_every_n_weeks_one" xml:space="preserve">
+    <value>每 {0} 周</value>
+  </data>
   <data name="repeat_every_n_weeks_other" xml:space="preserve">
     <value>每 {0} 周</value>
+  </data>
+  <data name="repeat_every_n_years_one" xml:space="preserve">
+    <value>每 {0} 年</value>
   </data>
   <data name="repeat_every_n_years_other" xml:space="preserve">
     <value>每 {0} 年</value>
@@ -1230,6 +3033,54 @@
   </data>
   <data name="repeat_on_weekdays" xml:space="preserve">
     <value>在{0}</value>
+  </data>
+  <data name="repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重复</value>
+  </data>
+  <data name="repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重复次数</value>
+  </data>
+  <data name="repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>结束于</value>
+  </data>
+  <data name="repeat_from_due_date_2.Header" xml:space="preserve">
+    <value>从截止日期开始计算</value>
+  </data>
+  <data name="repeat_from_due_date_2.OffContent" xml:space="preserve">
+    <value>从完成时开始</value>
+  </data>
+  <data name="repeat_from_due_date_2.OnContent" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
+  <data name="repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>每隔</value>
+  </data>
+  <data name="repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>每月的几号</value>
+  </data>
+  <data name="repeat_month_same_date.Content" xml:space="preserve">
+    <value>每月同一日期</value>
+  </data>
+  <data name="repeat_month_same_weekday.Content" xml:space="preserve">
+    <value>每月同一星期几</value>
+  </data>
+  <data name="repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重复方式</value>
+  </data>
+  <data name="repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>每月的第几周</value>
+  </data>
+  <data name="repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>星期几</value>
+  </data>
+  <data name="repeat_none" xml:space="preserve">
+    <value>不重复</value>
+  </data>
+  <data name="repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="repeating_1st" xml:space="preserve">
     <value>第1</value>
@@ -1333,17 +3184,107 @@
   <data name="repeating_years" xml:space="preserve">
     <value>年</value>
   </data>
+  <data name="reply.Content" xml:space="preserve">
+    <value>回复</value>
+  </data>
+  <data name="reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>回复评论</value>
+  </data>
+  <data name="reply_2.PlaceholderText" xml:space="preserve">
+    <value>回复</value>
+  </data>
+  <data name="reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>回复</value>
+  </data>
+  <data name="report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>报告问题</value>
+  </data>
+  <data name="repository.Header" xml:space="preserve">
+    <value>代码仓库</value>
+  </data>
+  <data name="repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>编码智能体仓库</value>
+  </data>
   <data name="retry" xml:space="preserve">
     <value>重试</value>
+  </data>
+  <data name="retry_refused_writes.Content" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重新发送被拒绝的写入</value>
+  </data>
+  <data name="revoke.Content" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>撤销通行密钥</value>
+  </data>
+  <data name="role_admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="role_member" xml:space="preserve">
+    <value>成员</value>
+  </data>
+  <data name="role_owner" xml:space="preserve">
+    <value>所有者</value>
+  </data>
+  <data name="role_viewer" xml:space="preserve">
+    <value>查看者</value>
+  </data>
+  <data name="rows_empty" xml:space="preserve">
+    <value>是时候整理一下了！添加你的第一个任务开始吧。</value>
+  </data>
+  <data name="s.Content" xml:space="preserve">
+    <value>S</value>
   </data>
   <data name="save" xml:space="preserve">
     <value>保存</value>
   </data>
+  <data name="save.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="save_2.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>保存评论</value>
+  </data>
+  <data name="save_custom_repeat.Content" xml:space="preserve">
+    <value>保存自定义重复</value>
+  </data>
+  <data name="scopes_heading.Text" xml:space="preserve">
+    <value>权限范围</value>
+  </data>
   <data name="search_placeholder" xml:space="preserve">
     <value>搜索任务和用户</value>
   </data>
+  <data name="search_box.PlaceholderText" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
+  <data name="search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>发送</value>
+  </data>
+  <data name="send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="send_2.Content" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>发送回复</value>
+  </data>
+  <data name="send_a_test.Content" xml:space="preserve">
+    <value>发送测试</value>
   </data>
   <data name="settings" xml:space="preserve">
     <value>设置</value>
@@ -1711,6 +3652,93 @@
   <data name="settings_task_display_project" xml:space="preserve">
     <value>项目</value>
   </data>
+  <data name="settings_account" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="settings_account_line" xml:space="preserve">
+    <value>个人资料、邮箱验证和访问设置</value>
+  </data>
+  <data name="settings_agents" xml:space="preserve">
+    <value>AI 代理</value>
+  </data>
+  <data name="settings_agents_connections" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="settings_agents_connections_line" xml:space="preserve">
+    <value>Agents, and what can access {0} or be accessed by it</value>
+  </data>
+  <data name="settings_agents_line" xml:space="preserve">
+    <value>AI 助手和编码智能体，使用你的 API 密钥</value>
+  </data>
+  <data name="settings_appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="settings_appearance_line" xml:space="preserve">
+    <value>主题、颜色和快速添加快捷键</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="settings_connections" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="settings_connections_line" xml:space="preserve">
+    <value>所有可以代表您的账户执行操作的内容</value>
+  </data>
+  <data name="settings_contacts_line" xml:space="preserve">
+    <value>导入联系人以获取协作者建议</value>
+  </data>
+  <data name="settings_data" xml:space="preserve">
+    <value>你的数据</value>
+  </data>
+  <data name="settings_data_line" xml:space="preserve">
+    <value>下载所有任务、列表和账户数据</value>
+  </data>
+  <data name="settings_feedback_line" xml:space="preserve">
+    <value>告诉我们哪里出了问题，或缺少什么</value>
+  </data>
+  <data name="settings_heading.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="settings_help_line" xml:space="preserve">
+    <value>故障排查指南与联系支持</value>
+  </data>
+  <data name="settings_integrations" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="settings_integrations_line" xml:space="preserve">
+    <value>Google 列表、Webhook 和 Copilot</value>
+  </data>
+  <data name="settings_privacy_line" xml:space="preserve">
+    <value>你的数据如何被处理</value>
+  </data>
+  <data name="settings_reminders" xml:space="preserve">
+    <value>提醒</value>
+  </data>
+  <data name="settings_reminders_line" xml:space="preserve">
+    <value>提醒、推送通知和日历同步</value>
+  </data>
+  <data name="settings_section_title.Text" xml:space="preserve">
+    <value>账号</value>
+  </data>
+  <data name="settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>设置分区</value>
+  </data>
+  <data name="settings_subtitle.Text" xml:space="preserve">
+    <value>管理你的账户和偏好设置</value>
+  </data>
+  <data name="settings_tasks_line" xml:space="preserve">
+    <value>默认任务行为和邮件转任务偏好</value>
+  </data>
+  <data name="settings_terms_line" xml:space="preserve">
+    <value>你已同意的条款</value>
+  </data>
+  <data name="settings_title.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
   <data name="share_generating_link" xml:space="preserve">
     <value>正在生成链接...</value>
   </data>
@@ -1722,6 +3750,36 @@
   </data>
   <data name="share_share_task" xml:space="preserve">
     <value>分享任务</value>
+  </data>
+  <data name="shared.Content" xml:space="preserve">
+    <value>共享</value>
+  </data>
+  <data name="shared_with.Text" xml:space="preserve">
+    <value>共享给</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示消息</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示消息</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示侧边栏</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示侧边栏</value>
+  </data>
+  <data name="show_system_comments.Content" xml:space="preserve">
+    <value>显示系统</value>
+  </data>
+  <data name="show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>显示系统评论</value>
+  </data>
+  <data name="sign_in_button.Content" xml:space="preserve">
+    <value>使用浏览器登录</value>
+  </data>
+  <data name="sign_out.Content" xml:space="preserve">
+    <value>退出登录</value>
   </data>
   <data name="smart_offset_1_day" xml:space="preserve">
     <value>1 天</value>
@@ -1753,8 +3811,44 @@
   <data name="smart_time_20_00" xml:space="preserve">
     <value>晚上 8:00</value>
   </data>
+  <data name="smart_default_due_date" xml:space="preserve">
+    <value>默认截止日期</value>
+  </data>
+  <data name="smart_default_due_date_hint" xml:space="preserve">
+    <value>通过邮件创建的任务，截止日期为发送后的这段时间。</value>
+  </data>
+  <data name="smart_default_due_time" xml:space="preserve">
+    <value>默认截止时间</value>
+  </data>
+  <data name="smart_default_due_time_hint" xml:space="preserve">
+    <value>通过邮件创建的任务的截止时刻。</value>
+  </data>
+  <data name="smart_email_to_task" xml:space="preserve">
+    <value>邮件转任务</value>
+  </data>
+  <data name="smart_email_to_task_hint" xml:space="preserve">
+    <value>发送邮件到以下地址即可创建任务</value>
+  </data>
+  <data name="smart_parsing" xml:space="preserve">
+    <value>智能任务创建</value>
+  </data>
+  <data name="smart_parsing_hint" xml:space="preserve">
+    <value>从添加框中输入的内容里读取列表话题标签：“Pushups #health”会将任务归入 Health 列表，并命名为 Pushups。在你的所有设备间同步。</value>
+  </data>
+  <data name="smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>智能任务创建</value>
+  </data>
+  <data name="smart_subtasks" xml:space="preserve">
+    <value>子任务</value>
+  </data>
+  <data name="smart_subtasks_hint" xml:space="preserve">
+    <value>子任务在列表中的显示方式。在你的所有设备间同步。</value>
+  </data>
   <data name="smart_task_creations" xml:space="preserve">
     <value>智能任务创建</value>
+  </data>
+  <data name="smart_title" xml:space="preserve">
+    <value>任务</value>
   </data>
   <data name="sort" xml:space="preserve">
     <value>排序方式</value>
@@ -1786,11 +3880,29 @@
   <data name="status_retry_now" xml:space="preserve">
     <value>重试</value>
   </data>
+  <data name="status_live_updates_off.Text" xml:space="preserve">
+    <value>实时更新已关闭</value>
+  </data>
+  <data name="status_offline.Text" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="statuses.Text" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="subtask_box.PlaceholderText" xml:space="preserve">
+    <value>添加子任务</value>
+  </data>
   <data name="subtasks" xml:space="preserve">
+    <value>子任务</value>
+  </data>
+  <data name="subtasks.Text" xml:space="preserve">
     <value>子任务</value>
   </data>
   <data name="subtasks_promote_drop_target" xml:space="preserve">
     <value>拖放到此处以移出父任务</value>
+  </data>
+  <data name="subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>子任务</value>
   </data>
   <data name="sync_account" xml:space="preserve">
     <value>账户</value>
@@ -1810,6 +3922,15 @@
   <data name="sync_unlink" xml:space="preserve">
     <value>取消关联</value>
   </data>
+  <data name="sync_now.Content" xml:space="preserve">
+    <value>立即同步</value>
+  </data>
+  <data name="t.Content" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务操作</value>
+  </data>
   <data name="task_detail_description_preview" xml:space="preserve">
     <value>预览</value>
   </data>
@@ -1821,6 +3942,12 @@
   </data>
   <data name="task_edit_copy_to_lists" xml:space="preserve">
     <value>复制到我的列表</value>
+  </data>
+  <data name="task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务 ID</value>
+  </data>
+  <data name="tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务</value>
   </data>
   <data name="tasks_addNewTask" xml:space="preserve">
     <value>添加新任务</value>
@@ -1990,6 +4117,33 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>不做</value>
   </data>
+  <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
+    <value>已分配给 {0}</value>
+  </data>
+  <data name="tasks_confirmCompleteUnassigned" xml:space="preserve">
+    <value>未指派给任何人</value>
+  </data>
+  <data name="tasks_markAsDone" xml:space="preserve">
+    <value>标记为已完成</value>
+  </data>
+  <data name="tasks_markAsTodo" xml:space="preserve">
+    <value>标记为待办</value>
+  </data>
+  <data name="tasks_nav_label.Text" xml:space="preserve">
+    <value>任务</value>
+  </data>
+  <data name="tasks_unassigned_mark" xml:space="preserve">
+    <value>未</value>
+  </data>
+  <data name="terms_nav_label.Text" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
+  <data name="terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
+  <data name="terms_title" xml:space="preserve">
+    <value>服务条款</value>
+  </data>
   <data name="theme_auto" xml:space="preserve">
     <value>自动</value>
   </data>
@@ -2001,6 +4155,24 @@
   </data>
   <data name="theme_ocean" xml:space="preserve">
     <value>海洋</value>
+  </data>
+  <data name="theme_box.Header" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="this_list_has_no_board.Text" xml:space="preserve">
+    <value>此列表没有看板</value>
+  </data>
+  <data name="this_list_has_no_conversation_yet.Text" xml:space="preserve">
+    <value>此列表还没有对话。</value>
+  </data>
+  <data name="three_things_worth_knowing.Text" xml:space="preserve">
+    <value>三件值得了解的事</value>
+  </data>
+  <data name="time.Text" xml:space="preserve">
+    <value>时间</value>
   </data>
   <data name="time_at_due_time" xml:space="preserve">
     <value>截止时</value>
@@ -2047,6 +4219,42 @@
   <data name="timer_tap_to_change" xml:space="preserve">
     <value>点击时间以更改时长</value>
   </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>计时器</value>
+  </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>计时器</value>
+  </data>
+  <data name="timer_hours_minutes" xml:space="preserve">
+    <value>{0}小时{1}分钟</value>
+  </data>
+  <data name="timer_logged" xml:space="preserve">
+    <value>已记录 {0}</value>
+  </data>
+  <data name="timer_minutes" xml:space="preserve">
+    <value>{0}分钟</value>
+  </data>
+  <data name="timer_start" xml:space="preserve">
+    <value>开始计时</value>
+  </data>
+  <data name="timer_stop" xml:space="preserve">
+    <value>停止计时</value>
+  </data>
+  <data name="title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>任务标题</value>
+  </data>
+  <data name="titles_oneLine" xml:space="preserve">
+    <value>一行</value>
+  </data>
+  <data name="titles_setting" xml:space="preserve">
+    <value>任务标题</value>
+  </data>
+  <data name="titles_twoLines" xml:space="preserve">
+    <value>两行</value>
+  </data>
+  <data name="titles_wrap" xml:space="preserve">
+    <value>换行</value>
+  </data>
   <data name="tradeoff_good" xml:space="preserve">
     <value>好</value>
   </data>
@@ -2062,6 +4270,18 @@
   <data name="tradeoff_very_poor" xml:space="preserve">
     <value>一票否决</value>
   </data>
+  <data name="transfer_nobody.Text" xml:space="preserve">
+    <value>暂时没有可转让的对象，请先邀请其他人。</value>
+  </data>
+  <data name="transfer_ownership.Content" xml:space="preserve">
+    <value>转让所有权</value>
+  </data>
+  <data name="transfer_ownership_line.Text" xml:space="preserve">
+    <value>将此列表转交给其他成员。你会同时退出该列表。</value>
+  </data>
+  <data name="transfer_unavailable.Text" xml:space="preserve">
+    <value>暂时无法在此处使用，请使用网页版。</value>
+  </data>
   <data name="update_action" xml:space="preserve">
     <value>更新</value>
   </data>
@@ -2070,6 +4290,39 @@
   </data>
   <data name="user_menu_refresh_data" xml:space="preserve">
     <value>刷新数据</value>
+  </data>
+  <data name="user_unknown" xml:space="preserve">
+    <value>未知用户</value>
+  </data>
+  <data name="verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>验证状态</value>
+  </data>
+  <data name="w.Content" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wait_confirm" xml:space="preserve">
+    <value>移至等待</value>
+  </data>
+  <data name="wait_explanation" xml:space="preserve">
+    <value>{0} 表示等待某个日期或另一项任务。等待某人采取行动不属于等待，请将其发送到对方的收件箱。</value>
+  </data>
+  <data name="wait_keep_assigned" xml:space="preserve">
+    <value>保持已分配</value>
+  </data>
+  <data name="wait_on_label" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="wait_on_placeholder" xml:space="preserve">
+    <value>查找任务</value>
+  </data>
+  <data name="wait_title" xml:space="preserve">
+    <value>在等待什么？</value>
+  </data>
+  <data name="wait_until_label" xml:space="preserve">
+    <value>等待到…</value>
+  </data>
+  <data name="wait_until_placeholder" xml:space="preserve">
+    <value>选择日期…</value>
   </data>
   <data name="waiting_prompt_confirm" xml:space="preserve">
     <value>移至等待</value>
@@ -2110,7 +4363,130 @@
   <data name="waiting_prompt_until" xml:space="preserve">
     <value>等待到…</value>
   </data>
+  <data name="waiting_for_your_browser.Text" xml:space="preserve">
+    <value>正在等待你的浏览器…</value>
+  </data>
+  <data name="waiting_on_add.Content" xml:space="preserve">
+    <value>添加等待的任务</value>
+  </data>
+  <data name="waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加等待的任务</value>
+  </data>
+  <data name="waiting_on_empty.Text" xml:space="preserve">
+    <value>没有在等待任何任务</value>
+  </data>
+  <data name="waiting_on_hidden.Text" xml:space="preserve">
+    <value>你无法查看的任务</value>
+  </data>
+  <data name="waiting_on_no_results.Text" xml:space="preserve">
+    <value>没有匹配的任务</value>
+  </data>
+  <data name="waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>取消等待此任务</value>
+  </data>
+  <data name="waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="waiting_on_search.PlaceholderText" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
+  <data name="waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索任务…</value>
+  </data>
+  <data name="webhook_credentials_line.Text" xml:space="preserve">
+    <value>除签名密钥外，你的 Webhook 服务器还会使用一对客户端凭据进行回调。请在此生成一对；它只会显示一次。</value>
+  </data>
+  <data name="webhook_manage_line.Text" xml:space="preserve">
+    <value>This agent receives work at a webhook server you host.</value>
+  </data>
+  <data name="webhook_url_box.PlaceholderText" xml:space="preserve">
+    <value>https://your-server.com/webhook</value>
+  </data>
+  <data name="webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Webhook URL</value>
+  </data>
+  <data name="week_fifth.Content" xml:space="preserve">
+    <value>第五个</value>
+  </data>
+  <data name="week_first.Content" xml:space="preserve">
+    <value>第一个</value>
+  </data>
+  <data name="week_fourth.Content" xml:space="preserve">
+    <value>第四个</value>
+  </data>
+  <data name="week_last.Content" xml:space="preserve">
+    <value>最后一个</value>
+  </data>
+  <data name="week_second.Content" xml:space="preserve">
+    <value>第二个</value>
+  </data>
+  <data name="week_third.Content" xml:space="preserve">
+    <value>第三个</value>
+  </data>
+  <data name="weekday_friday.Content" xml:space="preserve">
+    <value>星期五</value>
+  </data>
+  <data name="weekday_monday.Content" xml:space="preserve">
+    <value>星期一</value>
+  </data>
+  <data name="weekday_saturday.Content" xml:space="preserve">
+    <value>星期六</value>
+  </data>
+  <data name="weekday_sunday.Content" xml:space="preserve">
+    <value>星期日</value>
+  </data>
+  <data name="weekday_thursday.Content" xml:space="preserve">
+    <value>星期四</value>
+  </data>
+  <data name="weekday_tuesday.Content" xml:space="preserve">
+    <value>星期二</value>
+  </data>
+  <data name="weekday_wednesday.Content" xml:space="preserve">
+    <value>星期三</value>
+  </data>
+  <data name="weeks.Content" xml:space="preserve">
+    <value>周</value>
+  </data>
   <data name="welcome_sign_in" xml:space="preserve">
     <value>登录</value>
+  </data>
+  <data name="what_it_is_for.PlaceholderText" xml:space="preserve">
+    <value>用途</value>
+  </data>
+  <data name="what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新客户端名称</value>
+  </data>
+  <data name="when.Header" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认时间</value>
+  </data>
+  <data name="when_2.Text" xml:space="preserve">
+    <value>时间</value>
+  </data>
+  <data name="when_time.Header" xml:space="preserve">
+    <value>具体时间</value>
+  </data>
+  <data name="when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>默认时刻</value>
+  </data>
+  <data name="won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>不做</value>
+  </data>
+  <data name="years.Content" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>你的数据</value>
+  </data>
+  <data name="your_data_2.Text" xml:space="preserve">
+    <value>你的数据</value>
+  </data>
+  <data name="your_own_agents.Text" xml:space="preserve">
+    <value>你自己的智能体</value>
+  </data>
+  <data name="your_tasks_on_this_machine_and.Text" xml:space="preserve">
+    <value>你的任务，在这台设备上，也在其他任何地方。</value>
   </data>
 </root>

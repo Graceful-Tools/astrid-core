@@ -16,8 +16,92 @@
   <data name="account" xml:space="preserve">
     <value>Account</value>
   </data>
+  <data name="account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="account_2.Text" xml:space="preserve">
+    <value>Account</value>
+  </data>
   <data name="account_access" xml:space="preserve">
     <value>Account &amp; Access</value>
+  </data>
+  <data name="account_account_id" xml:space="preserve">
+    <value>Account ID</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Account and settings</value>
+  </data>
+  <data name="account_change_email" xml:space="preserve">
+    <value>Change email</value>
+  </data>
+  <data name="account_change_photo" xml:space="preserve">
+    <value>Change photo</value>
+  </data>
+  <data name="account_created" xml:space="preserve">
+    <value>Account created</value>
+  </data>
+  <data name="account_delete_button" xml:space="preserve">
+    <value>Permanently delete account</value>
+  </data>
+  <data name="account_delete_title" xml:space="preserve">
+    <value>Delete account</value>
+  </data>
+  <data name="account_delete_warning" xml:space="preserve">
+    <value>This permanently removes your tasks, lists, comments, files, integrations and settings, and your access to shared lists. It cannot be undone. Consider exporting your data first, under Your data.</value>
+  </data>
+  <data name="account_display_name" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="account_email_change_sent" xml:space="preserve">
+    <value>Check the new address for the confirmation link. The address above changes once you follow it.</value>
+  </data>
+  <data name="account_information" xml:space="preserve">
+    <value>Account information</value>
+  </data>
+  <data name="account_last_updated" xml:space="preserve">
+    <value>Last updated</value>
+  </data>
+  <data name="account_new_email" xml:space="preserve">
+    <value>New email address</value>
+  </data>
+  <data name="account_not_verified" xml:space="preserve">
+    <value>Not verified</value>
+  </data>
+  <data name="account_passkeys" xml:space="preserve">
+    <value>Passkeys</value>
+  </data>
+  <data name="account_photo_hint" xml:space="preserve">
+    <value>PNG, JPEG, GIF or WebP, up to 10 MB</value>
+  </data>
+  <data name="account_profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="account_resend" xml:space="preserve">
+    <value>Resend verification email</value>
+  </data>
+  <data name="account_save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="account_type_to_confirm" xml:space="preserve">
+    <value>Type DELETE MY ACCOUNT to confirm</value>
+  </data>
+  <data name="account_verification" xml:space="preserve">
+    <value>Email verification</value>
+  </data>
+  <data name="account_verification_sent" xml:space="preserve">
+    <value>Verification email sent. Check your inbox and click the link.</value>
+  </data>
+  <data name="account_verified" xml:space="preserve">
+    <value>Verified</value>
+  </data>
+  <data name="account_verified_via_provider" xml:space="preserve">
+    <value>Verified through your sign-in provider</value>
+  </data>
+  <data name="account_waiting_for" xml:space="preserve">
+    <value>Waiting for verification: </value>
   </data>
   <data name="actions_add" xml:space="preserve">
     <value>Add</value>
@@ -97,8 +181,68 @@
   <data name="actions_update" xml:space="preserve">
     <value>Update</value>
   </data>
+  <data name="acts_as.Text" xml:space="preserve">
+    <value>Acts as </value>
+  </data>
   <data name="add" xml:space="preserve">
     <value>Add</value>
+  </data>
+  <data name="add.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add status</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add a task</value>
+  </data>
+  <data name="add_board_row.Content" xml:space="preserve">
+    <value>Add list</value>
+  </data>
+  <data name="add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add list</value>
+  </data>
+  <data name="add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>No priority</value>
+  </data>
+  <data name="add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Card settings</value>
+  </data>
+  <data name="add_card_to_column.PlaceholderText" xml:space="preserve">
+    <value>Add task</value>
+  </data>
+  <data name="add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add task</value>
+  </data>
+  <data name="add_connection.Content" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Added</value>
+  </data>
+  <data name="agent.Header" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>List agent</value>
+  </data>
+  <data name="agent_modes.Text" xml:space="preserve">
+    <value>Agents</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Connected</value>
@@ -106,11 +250,98 @@
   <data name="agents_status_not_connected" xml:space="preserve">
     <value>Not connected</value>
   </data>
+  <data name="agents_connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="agents_connections_agents_line" xml:space="preserve">
+    <value>Each agent has its own address and one connection. Without the connection it cannot be given tasks.</value>
+  </data>
+  <data name="agents_connections_agents_title" xml:space="preserve">
+    <value>Agents</value>
+  </data>
+  <data name="agents_connections_app_can_access_line" xml:space="preserve">
+    <value>Services {0} uses for you: GitHub, model provider keys, and servers it calls.</value>
+  </data>
+  <data name="agents_connections_app_can_access_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_connections_can_access_app_line" xml:space="preserve">
+    <value>Tools that act as you. Revoke any of them here.</value>
+  </data>
+  <data name="agents_connections_can_access_app_title" xml:space="preserve">
+    <value>Can access {0}</value>
+  </data>
+  <data name="agents_how_api" xml:space="preserve">
+    <value>{0} runs it</value>
+  </data>
+  <data name="agents_how_off" xml:space="preserve">
+    <value>Not in use</value>
+  </data>
+  <data name="agents_how_polling" xml:space="preserve">
+    <value>You run it</value>
+  </data>
+  <data name="agents_how_webhook" xml:space="preserve">
+    <value>Your server runs it</value>
+  </data>
+  <data name="agents_key_set" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="agents_last_seen" xml:space="preserve">
+    <value>Last seen {0}</value>
+  </data>
+  <data name="agents_manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="agents_never_seen" xml:space="preserve">
+    <value>Never seen</value>
+  </data>
+  <data name="agents_no_key" xml:space="preserve">
+    <value>No key</value>
+  </data>
+  <data name="agents_secret_title" xml:space="preserve">
+    <value>Copy this now — it is not shown again</value>
+  </data>
+  <data name="ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="ai_agents_2.Text" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="all_filters.Header" xml:space="preserve">
+    <value>All filters</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>Appearance</value>
   </data>
+  <data name="appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="appearance_2.Text" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="appearance_apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="appearance_hotkey" xml:space="preserve">
+    <value>Quick-add shortcut</value>
+  </data>
+  <data name="appearance_hotkey_hint" xml:space="preserve">
+    <value>Brings {0} forward from anywhere, ready for a new task. Ctrl, Alt or Win, plus one letter or digit.</value>
+  </data>
+  <data name="apply_hotkey.Content" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Apply shortcut</value>
+  </data>
   <data name="assignee" xml:space="preserve">
     <value>Assignee</value>
+  </data>
+  <data name="assignee.Header" xml:space="preserve">
+    <value>Assignee</value>
+  </data>
+  <data name="assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default assignee</value>
   </data>
   <data name="assignee_clear" xml:space="preserve">
     <value>Unassign</value>
@@ -121,7 +352,19 @@
   <data name="assignee_you" xml:space="preserve">
     <value>You</value>
   </data>
+  <data name="assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Assignee</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add</value>
+  </data>
   <data name="attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="attachments.Text" xml:space="preserve">
     <value>Attachments</value>
   </data>
   <data name="attachments_saving" xml:space="preserve">
@@ -147,6 +390,24 @@
   </data>
   <data name="auth_sign_in_short" xml:space="preserve">
     <value>Sign In</value>
+  </data>
+  <data name="auth_method_apple" xml:space="preserve">
+    <value>Apple</value>
+  </data>
+  <data name="auth_method_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="auth_method_google" xml:space="preserve">
+    <value>Google</value>
+  </data>
+  <data name="auth_method_magic_link" xml:space="preserve">
+    <value>magic links</value>
+  </data>
+  <data name="auth_method_passkey" xml:space="preserve">
+    <value>passkeys</value>
+  </data>
+  <data name="auth_method_sso" xml:space="preserve">
+    <value>your organisation's single sign-on</value>
   </data>
   <data name="board_empty_custom" xml:space="preserve">
     <value>Nothing here yet! Drag a task in to move it along.</value>
@@ -181,8 +442,125 @@
   <data name="board_status_waiting" xml:space="preserve">
     <value>Waiting</value>
   </data>
+  <data name="board_card_attention_agent_stalled" xml:space="preserve">
+    <value>Agent stopped without finishing · {0}</value>
+  </data>
+  <data name="board_card_attention_agent_wake_capped" xml:space="preserve">
+    <value>Agents kept waking each other · {0}</value>
+  </data>
+  <data name="board_card_attention_label" xml:space="preserve">
+    <value>Needs you</value>
+  </data>
+  <data name="board_card_completed_on" xml:space="preserve">
+    <value>Completed {0}</value>
+  </data>
+  <data name="board_card_completed_pill" xml:space="preserve">
+    <value>✓ on {0}</value>
+  </data>
+  <data name="board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Board state</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Board view</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Board view</value>
+  </data>
+  <data name="brand_agent_model_auto" xml:space="preserve">
+    <value>Let {0} choose</value>
+  </data>
+  <data name="brand_agent_model_heading" xml:space="preserve">
+    <value>The model behind @{0}</value>
+  </data>
+  <data name="brand_agent_model_hint" xml:space="preserve">
+    <value>Choose the model that powers {0} for My Tasks and your private lists.</value>
+  </data>
+  <data name="brand_agent_model_none" xml:space="preserve">
+    <value>Add an API key or register a custom agent below to power {0}.</value>
+  </data>
+  <data name="brand_board_turn_one_on" xml:space="preserve">
+    <value>Turn one on for this list in {0}, and its columns show up here.</value>
+  </data>
+  <data name="brand_connections_web_session" xml:space="preserve">
+    <value>The server wants a signed-in browser for this. Open Settings, then Connections, at {0}.</value>
+  </data>
+  <data name="brand_sign_in_methods" xml:space="preserve">
+    <value>{0} all work there. You stay signed in here afterwards.</value>
+  </data>
+  <data name="brand_tour_hotkey" xml:space="preserve">
+    <value>Ctrl+Shift+A brings {0} forward from anywhere, ready for a new task.</value>
+  </data>
+  <data name="calendar_all" xml:space="preserve">
+    <value>All tasks</value>
+  </data>
+  <data name="calendar_all_desc" xml:space="preserve">
+    <value>All tasks will appear in your calendar, including those without due dates.</value>
+  </data>
+  <data name="calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Calendar feed address</value>
+  </data>
+  <data name="calendar_feed_hint.Text" xml:space="preserve">
+    <value>Paste this address into your calendar app to subscribe. It updates as your tasks change.</value>
+  </data>
+  <data name="calendar_heading.Text" xml:space="preserve">
+    <value>Calendar</value>
+  </data>
+  <data name="calendar_none" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="calendar_none_desc" xml:space="preserve">
+    <value>No tasks will be synced to your calendar.</value>
+  </data>
+  <data name="calendar_sync_toggle.Header" xml:space="preserve">
+    <value>Sync with your calendar</value>
+  </data>
+  <data name="calendar_sync_toggle.OffContent" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="calendar_sync_toggle.OnContent" xml:space="preserve">
+    <value>On</value>
+  </data>
+  <data name="calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Calendar sync</value>
+  </data>
+  <data name="calendar_sync_type_box.Header" xml:space="preserve">
+    <value>What to include</value>
+  </data>
+  <data name="calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>What to include in the calendar</value>
+  </data>
+  <data name="calendar_with_due_times" xml:space="preserve">
+    <value>Only tasks with due dates or times</value>
+  </data>
+  <data name="calendar_with_due_times_desc" xml:space="preserve">
+    <value>Only tasks with due dates or times will appear in your calendar.</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>Cancel</value>
+  </data>
+  <data name="cancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="cancel_2.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel edit</value>
+  </data>
+  <data name="cancel_3.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cancel reply</value>
+  </data>
+  <data name="cancel_edit.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New email address</value>
+  </data>
+  <data name="chat.Text" xml:space="preserve">
+    <value>Chat</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Hide messages</value>
@@ -196,6 +574,72 @@
   <data name="chat_toggle_tasks" xml:space="preserve">
     <value>Tasks</value>
   </data>
+  <data name="chat_box.PlaceholderText" xml:space="preserve">
+    <value>Say something</value>
+  </data>
+  <data name="chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="chat_sending" xml:space="preserve">
+    <value>{0} · sending</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="choose_list_image.Content" xml:space="preserve">
+    <value>Choose an image…</value>
+  </data>
+  <data name="choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Choose list image</value>
+  </data>
+  <data name="clear_due.Content" xml:space="preserve">
+    <value>No due date</value>
+  </data>
+  <data name="clear_due_time.Content" xml:space="preserve">
+    <value>All day</value>
+  </data>
+  <data name="client_description_box.PlaceholderText" xml:space="preserve">
+    <value>a line about it, optional</value>
+  </data>
+  <data name="client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Client description</value>
+  </data>
+  <data name="client_id.Header" xml:space="preserve">
+    <value>Client id</value>
+  </data>
+  <data name="client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Client id</value>
+  </data>
+  <data name="client_secret.Header" xml:space="preserve">
+    <value>Client secret</value>
+  </data>
+  <data name="client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Client secret</value>
+  </data>
+  <data name="cloud_agent_token.Header" xml:space="preserve">
+    <value>Cloud-agent token</value>
+  </data>
+  <data name="cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Cloud-agent token</value>
+  </data>
+  <data name="coding_agent.Text" xml:space="preserve">
+    <value>Coding agent</value>
+  </data>
+  <data name="colour.Text" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="comment_ask_decision.Text" xml:space="preserve">
+    <value>Ask for a decision</value>
+  </data>
+  <data name="comment_attach_file.Text" xml:space="preserve">
+    <value>Attach a file</value>
+  </data>
+  <data name="comment_box.PlaceholderText" xml:space="preserve">
+    <value>Add a comment...</value>
+  </data>
   <data name="comments" xml:space="preserve">
     <value>Comments</value>
   </data>
@@ -205,14 +649,272 @@
   <data name="comments_count" xml:space="preserve">
     <value>Comments ({0})</value>
   </data>
+  <data name="comments_delete_confirm" xml:space="preserve">
+    <value>Delete this comment?</value>
+  </data>
+  <data name="comments_delete_yes" xml:space="preserve">
+    <value>Delete it</value>
+  </data>
+  <data name="comments_heading" xml:space="preserve">
+    <value>Comments ({0})</value>
+  </data>
+  <data name="comments_heading_none" xml:space="preserve">
+    <value>Comments (0)</value>
+  </data>
+  <data name="common_cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="common_complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
   <data name="complete" xml:space="preserve">
     <value>Complete</value>
+  </data>
+  <data name="complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Complete this task</value>
+  </data>
+  <data name="connect.Content" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="connect_copilot.Content" xml:space="preserve">
+    <value>Connect Copilot</value>
+  </data>
+  <data name="connect_github_under_mirrored_to_below.Text" xml:space="preserve">
+    <value>Connect GitHub under Mirrored to, below, to choose a repository.</value>
+  </data>
+  <data name="connections_acts_as_you" xml:space="preserve">
+    <value>You</value>
+  </data>
+  <data name="connections_category_app" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="connections_category_token" xml:space="preserve">
+    <value>Access tokens</value>
+  </data>
+  <data name="connections_category_unknown" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="connections_category_webhook" xml:space="preserve">
+    <value>Webhook server</value>
+  </data>
+  <data name="connections_empty.Text" xml:space="preserve">
+    <value>Nothing is connected to your account yet.</value>
+  </data>
+  <data name="connections_grant_authorization_code" xml:space="preserve">
+    <value>Authorization code</value>
+  </data>
+  <data name="connections_grant_authorization_code_hint" xml:space="preserve">
+    <value>A person consents in a browser and is sent back to a redirect URI.</value>
+  </data>
+  <data name="connections_grant_client_credentials" xml:space="preserve">
+    <value>Client credentials</value>
+  </data>
+  <data name="connections_grant_client_credentials_hint" xml:space="preserve">
+    <value>A machine's own pair. No browser, no person.</value>
+  </data>
+  <data name="connections_grant_refresh_token" xml:space="preserve">
+    <value>Refresh token</value>
+  </data>
+  <data name="connections_grant_refresh_token_hint" xml:space="preserve">
+    <value>Keeps an authorization alive. Travels with the authorization code.</value>
+  </data>
+  <data name="connections_kind_accessToken" xml:space="preserve">
+    <value>Access tokens</value>
+  </data>
+  <data name="connections_kind_authorizedApp" xml:space="preserve">
+    <value>Approved apps</value>
+  </data>
+  <data name="connections_kind_customAgent" xml:space="preserve">
+    <value>Custom agents</value>
+  </data>
+  <data name="connections_kind_oauthClient" xml:space="preserve">
+    <value>OAuth clients</value>
+  </data>
+  <data name="connections_kind_unknown" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="connections_kind_webhook" xml:space="preserve">
+    <value>Webhook server</value>
+  </data>
+  <data name="connections_never" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="connections_owner_agent" xml:space="preserve">
+    <value>Agent</value>
+  </data>
+  <data name="connections_owner_thirdParty" xml:space="preserve">
+    <value>Third-party</value>
+  </data>
+  <data name="connections_owner_you" xml:space="preserve">
+    <value>Yours</value>
+  </data>
+  <data name="connections_problem_grantRequired" xml:space="preserve">
+    <value>Choose at least one grant type.</value>
+  </data>
+  <data name="connections_problem_nameMissing" xml:space="preserve">
+    <value>Give the client a name.</value>
+  </data>
+  <data name="connections_problem_redirectInvalid" xml:space="preserve">
+    <value>{0} is not an absolute http or https address.</value>
+  </data>
+  <data name="connections_problem_redirectRequired" xml:space="preserve">
+    <value>The authorization-code grant needs a redirect URI.</value>
+  </data>
+  <data name="connections_remove_agent_confirm" xml:space="preserve">
+    <value>Remove {0}? The agent and its credentials are deleted.</value>
+  </data>
+  <data name="connections_remove_agent_title" xml:space="preserve">
+    <value>Remove this agent?</value>
+  </data>
+  <data name="connections_remove_yes" xml:space="preserve">
+    <value>Remove it</value>
+  </data>
+  <data name="connections_review_idle" xml:space="preserve">
+    <value>Not used in {0} days</value>
+  </data>
+  <data name="connections_review_neverUsed" xml:space="preserve">
+    <value>Never used, created {0} days ago</value>
+  </data>
+  <data name="connections_review_summary_many" xml:space="preserve">
+    <value>{0} connections look unused - revoke the ones you no longer need.</value>
+  </data>
+  <data name="connections_review_summary_one" xml:space="preserve">
+    <value>1 connection looks unused - revoke it if you no longer need it.</value>
+  </data>
+  <data name="connections_revoke_confirm" xml:space="preserve">
+    <value>Revoke {0}? Anything using it stops working immediately.</value>
+  </data>
+  <data name="connections_revoke_title" xml:space="preserve">
+    <value>Revoke this connection?</value>
+  </data>
+  <data name="connections_revoke_yes" xml:space="preserve">
+    <value>Revoke it</value>
+  </data>
+  <data name="connections_status_active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="connections_status_disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="connections_status_expired" xml:space="preserve">
+    <value>Expired</value>
+  </data>
+  <data name="connections_status_unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="connections_web_session.Title" xml:space="preserve">
+    <value>Do this on the web</value>
   </data>
   <data name="contacts" xml:space="preserve">
     <value>Contacts</value>
   </data>
+  <data name="contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
   <data name="contacts_synced_contacts" xml:space="preserve">
     <value>Synced Contacts</value>
+  </data>
+  <data name="contacts_clear" xml:space="preserve">
+    <value>Clear all contacts</value>
+  </data>
+  <data name="contacts_clear_confirm" xml:space="preserve">
+    <value>Remove every imported contact? This cannot be undone.</value>
+  </data>
+  <data name="contacts_clear_yes" xml:space="preserve">
+    <value>Clear contacts</value>
+  </data>
+  <data name="contacts_count_suffix" xml:space="preserve">
+    <value> contacts</value>
+  </data>
+  <data name="contacts_description" xml:space="preserve">
+    <value>People imported to suggest as collaborators when you share a list. Windows has no address book to import from; import on the web or from your phone, and they appear here.</value>
+  </data>
+  <data name="contacts_empty" xml:space="preserve">
+    <value>No contacts imported yet.</value>
+  </data>
+  <data name="contacts_nav_label.Text" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="contacts_title" xml:space="preserve">
+    <value>Contacts</value>
+  </data>
+  <data name="copilot_cloud_token_line.Text" xml:space="preserve">
+    <value>Copilot's cloud agent needs a token to act as your account. Mint one here; it is shown once.</value>
+  </data>
+  <data name="copy.Content" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="copy_button" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="copy_calendar_feed.Content" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Copy calendar feed</value>
+  </data>
+  <data name="copy_done" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="copy_include_comments" xml:space="preserve">
+    <value>Include comments</value>
+  </data>
+  <data name="copy_same_list" xml:space="preserve">
+    <value>The same lists</value>
+  </data>
+  <data name="copy_task_id.Text" xml:space="preserve">
+    <value>Copy task id</value>
+  </data>
+  <data name="copy_the_pair.Content" xml:space="preserve">
+    <value>Copy the pair</value>
+  </data>
+  <data name="copy_the_secret_now_it_is.Text" xml:space="preserve">
+    <value>Copy the secret now — it is not shown again.</value>
+  </data>
+  <data name="copy_the_token.Content" xml:space="preserve">
+    <value>Copy the token</value>
+  </data>
+  <data name="copy_the_token_now_it_is.Text" xml:space="preserve">
+    <value>Copy the token now - it is not shown again.</value>
+  </data>
+  <data name="copy_this_now.Title" xml:space="preserve">
+    <value>Copy this now</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Copy this task</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copy to my tasks</value>
+  </data>
+  <data name="copy_title" xml:space="preserve">
+    <value>Copy to a list</value>
+  </data>
+  <data name="copy_to_a_list.Text" xml:space="preserve">
+    <value>Copy to a list...</value>
+  </data>
+  <data name="create_credentials.Content" xml:space="preserve">
+    <value>Create credentials</value>
+  </data>
+  <data name="create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Create list</value>
+  </data>
+  <data name="create_quot.Text" xml:space="preserve">
+    <value>Create "</value>
+  </data>
+  <data name="created.Text" xml:space="preserve">
+    <value>Created </value>
+  </data>
+  <data name="ctrl_k_finds_a_list_a.Text" xml:space="preserve">
+    <value>Ctrl+K finds a list, a task or a command.</value>
+  </data>
+  <data name="custom.Text" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="daily_digest.Text" xml:space="preserve">
+    <value>Daily digest</value>
+  </data>
+  <data name="days.Content" xml:space="preserve">
+    <value>days</value>
   </data>
   <data name="debug_reminder_debug_mode" xml:space="preserve">
     <value>Reminder Debug Mode</value>
@@ -226,14 +928,263 @@
   <data name="decision_recommended" xml:space="preserve">
     <value>Recommended</value>
   </data>
+  <data name="decision_composer_add_criterion" xml:space="preserve">
+    <value>Add criterion</value>
+  </data>
+  <data name="decision_composer_add_option" xml:space="preserve">
+    <value>Add option</value>
+  </data>
+  <data name="decision_composer_as_comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="decision_composer_comment_hint" xml:space="preserve">
+    <value>Posted as a comment. Clicking an option answers it in the thread.</value>
+  </data>
+  <data name="decision_composer_criteria" xml:space="preserve">
+    <value>Trade-offs (optional)</value>
+  </data>
+  <data name="decision_composer_criteria_hint" xml:space="preserve">
+    <value>Rate each option from red to green on each criterion. There is no score: you decide.</value>
+  </data>
+  <data name="decision_composer_criterion_detail_placeholder" xml:space="preserve">
+    <value>What it means (optional)</value>
+  </data>
+  <data name="decision_composer_criterion_placeholder" xml:space="preserve">
+    <value>Criterion, e.g. Cost</value>
+  </data>
+  <data name="decision_composer_description_hint" xml:space="preserve">
+    <value>Added to the end of the description.</value>
+  </data>
+  <data name="decision_composer_in_description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="decision_composer_needs_two_options" xml:space="preserve">
+    <value>Write at least two options.</value>
+  </data>
+  <data name="decision_composer_option_placeholder" xml:space="preserve">
+    <value>Option</value>
+  </data>
+  <data name="decision_composer_options" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="decision_composer_post" xml:space="preserve">
+    <value>Post</value>
+  </data>
+  <data name="decision_composer_post_to" xml:space="preserve">
+    <value>Post to</value>
+  </data>
+  <data name="decision_composer_preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
+  <data name="decision_composer_question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="decision_composer_question_placeholder" xml:space="preserve">
+    <value>What needs deciding?</value>
+  </data>
+  <data name="decision_composer_reason_needs_colour" xml:space="preserve">
+    <value>Pick a colour for every reason you write.</value>
+  </data>
+  <data name="decision_composer_reason_placeholder" xml:space="preserve">
+    <value>Note (optional), e.g. 2 days of work</value>
+  </data>
+  <data name="decision_composer_recommend_hint" xml:space="preserve">
+    <value>Click the star to recommend one.</value>
+  </data>
+  <data name="decision_composer_remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="decision_composer_title" xml:space="preserve">
+    <value>Ask for a decision</value>
+  </data>
+  <data name="default_offset_box.Header" xml:space="preserve">
+    <value>Remind me by default</value>
+  </data>
+  <data name="default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default reminder</value>
+  </data>
   <data name="defaults_all_day" xml:space="preserve">
     <value>All day</value>
+  </data>
+  <data name="defaults_account_agent" xml:space="preserve">
+    <value>Account default</value>
+  </data>
+  <data name="defaults_for_new_tasks.Text" xml:space="preserve">
+    <value>Defaults for new tasks</value>
+  </data>
+  <data name="defaults_no_repository" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="defaults_task_creator" xml:space="preserve">
+    <value>Task creator</value>
   </data>
   <data name="delete" xml:space="preserve">
     <value>Delete</value>
   </data>
+  <data name="delete.Text" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="delete_2.Content" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Delete comment</value>
+  </data>
+  <data name="delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Delete confirmation</value>
+  </data>
+  <data name="delete_it.Content" xml:space="preserve">
+    <value>Delete it</value>
+  </data>
+  <data name="delete_list.Content" xml:space="preserve">
+    <value>Delete list</value>
+  </data>
+  <data name="delete_this_list_and_its_tasks.Text" xml:space="preserve">
+    <value>Delete this list and its tasks, for everybody it is shared with?</value>
+  </data>
+  <data name="detail_chrome_title.Text" xml:space="preserve">
+    <value>Task Details</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="detail_copy_link" xml:space="preserve">
+    <value>Copy link</value>
+  </data>
+  <data name="detail_copy_task_id" xml:space="preserve">
+    <value>Copy task id</value>
+  </data>
+  <data name="detail_description_box.PlaceholderText" xml:space="preserve">
+    <value>Add a description...</value>
+  </data>
+  <data name="detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Exit full screen</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Exit full screen</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="detail_reopen" xml:space="preserve">
+    <value>Reopen</value>
+  </data>
+  <data name="detail_share" xml:space="preserve">
+    <value>Share</value>
+  </data>
+  <data name="detail_share_copied" xml:space="preserve">
+    <value>Share link copied</value>
+  </data>
+  <data name="detail_status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="detail_waiting_on_error" xml:space="preserve">
+    <value>Could not wait on that task</value>
+  </data>
+  <data name="detail_wont_do" xml:space="preserve">
+    <value>Won't do</value>
+  </data>
+  <data name="detail_wont_do_chip" xml:space="preserve">
+    <value>Won't do</value>
+  </data>
+  <data name="developer_heading.Text" xml:space="preserve">
+    <value>Developer</value>
+  </data>
+  <data name="developer_line.Text" xml:space="preserve">
+    <value>An OAuth client made by hand, for a machine that is not this one - CI, a script, a runner. An assistant that speaks OAuth registers itself when it connects.</value>
+  </data>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="dialog_close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="digest_time_box.Header" xml:space="preserve">
+    <value>At</value>
+  </data>
+  <data name="digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Digest time</value>
+  </data>
+  <data name="digest_toggle.Header" xml:space="preserve">
+    <value>Send a daily digest</value>
+  </data>
+  <data name="digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Daily digest</value>
+  </data>
+  <data name="disconnect_copilot.Content" xml:space="preserve">
+    <value>Disconnect Copilot</value>
+  </data>
+  <data name="display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Display name</value>
+  </data>
   <data name="done" xml:space="preserve">
     <value>Done</value>
+  </data>
+  <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Due date</value>
+  </data>
+  <data name="due_day_picker.PlaceholderText" xml:space="preserve">
+    <value>Pick a date</value>
+  </data>
+  <data name="due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Pick a date</value>
+  </data>
+  <data name="due_none" xml:space="preserve">
+    <value>No due date</value>
+  </data>
+  <data name="due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default due date</value>
+  </data>
+  <data name="due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default due time</value>
+  </data>
+  <data name="due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Pick a time</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>Today</value>
+  </data>
+  <data name="due_tomorrow" xml:space="preserve">
+    <value>Tomorrow</value>
+  </data>
+  <data name="due_yesterday" xml:space="preserve">
+    <value>Yesterday</value>
+  </data>
+  <data name="edit.Content" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Edit comment</value>
+  </data>
+  <data name="edit_client.Content" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Edit comment</value>
+  </data>
+  <data name="email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Email-to-Task</value>
+  </data>
+  <data name="email_toggle.Header" xml:space="preserve">
+    <value>Email reminders</value>
+  </data>
+  <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Email reminders</value>
   </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Let's fill up "{0}"! Add your first task to get started.</value>
@@ -252,6 +1203,42 @@
   </data>
   <data name="empty_state_today" xml:space="preserve">
     <value>Nothing scheduled for today! Enjoy the free time, or add something new.</value>
+  </data>
+  <data name="ends_after.Content" xml:space="preserve">
+    <value>ends after</value>
+  </data>
+  <data name="ends_on.Content" xml:space="preserve">
+    <value>ends on</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show the project's lists</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show the project's lists</value>
+  </data>
+  <data name="expires.Text" xml:space="preserve">
+    <value>Expires </value>
+  </data>
+  <data name="export_as_csv.Content" xml:space="preserve">
+    <value>Export as CSV</value>
+  </data>
+  <data name="export_as_json.Content" xml:space="preserve">
+    <value>Export as JSON</value>
+  </data>
+  <data name="external_link_arrow.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="f.Content" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="favourites.Text" xml:space="preserve">
+    <value>Favourites</value>
+  </data>
+  <data name="feedback_nav_label.Text" xml:space="preserve">
+    <value>Report an Issue</value>
+  </data>
+  <data name="feedback_title" xml:space="preserve">
+    <value>Report an Issue</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>Any</value>
@@ -331,6 +1318,15 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Does not repeat</value>
   </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>Filtered</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>All</value>
   </data>
@@ -376,6 +1372,102 @@
   <data name="filters_who" xml:space="preserve">
     <value>Who</value>
   </data>
+  <data name="flows_add_connect" xml:space="preserve">
+    <value>Connect {0}</value>
+  </data>
+  <data name="flows_add_description_inbound" xml:space="preserve">
+    <value>Pick the tool you want to connect to {0}.</value>
+  </data>
+  <data name="flows_add_description_outbound" xml:space="preserve">
+    <value>Pick the service you want {0} to use.</value>
+  </data>
+  <data name="flows_add_empty" xml:space="preserve">
+    <value>Nothing matches. Try "Something else".</value>
+  </data>
+  <data name="flows_add_search_placeholder" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="flows_add_title_inbound" xml:space="preserve">
+    <value>Add a tool that can access {0}</value>
+  </data>
+  <data name="flows_add_title_outbound" xml:space="preserve">
+    <value>Add a service {0} can access</value>
+  </data>
+  <data name="flows_astrid_runs" xml:space="preserve">
+    <value>{0} runs it</value>
+  </data>
+  <data name="flows_back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="flows_connect_agent_astrid_description" xml:space="preserve">
+    <value>{0} does the work with a key you give it.</value>
+  </data>
+  <data name="flows_connect_agent_description" xml:space="preserve">
+    <value>{0} works as {1}. Who runs it?</value>
+  </data>
+  <data name="flows_connect_agent_key_in_use" xml:space="preserve">
+    <value>A key for {0} is already under "{1} can access". {1} will use it.</value>
+  </data>
+  <data name="flows_connect_agent_key_needed" xml:space="preserve">
+    <value>{1} needs a key for {0}. Paste one to connect it.</value>
+  </data>
+  <data name="flows_connect_agent_no_steps" xml:space="preserve">
+    <value>No setup steps are available for {0} here.</value>
+  </data>
+  <data name="flows_connect_agent_self_description" xml:space="preserve">
+    <value>Your own {0} tool does the work and reaches into {1}.</value>
+  </data>
+  <data name="flows_connect_agent_title" xml:space="preserve">
+    <value>Connect {0}</value>
+  </data>
+  <data name="flows_copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="flows_create_key" xml:space="preserve">
+    <value>Create an access key</value>
+  </data>
+  <data name="flows_done" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="flows_key_saved" xml:space="preserve">
+    <value>Saved.</value>
+  </data>
+  <data name="flows_paste_key" xml:space="preserve">
+    <value>Paste a key, then Enter</value>
+  </data>
+  <data name="flows_secret_once" xml:space="preserve">
+    <value>Copy the secret now - it is not shown again.</value>
+  </data>
+  <data name="flows_self_runs" xml:space="preserve">
+    <value>I run it</value>
+  </data>
+  <data name="flows_snippet" xml:space="preserve">
+    <value>Paste this</value>
+  </data>
+  <data name="flows_something_else_description" xml:space="preserve">
+    <value>A script, a server, a custom agent or your own app.</value>
+  </data>
+  <data name="flows_something_else_title" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="flows_test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="flows_works_as_agent" xml:space="preserve">
+    <value>Works as {0}</value>
+  </data>
+  <data name="flows_works_as_agent_description" xml:space="preserve">
+    <value>Its actions show as this agent, and the connection is filed on the agent.</value>
+  </data>
+  <data name="flows_works_as_me" xml:space="preserve">
+    <value>Works as me</value>
+  </data>
+  <data name="flows_works_as_me_description" xml:space="preserve">
+    <value>It can do what you can do, and its actions show as yours.</value>
+  </data>
+  <data name="flows_works_as_title" xml:space="preserve">
+    <value>Does {0} work as you or as an agent?</value>
+  </data>
   <data name="format_ordinal_few" xml:space="preserve">
     <value>{0}rd</value>
   </data>
@@ -388,17 +1480,143 @@
   <data name="format_ordinal_two" xml:space="preserve">
     <value>{0}nd</value>
   </data>
+  <data name="google_sync_mode_box.Header" xml:space="preserve">
+    <value>Google lists</value>
+  </data>
+  <data name="google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google list linking</value>
+  </data>
+  <data name="got_it.Content" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="grant_types_heading.Text" xml:space="preserve">
+    <value>Grant types</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Help and support</value>
+  </data>
+  <data name="help_nav_label.Text" xml:space="preserve">
+    <value>Help &amp; Support</value>
+  </data>
+  <data name="help_title" xml:space="preserve">
+    <value>Help &amp; Support</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hide messages</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hide messages</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Hide sidebar</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Hide sidebar</value>
+  </data>
   <data name="high" xml:space="preserve">
     <value>High</value>
   </data>
+  <data name="hotkey_box.Header" xml:space="preserve">
+    <value>Quick-add shortcut</value>
+  </data>
+  <data name="hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quick-add shortcut</value>
+  </data>
   <data name="image_picker_uploading" xml:space="preserve">
     <value>Uploading...</value>
+  </data>
+  <data name="insights_activity.Text" xml:space="preserve">
+    <value>Activity</value>
+  </data>
+  <data name="insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>AI agent</value>
+  </data>
+  <data name="insights_completed.Text" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="insights_contributors.Text" xml:space="preserve">
+    <value>Top contributors</value>
+  </data>
+  <data name="insights_failed.Text" xml:space="preserve">
+    <value>Couldn't load insights</value>
+  </data>
+  <data name="insights_lane_history_note.Text" xml:space="preserve">
+    <value>Column moves are recorded from now on, so this fills in as cards move.</value>
+  </data>
+  <data name="insights_loading.Text" xml:space="preserve">
+    <value>Loading insights…</value>
+  </data>
+  <data name="insights_new.Text" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="insights_no_activity.Text" xml:space="preserve">
+    <value>No activity in this period</value>
+  </data>
+  <data name="insights_not_enough_history.Text" xml:space="preserve">
+    <value>Not enough history yet</value>
+  </data>
+  <data name="insights_time_in_lane.Text" xml:space="preserve">
+    <value>Median time in each column</value>
+  </data>
+  <data name="insights_time_to_complete.Text" xml:space="preserve">
+    <value>Median time to complete</value>
+  </data>
+  <data name="integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="integrations_2.Text" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="integrations_connected_as" xml:space="preserve">
+    <value>Connected as </value>
+  </data>
+  <data name="integrations_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="integrations_github_not_connected" xml:space="preserve">
+    <value>No GitHub account connected.</value>
+  </data>
+  <data name="integrations_google" xml:space="preserve">
+    <value>Google Tasks</value>
+  </data>
+  <data name="integrations_google_not_connected" xml:space="preserve">
+    <value>No Google account connected.</value>
+  </data>
+  <data name="integrations_new_list" xml:space="preserve">
+    <value>New List</value>
+  </data>
+  <data name="integrations_no_links" xml:space="preserve">
+    <value>No lists linked yet.</value>
+  </data>
+  <data name="invite.Content" xml:space="preserve">
+    <value>Invite</value>
+  </data>
+  <data name="invite_box.PlaceholderText" xml:space="preserve">
+    <value>Invite by email</value>
+  </data>
+  <data name="invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Invite by email</value>
   </data>
   <data name="language" xml:space="preserve">
     <value>Language</value>
   </data>
   <data name="language_settings" xml:space="preserve">
     <value>Language</value>
+  </data>
+  <data name="last_used.Text" xml:space="preserve">
+    <value>Last used </value>
+  </data>
+  <data name="leave_list.Content" xml:space="preserve">
+    <value>Leave list</value>
   </data>
   <data name="list_danger_zone" xml:space="preserve">
     <value>Danger Zone</value>
@@ -417,6 +1635,63 @@
   </data>
   <data name="list_task_creator" xml:space="preserve">
     <value>Task Creator</value>
+  </data>
+  <data name="listInsights_activityCounts" xml:space="preserve">
+    <value>{0} created · {1} edits · {2} comments</value>
+  </data>
+  <data name="listInsights_completedTotal" xml:space="preserve">
+    <value>{0} completed</value>
+  </data>
+  <data name="listInsights_createdTotal" xml:space="preserve">
+    <value>{0} new</value>
+  </data>
+  <data name="listInsights_days30" xml:space="preserve">
+    <value>30 days</value>
+  </data>
+  <data name="listInsights_days7" xml:space="preserve">
+    <value>7 days</value>
+  </data>
+  <data name="listInsights_days90" xml:space="preserve">
+    <value>90 days</value>
+  </data>
+  <data name="listInsights_duration_days" xml:space="preserve">
+    <value>{0} d</value>
+  </data>
+  <data name="listInsights_duration_hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="listInsights_duration_minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="listInsights_profileCounts" xml:space="preserve">
+    <value>{0} completed · {1} inspired · {2} supported</value>
+  </data>
+  <data name="listInsights_sampleSize" xml:space="preserve">
+    <value>from {0}</value>
+  </data>
+  <data name="list_conjunction" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="list_favorite_switch.Header" xml:space="preserve">
+    <value>Favourite</value>
+  </data>
+  <data name="list_favorite_switch.OffContent" xml:space="preserve">
+    <value>Not a favourite</value>
+  </data>
+  <data name="list_favorite_switch.OnContent" xml:space="preserve">
+    <value>In Favourites</value>
+  </data>
+  <data name="list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Favourite</value>
+  </data>
+  <data name="list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>List image</value>
+  </data>
+  <data name="list_image_caption.Text" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="list_insights.Header" xml:space="preserve">
+    <value>Insights</value>
   </data>
   <data name="list_insights_activity" xml:space="preserve">
     <value>Activity</value>
@@ -486,6 +1761,24 @@
   </data>
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>Median time to complete</value>
+  </data>
+  <data name="list_name_box.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>List name</value>
+  </data>
+  <data name="list_search_box.PlaceholderText" xml:space="preserve">
+    <value>Search lists...</value>
+  </data>
+  <data name="list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search lists</value>
+  </data>
+  <data name="list_separator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="list_settings.Text" xml:space="preserve">
+    <value>List settings</value>
   </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Show as a board</value>
@@ -580,7 +1873,34 @@
   <data name="list_settings_tab_project_agents" xml:space="preserve">
     <value>Project &amp; Agents</value>
   </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>List settings</value>
+  </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>List settings</value>
+  </data>
+  <data name="list_settings_tab_admin.Text" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="list_settings_tab_list.Text" xml:space="preserve">
+    <value>List</value>
+  </data>
+  <data name="list_settings_tab_members.Text" xml:space="preserve">
+    <value>Members</value>
+  </data>
+  <data name="list_transfer_confirm" xml:space="preserve">
+    <value>{0} becomes the owner and you leave the list. There is no undo.</value>
+  </data>
+  <data name="list_transfer_title" xml:space="preserve">
+    <value>Transfer this list?</value>
+  </data>
+  <data name="list_transfer_yes" xml:space="preserve">
+    <value>Transfer and leave</value>
+  </data>
   <data name="lists" xml:space="preserve">
+    <value>Lists</value>
+  </data>
+  <data name="lists.Text" xml:space="preserve">
     <value>Lists</value>
   </data>
   <data name="lists_add_list" xml:space="preserve">
@@ -784,8 +2104,17 @@
   <data name="lists_yearly" xml:space="preserve">
     <value>Yearly</value>
   </data>
+  <data name="lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Lists</value>
+  </data>
+  <data name="lists_every_keyboard_shortcut_they_work.Text" xml:space="preserve">
+    <value>? lists every keyboard shortcut. They work without a modifier: n for a new task, x to finish one.</value>
+  </data>
   <data name="low" xml:space="preserve">
     <value>Low</value>
+  </data>
+  <data name="m.Content" xml:space="preserve">
+    <value>M</value>
   </data>
   <data name="mac_add_subtask" xml:space="preserve">
     <value>Add subtask</value>
@@ -958,6 +2287,12 @@
   <data name="mac_view_board" xml:space="preserve">
     <value>Board View</value>
   </data>
+  <data name="mark_all_read.Content" xml:space="preserve">
+    <value>Mark all read</value>
+  </data>
+  <data name="mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mark all read</value>
+  </data>
   <data name="medium" xml:space="preserve">
     <value>Medium</value>
   </data>
@@ -1000,6 +2335,12 @@
   <data name="messages_updated" xml:space="preserve">
     <value>Updated</value>
   </data>
+  <data name="mint_copilot_token.Content" xml:space="preserve">
+    <value>Mint cloud-agent token</value>
+  </data>
+  <data name="mirrored_to.Text" xml:space="preserve">
+    <value>Mirrored to</value>
+  </data>
   <data name="misc_cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -1008,6 +2349,9 @@
   </data>
   <data name="misc_save" xml:space="preserve">
     <value>Save</value>
+  </data>
+  <data name="months.Content" xml:space="preserve">
+    <value>months</value>
   </data>
   <data name="navigation_add_list" xml:space="preserve">
     <value>Add List</value>
@@ -1039,8 +2383,74 @@
   <data name="never" xml:space="preserve">
     <value>Never</value>
   </data>
+  <data name="never_ends.Content" xml:space="preserve">
+    <value>never ends</value>
+  </data>
+  <data name="new_agent_name_box.PlaceholderText" xml:space="preserve">
+    <value>a name, lowercase</value>
+  </data>
+  <data name="new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New agent name</value>
+  </data>
+  <data name="new_client.Content" xml:space="preserve">
+    <value>New client</value>
+  </data>
+  <data name="new_google_list_box.Header" xml:space="preserve">
+    <value>Make a Google list for</value>
+  </data>
+  <data name="new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>List to make a Google list for</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>New list</value>
+  </data>
+  <data name="new_list_box.PlaceholderText" xml:space="preserve">
+    <value>New list</value>
+  </data>
+  <data name="new_secret.Content" xml:space="preserve">
+    <value>New secret</value>
+  </data>
+  <data name="new_status_box.PlaceholderText" xml:space="preserve">
+    <value>New status name</value>
+  </data>
+  <data name="new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New status name</value>
+  </data>
+  <data name="no_public_lists.Text" xml:space="preserve">
+    <value>Nothing to browse yet.</value>
+  </data>
   <data name="none" xml:space="preserve">
     <value>None</value>
+  </data>
+  <data name="not_mirrored.PlaceholderText" xml:space="preserve">
+    <value>Not mirrored</value>
+  </data>
+  <data name="not_synced_yet.Text" xml:space="preserve">
+    <value>Not synced yet</value>
+  </data>
+  <data name="nothing_new.Text" xml:space="preserve">
+    <value>Nothing new.</value>
+  </data>
+  <data name="notification_assigned" xml:space="preserve">
+    <value>Assigned to you</value>
+  </data>
+  <data name="notification_commented" xml:space="preserve">
+    <value>Commented</value>
+  </data>
+  <data name="notification_completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="notification_mentioned" xml:space="preserve">
+    <value>Mentioned you</value>
+  </data>
+  <data name="notification_replied" xml:space="preserve">
+    <value>Replied to you</value>
+  </data>
+  <data name="notification_status_changed" xml:space="preserve">
+    <value>Status changed</value>
   </data>
   <data name="notifications" xml:space="preserve">
     <value>Notifications</value>
@@ -1051,8 +2461,86 @@
   <data name="notifications_enable_push" xml:space="preserve">
     <value>Enable Push Notifications</value>
   </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notifications_empty" xml:space="preserve">
+    <value>Nothing new.</value>
+  </data>
+  <data name="notifications_heading.Text" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="notifications_mark_all_read" xml:space="preserve">
+    <value>Mark all read</value>
+  </data>
+  <data name="notifications_title" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open task</value>
+  </data>
+  <data name="outbox_refused" xml:space="preserve">
+    <value>{0} refused</value>
+  </data>
+  <data name="outbox_retry_none" xml:space="preserve">
+    <value>Nothing to retry</value>
+  </data>
+  <data name="outbox_retry_sent" xml:space="preserve">
+    <value>{0} sent again</value>
+  </data>
+  <data name="palette_box.PlaceholderText" xml:space="preserve">
+    <value>Go to a list, open a task, run a command</value>
+  </data>
+  <data name="palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Command palette</value>
+  </data>
   <data name="passkey_error_not_supported" xml:space="preserve">
     <value>Passkeys are not supported on this device</value>
+  </data>
+  <data name="passkeys_add" xml:space="preserve">
+    <value>Add a passkey</value>
+  </data>
+  <data name="passkeys_added" xml:space="preserve">
+    <value>Added </value>
+  </data>
+  <data name="passkeys_hello_failed" xml:space="preserve">
+    <value>Windows Hello could not add a passkey: {0}</value>
+  </data>
+  <data name="passkeys_hello_options" xml:space="preserve">
+    <value>This server's passkey challenge could not be read: {0}</value>
+  </data>
+  <data name="passkeys_manage_on_the_web" xml:space="preserve">
+    <value>Manage on the web</value>
+  </data>
+  <data name="passkeys_none" xml:space="preserve">
+    <value>No passkeys registered yet.</value>
+  </data>
+  <data name="passkeys_note" xml:space="preserve">
+    <value>Passkeys sign you in without a password. Windows Hello can add one here, with your face, fingerprint or PIN.</value>
+  </data>
+  <data name="passkeys_rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="passkeys_rename_prompt" xml:space="preserve">
+    <value>Name this passkey</value>
+  </data>
+  <data name="passkeys_revoke" xml:space="preserve">
+    <value>Revoke</value>
+  </data>
+  <data name="passkeys_revoke_confirm" xml:space="preserve">
+    <value>Revoke this passkey? You will no longer be able to sign in with it.</value>
+  </data>
+  <data name="passkeys_revoke_yes" xml:space="preserve">
+    <value>Revoke it</value>
+  </data>
+  <data name="passkeys_synced" xml:space="preserve">
+    <value>Synced</value>
+  </data>
+  <data name="paste_a_key_then_enter.PlaceholderText" xml:space="preserve">
+    <value>Paste a key, then Enter</value>
   </data>
   <data name="picker_afternoon" xml:space="preserve">
     <value>Afternoon</value>
@@ -1090,11 +2578,32 @@
   <data name="picker_tomorrow" xml:space="preserve">
     <value>Tomorrow</value>
   </data>
+  <data name="picker_assignee" xml:space="preserve">
+    <value>Assigned to</value>
+  </data>
+  <data name="picker_options_for" xml:space="preserve">
+    <value>Options for {0}</value>
+  </data>
+  <data name="picker_priority" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="picker_status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="powered_by.Text" xml:space="preserve">
+    <value>Powered by </value>
+  </data>
   <data name="preferences" xml:space="preserve">
     <value>Preferences</value>
   </data>
   <data name="priority" xml:space="preserve">
     <value>Priority</value>
+  </data>
+  <data name="priority.Header" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default priority</value>
   </data>
   <data name="priority_high" xml:space="preserve">
     <value>High</value>
@@ -1110,6 +2619,36 @@
   </data>
   <data name="priority_urgent" xml:space="preserve">
     <value>Urgent</value>
+  </data>
+  <data name="priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>No priority</value>
+  </data>
+  <data name="privacy.Text" xml:space="preserve">
+    <value>Privacy</value>
+  </data>
+  <data name="privacy_nav_label.Text" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="privacy_title" xml:space="preserve">
+    <value>Privacy Policy</value>
+  </data>
+  <data name="private.Content" xml:space="preserve">
+    <value>Private</value>
   </data>
   <data name="profile_ai_agent" xml:space="preserve">
     <value>AI Agent</value>
@@ -1153,6 +2692,207 @@
   <data name="profile_your_tasks" xml:space="preserve">
     <value>Your Tasks</value>
   </data>
+  <data name="profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Profile photo</value>
+  </data>
+  <data name="projectMode_goals_addGoal" xml:space="preserve">
+    <value>Add goal</value>
+  </data>
+  <data name="projectMode_goals_addGuardrail" xml:space="preserve">
+    <value>Add guardrail</value>
+  </data>
+  <data name="projectMode_goals_counts" xml:space="preserve">
+    <value>Goals: {0} · Guardrails: {1}</value>
+  </data>
+  <data name="projectMode_goals_currentPlaceholder" xml:space="preserve">
+    <value>Current</value>
+  </data>
+  <data name="projectMode_goals_currentValue" xml:space="preserve">
+    <value>Now: {0}</value>
+  </data>
+  <data name="projectMode_goals_edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
+    <value>A goal, e.g. Maximise long-term returns</value>
+  </data>
+  <data name="projectMode_goals_goalsHeading" xml:space="preserve">
+    <value>Goals</value>
+  </data>
+  <data name="projectMode_goals_guardrailPlaceholder" xml:space="preserve">
+    <value>A guardrail, e.g. Break no applicable laws</value>
+  </data>
+  <data name="projectMode_goals_guardrailsHeading" xml:space="preserve">
+    <value>Guardrails</value>
+  </data>
+  <data name="projectMode_goals_intro" xml:space="preserve">
+    <value>What this project is for, and what it must not do. Everyone working here, people and agents, reads both, so instructions can stay short.</value>
+  </data>
+  <data name="projectMode_goals_kindEnforced" xml:space="preserve">
+    <value>Enforced</value>
+  </data>
+  <data name="projectMode_goals_kindHint" xml:space="preserve">
+    <value>Stated: people and agents judge it. Enforced: a program checks it.</value>
+  </data>
+  <data name="projectMode_goals_kindLabel" xml:space="preserve">
+    <value>How it is checked</value>
+  </data>
+  <data name="projectMode_goals_kindStated" xml:space="preserve">
+    <value>Stated</value>
+  </data>
+  <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
+    <value>Measure</value>
+  </data>
+  <data name="projectMode_goals_remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="projectMode_goals_saveFailed" xml:space="preserve">
+    <value>Could not save the goals and guardrails. Try again.</value>
+  </data>
+  <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="projectMode_goals_targetValue" xml:space="preserve">
+    <value>Target: {0}</value>
+  </data>
+  <data name="projectMode_goals_title" xml:space="preserve">
+    <value>Goals &amp; guardrails</value>
+  </data>
+  <data name="project_board_emptied.Text" xml:space="preserve">
+    <value>This board has no rows</value>
+  </data>
+  <data name="project_board_emptied_hint.Text" xml:space="preserve">
+    <value>Add a list to put a row back. Nothing was deleted.</value>
+  </data>
+  <data name="project_board_hint.Text" xml:space="preserve">
+    <value>Drag a list from the sidebar to add a row</value>
+  </data>
+  <data name="project_board_no_rows.Text" xml:space="preserve">
+    <value>This project has no lists yet</value>
+  </data>
+  <data name="project_board_no_rows_hint.Text" xml:space="preserve">
+    <value>A list in this project becomes a row on its board.</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Project board</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Project board</value>
+  </data>
+  <data name="projects.Text" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="provider_key_manage.Content" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="provider_key_used_by.Text" xml:space="preserve">
+    <value>Used by </value>
+  </data>
+  <data name="provider_keys_empty.Text" xml:space="preserve">
+    <value>No provider keys stored.</value>
+  </data>
+  <data name="provider_keys_title.Text" xml:space="preserve">
+    <value>Provider keys</value>
+  </data>
+  <data name="public.Content" xml:space="preserve">
+    <value>Public</value>
+  </data>
+  <data name="public_list_close.Content" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="public_list_opening.Text" xml:space="preserve">
+    <value>Opening the list…</value>
+  </data>
+  <data name="public_list_report_on_web.Content" xml:space="preserve">
+    <value>Report it on the web</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Public lists</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Browse public lists</value>
+  </data>
+  <data name="public_lists_heading.Text" xml:space="preserve">
+    <value>Public lists</value>
+  </data>
+  <data name="push_toggle.Header" xml:space="preserve">
+    <value>Push reminders</value>
+  </data>
+  <data name="push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Push reminders</value>
+  </data>
+  <data name="quick_add_box.PlaceholderText" xml:space="preserve">
+    <value>Add a task</value>
+  </data>
+  <data name="quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Priority</value>
+  </data>
+  <data name="quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>High</value>
+  </data>
+  <data name="quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Low</value>
+  </data>
+  <data name="quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>No priority</value>
+  </data>
+  <data name="quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Task settings</value>
+  </data>
+  <data name="quickadd_added" xml:space="preserve">
+    <value>Added </value>
+  </data>
+  <data name="quiet_end_box.Header" xml:space="preserve">
+    <value>Until</value>
+  </data>
+  <data name="quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quiet until</value>
+  </data>
+  <data name="quiet_hours.Text" xml:space="preserve">
+    <value>Quiet hours</value>
+  </data>
+  <data name="quiet_start_box.Header" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quiet from</value>
+  </data>
+  <data name="quiet_toggle.Header" xml:space="preserve">
+    <value>No reminders overnight</value>
+  </data>
+  <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Quiet hours</value>
+  </data>
+  <data name="reconnect_stream.Content" xml:space="preserve">
+    <value>Reconnect</value>
+  </data>
+  <data name="reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Try the live stream again now</value>
+  </data>
+  <data name="redirect_uris_box.Header" xml:space="preserve">
+    <value>Redirect URIs, one per line</value>
+  </data>
+  <data name="redirect_uris_box.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/callback</value>
+  </data>
+  <data name="redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Redirect URIs</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh comments</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Refresh comments</value>
+  </data>
+  <data name="refresh_comments_label.Text" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="register.Content" xml:space="preserve">
+    <value>Register</value>
+  </data>
   <data name="reminder_15_minutes_before" xml:space="preserve">
     <value>15 minutes before</value>
   </data>
@@ -1164,6 +2904,9 @@
   </data>
   <data name="reminder_5_minutes_before" xml:space="preserve">
     <value>5 minutes before</value>
+  </data>
+  <data name="reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reminder</value>
   </data>
   <data name="reminder_at_due_time" xml:space="preserve">
     <value>At the time it is due</value>
@@ -1180,7 +2923,19 @@
   <data name="reminder_week_before" xml:space="preserve">
     <value>A week before</value>
   </data>
+  <data name="reminder_set" xml:space="preserve">
+    <value>Reminder set</value>
+  </data>
+  <data name="reminder_toast_complete" xml:space="preserve">
+    <value>Complete</value>
+  </data>
+  <data name="reminder_toast_snooze" xml:space="preserve">
+    <value>Snooze {0} min</value>
+  </data>
   <data name="reminders" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Reminders</value>
   </data>
   <data name="reminders_complete" xml:space="preserve">
@@ -1203,6 +2958,33 @@
   </data>
   <data name="reminders_unlink" xml:space="preserve">
     <value>Unlink</value>
+  </data>
+  <data name="reminders_2.Text" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="remove.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove this row</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove this row</value>
+  </data>
+  <data name="remove_list_image.Content" xml:space="preserve">
+    <value>Remove image</value>
+  </data>
+  <data name="remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Remove list image</value>
+  </data>
+  <data name="rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Rename passkey</value>
+  </data>
+  <data name="repeat.Header" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default repeat</value>
   </data>
   <data name="repeat_ends_after" xml:space="preserve">
     <value>({0}x)</value>
@@ -1251,6 +3033,54 @@
   </data>
   <data name="repeat_on_weekdays" xml:space="preserve">
     <value>on {0}</value>
+  </data>
+  <data name="repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Repeat</value>
+  </data>
+  <data name="repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ends</value>
+  </data>
+  <data name="repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Occurrences</value>
+  </data>
+  <data name="repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Ends on</value>
+  </data>
+  <data name="repeat_from_due_date_2.Header" xml:space="preserve">
+    <value>Count from the due date</value>
+  </data>
+  <data name="repeat_from_due_date_2.OffContent" xml:space="preserve">
+    <value>When finished</value>
+  </data>
+  <data name="repeat_from_due_date_2.OnContent" xml:space="preserve">
+    <value>Due date</value>
+  </data>
+  <data name="repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Every</value>
+  </data>
+  <data name="repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Day of the month</value>
+  </data>
+  <data name="repeat_month_same_date.Content" xml:space="preserve">
+    <value>the same date each month</value>
+  </data>
+  <data name="repeat_month_same_weekday.Content" xml:space="preserve">
+    <value>the same weekday each month</value>
+  </data>
+  <data name="repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Repeats on</value>
+  </data>
+  <data name="repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Week of the month</value>
+  </data>
+  <data name="repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Weekday</value>
+  </data>
+  <data name="repeat_none" xml:space="preserve">
+    <value>Does not repeat</value>
+  </data>
+  <data name="repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="repeating_1st" xml:space="preserve">
     <value>1st</value>
@@ -1354,17 +3184,107 @@
   <data name="repeating_years" xml:space="preserve">
     <value>Years</value>
   </data>
+  <data name="reply.Content" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reply to comment</value>
+  </data>
+  <data name="reply_2.PlaceholderText" xml:space="preserve">
+    <value>Reply...</value>
+  </data>
+  <data name="reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reply</value>
+  </data>
+  <data name="report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Report an issue</value>
+  </data>
+  <data name="repository.Header" xml:space="preserve">
+    <value>Repository</value>
+  </data>
+  <data name="repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Coding agent repository</value>
+  </data>
   <data name="retry" xml:space="preserve">
     <value>Retry</value>
+  </data>
+  <data name="retry_refused_writes.Content" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Send the refused writes again</value>
+  </data>
+  <data name="revoke.Content" xml:space="preserve">
+    <value>Revoke</value>
+  </data>
+  <data name="revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Revoke passkey</value>
+  </data>
+  <data name="role_admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="role_member" xml:space="preserve">
+    <value>Member</value>
+  </data>
+  <data name="role_owner" xml:space="preserve">
+    <value>Owner</value>
+  </data>
+  <data name="role_viewer" xml:space="preserve">
+    <value>Viewer</value>
+  </data>
+  <data name="rows_empty" xml:space="preserve">
+    <value>Time to get organized! Add your first task to get started.</value>
+  </data>
+  <data name="s.Content" xml:space="preserve">
+    <value>S</value>
   </data>
   <data name="save" xml:space="preserve">
     <value>Save</value>
   </data>
+  <data name="save.Content" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="save_2.Content" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save comment</value>
+  </data>
+  <data name="save_custom_repeat.Content" xml:space="preserve">
+    <value>Save custom repeat</value>
+  </data>
+  <data name="scopes_heading.Text" xml:space="preserve">
+    <value>Scopes</value>
+  </data>
   <data name="search_placeholder" xml:space="preserve">
     <value>Search for tasks and users</value>
   </data>
+  <data name="search_box.PlaceholderText" xml:space="preserve">
+    <value>Search tasks</value>
+  </data>
+  <data name="search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search tasks</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search tasks</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Search tasks</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Send</value>
+  </data>
+  <data name="send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="send_2.Content" xml:space="preserve">
+    <value>Send</value>
+  </data>
+  <data name="send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Send reply</value>
+  </data>
+  <data name="send_a_test.Content" xml:space="preserve">
+    <value>Send a test</value>
   </data>
   <data name="settings" xml:space="preserve">
     <value>Settings</value>
@@ -1732,6 +3652,93 @@
   <data name="settings_task_display_project" xml:space="preserve">
     <value>Project</value>
   </data>
+  <data name="settings_account" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="settings_account_line" xml:space="preserve">
+    <value>Profile, email verification, and access settings</value>
+  </data>
+  <data name="settings_agents" xml:space="preserve">
+    <value>AI agents</value>
+  </data>
+  <data name="settings_agents_connections" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="settings_agents_connections_line" xml:space="preserve">
+    <value>Agents, and what can access {0} or be accessed by it</value>
+  </data>
+  <data name="settings_agents_line" xml:space="preserve">
+    <value>AI assistants and coding agents, with your API keys</value>
+  </data>
+  <data name="settings_appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="settings_appearance_line" xml:space="preserve">
+    <value>Theme, colours, and the quick-add shortcut</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="settings_connections" xml:space="preserve">
+    <value>Connections</value>
+  </data>
+  <data name="settings_connections_line" xml:space="preserve">
+    <value>Everything that can act as your account</value>
+  </data>
+  <data name="settings_contacts_line" xml:space="preserve">
+    <value>Import contacts for collaborator suggestions</value>
+  </data>
+  <data name="settings_data" xml:space="preserve">
+    <value>Your data</value>
+  </data>
+  <data name="settings_data_line" xml:space="preserve">
+    <value>Download all your tasks, lists, and account data</value>
+  </data>
+  <data name="settings_feedback_line" xml:space="preserve">
+    <value>Tell us what went wrong, or what is missing</value>
+  </data>
+  <data name="settings_heading.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="settings_help_line" xml:space="preserve">
+    <value>Troubleshooting guides and contact support</value>
+  </data>
+  <data name="settings_integrations" xml:space="preserve">
+    <value>Integrations</value>
+  </data>
+  <data name="settings_integrations_line" xml:space="preserve">
+    <value>Google lists, the webhook, and Copilot</value>
+  </data>
+  <data name="settings_privacy_line" xml:space="preserve">
+    <value>How your data is handled</value>
+  </data>
+  <data name="settings_reminders" xml:space="preserve">
+    <value>Reminders</value>
+  </data>
+  <data name="settings_reminders_line" xml:space="preserve">
+    <value>Reminders, push notifications, and calendar sync</value>
+  </data>
+  <data name="settings_section_title.Text" xml:space="preserve">
+    <value>Account</value>
+  </data>
+  <data name="settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Settings sections</value>
+  </data>
+  <data name="settings_subtitle.Text" xml:space="preserve">
+    <value>Manage your account and preferences</value>
+  </data>
+  <data name="settings_tasks_line" xml:space="preserve">
+    <value>Default task behaviour and email-to-task preferences</value>
+  </data>
+  <data name="settings_terms_line" xml:space="preserve">
+    <value>The terms you agreed to</value>
+  </data>
+  <data name="settings_title.Text" xml:space="preserve">
+    <value>Settings</value>
+  </data>
   <data name="share_generating_link" xml:space="preserve">
     <value>Generating share link...</value>
   </data>
@@ -1743,6 +3750,36 @@
   </data>
   <data name="share_share_task" xml:space="preserve">
     <value>Share Task</value>
+  </data>
+  <data name="shared.Content" xml:space="preserve">
+    <value>Shared</value>
+  </data>
+  <data name="shared_with.Text" xml:space="preserve">
+    <value>Shared with</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show messages</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show messages</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show sidebar</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show sidebar</value>
+  </data>
+  <data name="show_system_comments.Content" xml:space="preserve">
+    <value>Show system</value>
+  </data>
+  <data name="show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Show system comments</value>
+  </data>
+  <data name="sign_in_button.Content" xml:space="preserve">
+    <value>Sign in with your browser</value>
+  </data>
+  <data name="sign_out.Content" xml:space="preserve">
+    <value>Sign out</value>
   </data>
   <data name="smart_offset_1_day" xml:space="preserve">
     <value>1 day</value>
@@ -1774,8 +3811,44 @@
   <data name="smart_time_20_00" xml:space="preserve">
     <value>8:00 PM</value>
   </data>
+  <data name="smart_default_due_date" xml:space="preserve">
+    <value>Default due date</value>
+  </data>
+  <data name="smart_default_due_date_hint" xml:space="preserve">
+    <value>Tasks created by email are due this long after they are sent.</value>
+  </data>
+  <data name="smart_default_due_time" xml:space="preserve">
+    <value>Default due time</value>
+  </data>
+  <data name="smart_default_due_time_hint" xml:space="preserve">
+    <value>The time of day for tasks created by email.</value>
+  </data>
+  <data name="smart_email_to_task" xml:space="preserve">
+    <value>Email-to-Task</value>
+  </data>
+  <data name="smart_email_to_task_hint" xml:space="preserve">
+    <value>Create tasks by sending email to</value>
+  </data>
+  <data name="smart_parsing" xml:space="preserve">
+    <value>Smart task creation</value>
+  </data>
+  <data name="smart_parsing_hint" xml:space="preserve">
+    <value>Read list hashtags out of what you type in the add box: "Pushups #health" files the task in Health and calls it Pushups. Synced across your devices.</value>
+  </data>
+  <data name="smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Smart task creation</value>
+  </data>
+  <data name="smart_subtasks" xml:space="preserve">
+    <value>Sub tasks</value>
+  </data>
+  <data name="smart_subtasks_hint" xml:space="preserve">
+    <value>How sub tasks appear in your lists. Synced across your devices.</value>
+  </data>
   <data name="smart_task_creations" xml:space="preserve">
     <value>Smart Task Creation</value>
+  </data>
+  <data name="smart_title" xml:space="preserve">
+    <value>Tasks</value>
   </data>
   <data name="sort" xml:space="preserve">
     <value>Sort by</value>
@@ -1807,11 +3880,29 @@
   <data name="status_retry_now" xml:space="preserve">
     <value>Retry</value>
   </data>
+  <data name="status_live_updates_off.Text" xml:space="preserve">
+    <value>Live updates are off</value>
+  </data>
+  <data name="status_offline.Text" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="statuses.Text" xml:space="preserve">
+    <value>Statuses</value>
+  </data>
+  <data name="subtask_box.PlaceholderText" xml:space="preserve">
+    <value>Add a subtask</value>
+  </data>
   <data name="subtasks" xml:space="preserve">
+    <value>Subtasks</value>
+  </data>
+  <data name="subtasks.Text" xml:space="preserve">
     <value>Subtasks</value>
   </data>
   <data name="subtasks_promote_drop_target" xml:space="preserve">
     <value>Drop here to move out of its parent task</value>
+  </data>
+  <data name="subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sub tasks</value>
   </data>
   <data name="sync_account" xml:space="preserve">
     <value>Account</value>
@@ -1831,6 +3922,15 @@
   <data name="sync_unlink" xml:space="preserve">
     <value>Unlink</value>
   </data>
+  <data name="sync_now.Content" xml:space="preserve">
+    <value>Sync now</value>
+  </data>
+  <data name="t.Content" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Task actions</value>
+  </data>
   <data name="task_detail_description_preview" xml:space="preserve">
     <value>Preview</value>
   </data>
@@ -1842,6 +3942,12 @@
   </data>
   <data name="task_edit_copy_to_lists" xml:space="preserve">
     <value>Copy to My Lists</value>
+  </data>
+  <data name="task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Task id</value>
+  </data>
+  <data name="tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Tasks</value>
   </data>
   <data name="tasks_addNewTask" xml:space="preserve">
     <value>Add a new task</value>
@@ -2011,6 +4117,33 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>Won't do</value>
   </data>
+  <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
+    <value>Assigned to {0}</value>
+  </data>
+  <data name="tasks_confirmCompleteUnassigned" xml:space="preserve">
+    <value>Not assigned to anyone</value>
+  </data>
+  <data name="tasks_markAsDone" xml:space="preserve">
+    <value>Mark as done</value>
+  </data>
+  <data name="tasks_markAsTodo" xml:space="preserve">
+    <value>Mark as to-do</value>
+  </data>
+  <data name="tasks_nav_label.Text" xml:space="preserve">
+    <value>Tasks</value>
+  </data>
+  <data name="tasks_unassigned_mark" xml:space="preserve">
+    <value>U</value>
+  </data>
+  <data name="terms_nav_label.Text" xml:space="preserve">
+    <value>Terms of Service</value>
+  </data>
+  <data name="terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Terms of service</value>
+  </data>
+  <data name="terms_title" xml:space="preserve">
+    <value>Terms of Service</value>
+  </data>
   <data name="theme_auto" xml:space="preserve">
     <value>Auto</value>
   </data>
@@ -2022,6 +4155,24 @@
   </data>
   <data name="theme_ocean" xml:space="preserve">
     <value>Ocean</value>
+  </data>
+  <data name="theme_box.Header" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="this_list_has_no_board.Text" xml:space="preserve">
+    <value>This list has no board</value>
+  </data>
+  <data name="this_list_has_no_conversation_yet.Text" xml:space="preserve">
+    <value>This list has no conversation yet.</value>
+  </data>
+  <data name="three_things_worth_knowing.Text" xml:space="preserve">
+    <value>Three things worth knowing</value>
+  </data>
+  <data name="time.Text" xml:space="preserve">
+    <value>Time</value>
   </data>
   <data name="time_at_due_time" xml:space="preserve">
     <value>At due time</value>
@@ -2068,6 +4219,42 @@
   <data name="timer_tap_to_change" xml:space="preserve">
     <value>Tap the time to change duration</value>
   </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Timer</value>
+  </data>
+  <data name="timer_hours_minutes" xml:space="preserve">
+    <value>{0}h {1}m</value>
+  </data>
+  <data name="timer_logged" xml:space="preserve">
+    <value>{0} logged</value>
+  </data>
+  <data name="timer_minutes" xml:space="preserve">
+    <value>{0}m</value>
+  </data>
+  <data name="timer_start" xml:space="preserve">
+    <value>Start timer</value>
+  </data>
+  <data name="timer_stop" xml:space="preserve">
+    <value>Stop timer</value>
+  </data>
+  <data name="title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Task titles</value>
+  </data>
+  <data name="titles_oneLine" xml:space="preserve">
+    <value>One line</value>
+  </data>
+  <data name="titles_setting" xml:space="preserve">
+    <value>Task titles</value>
+  </data>
+  <data name="titles_twoLines" xml:space="preserve">
+    <value>Two lines</value>
+  </data>
+  <data name="titles_wrap" xml:space="preserve">
+    <value>Wrap</value>
+  </data>
   <data name="tradeoff_good" xml:space="preserve">
     <value>Good</value>
   </data>
@@ -2083,6 +4270,18 @@
   <data name="tradeoff_very_poor" xml:space="preserve">
     <value>Disqualifying</value>
   </data>
+  <data name="transfer_nobody.Text" xml:space="preserve">
+    <value>Nobody to hand it to yet - invite someone first.</value>
+  </data>
+  <data name="transfer_ownership.Content" xml:space="preserve">
+    <value>Transfer ownership</value>
+  </data>
+  <data name="transfer_ownership_line.Text" xml:space="preserve">
+    <value>Hand this list to another member. You leave it at the same time.</value>
+  </data>
+  <data name="transfer_unavailable.Text" xml:space="preserve">
+    <value>Not available from here yet - use the web app.</value>
+  </data>
   <data name="update_action" xml:space="preserve">
     <value>Update</value>
   </data>
@@ -2091,6 +4290,39 @@
   </data>
   <data name="user_menu_refresh_data" xml:space="preserve">
     <value>Refresh Data</value>
+  </data>
+  <data name="user_unknown" xml:space="preserve">
+    <value>Unknown user</value>
+  </data>
+  <data name="verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Verification state</value>
+  </data>
+  <data name="w.Content" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wait_confirm" xml:space="preserve">
+    <value>Move to waiting</value>
+  </data>
+  <data name="wait_explanation" xml:space="preserve">
+    <value>{0} means waiting on a date or on another task. Waiting on a person to act is not waiting — send it to their Inbox instead.</value>
+  </data>
+  <data name="wait_keep_assigned" xml:space="preserve">
+    <value>Keep assigned</value>
+  </data>
+  <data name="wait_on_label" xml:space="preserve">
+    <value>Waiting on</value>
+  </data>
+  <data name="wait_on_placeholder" xml:space="preserve">
+    <value>Find a task</value>
+  </data>
+  <data name="wait_title" xml:space="preserve">
+    <value>Waiting for what?</value>
+  </data>
+  <data name="wait_until_label" xml:space="preserve">
+    <value>Waiting until</value>
+  </data>
+  <data name="wait_until_placeholder" xml:space="preserve">
+    <value>Pick a date</value>
   </data>
   <data name="waiting_prompt_confirm" xml:space="preserve">
     <value>Move to Waiting</value>
@@ -2131,7 +4363,130 @@
   <data name="waiting_prompt_until" xml:space="preserve">
     <value>Waiting until…</value>
   </data>
+  <data name="waiting_for_your_browser.Text" xml:space="preserve">
+    <value>Waiting for your browser…</value>
+  </data>
+  <data name="waiting_on_add.Content" xml:space="preserve">
+    <value>Wait on a task…</value>
+  </data>
+  <data name="waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Wait on a task</value>
+  </data>
+  <data name="waiting_on_empty.Text" xml:space="preserve">
+    <value>Not waiting on any task</value>
+  </data>
+  <data name="waiting_on_hidden.Text" xml:space="preserve">
+    <value>A task you cannot see</value>
+  </data>
+  <data name="waiting_on_no_results.Text" xml:space="preserve">
+    <value>No matching tasks</value>
+  </data>
+  <data name="waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Stop waiting on this task</value>
+  </data>
+  <data name="waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Waiting on</value>
+  </data>
+  <data name="waiting_on_search.PlaceholderText" xml:space="preserve">
+    <value>Search tasks...</value>
+  </data>
+  <data name="waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search tasks</value>
+  </data>
+  <data name="webhook_credentials_line.Text" xml:space="preserve">
+    <value>Your webhook server calls back with a client-credentials pair as well as the signing secret. Mint one here; it is shown once.</value>
+  </data>
+  <data name="webhook_manage_line.Text" xml:space="preserve">
+    <value>This agent receives work at a webhook server you host.</value>
+  </data>
+  <data name="webhook_url_box.PlaceholderText" xml:space="preserve">
+    <value>https://your-server.com/webhook</value>
+  </data>
+  <data name="webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Webhook URL</value>
+  </data>
+  <data name="week_fifth.Content" xml:space="preserve">
+    <value>fifth</value>
+  </data>
+  <data name="week_first.Content" xml:space="preserve">
+    <value>first</value>
+  </data>
+  <data name="week_fourth.Content" xml:space="preserve">
+    <value>fourth</value>
+  </data>
+  <data name="week_last.Content" xml:space="preserve">
+    <value>last</value>
+  </data>
+  <data name="week_second.Content" xml:space="preserve">
+    <value>second</value>
+  </data>
+  <data name="week_third.Content" xml:space="preserve">
+    <value>third</value>
+  </data>
+  <data name="weekday_friday.Content" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="weekday_monday.Content" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="weekday_saturday.Content" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="weekday_sunday.Content" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="weekday_thursday.Content" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="weekday_tuesday.Content" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="weekday_wednesday.Content" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="weeks.Content" xml:space="preserve">
+    <value>weeks</value>
+  </data>
   <data name="welcome_sign_in" xml:space="preserve">
     <value>Sign in</value>
+  </data>
+  <data name="what_it_is_for.PlaceholderText" xml:space="preserve">
+    <value>what it is for</value>
+  </data>
+  <data name="what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New client name</value>
+  </data>
+  <data name="when.Header" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default when</value>
+  </data>
+  <data name="when_2.Text" xml:space="preserve">
+    <value>When</value>
+  </data>
+  <data name="when_time.Header" xml:space="preserve">
+    <value>When time</value>
+  </data>
+  <data name="when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Default when time</value>
+  </data>
+  <data name="won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Won't do</value>
+  </data>
+  <data name="years.Content" xml:space="preserve">
+    <value>years</value>
+  </data>
+  <data name="your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Your data</value>
+  </data>
+  <data name="your_data_2.Text" xml:space="preserve">
+    <value>Your data</value>
+  </data>
+  <data name="your_own_agents.Text" xml:space="preserve">
+    <value>Your own agents</value>
+  </data>
+  <data name="your_tasks_on_this_machine_and.Text" xml:space="preserve">
+    <value>Your tasks, on this machine and everywhere else.</value>
   </data>
 </root>

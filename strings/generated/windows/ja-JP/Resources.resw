@@ -16,8 +16,92 @@
   <data name="account" xml:space="preserve">
     <value>アカウント</value>
   </data>
+  <data name="account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="account_2.Text" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
   <data name="account_access" xml:space="preserve">
     <value>アカウントとアクセス</value>
+  </data>
+  <data name="account_account_id" xml:space="preserve">
+    <value>アカウントID</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>アカウントと設定</value>
+  </data>
+  <data name="account_change_email" xml:space="preserve">
+    <value>メールアドレスを変更</value>
+  </data>
+  <data name="account_change_photo" xml:space="preserve">
+    <value>写真を変更</value>
+  </data>
+  <data name="account_created" xml:space="preserve">
+    <value>アカウント作成日</value>
+  </data>
+  <data name="account_delete_button" xml:space="preserve">
+    <value>アカウントを完全に削除</value>
+  </data>
+  <data name="account_delete_title" xml:space="preserve">
+    <value>アカウントを削除</value>
+  </data>
+  <data name="account_delete_warning" xml:space="preserve">
+    <value>タスク、リスト、コメント、ファイル、連携、設定、および共有リストへのアクセスが完全に削除されます。この操作は元に戻せません。先に「データ」からデータをエクスポートすることをご検討ください。</value>
+  </data>
+  <data name="account_display_name" xml:space="preserve">
+    <value>表示名</value>
+  </data>
+  <data name="account_email_change_sent" xml:space="preserve">
+    <value>新しいアドレスに届いた確認リンクをご確認ください。リンクを開くと、上のアドレスが変更されます。</value>
+  </data>
+  <data name="account_information" xml:space="preserve">
+    <value>アカウント情報</value>
+  </data>
+  <data name="account_last_updated" xml:space="preserve">
+    <value>最終更新</value>
+  </data>
+  <data name="account_new_email" xml:space="preserve">
+    <value>新しいメールアドレス</value>
+  </data>
+  <data name="account_not_verified" xml:space="preserve">
+    <value>未確認</value>
+  </data>
+  <data name="account_passkeys" xml:space="preserve">
+    <value>パスキー</value>
+  </data>
+  <data name="account_photo_hint" xml:space="preserve">
+    <value>PNG、JPEG、GIF、WebP、10 MB まで</value>
+  </data>
+  <data name="account_profile" xml:space="preserve">
+    <value>プロフィール</value>
+  </data>
+  <data name="account_resend" xml:space="preserve">
+    <value>認証メールを再送信</value>
+  </data>
+  <data name="account_save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="account_type_to_confirm" xml:space="preserve">
+    <value>確認のため DELETE MY ACCOUNT と入力してください</value>
+  </data>
+  <data name="account_verification" xml:space="preserve">
+    <value>メール確認</value>
+  </data>
+  <data name="account_verification_sent" xml:space="preserve">
+    <value>確認メールを送信しました。受信トレイを確認してリンクをクリックしてください。</value>
+  </data>
+  <data name="account_verified" xml:space="preserve">
+    <value>検証済み</value>
+  </data>
+  <data name="account_verified_via_provider" xml:space="preserve">
+    <value>サインインプロバイダーで確認済み</value>
+  </data>
+  <data name="account_waiting_for" xml:space="preserve">
+    <value>確認待ち: </value>
   </data>
   <data name="actions_add" xml:space="preserve">
     <value>追加</value>
@@ -97,8 +181,68 @@
   <data name="actions_update" xml:space="preserve">
     <value>更新</value>
   </data>
+  <data name="acts_as.Text" xml:space="preserve">
+    <value>実行者</value>
+  </data>
   <data name="add" xml:space="preserve">
     <value>追加</value>
+  </data>
+  <data name="add.Content" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ステータスを追加</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>タスクを追加...</value>
+  </data>
+  <data name="add_board_row.Content" xml:space="preserve">
+    <value>リストを追加</value>
+  </data>
+  <data name="add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストを追加</value>
+  </data>
+  <data name="add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>カードの設定</value>
+  </data>
+  <data name="add_card_to_column.PlaceholderText" xml:space="preserve">
+    <value>タスクを追加</value>
+  </data>
+  <data name="add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクを追加</value>
+  </data>
+  <data name="add_connection.Content" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>追加済み</value>
+  </data>
+  <data name="agent.Header" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストエージェント</value>
+  </data>
+  <data name="agent_modes.Text" xml:space="preserve">
+    <value>エージェント</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>接続済み</value>
@@ -106,11 +250,98 @@
   <data name="agents_status_not_connected" xml:space="preserve">
     <value>未接続</value>
   </data>
+  <data name="agents_connect" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="agents_connections_agents_line" xml:space="preserve">
+    <value>Each agent has its own address and one connection. Without the connection it cannot be given tasks.</value>
+  </data>
+  <data name="agents_connections_agents_title" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="agents_connections_app_can_access_line" xml:space="preserve">
+    <value>Services {0} uses for you: GitHub, model provider keys, and servers it calls.</value>
+  </data>
+  <data name="agents_connections_app_can_access_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_connections_can_access_app_line" xml:space="preserve">
+    <value>Tools that act as you. Revoke any of them here.</value>
+  </data>
+  <data name="agents_connections_can_access_app_title" xml:space="preserve">
+    <value>{0} can access</value>
+  </data>
+  <data name="agents_how_api" xml:space="preserve">
+    <value>{0}が実行</value>
+  </data>
+  <data name="agents_how_off" xml:space="preserve">
+    <value>使用していません</value>
+  </data>
+  <data name="agents_how_polling" xml:space="preserve">
+    <value>お客様が実行</value>
+  </data>
+  <data name="agents_how_webhook" xml:space="preserve">
+    <value>お客様のサーバーが実行</value>
+  </data>
+  <data name="agents_key_set" xml:space="preserve">
+    <value>設定済み</value>
+  </data>
+  <data name="agents_last_seen" xml:space="preserve">
+    <value>最終確認 {0}</value>
+  </data>
+  <data name="agents_manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="agents_never_seen" xml:space="preserve">
+    <value>Never seen</value>
+  </data>
+  <data name="agents_no_key" xml:space="preserve">
+    <value>キーなし</value>
+  </data>
+  <data name="agents_secret_title" xml:space="preserve">
+    <value>今すぐコピーしてください。再表示されません</value>
+  </data>
+  <data name="ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="ai_agents_2.Text" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="all_filters.Header" xml:space="preserve">
+    <value>すべてのフィルター</value>
+  </data>
   <data name="appearance" xml:space="preserve">
     <value>外観</value>
   </data>
+  <data name="appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="appearance_2.Text" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="appearance_apply" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="appearance_hotkey" xml:space="preserve">
+    <value>クイック追加のショートカット</value>
+  </data>
+  <data name="appearance_hotkey_hint" xml:space="preserve">
+    <value>どこからでも {0} を前面に表示し、新しいタスクをすぐ追加できます。Ctrl、Alt、または Win と、英字または数字 1 文字の組み合わせです。</value>
+  </data>
+  <data name="apply_hotkey.Content" xml:space="preserve">
+    <value>適用</value>
+  </data>
+  <data name="apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ショートカットを適用</value>
+  </data>
   <data name="assignee" xml:space="preserve">
     <value>担当者</value>
+  </data>
+  <data name="assignee.Header" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの担当者</value>
   </data>
   <data name="assignee_clear" xml:space="preserve">
     <value>割り当てを解除</value>
@@ -121,7 +352,19 @@
   <data name="assignee_you" xml:space="preserve">
     <value>あなた</value>
   </data>
+  <data name="assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>追加</value>
+  </data>
   <data name="attachments" xml:space="preserve">
+    <value>添付ファイル</value>
+  </data>
+  <data name="attachments.Text" xml:space="preserve">
     <value>添付ファイル</value>
   </data>
   <data name="attachments_saving" xml:space="preserve">
@@ -147,6 +390,24 @@
   </data>
   <data name="auth_sign_in_short" xml:space="preserve">
     <value>サインイン</value>
+  </data>
+  <data name="auth_method_apple" xml:space="preserve">
+    <value>Apple</value>
+  </data>
+  <data name="auth_method_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="auth_method_google" xml:space="preserve">
+    <value>Google</value>
+  </data>
+  <data name="auth_method_magic_link" xml:space="preserve">
+    <value>マジックリンク</value>
+  </data>
+  <data name="auth_method_passkey" xml:space="preserve">
+    <value>パスキー</value>
+  </data>
+  <data name="auth_method_sso" xml:space="preserve">
+    <value>組織のシングルサインオン</value>
   </data>
   <data name="board_empty_custom" xml:space="preserve">
     <value>まだ何もありません！タスクをドラッグして進めましょう。</value>
@@ -181,8 +442,125 @@
   <data name="board_status_waiting" xml:space="preserve">
     <value>待機中</value>
   </data>
+  <data name="board_card_attention_agent_stalled" xml:space="preserve">
+    <value>エージェントが完了せずに停止 · {0}</value>
+  </data>
+  <data name="board_card_attention_agent_wake_capped" xml:space="preserve">
+    <value>エージェント同士が起こし合っていました · {0}</value>
+  </data>
+  <data name="board_card_attention_label" xml:space="preserve">
+    <value>あなたの対応が必要</value>
+  </data>
+  <data name="board_card_completed_on" xml:space="preserve">
+    <value>{0} に完了</value>
+  </data>
+  <data name="board_card_completed_pill" xml:space="preserve">
+    <value>✓ {0}</value>
+  </data>
+  <data name="board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ボードの状態</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ボード表示</value>
+  </data>
+  <data name="board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ボード表示</value>
+  </data>
+  <data name="brand_agent_model_auto" xml:space="preserve">
+    <value>{0} に選んでもらう</value>
+  </data>
+  <data name="brand_agent_model_heading" xml:space="preserve">
+    <value>@{0} のモデル</value>
+  </data>
+  <data name="brand_agent_model_hint" xml:space="preserve">
+    <value>マイタスクと非公開リストで{0}を動かすモデルを選びます。</value>
+  </data>
+  <data name="brand_agent_model_none" xml:space="preserve">
+    <value>{0}を動かすには、下でAPIキーを追加するか、カスタムエージェントを登録してください。</value>
+  </data>
+  <data name="brand_board_turn_one_on" xml:space="preserve">
+    <value>{0} でこのリストのボードをオンにすると、その列がここに表示されます。</value>
+  </data>
+  <data name="brand_connections_web_session" xml:space="preserve">
+    <value>この操作にはサインイン済みのブラウザーが必要です。{0} で、設定、接続の順に開いてください。</value>
+  </data>
+  <data name="brand_sign_in_methods" xml:space="preserve">
+    <value>{0} はすべてそちらで使えます。その後もここではサインインしたままです。</value>
+  </data>
+  <data name="brand_tour_hotkey" xml:space="preserve">
+    <value>Ctrl+Shift+A で、どこからでも {0} を前面に表示し、新しいタスクをすぐ追加できます。</value>
+  </data>
+  <data name="calendar_all" xml:space="preserve">
+    <value>すべてのタスク</value>
+  </data>
+  <data name="calendar_all_desc" xml:space="preserve">
+    <value>期限のないタスクも含め、すべてのタスクがカレンダーに表示されます</value>
+  </data>
+  <data name="calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>カレンダーフィードのアドレス</value>
+  </data>
+  <data name="calendar_feed_hint.Text" xml:space="preserve">
+    <value>このアドレスをカレンダーアプリに貼り付けて購読します。タスクの変更に合わせて更新されます。</value>
+  </data>
+  <data name="calendar_heading.Text" xml:space="preserve">
+    <value>カレンダー</value>
+  </data>
+  <data name="calendar_none" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="calendar_none_desc" xml:space="preserve">
+    <value>タスクはカレンダーに同期されません</value>
+  </data>
+  <data name="calendar_sync_toggle.Header" xml:space="preserve">
+    <value>カレンダーと同期</value>
+  </data>
+  <data name="calendar_sync_toggle.OffContent" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="calendar_sync_toggle.OnContent" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>カレンダー同期</value>
+  </data>
+  <data name="calendar_sync_type_box.Header" xml:space="preserve">
+    <value>含める内容</value>
+  </data>
+  <data name="calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>カレンダーに含める内容</value>
+  </data>
+  <data name="calendar_with_due_times" xml:space="preserve">
+    <value>期限日または期限時刻のあるタスクのみ</value>
+  </data>
+  <data name="calendar_with_due_times_desc" xml:space="preserve">
+    <value>期限日または期限時刻のあるタスクのみがカレンダーに表示されます。</value>
+  </data>
   <data name="cancel" xml:space="preserve">
     <value>キャンセル</value>
+  </data>
+  <data name="cancel.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="cancel_2.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>編集をキャンセル</value>
+  </data>
+  <data name="cancel_3.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返信をキャンセル</value>
+  </data>
+  <data name="cancel_edit.Content" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新しいメールアドレス</value>
+  </data>
+  <data name="chat.Text" xml:space="preserve">
+    <value>チャット</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>メッセージを隠す</value>
@@ -196,6 +574,72 @@
   <data name="chat_toggle_tasks" xml:space="preserve">
     <value>タスク</value>
   </data>
+  <data name="chat_box.PlaceholderText" xml:space="preserve">
+    <value>メッセージを入力</value>
+  </data>
+  <data name="chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="chat_sending" xml:space="preserve">
+    <value>{0} · 送信中</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>チャット</value>
+  </data>
+  <data name="choose_list_image.Content" xml:space="preserve">
+    <value>画像を選択…</value>
+  </data>
+  <data name="choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストの画像を選択</value>
+  </data>
+  <data name="clear_due.Content" xml:space="preserve">
+    <value>期限なし</value>
+  </data>
+  <data name="clear_due_time.Content" xml:space="preserve">
+    <value>終日</value>
+  </data>
+  <data name="client_description_box.PlaceholderText" xml:space="preserve">
+    <value>ひとこと説明（任意）</value>
+  </data>
+  <data name="client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>クライアントの説明</value>
+  </data>
+  <data name="client_id.Header" xml:space="preserve">
+    <value>クライアントID</value>
+  </data>
+  <data name="client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>クライアントID</value>
+  </data>
+  <data name="client_secret.Header" xml:space="preserve">
+    <value>クライアントシークレット</value>
+  </data>
+  <data name="client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>クライアントシークレット</value>
+  </data>
+  <data name="cloud_agent_token.Header" xml:space="preserve">
+    <value>クラウドエージェントのトークン</value>
+  </data>
+  <data name="cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>クラウドエージェントのトークン</value>
+  </data>
+  <data name="coding_agent.Text" xml:space="preserve">
+    <value>コーディングエージェント</value>
+  </data>
+  <data name="colour.Text" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="comment_ask_decision.Text" xml:space="preserve">
+    <value>決定を依頼</value>
+  </data>
+  <data name="comment_attach_file.Text" xml:space="preserve">
+    <value>ファイルを添付</value>
+  </data>
+  <data name="comment_box.PlaceholderText" xml:space="preserve">
+    <value>コメントを追加...</value>
+  </data>
   <data name="comments" xml:space="preserve">
     <value>コメント</value>
   </data>
@@ -205,14 +649,272 @@
   <data name="comments_count" xml:space="preserve">
     <value>コメント ({0})</value>
   </data>
+  <data name="comments_delete_confirm" xml:space="preserve">
+    <value>このコメントを削除しますか？</value>
+  </data>
+  <data name="comments_delete_yes" xml:space="preserve">
+    <value>削除する</value>
+  </data>
+  <data name="comments_heading" xml:space="preserve">
+    <value>コメント ({0})</value>
+  </data>
+  <data name="comments_heading_none" xml:space="preserve">
+    <value>コメント (0)</value>
+  </data>
+  <data name="common_cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="common_complete" xml:space="preserve">
+    <value>完了</value>
+  </data>
   <data name="complete" xml:space="preserve">
     <value>完了</value>
+  </data>
+  <data name="complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>このタスクを完了</value>
+  </data>
+  <data name="connect.Content" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="connect_copilot.Content" xml:space="preserve">
+    <value>Copilot を接続</value>
+  </data>
+  <data name="connect_github_under_mirrored_to_below.Text" xml:space="preserve">
+    <value>リポジトリを選ぶには、下のミラー先で GitHub を接続してください。</value>
+  </data>
+  <data name="connections_acts_as_you" xml:space="preserve">
+    <value>あなた</value>
+  </data>
+  <data name="connections_category_app" xml:space="preserve">
+    <value>アプリ</value>
+  </data>
+  <data name="connections_category_token" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="connections_category_unknown" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="connections_category_webhook" xml:space="preserve">
+    <value>Webhook サーバー</value>
+  </data>
+  <data name="connections_empty.Text" xml:space="preserve">
+    <value>まだアカウントに接続されているものはありません。</value>
+  </data>
+  <data name="connections_grant_authorization_code" xml:space="preserve">
+    <value>認可コード</value>
+  </data>
+  <data name="connections_grant_authorization_code_hint" xml:space="preserve">
+    <value>ユーザーがブラウザーで同意し、リダイレクト URI に戻されます。</value>
+  </data>
+  <data name="connections_grant_client_credentials" xml:space="preserve">
+    <value>クライアントクレデンシャル</value>
+  </data>
+  <data name="connections_grant_client_credentials_hint" xml:space="preserve">
+    <value>マシン専用のペアです。ブラウザーもユーザーも不要です。</value>
+  </data>
+  <data name="connections_grant_refresh_token" xml:space="preserve">
+    <value>リフレッシュトークン</value>
+  </data>
+  <data name="connections_grant_refresh_token_hint" xml:space="preserve">
+    <value>認可を維持します。認可コードと一緒に使われます。</value>
+  </data>
+  <data name="connections_kind_accessToken" xml:space="preserve">
+    <value>アクセストークン</value>
+  </data>
+  <data name="connections_kind_authorizedApp" xml:space="preserve">
+    <value>承認済みアプリ</value>
+  </data>
+  <data name="connections_kind_customAgent" xml:space="preserve">
+    <value>カスタムエージェント</value>
+  </data>
+  <data name="connections_kind_oauthClient" xml:space="preserve">
+    <value>OAuth クライアント</value>
+  </data>
+  <data name="connections_kind_unknown" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="connections_kind_webhook" xml:space="preserve">
+    <value>Webhook サーバー</value>
+  </data>
+  <data name="connections_never" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="connections_owner_agent" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="connections_owner_thirdParty" xml:space="preserve">
+    <value>サードパーティ</value>
+  </data>
+  <data name="connections_owner_you" xml:space="preserve">
+    <value>自分のもの</value>
+  </data>
+  <data name="connections_problem_grantRequired" xml:space="preserve">
+    <value>付与タイプを 1 つ以上選択してください。</value>
+  </data>
+  <data name="connections_problem_nameMissing" xml:space="preserve">
+    <value>クライアントに名前を付けてください。</value>
+  </data>
+  <data name="connections_problem_redirectInvalid" xml:space="preserve">
+    <value>{0} は絶対 http または https アドレスではありません。</value>
+  </data>
+  <data name="connections_problem_redirectRequired" xml:space="preserve">
+    <value>認可コードの付与にはリダイレクト URI が必要です。</value>
+  </data>
+  <data name="connections_remove_agent_confirm" xml:space="preserve">
+    <value>{0} を削除しますか？エージェントとその認証情報が削除されます。</value>
+  </data>
+  <data name="connections_remove_agent_title" xml:space="preserve">
+    <value>このエージェントを削除しますか？</value>
+  </data>
+  <data name="connections_remove_yes" xml:space="preserve">
+    <value>削除する</value>
+  </data>
+  <data name="connections_review_idle" xml:space="preserve">
+    <value>{0} 日間未使用</value>
+  </data>
+  <data name="connections_review_neverUsed" xml:space="preserve">
+    <value>未使用のまま、作成から {0} 日</value>
+  </data>
+  <data name="connections_review_summary_many" xml:space="preserve">
+    <value>{0} 件の接続が使われていないようです。不要なものは取り消してください。</value>
+  </data>
+  <data name="connections_review_summary_one" xml:space="preserve">
+    <value>1 件の接続が使われていないようです。不要であれば取り消してください。</value>
+  </data>
+  <data name="connections_revoke_confirm" xml:space="preserve">
+    <value>{0} を取り消しますか？これを使用しているものはすぐに動作しなくなります。</value>
+  </data>
+  <data name="connections_revoke_title" xml:space="preserve">
+    <value>この接続を取り消しますか？</value>
+  </data>
+  <data name="connections_revoke_yes" xml:space="preserve">
+    <value>取り消す</value>
+  </data>
+  <data name="connections_status_active" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="connections_status_disabled" xml:space="preserve">
+    <value>無効</value>
+  </data>
+  <data name="connections_status_expired" xml:space="preserve">
+    <value>期限切れ</value>
+  </data>
+  <data name="connections_status_unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="connections_web_session.Title" xml:space="preserve">
+    <value>ウェブで操作してください</value>
   </data>
   <data name="contacts" xml:space="preserve">
     <value>連絡先</value>
   </data>
+  <data name="contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
   <data name="contacts_synced_contacts" xml:space="preserve">
     <value>同期された連絡先</value>
+  </data>
+  <data name="contacts_clear" xml:space="preserve">
+    <value>すべての連絡先を削除</value>
+  </data>
+  <data name="contacts_clear_confirm" xml:space="preserve">
+    <value>インポートした連絡先をすべて削除しますか？この操作は元に戻せません。</value>
+  </data>
+  <data name="contacts_clear_yes" xml:space="preserve">
+    <value>連絡先を削除</value>
+  </data>
+  <data name="contacts_count_suffix" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="contacts_description" xml:space="preserve">
+    <value>リストを共有するときに共同作業者の候補として表示する、インポート済みのユーザーです。Windows にはインポート元のアドレス帳がありません。ウェブまたはスマートフォンでインポートすると、ここに表示されます。</value>
+  </data>
+  <data name="contacts_empty" xml:space="preserve">
+    <value>インポートされた連絡先はまだありません。</value>
+  </data>
+  <data name="contacts_nav_label.Text" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="contacts_title" xml:space="preserve">
+    <value>連絡先</value>
+  </data>
+  <data name="copilot_cloud_token_line.Text" xml:space="preserve">
+    <value>Copilot のクラウドエージェントがお客様のアカウントとして動作するには、トークンが必要です。ここで発行できます。表示されるのは 1 回だけです。</value>
+  </data>
+  <data name="copy.Content" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="copy_button" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="copy_calendar_feed.Content" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>カレンダーフィードをコピー</value>
+  </data>
+  <data name="copy_done" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="copy_include_comments" xml:space="preserve">
+    <value>コメントを含める</value>
+  </data>
+  <data name="copy_same_list" xml:space="preserve">
+    <value>同じリスト</value>
+  </data>
+  <data name="copy_task_id.Text" xml:space="preserve">
+    <value>タスクIDをコピー</value>
+  </data>
+  <data name="copy_the_pair.Content" xml:space="preserve">
+    <value>ペアをコピー</value>
+  </data>
+  <data name="copy_the_secret_now_it_is.Text" xml:space="preserve">
+    <value>シークレットを今すぐコピーしてください。再表示されません。</value>
+  </data>
+  <data name="copy_the_token.Content" xml:space="preserve">
+    <value>トークンをコピー</value>
+  </data>
+  <data name="copy_the_token_now_it_is.Text" xml:space="preserve">
+    <value>トークンを今すぐコピーしてください。再表示されません。</value>
+  </data>
+  <data name="copy_this_now.Title" xml:space="preserve">
+    <value>今すぐコピーしてください</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>このタスクをコピー</value>
+  </data>
+  <data name="copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>自分のタスクにコピー</value>
+  </data>
+  <data name="copy_title" xml:space="preserve">
+    <value>リストにコピー</value>
+  </data>
+  <data name="copy_to_a_list.Text" xml:space="preserve">
+    <value>リストにコピー...</value>
+  </data>
+  <data name="create_credentials.Content" xml:space="preserve">
+    <value>認証情報を作成</value>
+  </data>
+  <data name="create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストを作成</value>
+  </data>
+  <data name="create_quot.Text" xml:space="preserve">
+    <value>作成: "</value>
+  </data>
+  <data name="created.Text" xml:space="preserve">
+    <value>作成日</value>
+  </data>
+  <data name="ctrl_k_finds_a_list_a.Text" xml:space="preserve">
+    <value>Ctrl+K でリスト、タスク、コマンドを検索できます。</value>
+  </data>
+  <data name="custom.Text" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="daily_digest.Text" xml:space="preserve">
+    <value>デイリーダイジェスト</value>
+  </data>
+  <data name="days.Content" xml:space="preserve">
+    <value>日</value>
   </data>
   <data name="debug_reminder_debug_mode" xml:space="preserve">
     <value>リマインダーデバッグモード</value>
@@ -226,14 +928,263 @@
   <data name="decision_recommended" xml:space="preserve">
     <value>おすすめ</value>
   </data>
+  <data name="decision_composer_add_criterion" xml:space="preserve">
+    <value>基準を追加</value>
+  </data>
+  <data name="decision_composer_add_option" xml:space="preserve">
+    <value>選択肢を追加</value>
+  </data>
+  <data name="decision_composer_as_comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="decision_composer_comment_hint" xml:space="preserve">
+    <value>コメントとして投稿されます。選択肢をクリックすると、スレッド内で回答されます。</value>
+  </data>
+  <data name="decision_composer_criteria" xml:space="preserve">
+    <value>比較（任意）</value>
+  </data>
+  <data name="decision_composer_criteria_hint" xml:space="preserve">
+    <value>各基準で各選択肢を赤から緑で評価します。点数はありません。決めるのはあなたです。</value>
+  </data>
+  <data name="decision_composer_criterion_detail_placeholder" xml:space="preserve">
+    <value>意味（任意）</value>
+  </data>
+  <data name="decision_composer_criterion_placeholder" xml:space="preserve">
+    <value>基準（例：費用）</value>
+  </data>
+  <data name="decision_composer_description_hint" xml:space="preserve">
+    <value>説明の最後に追加します。</value>
+  </data>
+  <data name="decision_composer_in_description" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="decision_composer_needs_two_options" xml:space="preserve">
+    <value>選択肢を2つ以上入力してください。</value>
+  </data>
+  <data name="decision_composer_option_placeholder" xml:space="preserve">
+    <value>選択肢</value>
+  </data>
+  <data name="decision_composer_options" xml:space="preserve">
+    <value>選択肢</value>
+  </data>
+  <data name="decision_composer_post" xml:space="preserve">
+    <value>投稿</value>
+  </data>
+  <data name="decision_composer_post_to" xml:space="preserve">
+    <value>投稿先</value>
+  </data>
+  <data name="decision_composer_preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="decision_composer_question" xml:space="preserve">
+    <value>質問</value>
+  </data>
+  <data name="decision_composer_question_placeholder" xml:space="preserve">
+    <value>何を決めますか？</value>
+  </data>
+  <data name="decision_composer_reason_needs_colour" xml:space="preserve">
+    <value>入力した理由ごとに色を選んでください。</value>
+  </data>
+  <data name="decision_composer_reason_placeholder" xml:space="preserve">
+    <value>メモ（任意）例：作業2日</value>
+  </data>
+  <data name="decision_composer_recommend_hint" xml:space="preserve">
+    <value>星をクリックすると 1 つをおすすめにできます。</value>
+  </data>
+  <data name="decision_composer_remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="decision_composer_title" xml:space="preserve">
+    <value>決定を依頼</value>
+  </data>
+  <data name="default_offset_box.Header" xml:space="preserve">
+    <value>デフォルトのリマインダー</value>
+  </data>
+  <data name="default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトのリマインダー</value>
+  </data>
   <data name="defaults_all_day" xml:space="preserve">
     <value>終日</value>
+  </data>
+  <data name="defaults_account_agent" xml:space="preserve">
+    <value>アカウントのデフォルト</value>
+  </data>
+  <data name="defaults_for_new_tasks.Text" xml:space="preserve">
+    <value>新しいタスクのデフォルト</value>
+  </data>
+  <data name="defaults_no_repository" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="defaults_task_creator" xml:space="preserve">
+    <value>タスク作成者</value>
   </data>
   <data name="delete" xml:space="preserve">
     <value>削除</value>
   </data>
+  <data name="delete.Text" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="delete_2.Content" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントを削除</value>
+  </data>
+  <data name="delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>削除の確認</value>
+  </data>
+  <data name="delete_it.Content" xml:space="preserve">
+    <value>削除する</value>
+  </data>
+  <data name="delete_list.Content" xml:space="preserve">
+    <value>リストを削除</value>
+  </data>
+  <data name="delete_this_list_and_its_tasks.Text" xml:space="preserve">
+    <value>このリストとそのタスクを、共有しているすべての人に対して削除しますか？</value>
+  </data>
+  <data name="detail_chrome_title.Text" xml:space="preserve">
+    <value>タスクの詳細</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="detail_copy_link" xml:space="preserve">
+    <value>リンクをコピー</value>
+  </data>
+  <data name="detail_copy_task_id" xml:space="preserve">
+    <value>タスクIDをコピー</value>
+  </data>
+  <data name="detail_description_box.PlaceholderText" xml:space="preserve">
+    <value>説明を追加...</value>
+  </data>
+  <data name="detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>全画面表示を終了</value>
+  </data>
+  <data name="detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>全画面表示を終了</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>全画面表示</value>
+  </data>
+  <data name="detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>全画面表示</value>
+  </data>
+  <data name="detail_reopen" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="detail_share" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="detail_share_copied" xml:space="preserve">
+    <value>共有リンクをコピーしました</value>
+  </data>
+  <data name="detail_status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="detail_waiting_on_error" xml:space="preserve">
+    <value>そのタスクを待機対象にできませんでした</value>
+  </data>
+  <data name="detail_wont_do" xml:space="preserve">
+    <value>対応しない</value>
+  </data>
+  <data name="detail_wont_do_chip" xml:space="preserve">
+    <value>対応しない</value>
+  </data>
+  <data name="developer_heading.Text" xml:space="preserve">
+    <value>開発者</value>
+  </data>
+  <data name="developer_line.Text" xml:space="preserve">
+    <value>このマシン以外のマシン（CI、スクリプト、ランナーなど）向けに手動で作成する OAuth クライアントです。OAuth に対応したアシスタントは、接続時に自動で登録されます。</value>
+  </data>
+  <data name="dialog_cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="dialog_close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="digest_time_box.Header" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ダイジェストの時刻</value>
+  </data>
+  <data name="digest_toggle.Header" xml:space="preserve">
+    <value>毎日のダイジェストを送信</value>
+  </data>
+  <data name="digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デイリーダイジェスト</value>
+  </data>
+  <data name="disconnect_copilot.Content" xml:space="preserve">
+    <value>Copilot を切断</value>
+  </data>
+  <data name="display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>表示名</value>
+  </data>
   <data name="done" xml:space="preserve">
     <value>完了</value>
+  </data>
+  <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="due_day_picker.PlaceholderText" xml:space="preserve">
+    <value>日付を選択…</value>
+  </data>
+  <data name="due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>日付を選択…</value>
+  </data>
+  <data name="due_none" xml:space="preserve">
+    <value>期限なし</value>
+  </data>
+  <data name="due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの期限</value>
+  </data>
+  <data name="due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの期限時刻</value>
+  </data>
+  <data name="due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>時間を選択</value>
+  </data>
+  <data name="due_today" xml:space="preserve">
+    <value>今日</value>
+  </data>
+  <data name="due_tomorrow" xml:space="preserve">
+    <value>明日</value>
+  </data>
+  <data name="due_yesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="edit.Content" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントを編集</value>
+  </data>
+  <data name="edit_client.Content" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントを編集</value>
+  </data>
+  <data name="email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メールからタスク作成</value>
+  </data>
+  <data name="email_toggle.Header" xml:space="preserve">
+    <value>メールリマインダー</value>
+  </data>
+  <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メールリマインダー</value>
   </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>"{0}"を埋めましょう！最初のタスクを追加して始めましょう。</value>
@@ -252,6 +1203,42 @@
   </data>
   <data name="empty_state_today" xml:space="preserve">
     <value>今日の予定はありません！自由な時間を楽しむか、新しい予定を追加しましょう。</value>
+  </data>
+  <data name="ends_after.Content" xml:space="preserve">
+    <value>指定回数で終了</value>
+  </data>
+  <data name="ends_on.Content" xml:space="preserve">
+    <value>指定日に終了</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>プロジェクトのリストを表示</value>
+  </data>
+  <data name="expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>プロジェクトのリストを表示</value>
+  </data>
+  <data name="expires.Text" xml:space="preserve">
+    <value>有効期限: </value>
+  </data>
+  <data name="export_as_csv.Content" xml:space="preserve">
+    <value>CSVで書き出す</value>
+  </data>
+  <data name="export_as_json.Content" xml:space="preserve">
+    <value>JSONで書き出す</value>
+  </data>
+  <data name="external_link_arrow.Text" xml:space="preserve">
+    <value>→</value>
+  </data>
+  <data name="f.Content" xml:space="preserve">
+    <value>F</value>
+  </data>
+  <data name="favourites.Text" xml:space="preserve">
+    <value>お気に入り</value>
+  </data>
+  <data name="feedback_nav_label.Text" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="feedback_title" xml:space="preserve">
+    <value>問題を報告</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>すべて</value>
@@ -331,6 +1318,15 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>繰り返さない</value>
   </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>フィルター適用中</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>すべて</value>
   </data>
@@ -376,20 +1372,251 @@
   <data name="filters_who" xml:space="preserve">
     <value>担当者</value>
   </data>
+  <data name="flows_add_connect" xml:space="preserve">
+    <value>{0} を接続</value>
+  </data>
+  <data name="flows_add_description_inbound" xml:space="preserve">
+    <value>Pick the tool you want to connect to {0}.</value>
+  </data>
+  <data name="flows_add_description_outbound" xml:space="preserve">
+    <value>Pick the service you want {0} to use.</value>
+  </data>
+  <data name="flows_add_empty" xml:space="preserve">
+    <value>Nothing matches. Try "Something else".</value>
+  </data>
+  <data name="flows_add_search_placeholder" xml:space="preserve">
+    <value>Search tools</value>
+  </data>
+  <data name="flows_add_title_inbound" xml:space="preserve">
+    <value>Add a tool that can access {0}</value>
+  </data>
+  <data name="flows_add_title_outbound" xml:space="preserve">
+    <value>Add a service {0} can access</value>
+  </data>
+  <data name="flows_astrid_runs" xml:space="preserve">
+    <value>{0}が実行</value>
+  </data>
+  <data name="flows_back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="flows_connect_agent_astrid_description" xml:space="preserve">
+    <value>{0} does the work with a key you give it.</value>
+  </data>
+  <data name="flows_connect_agent_description" xml:space="preserve">
+    <value>{0} works as {1}. Who runs it?</value>
+  </data>
+  <data name="flows_connect_agent_key_in_use" xml:space="preserve">
+    <value>A key for {0} is already under "{1} can access". {1} will use it.</value>
+  </data>
+  <data name="flows_connect_agent_key_needed" xml:space="preserve">
+    <value>{0} needs a key for {1}. Paste one to connect it.</value>
+  </data>
+  <data name="flows_connect_agent_no_steps" xml:space="preserve">
+    <value>No setup steps are available for {0} here.</value>
+  </data>
+  <data name="flows_connect_agent_self_description" xml:space="preserve">
+    <value>Your own {0} tool does the work and reaches into {1}.</value>
+  </data>
+  <data name="flows_connect_agent_title" xml:space="preserve">
+    <value>{0} を接続</value>
+  </data>
+  <data name="flows_copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="flows_create_key" xml:space="preserve">
+    <value>アクセスキーを作成</value>
+  </data>
+  <data name="flows_done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="flows_key_saved" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="flows_paste_key" xml:space="preserve">
+    <value>キーを貼り付けて Enter</value>
+  </data>
+  <data name="flows_secret_once" xml:space="preserve">
+    <value>シークレットを今すぐコピーしてください。再表示されません。</value>
+  </data>
+  <data name="flows_self_runs" xml:space="preserve">
+    <value>自分で実行</value>
+  </data>
+  <data name="flows_snippet" xml:space="preserve">
+    <value>Paste this</value>
+  </data>
+  <data name="flows_something_else_description" xml:space="preserve">
+    <value>A script, a server, a custom agent or your own app.</value>
+  </data>
+  <data name="flows_something_else_title" xml:space="preserve">
+    <value>Something else</value>
+  </data>
+  <data name="flows_test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="flows_works_as_agent" xml:space="preserve">
+    <value>Works as {0}</value>
+  </data>
+  <data name="flows_works_as_agent_description" xml:space="preserve">
+    <value>Its actions show as this agent, and the connection is filed on the agent.</value>
+  </data>
+  <data name="flows_works_as_me" xml:space="preserve">
+    <value>Works as me</value>
+  </data>
+  <data name="flows_works_as_me_description" xml:space="preserve">
+    <value>It can do what you can do, and its actions show as yours.</value>
+  </data>
+  <data name="flows_works_as_title" xml:space="preserve">
+    <value>Does {0} work as you or as an agent?</value>
+  </data>
+  <data name="format_ordinal_few" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="format_ordinal_one" xml:space="preserve">
+    <value>{0}</value>
+  </data>
   <data name="format_ordinal_other" xml:space="preserve">
     <value>{0}</value>
+  </data>
+  <data name="format_ordinal_two" xml:space="preserve">
+    <value>{0}</value>
+  </data>
+  <data name="google_sync_mode_box.Header" xml:space="preserve">
+    <value>Google のリスト</value>
+  </data>
+  <data name="google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google リストのリンク</value>
+  </data>
+  <data name="got_it.Content" xml:space="preserve">
+    <value>了解</value>
+  </data>
+  <data name="got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>了解</value>
+  </data>
+  <data name="grant_types_heading.Text" xml:space="preserve">
+    <value>グラントタイプ</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="help_nav_label.Text" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="help_title" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メッセージを隠す</value>
+  </data>
+  <data name="hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>メッセージを隠す</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>サイドバーを隠す</value>
+  </data>
+  <data name="hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>サイドバーを隠す</value>
   </data>
   <data name="high" xml:space="preserve">
     <value>高</value>
   </data>
+  <data name="hotkey_box.Header" xml:space="preserve">
+    <value>クイック追加のショートカット</value>
+  </data>
+  <data name="hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>クイック追加のショートカット</value>
+  </data>
   <data name="image_picker_uploading" xml:space="preserve">
     <value>アップロード中...</value>
+  </data>
+  <data name="insights_activity.Text" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>AIエージェント</value>
+  </data>
+  <data name="insights_completed.Text" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="insights_contributors.Text" xml:space="preserve">
+    <value>上位の貢献者</value>
+  </data>
+  <data name="insights_failed.Text" xml:space="preserve">
+    <value>インサイトを読み込めませんでした</value>
+  </data>
+  <data name="insights_lane_history_note.Text" xml:space="preserve">
+    <value>列の移動は今後記録されます。カードが移動するにつれて表示されます。</value>
+  </data>
+  <data name="insights_loading.Text" xml:space="preserve">
+    <value>インサイトを読み込み中…</value>
+  </data>
+  <data name="insights_new.Text" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="insights_no_activity.Text" xml:space="preserve">
+    <value>この期間のアクティビティはありません</value>
+  </data>
+  <data name="insights_not_enough_history.Text" xml:space="preserve">
+    <value>まだ十分な履歴がありません</value>
+  </data>
+  <data name="insights_time_in_lane.Text" xml:space="preserve">
+    <value>各列での滞在時間（中央値）</value>
+  </data>
+  <data name="insights_time_to_complete.Text" xml:space="preserve">
+    <value>完了までの時間（中央値）</value>
+  </data>
+  <data name="integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="integrations_2.Text" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="integrations_connected_as" xml:space="preserve">
+    <value>接続中のアカウント: </value>
+  </data>
+  <data name="integrations_github" xml:space="preserve">
+    <value>GitHub</value>
+  </data>
+  <data name="integrations_github_not_connected" xml:space="preserve">
+    <value>GitHub アカウントは接続されていません。</value>
+  </data>
+  <data name="integrations_google" xml:space="preserve">
+    <value>Google Tasks</value>
+  </data>
+  <data name="integrations_google_not_connected" xml:space="preserve">
+    <value>Google アカウントは接続されていません。</value>
+  </data>
+  <data name="integrations_new_list" xml:space="preserve">
+    <value>新しいリスト</value>
+  </data>
+  <data name="integrations_no_links" xml:space="preserve">
+    <value>リンクされたリストはまだありません。</value>
+  </data>
+  <data name="invite.Content" xml:space="preserve">
+    <value>招待</value>
+  </data>
+  <data name="invite_box.PlaceholderText" xml:space="preserve">
+    <value>メールで招待</value>
+  </data>
+  <data name="invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メールで招待</value>
   </data>
   <data name="language" xml:space="preserve">
     <value>言語</value>
   </data>
   <data name="language_settings" xml:space="preserve">
     <value>言語</value>
+  </data>
+  <data name="last_used.Text" xml:space="preserve">
+    <value>最終使用</value>
+  </data>
+  <data name="leave_list.Content" xml:space="preserve">
+    <value>リストから退出</value>
   </data>
   <data name="list_danger_zone" xml:space="preserve">
     <value>危険ゾーン</value>
@@ -408,6 +1635,63 @@
   </data>
   <data name="list_task_creator" xml:space="preserve">
     <value>タスク作成者</value>
+  </data>
+  <data name="listInsights_activityCounts" xml:space="preserve">
+    <value>作成 {0} · 編集 {1} · コメント {2}</value>
+  </data>
+  <data name="listInsights_completedTotal" xml:space="preserve">
+    <value>{0} 件完了</value>
+  </data>
+  <data name="listInsights_createdTotal" xml:space="preserve">
+    <value>新規 {0} 件</value>
+  </data>
+  <data name="listInsights_days30" xml:space="preserve">
+    <value>30日間</value>
+  </data>
+  <data name="listInsights_days7" xml:space="preserve">
+    <value>7日間</value>
+  </data>
+  <data name="listInsights_days90" xml:space="preserve">
+    <value>90日間</value>
+  </data>
+  <data name="listInsights_duration_days" xml:space="preserve">
+    <value>{0} 日</value>
+  </data>
+  <data name="listInsights_duration_hours" xml:space="preserve">
+    <value>{0} 時間</value>
+  </data>
+  <data name="listInsights_duration_minutes" xml:space="preserve">
+    <value>{0} 分</value>
+  </data>
+  <data name="listInsights_profileCounts" xml:space="preserve">
+    <value>完了 {0} · インスパイア {1} · サポート {2}</value>
+  </data>
+  <data name="listInsights_sampleSize" xml:space="preserve">
+    <value>{0} 件から</value>
+  </data>
+  <data name="list_conjunction" xml:space="preserve">
+    <value>{0}と{1}</value>
+  </data>
+  <data name="list_favorite_switch.Header" xml:space="preserve">
+    <value>お気に入り</value>
+  </data>
+  <data name="list_favorite_switch.OffContent" xml:space="preserve">
+    <value>お気に入りではありません</value>
+  </data>
+  <data name="list_favorite_switch.OnContent" xml:space="preserve">
+    <value>お気に入りに追加済み</value>
+  </data>
+  <data name="list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>お気に入り</value>
+  </data>
+  <data name="list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リスト画像</value>
+  </data>
+  <data name="list_image_caption.Text" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="list_insights.Header" xml:space="preserve">
+    <value>インサイト</value>
   </data>
   <data name="list_insights_activity" xml:space="preserve">
     <value>アクティビティ</value>
@@ -477,6 +1761,24 @@
   </data>
   <data name="list_insights_time_to_complete" xml:space="preserve">
     <value>完了までの時間（中央値）</value>
+  </data>
+  <data name="list_name_box.Header" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リスト名</value>
+  </data>
+  <data name="list_search_box.PlaceholderText" xml:space="preserve">
+    <value>リストを検索...</value>
+  </data>
+  <data name="list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストを検索...</value>
+  </data>
+  <data name="list_separator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="list_settings.Text" xml:space="preserve">
+    <value>リスト設定</value>
   </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>ボードとして表示</value>
@@ -571,7 +1873,34 @@
   <data name="list_settings_tab_project_agents" xml:space="preserve">
     <value>プロジェクトとエージェント</value>
   </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リスト設定</value>
+  </data>
+  <data name="list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>リスト設定</value>
+  </data>
+  <data name="list_settings_tab_admin.Text" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="list_settings_tab_list.Text" xml:space="preserve">
+    <value>リスト</value>
+  </data>
+  <data name="list_settings_tab_members.Text" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="list_transfer_confirm" xml:space="preserve">
+    <value>{0} さんが所有者になり、あなたはこのリストから退出します。元に戻すことはできません。</value>
+  </data>
+  <data name="list_transfer_title" xml:space="preserve">
+    <value>このリストを譲渡しますか？</value>
+  </data>
+  <data name="list_transfer_yes" xml:space="preserve">
+    <value>譲渡して退出</value>
+  </data>
   <data name="lists" xml:space="preserve">
+    <value>リスト</value>
+  </data>
+  <data name="lists.Text" xml:space="preserve">
     <value>リスト</value>
   </data>
   <data name="lists_add_list" xml:space="preserve">
@@ -775,8 +2104,17 @@
   <data name="lists_yearly" xml:space="preserve">
     <value>毎年</value>
   </data>
+  <data name="lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リスト</value>
+  </data>
+  <data name="lists_every_keyboard_shortcut_they_work.Text" xml:space="preserve">
+    <value>? ですべてのキーボードショートカットを表示します。修飾キーなしで使えます。n で新しいタスク、x でタスクの完了です。</value>
+  </data>
   <data name="low" xml:space="preserve">
     <value>低</value>
+  </data>
+  <data name="m.Content" xml:space="preserve">
+    <value>M</value>
   </data>
   <data name="mac_add_subtask" xml:space="preserve">
     <value>サブタスクを追加</value>
@@ -949,6 +2287,12 @@
   <data name="mac_view_board" xml:space="preserve">
     <value>ボード表示</value>
   </data>
+  <data name="mark_all_read.Content" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
+  <data name="mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
   <data name="medium" xml:space="preserve">
     <value>中</value>
   </data>
@@ -991,6 +2335,12 @@
   <data name="messages_updated" xml:space="preserve">
     <value>更新しました</value>
   </data>
+  <data name="mint_copilot_token.Content" xml:space="preserve">
+    <value>クラウドエージェントのトークンを発行</value>
+  </data>
+  <data name="mirrored_to.Text" xml:space="preserve">
+    <value>ミラー先</value>
+  </data>
   <data name="misc_cancel" xml:space="preserve">
     <value>キャンセル</value>
   </data>
@@ -999,6 +2349,9 @@
   </data>
   <data name="misc_save" xml:space="preserve">
     <value>保存</value>
+  </data>
+  <data name="months.Content" xml:space="preserve">
+    <value>月</value>
   </data>
   <data name="navigation_add_list" xml:space="preserve">
     <value>リストを追加</value>
@@ -1030,8 +2383,74 @@
   <data name="never" xml:space="preserve">
     <value>なし</value>
   </data>
+  <data name="never_ends.Content" xml:space="preserve">
+    <value>終了しない</value>
+  </data>
+  <data name="new_agent_name_box.PlaceholderText" xml:space="preserve">
+    <value>名前（小文字）</value>
+  </data>
+  <data name="new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新しいエージェント名</value>
+  </data>
+  <data name="new_client.Content" xml:space="preserve">
+    <value>新しいクライアント</value>
+  </data>
+  <data name="new_google_list_box.Header" xml:space="preserve">
+    <value>Google リストを作成する対象</value>
+  </data>
+  <data name="new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Google リストを作成するリスト</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>新しいリスト</value>
+  </data>
+  <data name="new_list_box.PlaceholderText" xml:space="preserve">
+    <value>新しいリスト</value>
+  </data>
+  <data name="new_secret.Content" xml:space="preserve">
+    <value>新しいシークレット</value>
+  </data>
+  <data name="new_status_box.PlaceholderText" xml:space="preserve">
+    <value>新しいステータス名</value>
+  </data>
+  <data name="new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新しいステータス名</value>
+  </data>
+  <data name="no_public_lists.Text" xml:space="preserve">
+    <value>閲覧できるものはまだありません。</value>
+  </data>
   <data name="none" xml:space="preserve">
     <value>なし</value>
+  </data>
+  <data name="not_mirrored.PlaceholderText" xml:space="preserve">
+    <value>ミラーしない</value>
+  </data>
+  <data name="not_synced_yet.Text" xml:space="preserve">
+    <value>まだ同期されていません</value>
+  </data>
+  <data name="nothing_new.Text" xml:space="preserve">
+    <value>新着はありません。</value>
+  </data>
+  <data name="notification_assigned" xml:space="preserve">
+    <value>あなたに割り当てられました</value>
+  </data>
+  <data name="notification_commented" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="notification_completed" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="notification_mentioned" xml:space="preserve">
+    <value>あなたをメンションしました</value>
+  </data>
+  <data name="notification_replied" xml:space="preserve">
+    <value>あなたに返信しました</value>
+  </data>
+  <data name="notification_status_changed" xml:space="preserve">
+    <value>ステータス変更</value>
   </data>
   <data name="notifications" xml:space="preserve">
     <value>通知</value>
@@ -1042,8 +2461,86 @@
   <data name="notifications_enable_push" xml:space="preserve">
     <value>プッシュ通知を有効にする</value>
   </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_empty" xml:space="preserve">
+    <value>新着はありません。</value>
+  </data>
+  <data name="notifications_heading.Text" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="notifications_mark_all_read" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
+  <data name="notifications_title" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクを開く</value>
+  </data>
+  <data name="outbox_refused" xml:space="preserve">
+    <value>{0} 件が拒否されました</value>
+  </data>
+  <data name="outbox_retry_none" xml:space="preserve">
+    <value>再試行するものはありません</value>
+  </data>
+  <data name="outbox_retry_sent" xml:space="preserve">
+    <value>{0} 件を再送信しました</value>
+  </data>
+  <data name="palette_box.PlaceholderText" xml:space="preserve">
+    <value>リストへ移動、タスクを開く、コマンドを実行</value>
+  </data>
+  <data name="palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コマンドパレット</value>
+  </data>
   <data name="passkey_error_not_supported" xml:space="preserve">
     <value>このデバイスではパスキーがサポートされていません</value>
+  </data>
+  <data name="passkeys_add" xml:space="preserve">
+    <value>パスキーを追加</value>
+  </data>
+  <data name="passkeys_added" xml:space="preserve">
+    <value>追加日: </value>
+  </data>
+  <data name="passkeys_hello_failed" xml:space="preserve">
+    <value>Windows Hello でパスキーを追加できませんでした: {0}</value>
+  </data>
+  <data name="passkeys_hello_options" xml:space="preserve">
+    <value>このサーバーのパスキーチャレンジを読み取れませんでした: {0}</value>
+  </data>
+  <data name="passkeys_manage_on_the_web" xml:space="preserve">
+    <value>ウェブで管理</value>
+  </data>
+  <data name="passkeys_none" xml:space="preserve">
+    <value>まだパスキーが登録されていません</value>
+  </data>
+  <data name="passkeys_note" xml:space="preserve">
+    <value>パスキーを使うと、パスワードなしでサインインできます。ここで Windows Hello を使い、顔、指紋、または PIN でパスキーを追加できます。</value>
+  </data>
+  <data name="passkeys_rename" xml:space="preserve">
+    <value>名称変更</value>
+  </data>
+  <data name="passkeys_rename_prompt" xml:space="preserve">
+    <value>このパスキーに名前を付けてください</value>
+  </data>
+  <data name="passkeys_revoke" xml:space="preserve">
+    <value>取り消す</value>
+  </data>
+  <data name="passkeys_revoke_confirm" xml:space="preserve">
+    <value>このパスキーを取り消しますか？今後このパスキーではサインインできなくなります。</value>
+  </data>
+  <data name="passkeys_revoke_yes" xml:space="preserve">
+    <value>取り消す</value>
+  </data>
+  <data name="passkeys_synced" xml:space="preserve">
+    <value>同期済み</value>
+  </data>
+  <data name="paste_a_key_then_enter.PlaceholderText" xml:space="preserve">
+    <value>キーを貼り付けて Enter</value>
   </data>
   <data name="picker_afternoon" xml:space="preserve">
     <value>午後</value>
@@ -1081,11 +2578,32 @@
   <data name="picker_tomorrow" xml:space="preserve">
     <value>明日</value>
   </data>
+  <data name="picker_assignee" xml:space="preserve">
+    <value>担当者</value>
+  </data>
+  <data name="picker_options_for" xml:space="preserve">
+    <value>{0} のオプション</value>
+  </data>
+  <data name="picker_priority" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="picker_status" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="powered_by.Text" xml:space="preserve">
+    <value>Powered by </value>
+  </data>
   <data name="preferences" xml:space="preserve">
     <value>基本設定</value>
   </data>
   <data name="priority" xml:space="preserve">
     <value>優先度</value>
+  </data>
+  <data name="priority.Header" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの優先度</value>
   </data>
   <data name="priority_high" xml:space="preserve">
     <value>高</value>
@@ -1101,6 +2619,36 @@
   </data>
   <data name="priority_urgent" xml:space="preserve">
     <value>緊急</value>
+  </data>
+  <data name="priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="privacy.Text" xml:space="preserve">
+    <value>プライバシー</value>
+  </data>
+  <data name="privacy_nav_label.Text" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="privacy_title" xml:space="preserve">
+    <value>プライバシーポリシー</value>
+  </data>
+  <data name="private.Content" xml:space="preserve">
+    <value>非公開</value>
   </data>
   <data name="profile_ai_agent" xml:space="preserve">
     <value>AIエージェント</value>
@@ -1144,6 +2692,207 @@
   <data name="profile_your_tasks" xml:space="preserve">
     <value>あなたのタスク</value>
   </data>
+  <data name="profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>プロフィール写真</value>
+  </data>
+  <data name="projectMode_goals_addGoal" xml:space="preserve">
+    <value>目標を追加</value>
+  </data>
+  <data name="projectMode_goals_addGuardrail" xml:space="preserve">
+    <value>ガードレールを追加</value>
+  </data>
+  <data name="projectMode_goals_counts" xml:space="preserve">
+    <value>目標: {0} · ガードレール: {1}</value>
+  </data>
+  <data name="projectMode_goals_currentPlaceholder" xml:space="preserve">
+    <value>現在</value>
+  </data>
+  <data name="projectMode_goals_currentValue" xml:space="preserve">
+    <value>現在: {0}</value>
+  </data>
+  <data name="projectMode_goals_edit" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
+    <value>目標(例: 長期的なリターンを最大化する)</value>
+  </data>
+  <data name="projectMode_goals_goalsHeading" xml:space="preserve">
+    <value>目標</value>
+  </data>
+  <data name="projectMode_goals_guardrailPlaceholder" xml:space="preserve">
+    <value>ガードレール(例: 適用される法律に違反しない)</value>
+  </data>
+  <data name="projectMode_goals_guardrailsHeading" xml:space="preserve">
+    <value>ガードレール</value>
+  </data>
+  <data name="projectMode_goals_intro" xml:space="preserve">
+    <value>このプロジェクトの目的と、してはいけないこと。ここで働く人もエージェントも両方を読むので、指示は短くできます。</value>
+  </data>
+  <data name="projectMode_goals_kindEnforced" xml:space="preserve">
+    <value>強制</value>
+  </data>
+  <data name="projectMode_goals_kindHint" xml:space="preserve">
+    <value>宣言型: 人とエージェントが判断します。強制型: プログラムが検証します。</value>
+  </data>
+  <data name="projectMode_goals_kindLabel" xml:space="preserve">
+    <value>確認方法</value>
+  </data>
+  <data name="projectMode_goals_kindStated" xml:space="preserve">
+    <value>設定済み</value>
+  </data>
+  <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
+    <value>指標</value>
+  </data>
+  <data name="projectMode_goals_remove" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="projectMode_goals_saveFailed" xml:space="preserve">
+    <value>目標とガードレールを保存できませんでした。もう一度お試しください。</value>
+  </data>
+  <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
+    <value>目標</value>
+  </data>
+  <data name="projectMode_goals_targetValue" xml:space="preserve">
+    <value>目標値: {0}</value>
+  </data>
+  <data name="projectMode_goals_title" xml:space="preserve">
+    <value>目標とガードレール</value>
+  </data>
+  <data name="project_board_emptied.Text" xml:space="preserve">
+    <value>このボードには行がありません</value>
+  </data>
+  <data name="project_board_emptied_hint.Text" xml:space="preserve">
+    <value>リストを追加すると行が戻ります。何も削除されていません。</value>
+  </data>
+  <data name="project_board_hint.Text" xml:space="preserve">
+    <value>サイドバーからリストをドラッグして行を追加</value>
+  </data>
+  <data name="project_board_no_rows.Text" xml:space="preserve">
+    <value>このプロジェクトにはまだリストがありません</value>
+  </data>
+  <data name="project_board_no_rows_hint.Text" xml:space="preserve">
+    <value>このプロジェクトのリストは、ボードの行になります。</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>プロジェクトボード</value>
+  </data>
+  <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>プロジェクトボード</value>
+  </data>
+  <data name="projects.Text" xml:space="preserve">
+    <value>プロジェクト</value>
+  </data>
+  <data name="provider_key_manage.Content" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="provider_key_used_by.Text" xml:space="preserve">
+    <value>使用元: </value>
+  </data>
+  <data name="provider_keys_empty.Text" xml:space="preserve">
+    <value>No provider keys stored.</value>
+  </data>
+  <data name="provider_keys_title.Text" xml:space="preserve">
+    <value>Provider keys</value>
+  </data>
+  <data name="public.Content" xml:space="preserve">
+    <value>公開</value>
+  </data>
+  <data name="public_list_close.Content" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="public_list_opening.Text" xml:space="preserve">
+    <value>リストを開いています…</value>
+  </data>
+  <data name="public_list_report_on_web.Content" xml:space="preserve">
+    <value>ウェブで報告</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>公開リスト</value>
+  </data>
+  <data name="public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>公開リストを見る</value>
+  </data>
+  <data name="public_lists_heading.Text" xml:space="preserve">
+    <value>公開リスト</value>
+  </data>
+  <data name="push_toggle.Header" xml:space="preserve">
+    <value>プッシュリマインダー</value>
+  </data>
+  <data name="push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>プッシュリマインダー</value>
+  </data>
+  <data name="quick_add_box.PlaceholderText" xml:space="preserve">
+    <value>タスクを追加...</value>
+  </data>
+  <data name="quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>優先度</value>
+  </data>
+  <data name="quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>低</value>
+  </data>
+  <data name="quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>中</value>
+  </data>
+  <data name="quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスク設定</value>
+  </data>
+  <data name="quickadd_added" xml:space="preserve">
+    <value>追加しました: </value>
+  </data>
+  <data name="quiet_end_box.Header" xml:space="preserve">
+    <value>終了日</value>
+  </data>
+  <data name="quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>サイレント終了時刻</value>
+  </data>
+  <data name="quiet_hours.Text" xml:space="preserve">
+    <value>通知停止時間</value>
+  </data>
+  <data name="quiet_start_box.Header" xml:space="preserve">
+    <value>開始</value>
+  </data>
+  <data name="quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>サイレント開始時刻</value>
+  </data>
+  <data name="quiet_toggle.Header" xml:space="preserve">
+    <value>夜間はリマインダーを送らない</value>
+  </data>
+  <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>通知停止時間</value>
+  </data>
+  <data name="reconnect_stream.Content" xml:space="preserve">
+    <value>再接続</value>
+  </data>
+  <data name="reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>ライブストリームを今すぐ再試行</value>
+  </data>
+  <data name="redirect_uris_box.Header" xml:space="preserve">
+    <value>リダイレクト URI（1 行に 1 つ）</value>
+  </data>
+  <data name="redirect_uris_box.PlaceholderText" xml:space="preserve">
+    <value>https://example.com/callback</value>
+  </data>
+  <data name="redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リダイレクトURI</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントを更新</value>
+  </data>
+  <data name="refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>コメントを更新</value>
+  </data>
+  <data name="refresh_comments_label.Text" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="register.Content" xml:space="preserve">
+    <value>登録</value>
+  </data>
   <data name="reminder_15_minutes_before" xml:space="preserve">
     <value>15分前</value>
   </data>
@@ -1155,6 +2904,9 @@
   </data>
   <data name="reminder_5_minutes_before" xml:space="preserve">
     <value>5分前</value>
+  </data>
+  <data name="reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リマインダー</value>
   </data>
   <data name="reminder_at_due_time" xml:space="preserve">
     <value>期限時</value>
@@ -1171,7 +2923,19 @@
   <data name="reminder_week_before" xml:space="preserve">
     <value>1週間前</value>
   </data>
+  <data name="reminder_set" xml:space="preserve">
+    <value>リマインダーを設定しました</value>
+  </data>
+  <data name="reminder_toast_complete" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="reminder_toast_snooze" xml:space="preserve">
+    <value>{0} 分スヌーズ</value>
+  </data>
   <data name="reminders" xml:space="preserve">
+    <value>リマインダー</value>
+  </data>
+  <data name="reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>リマインダー</value>
   </data>
   <data name="reminders_complete" xml:space="preserve">
@@ -1195,20 +2959,59 @@
   <data name="reminders_unlink" xml:space="preserve">
     <value>リンク解除</value>
   </data>
+  <data name="reminders_2.Text" xml:space="preserve">
+    <value>リマインダー</value>
+  </data>
+  <data name="remove.Content" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>この行を削除</value>
+  </data>
+  <data name="remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>この行を削除</value>
+  </data>
+  <data name="remove_list_image.Content" xml:space="preserve">
+    <value>画像を削除</value>
+  </data>
+  <data name="remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>リストの画像を削除</value>
+  </data>
+  <data name="rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>パスキーの名前を変更</value>
+  </data>
+  <data name="repeat.Header" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
+  <data name="repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの繰り返し</value>
+  </data>
   <data name="repeat_ends_after" xml:space="preserve">
     <value>({0}x)</value>
   </data>
   <data name="repeat_ends_on" xml:space="preserve">
     <value>{0}まで</value>
   </data>
+  <data name="repeat_every_n_days_one" xml:space="preserve">
+    <value>{0}日ごと</value>
+  </data>
   <data name="repeat_every_n_days_other" xml:space="preserve">
     <value>{0}日ごと</value>
+  </data>
+  <data name="repeat_every_n_months_one" xml:space="preserve">
+    <value>{0}か月ごと</value>
   </data>
   <data name="repeat_every_n_months_other" xml:space="preserve">
     <value>{0}か月ごと</value>
   </data>
+  <data name="repeat_every_n_weeks_one" xml:space="preserve">
+    <value>{0}週間ごと</value>
+  </data>
   <data name="repeat_every_n_weeks_other" xml:space="preserve">
     <value>{0}週間ごと</value>
+  </data>
+  <data name="repeat_every_n_years_one" xml:space="preserve">
+    <value>{0}年ごと</value>
   </data>
   <data name="repeat_every_n_years_other" xml:space="preserve">
     <value>{0}年ごと</value>
@@ -1230,6 +3033,54 @@
   </data>
   <data name="repeat_on_weekdays" xml:space="preserve">
     <value>{0}に</value>
+  </data>
+  <data name="repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
+  <data name="repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>終了</value>
+  </data>
+  <data name="repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>回数</value>
+  </data>
+  <data name="repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>終了日</value>
+  </data>
+  <data name="repeat_from_due_date_2.Header" xml:space="preserve">
+    <value>期限日から数える</value>
+  </data>
+  <data name="repeat_from_due_date_2.OffContent" xml:space="preserve">
+    <value>完了したとき</value>
+  </data>
+  <data name="repeat_from_due_date_2.OnContent" xml:space="preserve">
+    <value>期限</value>
+  </data>
+  <data name="repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>間隔</value>
+  </data>
+  <data name="repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>月の日付</value>
+  </data>
+  <data name="repeat_month_same_date.Content" xml:space="preserve">
+    <value>毎月同じ日付</value>
+  </data>
+  <data name="repeat_month_same_weekday.Content" xml:space="preserve">
+    <value>毎月同じ曜日</value>
+  </data>
+  <data name="repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>繰り返しの基準</value>
+  </data>
+  <data name="repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>月の第何週</value>
+  </data>
+  <data name="repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>曜日</value>
+  </data>
+  <data name="repeat_none" xml:space="preserve">
+    <value>繰り返さない</value>
+  </data>
+  <data name="repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="repeating_1st" xml:space="preserve">
     <value>第1</value>
@@ -1333,17 +3184,107 @@
   <data name="repeating_years" xml:space="preserve">
     <value>年</value>
   </data>
+  <data name="reply.Content" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントに返信</value>
+  </data>
+  <data name="reply_2.PlaceholderText" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返信</value>
+  </data>
+  <data name="report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>問題を報告</value>
+  </data>
+  <data name="repository.Header" xml:space="preserve">
+    <value>リポジトリ</value>
+  </data>
+  <data name="repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コーディングエージェントのリポジトリ</value>
+  </data>
   <data name="retry" xml:space="preserve">
     <value>再試行</value>
+  </data>
+  <data name="retry_refused_writes.Content" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>拒否された書き込みを再送信</value>
+  </data>
+  <data name="revoke.Content" xml:space="preserve">
+    <value>取り消す</value>
+  </data>
+  <data name="revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>パスキーを取り消す</value>
+  </data>
+  <data name="role_admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="role_member" xml:space="preserve">
+    <value>メンバー</value>
+  </data>
+  <data name="role_owner" xml:space="preserve">
+    <value>オーナー</value>
+  </data>
+  <data name="role_viewer" xml:space="preserve">
+    <value>閲覧者</value>
+  </data>
+  <data name="rows_empty" xml:space="preserve">
+    <value>整理整頓の時間です！最初のタスクを追加して始めましょう。</value>
+  </data>
+  <data name="s.Content" xml:space="preserve">
+    <value>S</value>
   </data>
   <data name="save" xml:space="preserve">
     <value>保存</value>
   </data>
+  <data name="save.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="save_2.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>コメントを保存</value>
+  </data>
+  <data name="save_custom_repeat.Content" xml:space="preserve">
+    <value>カスタム繰り返しを保存</value>
+  </data>
+  <data name="scopes_heading.Text" xml:space="preserve">
+    <value>スコープ</value>
+  </data>
   <data name="search_placeholder" xml:space="preserve">
     <value>タスクやユーザーを検索</value>
   </data>
+  <data name="search_box.PlaceholderText" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
+  <data name="search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
+  <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>送信</value>
+  </data>
+  <data name="send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="send_2.Content" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返信を送信</value>
+  </data>
+  <data name="send_a_test.Content" xml:space="preserve">
+    <value>テストを送信</value>
   </data>
   <data name="settings" xml:space="preserve">
     <value>設定</value>
@@ -1711,6 +3652,93 @@
   <data name="settings_task_display_project" xml:space="preserve">
     <value>プロジェクト</value>
   </data>
+  <data name="settings_account" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="settings_account_line" xml:space="preserve">
+    <value>プロフィール、メール認証、アクセス設定</value>
+  </data>
+  <data name="settings_agents" xml:space="preserve">
+    <value>AIエージェント</value>
+  </data>
+  <data name="settings_agents_connections" xml:space="preserve">
+    <value>Agents &amp; Connections</value>
+  </data>
+  <data name="settings_agents_connections_line" xml:space="preserve">
+    <value>Agents, and what can access {0} or be accessed by it</value>
+  </data>
+  <data name="settings_agents_line" xml:space="preserve">
+    <value>AI アシスタントとコーディングエージェント（お客様の API キーを使用）</value>
+  </data>
+  <data name="settings_appearance" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="settings_appearance_line" xml:space="preserve">
+    <value>テーマ、色、クイック追加のショートカット</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="settings_connections" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="settings_connections_line" xml:space="preserve">
+    <value>あなたのアカウントとして動作できるものすべて</value>
+  </data>
+  <data name="settings_contacts_line" xml:space="preserve">
+    <value>コラボレーター提案のために連絡先をインポート</value>
+  </data>
+  <data name="settings_data" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="settings_data_line" xml:space="preserve">
+    <value>すべてのタスク、リスト、アカウントデータをダウンロード</value>
+  </data>
+  <data name="settings_feedback_line" xml:space="preserve">
+    <value>問題点や足りない点をお知らせください</value>
+  </data>
+  <data name="settings_heading.Text" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="settings_help_line" xml:space="preserve">
+    <value>トラブルシューティングガイドとサポートへの問い合わせ</value>
+  </data>
+  <data name="settings_integrations" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="settings_integrations_line" xml:space="preserve">
+    <value>Google のリスト、Webhook、Copilot</value>
+  </data>
+  <data name="settings_privacy_line" xml:space="preserve">
+    <value>データの取り扱いについて</value>
+  </data>
+  <data name="settings_reminders" xml:space="preserve">
+    <value>リマインダー</value>
+  </data>
+  <data name="settings_reminders_line" xml:space="preserve">
+    <value>リマインダー、プッシュ通知、カレンダー同期</value>
+  </data>
+  <data name="settings_section_title.Text" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>設定のセクション</value>
+  </data>
+  <data name="settings_subtitle.Text" xml:space="preserve">
+    <value>アカウントと設定を管理</value>
+  </data>
+  <data name="settings_tasks_line" xml:space="preserve">
+    <value>タスクのデフォルト動作とメールからタスクを作成する設定</value>
+  </data>
+  <data name="settings_terms_line" xml:space="preserve">
+    <value>同意した利用規約</value>
+  </data>
+  <data name="settings_title.Text" xml:space="preserve">
+    <value>設定</value>
+  </data>
   <data name="share_generating_link" xml:space="preserve">
     <value>リンクを生成中...</value>
   </data>
@@ -1722,6 +3750,36 @@
   </data>
   <data name="share_share_task" xml:space="preserve">
     <value>タスクを共有</value>
+  </data>
+  <data name="shared.Content" xml:space="preserve">
+    <value>共有</value>
+  </data>
+  <data name="shared_with.Text" xml:space="preserve">
+    <value>共有相手</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>メッセージを表示</value>
+  </data>
+  <data name="show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>メッセージを表示</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>サイドバーを表示</value>
+  </data>
+  <data name="show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>サイドバーを表示</value>
+  </data>
+  <data name="show_system_comments.Content" xml:space="preserve">
+    <value>システムを表示</value>
+  </data>
+  <data name="show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>システムコメントを表示</value>
+  </data>
+  <data name="sign_in_button.Content" xml:space="preserve">
+    <value>ブラウザーでサインイン</value>
+  </data>
+  <data name="sign_out.Content" xml:space="preserve">
+    <value>ログアウト</value>
   </data>
   <data name="smart_offset_1_day" xml:space="preserve">
     <value>1日</value>
@@ -1753,8 +3811,44 @@
   <data name="smart_time_20_00" xml:space="preserve">
     <value>午後8:00</value>
   </data>
+  <data name="smart_default_due_date" xml:space="preserve">
+    <value>デフォルトの期限</value>
+  </data>
+  <data name="smart_default_due_date_hint" xml:space="preserve">
+    <value>メールで作成されたタスクの期限は、送信からこの期間後になります。</value>
+  </data>
+  <data name="smart_default_due_time" xml:space="preserve">
+    <value>デフォルトの期限時刻</value>
+  </data>
+  <data name="smart_default_due_time_hint" xml:space="preserve">
+    <value>メールで作成されたタスクの期限時刻です。</value>
+  </data>
+  <data name="smart_email_to_task" xml:space="preserve">
+    <value>メールからタスク作成</value>
+  </data>
+  <data name="smart_email_to_task_hint" xml:space="preserve">
+    <value>次のアドレスにメールを送るとタスクを作成できます</value>
+  </data>
+  <data name="smart_parsing" xml:space="preserve">
+    <value>スマートタスク作成</value>
+  </data>
+  <data name="smart_parsing_hint" xml:space="preserve">
+    <value>追加ボックスに入力した内容からリストのハッシュタグを読み取ります。「Pushups #health」と入力すると、タスク名が Pushups になり、Health リストに追加されます。デバイス間で同期されます。</value>
+  </data>
+  <data name="smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>スマートタスク作成</value>
+  </data>
+  <data name="smart_subtasks" xml:space="preserve">
+    <value>サブタスク</value>
+  </data>
+  <data name="smart_subtasks_hint" xml:space="preserve">
+    <value>リストでのサブタスクの表示方法です。デバイス間で同期されます。</value>
+  </data>
   <data name="smart_task_creations" xml:space="preserve">
     <value>スマートタスク作成</value>
+  </data>
+  <data name="smart_title" xml:space="preserve">
+    <value>タスク</value>
   </data>
   <data name="sort" xml:space="preserve">
     <value>並べ替え</value>
@@ -1786,11 +3880,29 @@
   <data name="status_retry_now" xml:space="preserve">
     <value>再試行</value>
   </data>
+  <data name="status_live_updates_off.Text" xml:space="preserve">
+    <value>ライブ更新はオフです</value>
+  </data>
+  <data name="status_offline.Text" xml:space="preserve">
+    <value>オフライン</value>
+  </data>
+  <data name="statuses.Text" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="subtask_box.PlaceholderText" xml:space="preserve">
+    <value>サブタスクを追加</value>
+  </data>
   <data name="subtasks" xml:space="preserve">
+    <value>サブタスク</value>
+  </data>
+  <data name="subtasks.Text" xml:space="preserve">
     <value>サブタスク</value>
   </data>
   <data name="subtasks_promote_drop_target" xml:space="preserve">
     <value>ここにドロップして親タスクから外す</value>
+  </data>
+  <data name="subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>サブタスク</value>
   </data>
   <data name="sync_account" xml:space="preserve">
     <value>アカウント</value>
@@ -1810,6 +3922,15 @@
   <data name="sync_unlink" xml:space="preserve">
     <value>リンク解除</value>
   </data>
+  <data name="sync_now.Content" xml:space="preserve">
+    <value>今すぐ同期</value>
+  </data>
+  <data name="t.Content" xml:space="preserve">
+    <value>T</value>
+  </data>
+  <data name="task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクのアクション</value>
+  </data>
   <data name="task_detail_description_preview" xml:space="preserve">
     <value>プレビュー</value>
   </data>
@@ -1821,6 +3942,12 @@
   </data>
   <data name="task_edit_copy_to_lists" xml:space="preserve">
     <value>マイリストにコピー</value>
+  </data>
+  <data name="task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクID</value>
+  </data>
+  <data name="tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスク</value>
   </data>
   <data name="tasks_addNewTask" xml:space="preserve">
     <value>新しいタスクを追加</value>
@@ -1990,6 +4117,33 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>対応しない</value>
   </data>
+  <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
+    <value>{0} さんに割り当て済み</value>
+  </data>
+  <data name="tasks_confirmCompleteUnassigned" xml:space="preserve">
+    <value>担当: なし</value>
+  </data>
+  <data name="tasks_markAsDone" xml:space="preserve">
+    <value>完了にする</value>
+  </data>
+  <data name="tasks_markAsTodo" xml:space="preserve">
+    <value>やることに戻す</value>
+  </data>
+  <data name="tasks_nav_label.Text" xml:space="preserve">
+    <value>タスク</value>
+  </data>
+  <data name="tasks_unassigned_mark" xml:space="preserve">
+    <value>未</value>
+  </data>
+  <data name="terms_nav_label.Text" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
+  <data name="terms_title" xml:space="preserve">
+    <value>利用規約</value>
+  </data>
   <data name="theme_auto" xml:space="preserve">
     <value>自動</value>
   </data>
@@ -2001,6 +4155,24 @@
   </data>
   <data name="theme_ocean" xml:space="preserve">
     <value>オーシャン</value>
+  </data>
+  <data name="theme_box.Header" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>外観</value>
+  </data>
+  <data name="this_list_has_no_board.Text" xml:space="preserve">
+    <value>このリストにはボードがありません</value>
+  </data>
+  <data name="this_list_has_no_conversation_yet.Text" xml:space="preserve">
+    <value>このリストにはまだ会話がありません。</value>
+  </data>
+  <data name="three_things_worth_knowing.Text" xml:space="preserve">
+    <value>知っておきたい 3 つのこと</value>
+  </data>
+  <data name="time.Text" xml:space="preserve">
+    <value>時刻</value>
   </data>
   <data name="time_at_due_time" xml:space="preserve">
     <value>期限時</value>
@@ -2047,6 +4219,42 @@
   <data name="timer_tap_to_change" xml:space="preserve">
     <value>時間をタップして変更</value>
   </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タイマー</value>
+  </data>
+  <data name="timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>タイマー</value>
+  </data>
+  <data name="timer_hours_minutes" xml:space="preserve">
+    <value>{0}時間{1}分</value>
+  </data>
+  <data name="timer_logged" xml:space="preserve">
+    <value>{0} 記録済み</value>
+  </data>
+  <data name="timer_minutes" xml:space="preserve">
+    <value>{0}分</value>
+  </data>
+  <data name="timer_start" xml:space="preserve">
+    <value>タイマーを開始</value>
+  </data>
+  <data name="timer_stop" xml:space="preserve">
+    <value>タイマーを停止</value>
+  </data>
+  <data name="title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクのタイトル</value>
+  </data>
+  <data name="titles_oneLine" xml:space="preserve">
+    <value>1行</value>
+  </data>
+  <data name="titles_setting" xml:space="preserve">
+    <value>タスクのタイトル</value>
+  </data>
+  <data name="titles_twoLines" xml:space="preserve">
+    <value>2行</value>
+  </data>
+  <data name="titles_wrap" xml:space="preserve">
+    <value>折り返す</value>
+  </data>
   <data name="tradeoff_good" xml:space="preserve">
     <value>良い</value>
   </data>
@@ -2062,6 +4270,18 @@
   <data name="tradeoff_very_poor" xml:space="preserve">
     <value>除外</value>
   </data>
+  <data name="transfer_nobody.Text" xml:space="preserve">
+    <value>譲渡できる相手がまだいません。先に誰かを招待してください。</value>
+  </data>
+  <data name="transfer_ownership.Content" xml:space="preserve">
+    <value>所有権を移転</value>
+  </data>
+  <data name="transfer_ownership_line.Text" xml:space="preserve">
+    <value>このリストを別のメンバーに譲渡します。同時にあなたはリストから退出します。</value>
+  </data>
+  <data name="transfer_unavailable.Text" xml:space="preserve">
+    <value>ここからはまだ利用できません。ウェブアプリをご利用ください。</value>
+  </data>
   <data name="update_action" xml:space="preserve">
     <value>アップデート</value>
   </data>
@@ -2070,6 +4290,39 @@
   </data>
   <data name="user_menu_refresh_data" xml:space="preserve">
     <value>データを更新</value>
+  </data>
+  <data name="user_unknown" xml:space="preserve">
+    <value>不明なユーザー</value>
+  </data>
+  <data name="verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>確認状況</value>
+  </data>
+  <data name="w.Content" xml:space="preserve">
+    <value>W</value>
+  </data>
+  <data name="wait_confirm" xml:space="preserve">
+    <value>待機中に移動</value>
+  </data>
+  <data name="wait_explanation" xml:space="preserve">
+    <value>{0} は、日付または別のタスクを待っている状態です。人の対応を待つ場合は待機ではありません。その人の受信トレイに送ってください。</value>
+  </data>
+  <data name="wait_keep_assigned" xml:space="preserve">
+    <value>担当者を維持</value>
+  </data>
+  <data name="wait_on_label" xml:space="preserve">
+    <value>待機中のタスク</value>
+  </data>
+  <data name="wait_on_placeholder" xml:space="preserve">
+    <value>タスクを検索</value>
+  </data>
+  <data name="wait_title" xml:space="preserve">
+    <value>何を待ちますか？</value>
+  </data>
+  <data name="wait_until_label" xml:space="preserve">
+    <value>日付まで待機…</value>
+  </data>
+  <data name="wait_until_placeholder" xml:space="preserve">
+    <value>日付を選択…</value>
   </data>
   <data name="waiting_prompt_confirm" xml:space="preserve">
     <value>待機中に移動</value>
@@ -2110,7 +4363,130 @@
   <data name="waiting_prompt_until" xml:space="preserve">
     <value>日付まで待機…</value>
   </data>
+  <data name="waiting_for_your_browser.Text" xml:space="preserve">
+    <value>ブラウザーを待っています…</value>
+  </data>
+  <data name="waiting_on_add.Content" xml:space="preserve">
+    <value>待機するタスクを追加</value>
+  </data>
+  <data name="waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>待機するタスクを追加</value>
+  </data>
+  <data name="waiting_on_empty.Text" xml:space="preserve">
+    <value>待機中のタスクはありません</value>
+  </data>
+  <data name="waiting_on_hidden.Text" xml:space="preserve">
+    <value>閲覧できないタスク</value>
+  </data>
+  <data name="waiting_on_no_results.Text" xml:space="preserve">
+    <value>一致するタスクがありません</value>
+  </data>
+  <data name="waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>このタスクを待たない</value>
+  </data>
+  <data name="waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>待機中のタスク</value>
+  </data>
+  <data name="waiting_on_search.PlaceholderText" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
+  <data name="waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>タスクを検索…</value>
+  </data>
+  <data name="webhook_credentials_line.Text" xml:space="preserve">
+    <value>Webhook サーバーは、署名シークレットに加えて、クライアント認証情報のペアでコールバックします。ここで発行できます。表示されるのは 1 回だけです。</value>
+  </data>
+  <data name="webhook_manage_line.Text" xml:space="preserve">
+    <value>This agent receives work at a webhook server you host.</value>
+  </data>
+  <data name="webhook_url_box.PlaceholderText" xml:space="preserve">
+    <value>https://your-server.com/webhook</value>
+  </data>
+  <data name="webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Webhook URL</value>
+  </data>
+  <data name="week_fifth.Content" xml:space="preserve">
+    <value>第5</value>
+  </data>
+  <data name="week_first.Content" xml:space="preserve">
+    <value>第1</value>
+  </data>
+  <data name="week_fourth.Content" xml:space="preserve">
+    <value>第4</value>
+  </data>
+  <data name="week_last.Content" xml:space="preserve">
+    <value>最終</value>
+  </data>
+  <data name="week_second.Content" xml:space="preserve">
+    <value>第2</value>
+  </data>
+  <data name="week_third.Content" xml:space="preserve">
+    <value>第3</value>
+  </data>
+  <data name="weekday_friday.Content" xml:space="preserve">
+    <value>金曜日</value>
+  </data>
+  <data name="weekday_monday.Content" xml:space="preserve">
+    <value>月曜日</value>
+  </data>
+  <data name="weekday_saturday.Content" xml:space="preserve">
+    <value>土曜日</value>
+  </data>
+  <data name="weekday_sunday.Content" xml:space="preserve">
+    <value>日曜日</value>
+  </data>
+  <data name="weekday_thursday.Content" xml:space="preserve">
+    <value>木曜日</value>
+  </data>
+  <data name="weekday_tuesday.Content" xml:space="preserve">
+    <value>火曜日</value>
+  </data>
+  <data name="weekday_wednesday.Content" xml:space="preserve">
+    <value>水曜日</value>
+  </data>
+  <data name="weeks.Content" xml:space="preserve">
+    <value>週</value>
+  </data>
   <data name="welcome_sign_in" xml:space="preserve">
     <value>サインイン</value>
+  </data>
+  <data name="what_it_is_for.PlaceholderText" xml:space="preserve">
+    <value>用途</value>
+  </data>
+  <data name="what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新しいクライアント名</value>
+  </data>
+  <data name="when.Header" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの日時</value>
+  </data>
+  <data name="when_2.Text" xml:space="preserve">
+    <value>日時</value>
+  </data>
+  <data name="when_time.Header" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>デフォルトの時刻</value>
+  </data>
+  <data name="won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>対応しない</value>
+  </data>
+  <data name="years.Content" xml:space="preserve">
+    <value>年</value>
+  </data>
+  <data name="your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="your_data_2.Text" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="your_own_agents.Text" xml:space="preserve">
+    <value>自分のエージェント</value>
+  </data>
+  <data name="your_tasks_on_this_machine_and.Text" xml:space="preserve">
+    <value>このマシンでも、他のどこでも、あなたのタスクを。</value>
   </data>
 </root>

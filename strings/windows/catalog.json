@@ -1,0 +1,1065 @@
+{
+  "$comment": "Windows' own resw names (ADEV-554), generated into the Windows resw only and spelled exactly as Windows spells them. See strings/README.md.",
+  "keys": {
+    "account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "account_2.Text": {},
+    "account_account_id": {},
+    "account_and_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "account_and_settings.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "account_change_email": {},
+    "account_change_photo": {},
+    "account_created": {},
+    "account_delete_button": {},
+    "account_delete_title": {},
+    "account_delete_warning": {},
+    "account_display_name": {},
+    "account_email_change_sent": {},
+    "account_information": {},
+    "account_last_updated": {},
+    "account_new_email": {},
+    "account_not_verified": {},
+    "account_passkeys": {},
+    "account_photo_hint": {},
+    "account_profile": {},
+    "account_resend": {},
+    "account_save": {},
+    "account_type_to_confirm": {},
+    "account_verification": {},
+    "account_verification_sent": {},
+    "account_verified": {},
+    "account_verified_via_provider": {},
+    "account_waiting_for": {},
+    "acts_as.Text": {},
+    "add.Content": {},
+    "add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_a_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_a_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "add_board_row.Content": {},
+    "add_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_card_to_column.PlaceholderText": {},
+    "add_card_to_column.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "add_connection.Content": {},
+    "added.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "agent.Header": {},
+    "agent.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "agent_modes.Text": {},
+    "agents_connect": {},
+    "agents_connections_agents_line": {},
+    "agents_connections_agents_title": {},
+    "agents_connections_app_can_access_line": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "agents_connections_app_can_access_title": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "agents_connections_can_access_app_line": {},
+    "agents_connections_can_access_app_title": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "agents_how_api": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "agents_how_off": {},
+    "agents_how_polling": {},
+    "agents_how_webhook": {},
+    "agents_key_set": {},
+    "agents_last_seen": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "agents_manage": {},
+    "agents_never_seen": {},
+    "agents_no_key": {},
+    "agents_secret_title": {},
+    "ai_agents.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "ai_agents_2.Text": {},
+    "all_filters.Header": {},
+    "appearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "appearance_2.Text": {},
+    "appearance_apply": {},
+    "appearance_hotkey": {},
+    "appearance_hotkey_hint": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "apply_hotkey.Content": {},
+    "apply_hotkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "assignee.Header": {},
+    "assignee.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "assignee_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "attach_a_file.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "attach_a_file.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "attachments.Text": {},
+    "auth_method_apple": {},
+    "auth_method_github": {},
+    "auth_method_google": {},
+    "auth_method_magic_link": {},
+    "auth_method_passkey": {},
+    "auth_method_sso": {},
+    "board_card_attention_agent_stalled": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "board_card_attention_agent_wake_capped": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "board_card_attention_label": {},
+    "board_card_completed_on": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "board_card_completed_pill": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "board_state_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "brand_agent_model_auto": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_agent_model_heading": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_agent_model_hint": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_agent_model_none": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_board_turn_one_on": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_connections_web_session": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_sign_in_methods": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "brand_tour_hotkey": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "calendar_all": {},
+    "calendar_all_desc": {},
+    "calendar_feed_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "calendar_feed_hint.Text": {},
+    "calendar_heading.Text": {},
+    "calendar_none": {},
+    "calendar_none_desc": {},
+    "calendar_sync_toggle.Header": {},
+    "calendar_sync_toggle.OffContent": {},
+    "calendar_sync_toggle.OnContent": {},
+    "calendar_sync_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "calendar_sync_type_box.Header": {},
+    "calendar_sync_type_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "calendar_with_due_times": {},
+    "calendar_with_due_times_desc": {},
+    "cancel.Content": {},
+    "cancel_2.Content": {},
+    "cancel_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "cancel_3.Content": {},
+    "cancel_3.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "cancel_edit.Content": {},
+    "change_email_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "chat.Text": {},
+    "chat_box.PlaceholderText": {},
+    "chat_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "chat_sending": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "chat_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "chat_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "choose_list_image.Content": {},
+    "choose_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "clear_due.Content": {},
+    "clear_due_time.Content": {},
+    "client_description_box.PlaceholderText": {},
+    "client_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "client_id.Header": {},
+    "client_id.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "client_secret.Header": {},
+    "client_secret.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "cloud_agent_token.Header": {},
+    "cloud_agent_token.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "coding_agent.Text": {},
+    "colour.Text": {},
+    "comment_ask_decision.Text": {},
+    "comment_attach_file.Text": {},
+    "comment_box.PlaceholderText": {},
+    "comments_delete_confirm": {},
+    "comments_delete_yes": {},
+    "comments_heading": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "comments_heading_none": {},
+    "common_cancel": {},
+    "common_complete": {},
+    "complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "connect.Content": {},
+    "connect_copilot.Content": {},
+    "connect_github_under_mirrored_to_below.Text": {},
+    "connections_acts_as_you": {},
+    "connections_category_app": {},
+    "connections_category_token": {},
+    "connections_category_unknown": {},
+    "connections_category_webhook": {},
+    "connections_empty.Text": {},
+    "connections_grant_authorization_code": {},
+    "connections_grant_authorization_code_hint": {},
+    "connections_grant_client_credentials": {},
+    "connections_grant_client_credentials_hint": {},
+    "connections_grant_refresh_token": {},
+    "connections_grant_refresh_token_hint": {},
+    "connections_kind_accessToken": {},
+    "connections_kind_authorizedApp": {},
+    "connections_kind_customAgent": {},
+    "connections_kind_oauthClient": {},
+    "connections_kind_unknown": {},
+    "connections_kind_webhook": {},
+    "connections_never": {},
+    "connections_owner_agent": {},
+    "connections_owner_thirdParty": {},
+    "connections_owner_you": {},
+    "connections_problem_grantRequired": {},
+    "connections_problem_nameMissing": {},
+    "connections_problem_redirectInvalid": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_problem_redirectRequired": {},
+    "connections_remove_agent_confirm": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_remove_agent_title": {},
+    "connections_remove_yes": {},
+    "connections_review_idle": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_review_neverUsed": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_review_summary_many": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_review_summary_one": {},
+    "connections_revoke_confirm": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "connections_revoke_title": {},
+    "connections_revoke_yes": {},
+    "connections_status_active": {},
+    "connections_status_disabled": {},
+    "connections_status_expired": {},
+    "connections_status_unknown": {},
+    "connections_web_session.Title": {},
+    "contacts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "contacts_clear": {},
+    "contacts_clear_confirm": {},
+    "contacts_clear_yes": {},
+    "contacts_count_suffix": {},
+    "contacts_description": {},
+    "contacts_empty": {},
+    "contacts_nav_label.Text": {},
+    "contacts_title": {},
+    "copilot_cloud_token_line.Text": {},
+    "copy.Content": {},
+    "copy_button": {},
+    "copy_calendar_feed.Content": {},
+    "copy_calendar_feed.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "copy_done": {},
+    "copy_include_comments": {},
+    "copy_same_list": {},
+    "copy_task_id.Text": {},
+    "copy_the_pair.Content": {},
+    "copy_the_secret_now_it_is.Text": {},
+    "copy_the_token.Content": {},
+    "copy_the_token_now_it_is.Text": {},
+    "copy_this_now.Title": {},
+    "copy_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "copy_this_task.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "copy_title": {},
+    "copy_to_a_list.Text": {},
+    "create_credentials.Content": {},
+    "create_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "create_quot.Text": {},
+    "created.Text": {},
+    "ctrl_k_finds_a_list_a.Text": {},
+    "custom.Text": {},
+    "daily_digest.Text": {},
+    "days.Content": {},
+    "decision_composer_add_criterion": {},
+    "decision_composer_add_option": {},
+    "decision_composer_as_comment": {},
+    "decision_composer_comment_hint": {},
+    "decision_composer_criteria": {},
+    "decision_composer_criteria_hint": {},
+    "decision_composer_criterion_detail_placeholder": {},
+    "decision_composer_criterion_placeholder": {},
+    "decision_composer_description_hint": {},
+    "decision_composer_in_description": {},
+    "decision_composer_needs_two_options": {},
+    "decision_composer_option_placeholder": {},
+    "decision_composer_options": {},
+    "decision_composer_post": {},
+    "decision_composer_post_to": {},
+    "decision_composer_preview": {},
+    "decision_composer_question": {},
+    "decision_composer_question_placeholder": {},
+    "decision_composer_reason_needs_colour": {},
+    "decision_composer_reason_placeholder": {},
+    "decision_composer_recommend_hint": {},
+    "decision_composer_remove": {},
+    "decision_composer_title": {},
+    "default_offset_box.Header": {},
+    "default_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "defaults_account_agent": {},
+    "defaults_for_new_tasks.Text": {},
+    "defaults_no_repository": {},
+    "defaults_task_creator": {},
+    "delete.Text": {},
+    "delete_2.Content": {},
+    "delete_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "delete_confirmation_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "delete_it.Content": {},
+    "delete_list.Content": {},
+    "delete_this_list_and_its_tasks.Text": {},
+    "detail_chrome_title.Text": {},
+    "detail_close_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_close_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "detail_copy_link": {},
+    "detail_copy_task_id": {},
+    "detail_description_box.PlaceholderText": {},
+    "detail_description_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_description_rendered.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_exit_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_exit_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "detail_full_screen.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_full_screen.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "detail_reopen": {},
+    "detail_share": {},
+    "detail_share_copied": {},
+    "detail_status": {},
+    "detail_title_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "detail_waiting_on_error": {},
+    "detail_wont_do": {},
+    "detail_wont_do_chip": {},
+    "developer_heading.Text": {},
+    "developer_line.Text": {},
+    "dialog_cancel": {},
+    "dialog_close": {},
+    "digest_time_box.Header": {},
+    "digest_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "digest_toggle.Header": {},
+    "digest_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "disconnect_copilot.Content": {},
+    "display_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_day_picker.PlaceholderText": {},
+    "due_day_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_none": {},
+    "due_offset_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_time_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_time_picker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "due_today": {},
+    "due_tomorrow": {},
+    "due_yesterday": {},
+    "edit.Content": {},
+    "edit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "edit_client.Content": {},
+    "edit_comment.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "email_to_task_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "email_toggle.Header": {},
+    "email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "ends_after.Content": {},
+    "ends_on.Content": {},
+    "expand_project.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "expand_project.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "expires.Text": {},
+    "export_as_csv.Content": {},
+    "export_as_json.Content": {},
+    "external_link_arrow.Text": {},
+    "f.Content": {},
+    "favourites.Text": {},
+    "feedback_nav_label.Text": {},
+    "feedback_title": {},
+    "filter_button": {},
+    "filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "filter_button_active": {},
+    "flows_add_connect": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_add_description_inbound": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_add_description_outbound": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_add_empty": {},
+    "flows_add_search_placeholder": {},
+    "flows_add_title_inbound": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_add_title_outbound": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_astrid_runs": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_back": {},
+    "flows_connect_agent_astrid_description": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_connect_agent_description": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "flows_connect_agent_key_in_use": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "flows_connect_agent_key_needed": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "flows_connect_agent_no_steps": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_connect_agent_self_description": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "flows_connect_agent_title": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_copy": {},
+    "flows_create_key": {},
+    "flows_done": {},
+    "flows_key_saved": {},
+    "flows_paste_key": {},
+    "flows_secret_once": {},
+    "flows_self_runs": {},
+    "flows_snippet": {},
+    "flows_something_else_description": {},
+    "flows_something_else_title": {},
+    "flows_test": {},
+    "flows_works_as_agent": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "flows_works_as_agent_description": {},
+    "flows_works_as_me": {},
+    "flows_works_as_me_description": {},
+    "flows_works_as_title": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "google_sync_mode_box.Header": {},
+    "google_sync_mode_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "got_it.Content": {},
+    "got_it.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "grant_types_heading.Text": {},
+    "header_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "header_search.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "help_and_support.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "help_nav_label.Text": {},
+    "help_title": {},
+    "hide_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "hide_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "hide_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "hide_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "hotkey_box.Header": {},
+    "hotkey_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "insights_activity.Text": {},
+    "insights_agent_badge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "insights_completed.Text": {},
+    "insights_contributors.Text": {},
+    "insights_failed.Text": {},
+    "insights_lane_history_note.Text": {},
+    "insights_loading.Text": {},
+    "insights_new.Text": {},
+    "insights_no_activity.Text": {},
+    "insights_not_enough_history.Text": {},
+    "insights_time_in_lane.Text": {},
+    "insights_time_to_complete.Text": {},
+    "integrations.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "integrations_2.Text": {},
+    "integrations_connected_as": {},
+    "integrations_github": {},
+    "integrations_github_not_connected": {},
+    "integrations_google": {},
+    "integrations_google_not_connected": {},
+    "integrations_new_list": {},
+    "integrations_no_links": {},
+    "invite.Content": {},
+    "invite_box.PlaceholderText": {},
+    "invite_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "last_used.Text": {},
+    "leave_list.Content": {},
+    "listInsights_activityCounts": {
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ]
+    },
+    "listInsights_completedTotal": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "listInsights_createdTotal": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "listInsights_days30": {},
+    "listInsights_days7": {},
+    "listInsights_days90": {},
+    "listInsights_duration_days": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "listInsights_duration_hours": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "listInsights_duration_minutes": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "listInsights_profileCounts": {
+      "args": [
+        "arg0",
+        "arg1",
+        "arg2"
+      ]
+    },
+    "listInsights_sampleSize": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "list_conjunction": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "list_favorite_switch.Header": {},
+    "list_favorite_switch.OffContent": {},
+    "list_favorite_switch.OnContent": {},
+    "list_favorite_switch.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "list_image_caption.Text": {},
+    "list_insights.Header": {},
+    "list_name_box.Header": {},
+    "list_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "list_search_box.PlaceholderText": {},
+    "list_search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "list_separator": {},
+    "list_settings.Text": {},
+    "list_settings_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "list_settings_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "list_settings_tab_admin.Text": {},
+    "list_settings_tab_list.Text": {},
+    "list_settings_tab_members.Text": {},
+    "list_transfer_confirm": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "list_transfer_title": {},
+    "list_transfer_yes": {},
+    "lists.Text": {},
+    "lists_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "lists_every_keyboard_shortcut_they_work.Text": {},
+    "m.Content": {},
+    "mark_all_read.Content": {},
+    "mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "mint_copilot_token.Content": {},
+    "mirrored_to.Text": {},
+    "months.Content": {},
+    "never_ends.Content": {},
+    "new_agent_name_box.PlaceholderText": {},
+    "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "new_client.Content": {},
+    "new_google_list_box.Header": {},
+    "new_google_list_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "new_list_box.PlaceholderText": {},
+    "new_secret.Content": {},
+    "new_status_box.PlaceholderText": {},
+    "new_status_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "no_public_lists.Text": {},
+    "not_mirrored.PlaceholderText": {},
+    "not_synced_yet.Text": {},
+    "nothing_new.Text": {},
+    "notification_assigned": {},
+    "notification_commented": {},
+    "notification_completed": {},
+    "notification_mentioned": {},
+    "notification_replied": {},
+    "notification_status_changed": {},
+    "notifications_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "notifications_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "notifications_empty": {},
+    "notifications_heading.Text": {},
+    "notifications_mark_all_read": {},
+    "notifications_title": {},
+    "open_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "outbox_refused": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "outbox_retry_none": {},
+    "outbox_retry_sent": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "palette_box.PlaceholderText": {},
+    "palette_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "passkeys_add": {},
+    "passkeys_added": {},
+    "passkeys_hello_failed": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "passkeys_hello_options": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "passkeys_manage_on_the_web": {},
+    "passkeys_none": {},
+    "passkeys_note": {},
+    "passkeys_rename": {},
+    "passkeys_rename_prompt": {},
+    "passkeys_revoke": {},
+    "passkeys_revoke_confirm": {},
+    "passkeys_revoke_yes": {},
+    "passkeys_synced": {},
+    "paste_a_key_then_enter.PlaceholderText": {},
+    "picker_assignee": {},
+    "picker_options_for": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "picker_priority": {},
+    "picker_status": {},
+    "powered_by.Text": {},
+    "priority.Header": {},
+    "priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "priority_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "priority_high_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "priority_low_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "priority_medium_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "priority_none_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "privacy.Text": {},
+    "privacy_nav_label.Text": {},
+    "privacy_policy.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "privacy_title": {},
+    "private.Content": {},
+    "profile_photo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "projectMode_goals_addGoal": {},
+    "projectMode_goals_addGuardrail": {},
+    "projectMode_goals_counts": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "projectMode_goals_currentPlaceholder": {},
+    "projectMode_goals_currentValue": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "projectMode_goals_edit": {},
+    "projectMode_goals_goalPlaceholder": {},
+    "projectMode_goals_goalsHeading": {},
+    "projectMode_goals_guardrailPlaceholder": {},
+    "projectMode_goals_guardrailsHeading": {},
+    "projectMode_goals_intro": {},
+    "projectMode_goals_kindEnforced": {},
+    "projectMode_goals_kindHint": {},
+    "projectMode_goals_kindLabel": {},
+    "projectMode_goals_kindStated": {},
+    "projectMode_goals_measurePlaceholder": {},
+    "projectMode_goals_remove": {},
+    "projectMode_goals_saveFailed": {},
+    "projectMode_goals_targetPlaceholder": {},
+    "projectMode_goals_targetValue": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "projectMode_goals_title": {},
+    "project_board_emptied.Text": {},
+    "project_board_emptied_hint.Text": {},
+    "project_board_hint.Text": {},
+    "project_board_no_rows.Text": {},
+    "project_board_no_rows_hint.Text": {},
+    "project_board_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "projects.Text": {},
+    "provider_key_manage.Content": {},
+    "provider_key_used_by.Text": {},
+    "provider_keys_empty.Text": {},
+    "provider_keys_title.Text": {},
+    "public.Content": {},
+    "public_list_close.Content": {},
+    "public_list_opening.Text": {},
+    "public_list_report_on_web.Content": {},
+    "public_lists_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "public_lists_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "public_lists_heading.Text": {},
+    "push_toggle.Header": {},
+    "push_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_box.PlaceholderText": {},
+    "quick_add_priority.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_priority_high.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_priority_low.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_priority_medium.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_priority_none.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quick_add_settings.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quickadd_added": {},
+    "quiet_end_box.Header": {},
+    "quiet_end_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quiet_hours.Text": {},
+    "quiet_start_box.Header": {},
+    "quiet_start_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "quiet_toggle.Header": {},
+    "quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "reconnect_stream.Content": {},
+    "reconnect_stream.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "redirect_uris_box.Header": {},
+    "redirect_uris_box.PlaceholderText": {},
+    "redirect_uris_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "refresh_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "refresh_comments.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "refresh_comments_label.Text": {},
+    "register.Content": {},
+    "reminder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "reminder_set": {},
+    "reminder_toast_complete": {},
+    "reminder_toast_snooze": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "reminders.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "reminders_2.Text": {},
+    "remove.Content": {},
+    "remove_board_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "remove_board_row.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "remove_list_image.Content": {},
+    "remove_list_image.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "rename_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat.Header": {},
+    "repeat.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_end.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_end_count.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_end_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_from_due_date_2.Header": {},
+    "repeat_from_due_date_2.OffContent": {},
+    "repeat_from_due_date_2.OnContent": {},
+    "repeat_interval.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_month_day.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_month_same_date.Content": {},
+    "repeat_month_same_weekday.Content": {},
+    "repeat_month_type.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_month_week.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_month_weekday.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repeat_none": {},
+    "repeat_unit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "reply.Content": {},
+    "reply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "reply_2.PlaceholderText": {},
+    "reply_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "report_an_issue.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "repository.Header": {},
+    "repository.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "retry_refused_writes.Content": {},
+    "retry_refused_writes.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "revoke.Content": {},
+    "revoke_passkey.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "role_admin": {},
+    "role_member": {},
+    "role_owner": {},
+    "role_viewer": {},
+    "rows_empty": {},
+    "s.Content": {},
+    "save.Content": {},
+    "save_2.Content": {},
+    "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "save_custom_repeat.Content": {},
+    "scopes_heading.Text": {},
+    "search_box.PlaceholderText": {},
+    "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "send_2.Content": {},
+    "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "send_a_test.Content": {},
+    "settings_account": {},
+    "settings_account_line": {},
+    "settings_agents": {},
+    "settings_agents_connections": {},
+    "settings_agents_connections_line": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "settings_agents_line": {},
+    "settings_appearance": {},
+    "settings_appearance_line": {},
+    "settings_back.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "settings_back.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "settings_connections": {},
+    "settings_connections_line": {},
+    "settings_contacts_line": {},
+    "settings_data": {},
+    "settings_data_line": {},
+    "settings_feedback_line": {},
+    "settings_heading.Text": {},
+    "settings_help_line": {},
+    "settings_integrations": {},
+    "settings_integrations_line": {},
+    "settings_privacy_line": {},
+    "settings_reminders": {},
+    "settings_reminders_line": {},
+    "settings_section_title.Text": {},
+    "settings_sections.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "settings_subtitle.Text": {},
+    "settings_tasks_line": {},
+    "settings_terms_line": {},
+    "settings_title.Text": {},
+    "shared.Content": {},
+    "shared_with.Text": {},
+    "show_messages.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "show_messages.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "show_sidebar.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "show_sidebar.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "show_system_comments.Content": {},
+    "show_system_comments.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "sign_in_button.Content": {},
+    "sign_out.Content": {},
+    "smart_default_due_date": {},
+    "smart_default_due_date_hint": {},
+    "smart_default_due_time": {},
+    "smart_default_due_time_hint": {},
+    "smart_email_to_task": {},
+    "smart_email_to_task_hint": {},
+    "smart_parsing": {},
+    "smart_parsing_hint": {},
+    "smart_parsing_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "smart_subtasks": {},
+    "smart_subtasks_hint": {},
+    "smart_title": {},
+    "status_live_updates_off.Text": {},
+    "status_offline.Text": {},
+    "statuses.Text": {},
+    "subtask_box.PlaceholderText": {},
+    "subtasks.Text": {},
+    "subtasks_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "sync_now.Content": {},
+    "t.Content": {},
+    "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "tasks_confirmCompleteAssigned": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "tasks_confirmCompleteUnassigned": {},
+    "tasks_markAsDone": {},
+    "tasks_markAsTodo": {},
+    "tasks_nav_label.Text": {},
+    "tasks_unassigned_mark": {},
+    "terms_nav_label.Text": {},
+    "terms_of_service.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "terms_title": {},
+    "theme_box.Header": {},
+    "theme_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "this_list_has_no_board.Text": {},
+    "this_list_has_no_conversation_yet.Text": {},
+    "three_things_worth_knowing.Text": {},
+    "time.Text": {},
+    "timer_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "timer_button.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "timer_hours_minutes": {
+      "args": [
+        "arg0",
+        "arg1"
+      ]
+    },
+    "timer_logged": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "timer_minutes": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "timer_start": {},
+    "timer_stop": {},
+    "title_display_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "titles_oneLine": {},
+    "titles_setting": {},
+    "titles_twoLines": {},
+    "titles_wrap": {},
+    "transfer_nobody.Text": {},
+    "transfer_ownership.Content": {},
+    "transfer_ownership_line.Text": {},
+    "transfer_unavailable.Text": {},
+    "user_unknown": {},
+    "verification_state.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "w.Content": {},
+    "wait_confirm": {},
+    "wait_explanation": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "wait_keep_assigned": {},
+    "wait_on_label": {},
+    "wait_on_placeholder": {},
+    "wait_title": {},
+    "wait_until_label": {},
+    "wait_until_placeholder": {},
+    "waiting_for_your_browser.Text": {},
+    "waiting_on_add.Content": {},
+    "waiting_on_add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "waiting_on_empty.Text": {},
+    "waiting_on_hidden.Text": {},
+    "waiting_on_no_results.Text": {},
+    "waiting_on_remove.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "waiting_on_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "waiting_on_search.PlaceholderText": {},
+    "waiting_on_search.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "webhook_credentials_line.Text": {},
+    "webhook_manage_line.Text": {},
+    "webhook_url_box.PlaceholderText": {},
+    "webhook_url_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "week_fifth.Content": {},
+    "week_first.Content": {},
+    "week_fourth.Content": {},
+    "week_last.Content": {},
+    "week_second.Content": {},
+    "week_third.Content": {},
+    "weekday_friday.Content": {},
+    "weekday_monday.Content": {},
+    "weekday_saturday.Content": {},
+    "weekday_sunday.Content": {},
+    "weekday_thursday.Content": {},
+    "weekday_tuesday.Content": {},
+    "weekday_wednesday.Content": {},
+    "weeks.Content": {},
+    "what_it_is_for.PlaceholderText": {},
+    "what_it_is_for.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "when.Header": {},
+    "when.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "when_2.Text": {},
+    "when_time.Header": {},
+    "when_time.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "won_t_do.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "years.Content": {},
+    "your_data.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "your_data_2.Text": {},
+    "your_own_agents.Text": {},
+    "your_tasks_on_this_machine_and.Text": {}
+  }
+}

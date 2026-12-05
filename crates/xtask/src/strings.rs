@@ -87,10 +87,16 @@ enum Section {
     #[default]
     Core,
     Shared,
+    /// Windows' own resw names (ADEV-554): spelled the way Windows spells them (`account_2.Text`),
+    /// generated into the Windows resw and nowhere else.
+    Windows,
 }
 
 /// Where the shared section lives, inside `SOURCE`.
 const SHARED: &str = "shared";
+
+/// Where the Windows section lives, inside `SOURCE`.
+const WINDOWS: &str = "windows";
 
 /// What `catalog.json` says about one key.
 #[derive(Debug, Default)]
@@ -141,6 +147,10 @@ struct Catalog {
     keys: BTreeMap<String, KeySpec>,
     /// Locale tag → key → words.
     messages: BTreeMap<String, BTreeMap<String, Message>>,
+    /// The names of astrid-windows' `Strings/en-US/Resources.resw`, which every generated Windows
+    /// language has to carry (`strings/windows/resw-keys.json`). Empty when there is no Windows
+    /// section.
+    resw_keys: Vec<String>,
 }
 
 // ── Reading the source ──────────────────────────────────────────────────────────────────────────
@@ -191,11 +201,47 @@ fn read_catalog(root: &Path) -> Result<Catalog, String> {
     } else {
         BTreeMap::new()
     };
-    let keys = merge_sections(core, shared).map_err(|found| found.join("\n"))?;
+    let mut keys = merge_sections(core, shared).map_err(|found| found.join("\n"))?;
+
+    let windows_dir = dir.join(WINDOWS);
+    let has_windows = windows_dir.join("catalog.json").is_file();
+    let mut resw_keys = Vec::new();
+    if has_windows {
+        for (key, spec) in read_keys(&windows_dir.join("catalog.json"), Section::Windows)? {
+            if keys.contains_key(&key) {
+                return Err(format!(
+                    "{key} is in strings/{WINDOWS}/catalog.json and in another section; a key \
+                     belongs to one section"
+                ));
+            }
+            keys.insert(key, spec);
+        }
+        let listed = read_json(&windows_dir.join("resw-keys.json"))?;
+        resw_keys = listed
+            .get("keys")
+            .and_then(Value::as_array)
+            .ok_or("strings/windows/resw-keys.json has no `keys` array")?
+            .iter()
+            .filter_map(Value::as_str)
+            .map(str::to_string)
+            .collect();
+    }
 
     let mut messages = BTreeMap::new();
     for locale in &locales {
         let mut table = read_messages(&dir.join(format!("{}.json", locale.tag)), &locale.tag)?;
+        if has_windows {
+            let path = windows_dir.join(format!("{}.json", locale.tag));
+            for (key, message) in read_messages(&path, &locale.tag)? {
+                if keys.get(&key).map(|spec| spec.section) != Some(Section::Windows) {
+                    return Err(format!(
+                        "{} has words for {key}, which strings/{WINDOWS}/catalog.json does not declare",
+                        path.display()
+                    ));
+                }
+                table.insert(key, message);
+            }
+        }
         if shared_dir.join("catalog.json").is_file() {
             let path = shared_dir.join(format!("{}.json", locale.tag));
             for (key, message) in read_messages(&path, &locale.tag)? {
@@ -217,6 +263,7 @@ fn read_catalog(root: &Path) -> Result<Catalog, String> {
         locales,
         keys,
         messages,
+        resw_keys,
     })
 }
 
@@ -334,6 +381,10 @@ fn problems(catalog: &Catalog) -> Vec<String> {
                 "{key} is emitted by this core, so it belongs in strings/catalog.json, not in \
                  strings/{SHARED}/catalog.json"
             )),
+            Some(Section::Windows) => problems.push(format!(
+                "{key} is emitted by this core, so it belongs in strings/catalog.json, not in \
+                 strings/{WINDOWS}/catalog.json"
+            )),
         }
     }
     // And nothing more: a key nobody emits is twelve translations that will never be read, and it
@@ -352,8 +403,14 @@ fn problems(catalog: &Catalog) -> Vec<String> {
     // are ONE resource on web, Android and Windows, and whichever was written last would win
     // (AITD-662). Only Apple would tell them apart.
     let mut flat: BTreeMap<String, Vec<&str>> = BTreeMap::new();
-    for key in catalog.keys.keys() {
-        flat.entry(underscored(key)).or_default().push(key);
+    for (key, spec) in &catalog.keys {
+        // A Windows-section name is already a resource name, and exists nowhere else.
+        let name = if spec.section == Section::Windows {
+            key.clone()
+        } else {
+            underscored(key)
+        };
+        flat.entry(name).or_default().push(key);
     }
     for (name, keys) in flat {
         if keys.len() > 1 {
@@ -361,6 +418,23 @@ fn problems(catalog: &Catalog) -> Vec<String> {
                 "{} are all `{name}` on web, Android and Windows; rename all but one",
                 keys.join(" and ")
             ));
+        }
+    }
+
+    // 1b. Windows takes the generated resw by copying folders, so every language it ships has to
+    //     carry every name its own English resw has (ADEV-554). A name missing from one language is
+    //     a string that language's users read in the fallback, or as the name itself.
+    for locale in &catalog.locales {
+        let carried = windows_names(catalog, locale);
+        for name in &catalog.resw_keys {
+            if !carried.contains(name) {
+                problems.push(format!(
+                    "{name} is in astrid-windows' Strings/en-US/Resources.resw \
+                     (strings/{WINDOWS}/resw-keys.json) but strings/generated/windows/{}/Resources.resw \
+                     would not carry it",
+                    locale.windows
+                ));
+            }
         }
     }
 
@@ -457,6 +531,10 @@ fn provenance_problems(root: &Path, catalog: &Catalog) -> Vec<String> {
             Section::Shared,
             format!("{SOURCE}/{SHARED}/provenance.json"),
         ),
+        (
+            Section::Windows,
+            format!("{SOURCE}/{WINDOWS}/provenance.json"),
+        ),
     ] {
         let keys: Vec<String> = catalog
             .keys
@@ -466,7 +544,7 @@ fn provenance_problems(root: &Path, catalog: &Catalog) -> Vec<String> {
             .collect();
         // No shared section at all is a legal catalog; an empty core section is not, but that is
         // the emitted-keys check's business.
-        if section == Section::Shared && keys.is_empty() {
+        if section != Section::Core && keys.is_empty() {
             continue;
         }
         match read_json(&root.join(&relative)) {
@@ -565,6 +643,69 @@ fn positional(message: &str, args: &[String], render: impl Fn(usize) -> String) 
     out
 }
 
+/// The keys every platform carries: all of them but the Windows section's, whose names are
+/// Windows' own resource names and mean nothing anywhere else (ADEV-554).
+fn portable_keys(catalog: &Catalog) -> impl Iterator<Item = (&String, &KeySpec)> {
+    catalog
+        .keys
+        .iter()
+        .filter(|(_, spec)| spec.section != Section::Windows)
+}
+
+/// A key's name in a `.resw`: flattened, unless it is already Windows' own spelling.
+fn resw_name(key: &str, spec: &KeySpec) -> String {
+    if spec.section == Section::Windows {
+        key.to_string()
+    } else {
+        underscored(key)
+    }
+}
+
+/// A plural's forms as a `.resw` carries them: **every category any language uses**, so the name
+/// set is the same in all twelve folders (ADEV-554). Windows copies the folders and its own English
+/// resw has `_one`, `_two`, `_few` and `_other` for each; a language whose rule never selects a
+/// category (Japanese has no `one`) gets that name spelled as its `other`, which nothing reads.
+fn resw_forms(
+    catalog: &Catalog,
+    key: &str,
+    forms: &BTreeMap<String, String>,
+) -> BTreeMap<String, String> {
+    let other = forms
+        .get("other")
+        .or_else(|| forms.values().next())
+        .cloned()
+        .unwrap_or_default();
+    let mut every: BTreeMap<String, String> = BTreeMap::new();
+    for table in catalog.messages.values() {
+        if let Some(Message::Plural(theirs)) = table.get(key) {
+            for category in theirs.keys() {
+                every.insert(category.clone(), other.clone());
+            }
+        }
+    }
+    every.extend(forms.clone());
+    every
+}
+
+/// Every resource name `windows()` writes for a language — plural keys as one name per category.
+fn windows_names(catalog: &Catalog, locale: &Locale) -> Vec<String> {
+    let table = &catalog.messages[&locale.tag];
+    let mut names = Vec::new();
+    for (key, spec) in &catalog.keys {
+        let name = resw_name(key, spec);
+        match table.get(key) {
+            None => {}
+            Some(Message::Simple(_)) => names.push(name),
+            Some(Message::Plural(forms)) => names.extend(
+                resw_forms(catalog, key, forms)
+                    .into_keys()
+                    .map(|category| format!("{name}_{category}")),
+            ),
+        }
+    }
+    names
+}
+
 fn escape_xml(text: &str) -> String {
     text.replace('&', "&amp;")
         .replace('<', "&lt;")
@@ -605,7 +746,7 @@ fn web(catalog: &Catalog, locale: &Locale) -> String {
         "  \"$generated\": \"by `cargo xtask gen-strings` from astrid-core strings/. Do not edit.\",\n",
     );
     let mut rows: Vec<String> = Vec::new();
-    for (key, spec) in &catalog.keys {
+    for (key, spec) in portable_keys(catalog) {
         let Some(message) = table.get(key) else {
             continue;
         };
@@ -644,7 +785,7 @@ fn web(catalog: &Catalog, locale: &Locale) -> String {
 fn apple_strings(catalog: &Catalog, locale: &Locale) -> String {
     let table = &catalog.messages[&locale.tag];
     let mut body = String::new();
-    for (key, spec) in &catalog.keys {
+    for (key, spec) in portable_keys(catalog) {
         let Some(message) = table.get(key) else {
             continue;
         };
@@ -682,7 +823,7 @@ fn apple_strings(catalog: &Catalog, locale: &Locale) -> String {
 fn apple_stringsdict(catalog: &Catalog, locale: &Locale) -> Option<String> {
     let table = &catalog.messages[&locale.tag];
     let mut entries = String::new();
-    for (key, spec) in &catalog.keys {
+    for (key, spec) in portable_keys(catalog) {
         let Some(Message::Plural(forms)) = table.get(key) else {
             continue;
         };
@@ -720,7 +861,7 @@ fn apple_stringsdict(catalog: &Catalog, locale: &Locale) -> Option<String> {
 fn android(catalog: &Catalog, locale: &Locale) -> String {
     let table = &catalog.messages[&locale.tag];
     let mut body = String::from("<resources>\n");
-    for (key, spec) in &catalog.keys {
+    for (key, spec) in portable_keys(catalog) {
         let Some(message) = table.get(key) else {
             continue;
         };
@@ -779,14 +920,14 @@ fn windows(catalog: &Catalog, locale: &Locale) -> String {
         let Some(message) = table.get(key) else {
             continue;
         };
-        let name = underscored(key);
+        let name = resw_name(key, spec);
         match message {
             Message::Simple(text) => row(&name, &positional(text, &spec.args, render)),
             Message::Plural(forms) => {
-                for (category, text) in forms {
+                for (category, text) in resw_forms(catalog, key, forms) {
                     row(
                         &format!("{name}_{category}"),
-                        &positional(text, &spec.args, render),
+                        &positional(&text, &spec.args, render),
                     );
                 }
             }
@@ -1129,7 +1270,62 @@ mod tests {
                 "en".to_string(),
                 BTreeMap::from([(key.to_string(), message)]),
             )]),
+            resw_keys: Vec::new(),
         }
+    }
+
+    fn windows_spec(args: &[&str]) -> KeySpec {
+        KeySpec {
+            section: Section::Windows,
+            ..spec(args)
+        }
+    }
+
+    /// ADEV-554: a Windows-section name is Windows' own spelling, written to the resw only. Web,
+    /// Apple and Android never see it, and its dots are not flattened.
+    #[test]
+    fn a_windows_name_is_generated_into_the_resw_only_adev554() {
+        let catalog = catalog_of(&[
+            ("filter.any", spec(&[]), "Any"),
+            (
+                "account_2.Text",
+                windows_spec(&["arg0"]),
+                "Signed in as {arg0}",
+            ),
+        ]);
+        let locale = &catalog.locales[0];
+        let resw = windows(&catalog, locale);
+        assert!(resw.contains("name=\"account_2.Text\""), "{resw}");
+        assert!(resw.contains("<value>Signed in as {0}</value>"), "{resw}");
+        assert!(resw.contains("name=\"filter_any\""), "{resw}");
+        for other in [
+            web(&catalog, locale),
+            apple_strings(&catalog, locale),
+            android(&catalog, locale),
+        ] {
+            assert!(!other.contains("account_2"), "{other}");
+        }
+    }
+
+    /// ADEV-554: Windows takes the generated folders as they are, so a language that lacks a name
+    /// Windows' own English resw has fails the gate.
+    #[test]
+    fn a_language_missing_a_windows_name_fails_adev554() {
+        let mut catalog = catalog_of(&[("account_2.Text", windows_spec(&[]), "Account")]);
+        catalog.resw_keys = vec!["account_2.Text".into(), "account_3.Text".into()];
+        let found = problems(&catalog);
+        assert!(
+            found
+                .iter()
+                .any(|p| p.contains("account_3.Text") && p.contains("en-US")),
+            "{found:?}"
+        );
+        assert!(
+            !found
+                .iter()
+                .any(|p| p.contains("account_2.Text is in astrid-windows")),
+            "{found:?}"
+        );
     }
 
     /// An ORDINAL key is a different rule set, and only one of the four formats can select it
