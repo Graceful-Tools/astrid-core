@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>목록 설정</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>신뢰도가 다음 미만이면 먼저 실험</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>기본값 ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…그리고 위험도가 다음 이상</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>목표 우선순위</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>위 기준이 모두 같은 아이디어는 이 목표들에 미치는 영향이 큰 순서대로 정렬됩니다.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>기본 순서 사용</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>위반 확률이 다음일 때 하지 않기</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>위반 확률이 다음일 때 검토</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>추정된 각 아이디어에 라벨(지금 하기, 먼저 실험, 검토 필요, 하지 않기)을 붙이고 정책 정렬 순서를 정합니다. 지정하지 않으면 라벨이 붙지 않고 정책 정렬도 없습니다.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>상속됨 ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>신뢰도가 다음 이상이면 에이전트가 승격 가능</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>{0} 아래로 이동</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>{0} 위로 이동</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>위험도가 다음 이상이면 하지 않기</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>위험도가 다음 이상이면 검토</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>트레이드오프 정책 지정</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>보드로 표시</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>최근 완료</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>키(암호화되어 저장되며 다시 표시되지 않음)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>사용자 지정 엔드포인트</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>엔드포인트 URL(https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>추정</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>실험</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>지표</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>관리</value>

@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>List settings</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>Experiment first when confidence is below</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>Default ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…and risk is at least</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>Goal priority</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>Ideas that tie on everything above are ordered by how they affect these goals, most important first.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>Use the default order</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>Don't at breach probability</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>Review at breach probability</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>Labels each estimated idea (do now, experiment first, needs review, don't) and orders the Policy sort. With none stated, nothing is labelled and there is no Policy sort.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>Inherited ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>An agent may promote at confidence of at least</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>Move {0} down</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>Move {0} up</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>Don't when risk is at least</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>Review when risk is at least</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>State a trade-off policy</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Show as a board</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Recently completed</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>Key (stored encrypted, never shown again)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>Custom endpoint</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>Endpoint URL (https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>Estimates</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>Experiments</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>Metrics</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>Admin</value>

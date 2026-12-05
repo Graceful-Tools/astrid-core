@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Настройки списка</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>Сначала эксперимент, если уверенность ниже</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>По умолчанию ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…и риск не ниже</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>Приоритет целей</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>Идеи, равные по всему перечисленному выше, упорядочиваются по влиянию на эти цели, самые важные первыми.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>Использовать порядок по умолчанию</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>Не делать при вероятности нарушения</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>Проверять при вероятности нарушения</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>Помечает каждую оцененную идею (делать сейчас, сначала эксперимент, нужна проверка, не делать) и задаёт порядок сортировки по политике. Если политика не задана, ничего не помечается и сортировки по политике нет.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>Унаследовано ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>Агент может повысить при уверенности не ниже</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>Переместить {0} вниз</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>Переместить {0} вверх</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>Не делать, если риск не ниже</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>Проверять, если риск не ниже</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>Задать политику компромиссов</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Показывать доской</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Недавно завершённые</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>Ключ (хранится в зашифрованном виде, больше не показывается)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>Свой эндпоинт</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>URL эндпоинта (https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>Оценки</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>Эксперименты</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>Метрики</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>Управление</value>

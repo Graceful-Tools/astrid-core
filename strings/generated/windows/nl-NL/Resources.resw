@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Lijstinstellingen</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>Eerst experimenteren bij een vertrouwen onder</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>Standaard ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…en het risico minstens</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>Doelprioriteit</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>Ideeën die op alles hierboven gelijk scoren, worden gerangschikt op hun effect op deze doelen, het belangrijkste eerst.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>Standaardvolgorde gebruiken</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>Niet doen bij overschrijdingskans</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>Beoordelen bij overschrijdingskans</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>Labelt elk geschat idee (nu doen, eerst experimenteren, beoordeling nodig, niet doen) en bepaalt de volgorde van de beleidssortering. Zonder vastgelegd beleid wordt niets gelabeld en is er geen beleidssortering.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>Overgenomen ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>Een agent mag promoveren bij een vertrouwen van minstens</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>{0} omlaag verplaatsen</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>{0} omhoog verplaatsen</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>Niet doen bij een risico van minstens</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>Beoordelen bij een risico van minstens</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>Een afwegingsbeleid vastleggen</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Als bord tonen</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Onlangs afgerond</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>Sleutel (versleuteld opgeslagen, nooit meer getoond)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>Aangepast eindpunt</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>Eindpunt-URL (https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>Schattingen</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>Experimenten</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>Meetwaarden</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>Beheer</value>

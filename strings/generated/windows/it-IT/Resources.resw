@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Impostazioni lista</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>Prima sperimentare quando la fiducia è inferiore a</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>Predefinito ({0})</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…e il rischio è almeno</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>Priorità degli obiettivi</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>Le idee in parità su tutto quanto sopra sono ordinate in base a come influiscono su questi obiettivi, dal più importante.</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>Usa l'ordine predefinito</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>Non fare a una probabilità di violazione di</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>Rivedere a una probabilità di violazione di</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>Etichetta ogni idea stimata (da fare subito, prima sperimentare, da rivedere, non fare) e ordina l'ordinamento per policy. Senza una policy definita, nulla viene etichettato e non c'è l'ordinamento per policy.</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>Ereditato ({0})</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>Un agente può promuovere con una fiducia di almeno</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>Sposta {0} in giù</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>Sposta {0} in su</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>Non fare quando il rischio è almeno</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>Rivedere quando il rischio è almeno</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>Definire una policy di compromesso</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Mostra come bacheca</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Completate di recente</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>Chiave (salvata cifrata, non viene più mostrata)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>Endpoint personalizzato</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>URL dell'endpoint (https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>Stime</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>Esperimenti</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>Metriche</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>Amministrazione</value>

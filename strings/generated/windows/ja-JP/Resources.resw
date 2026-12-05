@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>リスト設定</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>確信度が次を下回るときまず実験</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>デフォルト（{0}）</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…かつリスクが次以上</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>目標の優先度</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>上記がすべて同じアイデアは、これらの目標への影響が大きい順に並べます。</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>デフォルトの順序に戻す</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>違反確率が次のときやらない</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>違反確率が次のときレビュー</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>見積もり済みの各アイデアにラベル（今すぐやる、まず実験、要レビュー、やらない）を付け、ポリシー順の並び順を決めます。未設定の場合、ラベルは付かず、ポリシー順もありません。</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>継承（{0}）</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>確信度が次以上ならエージェントが昇格可能</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>{0} を下へ移動</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>{0} を上へ移動</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>リスクが次以上のときやらない</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>リスクが次以上のときレビュー</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>トレードオフポリシーを設定する</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>ボードとして表示</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>最近完了</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>キー(暗号化して保存され、再表示されません)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>カスタムエンドポイント</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>エンドポイントURL(https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>見積もり</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>実験</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>指標</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>管理</value>

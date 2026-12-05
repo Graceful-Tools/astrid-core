@@ -1780,6 +1780,54 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>列表設定</value>
   </data>
+  <data name="list_settings_ideas_confidence_below" xml:space="preserve">
+    <value>信心度低於以下值時先做實驗</value>
+  </data>
+  <data name="list_settings_ideas_default" xml:space="preserve">
+    <value>預設（{0}）</value>
+  </data>
+  <data name="list_settings_ideas_experiment_risk_at_least" xml:space="preserve">
+    <value>…且風險至少為</value>
+  </data>
+  <data name="list_settings_ideas_goal_order" xml:space="preserve">
+    <value>目標優先順序</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_help" xml:space="preserve">
+    <value>以上各項都相同的想法，會依其對這些目標的影響排序，最重要的排在前面。</value>
+  </data>
+  <data name="list_settings_ideas_goal_order_reset" xml:space="preserve">
+    <value>使用預設順序</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_refuse_at" xml:space="preserve">
+    <value>違規機率達到以下值時不做</value>
+  </data>
+  <data name="list_settings_ideas_guardrail_review_at" xml:space="preserve">
+    <value>違規機率達到以下值時審核</value>
+  </data>
+  <data name="list_settings_ideas_help" xml:space="preserve">
+    <value>為每個已估算的想法加上標籤（立即做、先做實驗、需要審核、不做），並決定政策排序的順序。未設定時，不加標籤，也沒有政策排序。</value>
+  </data>
+  <data name="list_settings_ideas_inherited" xml:space="preserve">
+    <value>繼承（{0}）</value>
+  </data>
+  <data name="list_settings_ideas_min_confidence_to_act" xml:space="preserve">
+    <value>信心度至少達到以下值時，代理可以提升</value>
+  </data>
+  <data name="list_settings_ideas_move_down" xml:space="preserve">
+    <value>下移 {0}</value>
+  </data>
+  <data name="list_settings_ideas_move_up" xml:space="preserve">
+    <value>上移 {0}</value>
+  </data>
+  <data name="list_settings_ideas_risk_refuse_at" xml:space="preserve">
+    <value>風險至少達到以下值時不做</value>
+  </data>
+  <data name="list_settings_ideas_risk_review_at" xml:space="preserve">
+    <value>風險至少達到以下值時審核</value>
+  </data>
+  <data name="list_settings_ideas_switch" xml:space="preserve">
+    <value>設定權衡政策</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>以看板顯示</value>
   </data>
@@ -1857,6 +1905,24 @@
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>最近完成</value>
+  </data>
+  <data name="list_settings_services_credential" xml:space="preserve">
+    <value>金鑰(加密儲存,不再顯示)</value>
+  </data>
+  <data name="list_settings_services_custom" xml:space="preserve">
+    <value>自訂端點</value>
+  </data>
+  <data name="list_settings_services_endpoint_url" xml:space="preserve">
+    <value>端點 URL(https)</value>
+  </data>
+  <data name="list_settings_services_kind_estimator" xml:space="preserve">
+    <value>估算</value>
+  </data>
+  <data name="list_settings_services_kind_experiment" xml:space="preserve">
+    <value>實驗</value>
+  </data>
+  <data name="list_settings_services_kind_metric" xml:space="preserve">
+    <value>指標</value>
   </data>
   <data name="list_settings_tab_admin" xml:space="preserve">
     <value>管理</value>
