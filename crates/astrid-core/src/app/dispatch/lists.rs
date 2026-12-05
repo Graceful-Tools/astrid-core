@@ -92,6 +92,26 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 .set_project_tradeoff(&project_id, tradeoff)
                 .await,
         ),
+        Command::SetListOrchestrationPolicy {
+            list_id,
+            policy,
+            preset,
+        } => answer(
+            app.context
+                .orchestration_policy()
+                .set_list_policy(&list_id, policy, preset)
+                .await,
+        ),
+        Command::SetProjectOrchestrationPolicy {
+            project_id,
+            policy,
+            preset,
+        } => answer(
+            app.context
+                .orchestration_policy()
+                .set_project_policy(&project_id, policy, preset)
+                .await,
+        ),
         Command::ListInsights {
             list_id,
             days,

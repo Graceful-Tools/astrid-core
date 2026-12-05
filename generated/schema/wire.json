@@ -300,6 +300,16 @@
       ],
       "type": "object"
     },
+    "AutonomyPresetChoice": {
+      "description": "What the Autonomy control shows: one preset, or `custom` when the nine values match none.",
+      "enum": [
+        "person",
+        "ask",
+        "own",
+        "custom"
+      ],
+      "type": "string"
+    },
     "Block": {
       "description": "One block of a rendered text, top to bottom.",
       "oneOf": [
@@ -2462,6 +2472,11 @@
         "listId": {
           "type": "string"
         },
+        "preset": {
+          "$ref": "#/$defs/AutonomyPresetChoice",
+          "default": "custom",
+          "description": "What the Autonomy control shows for `effective`: a preset, or `custom` (ADEV-593).\nDerived here from the nine values ([`preset_of`]), never read from the server."
+        },
         "project": {
           "anyOf": [
             {
@@ -3184,6 +3199,11 @@
         "engine": {
           "default": "",
           "type": "string"
+        },
+        "preset": {
+          "$ref": "#/$defs/AutonomyPresetChoice",
+          "default": "custom",
+          "description": "What the Autonomy control shows for `effective` (ADEV-593), derived like\n[`ListPolicy::preset`]."
         },
         "project": {
           "anyOf": [

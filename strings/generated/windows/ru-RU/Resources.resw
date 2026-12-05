@@ -1780,6 +1780,114 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Настройки списка</value>
   </data>
+  <data name="list_settings_agent_policy_action_deploy" xml:space="preserve">
+    <value>Развёртывание</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_start" xml:space="preserve">
+    <value>Запуск экспериментов</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_stop" xml:space="preserve">
+    <value>Остановка экспериментов</value>
+  </data>
+  <data name="list_settings_agent_policy_action_merge" xml:space="preserve">
+    <value>Слияние pull request</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_additive" xml:space="preserve">
+    <value>Аддитивные миграции</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_destructive" xml:space="preserve">
+    <value>Деструктивные миграции</value>
+  </data>
+  <data name="list_settings_agent_policy_action_promote_idea" xml:space="preserve">
+    <value>Перевод идеи «Делать сейчас» в «Готово к работе»</value>
+  </data>
+  <data name="list_settings_agent_policy_action_release" xml:space="preserve">
+    <value>Выпуски в магазинах</value>
+  </data>
+  <data name="list_settings_agent_policy_action_spend" xml:space="preserve">
+    <value>Расходы</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_allowed" xml:space="preserve">
+    <value>Разрешено</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_ask" xml:space="preserve">
+    <value>Сначала спросить</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_never" xml:space="preserve">
+    <value>Никогда (делает человек)</value>
+  </data>
+  <data name="list_settings_agent_policy_change_for_list" xml:space="preserve">
+    <value>Изменить для этого списка</value>
+  </data>
+  <data name="list_settings_agent_policy_changed_for_list" xml:space="preserve">
+    <value>Изменена для этого списка</value>
+  </data>
+  <data name="list_settings_agent_policy_default" xml:space="preserve">
+    <value>По умолчанию ({0})</value>
+  </data>
+  <data name="list_settings_agent_policy_effective" xml:space="preserve">
+    <value>Действует в этом списке</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_label" xml:space="preserve">
+    <value>Вопросы получает</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_list_owner" xml:space="preserve">
+    <value>Владелец списка</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_task_creator" xml:space="preserve">
+    <value>Автор задачи</value>
+  </data>
+  <data name="list_settings_agent_policy_follows_project" xml:space="preserve">
+    <value>Как в проекте</value>
+  </data>
+  <data name="list_settings_agent_policy_help" xml:space="preserve">
+    <value>Кто берёт неназначенные готовые задачи, что агенты могут делать сами и кого спрашивают. Агенты читают это перед слиянием, развёртыванием или миграцией.</value>
+  </data>
+  <data name="list_settings_agent_policy_inherit" xml:space="preserve">
+    <value>Унаследовано ({0})</value>
+  </data>
+  <data name="list_settings_agent_policy_line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_ask" xml:space="preserve">
+    <value>Сначала спросить</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_custom" xml:space="preserve">
+    <value>Своя настройка</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_help" xml:space="preserve">
+    <value>Быстрый выбор для девяти настроек ниже. Измените любую, и здесь появится «Своя настройка». Режим «Самостоятельно» по-прежнему запрещает разрушительные миграции и траты.</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_label" xml:space="preserve">
+    <value>Автономность</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_own" xml:space="preserve">
+    <value>Самостоятельно</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_person" xml:space="preserve">
+    <value>Делает человек</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_any_agent" xml:space="preserve">
+    <value>Любой агент (кто первым заберёт)</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_label" xml:space="preserve">
+    <value>Неназначенные готовые задачи получает</value>
+  </data>
+  <data name="list_settings_agent_policy_save_failed" xml:space="preserve">
+    <value>Не удалось сохранить политику агентов</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list" xml:space="preserve">
+    <value>Этот список</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list_help" xml:space="preserve">
+    <value>Задайте поле здесь, чтобы изменить его только для этого списка. Незаданные поля следуют проекту или значению по умолчанию.</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project" xml:space="preserve">
+    <value>Этот проект</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project_help" xml:space="preserve">
+    <value>Каждый список проекта следует этому, если не задаёт своё.</value>
+  </data>
   <data name="list_settings_ideas_confidence_below" xml:space="preserve">
     <value>Сначала эксперимент, если уверенность ниже</value>
   </data>

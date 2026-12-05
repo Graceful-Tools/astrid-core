@@ -298,3 +298,124 @@ async fn adev_590_a_refused_tradeoff_save_is_a_plain_failure() {
     .await;
     assert_eq!(answer["ok"], false, "{answer}");
 }
+
+fn put_body(transport: &StubTransport) -> serde_json::Value {
+    let put = transport
+        .requests()
+        .into_iter()
+        .find(|request| request.method.as_str() == "PUT")
+        .expect("a PUT was sent");
+    serde_json::from_slice(put.body.as_deref().expect("a body")).expect("json")
+}
+
+/// ADEV-593: a list's override is written through `PUT /lists/{id}/orchestration-policy`, a preset
+/// is written over the nine autonomy values, the answer names the preset the effective values
+/// match, and the cache takes the saved view.
+#[tokio::test]
+async fn adev_593_a_list_override_is_saved_with_a_preset_and_cached() {
+    let own = json!({
+        "routing": { "assignTo": null, "agents": null },
+        "autonomy": {
+            "merge": "allowed", "deploy": "allowed",
+            "migrate": { "additive": "allowed", "destructive": "never" },
+            "release": "allowed", "spend": "never", "promoteIdea": "allowed",
+            "experimentStart": "allowed", "experimentStop": "allowed"
+        },
+        "escalation": { "to": "taskCreator" }
+    });
+    let mut echo = policy_body(json!(null));
+    echo["effective"] = own;
+    echo["list"] = json!({ "escalation": { "to": "taskCreator" } });
+    let (app, sent) = app_and_transport(StubTransport::new().push_json(
+        "/api/v1/lists/l1/orchestration-policy",
+        200,
+        echo,
+    ));
+
+    let saved = call(
+        &app,
+        json!({ "kind": "setListOrchestrationPolicy", "listId": "l1",
+                "policy": { "escalation": { "to": "taskCreator" } }, "preset": "own" }),
+    )
+    .await;
+    assert_eq!(saved["ok"], true, "{saved}");
+    assert_eq!(saved["value"]["preset"], "own");
+
+    let body = put_body(&sent);
+    assert_eq!(body["policy"]["escalation"], json!({ "to": "taskCreator" }));
+    assert_eq!(body["policy"]["autonomy"]["merge"], "allowed");
+    assert_eq!(
+        body["policy"]["autonomy"]["migrate"],
+        json!({ "additive": "allowed", "destructive": "never" })
+    );
+    assert_eq!(body["policy"]["autonomy"]["spend"], "never");
+
+    assert_eq!(
+        app.context
+            .orchestration_policy()
+            .cached_list("l1")
+            .expect("cached")
+            .preset,
+        astrid_rules::orchestration::AutonomyPresetChoice::Own
+    );
+}
+
+/// ADEV-593: no policy clears the list's override (`null`), and effective values matching no
+/// preset read as `custom`, decided by the core.
+#[tokio::test]
+async fn adev_593_clearing_a_list_override_sends_null_and_custom_is_derived() {
+    let mut echo = policy_body(json!(null));
+    echo["effective"]["autonomy"]["merge"] = json!("allowed");
+    let (app, sent) = app_and_transport(StubTransport::new().push_json(
+        "/api/v1/lists/l1/orchestration-policy",
+        200,
+        echo,
+    ));
+    let cleared = call(
+        &app,
+        json!({ "kind": "setListOrchestrationPolicy", "listId": "l1" }),
+    )
+    .await;
+    assert_eq!(cleared["ok"], true, "{cleared}");
+    assert_eq!(cleared["value"]["preset"], "custom");
+    assert_eq!(put_body(&sent), json!({ "policy": null }));
+}
+
+/// ADEV-593: the project's layer is written whole through the project route; offline it fails and
+/// nothing is journalled.
+#[tokio::test]
+async fn adev_593_a_project_override_is_saved_and_offline_fails_unjournalled() {
+    let transport = StubTransport::new()
+        .push_json(
+            "/api/v1/projects/p1/orchestration-policy",
+            200,
+            json!({ "projectId": "p1", "project": { "autonomy": { "merge": "ask" } },
+                    "effective": policy_body(json!(null))["effective"].clone(),
+                    "engine": "core", "canEdit": true }),
+        )
+        .push("/api/v1/projects/p1/orchestration-policy", offline());
+    let (app, sent) = app_and_transport(transport);
+
+    let saved = call(
+        &app,
+        json!({ "kind": "setProjectOrchestrationPolicy", "projectId": "p1",
+                "policy": { "autonomy": { "merge": "ask" } } }),
+    )
+    .await;
+    assert_eq!(saved["ok"], true, "{saved}");
+    assert_eq!(saved["value"]["preset"], "custom");
+    assert_eq!(
+        put_body(&sent),
+        json!({ "policy": { "autonomy": { "merge": "ask" } } })
+    );
+
+    let failed = call(
+        &app,
+        json!({ "kind": "setProjectOrchestrationPolicy", "projectId": "p1", "preset": "ask" }),
+    )
+    .await;
+    assert_eq!(failed["ok"], false, "{failed}");
+    assert!(crate::outbox::journal::all(&app.store)
+        .expect("reads")
+        .is_empty());
+}

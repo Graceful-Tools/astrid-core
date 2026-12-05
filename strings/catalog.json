@@ -42,6 +42,55 @@
       "ordinal": true,
       "plural": true
     },
+    "list_settings.agent_policy.action.deploy": {},
+    "list_settings.agent_policy.action.experiment_start": {},
+    "list_settings.agent_policy.action.experiment_stop": {},
+    "list_settings.agent_policy.action.merge": {},
+    "list_settings.agent_policy.action.migrate_additive": {},
+    "list_settings.agent_policy.action.migrate_destructive": {},
+    "list_settings.agent_policy.action.promote_idea": {},
+    "list_settings.agent_policy.action.release": {},
+    "list_settings.agent_policy.action.spend": {},
+    "list_settings.agent_policy.autonomy.allowed": {},
+    "list_settings.agent_policy.autonomy.ask": {},
+    "list_settings.agent_policy.autonomy.never": {},
+    "list_settings.agent_policy.change_for_list": {},
+    "list_settings.agent_policy.changed_for_list": {},
+    "list_settings.agent_policy.default": {
+      "args": [
+        "value"
+      ]
+    },
+    "list_settings.agent_policy.effective": {},
+    "list_settings.agent_policy.escalation.label": {},
+    "list_settings.agent_policy.escalation.list_owner": {},
+    "list_settings.agent_policy.escalation.task_creator": {},
+    "list_settings.agent_policy.follows_project": {},
+    "list_settings.agent_policy.help": {},
+    "list_settings.agent_policy.inherit": {
+      "args": [
+        "value"
+      ]
+    },
+    "list_settings.agent_policy.line": {
+      "args": [
+        "label",
+        "value"
+      ]
+    },
+    "list_settings.agent_policy.preset.ask": {},
+    "list_settings.agent_policy.preset.custom": {},
+    "list_settings.agent_policy.preset.help": {},
+    "list_settings.agent_policy.preset.label": {},
+    "list_settings.agent_policy.preset.own": {},
+    "list_settings.agent_policy.preset.person": {},
+    "list_settings.agent_policy.routing.any_agent": {},
+    "list_settings.agent_policy.routing.label": {},
+    "list_settings.agent_policy.save_failed": {},
+    "list_settings.agent_policy.scope.list": {},
+    "list_settings.agent_policy.scope.list_help": {},
+    "list_settings.agent_policy.scope.project": {},
+    "list_settings.agent_policy.scope.project_help": {},
     "list_settings.ideas.confidence_below": {},
     "list_settings.ideas.default": {
       "args": [

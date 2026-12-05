@@ -498,6 +498,111 @@ pub fn escalate(
     }
 }
 
+/// The autonomy presets (ADEV-593; web ADEV-432, `docs/specs/PROJECT_SETTINGS.md` §4): a shortcut
+/// over the nine per-action answers. Nothing is stored for a preset. It is derived from the nine
+/// values, so agents read exactly what they read without one, and "Custom" is [`preset_of`]
+/// finding no match, never something a client works out for itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum AutonomyPreset {
+    /// A person does it: all nine `never`.
+    Person,
+    /// Ask first: all nine `ask`.
+    Ask,
+    /// On their own: all nine `allowed`, except destructive migrations and spending money, which
+    /// stay `never`.
+    Own,
+}
+
+impl AutonomyPreset {
+    /// The presets in the order they are offered.
+    pub const ALL: [AutonomyPreset; 3] = [
+        AutonomyPreset::Person,
+        AutonomyPreset::Ask,
+        AutonomyPreset::Own,
+    ];
+}
+
+/// What the Autonomy control shows: one preset, or `custom` when the nine values match none.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum AutonomyPresetChoice {
+    Person,
+    Ask,
+    Own,
+    #[default]
+    Custom,
+}
+
+impl From<AutonomyPreset> for AutonomyPresetChoice {
+    fn from(preset: AutonomyPreset) -> Self {
+        match preset {
+            AutonomyPreset::Person => AutonomyPresetChoice::Person,
+            AutonomyPreset::Ask => AutonomyPresetChoice::Ask,
+            AutonomyPreset::Own => AutonomyPresetChoice::Own,
+        }
+    }
+}
+
+/// The nine values a preset sets.
+pub fn preset_autonomy(preset: AutonomyPreset) -> AutonomyPolicy {
+    let all = |value: Autonomy| AutonomyPolicy {
+        merge: value,
+        deploy: value,
+        migrate: MigrationAutonomy {
+            additive: value,
+            destructive: value,
+        },
+        release: value,
+        spend: value,
+        promote_idea: value,
+        experiment_start: value,
+        experiment_stop: value,
+    };
+    match preset {
+        AutonomyPreset::Person => all(Autonomy::Never),
+        AutonomyPreset::Ask => all(Autonomy::Ask),
+        AutonomyPreset::Own => {
+            let mut policy = all(Autonomy::Allowed);
+            policy.migrate.destructive = Autonomy::Never;
+            policy.spend = Autonomy::Never;
+            policy
+        }
+    }
+}
+
+/// Which preset the nine values of `policy` match, or `custom`.
+pub fn preset_of(policy: &Policy) -> AutonomyPresetChoice {
+    AutonomyPreset::ALL
+        .into_iter()
+        .find(|preset| preset_autonomy(*preset) == policy.autonomy)
+        .map_or(AutonomyPresetChoice::Custom, AutonomyPresetChoice::from)
+}
+
+impl PolicyOverride {
+    /// This override with all nine autonomy values written as `preset` says; every other key as it
+    /// was. A preset states all nine, so none of them inherits afterwards.
+    pub fn with_preset(mut self, preset: AutonomyPreset) -> PolicyOverride {
+        let wanted = preset_autonomy(preset);
+        self.autonomy = AutonomyOverride {
+            merge: Some(wanted.merge),
+            deploy: Some(wanted.deploy),
+            migrate: MigrationOverride {
+                additive: Some(wanted.migrate.additive),
+                destructive: Some(wanted.migrate.destructive),
+            },
+            release: Some(wanted.release),
+            spend: Some(wanted.spend),
+            promote_idea: Some(wanted.promote_idea),
+            experiment_start: Some(wanted.experiment_start),
+            experiment_stop: Some(wanted.experiment_stop),
+        };
+        self
+    }
+}
+
 fn is_default<T: Default + PartialEq>(value: &T) -> bool {
     *value == T::default()
 }
@@ -777,5 +882,60 @@ mod tests {
         });
         let decoded = layer(stored.clone());
         assert_eq!(serde_json::to_value(&decoded).unwrap(), stored);
+    }
+
+    /// ADEV-593: each preset sets the nine values web's presets do, and "On their own" keeps
+    /// destructive migrations and spending money at never.
+    #[test]
+    fn adev_593_presets_set_the_nine_values() {
+        let own = preset_autonomy(AutonomyPreset::Own);
+        assert_eq!(own.merge, Autonomy::Allowed);
+        assert_eq!(own.migrate.additive, Autonomy::Allowed);
+        assert_eq!(own.migrate.destructive, Autonomy::Never);
+        assert_eq!(own.spend, Autonomy::Never);
+        assert_eq!(own.experiment_stop, Autonomy::Allowed);
+        assert_eq!(
+            preset_autonomy(AutonomyPreset::Person),
+            Policy::default().autonomy
+        );
+        assert_eq!(preset_autonomy(AutonomyPreset::Ask).spend, Autonomy::Ask);
+    }
+
+    /// ADEV-593: a policy shows a preset only when all nine values match one; the default is
+    /// "A person does it", and editing any one value is Custom.
+    #[test]
+    fn adev_593_custom_is_derived_never_stored() {
+        assert_eq!(preset_of(&Policy::default()), AutonomyPresetChoice::Person);
+        for preset in AutonomyPreset::ALL {
+            let policy = resolve(None, Some(&PolicyOverride::default().with_preset(preset)));
+            assert_eq!(preset_of(&policy), preset.into());
+        }
+        let ask = PolicyOverride::default().with_preset(AutonomyPreset::Ask);
+        let edited = PolicyOverride {
+            autonomy: AutonomyOverride {
+                merge: Some(Autonomy::Allowed),
+                ..ask.autonomy
+            },
+            ..ask
+        };
+        assert_eq!(
+            preset_of(&resolve(None, Some(&edited))),
+            AutonomyPresetChoice::Custom
+        );
+    }
+
+    /// ADEV-593: applying a preset writes all nine values and keeps the other keys.
+    #[test]
+    fn adev_593_with_preset_keeps_routing_and_escalation() {
+        let stored = layer(json!({
+            "routing": { "assignTo": "claude" },
+            "escalation": { "to": "taskCreator" },
+            "autonomy": { "merge": "allowed" }
+        }));
+        let applied = stored.with_preset(AutonomyPreset::Ask);
+        assert_eq!(applied.routing.assign_to, Some(Some("claude".into())));
+        assert_eq!(applied.escalation, Some(Escalation::TaskCreator));
+        assert_eq!(applied.autonomy.merge, Some(Autonomy::Ask));
+        assert_eq!(applied.autonomy.migrate.destructive, Some(Autonomy::Ask));
     }
 }
