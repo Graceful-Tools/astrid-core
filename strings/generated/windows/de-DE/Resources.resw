@@ -1780,6 +1780,114 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>Listeneinstellungen</value>
   </data>
+  <data name="list_settings_agent_policy_action_deploy" xml:space="preserve">
+    <value>Deployen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_start" xml:space="preserve">
+    <value>Experimente starten</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_stop" xml:space="preserve">
+    <value>Experimente beenden</value>
+  </data>
+  <data name="list_settings_agent_policy_action_merge" xml:space="preserve">
+    <value>Pull Requests mergen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_additive" xml:space="preserve">
+    <value>Additive Migrationen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_destructive" xml:space="preserve">
+    <value>Destruktive Migrationen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_promote_idea" xml:space="preserve">
+    <value>Eine „Jetzt erledigen“-Idee auf Bereit setzen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_release" xml:space="preserve">
+    <value>Store-Veröffentlichungen</value>
+  </data>
+  <data name="list_settings_agent_policy_action_spend" xml:space="preserve">
+    <value>Geld ausgeben</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_allowed" xml:space="preserve">
+    <value>Erlaubt</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_ask" xml:space="preserve">
+    <value>Erst fragen</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_never" xml:space="preserve">
+    <value>Nie (eine Person macht es)</value>
+  </data>
+  <data name="list_settings_agent_policy_change_for_list" xml:space="preserve">
+    <value>Für diese Liste ändern</value>
+  </data>
+  <data name="list_settings_agent_policy_changed_for_list" xml:space="preserve">
+    <value>Für diese Liste geändert</value>
+  </data>
+  <data name="list_settings_agent_policy_default" xml:space="preserve">
+    <value>Standard ({0})</value>
+  </data>
+  <data name="list_settings_agent_policy_effective" xml:space="preserve">
+    <value>Gilt für diese Liste</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_label" xml:space="preserve">
+    <value>Fragen gehen an</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_list_owner" xml:space="preserve">
+    <value>Den Listeninhaber</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_task_creator" xml:space="preserve">
+    <value>Wer die Aufgabe erstellt hat</value>
+  </data>
+  <data name="list_settings_agent_policy_follows_project" xml:space="preserve">
+    <value>Folgt dem Projekt</value>
+  </data>
+  <data name="list_settings_agent_policy_help" xml:space="preserve">
+    <value>Wer nicht zugewiesene bereite Aufgaben übernimmt, was Agenten selbst tun dürfen und wen sie fragen. Agenten lesen dies vor dem Mergen, Deployen oder Migrieren.</value>
+  </data>
+  <data name="list_settings_agent_policy_inherit" xml:space="preserve">
+    <value>Geerbt ({0})</value>
+  </data>
+  <data name="list_settings_agent_policy_line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_ask" xml:space="preserve">
+    <value>Erst fragen</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_custom" xml:space="preserve">
+    <value>Benutzerdefiniert</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_help" xml:space="preserve">
+    <value>Eine Abkürzung für die neun Einstellungen unten. Ändere eine, und hier steht Benutzerdefiniert. Eigenständig erlaubt Agenten weiterhin keine destruktiven Migrationen und keine Geldausgaben.</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_label" xml:space="preserve">
+    <value>Autonomie</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_own" xml:space="preserve">
+    <value>Eigenständig</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_person" xml:space="preserve">
+    <value>Eine Person erledigt es</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_any_agent" xml:space="preserve">
+    <value>Beliebiger Agent (wer zuerst beansprucht)</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_label" xml:space="preserve">
+    <value>Nicht zugewiesene bereite Aufgaben gehen an</value>
+  </data>
+  <data name="list_settings_agent_policy_save_failed" xml:space="preserve">
+    <value>Die Agenten-Richtlinie konnte nicht gespeichert werden</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list" xml:space="preserve">
+    <value>Diese Liste</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list_help" xml:space="preserve">
+    <value>Lege hier ein Feld fest, um es nur für diese Liste zu ändern. Nicht gesetzte Felder folgen dem Projekt oder dem Standard.</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project" xml:space="preserve">
+    <value>Dieses Projekt</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project_help" xml:space="preserve">
+    <value>Jede Liste im Projekt folgt dem, sofern sie nichts Eigenes festlegt.</value>
+  </data>
   <data name="list_settings_ideas_confidence_below" xml:space="preserve">
     <value>Erst experimentieren bei einem Vertrauen unter</value>
   </data>

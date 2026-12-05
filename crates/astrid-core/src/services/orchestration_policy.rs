@@ -27,7 +27,9 @@
 //! asked. Offline the save fails and the cache is left alone. The **read** is cached, so the
 //! section still draws with no network.
 
-use astrid_rules::orchestration::{Policy, PolicyOverride};
+use astrid_rules::orchestration::{
+    preset_of, AutonomyPreset, AutonomyPresetChoice, Policy, PolicyOverride,
+};
 use astrid_rules::tradeoff::TradeoffOverride;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -65,6 +67,10 @@ pub struct ListPolicy {
     /// The default, then the project's layer, then the list's. `effective.tradeoff` absent means
     /// no layer states a trade-off: no policy, and no label is drawn.
     pub effective: Policy,
+    /// What the Autonomy control shows for `effective`: a preset, or `custom` (ADEV-593).
+    /// Derived here from the nine values ([`preset_of`]), never read from the server.
+    #[serde(default)]
+    pub preset: AutonomyPresetChoice,
     /// Which engine resolved it on the server (`core`, or `typescript` when the mirror answered).
     #[serde(default)]
     pub engine: String,
@@ -82,6 +88,10 @@ pub struct ProjectPolicy {
     pub project: Option<PolicyOverride>,
     /// The project's layer over the default, before any list's override.
     pub effective: Policy,
+    /// What the Autonomy control shows for `effective` (ADEV-593), derived like
+    /// [`ListPolicy::preset`].
+    #[serde(default)]
+    pub preset: AutonomyPresetChoice,
     #[serde(default)]
     pub engine: String,
     #[serde(default)]
@@ -118,6 +128,29 @@ fn write(store: &Store, list_id: &str, value: &ListPolicy) -> bool {
 
 fn decode<T: serde::de::DeserializeOwned>(answer: Value) -> Result<T> {
     serde_json::from_value(answer)
+        .map_err(|error| ServiceError::Api(ApiError::Decode(error.to_string())))
+}
+
+fn decode_list(answer: Value) -> Result<ListPolicy> {
+    let mut policy: ListPolicy = decode(answer)?;
+    policy.preset = preset_of(&policy.effective);
+    Ok(policy)
+}
+
+fn decode_project(answer: Value) -> Result<ProjectPolicy> {
+    let mut policy: ProjectPolicy = decode(answer)?;
+    policy.preset = preset_of(&policy.effective);
+    Ok(policy)
+}
+
+/// What a save sends: `policy` as the caller edited it, with `preset` (when asked) written over
+/// its nine autonomy values. `null` clears the override.
+fn body_policy(policy: Option<PolicyOverride>, preset: Option<AutonomyPreset>) -> Result<Value> {
+    let policy = match preset {
+        Some(preset) => Some(policy.unwrap_or_default().with_preset(preset)),
+        None => policy,
+    };
+    serde_json::to_value(policy)
         .map_err(|error| ServiceError::Api(ApiError::Decode(error.to_string())))
 }
 
@@ -168,7 +201,7 @@ impl OrchestrationPolicyService {
             .await
         {
             Ok(answer) => {
-                let policy: ListPolicy = decode(answer)?;
+                let policy = decode_list(answer)?;
                 let changed = write(&self.context.store, list_id, &policy);
                 Ok(ListAnswer { policy, changed })
             }
@@ -202,7 +235,47 @@ impl OrchestrationPolicyService {
             .put(endpoints::project_orchestration_policy(project_id))
             .value(json!({ "policy": policy }));
         let answer = client.send(request).await.map_err(refusal)?;
-        decode(answer)
+        decode_project(answer)
+    }
+
+    /// Save the list's own override (ADEV-593; web's list settings, `PUT
+    /// /api/v1/lists/{id}/orchestration-policy`). `policy` replaces the stored override whole, so a
+    /// caller edits the `list` it read; `None` clears it and the list follows the project again.
+    /// `preset`, when given, is written over the nine autonomy values first. Online only, for the
+    /// reasons in the module doc; a `403` (an agent, not an owner or admin) or a `400` (a word the
+    /// rules do not know) is a plain failure. Answers the list's view from the server's echo and
+    /// caches it.
+    pub async fn set_list_policy(
+        &self,
+        list_id: &str,
+        policy: Option<PolicyOverride>,
+        preset: Option<AutonomyPreset>,
+    ) -> Result<ListPolicy> {
+        let client = &self.context.client;
+        let request = client
+            .put(endpoints::list_orchestration_policy(list_id))
+            .value(json!({ "policy": body_policy(policy, preset)? }));
+        let answer = client.send(request).await.map_err(refusal)?;
+        let saved = decode_list(answer)?;
+        write(&self.context.store, list_id, &saved);
+        Ok(saved)
+    }
+
+    /// Save the project's whole override, the "This project" half of the editor (ADEV-593). Same
+    /// rules as [`Self::set_list_policy`]; a caller that changes only the trade-off uses
+    /// [`Self::set_project_tradeoff`], which keeps the other keys as stored.
+    pub async fn set_project_policy(
+        &self,
+        project_id: &str,
+        policy: Option<PolicyOverride>,
+        preset: Option<AutonomyPreset>,
+    ) -> Result<ProjectPolicy> {
+        let client = &self.context.client;
+        let request = client
+            .put(endpoints::project_orchestration_policy(project_id))
+            .value(json!({ "policy": body_policy(policy, preset)? }));
+        let answer = client.send(request).await.map_err(refusal)?;
+        decode_project(answer)
     }
 }
 

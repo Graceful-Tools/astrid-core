@@ -1780,6 +1780,114 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>リスト設定</value>
   </data>
+  <data name="list_settings_agent_policy_action_deploy" xml:space="preserve">
+    <value>デプロイ</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_start" xml:space="preserve">
+    <value>実験の開始</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_stop" xml:space="preserve">
+    <value>実験の停止</value>
+  </data>
+  <data name="list_settings_agent_policy_action_merge" xml:space="preserve">
+    <value>プルリクエストのマージ</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_additive" xml:space="preserve">
+    <value>追加的なマイグレーション</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_destructive" xml:space="preserve">
+    <value>破壊的なマイグレーション</value>
+  </data>
+  <data name="list_settings_agent_policy_action_promote_idea" xml:space="preserve">
+    <value>「今すぐやる」のアイデアを準備完了にする</value>
+  </data>
+  <data name="list_settings_agent_policy_action_release" xml:space="preserve">
+    <value>ストアへのリリース</value>
+  </data>
+  <data name="list_settings_agent_policy_action_spend" xml:space="preserve">
+    <value>支出</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_allowed" xml:space="preserve">
+    <value>許可</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_ask" xml:space="preserve">
+    <value>先に確認</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_never" xml:space="preserve">
+    <value>しない（人が行う）</value>
+  </data>
+  <data name="list_settings_agent_policy_change_for_list" xml:space="preserve">
+    <value>このリストだけ変更</value>
+  </data>
+  <data name="list_settings_agent_policy_changed_for_list" xml:space="preserve">
+    <value>このリスト用に変更済み</value>
+  </data>
+  <data name="list_settings_agent_policy_default" xml:space="preserve">
+    <value>デフォルト（{0}）</value>
+  </data>
+  <data name="list_settings_agent_policy_effective" xml:space="preserve">
+    <value>このリストで適用中</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_label" xml:space="preserve">
+    <value>質問の宛先</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_list_owner" xml:space="preserve">
+    <value>リストのオーナー</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_task_creator" xml:space="preserve">
+    <value>タスクの作成者</value>
+  </data>
+  <data name="list_settings_agent_policy_follows_project" xml:space="preserve">
+    <value>プロジェクトに従う</value>
+  </data>
+  <data name="list_settings_agent_policy_help" xml:space="preserve">
+    <value>未割り当ての準備完了タスクを誰が引き受けるか、エージェントが単独で何をしてよいか、誰に確認するか。エージェントはマージ、デプロイ、マイグレーションの前にこれを読みます。</value>
+  </data>
+  <data name="list_settings_agent_policy_inherit" xml:space="preserve">
+    <value>継承（{0}）</value>
+  </data>
+  <data name="list_settings_agent_policy_line" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_ask" xml:space="preserve">
+    <value>先に確認</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_custom" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_help" xml:space="preserve">
+    <value>下の9つの設定をまとめて切り替えるショートカットです。1つでも変更するとカスタムと表示されます。自律的に実行でも、破壊的なマイグレーションと支出は許可されません。</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_label" xml:space="preserve">
+    <value>自律レベル</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_own" xml:space="preserve">
+    <value>自律的に実行</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_person" xml:space="preserve">
+    <value>人が行う</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_any_agent" xml:space="preserve">
+    <value>任意のエージェント（先に取得した方）</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_label" xml:space="preserve">
+    <value>未割り当ての準備完了タスクの担当</value>
+  </data>
+  <data name="list_settings_agent_policy_save_failed" xml:space="preserve">
+    <value>エージェントポリシーを保存できませんでした</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list" xml:space="preserve">
+    <value>このリスト</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list_help" xml:space="preserve">
+    <value>ここで項目を設定すると、このリストだけが変わります。未設定の項目はプロジェクトまたはデフォルトに従います。</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project" xml:space="preserve">
+    <value>このプロジェクト</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project_help" xml:space="preserve">
+    <value>リストが独自に設定しない限り、プロジェクト内のすべてのリストがこれに従います。</value>
+  </data>
   <data name="list_settings_ideas_confidence_below" xml:space="preserve">
     <value>確信度が次を下回るときまず実験</value>
   </data>

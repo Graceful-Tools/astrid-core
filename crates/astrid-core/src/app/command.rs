@@ -338,6 +338,28 @@ pub enum Command {
         #[serde(default)]
         tradeoff: Option<astrid_rules::tradeoff::TradeoffOverride>,
     },
+    /// Save a list's own agent-policy override (ADEV-593; web's list settings). `policy` replaces
+    /// the stored override whole (`null` clears it: the list follows its project); `preset`
+    /// (`person`, `ask` or `own`) is written over its nine autonomy values first. Online only.
+    /// Answers what `getListOrchestrationPolicy` does, with `preset` (`custom` when the effective
+    /// nine values match none). A `403` or a `400` is a plain failure.
+    SetListOrchestrationPolicy {
+        list_id: String,
+        #[serde(default)]
+        policy: Option<astrid_rules::orchestration::PolicyOverride>,
+        #[serde(default)]
+        preset: Option<astrid_rules::orchestration::AutonomyPreset>,
+    },
+    /// Save a project's whole agent-policy override, "This project" in list settings (ADEV-593).
+    /// Same arguments and rules as `setListOrchestrationPolicy`; answers `{ projectId, project,
+    /// effective, preset, engine, canEdit }`.
+    SetProjectOrchestrationPolicy {
+        project_id: String,
+        #[serde(default)]
+        policy: Option<astrid_rules::orchestration::PolicyOverride>,
+        #[serde(default)]
+        preset: Option<astrid_rules::orchestration::AutonomyPreset>,
+    },
     /// Which of its project's goals a task serves, its own links and its lists' (ADEV-285; web
     /// ADEV-271). Read-only and cached; offline, the cache answers. A refusal (the capability
     /// off, not granted) is a failure: draw no section.

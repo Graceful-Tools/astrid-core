@@ -1780,6 +1780,114 @@
   <data name="list_settings.Text" xml:space="preserve">
     <value>列表设置</value>
   </data>
+  <data name="list_settings_agent_policy_action_deploy" xml:space="preserve">
+    <value>部署</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_start" xml:space="preserve">
+    <value>开始实验</value>
+  </data>
+  <data name="list_settings_agent_policy_action_experiment_stop" xml:space="preserve">
+    <value>停止实验</value>
+  </data>
+  <data name="list_settings_agent_policy_action_merge" xml:space="preserve">
+    <value>合并拉取请求</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_additive" xml:space="preserve">
+    <value>增量迁移</value>
+  </data>
+  <data name="list_settings_agent_policy_action_migrate_destructive" xml:space="preserve">
+    <value>破坏性迁移</value>
+  </data>
+  <data name="list_settings_agent_policy_action_promote_idea" xml:space="preserve">
+    <value>将“立即做”的想法移至就绪</value>
+  </data>
+  <data name="list_settings_agent_policy_action_release" xml:space="preserve">
+    <value>应用商店发布</value>
+  </data>
+  <data name="list_settings_agent_policy_action_spend" xml:space="preserve">
+    <value>花钱</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_allowed" xml:space="preserve">
+    <value>允许</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_ask" xml:space="preserve">
+    <value>先询问</value>
+  </data>
+  <data name="list_settings_agent_policy_autonomy_never" xml:space="preserve">
+    <value>从不（由人来做）</value>
+  </data>
+  <data name="list_settings_agent_policy_change_for_list" xml:space="preserve">
+    <value>为此列表更改</value>
+  </data>
+  <data name="list_settings_agent_policy_changed_for_list" xml:space="preserve">
+    <value>已为此列表更改</value>
+  </data>
+  <data name="list_settings_agent_policy_default" xml:space="preserve">
+    <value>默认（{0}）</value>
+  </data>
+  <data name="list_settings_agent_policy_effective" xml:space="preserve">
+    <value>在此列表生效</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_label" xml:space="preserve">
+    <value>问题发给</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_list_owner" xml:space="preserve">
+    <value>列表所有者</value>
+  </data>
+  <data name="list_settings_agent_policy_escalation_task_creator" xml:space="preserve">
+    <value>任务创建者</value>
+  </data>
+  <data name="list_settings_agent_policy_follows_project" xml:space="preserve">
+    <value>遵循项目</value>
+  </data>
+  <data name="list_settings_agent_policy_help" xml:space="preserve">
+    <value>谁来接手未分配的就绪任务、智能体可以自行做什么，以及向谁询问。智能体在合并、部署或迁移前会读取此设置。</value>
+  </data>
+  <data name="list_settings_agent_policy_inherit" xml:space="preserve">
+    <value>继承（{0}）</value>
+  </data>
+  <data name="list_settings_agent_policy_line" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_ask" xml:space="preserve">
+    <value>先询问</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_help" xml:space="preserve">
+    <value>下方九项设置的快捷方式。修改任意一项后这里会显示自定义。自行处理仍不允许破坏性迁移和花钱。</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_label" xml:space="preserve">
+    <value>自主程度</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_own" xml:space="preserve">
+    <value>自行处理</value>
+  </data>
+  <data name="list_settings_agent_policy_preset_person" xml:space="preserve">
+    <value>由人来做</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_any_agent" xml:space="preserve">
+    <value>任意智能体（先认领者得）</value>
+  </data>
+  <data name="list_settings_agent_policy_routing_label" xml:space="preserve">
+    <value>未分配的就绪任务交给</value>
+  </data>
+  <data name="list_settings_agent_policy_save_failed" xml:space="preserve">
+    <value>无法保存智能体策略</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list" xml:space="preserve">
+    <value>此列表</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_list_help" xml:space="preserve">
+    <value>在此设置某项只会改变此列表。未设置的项遵循项目或默认值。</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project" xml:space="preserve">
+    <value>此项目</value>
+  </data>
+  <data name="list_settings_agent_policy_scope_project_help" xml:space="preserve">
+    <value>除非列表自行设置，否则项目中的每个列表都遵循此设置。</value>
+  </data>
   <data name="list_settings_ideas_confidence_below" xml:space="preserve">
     <value>置信度低于以下值时先做实验</value>
   </data>

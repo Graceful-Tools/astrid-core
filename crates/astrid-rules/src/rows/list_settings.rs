@@ -423,9 +423,76 @@ pub const SERVICES_KEYS: [&str; 6] = [
     "list_settings.services.credential",
 ];
 
+/// The nine autonomy fields of the `agentPolicy` editor, in the order it draws them, each with the
+/// key of its label (ADEV-593; web's `orchestrationPolicy.action.*`). The ids are the wire's
+/// `autonomy` names, `migrateAdditive` and `migrateDestructive` being the two halves of `migrate`.
+pub const AGENT_POLICY_ACTIONS: [(&str, &str); 9] = [
+    ("merge", "list_settings.agent_policy.action.merge"),
+    ("deploy", "list_settings.agent_policy.action.deploy"),
+    (
+        "migrateAdditive",
+        "list_settings.agent_policy.action.migrate_additive",
+    ),
+    (
+        "migrateDestructive",
+        "list_settings.agent_policy.action.migrate_destructive",
+    ),
+    ("release", "list_settings.agent_policy.action.release"),
+    ("spend", "list_settings.agent_policy.action.spend"),
+    (
+        "promoteIdea",
+        "list_settings.agent_policy.action.promote_idea",
+    ),
+    (
+        "experimentStart",
+        "list_settings.agent_policy.action.experiment_start",
+    ),
+    (
+        "experimentStop",
+        "list_settings.agent_policy.action.experiment_stop",
+    ),
+];
+
+/// The words inside the `agentPolicy` editor besides the nine action labels (ADEV-593): the
+/// Autonomy preset control and its help, what a field shows when it follows the project or the
+/// default, the project/list scopes, routing, the three answers an action can have, and who is
+/// asked. Web's `orchestrationPolicy.*` is the source. The trade-off half of the policy is
+/// [`IDEAS_KEYS`].
+pub const AGENT_POLICY_KEYS: [&str; 27] = [
+    "list_settings.agent_policy.preset.label",
+    "list_settings.agent_policy.preset.person",
+    "list_settings.agent_policy.preset.ask",
+    "list_settings.agent_policy.preset.own",
+    "list_settings.agent_policy.preset.custom",
+    "list_settings.agent_policy.preset.help",
+    "list_settings.agent_policy.follows_project",
+    "list_settings.agent_policy.changed_for_list",
+    "list_settings.agent_policy.change_for_list",
+    "list_settings.agent_policy.help",
+    "list_settings.agent_policy.save_failed",
+    "list_settings.agent_policy.default",
+    "list_settings.agent_policy.inherit",
+    "list_settings.agent_policy.line",
+    "list_settings.agent_policy.effective",
+    "list_settings.agent_policy.scope.project",
+    "list_settings.agent_policy.scope.project_help",
+    "list_settings.agent_policy.scope.list",
+    "list_settings.agent_policy.scope.list_help",
+    "list_settings.agent_policy.routing.label",
+    "list_settings.agent_policy.routing.any_agent",
+    "list_settings.agent_policy.autonomy.allowed",
+    "list_settings.agent_policy.autonomy.ask",
+    "list_settings.agent_policy.autonomy.never",
+    "list_settings.agent_policy.escalation.label",
+    "list_settings.agent_policy.escalation.list_owner",
+    "list_settings.agent_policy.escalation.task_creator",
+];
+
 /// Every catalog key [`layout`] can return, sorted and without repeats.
 pub fn keys() -> Vec<&'static str> {
     let mut keys = std::collections::BTreeSet::new();
+    keys.extend(AGENT_POLICY_KEYS);
+    keys.extend(AGENT_POLICY_ACTIONS.iter().map(|(_, key)| *key));
     keys.extend(IDEAS_KEYS);
     keys.extend(SERVICES_KEYS);
     for input in every_input() {
@@ -699,6 +766,20 @@ mod tests {
         for key in IDEAS_KEYS.iter().chain(SERVICES_KEYS.iter()) {
             assert!(keys.contains(key), "{key} is not a core key");
         }
+    }
+
+    /// ADEV-593: the words of the agent policy editor are core keys, so no client writes them by
+    /// hand, and the nine actions are the nine autonomy fields.
+    #[test]
+    fn adev_593_agent_policy_words_are_core_keys() {
+        let keys = keys();
+        for key in AGENT_POLICY_KEYS
+            .iter()
+            .chain(AGENT_POLICY_ACTIONS.iter().map(|(_, key)| key))
+        {
+            assert!(keys.contains(key), "{key} is not a core key");
+        }
+        assert_eq!(AGENT_POLICY_ACTIONS.len(), 9);
     }
 
     /// ADEV-475 as data: the built-in estimator is never offered, a custom endpoint only on `true`,

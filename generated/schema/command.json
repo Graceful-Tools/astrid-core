@@ -67,6 +67,125 @@
       ],
       "type": "object"
     },
+    "Autonomy": {
+      "description": "What an agent may do about one action class. Ordered from most to least autonomous, so the\nstricter of two is the greater.",
+      "oneOf": [
+        {
+          "const": "allowed",
+          "description": "Do it.",
+          "type": "string"
+        },
+        {
+          "const": "ask",
+          "description": "Ask the escalation target first, and do it once a person approves.",
+          "type": "string"
+        },
+        {
+          "const": "never",
+          "description": "Never; a person does it.",
+          "type": "string"
+        }
+      ]
+    },
+    "AutonomyOverride": {
+      "description": "[`AutonomyPolicy`], each field optional.",
+      "properties": {
+        "deploy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experimentStart": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "experimentStop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "merge": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "migrate": {
+          "$ref": "#/$defs/MigrationOverride"
+        },
+        "promoteIdea": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "release": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spend": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "AutonomyPreset": {
+      "description": "The autonomy presets (ADEV-593; web ADEV-432, `docs/specs/PROJECT_SETTINGS.md` §4): a shortcut\nover the nine per-action answers. Nothing is stored for a preset. It is derived from the nine\nvalues, so agents read exactly what they read without one, and \"Custom\" is [`preset_of`]\nfinding no match, never something a client works out for itself.",
+      "oneOf": [
+        {
+          "const": "person",
+          "description": "A person does it: all nine `never`.",
+          "type": "string"
+        },
+        {
+          "const": "ask",
+          "description": "Ask first: all nine `ask`.",
+          "type": "string"
+        },
+        {
+          "const": "own",
+          "description": "On their own: all nine `allowed`, except destructive migrations and spending money, which\nstay `never`.",
+          "type": "string"
+        }
+      ]
+    },
     "ChatChannel": {
       "properties": {
         "createdAt": {
@@ -475,6 +594,57 @@
         "month"
       ],
       "type": "string"
+    },
+    "Escalation": {
+      "description": "Who receives a question or an approval request (O5).",
+      "oneOf": [
+        {
+          "description": "The owner of the list the task is on.",
+          "properties": {
+            "to": {
+              "const": "listOwner",
+              "type": "string"
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Whoever created the task; the list owner when that is unknown.",
+          "properties": {
+            "to": {
+              "const": "taskCreator",
+              "type": "string"
+            }
+          },
+          "required": [
+            "to"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "These people (by user id), in order; the first is handed the task.",
+          "properties": {
+            "to": {
+              "const": "people",
+              "type": "string"
+            },
+            "userIds": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "to",
+            "userIds"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "EstimateSummary": {
       "description": "The server's evaluation of a task's current estimate, stored beside it: the label to draw and\nthe key the `policy` sort compares. A comparison reads it; nothing here is evaluated on a\nclient.",
@@ -955,6 +1125,32 @@
       ],
       "type": "object"
     },
+    "MigrationOverride": {
+      "description": "[`MigrationAutonomy`], each field optional.",
+      "properties": {
+        "additive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "destructive": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Autonomy"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    },
     "MonthWeekday": {
       "properties": {
         "weekOfMonth": {
@@ -985,6 +1181,38 @@
         "remoteId",
         "containerId"
       ],
+      "type": "object"
+    },
+    "PolicyOverride": {
+      "description": "What a project or a list stores: any subset of a [`Policy`]. An absent key inherits.\n\nFor the two routing fields `null` is a value — \"any agent\" — so it overrides an inherited one;\nonly an absent key inherits.",
+      "properties": {
+        "autonomy": {
+          "$ref": "#/$defs/AutonomyOverride"
+        },
+        "escalation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Escalation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "routing": {
+          "$ref": "#/$defs/RoutingOverride"
+        },
+        "tradeoff": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TradeoffOverride"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
       "type": "object"
     },
     "Preferences": {
@@ -1336,6 +1564,27 @@
             {
               "type": "null"
             }
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "RoutingOverride": {
+      "description": "[`Routing`], each field absent (inherit), `null` (any) or set.",
+      "properties": {
+        "agents": {
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "assignTo": {
+          "type": [
+            "string",
+            "null"
           ]
         }
       },
@@ -3171,6 +3420,84 @@
             }
           ],
           "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Save a list's own agent-policy override (ADEV-593; web's list settings). `policy` replaces\nthe stored override whole (`null` clears it: the list follows its project); `preset`\n(`person`, `ask` or `own`) is written over its nine autonomy values first. Online only.\nAnswers what `getListOrchestrationPolicy` does, with `preset` (`custom` when the effective\nnine values match none). A `403` or a `400` is a plain failure.",
+      "properties": {
+        "kind": {
+          "const": "setListOrchestrationPolicy",
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AutonomyPreset"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "listId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Save a project's whole agent-policy override, \"This project\" in list settings (ADEV-593).\nSame arguments and rules as `setListOrchestrationPolicy`; answers `{ projectId, project,\neffective, preset, engine, canEdit }`.",
+      "properties": {
+        "kind": {
+          "const": "setProjectOrchestrationPolicy",
+          "type": "string"
+        },
+        "policy": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PolicyOverride"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "preset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AutonomyPreset"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "projectId": {
+          "type": "string"
         }
       },
       "required": [

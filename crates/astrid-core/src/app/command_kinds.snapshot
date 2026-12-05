@@ -185,11 +185,13 @@ setListFavorite
 setListGoalLinks
 setListGoals
 setListImage
+setListOrchestrationPolicy
 setListProject
 setManualOrder
 setMemberRole
 setMyTasksFilters
 setProjectGoals
+setProjectOrchestrationPolicy
 setProjectTradeoff
 setTaskGoalLinks
 setTaskLists

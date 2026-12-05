@@ -92,6 +92,8 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::RemoveProjectConnector { .. }
         | Command::GetListOrchestrationPolicy { .. }
         | Command::SetProjectTradeoff { .. }
+        | Command::SetListOrchestrationPolicy { .. }
+        | Command::SetProjectOrchestrationPolicy { .. }
         | Command::ListInsights { .. }
         | Command::CreateList { .. }
         | Command::UpdateList { .. }
