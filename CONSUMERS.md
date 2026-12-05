@@ -216,3 +216,10 @@ the one-line PR; that is the safety net, not the procedure.
    gained a command, which is expected and is what the contract is for.
 3. Update this table — `cargo xtask follow-pins ../<consumer>` writes the row from the consumer's
    checkout — and run `cargo xtask check-pins`.
+
+## Wire schema additions a client can pair against
+
+- **List-settings layout (ADEV-569).** `wire.json` now carries `ListSettingsLayout`, `SettingsTab`,
+  `SettingsSection`, `SettingsRow`, `SourcesOffering` and `ConnectFields`, beside `ListDefaultPicks`.
+  astrid-windows adds these pairs to `SCHEMA_BACKED_MODELS` (`bindings_contract.rs`) on its next pin
+  bump, so a renamed field in its `ListSettingsLayout` records fails its gate.
