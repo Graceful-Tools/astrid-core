@@ -138,6 +138,13 @@ pub fn keys() -> Vec<String> {
             .map(str::to_string),
     );
 
+    // The Recently completed window picker's heading, description and rows (ADEV-577).
+    keys.extend(
+        crate::rows::recently_completed_picks::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // Connected / Not connected on an agent row (ADEV-441).
     keys.extend(
         crate::agent_connections::STATUS_KEYS

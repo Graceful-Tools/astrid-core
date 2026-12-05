@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Quiet hours</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>How long completed tasks stay visible in the default view (and in the Done column on boards). Older completed tasks are filtered out; switch the list to “Completed” or “All” to see them.</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>Advanced — Recently completed window</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>Last 24 hours (default)</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>Last 14 days</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>Last 28 days</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>Last 30 days</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>Last 7 days</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>Since the 1st of the month</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>Since last Monday (this week)</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>Since last Sunday (this week)</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>Since a specific date…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>Reconnect</value>
   </data>

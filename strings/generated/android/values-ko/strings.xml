@@ -379,6 +379,17 @@
     <string name="profile_title">프로필</string>
     <string name="profile_you">나</string>
     <string name="profile_your_tasks">내 작업</string>
+    <string name="recently_completed_description">완료된 작업이 기본 보기(및 보드의 Done 열)에 표시되는 기간입니다. 더 오래된 완료 작업은 숨겨지며, 보려면 목록을 \'완료\' 또는 \'전체\'로 전환하세요.</string>
+    <string name="recently_completed_label">고급 — 최근 완료 표시 기간</string>
+    <string name="recently_completed_preset_default_24h">최근 24시간 (기본값)</string>
+    <string name="recently_completed_preset_last_14_days">최근 14일</string>
+    <string name="recently_completed_preset_last_28_days">최근 28일</string>
+    <string name="recently_completed_preset_last_30_days">최근 30일</string>
+    <string name="recently_completed_preset_last_7_days">최근 7일</string>
+    <string name="recently_completed_preset_since_first_of_month">이번 달 1일부터</string>
+    <string name="recently_completed_preset_since_last_monday">지난 월요일부터 (이번 주)</string>
+    <string name="recently_completed_preset_since_last_sunday">지난 일요일부터 (이번 주)</string>
+    <string name="recently_completed_preset_since_specific_date">특정 날짜부터…</string>
     <string name="reminder_15_minutes_before">15분 전</string>
     <string name="reminder_2_hours_before">2시간 전</string>
     <string name="reminder_30_minutes_before">30분 전</string>

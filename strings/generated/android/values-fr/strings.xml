@@ -380,6 +380,17 @@
     <string name="profile_title">Profil</string>
     <string name="profile_you">Vous</string>
     <string name="profile_your_tasks">Vos Tâches</string>
+    <string name="recently_completed_description">Durée pendant laquelle les tâches terminées restent visibles dans la vue par défaut (et dans la colonne Done des tableaux). Les tâches terminées plus anciennes sont filtrées ; passez la liste sur « Terminées » ou « Toutes » pour les voir.</string>
+    <string name="recently_completed_label">Avancé — Fenêtre des tâches récemment terminées</string>
+    <string name="recently_completed_preset_default_24h">Dernières 24 heures (par défaut)</string>
+    <string name="recently_completed_preset_last_14_days">14 derniers jours</string>
+    <string name="recently_completed_preset_last_28_days">28 derniers jours</string>
+    <string name="recently_completed_preset_last_30_days">30 derniers jours</string>
+    <string name="recently_completed_preset_last_7_days">7 derniers jours</string>
+    <string name="recently_completed_preset_since_first_of_month">Depuis le 1er du mois</string>
+    <string name="recently_completed_preset_since_last_monday">Depuis lundi dernier (cette semaine)</string>
+    <string name="recently_completed_preset_since_last_sunday">Depuis dimanche dernier (cette semaine)</string>
+    <string name="recently_completed_preset_since_specific_date">Depuis une date précise…</string>
     <string name="reminder_15_minutes_before">15 minutes avant</string>
     <string name="reminder_2_hours_before">2 heures avant</string>
     <string name="reminder_30_minutes_before">30 minutes avant</string>

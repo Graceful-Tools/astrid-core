@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Ruhezeiten</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>Wie lange erledigte Aufgaben in der Standardansicht (und in der Done-Spalte auf Boards) sichtbar bleiben. Ältere erledigte Aufgaben werden ausgeblendet; stelle die Liste auf „Erledigt“ oder „Alle“ um, um sie zu sehen.</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>Erweitert – Zeitfenster für kürzlich Erledigtes</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>Letzte 24 Stunden (Standard)</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>Letzte 14 Tage</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>Letzte 28 Tage</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>Letzte 30 Tage</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>Letzte 7 Tage</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>Seit dem 1. des Monats</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>Seit letztem Montag (diese Woche)</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>Seit letztem Sonntag (diese Woche)</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>Seit einem bestimmten Datum…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>Erneut verbinden</value>
   </data>

@@ -34,6 +34,7 @@ pub mod list_default_picks;
 pub mod list_picks;
 pub mod list_settings;
 pub mod nesting;
+pub mod recently_completed_picks;
 pub mod reminder_picks;
 pub mod repeat;
 pub mod sidebar;

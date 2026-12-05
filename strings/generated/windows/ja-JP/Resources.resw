@@ -2866,6 +2866,39 @@
   <data name="quiet_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>通知停止時間</value>
   </data>
+  <data name="recently_completed_description" xml:space="preserve">
+    <value>完了したタスクをデフォルト表示（およびボードのDone列）に表示しておく期間です。それより古い完了タスクは非表示になります。表示するには、リストを「完了」または「すべて」に切り替えてください。</value>
+  </data>
+  <data name="recently_completed_label" xml:space="preserve">
+    <value>詳細 — 最近完了したタスクの表示期間</value>
+  </data>
+  <data name="recently_completed_preset_default_24h" xml:space="preserve">
+    <value>過去24時間（デフォルト）</value>
+  </data>
+  <data name="recently_completed_preset_last_14_days" xml:space="preserve">
+    <value>過去14日間</value>
+  </data>
+  <data name="recently_completed_preset_last_28_days" xml:space="preserve">
+    <value>過去28日間</value>
+  </data>
+  <data name="recently_completed_preset_last_30_days" xml:space="preserve">
+    <value>過去30日間</value>
+  </data>
+  <data name="recently_completed_preset_last_7_days" xml:space="preserve">
+    <value>過去7日間</value>
+  </data>
+  <data name="recently_completed_preset_since_first_of_month" xml:space="preserve">
+    <value>今月1日から</value>
+  </data>
+  <data name="recently_completed_preset_since_last_monday" xml:space="preserve">
+    <value>前の月曜日から（今週）</value>
+  </data>
+  <data name="recently_completed_preset_since_last_sunday" xml:space="preserve">
+    <value>前の日曜日から（今週）</value>
+  </data>
+  <data name="recently_completed_preset_since_specific_date" xml:space="preserve">
+    <value>特定の日付から…</value>
+  </data>
   <data name="reconnect_stream.Content" xml:space="preserve">
     <value>再接続</value>
   </data>

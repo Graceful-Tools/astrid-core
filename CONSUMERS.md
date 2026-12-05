@@ -223,3 +223,12 @@ the one-line PR; that is the safety net, not the procedure.
   `SettingsSection`, `SettingsRow`, `SourcesOffering` and `ConnectFields`, beside `ListDefaultPicks`.
   astrid-windows adds these pairs to `SCHEMA_BACKED_MODELS` (`bindings_contract.rs`) on its next pin
   bump, so a renamed field in its `ListSettingsLayout` records fails its gate.
+- **Recently-completed window picker (ADEV-577).** On `main` the rules door answers
+  `{"kind":"recentlyCompletedPicks","window":…}` with web's nine presets as rows
+  (`key`, `window`, `isSelected`; `RecentlyCompletedPick` in `wire.json`), and
+  `strings/generated/windows/*/Resources.resw` carries `recently_completed.label`,
+  `recently_completed.description` and `recently_completed.preset.*` in all twelve languages
+  (web's own words). The specific-date row has no window: the shell collects the date and stores
+  `{"kind":"since-date","date":…}`. Fixture: `contracts/fixtures/recently-completed-picks.json`.
+  astrid-windows picks these up on its next pin bump; its Recently completed child task is
+  unblocked by that bump.
