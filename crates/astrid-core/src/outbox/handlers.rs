@@ -100,6 +100,7 @@ pub async fn perform(client: &ApiClient, store: &Store, entry: &Entry) -> Outcom
             send_body(client, client.patch(endpoints::SMART_TASKS), entry).await
         }
         kind::SET_PROJECT_GOALS => set_project_goals(client, store, entry).await,
+        kind::SET_LIST_GOALS => set_list_goals(client, store, entry).await,
         kind::ADD_TASK_BLOCKER => add_task_blocker(client, store, entry).await,
         kind::REMOVE_TASK_BLOCKER => remove_task_blocker(client, store, entry).await,
         #[cfg(feature = "github-project-fields")]
@@ -308,6 +309,37 @@ async fn set_project_goals(client: &ApiClient, store: &Store, entry: &Entry) -> 
                 crate::services::goals::store_project(store, project_id, &goals);
             }
             Outcome::done()
+        }
+        Err(error) if matches!(error.status(), Some(400 | 403 | 404)) => {
+            Outcome::Dead(format!("the goals edit was refused: {error}"))
+        }
+        Err(error) => from_error(error),
+    }
+}
+
+/// A list's goals and guardrails, replaced (ADEV-588). Like [`set_project_goals`]; the project the
+/// echo names, if any, is handed on so the shell hears `projectGoals` for it.
+async fn set_list_goals(client: &ApiClient, store: &Store, entry: &Entry) -> Outcome {
+    let list_id = match id(entry, "listId") {
+        Ok(id) => id,
+        Err(outcome) => return outcome,
+    };
+    let request = client
+        .put(endpoints::list_goals(list_id))
+        .value(body(entry));
+    match client.send(request).await {
+        Ok(value) => {
+            let Ok(mut goals) =
+                serde_json::from_value::<crate::services::goals::ProjectGoals>(value)
+            else {
+                return Outcome::done();
+            };
+            goals.list_id = Some(list_id.to_string());
+            crate::services::goals::store_list(store, list_id, &goals);
+            match goals.project_id.as_deref() {
+                Some(project_id) => Outcome::producing("projectId", project_id),
+                None => Outcome::done(),
+            }
         }
         Err(error) if matches!(error.status(), Some(400 | 403 | 404)) => {
             Outcome::Dead(format!("the goals edit was refused: {error}"))

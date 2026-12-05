@@ -261,7 +261,7 @@ pub enum Command {
         project_id: String,
     },
     /// The goals of the project a list is in. `projectId` and `projectName` are null for a list in
-    /// no project. Read-only: there is no list write.
+    /// no project. Written by `setListGoals`.
     GetListGoals {
         list_id: String,
     },
@@ -270,6 +270,17 @@ pub enum Command {
     /// agent, or not an owner or admin) or a `400` (a limit, a duplicate id) is a plain failure.
     SetProjectGoals {
         project_id: String,
+        #[serde(default)]
+        goals: Vec<crate::services::goals::GoalDraft>,
+        #[serde(default)]
+        guardrails: Vec<crate::services::goals::GuardrailDraft>,
+    },
+    /// Replace the goals and guardrails of the project a list is in, from the list (ADEV-588; web
+    /// ADEV-476). On a list in no project the first save that states anything gives it a
+    /// goals-only project, and the answer's `projectId` then fills in. Journalled and answered
+    /// like `setProjectGoals`; a `403` or `400` is a plain failure. Answers as `getListGoals`.
+    SetListGoals {
+        list_id: String,
         #[serde(default)]
         goals: Vec<crate::services::goals::GoalDraft>,
         #[serde(default)]

@@ -170,6 +170,11 @@ impl Delivery {
                     push_unique(&mut self.comment_task_ids, task_id);
                 }
             }
+            kind::SET_LIST_GOALS => {
+                if let Some(project_id) = produced("projectId") {
+                    push_unique(&mut self.project_ids, project_id);
+                }
+            }
             kind::SET_PROJECT_GOALS => {
                 if let Some(project_id) = field("projectId") {
                     push_unique(&mut self.project_ids, project_id);
