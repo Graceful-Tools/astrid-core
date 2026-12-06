@@ -2231,3 +2231,28 @@ async fn a_custom_agent_photo_by_address_or_cleared_uploads_nothing_awtd_1628() 
     );
     assert!(requests[2].url.ends_with("/api/v1/upload"));
 }
+
+/// Windows task 5375ed43 (DS38). The account mark at the foot of the sidebar is the person's
+/// initials on the accent while there is no photo — and the initials are `User::initials`, carried
+/// beside the user, so the shell neither words its own nor leaves a blank circle. Signed out there
+/// is nobody to have initials.
+#[tokio::test]
+async fn task_5375ed43_the_account_settings_carry_the_users_initials() {
+    let signed_out = app_with(StubTransport::new());
+    let nobody = call(&signed_out, json!({ "kind": "settings" })).await;
+    assert!(nobody["value"]["initials"].is_null(), "{nobody}");
+
+    let app = app_with(StubTransport::new());
+    app.store
+        .set_metadata(
+            "account.current-user",
+            r#"{"id":"me","name":"Smoke Tester"}"#,
+        )
+        .expect("stores");
+    let settings = call(&app, json!({ "kind": "settings" })).await;
+    assert_eq!(settings["value"]["initials"], "ST", "{settings}");
+    assert_eq!(
+        settings["value"]["user"]["name"], "Smoke Tester",
+        "{settings}"
+    );
+}

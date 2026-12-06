@@ -11,6 +11,7 @@
 //! property of the code rather than of a careful copy.
 
 use super::{assemble::Assembled, DueLabel, LeadingAction, LeadingControl, TaskRow};
+use crate::model::User;
 
 /// The whole answer a list asks for: the window, the counts, and what the shell may do with them.
 ///
@@ -63,7 +64,7 @@ pub fn rows(rows: &[TaskRow]) -> Vec<serde_json::Value> {
                     "time": clock_time(at.time()),
                 })),
                 "isOverdue": row.is_overdue,
-                "leading": leading(&row.leading),
+                "leading": leading_for(&row.leading, row.assignee.as_ref()),
                 "action": match row.action {
                     LeadingAction::Complete => "complete",
                     LeadingAction::OpenPicker => "openPicker",
@@ -131,12 +132,31 @@ fn clock_time(time: jiff::civil::Time) -> String {
 }
 
 pub fn leading(leading: &LeadingControl) -> serde_json::Value {
+    leading_for(leading, None)
+}
+
+/// The leading control, with the initials an avatar draws while its photo is missing (design
+/// register DS38; Windows task `5375ed43`).
+///
+/// `assignee` is whoever the caller already resolved for the task; when it is somebody else, or
+/// nobody, the avatar still carries [`User::initials`]' fallback for an id we hold nothing for,
+/// so no shell has to invent its own rule for the letters.
+pub fn leading_for(leading: &LeadingControl, assignee: Option<&User>) -> serde_json::Value {
     match leading {
         LeadingControl::Checkbox => serde_json::json!({ "kind": "checkbox" }),
         LeadingControl::Unassigned => serde_json::json!({ "kind": "unassigned" }),
         LeadingControl::Copy => serde_json::json!({ "kind": "copy" }),
         LeadingControl::Avatar(id) => {
-            serde_json::json!({ "kind": "avatar", "userId": id })
+            serde_json::json!({ "kind": "avatar", "userId": id, "initials": initials_for(id, assignee) })
         }
+    }
+}
+
+/// A person's initials (DS38): from the record we hold for `id`, or the neutral fallback when the
+/// record we were handed is somebody else's or missing.
+pub fn initials_for(id: &str, known: Option<&User>) -> String {
+    match known.filter(|user| user.id == id) {
+        Some(user) => user.initials(),
+        None => User::new(id).initials(),
     }
 }

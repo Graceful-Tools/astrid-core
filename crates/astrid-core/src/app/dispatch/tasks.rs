@@ -977,7 +977,15 @@ pub(super) fn task_detail(app: &App, task_id: &str) -> Response {
         // A task in a public list the reader cannot edit (task f6bc59e8): the header offers a
         // copy where the checkbox would be, and the text is not for editing.
         "isCopyOnly": is_copy_only,
-        "leading": super::row_json::leading_json(&leading),
+        // The assignee's initials, for the mark drawn while their photo is missing (DS38, task
+        // `5375ed43`). Null with nobody assigned; an id we hold no record for still answers the
+        // neutral fallback, so a shell never words its own.
+        "assigneeInitials": task
+            .assignee_id
+            .as_deref()
+            .filter(|id| !id.is_empty())
+            .map(|id| rows::json::initials_for(id, assignee.as_ref())),
+        "leading": super::row_json::leading_json(&leading, assignee.as_ref()),
         "action": leading_action,
         "boardState": board_state,
         // Whether to DRAW the identifier here, and whether to offer "Copy task id" — the shared
@@ -1717,7 +1725,7 @@ pub(super) fn quick_add_defaults(
     Response::ok(serde_json::json!({
         "priority": draft.priority.as_i64(),
         "assigneeId": draft.assignee_id,
-        "leading": super::row_json::leading_json(&leading),
+        "leading": super::row_json::leading_json(&leading, chosen.as_ref()),
         "options": options,
     }))
 }
