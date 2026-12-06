@@ -2489,6 +2489,32 @@
           "default": null,
           "description": "The project's override. `None`: the default, or no project."
         },
+        "projectEffective": {
+          "$ref": "#/$defs/Policy",
+          "default": {
+            "autonomy": {
+              "deploy": "never",
+              "experimentStart": "never",
+              "experimentStop": "never",
+              "merge": "never",
+              "migrate": {
+                "additive": "never",
+                "destructive": "never"
+              },
+              "promoteIdea": "never",
+              "release": "never",
+              "spend": "never"
+            },
+            "escalation": {
+              "to": "listOwner"
+            },
+            "routing": {
+              "agents": null,
+              "assignTo": null
+            }
+          },
+          "description": "The default then the project's layer, before the list's: what the project editor shows as\n\"Default (<value>)\" for a field the project leaves unset (ADEV-597). Derived here by\n[`resolve`] from `project`, never read from the server, so a cache written before this\nfield existed answers it too."
+        },
         "projectId": {
           "default": null,
           "description": "`None` for a list in no project.",
