@@ -496,6 +496,10 @@ pub struct RowContext<'a> {
     pub offset: Offset,
     /// Every list, for the chips. Only the ones a task is in are read.
     pub lists: &'a [TaskList],
+    /// The lists the surrounding view already shows (the list being viewed; on a board its
+    /// domain list and column), left off the chips (ADEV-621). Empty for a view that is not one
+    /// list: My Tasks, Today, search, profile, triage.
+    pub hidden_list_ids: &'a [String],
     /// Everyone known, for the assignee. A row whose assignee is not here draws an avatar with no
     /// name, which is correct — we have an id and nothing else yet.
     pub users: &'a [User],
@@ -544,7 +548,11 @@ impl TaskRow {
             LeadingControl::is_someone_elses_task(assignee_id, context.current_user_id),
         );
 
-        let list_chips = list_chips(&task.effective_list_ids(), context.lists, &[]);
+        let list_chips = list_chips(
+            &task.effective_list_ids(),
+            context.lists,
+            context.hidden_list_ids,
+        );
 
         let has_identifier = task.identifier.as_deref().is_some_and(|id| !id.is_empty());
         let shows_identifier = identifier::shows_identifier(
@@ -788,6 +796,7 @@ mod tests {
             now: at("2026-09-07T12:00:00Z"),
             offset: utc(),
             lists,
+            hidden_list_ids: &[],
             users,
             depths,
             subtask_counts: counts,
@@ -1114,6 +1123,45 @@ mod tests {
             vec!["l1"]
         );
         assert_eq!(row.list_chips[0].color, "#3b82f6");
+    }
+
+    /// ADEV-621: inside list A, a task in A and B carries only B's chip, as iOS's
+    /// `chipListsForTaskRow` does. A virtual list (My Tasks) hides nothing.
+    #[test]
+    fn adev_621_the_rows_door_drops_the_viewed_list_chip() {
+        use super::assemble::{assemble, Inputs};
+        let lists = vec![TaskList::new("a", "Priorities"), TaskList::new("b", "Home")];
+        let mut task = Task::new("t1", "Buy milk");
+        task.list_ids = Some(vec!["a".into(), "b".into()]);
+        let tasks = vec![task];
+        let chips = |viewed: &TaskList| -> Vec<String> {
+            let answer = assemble(&Inputs {
+                list: viewed,
+                my_tasks: None,
+                tasks: &tasks,
+                subtasks: &[],
+                lists: &lists,
+                users: &[],
+                current_user_id: Some("me"),
+                subtask_display: None,
+                surface: Surface::ListRow,
+                now: at("2026-09-07T12:00:00Z"),
+                offset: utc(),
+                window_offset: 0,
+                limit: None,
+                ids_only: false,
+            });
+            answer.rows[0]
+                .list_chips
+                .iter()
+                .map(|chip| chip.id.clone())
+                .collect()
+        };
+        assert_eq!(chips(&lists[0]), vec!["b"]);
+
+        let mut everything = TaskList::new("all", "All");
+        everything.is_virtual = Some(true);
+        assert_eq!(chips(&everything), vec!["a", "b"]);
     }
 
     /// AATD-36: iOS draws a timed task's row date as "Oct 19 6:00 PM" even when it is today, and an

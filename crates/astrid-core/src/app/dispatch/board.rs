@@ -382,24 +382,31 @@ fn draw_board(
     let depths = std::collections::HashMap::new();
     let counts = rows::subtask_counts(tasks);
     let current_user_id = app.context.account().current_user_id().ok().flatten();
-    let context = RowContext {
-        current_user_id: current_user_id.as_deref(),
-        surface: rows::Surface::BoardCard,
-        now,
-        offset,
-        lists,
-        users: &users,
-        // Cards are flat. A card indented under a parent in another column would be indented
-        // against nothing.
-        depths: &depths,
-        subtask_counts: &counts,
-    };
-
     let drawn: Vec<serde_json::Value> = columns
         .iter()
         .zip(held)
         .map(|(column, held)| {
             let window = &held[..limit.unwrap_or(BOARD_COLUMN_LIMIT).min(held.len())];
+            // The board's domain list and this column are already on screen, so a card does not
+            // repeat them as chips (ADEV-621).
+            let hidden_list_ids: Vec<String> = list_id
+                .map(str::to_string)
+                .into_iter()
+                .chain(std::iter::once(column.id.clone()))
+                .collect();
+            let context = RowContext {
+                current_user_id: current_user_id.as_deref(),
+                surface: rows::Surface::BoardCard,
+                now,
+                offset,
+                lists,
+                hidden_list_ids: &hidden_list_ids,
+                users: &users,
+                // Cards are flat. A card indented under a parent in another column would be
+                // indented against nothing.
+                depths: &depths,
+                subtask_counts: &counts,
+            };
             serde_json::json!({
                 "id": column.id,
                 "name": column.name,

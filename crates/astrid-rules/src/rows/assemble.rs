@@ -242,12 +242,21 @@ pub fn project(inputs: &Inputs<'_>, window: &[&Task]) -> Vec<TaskRow> {
         })
         .collect();
     let counts = super::subtask_counts(inputs.subtasks);
+    // A real list's rows do not repeat it as a chip; a virtual one (My Tasks, Today) hides
+    // nothing (ADEV-621).
+    let hidden_list_ids: Vec<String> =
+        if inputs.my_tasks.is_some() || inputs.list.is_virtual.unwrap_or(false) {
+            Vec::new()
+        } else {
+            vec![inputs.list.id.clone()]
+        };
     let context = RowContext {
         current_user_id: inputs.current_user_id,
         surface: inputs.surface,
         now: inputs.now,
         offset: inputs.offset,
         lists: inputs.lists,
+        hidden_list_ids: &hidden_list_ids,
         users: inputs.users,
         depths: &depths,
         subtask_counts: &counts,

@@ -2930,10 +2930,13 @@ mod tests {
             "now": "2026-10-17T12:00:00.000Z",
             "list": { "id": "l", "sortBy": "priority", "showSubtasks": true },
             "subtaskDisplay": "always",
-            "lists": [{ "id": "l", "name": "Home", "color": "#ff0000" }],
+            "lists": [
+                { "id": "l", "name": "Home", "color": "#ff0000" },
+                { "id": "w", "name": "Work", "color": "#00ff00" }
+            ],
             "tasks": [
                 { "id": "low", "title": "Low", "priority": 1, "listIds": ["l"] },
-                { "id": "high", "title": "High", "priority": 3, "listIds": ["l"] },
+                { "id": "high", "title": "High", "priority": 3, "listIds": ["l", "w"] },
                 { "id": "done", "title": "Done", "completed": true, "listIds": ["l"] }
             ],
             "subtasks": [{ "id": "kid", "title": "Kid", "parentTaskId": "high", "listIds": ["l"] }],
@@ -2960,7 +2963,9 @@ mod tests {
         assert_eq!(parent["subtaskCount"], 1);
         assert_eq!(parent["leading"], json!({ "kind": "unassigned" }));
         assert_eq!(parent["due"], json!({ "key": "none" }));
-        assert_eq!(parent["listChips"][0]["name"], "Home");
+        // The viewed list ("Home") is not repeated as a chip; the other one is (ADEV-621).
+        assert_eq!(parent["listChips"].as_array().map(Vec::len), Some(1));
+        assert_eq!(parent["listChips"][0]["name"], "Work");
         assert_eq!(value["rows"][1]["depth"], 1, "the subtask is indented");
 
         // The same request with `idsOnly` is the same selection and no rows at all — the cheap
