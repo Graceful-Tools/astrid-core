@@ -28,7 +28,7 @@
 //! section still draws with no network.
 
 use astrid_rules::orchestration::{
-    preset_of, AutonomyPreset, AutonomyPresetChoice, Policy, PolicyOverride,
+    preset_of, resolve, AutonomyPreset, AutonomyPresetChoice, Policy, PolicyOverride,
 };
 use astrid_rules::tradeoff::TradeoffOverride;
 use serde::{Deserialize, Serialize};
@@ -67,6 +67,12 @@ pub struct ListPolicy {
     /// The default, then the project's layer, then the list's. `effective.tradeoff` absent means
     /// no layer states a trade-off: no policy, and no label is drawn.
     pub effective: Policy,
+    /// The default then the project's layer, before the list's: what the project editor shows as
+    /// "Default (<value>)" for a field the project leaves unset (ADEV-597). Derived here by
+    /// [`resolve`] from `project`, never read from the server, so a cache written before this
+    /// field existed answers it too.
+    #[serde(default)]
+    pub project_effective: Policy,
     /// What the Autonomy control shows for `effective`: a preset, or `custom` (ADEV-593).
     /// Derived here from the nine values ([`preset_of`]), never read from the server.
     #[serde(default)]
@@ -113,7 +119,16 @@ fn read(store: &Store, list_id: &str) -> Option<ListPolicy> {
         .metadata(&list_key(list_id))
         .ok()
         .flatten()
-        .and_then(|json| serde_json::from_str(&json).ok())
+        .and_then(|json| serde_json::from_str::<ListPolicy>(&json).ok())
+        .map(derived)
+}
+
+/// `policy` with the fields this crate derives (`project_effective`, `preset`) set from the
+/// stored ones.
+fn derived(mut policy: ListPolicy) -> ListPolicy {
+    policy.project_effective = resolve(policy.project.as_ref(), None);
+    policy.preset = preset_of(&policy.effective);
+    policy
 }
 
 fn write(store: &Store, list_id: &str, value: &ListPolicy) -> bool {
@@ -132,9 +147,7 @@ fn decode<T: serde::de::DeserializeOwned>(answer: Value) -> Result<T> {
 }
 
 fn decode_list(answer: Value) -> Result<ListPolicy> {
-    let mut policy: ListPolicy = decode(answer)?;
-    policy.preset = preset_of(&policy.effective);
-    Ok(policy)
+    Ok(derived(decode(answer)?))
 }
 
 fn decode_project(answer: Value) -> Result<ProjectPolicy> {
@@ -283,6 +296,33 @@ impl OrchestrationPolicyService {
 mod tests {
     use super::*;
     use astrid_rules::tradeoff::Level;
+
+    fn tradeoff_layer(level: &str) -> PolicyOverride {
+        serde_json::from_value(json!({ "tradeoff": { "minConfidenceToAct": level } }))
+            .expect("a layer")
+    }
+
+    /// ADEV-597: a list's own trade-off does not leak into the project's resolved policy, which
+    /// is the project editor's "Default (<value>)".
+    #[test]
+    fn adev_597_the_project_effective_policy_excludes_the_lists_layer() {
+        let (project, list) = (tradeoff_layer("high"), tradeoff_layer("low"));
+        let effective = resolve(Some(&project), Some(&list));
+        let answer = json!({
+            "listId": "l",
+            "project": project,
+            "list": list,
+            "effective": effective,
+        });
+        let policy = decode_list(answer).expect("decodes");
+        let level = |p: &Policy| p.tradeoff.as_ref().map(|t| t.min_confidence_to_act);
+        assert_eq!(level(&policy.effective), Some(Level::Low));
+        assert_eq!(level(&policy.project_effective), Some(Level::High));
+
+        let bare = json!({ "listId": "l", "effective": Policy::default() });
+        let bare = decode_list(bare).expect("decodes");
+        assert_eq!(bare.project_effective, Policy::default());
+    }
 
     fn stated() -> TradeoffOverride {
         TradeoffOverride {
