@@ -2051,6 +2051,22 @@
       ],
       "type": "object"
     },
+    "InheritedPolicies": {
+      "description": "The policy a layer's unset field inherits: the project's from the default, the list's from the\nproject's layer over the default (`resolve(project, None)`, web's `resolvePolicy(project, null)`).",
+      "properties": {
+        "list": {
+          "$ref": "#/$defs/Policy"
+        },
+        "project": {
+          "$ref": "#/$defs/Policy"
+        }
+      },
+      "required": [
+        "project",
+        "list"
+      ],
+      "type": "object"
+    },
     "Inline": {
       "description": "One run inside a block.",
       "oneOf": [
@@ -2457,6 +2473,56 @@
           "description": "Which engine resolved it on the server (`core`, or `typescript` when the mirror answered).",
           "type": "string"
         },
+        "inherited": {
+          "$ref": "#/$defs/InheritedPolicies",
+          "default": {
+            "list": {
+              "autonomy": {
+                "deploy": "never",
+                "experimentStart": "never",
+                "experimentStop": "never",
+                "merge": "never",
+                "migrate": {
+                  "additive": "never",
+                  "destructive": "never"
+                },
+                "promoteIdea": "never",
+                "release": "never",
+                "spend": "never"
+              },
+              "escalation": {
+                "to": "listOwner"
+              },
+              "routing": {
+                "agents": null,
+                "assignTo": null
+              }
+            },
+            "project": {
+              "autonomy": {
+                "deploy": "never",
+                "experimentStart": "never",
+                "experimentStop": "never",
+                "merge": "never",
+                "migrate": {
+                  "additive": "never",
+                  "destructive": "never"
+                },
+                "promoteIdea": "never",
+                "release": "never",
+                "spend": "never"
+              },
+              "escalation": {
+                "to": "listOwner"
+              },
+              "routing": {
+                "agents": null,
+                "assignTo": null
+              }
+            }
+          },
+          "description": "What a field of each layer falls back to when that layer leaves it unset (ADEV-599).\nDerived here, never read from the server."
+        },
         "list": {
           "anyOf": [
             {
@@ -2522,6 +2588,11 @@
             "string",
             "null"
           ]
+        },
+        "projectPreset": {
+          "$ref": "#/$defs/AutonomyPresetChoice",
+          "default": "custom",
+          "description": "What the project's own Autonomy picker shows: the preset of the project's layer over the\ndefault, `preset_of(resolve(project, None))` (ADEV-599). Derived here, never read from the\nserver."
         }
       },
       "required": [
