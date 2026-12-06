@@ -348,6 +348,20 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
         .filter(|invite| !member_emails.contains(&invite.email.to_lowercase()))
         .collect();
 
+    // Each member carries `initials` beside the record (DS38, ADEV-626): the letters a person with
+    // no photo is drawn as, from `User::initials` rather than a shell's own rule.
+    let members: Vec<serde_json::Value> = members
+        .iter()
+        .map(|member| {
+            let mut json = serde_json::to_value(member).unwrap_or(serde_json::Value::Null);
+            json["initials"] = serde_json::json!(crate::rows::json::initials_for(
+                &member.user_id,
+                member.user.as_ref()
+            ));
+            json
+        })
+        .collect();
+
     Response::ok(serde_json::json!({
         "description": list.description,
         // The owner as a person, for the roster's first row (AATD-44).
