@@ -1332,6 +1332,7 @@ pub(super) fn search_tasks(
         now,
         offset,
         lists: &lists,
+        hidden_list_ids: &[],
         users: &users,
         // Results are flat. A search result indented under a parent that did not match reads as a
         // hierarchy that is not there.
