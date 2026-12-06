@@ -581,8 +581,12 @@ pub(super) fn settings(app: &App) -> Response {
         )
         .collect();
 
+    let user = account.current_user().ok().flatten();
     Response::ok(serde_json::json!({
-        "user": account.current_user().ok().flatten(),
+        // The signed-in person's initials, for the account mark drawn while there is no photo
+        // (DS38, Windows task `5375ed43`): the same `User::initials` every other mark uses.
+        "initials": user.as_ref().map(crate::model::User::initials),
+        "user": user,
         "reminderSettings": reminders,
         "offsets": offsets,
         // What the server should schedule a digest against. The reader's zone, from the clock the

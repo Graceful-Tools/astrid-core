@@ -1884,3 +1884,86 @@ async fn awtd_1630_a_relative_description_link_opens_on_the_apps_server() {
         "{detail}"
     );
 }
+
+/// Windows task 5375ed43 (design register DS38). Somebody with no photo is drawn as their initials
+/// on the accent — and the initials are `User::initials`, carried on the wire, so no shell words
+/// its own (Windows drew a blank circle, a person glyph, or one letter of its own choosing).
+/// Rows, the detail and quick add all carry them; an id we hold no record for still answers the
+/// neutral fallback rather than nothing.
+#[tokio::test]
+async fn task_5375ed43_somebody_elses_mark_carries_their_initials() {
+    let app = app_with(StubTransport::new());
+    app.store
+        .set_metadata("account.current-user", r#"{"id":"me","name":"Jon"}"#)
+        .expect("stores");
+    let dana: crate::model::User =
+        serde_json::from_value(json!({ "id": "dana", "name": "Dana Ames" })).expect("a user");
+    app.store
+        .upsert_users(std::slice::from_ref(&dana))
+        .expect("stores");
+    let mut theirs = crate::model::Task::new("t1", "Water the bulbs");
+    theirs.assignee_id = Some("dana".into());
+    app.store.upsert_task(&theirs).expect("stores");
+    let mut strangers = crate::model::Task::new("t2", "Plant them");
+    strangers.assignee_id = Some("stranger".into());
+    app.store.upsert_task(&strangers).expect("stores");
+    let everything: crate::model::TaskList = serde_json::from_value(json!({
+        "id": "v-all", "name": "Everything", "isVirtual": true
+    }))
+    .expect("decodes");
+    app.store.upsert_list(&everything).expect("stores");
+
+    let rows = call(&app, json!({ "kind": "rowsForList", "listId": "v-all" })).await;
+    let rows = rows["value"]["rows"].as_array().expect("rows").clone();
+    let row = |id: &str| {
+        rows.iter()
+            .find(|row| row["id"] == id)
+            .unwrap_or_else(|| panic!("row {id}"))
+            .clone()
+    };
+    assert_eq!(row("t1")["leading"]["kind"], "avatar");
+    assert_eq!(row("t1")["leading"]["initials"], "DA");
+    assert_eq!(row("t2")["leading"]["initials"], "•");
+
+    let detail = call(&app, json!({ "kind": "taskDetail", "taskId": "t1" })).await;
+    assert_eq!(detail["value"]["assigneeInitials"], "DA", "{detail}");
+    assert_eq!(detail["value"]["leading"]["initials"], "DA", "{detail}");
+
+    let quick_add = call(
+        &app,
+        json!({ "kind": "quickAddDefaults", "assigneeId": "dana" }),
+    )
+    .await;
+    assert_eq!(
+        quick_add["value"]["leading"]["initials"], "DA",
+        "{quick_add}"
+    );
+}
+
+/// Your own task's detail names its assignee's initials too: the chip draws the person whoever
+/// they are, and nobody assigned is null rather than a placeholder (task 5375ed43).
+#[tokio::test]
+async fn task_5375ed43_the_detail_names_the_assignees_initials_or_nothing() {
+    let app = app_with(StubTransport::new());
+    app.store
+        .set_metadata("account.current-user", r#"{"id":"me","name":"Jon Paris"}"#)
+        .expect("stores");
+    let me: crate::model::User =
+        serde_json::from_value(json!({ "id": "me", "name": "Jon Paris" })).expect("a user");
+    app.store
+        .upsert_users(std::slice::from_ref(&me))
+        .expect("stores");
+    let mut mine = crate::model::Task::new("t1", "Mine");
+    mine.assignee_id = Some("me".into());
+    app.store.upsert_task(&mine).expect("stores");
+    app.store
+        .upsert_task(&crate::model::Task::new("t2", "Nobody's"))
+        .expect("stores");
+
+    let detail = call(&app, json!({ "kind": "taskDetail", "taskId": "t1" })).await;
+    assert_eq!(detail["value"]["leading"]["kind"], "checkbox", "{detail}");
+    assert_eq!(detail["value"]["assigneeInitials"], "JP", "{detail}");
+
+    let nobody = call(&app, json!({ "kind": "taskDetail", "taskId": "t2" })).await;
+    assert!(nobody["value"]["assigneeInitials"].is_null(), "{nobody}");
+}

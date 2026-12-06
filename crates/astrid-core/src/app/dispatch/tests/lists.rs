@@ -224,6 +224,55 @@ async fn a_refreshed_roster_says_how_this_account_sees_the_list() {
     assert_eq!(roster["value"]["viewerRole"], "viewer", "{roster}");
 }
 
+/// A member with no photo is drawn as their initials on the accent (DS38; ADEV-626, Windows
+/// 4b6c8b95), so each member carries the letters `User::initials` works out, not the shell.
+#[tokio::test]
+async fn adev_626_list_members_carry_their_initials() {
+    let transport = StubTransport::new().push_json(
+        "/members",
+        200,
+        json!({
+            "members": [
+                { "userId": "me", "role": "owner", "user": { "id": "me", "name": "Jon Paris" } },
+                { "userId": "dana", "role": "member" },
+            ]
+        }),
+    );
+    let app = app_with(transport);
+    app.store
+        .upsert_list(
+            &serde_json::from_value(json!({
+                "id": "l1", "name": "Work", "ownerId": "me", "privacy": "SHARED"
+            }))
+            .expect("a list"),
+        )
+        .expect("stores");
+
+    let answered = call(
+        &app,
+        json!({ "kind": "refreshListMembers", "listId": "l1" }),
+    )
+    .await;
+
+    let members = answered["value"]["members"].as_array().expect("members");
+    assert_eq!(members.len(), 2, "{answered}");
+    let jon: crate::model::User =
+        serde_json::from_value(json!({ "id": "me", "name": "Jon Paris" })).expect("a user");
+    assert!(!jon.initials().is_empty());
+    assert_eq!(
+        members[0]["initials"],
+        jon.initials().as_str(),
+        "{answered}"
+    );
+    // A member whose record we hold nothing for still gets the neutral fallback.
+    assert_eq!(
+        members[1]["initials"],
+        crate::model::User::new("dana").initials().as_str(),
+        "{answered}"
+    );
+    assert_eq!(members[0]["userId"], "me");
+}
+
 /// Membership comes with what this account may do about it, decided by the permission rules
 /// rather than by a screen — the failure mode is a control that 403s, or one that quietly is
 /// not offered to somebody who should have it.

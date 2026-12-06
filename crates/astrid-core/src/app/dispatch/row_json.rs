@@ -693,6 +693,10 @@ pub(super) fn due_json(due: &rows::DueLabel) -> serde_json::Value {
     rows::json::due(due)
 }
 
-pub(super) fn leading_json(leading: &rows::LeadingControl) -> serde_json::Value {
-    rows::json::leading(leading)
+/// The leading control, its avatar carrying the initials of `assignee` (DS38, task `5375ed43`).
+pub(super) fn leading_json(
+    leading: &rows::LeadingControl,
+    assignee: Option<&crate::model::User>,
+) -> serde_json::Value {
+    rows::json::leading_for(leading, assignee)
 }
