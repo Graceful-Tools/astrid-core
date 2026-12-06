@@ -2884,8 +2884,29 @@
   <data name="projectMode_goals_currentValue" xml:space="preserve">
     <value>Ora: {0}</value>
   </data>
+  <data name="projectMode_goals_directionDown" xml:space="preserve">
+    <value>Più basso è meglio</value>
+  </data>
+  <data name="projectMode_goals_directionLabel" xml:space="preserve">
+    <value>Meglio quando</value>
+  </data>
+  <data name="projectMode_goals_directionPlaceholder" xml:space="preserve">
+    <value>Choose a direction</value>
+  </data>
+  <data name="projectMode_goals_directionUp" xml:space="preserve">
+    <value>Più alto è meglio</value>
+  </data>
   <data name="projectMode_goals_edit" xml:space="preserve">
     <value>Modifica</value>
+  </data>
+  <data name="projectMode_goals_fieldsHint" xml:space="preserve">
+    <value>La misura è ciò che monitori. Attuale è il valore di oggi. L'obiettivo è dove deve arrivare e la data obiettivo è quando.</value>
+  </data>
+  <data name="projectMode_goals_fromConnectorLabel" xml:space="preserve">
+    <value>From: metric connector</value>
+  </data>
+  <data name="projectMode_goals_fromKeyLabel" xml:space="preserve">
+    <value>From: metric key</value>
   </data>
   <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
     <value>Un obiettivo, ad es. Massimizzare il rendimento a lungo termine</value>
@@ -2914,8 +2935,26 @@
   <data name="projectMode_goals_kindStated" xml:space="preserve">
     <value>Definita</value>
   </data>
+  <data name="projectMode_goals_limitAtLeast" xml:space="preserve">
+    <value>At least</value>
+  </data>
+  <data name="projectMode_goals_limitAtMost" xml:space="preserve">
+    <value>At most</value>
+  </data>
+  <data name="projectMode_goals_limitLabel" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="projectMode_goals_measureConnectorLabel" xml:space="preserve">
+    <value>Measure: connector</value>
+  </data>
+  <data name="projectMode_goals_measureKeyLabel" xml:space="preserve">
+    <value>Measure: key</value>
+  </data>
   <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
     <value>Misura</value>
+  </data>
+  <data name="projectMode_goals_noReading" xml:space="preserve">
+    <value>No reading yet</value>
   </data>
   <data name="projectMode_goals_remove" xml:space="preserve">
     <value>Rimuovi</value>
@@ -2923,14 +2962,23 @@
   <data name="projectMode_goals_saveFailed" xml:space="preserve">
     <value>Impossibile salvare obiettivi e vincoli. Riprova.</value>
   </data>
+  <data name="projectMode_goals_targetDateLabel" xml:space="preserve">
+    <value>Data obiettivo</value>
+  </data>
   <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
     <value>Obiettivo</value>
   </data>
   <data name="projectMode_goals_targetValue" xml:space="preserve">
     <value>Traguardo: {0}</value>
   </data>
+  <data name="projectMode_goals_thresholdLabel" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
   <data name="projectMode_goals_title" xml:space="preserve">
     <value>Obiettivi e limiti</value>
+  </data>
+  <data name="projectMode_goals_unitLabel" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="project_board_emptied.Text" xml:space="preserve">
     <value>Questa bacheca non ha righe</value>

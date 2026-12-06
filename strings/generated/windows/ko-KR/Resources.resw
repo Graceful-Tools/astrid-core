@@ -2884,8 +2884,29 @@
   <data name="projectMode_goals_currentValue" xml:space="preserve">
     <value>현재: {0}</value>
   </data>
+  <data name="projectMode_goals_directionDown" xml:space="preserve">
+    <value>낮을수록 좋음</value>
+  </data>
+  <data name="projectMode_goals_directionLabel" xml:space="preserve">
+    <value>더 좋은 방향</value>
+  </data>
+  <data name="projectMode_goals_directionPlaceholder" xml:space="preserve">
+    <value>Choose a direction</value>
+  </data>
+  <data name="projectMode_goals_directionUp" xml:space="preserve">
+    <value>높을수록 좋음</value>
+  </data>
   <data name="projectMode_goals_edit" xml:space="preserve">
     <value>편집</value>
+  </data>
+  <data name="projectMode_goals_fieldsHint" xml:space="preserve">
+    <value>지표는 추적하는 대상, 현재는 지금 값, 목표는 도달할 값, 목표일은 그 기한입니다.</value>
+  </data>
+  <data name="projectMode_goals_fromConnectorLabel" xml:space="preserve">
+    <value>From: metric connector</value>
+  </data>
+  <data name="projectMode_goals_fromKeyLabel" xml:space="preserve">
+    <value>From: metric key</value>
   </data>
   <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
     <value>목표 (예: 장기 수익 극대화)</value>
@@ -2914,8 +2935,26 @@
   <data name="projectMode_goals_kindStated" xml:space="preserve">
     <value>지정됨</value>
   </data>
+  <data name="projectMode_goals_limitAtLeast" xml:space="preserve">
+    <value>At least</value>
+  </data>
+  <data name="projectMode_goals_limitAtMost" xml:space="preserve">
+    <value>At most</value>
+  </data>
+  <data name="projectMode_goals_limitLabel" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="projectMode_goals_measureConnectorLabel" xml:space="preserve">
+    <value>Measure: connector</value>
+  </data>
+  <data name="projectMode_goals_measureKeyLabel" xml:space="preserve">
+    <value>Measure: key</value>
+  </data>
   <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
     <value>지표</value>
+  </data>
+  <data name="projectMode_goals_noReading" xml:space="preserve">
+    <value>No reading yet</value>
   </data>
   <data name="projectMode_goals_remove" xml:space="preserve">
     <value>제거</value>
@@ -2923,14 +2962,23 @@
   <data name="projectMode_goals_saveFailed" xml:space="preserve">
     <value>목표와 가드레일을 저장하지 못했습니다. 다시 시도하세요.</value>
   </data>
+  <data name="projectMode_goals_targetDateLabel" xml:space="preserve">
+    <value>목표일</value>
+  </data>
   <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
     <value>목표</value>
   </data>
   <data name="projectMode_goals_targetValue" xml:space="preserve">
     <value>목표치: {0}</value>
   </data>
+  <data name="projectMode_goals_thresholdLabel" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
   <data name="projectMode_goals_title" xml:space="preserve">
     <value>목표 및 가드레일</value>
+  </data>
+  <data name="projectMode_goals_unitLabel" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="project_board_emptied.Text" xml:space="preserve">
     <value>이 보드에는 행이 없어요</value>

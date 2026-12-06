@@ -3846,6 +3846,36 @@ fn list_settings_cases() -> Vec<Case> {
             json!({ "kind": "projectSourceConnectFields", "serviceKey": "posthog" }),
             ok(json!({ "required": [], "optional": [] })),
         ),
+        case(
+            "direction/target-below-the-reading-is-down-adev-595",
+            "rows::list_settings::infer_goal_direction",
+            json!({ "kind": "projectGoalDirection", "target": 0, "current": 3, "previous": "up" }),
+            ok(json!("down")),
+        ),
+        case(
+            "direction/target-above-the-reading-is-up-adev-595",
+            "rows::list_settings::infer_goal_direction",
+            json!({ "kind": "projectGoalDirection", "target": 99, "current": 3, "previous": "down" }),
+            ok(json!("up")),
+        ),
+        case(
+            "direction/no-reading-keeps-the-previous-adev-595",
+            "rows::list_settings::infer_goal_direction",
+            json!({ "kind": "projectGoalDirection", "target": 5, "previous": "down" }),
+            ok(json!("down")),
+        ),
+        case(
+            "direction/no-reading-and-no-previous-is-up-adev-595",
+            "rows::list_settings::infer_goal_direction",
+            json!({ "kind": "projectGoalDirection", "target": 5 }),
+            ok(json!("up")),
+        ),
+        case(
+            "direction/reading-equal-to-the-target-keeps-the-previous-adev-595",
+            "rows::list_settings::infer_goal_direction",
+            json!({ "kind": "projectGoalDirection", "target": 5, "current": 5, "previous": "down" }),
+            ok(json!("down")),
+        ),
     ]
 }
 

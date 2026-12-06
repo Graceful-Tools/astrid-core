@@ -590,9 +590,52 @@ pub fn connect_fields(service_key: &str) -> ConnectFields {
     }
 }
 
+// ── Which way is better (ADEV-595) ───────────────────────────────────────────────────────────
+
+/// Which way a goal's metric is better. Serialises as web's `GoalMetric["direction"]`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum GoalDirection {
+    Up,
+    Down,
+}
+
+/// Web's `inferDirection` (`ProjectGoalsEditor.tsx`): which way is better, from the target against
+/// the reading. With no reading yet, or a reading equal to the target, it stays as it was
+/// (`up` when it was never set); otherwise `down` when the target is below the reading.
+pub fn infer_goal_direction(
+    target: f64,
+    current: Option<f64>,
+    previous: Option<GoalDirection>,
+) -> GoalDirection {
+    match current {
+        Some(current) if current != target => {
+            if target < current {
+                GoalDirection::Down
+            } else {
+                GoalDirection::Up
+            }
+        }
+        _ => previous.unwrap_or(GoalDirection::Up),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// ADEV-595: web's `inferDirection` cases (tests/components/project-goals-cards-adev-367).
+    #[test]
+    fn adev_595_goal_direction_follows_web() {
+        use GoalDirection::{Down, Up};
+        assert_eq!(infer_goal_direction(0.0, Some(3.0), Some(Up)), Down);
+        assert_eq!(infer_goal_direction(99.0, Some(3.0), Some(Down)), Up);
+        assert_eq!(infer_goal_direction(5.0, None, Some(Down)), Down);
+        assert_eq!(infer_goal_direction(5.0, None, None), Up);
+        assert_eq!(infer_goal_direction(5.0, Some(5.0), Some(Down)), Down);
+        assert_eq!(infer_goal_direction(5.0, Some(5.0), None), Up);
+    }
 
     fn editor_input() -> ListSettingsInput {
         ListSettingsInput {

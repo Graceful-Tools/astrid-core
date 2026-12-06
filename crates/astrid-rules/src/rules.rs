@@ -510,6 +510,15 @@ pub enum Rule {
     },
     /// What connecting `serviceKey` asks for — [`crate::rows::list_settings::connect_fields`].
     ProjectSourceConnectFields { service_key: String },
+    /// Which way a goal's metric is better, from its target against its reading —
+    /// [`crate::rows::list_settings::infer_goal_direction`] (ADEV-595). Web's `inferDirection`.
+    ProjectGoalDirection {
+        target: f64,
+        #[serde(default)]
+        current: Option<f64>,
+        #[serde(default)]
+        previous: Option<crate::rows::list_settings::GoalDirection>,
+    },
     /// Read `AWTD-1007` into its parts, or `null` when it is not an identifier —
     /// [`crate::identifier::parse_identifier`]. iOS's `Board/TaskIdentifiers.swift` (task
     /// `75a27f7f`), which a search box calls as the person types, so it has to be synchronous.
@@ -1458,6 +1467,13 @@ pub fn run(rule: Rule) -> Response {
         Rule::ProjectSourceConnectFields { service_key } => {
             Response::ok(crate::rows::list_settings::connect_fields(&service_key))
         }
+        Rule::ProjectGoalDirection {
+            target,
+            current,
+            previous,
+        } => Response::ok(crate::rows::list_settings::infer_goal_direction(
+            target, current, previous,
+        )),
         Rule::IdentifierParse { value } => {
             Response::ok(crate::identifier::parse_identifier(&value))
         }

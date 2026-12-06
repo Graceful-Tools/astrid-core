@@ -2884,8 +2884,29 @@
   <data name="projectMode_goals_currentValue" xml:space="preserve">
     <value>Now: {0}</value>
   </data>
+  <data name="projectMode_goals_directionDown" xml:space="preserve">
+    <value>Lower is better</value>
+  </data>
+  <data name="projectMode_goals_directionLabel" xml:space="preserve">
+    <value>Better when</value>
+  </data>
+  <data name="projectMode_goals_directionPlaceholder" xml:space="preserve">
+    <value>Choose a direction</value>
+  </data>
+  <data name="projectMode_goals_directionUp" xml:space="preserve">
+    <value>Higher is better</value>
+  </data>
   <data name="projectMode_goals_edit" xml:space="preserve">
     <value>Edit</value>
+  </data>
+  <data name="projectMode_goals_fieldsHint" xml:space="preserve">
+    <value>Measure is what you track. Current is where it is now. Target is where it should get to, and Target date is when.</value>
+  </data>
+  <data name="projectMode_goals_fromConnectorLabel" xml:space="preserve">
+    <value>Read it from: data source</value>
+  </data>
+  <data name="projectMode_goals_fromKeyLabel" xml:space="preserve">
+    <value>Metric</value>
   </data>
   <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
     <value>A goal, e.g. Maximise long-term returns</value>
@@ -2914,8 +2935,26 @@
   <data name="projectMode_goals_kindStated" xml:space="preserve">
     <value>Stated</value>
   </data>
+  <data name="projectMode_goals_limitAtLeast" xml:space="preserve">
+    <value>At least</value>
+  </data>
+  <data name="projectMode_goals_limitAtMost" xml:space="preserve">
+    <value>At most</value>
+  </data>
+  <data name="projectMode_goals_limitLabel" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="projectMode_goals_measureConnectorLabel" xml:space="preserve">
+    <value>Measure: connector</value>
+  </data>
+  <data name="projectMode_goals_measureKeyLabel" xml:space="preserve">
+    <value>Measure: key</value>
+  </data>
   <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
     <value>Measure</value>
+  </data>
+  <data name="projectMode_goals_noReading" xml:space="preserve">
+    <value>No reading yet</value>
   </data>
   <data name="projectMode_goals_remove" xml:space="preserve">
     <value>Remove</value>
@@ -2923,14 +2962,23 @@
   <data name="projectMode_goals_saveFailed" xml:space="preserve">
     <value>Could not save the goals and guardrails. Try again.</value>
   </data>
+  <data name="projectMode_goals_targetDateLabel" xml:space="preserve">
+    <value>Target date</value>
+  </data>
   <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
     <value>Target</value>
   </data>
   <data name="projectMode_goals_targetValue" xml:space="preserve">
     <value>Target: {0}</value>
   </data>
+  <data name="projectMode_goals_thresholdLabel" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
   <data name="projectMode_goals_title" xml:space="preserve">
     <value>Goals &amp; guardrails</value>
+  </data>
+  <data name="projectMode_goals_unitLabel" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="project_board_emptied.Text" xml:space="preserve">
     <value>This board has no rows</value>
