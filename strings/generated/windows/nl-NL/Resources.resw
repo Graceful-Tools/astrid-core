@@ -2884,8 +2884,29 @@
   <data name="projectMode_goals_currentValue" xml:space="preserve">
     <value>Nu: {0}</value>
   </data>
+  <data name="projectMode_goals_directionDown" xml:space="preserve">
+    <value>Lager is beter</value>
+  </data>
+  <data name="projectMode_goals_directionLabel" xml:space="preserve">
+    <value>Beter als</value>
+  </data>
+  <data name="projectMode_goals_directionPlaceholder" xml:space="preserve">
+    <value>Choose a direction</value>
+  </data>
+  <data name="projectMode_goals_directionUp" xml:space="preserve">
+    <value>Hoger is beter</value>
+  </data>
   <data name="projectMode_goals_edit" xml:space="preserve">
     <value>Bewerken</value>
+  </data>
+  <data name="projectMode_goals_fieldsHint" xml:space="preserve">
+    <value>De maatstaf is wat je bijhoudt. Huidig is waar je nu staat. Het doel is waar je wilt komen en de streefdatum is wanneer.</value>
+  </data>
+  <data name="projectMode_goals_fromConnectorLabel" xml:space="preserve">
+    <value>From: metric connector</value>
+  </data>
+  <data name="projectMode_goals_fromKeyLabel" xml:space="preserve">
+    <value>From: metric key</value>
   </data>
   <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
     <value>Een doel, bijv. Langetermijnrendement maximaliseren</value>
@@ -2914,8 +2935,26 @@
   <data name="projectMode_goals_kindStated" xml:space="preserve">
     <value>Vastgelegd</value>
   </data>
+  <data name="projectMode_goals_limitAtLeast" xml:space="preserve">
+    <value>At least</value>
+  </data>
+  <data name="projectMode_goals_limitAtMost" xml:space="preserve">
+    <value>At most</value>
+  </data>
+  <data name="projectMode_goals_limitLabel" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="projectMode_goals_measureConnectorLabel" xml:space="preserve">
+    <value>Measure: connector</value>
+  </data>
+  <data name="projectMode_goals_measureKeyLabel" xml:space="preserve">
+    <value>Measure: key</value>
+  </data>
   <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
     <value>Maatstaf</value>
+  </data>
+  <data name="projectMode_goals_noReading" xml:space="preserve">
+    <value>No reading yet</value>
   </data>
   <data name="projectMode_goals_remove" xml:space="preserve">
     <value>Verwijderen</value>
@@ -2923,14 +2962,23 @@
   <data name="projectMode_goals_saveFailed" xml:space="preserve">
     <value>Doelen en vangrails konden niet worden opgeslagen. Probeer het opnieuw.</value>
   </data>
+  <data name="projectMode_goals_targetDateLabel" xml:space="preserve">
+    <value>Streefdatum</value>
+  </data>
   <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
     <value>Doel</value>
   </data>
   <data name="projectMode_goals_targetValue" xml:space="preserve">
     <value>Streefwaarde: {0}</value>
   </data>
+  <data name="projectMode_goals_thresholdLabel" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
   <data name="projectMode_goals_title" xml:space="preserve">
     <value>Doelen en kaders</value>
+  </data>
+  <data name="projectMode_goals_unitLabel" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="project_board_emptied.Text" xml:space="preserve">
     <value>Dit bord heeft geen rijen</value>

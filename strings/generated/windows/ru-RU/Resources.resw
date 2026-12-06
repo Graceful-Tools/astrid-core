@@ -2884,8 +2884,29 @@
   <data name="projectMode_goals_currentValue" xml:space="preserve">
     <value>Сейчас: {0}</value>
   </data>
+  <data name="projectMode_goals_directionDown" xml:space="preserve">
+    <value>Чем ниже, тем лучше</value>
+  </data>
+  <data name="projectMode_goals_directionLabel" xml:space="preserve">
+    <value>Лучше, когда</value>
+  </data>
+  <data name="projectMode_goals_directionPlaceholder" xml:space="preserve">
+    <value>Choose a direction</value>
+  </data>
+  <data name="projectMode_goals_directionUp" xml:space="preserve">
+    <value>Чем выше, тем лучше</value>
+  </data>
   <data name="projectMode_goals_edit" xml:space="preserve">
     <value>Изменить</value>
+  </data>
+  <data name="projectMode_goals_fieldsHint" xml:space="preserve">
+    <value>Показатель — то, что вы отслеживаете. «Сейчас» — текущее значение. Цель — к чему стремиться, а срок цели — когда.</value>
+  </data>
+  <data name="projectMode_goals_fromConnectorLabel" xml:space="preserve">
+    <value>From: metric connector</value>
+  </data>
+  <data name="projectMode_goals_fromKeyLabel" xml:space="preserve">
+    <value>From: metric key</value>
   </data>
   <data name="projectMode_goals_goalPlaceholder" xml:space="preserve">
     <value>Цель, например: Максимизировать долгосрочную доходность</value>
@@ -2914,8 +2935,26 @@
   <data name="projectMode_goals_kindStated" xml:space="preserve">
     <value>Задана</value>
   </data>
+  <data name="projectMode_goals_limitAtLeast" xml:space="preserve">
+    <value>At least</value>
+  </data>
+  <data name="projectMode_goals_limitAtMost" xml:space="preserve">
+    <value>At most</value>
+  </data>
+  <data name="projectMode_goals_limitLabel" xml:space="preserve">
+    <value>Limit</value>
+  </data>
+  <data name="projectMode_goals_measureConnectorLabel" xml:space="preserve">
+    <value>Measure: connector</value>
+  </data>
+  <data name="projectMode_goals_measureKeyLabel" xml:space="preserve">
+    <value>Measure: key</value>
+  </data>
   <data name="projectMode_goals_measurePlaceholder" xml:space="preserve">
     <value>Показатель</value>
+  </data>
+  <data name="projectMode_goals_noReading" xml:space="preserve">
+    <value>No reading yet</value>
   </data>
   <data name="projectMode_goals_remove" xml:space="preserve">
     <value>Удалить</value>
@@ -2923,14 +2962,23 @@
   <data name="projectMode_goals_saveFailed" xml:space="preserve">
     <value>Не удалось сохранить цели и ограничения. Попробуйте ещё раз.</value>
   </data>
+  <data name="projectMode_goals_targetDateLabel" xml:space="preserve">
+    <value>Срок цели</value>
+  </data>
   <data name="projectMode_goals_targetPlaceholder" xml:space="preserve">
     <value>Цель</value>
   </data>
   <data name="projectMode_goals_targetValue" xml:space="preserve">
     <value>Цель: {0}</value>
   </data>
+  <data name="projectMode_goals_thresholdLabel" xml:space="preserve">
+    <value>Threshold</value>
+  </data>
   <data name="projectMode_goals_title" xml:space="preserve">
     <value>Цели и ограничения</value>
+  </data>
+  <data name="projectMode_goals_unitLabel" xml:space="preserve">
+    <value>Unit</value>
   </data>
   <data name="project_board_emptied.Text" xml:space="preserve">
     <value>На этой доске нет строк</value>

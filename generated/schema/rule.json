@@ -810,6 +810,14 @@
       },
       "type": "object"
     },
+    "GoalDirection": {
+      "description": "Which way a goal's metric is better. Serialises as web's `GoalMetric[\"direction\"]`.",
+      "enum": [
+        "up",
+        "down"
+      ],
+      "type": "string"
+    },
     "GoalImpact": {
       "description": "An estimate's effect on one goal.",
       "properties": {
@@ -4876,6 +4884,43 @@
       "required": [
         "kind",
         "serviceKey"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Which way a goal's metric is better, from its target against its reading —\n[`crate::rows::list_settings::infer_goal_direction`] (ADEV-595). Web's `inferDirection`.",
+      "properties": {
+        "current": {
+          "default": null,
+          "format": "double",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "projectGoalDirection",
+          "type": "string"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GoalDirection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "target": {
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "target"
       ],
       "type": "object"
     },

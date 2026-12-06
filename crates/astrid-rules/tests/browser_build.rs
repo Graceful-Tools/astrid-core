@@ -241,6 +241,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "listSettings",
         "projectSourceOffering",
         "projectSourceConnectFields",
+        // ADEV-595: which way a goal's metric is better.
+        "projectGoalDirection",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         "rows",
