@@ -77,11 +77,30 @@ pub struct ListPolicy {
     /// Derived here from the nine values ([`preset_of`]), never read from the server.
     #[serde(default)]
     pub preset: AutonomyPresetChoice,
+    /// What the project's own Autonomy picker shows: the preset of the project's layer over the
+    /// default, `preset_of(resolve(project, None))` (ADEV-599). Derived here, never read from the
+    /// server.
+    #[serde(default)]
+    pub project_preset: AutonomyPresetChoice,
+    /// What a field of each layer falls back to when that layer leaves it unset (ADEV-599).
+    /// Derived here, never read from the server.
+    #[serde(default)]
+    pub inherited: InheritedPolicies,
     /// Which engine resolved it on the server (`core`, or `typescript` when the mirror answered).
     #[serde(default)]
     pub engine: String,
     #[serde(default)]
     pub can_edit: PolicyCanEdit,
+}
+
+/// The policy a layer's unset field inherits: the project's from the default, the list's from the
+/// project's layer over the default (`resolve(project, None)`, web's `resolvePolicy(project, null)`).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct InheritedPolicies {
+    pub project: Policy,
+    pub list: Policy,
 }
 
 /// What `SetProjectTradeoff` answers: the project's view after the write.
@@ -128,6 +147,11 @@ fn read(store: &Store, list_id: &str) -> Option<ListPolicy> {
 fn derived(mut policy: ListPolicy) -> ListPolicy {
     policy.project_effective = resolve(policy.project.as_ref(), None);
     policy.preset = preset_of(&policy.effective);
+    policy.project_preset = preset_of(&policy.project_effective);
+    policy.inherited = InheritedPolicies {
+        project: Policy::default(),
+        list: policy.project_effective.clone(),
+    };
     policy
 }
 
@@ -322,6 +346,33 @@ mod tests {
         let bare = json!({ "listId": "l", "effective": Policy::default() });
         let bare = decode_list(bare).expect("decodes");
         assert_eq!(bare.project_effective, Policy::default());
+    }
+
+    /// ADEV-599: the project's own preset and what each layer falls back to are derived here, so a
+    /// shell never holds the rule.
+    #[test]
+    fn adev_599_the_project_preset_and_inherited_policies_are_derived() {
+        let project: PolicyOverride =
+            serde_json::from_value(json!({ "autonomy": { "merge": "never" } })).expect("a layer");
+        let list = tradeoff_layer("low");
+        let effective = resolve(Some(&project), Some(&list));
+        let answer = json!({
+            "listId": "l",
+            "project": project,
+            "list": list,
+            "effective": effective,
+        });
+        let policy = decode_list(answer).expect("decodes");
+        let project_effective = resolve(Some(&project), None);
+        assert_eq!(policy.project_preset, preset_of(&project_effective));
+        assert_eq!(policy.inherited.project, Policy::default());
+        assert_eq!(policy.inherited.list, project_effective);
+        assert_eq!(policy.inherited.list, policy.project_effective);
+
+        let bare =
+            decode_list(json!({ "listId": "l", "effective": Policy::default() })).expect("decodes");
+        assert_eq!(bare.project_preset, preset_of(&Policy::default()));
+        assert_eq!(bare.inherited.list, Policy::default());
     }
 
     fn stated() -> TradeoffOverride {
