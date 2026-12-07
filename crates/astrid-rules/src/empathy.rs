@@ -41,11 +41,37 @@ pub fn metaphor_index(count: usize, list_id: &str, epoch_ms: i64) -> usize {
     sum.rem_euclid(count as i64) as usize
 }
 
+/// Whether a column someone added is a testing or experimenting one, by its name (ADEV-604; web's
+/// `isDecidingColumnName`). A loose match on words, not a list of names: a word starting "test",
+/// "experiment" or "trial", the word "QA", or "A/B" ("A/B", "a-b", "AB").
+pub fn is_deciding_column_name(name: Option<&str>) -> bool {
+    let Some(name) = name else {
+        return false;
+    };
+    let lower = name.to_lowercase();
+    let words: Vec<&str> = lower
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .collect();
+    words.iter().enumerate().any(|(i, word)| {
+        word.starts_with("test")
+            || word.starts_with("experiment")
+            || word.starts_with("trial")
+            || *word == "qa"
+            || *word == "ab"
+            || (*word == "a" && words.get(i + 1) == Some(&"b"))
+    })
+}
+
 /// A column's state in the wire's terms: the Done column holds completed tasks and every other
-/// column is named by the `statusRole` its tasks carry (Inbox's is `None`). Any other role is a
-/// column someone added ("Testing", "Experimenting", "Pending results") and shows Astrid deciding
-/// (ADEV-604). Always `Some` now; the `Option` stays for callers that match on it.
-pub fn state_for_column(completed: bool, status_role: Option<&str>) -> Option<&'static str> {
+/// column is named by the `statusRole` its tasks carry (Inbox's is `None`). A column someone added
+/// shows Astrid deciding when its name (or, without one, its role) reads as testing or
+/// experimenting; any other column someone added has no art (ADEV-604).
+pub fn state_for_column(
+    completed: bool,
+    status_role: Option<&str>,
+    name: Option<&str>,
+) -> Option<&'static str> {
     if completed {
         return Some("done");
     }
@@ -54,17 +80,22 @@ pub fn state_for_column(completed: bool, status_role: Option<&str>) -> Option<&'
         Some("ready") => Some("ready"),
         Some("doing") => Some("doing"),
         Some("waiting") => Some("waiting"),
-        Some(_) => Some("deciding"),
+        Some(role) => (is_deciding_column_name(name) || is_deciding_column_name(Some(role)))
+            .then_some("deciding"),
     }
 }
 
-/// The state a board column shows, from its id and kind (web's `empathyFrameSrc`): a status
-/// column's id is its role, so a custom one is deciding.
-pub fn state_for_board_column(id: &str, kind: ColumnKind) -> Option<&'static str> {
+/// The state a board column shows, from its id, kind and name (web's `empathyFrameSrc`): a status
+/// column's id is its role, so one someone added is deciding only when its name says so.
+pub fn state_for_board_column(
+    id: &str,
+    kind: ColumnKind,
+    name: Option<&str>,
+) -> Option<&'static str> {
     match kind {
-        ColumnKind::Inbox => state_for_column(false, None),
-        ColumnKind::Done => state_for_column(true, None),
-        ColumnKind::Status => state_for_column(false, Some(id)),
+        ColumnKind::Inbox => state_for_column(false, None, name),
+        ColumnKind::Done => state_for_column(true, None, name),
+        ColumnKind::Status => state_for_column(false, Some(id), name),
     }
 }
 
@@ -73,9 +104,10 @@ pub fn frame_for_column(
     list_id: &str,
     id: &str,
     kind: ColumnKind,
+    name: Option<&str>,
     epoch_ms: i64,
 ) -> Option<(&'static str, &'static str)> {
-    let state = state_for_board_column(id, kind)?;
+    let state = state_for_board_column(id, kind, name)?;
     Some((metaphor_for(list_id, epoch_ms), state))
 }
 
@@ -92,14 +124,26 @@ mod tests {
     }
 
     #[test]
-    fn a_custom_column_shows_astrid_deciding() {
+    fn a_testing_or_experimenting_custom_column_shows_astrid_deciding() {
         assert_eq!(
-            state_for_board_column("review", ColumnKind::Status),
+            state_for_board_column("c1", ColumnKind::Status, Some("Testing")),
             Some("deciding")
         );
         assert_eq!(
-            frame_for_column("x", "review", ColumnKind::Status, 0).map(|(_, s)| s),
+            frame_for_column("x", "c1", ColumnKind::Status, Some("A/B tests"), 0).map(|(_, s)| s),
             Some("deciding")
+        );
+    }
+
+    #[test]
+    fn any_other_custom_column_has_no_art() {
+        assert_eq!(
+            state_for_board_column("review", ColumnKind::Status, Some("Pending results")),
+            None
+        );
+        assert_eq!(
+            state_for_board_column("c7", ColumnKind::Status, Some("About")),
+            None
         );
     }
 }

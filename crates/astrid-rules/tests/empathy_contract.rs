@@ -37,6 +37,7 @@ struct Rotation {
 struct Column {
     completed: bool,
     status_role: Option<String>,
+    name: Option<String>,
     state: Option<String>,
 }
 
@@ -105,11 +106,16 @@ fn the_daily_rotation_matches_web() {
 fn a_column_maps_to_the_state_web_maps_it_to() {
     for column in fixture().columns {
         assert_eq!(
-            empathy::state_for_column(column.completed, column.status_role.as_deref()),
+            empathy::state_for_column(
+                column.completed,
+                column.status_role.as_deref(),
+                column.name.as_deref()
+            ),
             column.state.as_deref(),
-            "{:?}/{:?}",
+            "{:?}/{:?}/{:?}",
             column.completed,
-            column.status_role
+            column.status_role,
+            column.name
         );
     }
 }
