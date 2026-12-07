@@ -403,6 +403,9 @@ pub struct TaskRow {
     pub remote_chip: Option<(String, Option<String>)>,
     /// Why the server put this card in front of a person, when it did (ADEV-513).
     pub attention: Option<crate::attention::Attention>,
+    /// How long ago that was, as [`crate::attention::age_label`] says it against the answer's
+    /// `now`; `None` without attention or a time (ADEV-675).
+    pub attention_age: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -561,6 +564,8 @@ impl TaskRow {
             detail::is_task_in_project(task, context.lists),
         );
 
+        let attention = crate::attention::task_attention(task);
+
         TaskRow {
             id: task.id.clone(),
             title: task.title.clone(),
@@ -618,7 +623,11 @@ impl TaskRow {
                 .remote
                 .as_ref()
                 .and_then(|remote| remote.chip_label().map(|label| (label, remote.url.clone()))),
-            attention: crate::attention::task_attention(task),
+            attention_age: attention
+                .as_ref()
+                .and_then(|attention| attention.at)
+                .map(|at| crate::attention::age_label(at, context.now)),
+            attention,
         }
     }
 
@@ -1265,5 +1274,34 @@ mod tests {
         b.parent_task_id = Some("p".into());
         let counts = subtask_counts(&[Task::new("p", "p"), a, b]);
         assert_eq!(counts.get("p"), Some(&2));
+    }
+
+    /// ADEV-675: the row's attention carries its age, against the answer's `now`, so no client
+    /// re-implements `age_label`.
+    #[test]
+    fn adev_675_attention_carries_its_age_label() {
+        let task: Task = serde_json::from_value(serde_json::json!({
+            "id": "t", "title": "t",
+            "attentionReason": "agent_stalled", "attentionAt": "2026-09-04T11:00:00Z"
+        }))
+        .expect("a task");
+        let (depths, counts) = (HashMap::new(), HashMap::new());
+        let row = TaskRow::build(&task, &context(&[], &[], &depths, &counts));
+        let wire = json::rows(&[row]);
+        assert_eq!(
+            wire[0]["attention"],
+            serde_json::json!({
+                "reason": "agent_stalled",
+                "at": "2026-09-04T11:00:00Z",
+                "ageLabel": "3d",
+            })
+        );
+
+        let untimed: Task = serde_json::from_value(serde_json::json!({
+            "id": "u", "title": "u", "attentionReason": "agent_stalled"
+        }))
+        .expect("a task");
+        let row = TaskRow::build(&untimed, &context(&[], &[], &depths, &counts));
+        assert!(json::rows(&[row])[0]["attention"]["ageLabel"].is_null());
     }
 }

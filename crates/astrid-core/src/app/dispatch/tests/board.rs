@@ -1594,10 +1594,11 @@ async fn adev_513_an_attention_card_past_the_row_limit_leads_the_inbox() {
         let cards = inbox["cards"].as_array().expect("cards");
         assert_eq!(cards.len(), 50);
         assert_eq!(cards[0]["id"], "stuck");
-        assert_eq!(
-            cards[0]["attention"],
-            json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z" })
-        );
+        // The age moves with the clock, so only its shape is pinned here (ADEV-675 pins the value).
+        assert_eq!(cards[0]["attention"]["reason"], "agent_stalled");
+        assert_eq!(cards[0]["attention"]["at"], "2026-11-30T12:00:00Z");
+        let age = cards[0]["attention"]["ageLabel"].as_str().expect("an age");
+        assert!(age.ends_with(['d', 'h', 'm']), "{age}");
         assert!(cards[1]["attention"].is_null(), "present, and null");
         assert!(cards[1]
             .as_object()

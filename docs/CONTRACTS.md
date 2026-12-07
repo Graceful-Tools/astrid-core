@@ -1992,4 +1992,6 @@ expectations of web's `taskAttention` and `floatAttentionFirst`.
   arranges; the float is never written into it.
 - The reason lines and the "Needs you" prefix are the shells' words (web `tasks.board.attention*`,
   iOS `board.card.attention_*`); no core function returns them, so they are not in `strings/`.
-  `{age}` follows web's `ageLabel` of `attention.at`, which core keeps as `attention::age_label`.
+  `{age}` is the row's `attention.ageLabel` (ADEV-675): `attention::age_label` of `attention.at`
+  against the answer's `now`, null when the row carries no time. A shell reads it and computes
+  nothing; web's `ageLabel` is the behaviour it was ported from.
