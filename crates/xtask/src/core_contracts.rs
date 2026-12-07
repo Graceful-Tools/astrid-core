@@ -1937,9 +1937,14 @@ fn task_attention_cases() -> Vec<Case> {
         json!({ "reason": "agent_stalled", "at": null }),
     );
     row(
-        "attention/a-card-with-a-status-is-not-in-the-inbox",
-        json!({ "id": "t", "statusRole": "ready", "attentionReason": "agent_stalled", "attentionAt": at }),
+        "attention/a-card-with-a-working-status-draws-nothing",
+        json!({ "id": "t", "statusRole": "doing", "attentionReason": "agent_stalled", "attentionAt": at }),
         Value::Null,
+    );
+    row(
+        "attention/a-ready-card-handed-to-a-person",
+        json!({ "id": "t", "statusRole": "ready", "attentionReason": "agent_question", "attentionAt": at }),
+        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z" }),
     );
     row(
         "attention/an-unknown-reason-draws-nothing",
@@ -2009,6 +2014,24 @@ fn task_attention_cases() -> Vec<Case> {
             lists,
         ),
         attention_inbox(json!(["esc", "plain", "unknown"])),
+    ));
+    cases.push(case(
+        "float/ready-floats-an-agents-handover-first",
+        rule,
+        attention_board(
+            json!([
+                in_web(json!({ "id": "plain", "statusRole": "ready" })),
+                in_web(json!({ "id": "asked", "statusRole": "ready", "attentionReason": "agent_question", "attentionAt": "2026-11-30T09:00:00.000Z" })),
+            ]),
+            json!([{ "id": "web", "name": "Web", "projectId": "p1" }]),
+        ),
+        ok(json!([
+            cell("waiting", json!([])),
+            cell("__virtual_inbox__", json!([])),
+            cell("ready", json!(["asked", "plain"])),
+            cell("doing", json!([])),
+            cell("__virtual_done__", json!([])),
+        ])),
     ));
     cases
 }

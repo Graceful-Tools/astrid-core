@@ -1980,12 +1980,14 @@ behaviour they were ported from (spec: astrid-web `docs/specs/STUCK_TASK_ESCALAT
 fixture `contracts/fixtures/task-attention.json` is generated **here** (core-owned) and records the
 expectations of web's `taskAttention` and `floatAttentionFirst`.
 
-- A card has attention only when it is open, in the Inbox (no `statusRole`) and its
-  `attentionReason` is one the core knows (`agent_stalled`, `agent_wake_capped`). An unknown reason
+- A card has attention only when it is open, in the Inbox (no `statusRole`) or Ready, and its
+  `attentionReason` is one the core knows (`agent_stalled`, `agent_wake_capped`, `agent_question`).
+  Ready is an agent's handover to a person (ADEV-647 on web, ADEV-648 here). An unknown reason
   answers none and the stored field survives the cache.
-- The Inbox column draws attention cards first, newest `attentionAt` first, a missing time last
-  among them, ties in the order they had. Every other card keeps the manual order after them.
-  Other columns never float.
+- The Inbox and Ready columns draw attention cards first, newest `attentionAt` first, a missing
+  time last among them, ties in the order they had. Every other card keeps the manual order after
+  them. Other columns never float. A shell shows a Ready card's pill as "Waiting on you · {age}"
+  to its assignee and "New question" to anyone else.
 - A drop into the Inbox (`board_cards::reorder`) is placed among the cards the manual order
   arranges; the float is never written into it.
 - The reason lines and the "Needs you" prefix are the shells' words (web `tasks.board.attention*`,
