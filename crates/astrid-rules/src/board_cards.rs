@@ -183,6 +183,12 @@ pub fn cards<'a>(tasks: &'a [Task], lists: &[TaskList], project_id: &str) -> Vec
     cards
 }
 
+/// The columns whose attention cards float to the top: the Inbox, and Ready, where an agent hands
+/// a person a card (ADEV-648; web floats `column.kind === "inbox" || column.id === "ready"`).
+fn floats_attention(column: &BoardColumn) -> bool {
+    column.kind == ColumnKind::Inbox || column.id == "ready"
+}
+
 /// One column's cards, in the order the board shows them (`boardColumnTasksSorted`).
 ///
 /// `cards` is [`cards`]' answer. Done keeps what [`done_shows`] lets through, newest first by when
@@ -225,7 +231,7 @@ pub fn column_cards<'a>(
         // Stable, so the cards the order does not name keep their store order.
         held.sort_by_key(|task| place.get(task.id.as_str()).copied().unwrap_or(usize::MAX));
     }
-    if column.kind == ColumnKind::Inbox {
+    if floats_attention(column) {
         // Cards that need a person come first, before any window cuts the column (ADEV-513).
         return crate::attention::float_attention_first(held);
     }
@@ -268,7 +274,7 @@ pub fn reorder(
     // The cards floated to the top of the Inbox are not where the manual order has them, so a drop
     // is placed among the rest: the float is never written into the order as if a person had
     // arranged it (ADEV-514). A drop onto a floated slot lands above the first of the rest.
-    let floated = if target.kind == ColumnKind::Inbox {
+    let floated = if floats_attention(target) {
         shown
             .iter()
             .take_while(|card| crate::attention::task_attention(card).is_some())
@@ -559,14 +565,36 @@ mod tests {
         assert_eq!(&drawn(None)[..4], ["new", "tie", "old", "untimed"]);
     }
 
-    /// ADEV-514: only the Inbox floats; the same cards in another column keep their order.
+    /// ADEV-514: only the Inbox and Ready float (ADEV-648); the same cards in Doing keep their order.
     #[test]
     fn adev_514_other_columns_do_not_float() {
         let lists = vec![domain()];
         let tasks = vec![
+            task(json!({ "id": "a", "title": "a", "statusRole": "doing" })),
+            task(json!({ "id": "b", "title": "b", "statusRole": "doing",
+                         "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00Z" })),
+        ];
+        let columns = columns_with_rows(None, &lists);
+        let doing = column(&columns, "doing");
+        let drawn = column_cards(
+            &cards(&tasks, &lists, "p1"),
+            &doing,
+            &columns,
+            BoardList::of(None),
+            now(),
+            utc(),
+        );
+        assert_eq!(ids(&drawn), ["a", "b"]);
+    }
+
+    /// ADEV-648: a Ready card an agent handed to a person floats above the rest of Ready.
+    #[test]
+    fn adev_648_ready_floats_a_handover_first() {
+        let lists = vec![domain()];
+        let tasks = vec![
             task(json!({ "id": "a", "title": "a", "statusRole": "ready" })),
             task(json!({ "id": "b", "title": "b", "statusRole": "ready",
-                         "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00Z" })),
+                         "attentionReason": "agent_question", "attentionAt": "2026-11-30T09:00:00Z" })),
         ];
         let columns = columns_with_rows(None, &lists);
         let ready = column(&columns, "ready");
@@ -578,7 +606,7 @@ mod tests {
             now(),
             utc(),
         );
-        assert_eq!(ids(&drawn), ["a", "b"]);
+        assert_eq!(ids(&drawn), ["b", "a"]);
     }
 
     /// ADEV-514: a drop into the Inbox writes the card's place among the cards the manual order

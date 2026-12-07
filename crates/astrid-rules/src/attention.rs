@@ -25,11 +25,17 @@ pub struct Attention {
     pub at: Option<Timestamp>,
 }
 
-/// The attention a card shows, or `None`. Answers only for an open Inbox card (no status, not
-/// completed) with a reason this core knows: the server clears the fields when a task leaves the
-/// Inbox, and this guard means a row some other write moved without clearing them draws nothing.
+/// The lanes a card can ask for a person in: the Inbox (no status), and Ready for an agent's
+/// handover (ADEV-647 on web, ADEV-648 here).
+fn asks_in_lane(status_role: Option<&str>) -> bool {
+    matches!(status_role, None | Some("ready"))
+}
+
+/// The attention a card shows, or `None`. Answers only for an open Inbox or Ready card (not
+/// completed) with a reason this core knows: the server clears the fields when a task moves on, and
+/// this guard means a row some other write moved without clearing them draws nothing.
 pub fn task_attention(task: &Task) -> Option<Attention> {
-    if task.completed || task.status_role.as_deref().is_some() {
+    if task.completed || !asks_in_lane(task.status_role.as_deref()) {
         return None;
     }
     let reason = task.attention_reason.as_deref()?;
@@ -127,11 +133,28 @@ mod tests {
     }
 
     #[test]
-    fn adev513_a_card_with_a_status_has_none() {
-        assert_eq!(
-            task_attention(&stalled(json!({ "statusRole": "ready" }))),
-            None
+    fn adev513_a_card_in_a_working_lane_has_none() {
+        for role in ["doing", "waiting"] {
+            assert_eq!(
+                task_attention(&stalled(json!({ "statusRole": role }))),
+                None
+            );
+        }
+    }
+
+    #[test]
+    fn adev648_a_ready_card_handed_to_a_person_has_attention() {
+        let ready = task(
+            json!({ "statusRole": "ready", "attentionReason": "agent_question",
+                                 "attentionAt": "2026-12-07T00:00:00Z" }),
         );
+        assert_eq!(
+            task_attention(&ready).expect("attention").reason,
+            "agent_question"
+        );
+        let done = task(json!({ "statusRole": "ready", "completed": true,
+                                "attentionReason": "agent_question" }));
+        assert_eq!(task_attention(&done), None);
     }
 
     #[test]
