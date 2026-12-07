@@ -9,8 +9,9 @@ use crate::board::ColumnKind;
 
 /// The order matters: the daily rotation indexes into it. Append only.
 pub const METAPHORS: [&str; 5] = ["race", "wall", "chef", "garden", "hike"];
-/// The states a frame depicts.
-pub const STATES: [&str; 5] = ["inbox", "ready", "doing", "waiting", "done"];
+/// The states a frame depicts. Append only: `deciding` is a custom column's (ADEV-604), Astrid
+/// choosing between A and B.
+pub const STATES: [&str; 6] = ["inbox", "ready", "doing", "waiting", "done", "deciding"];
 
 const MS_PER_DAY: i64 = 86_400_000;
 
@@ -41,8 +42,9 @@ pub fn metaphor_index(count: usize, list_id: &str, epoch_ms: i64) -> usize {
 }
 
 /// A column's state in the wire's terms: the Done column holds completed tasks and every other
-/// column is named by the `statusRole` its tasks carry (Inbox's is `None`). A custom column,
-/// whatever its role string, gets no frame.
+/// column is named by the `statusRole` its tasks carry (Inbox's is `None`). Any other role is a
+/// column someone added ("Testing", "Experimenting", "Pending results") and shows Astrid deciding
+/// (ADEV-604). Always `Some` now; the `Option` stays for callers that match on it.
 pub fn state_for_column(completed: bool, status_role: Option<&str>) -> Option<&'static str> {
     if completed {
         return Some("done");
@@ -52,12 +54,12 @@ pub fn state_for_column(completed: bool, status_role: Option<&str>) -> Option<&'
         Some("ready") => Some("ready"),
         Some("doing") => Some("doing"),
         Some("waiting") => Some("waiting"),
-        Some(_) => None,
+        Some(_) => Some("deciding"),
     }
 }
 
 /// The state a board column shows, from its id and kind (web's `empathyFrameSrc`): a status
-/// column's id is its role, so a custom one maps to none.
+/// column's id is its role, so a custom one is deciding.
 pub fn state_for_board_column(id: &str, kind: ColumnKind) -> Option<&'static str> {
     match kind {
         ColumnKind::Inbox => state_for_column(false, None),
@@ -66,7 +68,7 @@ pub fn state_for_board_column(id: &str, kind: ColumnKind) -> Option<&'static str
     }
 }
 
-/// The `(metaphor, state)` of the frame a column shows today, or `None` for a custom column.
+/// The `(metaphor, state)` of the frame a column shows today.
 pub fn frame_for_column(
     list_id: &str,
     id: &str,
@@ -90,8 +92,14 @@ mod tests {
     }
 
     #[test]
-    fn a_custom_column_has_no_frame() {
-        assert_eq!(state_for_board_column("review", ColumnKind::Status), None);
-        assert_eq!(frame_for_column("x", "review", ColumnKind::Status, 0), None);
+    fn a_custom_column_shows_astrid_deciding() {
+        assert_eq!(
+            state_for_board_column("review", ColumnKind::Status),
+            Some("deciding")
+        );
+        assert_eq!(
+            frame_for_column("x", "review", ColumnKind::Status, 0).map(|(_, s)| s),
+            Some("deciding")
+        );
     }
 }

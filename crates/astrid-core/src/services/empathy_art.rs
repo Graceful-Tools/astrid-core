@@ -306,7 +306,7 @@ mod tests {
         );
         assert_eq!(
             service.sync().await.expect("syncs"),
-            SyncOutcome::Updated { fetched: 25 }
+            SyncOutcome::Updated { fetched: 30 }
         );
 
         let path = service
@@ -327,13 +327,17 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn a_custom_column_and_a_partner_brand_get_no_frame() {
+    async fn a_custom_column_shows_deciding_and_a_partner_brand_gets_no_frame() {
         let cache = a_cache_dir();
         let (service, _) = service(&cache, stub(&manifest("r1")));
         service.sync().await.expect("syncs");
-        assert_eq!(
-            service.frame_path(true, LIST, "review", ColumnKind::Status, NOV_20),
-            None
+        // ADEV-604: a column someone added shows Astrid deciding.
+        let custom = service
+            .frame_path(true, LIST, "review", ColumnKind::Status, NOV_20)
+            .expect("a custom column has the deciding frame");
+        assert!(
+            custom.to_string_lossy().contains("-deciding-"),
+            "{custom:?}"
         );
         assert_eq!(
             service.frame_path(false, LIST, "ready", ColumnKind::Status, NOV_20),
@@ -411,8 +415,8 @@ mod tests {
             .expect("lists")
             .count();
         assert_eq!(
-            files, 26,
-            "25 frames and the manifest — the old frame is gone"
+            files, 31,
+            "30 frames and the manifest — the old frame is gone"
         );
         std::fs::remove_dir_all(&cache).expect("removes");
     }
