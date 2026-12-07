@@ -450,6 +450,7 @@ fn empty_frame_path(
             list_id?,
             &column.id,
             column.kind,
+            Some(&column.name),
             app.clock.now().as_millisecond(),
         )
         .map(|path| path.to_string_lossy().into_owned())

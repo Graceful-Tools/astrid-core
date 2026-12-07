@@ -231,6 +231,10 @@ fn default_client() -> Result<reqwest::Client, TransportError> {
     use rustls_platform_verifier::BuilderVerifierExt;
 
     let invalid = |error: rustls::Error| TransportError::Invalid(error.to_string());
+    // rustls 0.23.48 deprecates the ring provider in favour of aws-lc-rs (post-quantum key
+    // exchange). Moving the Android build to aws-lc-rs is a separate change (NDK toolchain);
+    // ring is what this client has always used, so keep it until then (ADEV-679).
+    #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
     let mut config = rustls::ClientConfig::builder_with_provider(provider)
         .with_safe_default_protocol_versions()

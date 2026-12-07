@@ -183,12 +183,13 @@ impl EmpathyArtService {
         list_id: &str,
         column_id: &str,
         kind: ColumnKind,
+        column_name: Option<&str>,
         now_epoch_ms: i64,
     ) -> Option<PathBuf> {
         if !presents_astrid_mascot || list_id.is_empty() {
             return None;
         }
-        let state = empathy::state_for_board_column(column_id, kind)?;
+        let state = empathy::state_for_board_column(column_id, kind, column_name)?;
         let manifest = self.cached_manifest()?;
         if manifest.version != MANIFEST_VERSION || manifest.metaphors.is_empty() {
             return None;
@@ -300,7 +301,7 @@ mod tests {
         let cache = a_cache_dir();
         let (service, _) = service(&cache, stub(&manifest("r1")));
         assert_eq!(
-            service.frame_path(true, LIST, "ready", ColumnKind::Status, NOV_20),
+            service.frame_path(true, LIST, "ready", ColumnKind::Status, None, NOV_20),
             None,
             "nothing is cached before the first sync"
         );
@@ -310,14 +311,21 @@ mod tests {
         );
 
         let path = service
-            .frame_path(true, LIST, "ready", ColumnKind::Status, NOV_20)
+            .frame_path(true, LIST, "ready", ColumnKind::Status, None, NOV_20)
             .expect("cached");
         assert_eq!(
             std::fs::read(path).expect("reads"),
             bytes_for(today(), "ready")
         );
         let done = service
-            .frame_path(true, LIST, "__virtual_done__", ColumnKind::Done, NOV_20)
+            .frame_path(
+                true,
+                LIST,
+                "__virtual_done__",
+                ColumnKind::Done,
+                None,
+                NOV_20,
+            )
             .expect("cached");
         assert_eq!(
             std::fs::read(done).expect("reads"),
@@ -333,18 +341,36 @@ mod tests {
         service.sync().await.expect("syncs");
         // ADEV-604: a column someone added shows Astrid deciding.
         let custom = service
-            .frame_path(true, LIST, "review", ColumnKind::Status, NOV_20)
-            .expect("a custom column has the deciding frame");
+            .frame_path(
+                true,
+                LIST,
+                "c1",
+                ColumnKind::Status,
+                Some("Testing"),
+                NOV_20,
+            )
+            .expect("a testing column has the deciding frame");
+        assert_eq!(
+            service.frame_path(
+                true,
+                LIST,
+                "review",
+                ColumnKind::Status,
+                Some("Pending results"),
+                NOV_20
+            ),
+            None
+        );
         assert!(
             custom.to_string_lossy().contains("-deciding-"),
             "{custom:?}"
         );
         assert_eq!(
-            service.frame_path(false, LIST, "ready", ColumnKind::Status, NOV_20),
+            service.frame_path(false, LIST, "ready", ColumnKind::Status, None, NOV_20),
             None
         );
         assert_eq!(
-            service.frame_path(true, "", "ready", ColumnKind::Status, NOV_20),
+            service.frame_path(true, "", "ready", ColumnKind::Status, None, NOV_20),
             None
         );
         std::fs::remove_dir_all(&cache).expect("removes");
@@ -408,7 +434,7 @@ mod tests {
         );
         assert_eq!(transport.requests().len(), 2);
         let path = service
-            .frame_path(true, LIST, "ready", ColumnKind::Status, NOV_20)
+            .frame_path(true, LIST, "ready", ColumnKind::Status, None, NOV_20)
             .expect("cached");
         assert_eq!(std::fs::read(path).expect("reads"), changed);
         let files = std::fs::read_dir(cache.join("empathy-art"))
