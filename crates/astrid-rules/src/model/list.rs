@@ -414,6 +414,14 @@ pub struct TaskList {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remote: Option<ListRemote>,
 
+    /// Whether the sort and filters below are the list's own default view rather than this
+    /// person's (ADEV-694). `true`: the person has no view of their own and follows what an admin
+    /// set. `false`: they have their own. **`None` means the server did not say**, which reads as
+    /// their own — what every list was before the default existed. Ask
+    /// [`TaskList::follows_default_view`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub follows_default_view: Option<bool>,
+
     // Filter settings, used by virtual lists and as the saved default of a real one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filter_completion: Option<String>,
@@ -642,6 +650,13 @@ impl TaskList {
             Some(backend) => backend == GITHUB_PROJECT_BACKEND,
             None => self.spawns_next_occurrence(),
         }
+    }
+
+    /// Is this person looking at the list's default view, with no view of their own? **Absent means
+    /// no** (ADEV-694): a server older than the default never says, and every list it sends is
+    /// somebody's own view.
+    pub fn follows_default_view(&self) -> bool {
+        self.follows_default_view.unwrap_or(false)
     }
 
     /// Whether this list splices subtasks inline. **Absent means yes** (task ba1deb9d): a list
@@ -876,6 +891,37 @@ mod tests {
             serde_json::from_str(r#"{"id":"l1","name":"Home","showSubtasks":false}"#)
                 .expect("decodes");
         assert!(!hidden.shows_subtasks());
+    }
+
+    /// ADEV-694: whether a person follows the list's default view is readable from the list payload,
+    /// survives the cache, and a payload that says nothing reads as their own view.
+    #[test]
+    fn adev_694_a_list_says_whether_its_view_is_the_default() {
+        let following: TaskList =
+            serde_json::from_str(r#"{"id":"l1","name":"Home","followsDefaultView":true}"#)
+                .expect("decodes");
+        assert!(following.follows_default_view());
+        assert_eq!(
+            serde_json::to_value(&following).expect("encodes")["followsDefaultView"],
+            true
+        );
+
+        let own: TaskList =
+            serde_json::from_str(r#"{"id":"l2","name":"Home","followsDefaultView":false}"#)
+                .expect("decodes");
+        assert!(!own.follows_default_view());
+        assert_eq!(
+            serde_json::to_value(&own).expect("encodes")["followsDefaultView"],
+            false
+        );
+
+        let silent: TaskList =
+            serde_json::from_str(r#"{"id":"l3","name":"Home"}"#).expect("decodes");
+        assert!(!silent.follows_default_view());
+        assert!(serde_json::to_value(&silent)
+            .expect("encodes")
+            .get("followsDefaultView")
+            .is_none());
     }
 
     #[test]

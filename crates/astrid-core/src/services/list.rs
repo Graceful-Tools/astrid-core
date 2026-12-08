@@ -80,7 +80,24 @@ impl ListChanges {
         }
     }
 
+    /// Does this edit change the person's own view of the list — its sort or any saved filter?
+    fn changes_view(&self) -> bool {
+        self.sort_by.is_some()
+            || self.filter_completion.is_some()
+            || self.filter_priority.is_some()
+            || self.filter_due_date.is_some()
+            || self.filter_assignee.is_some()
+            || self.filter_repeating.is_some()
+            || self.filter_assigned_by.is_some()
+            || self.filter_in_lists.is_some()
+    }
+
     pub fn apply(&self, list: &mut TaskList) {
+        // The moment a person changes anything they have a view of their own (ADEV-694). Only
+        // where the list said they were following: a list that says nothing stays as it was.
+        if self.changes_view() && list.follows_default_view == Some(true) {
+            list.follows_default_view = Some(false);
+        }
         if let Some(value) = &self.name {
             list.name = value.clone();
         }
@@ -452,6 +469,11 @@ impl ListService {
         permissions::can_delete_list(user_id, &access_of(list))
     }
 
+    /// Whether the user may make their view this list's default for everyone (ADEV-694).
+    pub fn can_set_default_view(&self, user_id: &str, list: &TaskList) -> bool {
+        permissions::can_set_list_default_view(user_id, &access_of(list))
+    }
+
     // ─── Writes ───────────────────────────────────────────────────────────────────────────────
 
     pub fn create(&self, name: &str, color: Option<String>) -> Result<TaskList> {
@@ -568,6 +590,64 @@ impl ListService {
         };
         journal::enqueue(&self.context.store, &entry)?;
         Ok(list)
+    }
+
+    /// Make my current sort and filters the list's default view (ADEV-694).
+    ///
+    /// The values are read from the cached list, which holds what this person sees, and travel
+    /// in the body as `defaultView` rather than as "copy whatever my row holds when this arrives",
+    /// so an entry replayed a week later still writes what was chosen. The server writes them to
+    /// the list's own columns and drops this person's row, so they follow the default they just
+    /// set. Whether the person may is the caller's question (`can_set_list_default_view`).
+    pub fn set_default_view(&self, id: &str) -> Result<TaskList> {
+        let now = self.context.clock.now();
+        let mut list = self.require(id)?;
+        let view = json!({
+            "sortBy": list.sort_by,
+            "filterCompletion": list.filter_completion,
+            "filterDueDate": list.filter_due_date,
+            "filterAssignee": list.filter_assignee,
+            "filterAssignedBy": list.filter_assigned_by,
+            "filterRepeating": list.filter_repeating,
+            "filterPriority": list.filter_priority,
+            "filterInLists": list.filter_in_lists,
+        });
+        list.follows_default_view = Some(true);
+        list.updated_at = Some(now);
+        self.context.store.upsert_list(&list)?;
+        self.enqueue_update(id, json!({ "defaultView": view }), now)?;
+        Ok(list)
+    }
+
+    /// Give up my own view and follow the list's default again (ADEV-694).
+    ///
+    /// The server deletes this person's row. The cache is only marked as following: it holds no
+    /// copy of the default's values, so until the write's answer replaces the list the old view
+    /// stays on screen under the new flag. On a list with no default the answer is no sort and no
+    /// filters, which is what clearing them has always meant.
+    pub fn return_to_default_view(&self, id: &str) -> Result<TaskList> {
+        let now = self.context.clock.now();
+        let mut list = self.require(id)?;
+        list.follows_default_view = Some(true);
+        list.updated_at = Some(now);
+        self.context.store.upsert_list(&list)?;
+        self.enqueue_update(id, json!({ "resetView": true }), now)?;
+        Ok(list)
+    }
+
+    fn enqueue_update(&self, id: &str, body: Value, now: jiff::Timestamp) -> Result<()> {
+        let entry = outbox::build(
+            kind::UPDATE_LIST,
+            json!({ "listId": id, "body": body }),
+            &outbox::new_temp_id(),
+            now,
+        );
+        let entry = match crate::model::is_temp_id(id) {
+            true => entry.for_temp_id(id),
+            false => entry,
+        };
+        journal::enqueue(&self.context.store, &entry)?;
+        Ok(())
     }
 
     // ─── Public lists (task f6bc59e8) ──────────────────────────────────────────────────────
@@ -1186,6 +1266,135 @@ mod tests {
         let body = &journal::all(&fixture.store).expect("reads")[0].payload["body"];
         assert_eq!(body.as_object().expect("an object").len(), 1);
         assert_eq!(body["name"], "House");
+    }
+
+    /// ADEV-694: setting the list default sends the view I see, whole, and leaves the person
+    /// following it; nothing else on the list rides along.
+    #[test]
+    fn adev_694_setting_the_default_view_sends_my_view_whole() {
+        let fixture = fixture();
+        fixture
+            .store
+            .upsert_list(&list_json(json!({
+                "id": "l1", "name": "Home", "followsDefaultView": false,
+                "sortBy": "dueDate", "filterCompletion": "open", "filterPriority": "high"
+            })))
+            .expect("stores");
+
+        let list = fixture.service.set_default_view("l1").expect("sets");
+        assert!(list.follows_default_view());
+        assert!(fixture
+            .store
+            .list("l1")
+            .unwrap()
+            .unwrap()
+            .follows_default_view());
+
+        let entries = journal::all(&fixture.store).expect("reads");
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].kind, kind::UPDATE_LIST);
+        let body = &entries[0].payload["body"];
+        assert_eq!(body.as_object().expect("an object").len(), 1);
+        assert_eq!(body["defaultView"]["sortBy"], "dueDate");
+        assert_eq!(body["defaultView"]["filterCompletion"], "open");
+        assert_eq!(body["defaultView"]["filterPriority"], "high");
+        assert_eq!(
+            body["defaultView"]["filterDueDate"],
+            serde_json::Value::Null
+        );
+    }
+
+    /// ADEV-694: returning to the default writes nothing but the reset, and changing the view
+    /// again — sort or any filter — takes the person off the default.
+    #[test]
+    fn adev_694_returning_to_the_default_and_leaving_it_again() {
+        let fixture = fixture();
+        fixture
+            .store
+            .upsert_list(&list_json(
+                json!({ "id": "l1", "name": "Home", "followsDefaultView": false, "sortBy": "title" }),
+            ))
+            .expect("stores");
+
+        let back = fixture
+            .service
+            .return_to_default_view("l1")
+            .expect("returns");
+        assert!(back.follows_default_view());
+        let entries = journal::all(&fixture.store).expect("reads");
+        assert_eq!(entries[0].payload["body"], json!({ "resetView": true }));
+
+        // A rename is not a view change: still following.
+        fixture
+            .service
+            .update("l1", &ListChanges::name("House"))
+            .expect("updates");
+        assert!(fixture
+            .store
+            .list("l1")
+            .unwrap()
+            .unwrap()
+            .follows_default_view());
+
+        for changes in [
+            ListChanges {
+                sort_by: Some(Some("priority".into())),
+                ..Default::default()
+            },
+            ListChanges {
+                filter_due_date: Some(Some("today".into())),
+                ..Default::default()
+            },
+            ListChanges {
+                filter_in_lists: Some(None),
+                ..Default::default()
+            },
+        ] {
+            fixture
+                .service
+                .return_to_default_view("l1")
+                .expect("returns");
+            fixture.service.update("l1", &changes).expect("updates");
+            assert!(
+                !fixture
+                    .store
+                    .list("l1")
+                    .unwrap()
+                    .unwrap()
+                    .follows_default_view(),
+                "{changes:?} gives the person a view of their own"
+            );
+        }
+    }
+
+    /// ADEV-694: a list that never says it is following stays as it was when its sort changes —
+    /// the flag is not invented for a server that does not send it.
+    #[test]
+    fn adev_694_a_silent_list_stays_silent_when_its_view_changes() {
+        let fixture = fixture();
+        fixture
+            .store
+            .upsert_list(&TaskList::new("l1", "Home"))
+            .expect("stores");
+        fixture
+            .service
+            .update(
+                "l1",
+                &ListChanges {
+                    sort_by: Some(Some("title".into())),
+                    ..Default::default()
+                },
+            )
+            .expect("updates");
+        assert_eq!(
+            fixture
+                .store
+                .list("l1")
+                .unwrap()
+                .unwrap()
+                .follows_default_view,
+            None
+        );
     }
 
     /// Virtual lists are not destinations: a picker that offered "Today" would be offering a view.

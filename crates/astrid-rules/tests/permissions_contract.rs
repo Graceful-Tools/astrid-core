@@ -16,7 +16,8 @@
 
 use astrid_rules::permissions::{
     can_delete_list, can_edit_task, can_edit_tasks, can_manage_list, can_manage_members,
-    can_view_list, has_explicit_list_role, role_in_list, ListAccess, ListRole,
+    can_set_list_default_view, can_view_list, has_explicit_list_role, role_in_list, ListAccess,
+    ListRole,
 };
 use serde::Deserialize;
 
@@ -56,6 +57,7 @@ struct Expected {
     can_manage_list: bool,
     can_manage_members: bool,
     can_delete_list: bool,
+    can_set_list_default_view: bool,
 }
 
 /// Removes one server-only input from a list, to show that input was what granted the role.
@@ -120,6 +122,12 @@ fn predicates_match_web() {
             can_delete_list(user, list),
             e.can_delete_list,
             "delete list: {}",
+            case.name
+        );
+        assert_eq!(
+            can_set_list_default_view(user, list),
+            e.can_set_list_default_view,
+            "set list default view (ADEV-694): {}",
             case.name
         );
     }

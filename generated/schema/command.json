@@ -2231,6 +2231,13 @@
             "null"
           ]
         },
+        "followsDefaultView": {
+          "description": "Whether the sort and filters below are the list's own default view rather than this\nperson's (ADEV-694). `true`: the person has no view of their own and follows what an admin\nset. `false`: they have their own. **`None` means the server did not say**, which reads as\ntheir own — what every list was before the default existed. Ask\n[`TaskList::follows_default_view`].",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "githubRepositoryId": {
           "type": [
             "string",
@@ -5333,6 +5340,40 @@
         "kind",
         "listId",
         "changes"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Make my current sort and filters this list's default view, for everyone who has not\nchosen their own (ADEV-694). The one new control: \"make this the default for everyone\".\n\nOwner or admin only — refused locally with `code: \"LIST_DEFAULT_VIEW_FORBIDDEN\"` (the\nlist's `canSetDefaultView` says whether to draw it). Applied at once (the person now\nfollows the default) and sent through the Outbox as `PUT /api/v1/lists/{id}\n{ defaultView }`. Answers the list.",
+      "properties": {
+        "kind": {
+          "const": "setListDefaultView",
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "listId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Drop my own sort and filters and follow the list's default again (ADEV-694). This is what\nthe existing \"clear filters\" control does; on a list with no default it is the clearing\nit always was. Sent as `PUT /api/v1/lists/{id} { resetView: true }`. Answers the list.",
+      "properties": {
+        "kind": {
+          "const": "returnToListDefaultView",
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "listId"
       ],
       "type": "object"
     },

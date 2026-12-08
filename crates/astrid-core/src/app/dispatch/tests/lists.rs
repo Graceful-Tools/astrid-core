@@ -1312,3 +1312,90 @@ async fn a_list_is_created_inside_a_project_aitd_680() {
     assert_eq!(refused["ok"], false, "{refused}");
     assert_eq!(refused["error"]["code"], "LIST_PROJECT_CREATE_FORBIDDEN");
 }
+
+/// ADEV-694: an owner makes the view they are looking at the list's default, and the Outbox sends
+/// it whole as the list's own PUT. Nobody else can: a plain member is refused before any round trip.
+#[tokio::test]
+async fn adev_694_only_an_owner_or_admin_sets_the_list_default_view() {
+    let (app, transport) = moving_app(StubTransport::new().push_json(
+        "/lists/loose",
+        200,
+        json!({ "list": { "id": "loose", "name": "Groceries", "ownerId": "me",
+                          "followsDefaultView": true, "sortBy": "dueDate" } }),
+    ));
+    let mut mine = app.store.list("loose").unwrap().unwrap();
+    mine.sort_by = Some("dueDate".into());
+    mine.filter_completion = Some("open".into());
+    mine.follows_default_view = Some(false);
+    app.store.upsert_list(&mine).expect("stores");
+
+    let sheet = call(&app, json!({ "kind": "filterOptions", "listId": "loose" })).await;
+    assert_eq!(sheet["value"]["canSetDefaultView"], true, "{sheet}");
+    assert_eq!(sheet["value"]["followsDefaultView"], false, "{sheet}");
+    let theirs = call(&app, json!({ "kind": "filterOptions", "listId": "theirs" })).await;
+    assert_eq!(theirs["value"]["canSetDefaultView"], false, "{theirs}");
+
+    let set = call(
+        &app,
+        json!({ "kind": "setListDefaultView", "listId": "loose" }),
+    )
+    .await;
+    assert_eq!(set["ok"], true, "{set}");
+    assert_eq!(set["value"]["followsDefaultView"], true, "{set}");
+    call(&app, json!({ "kind": "drain" })).await;
+    let bodies = put_bodies(&transport, "/api/v1/lists/loose");
+    assert_eq!(bodies.len(), 1, "{bodies:?}");
+    assert_eq!(bodies[0]["defaultView"]["sortBy"], "dueDate");
+    assert_eq!(bodies[0]["defaultView"]["filterCompletion"], "open");
+
+    let refused = call(
+        &app,
+        json!({ "kind": "setListDefaultView", "listId": "theirs" }),
+    )
+    .await;
+    assert_eq!(refused["ok"], false, "{refused}");
+    assert_eq!(refused["error"]["code"], "LIST_DEFAULT_VIEW_FORBIDDEN");
+    assert!(
+        put_bodies(&transport, "/api/v1/lists/theirs").is_empty(),
+        "a refusal sends nothing"
+    );
+}
+
+/// ADEV-694: "clear filters" on a list returns the person to the default; it is a reset, not a
+/// write of empty filters, and any member may do it.
+#[tokio::test]
+async fn adev_694_a_member_returns_to_the_list_default_view() {
+    let (app, transport) = moving_app(StubTransport::new().push_json(
+        "/lists/theirs",
+        200,
+        json!({ "list": { "id": "theirs", "name": "Theirs", "ownerId": "someone",
+                          "followsDefaultView": true, "sortBy": "title" } }),
+    ));
+    let back = call(
+        &app,
+        json!({ "kind": "returnToListDefaultView", "listId": "theirs" }),
+    )
+    .await;
+    assert_eq!(back["ok"], true, "{back}");
+    assert_eq!(back["value"]["followsDefaultView"], true, "{back}");
+    call(&app, json!({ "kind": "drain" })).await;
+    assert_eq!(
+        put_bodies(&transport, "/api/v1/lists/theirs"),
+        vec![json!({ "resetView": true })]
+    );
+    // The server's answer is what the person now sees.
+    let cached = app.store.list("theirs").unwrap().unwrap();
+    assert_eq!(cached.sort_by.as_deref(), Some("title"));
+    assert!(cached.follows_default_view());
+}
+
+/// ADEV-694: My Tasks has no list row, so it has no default view to set or return to.
+#[tokio::test]
+async fn adev_694_my_tasks_has_no_default_view() {
+    let (app, _transport) = moving_app(StubTransport::new());
+    let id = crate::filters::my_tasks::VIRTUAL_ID;
+    for kind in ["setListDefaultView", "returnToListDefaultView"] {
+        let answer = call(&app, json!({ "kind": kind, "listId": id })).await;
+        assert_eq!(answer["ok"], false, "{kind}: {answer}");
+    }
+}

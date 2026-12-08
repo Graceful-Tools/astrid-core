@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0} 및 {1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>목록 기본값으로 재설정</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>내 정렬과 필터를 버리고 목록의 기본 보기를 봅니다</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>모두의 기본값으로 설정</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>자신만의 정렬과 필터를 고르지 않은 사람은 이 보기를 봅니다</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>즐겨찾기</value>
   </data>

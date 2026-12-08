@@ -3734,6 +3734,7 @@ pub fn permissions_fixture() -> Result<String, String> {
             "canManageList": answer("canManage"),
             "canManageMembers": answer("canManageMembers"),
             "canDeleteList": answer("canDelete"),
+            "canSetListDefaultView": answer("canSetDefaultView"),
         });
         let expect = case
             .get("expect")
