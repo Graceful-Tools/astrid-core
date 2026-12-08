@@ -98,6 +98,8 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::ListInsights { .. }
         | Command::CreateList { .. }
         | Command::UpdateList { .. }
+        | Command::SetListDefaultView { .. }
+        | Command::ReturnToListDefaultView { .. }
         | Command::SetListProject { .. }
         | Command::ListProjectMoves { .. }
         | Command::DeleteList { .. }

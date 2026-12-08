@@ -162,6 +162,7 @@ resolveIds
 resolveShortcode
 resolveShortcut
 retryDeadLetters
+returnToListDefaultView
 revokeConnection
 revokePasskey
 rowsForList
@@ -182,6 +183,7 @@ setFilter
 setGoogleSyncMode
 setHotkey
 setInvitationRole
+setListDefaultView
 setListFavorite
 setListGoalLinks
 setListGoals

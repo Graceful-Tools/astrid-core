@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0}と{1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>リストの既定に戻す</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>自分の並べ替えとフィルターをやめて、リストの既定の表示にします</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>全員の既定にする</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>自分の並べ替えとフィルターを選んでいない人には、この表示が使われます</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>お気に入り</value>
   </data>

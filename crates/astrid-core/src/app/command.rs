@@ -1033,6 +1033,22 @@ pub enum Command {
         list_id: String,
         changes: serde_json::Value,
     },
+    /// Make my current sort and filters this list's default view, for everyone who has not
+    /// chosen their own (ADEV-694). The one new control: "make this the default for everyone".
+    ///
+    /// Owner or admin only — refused locally with `code: "LIST_DEFAULT_VIEW_FORBIDDEN"` (the
+    /// list's `canSetDefaultView` says whether to draw it). Applied at once (the person now
+    /// follows the default) and sent through the Outbox as `PUT /api/v1/lists/{id}
+    /// { defaultView }`. Answers the list.
+    SetListDefaultView {
+        list_id: String,
+    },
+    /// Drop my own sort and filters and follow the list's default again (ADEV-694). This is what
+    /// the existing "clear filters" control does; on a list with no default it is the clearing
+    /// it always was. Sent as `PUT /api/v1/lists/{id} { resetView: true }`. Answers the list.
+    ReturnToListDefaultView {
+        list_id: String,
+    },
     DeleteList {
         list_id: String,
     },

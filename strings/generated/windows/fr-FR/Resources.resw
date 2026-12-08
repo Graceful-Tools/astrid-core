@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0} et {1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>Revenir à la vue par défaut de la liste</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Abandonner votre tri et vos filtres pour voir la vue par défaut de la liste</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>En faire la vue par défaut pour tous</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Toute personne qui n’a pas choisi son propre tri et ses propres filtres voit cette vue</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>Favori</value>
   </data>
