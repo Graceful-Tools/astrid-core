@@ -1919,22 +1919,28 @@ fn task_attention_cases() -> Vec<Case> {
         "attention/an-open-inbox-card-with-a-known-reason",
         json!({ "id": "t", "attentionReason": "agent_stalled", "attentionAt": at }),
         // The core writes whole seconds when there are no milliseconds (`model::date::format`).
-        json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z" }),
+        // `ageLabel` is `attention::age_label` against `now`; `at` is after `now` here, so `1m`.
+        json!({ "reason": "agent_stalled", "at": "2026-11-30T12:00:00Z", "ageLabel": "1m" }),
+    );
+    row(
+        "attention/the-age-label-is-days-hours-or-minutes-against-now",
+        json!({ "id": "t", "attentionReason": "agent_stalled", "attentionAt": "2026-11-09T11:00:00.000Z" }),
+        json!({ "reason": "agent_stalled", "at": "2026-11-09T11:00:00Z", "ageLabel": "3d" }),
     );
     row(
         "attention/the-other-known-reason",
         json!({ "id": "t", "attentionReason": "agent_wake_capped", "attentionAt": at }),
-        json!({ "reason": "agent_wake_capped", "at": "2026-11-30T12:00:00Z" }),
+        json!({ "reason": "agent_wake_capped", "at": "2026-11-30T12:00:00Z", "ageLabel": "1m" }),
     );
     row(
         "attention/an-agents-question-to-a-person",
         json!({ "id": "t", "attentionReason": "agent_question", "attentionAt": at }),
-        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z" }),
+        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z", "ageLabel": "1m" }),
     );
     row(
         "attention/a-missing-time-is-still-attention",
         json!({ "id": "t", "attentionReason": "agent_stalled" }),
-        json!({ "reason": "agent_stalled", "at": null }),
+        json!({ "reason": "agent_stalled", "at": null, "ageLabel": null }),
     );
     row(
         "attention/a-card-with-a-working-status-draws-nothing",
@@ -1944,7 +1950,7 @@ fn task_attention_cases() -> Vec<Case> {
     row(
         "attention/a-ready-card-handed-to-a-person",
         json!({ "id": "t", "statusRole": "ready", "attentionReason": "agent_question", "attentionAt": at }),
-        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z" }),
+        json!({ "reason": "agent_question", "at": "2026-11-30T12:00:00Z", "ageLabel": "1m" }),
     );
     row(
         "attention/an-unknown-reason-draws-nothing",

@@ -5,8 +5,9 @@
 //! assigns it to the board's escalation target and records why (`attentionReason`,
 //! `attentionAt`). A client draws that as a line under the card title and floats the card to the
 //! top of the Inbox. Web and iOS each wrote the rule; Android was the third client, so it lives
-//! here, and a client holds none of it. The words and the age are the client's to format, except
-//! [`age_label`], which is cheap enough to keep with the rule.
+//! here, and a client holds none of it. The words are the client's to format; the age is not: a
+//! board row's `attention` carries it as `ageLabel` ([`age_label`] against the answer's `now`,
+//! ADEV-675), so no client re-implements it.
 
 use jiff::Timestamp;
 
