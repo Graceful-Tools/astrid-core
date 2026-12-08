@@ -166,6 +166,7 @@ pub struct Access {
     pub can_manage_members: bool,
     pub can_delete: bool,
     pub can_edit_task: bool,
+    pub can_set_default_view: bool,
 }
 
 impl Access {
@@ -179,6 +180,7 @@ impl Access {
         can_manage_members: false,
         can_delete: false,
         can_edit_task: false,
+        can_set_default_view: false,
     };
 
     pub fn of(user_id: &str, task_creator_id: Option<&str>, list: &ListAccess) -> Access {
@@ -191,6 +193,7 @@ impl Access {
             can_manage_members: can_manage_members(user_id, list),
             can_delete: can_delete_list(user_id, list),
             can_edit_task: can_edit_task(user_id, task_creator_id, list),
+            can_set_default_view: can_set_list_default_view(user_id, list),
         }
     }
 }
@@ -464,6 +467,20 @@ pub fn can_delete_list(user_id: &str, list: &ListAccess) -> bool {
     role_in_list(user_id, list) == Some(ListRole::Owner)
 }
 
+/// May this user make their current sort and filters the list's default view for everyone who has
+/// not chosen their own (ADEV-694)?
+///
+/// Its own question, not an alias for [`can_manage_list`]: one view fought over by two people is
+/// what moved sorting and filters to a per-person row (web task aa4e7eb0), and the answer to "who
+/// may set the shared one" should be able to change without touching what else an admin manages.
+/// Today it is the same boundary as the list's other shared settings: owner and admin.
+pub fn can_set_list_default_view(user_id: &str, list: &ListAccess) -> bool {
+    matches!(
+        role_in_list(user_id, list),
+        Some(ListRole::Owner) | Some(ListRole::Admin)
+    )
+}
+
 fn has_role_at_least_member(role: Option<ListRole>) -> bool {
     matches!(
         role,
@@ -530,6 +547,31 @@ mod tests {
         // to editing by strangers.
         let l = list("PUBLIC", Some("colaborative"), vec![]);
         assert!(!can_edit_tasks("me", &l));
+    }
+
+    /// ADEV-694: the list's default view is set by its owner and admins, and by nobody else —
+    /// not a member, not a viewer, not a stranger on a public list.
+    #[test]
+    fn adev_694_only_owners_and_admins_set_the_list_default_view() {
+        let l = list(
+            "PUBLIC",
+            Some("collaborative"),
+            vec![
+                membership("admin", Some("admin")),
+                membership("member", Some("member")),
+                membership("viewer", Some("viewer")),
+            ],
+        );
+        assert!(can_set_list_default_view("owner", &l));
+        assert!(can_set_list_default_view("admin", &l));
+        assert!(!can_set_list_default_view("member", &l));
+        assert!(!can_set_list_default_view("viewer", &l));
+        assert!(!can_set_list_default_view("stranger", &l));
+        assert!(!can_set_list_default_view("", &l));
+        let nobody = Access::NONE;
+        assert!(!nobody.can_set_default_view);
+        assert!(Access::of("admin", None, &l).can_set_default_view);
+        assert!(!Access::of("member", None, &l).can_set_default_view);
     }
 
     /// AWTD-1061: owning the project must not let you delete a list somebody else owns.

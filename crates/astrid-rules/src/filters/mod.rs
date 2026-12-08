@@ -491,6 +491,44 @@ mod tests {
         tasks.iter().map(|task| task.id.as_str()).collect()
     }
 
+    /// ADEV-694: sharing a view never shares a task. A saved filter — whoever is a member of it,
+    /// whatever filters its default carries — applies those filters to the tasks the viewer already
+    /// has and returns a subset of them. A task nobody handed it can never appear, so two members
+    /// of one saved filter see different contents, and joining one grants access to no task.
+    #[test]
+    fn adev_694_a_saved_filter_only_ever_narrows_what_the_viewer_already_has() {
+        let mut saved = list(serde_json::json!({ "isVirtual": true, "filterCompletion": "all" }));
+        saved.list_members = Some(vec![serde_json::from_value(
+            serde_json::json!({ "userId": "newcomer", "role": "member" }),
+        )
+        .expect("a member")]);
+
+        let mut urgent = task("urgent");
+        urgent.priority = Priority::High;
+        let calm = task("calm");
+
+        let mine = [urgent.clone(), calm.clone()];
+        let theirs = [calm.clone()];
+        let seen_by = |tasks: &[Task]| -> Vec<String> {
+            filter_refs(tasks, &saved, Some("newcomer"), now(), utc())
+                .into_iter()
+                .map(|task| task.id.clone())
+                .collect()
+        };
+        // Each viewer's contents are drawn from their own tasks, and from nothing else.
+        assert_eq!(seen_by(&mine), vec!["urgent", "calm"]);
+        assert_eq!(seen_by(&theirs), vec!["calm"]);
+        assert!(seen_by(&[]).is_empty(), "membership alone shows no task");
+
+        // Narrower filters can only remove more.
+        let narrowed =
+            list(serde_json::json!({ "filterPriority": "3", "filterCompletion": "all" }));
+        let kept = filter_refs(&mine, &narrowed, Some("newcomer"), now(), utc());
+        assert!(kept
+            .iter()
+            .all(|task| mine.iter().any(|own| own.id == task.id)));
+    }
+
     // ── Completion ───────────────────────────────────────────────────────────────────────────
 
     #[test]

@@ -159,6 +159,13 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Ok(changes) => answer(app.context.lists().update(&list_id, &changes)),
             Err(failure) => Response::failed(failure),
         },
+        Command::SetListDefaultView { list_id } => set_default_view(app, &list_id),
+        Command::ReturnToListDefaultView { list_id } => {
+            if crate::model::TaskList::is_synthesised_id(&list_id) {
+                return Response::failed(Failure::not_found("list", &list_id));
+            }
+            answer(app.context.lists().return_to_default_view(&list_id))
+        }
         Command::SetListProject {
             list_id,
             project_id,
@@ -644,6 +651,35 @@ fn may_create_in(app: &App, project_id: &str) -> Result<(), Failure> {
                 .with_code(CREATE_FORBIDDEN),
         )
     }
+}
+
+const DEFAULT_VIEW_FORBIDDEN: &str = "LIST_DEFAULT_VIEW_FORBIDDEN";
+
+/// Make the signed-in person's view the list's default — if they may (ADEV-694).
+///
+/// A refusal here is a convenience, as every local one is: the server decides again and answers
+/// 403 to anyone else. My Tasks and the board's virtual columns have no list row to give a
+/// default to.
+fn set_default_view(app: &App, list_id: &str) -> Response {
+    if crate::model::TaskList::is_synthesised_id(list_id) {
+        return Response::failed(Failure::not_found("list", list_id));
+    }
+    let list = match app.context.lists().list(list_id) {
+        Ok(Some(list)) => list,
+        Ok(None) => return Response::failed(Failure::not_found("list", list_id)),
+        Err(error) => return Response::failed(error.into()),
+    };
+    let me = match app.context.account().current_user_id().ok().flatten() {
+        Some(me) => me,
+        None => return Response::failed(Failure::unauthorized()),
+    };
+    if !app.context.lists().can_set_default_view(&me, &list) {
+        return Response::failed(
+            Failure::refused(403, "Only an owner or admin can set a list's default view")
+                .with_code(DEFAULT_VIEW_FORBIDDEN),
+        );
+    }
+    answer(app.context.lists().set_default_view(list_id))
 }
 
 fn set_list_project(app: &App, list_id: &str, project_id: Option<String>) -> Response {

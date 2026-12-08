@@ -2994,6 +2994,13 @@
             "null"
           ]
         },
+        "followsDefaultView": {
+          "description": "Whether the sort and filters below are the list's own default view rather than this\nperson's (ADEV-694). `true`: the person has no view of their own and follows what an admin\nset. `false`: they have their own. **`None` means the server did not say**, which reads as\ntheir own — what every list was before the default existed. Ask\n[`TaskList::follows_default_view`].",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "githubRepositoryId": {
           "type": [
             "string",
