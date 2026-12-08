@@ -40,7 +40,7 @@ pub use project::{Project, ProjectMember};
 pub use task::EstimateSummary;
 pub use task::{
     Attachment, Comment, CommentType, CustomRepeatingPattern, MonthWeekday, Priority, ReminderType,
-    RepeatFromMode, Repeating, SecureFile, Task, TaskDraft, TaskRemote,
+    RepeatFromMode, Repeating, SecureFile, Task, TaskDraft, TaskRemote, Working,
 };
 pub use user::User;
 

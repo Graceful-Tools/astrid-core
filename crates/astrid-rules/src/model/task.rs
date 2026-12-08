@@ -354,6 +354,43 @@ impl TaskDraft {
     }
 }
 
+/// Who is on a Doing task, as the server serves it (`working`, ADEV-676).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct Working {
+    /// The agent that claimed it; its `name` is the one a client draws.
+    pub agent: User,
+    /// Where it runs: `cloud`, or a host name. `None` when the claim named none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub device: Option<String>,
+    /// Which session: `run 47754312566 · slot 2`, `pid 811`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session: Option<String>,
+    /// The session's page, when it has one (a GitHub Actions run).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub session_url: Option<String>,
+    /// When the claim began.
+    #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+    #[serde(
+        default,
+        with = "date::optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub since: Option<Timestamp>,
+    /// Whether the session is still going: false once its PR is open or its run has ended.
+    #[serde(default)]
+    pub live: bool,
+    /// The last heartbeat.
+    #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+    #[serde(
+        default,
+        with = "date::optional",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub heartbeat_at: Option<Timestamp>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
@@ -418,6 +455,11 @@ pub struct Task {
         skip_serializing_if = "Option::is_none"
     )]
     pub attention_at: Option<Timestamp>,
+    /// Who is working this task and where, while it is Doing (astrid-web ADEV-676 serves it;
+    /// ADEV-677 draws it). `None` from a server older than the field, and for every task nobody
+    /// has claimed. A client draws it through the row's `working`, never from this.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub working: Option<Working>,
     /// The single source of truth for when the task is due. See [`super::date`] for what this
     /// means when [`Task::is_all_day`] is set.
     #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
@@ -675,6 +717,7 @@ impl Task {
             assigned_at: None,
             attention_reason: None,
             attention_at: None,
+            working: None,
             blocked_by: None,
             blocks: None,
             due_date_time: None,
