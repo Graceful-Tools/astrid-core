@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0} und {1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>Auf den Standard der Liste zurücksetzen</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Eigene Sortierung und Filter verwerfen und die Standardansicht der Liste sehen</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>Als Standard für alle festlegen</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Alle, die keine eigene Sortierung und keine eigenen Filter gewählt haben, sehen diese Ansicht</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>Favorit</value>
   </data>

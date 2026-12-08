@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0}和{1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>重設為清單預設檢視</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>放棄你自己的排序與篩選，查看清單的預設檢視</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>設為所有人的預設檢視</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>未自行選擇排序與篩選的人都會看到此檢視</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>我的最愛</value>
   </data>

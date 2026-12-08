@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0} y {1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>Restablecer la vista predeterminada de la lista</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Descarta tu orden y filtros y muestra la vista predeterminada de la lista</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>Convertir en predeterminada para todos</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Quien no haya elegido su propio orden y filtros verá esta vista</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>Favorita</value>
   </data>
