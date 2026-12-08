@@ -70,6 +70,55 @@ impl WaitOptions {
     }
 }
 
+/// What [`Command::ApplySelection`] does to each selected task: the existing single-task actions,
+/// each with the arguments the one-task command takes (ADEV-696).
+#[derive(Debug, Clone, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(
+    tag = "kind",
+    rename_all = "camelCase",
+    rename_all_fields = "camelCase"
+)]
+pub enum SelectionAction {
+    Complete,
+    Reopen,
+    SetPriority {
+        priority: i64,
+    },
+    /// `dueDateTime: null` removes the date.
+    SetDueDate {
+        #[serde(default)]
+        due_date_time: Option<String>,
+        #[serde(default)]
+        is_all_day: Option<bool>,
+    },
+    /// `assigneeId: null` is "No One".
+    SetAssignee {
+        #[serde(default)]
+        assignee_id: Option<String>,
+    },
+    AddToList {
+        list_id: String,
+    },
+    RemoveFromList {
+        list_id: String,
+    },
+    MoveToColumn {
+        column_id: String,
+        #[serde(flatten)]
+        wait: WaitOptions,
+        /// Whether `columnId` is the Waiting column; only the shell has the board in hand.
+        #[serde(default)]
+        waiting: bool,
+    },
+    /// `canceled` | `duplicate` | `not_planned`, or `null` to reopen.
+    Close {
+        #[serde(default)]
+        closed_reason: Option<String>,
+    },
+    Delete,
+}
+
 #[derive(Debug, Clone, Deserialize, strum::VariantNames)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 // `rename_all` names the variants, `rename_all_fields` names the fields inside them. Both are
@@ -652,10 +701,26 @@ pub enum Command {
         key: String,
         #[serde(default)]
         has_selection: bool,
+        /// How many tasks are selected (ADEV-696). Any number above zero counts as a selection, so
+        /// a shell that reports the count need not also send `hasSelection`.
+        #[serde(default)]
+        selection_count: usize,
         #[serde(default)]
         is_text_field_focused: bool,
         #[serde(default)]
         is_modal_presented: bool,
+    },
+    /// Do one action to every selected task (ADEV-696), by expanding it into the same single-task
+    /// write each would have made alone: one journal entry per task, so offline, sync and conflict
+    /// handling are unchanged. Each task follows its own rules (a repeating task rolls forward,
+    /// a move to Waiting needs a condition for that task) and a task the person may not edit is
+    /// skipped; nothing is half-applied to a task.
+    ///
+    /// Answers `{ applied, skipped: [{ id, reason }], failed: [{ id, error }], notice }`, where
+    /// `notice` is the data for the one line that says how many were skipped and why.
+    ApplySelection {
+        task_ids: Vec<String>,
+        action: SelectionAction,
     },
     /// The whole scheme, for a shortcuts sheet.
     Shortcuts,

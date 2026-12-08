@@ -70,6 +70,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::RemoveTaskFromList { .. }
         | Command::CreateListForTask { .. }
         | Command::SetTaskStatusRole { .. }
+        | Command::ApplySelection { .. }
         | Command::StartTimer { .. }
         | Command::StopTimer { .. }) => tasks::run(app, command).await,
         // ── Rows, counts and badges ──
@@ -365,6 +366,7 @@ mod lists;
 mod network;
 mod reminders;
 mod row_json;
+mod selection;
 mod shell;
 mod tasks;
 

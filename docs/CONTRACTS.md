@@ -1995,3 +1995,30 @@ expectations of web's `taskAttention` and `floatAttentionFirst`.
   `{age}` is the row's `attention.ageLabel` (ADEV-675): `attention::age_label` of `attention.at`
   against the answer's `now`, null when the row carries no time. A shell reads it and computes
   nothing; web's `ageLabel` is the behaviour it was ported from.
+
+## Bulk edit extends the selection; there is no bulk mode (ADEV-696, 2026-12-08)
+
+Canonical: `astrid_rules::selection`, locked by `contracts/fixtures/selection.json` (hand-written
+here by `cargo xtask gen-core-contracts` from `crates/xtask/src/selection_cases.json`; web has no bulk selection yet). Asked through the stateless door as `selection` (one gesture)
+and `selectionPlan` (which tasks an action reaches), and acted on through the command
+`applySelection`. The shells draw nothing new: selected rows use the existing selected style.
+
+- **The selection** is `{ ids, anchor, focus }`, by task id, so a re-sort changes nothing. `focus` is the
+  task last selected: the detail pane keeps showing it. The command context reports the count
+  (`resolveShortcut.selectionCount`); any count above zero is a selection.
+- **Gestures** (fixture `gestures`): a click selects one; shift+click and shift+arrow (`extend`, `step`)
+  take the range from the anchor to the target over the displayed sequence, in displayed order; cmd/ctrl+click
+  (`toggle`) adds or removes one task and may reach a card in another column (`visible`); escape (`clear`) returns to the focused task.
+  A range never leaves the sequence it is asked in (a list, or one board column); with no anchor
+  there, the first press is a click. `refresh` after a re-sort or a filter drops what left the view.
+- **Acting.** `applySelection { taskIds, action }` expands to the existing single-task command for
+  each task, in selection order: one journal entry per task, no batch route. Each task follows its own
+  rules (a repeating task rolls forward through `CompleteTask`; a Waiting move needs a condition for
+  each task). A task is **skipped**, not half-applied, when it is not found, the person may not edit it
+  (any list that allows it), or a Waiting move names no condition and the task has none. The answer is
+  `{ applied, skipped: [{ id, reason }], failed, notice }`; `notice` is `{ skipped, reasons: [{ reason, count }] }`
+  or null, the data for the one line a shell says. The wording is the shell's.
+- **Not here yet.** The Shift and Cmd/Ctrl bindings are in the fixture, not in `shortcuts.json`: that
+  file is generated from web's `KEYBOARD_SHORTCUTS` and parity-tested against it, so the web render
+  task adds them there first. Touch selection and its collision with drag-to-reorder is the render
+  tasks' Decision, as the task says. No selection across lists in one gesture; no cap on size.

@@ -39,6 +39,7 @@ pub const CORE_OWNED: &[&str] = &[
     "search.json",
     "permissions.json",
     "list-settings.json",
+    "selection.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -3610,6 +3611,59 @@ pub fn search_fixture() -> Result<String, String> {
 /// The inputs for `permissions.json`: names, lists and the answers a person wrote down.
 const PERMISSIONS_CASES: &str = include_str!("permissions_cases.json");
 
+/// The cases of `selection.json` as written down (ADEV-696): each gesture and each skip rule with
+/// the answer a person expects. Generation sends them through the door and fails on a difference.
+const SELECTION_CASES: &str = include_str!("selection_cases.json");
+
+/// The text of `selection.json` (ADEV-696).
+pub fn selection_fixture() -> Result<String, String> {
+    let inputs: Value = serde_json::from_str(SELECTION_CASES)
+        .map_err(|error| format!("selection_cases.json: {error}"))?;
+    let leak = |text: &Value| -> &'static str {
+        Box::leak(
+            text.as_str()
+                .unwrap_or_default()
+                .to_string()
+                .into_boxed_str(),
+        )
+    };
+    let mut cases = Vec::new();
+    for input in inputs["selection"].as_array().into_iter().flatten() {
+        let mut request = json!({
+            "kind": "selection",
+            "displayed": input["displayed"],
+            "selection": input["selection"],
+            "gesture": input["gesture"],
+        });
+        if !input["visible"].is_null() {
+            request["visible"] = input["visible"].clone();
+        }
+        cases.push(case(
+            leak(&input["id"]),
+            "selection::step",
+            request,
+            ok(input["expect"].clone()),
+        ));
+    }
+    for input in inputs["plans"].as_array().into_iter().flatten() {
+        cases.push(case(
+            leak(&input["id"]),
+            "selection::plan",
+            json!({
+                "kind": "selectionPlan",
+                "action": input["action"],
+                "targets": input["targets"],
+            }),
+            ok(json!({ "applied": input["applied"], "skipped": input["skipped"] })),
+        ));
+    }
+    render(
+        cases,
+        "crates/astrid-rules/src/selection.rs",
+        json!({ "gestures": inputs["gestures"] }),
+    )
+}
+
 /// The text of `permissions.json` (ADEV-304): list permissions, `listAccess`, canonical here.
 ///
 /// Generated in astrid-web from `lib/list-permissions.ts` until that TypeScript rule was deleted
@@ -3943,6 +3997,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),
         ("list-settings.json", list_settings_fixture()?),
+        ("selection.json", selection_fixture()?),
     ])
 }
 

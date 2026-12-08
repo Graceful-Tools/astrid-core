@@ -245,6 +245,9 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "projectGoalDirection",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
+        // ADEV-696: bulk edit by extending the selection, stepped client-side on every click.
+        "selection",
+        "selectionPlan",
         "rows",
         "searchParse",
         "smartParse",

@@ -6,6 +6,7 @@ agentCredentials
 agentModes
 agents
 applyCommentSuggestion
+applySelection
 assigneeOptions
 astridModel
 attachFile
