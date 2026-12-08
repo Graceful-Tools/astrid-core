@@ -2795,6 +2795,17 @@
             "string",
             "null"
           ]
+        },
+        "working": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Working"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Who is working this task and where, while it is Doing (astrid-web ADEV-676 serves it;\nADEV-677 draws it). `None` from a server older than the field, and for every task nobody\nhas claimed. A client draws it through the row's `working`, never from this."
         }
       },
       "required": [
@@ -3438,6 +3449,61 @@
         "inconclusive"
       ],
       "type": "string"
+    },
+    "Working": {
+      "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/User",
+          "description": "The agent that claimed it; its `name` is the one a client draws."
+        },
+        "device": {
+          "description": "Where it runs: `cloud`, or a host name. `None` when the claim named none.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "heartbeatAt": {
+          "description": "The last heartbeat.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "live": {
+          "default": false,
+          "description": "Whether the session is still going: false once its PR is open or its run has ended.",
+          "type": "boolean"
+        },
+        "session": {
+          "description": "Which session: `run 47754312566 · slot 2`, `pid 811`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sessionUrl": {
+          "description": "The session's page, when it has one (a GitHub Actions run).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "since": {
+          "description": "When the claim began.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "agent"
+      ],
+      "type": "object"
     }
   },
   "$schema": "https://json-schema.org/draft/2020-12/schema",
