@@ -406,6 +406,8 @@ pub struct TaskRow {
     /// How long ago that was, as [`crate::attention::age_label`] says it against the answer's
     /// `now`; `None` without attention or a time (ADEV-675).
     pub attention_age: Option<String>,
+    /// Who is working a Doing task, and how long (ADEV-677).
+    pub working: Option<crate::working::WorkingLabel>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -628,6 +630,7 @@ impl TaskRow {
                 .and_then(|attention| attention.at)
                 .map(|at| crate::attention::age_label(at, context.now)),
             attention,
+            working: crate::working::task_working(task, context.now),
         }
     }
 

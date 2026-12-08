@@ -27,6 +27,7 @@ pub const CORE_OWNED: &[&str] = &[
     "board-rows.json",
     "task-attention.json",
     "board-view.json",
+    "task-working.json",
     "list-project-moves.json",
     "repeat-summary-l10n.json",
     "callout-placement.json",
@@ -2041,6 +2042,70 @@ fn task_attention_cases() -> Vec<Case> {
         ])),
     ));
     cases
+}
+
+/// Who is working a Doing card, as the shell reads its row's `working` (ADEV-677). Core-first:
+/// `ageLabel` is `attention::age_label` of `since` against `now`.
+fn task_working_cases() -> Vec<Case> {
+    let rule = "taskWorking";
+    let agent =
+        json!({ "id": "ai-agent-claude", "name": "Claude Agent", "email": "claude@astrid.cc" });
+    let mut cases = Vec::new();
+    let mut row = |name: &'static str, task: Value, expect: Value| {
+        let id = task["id"].clone();
+        let request =
+            json!({ "kind": "rows", "tasks": [task], "surface": "boardCard", "now": NOW });
+        let answer = ok(json!({ "rows": [{ "id": id, "working": expect }] }));
+        cases.push(case(name, rule, request, answer));
+    };
+    row(
+        "working/a-live-cloud-claim",
+        json!({ "id": "t", "statusRole": "doing", "working": {
+            "agent": agent, "device": "cloud", "session": "run 47754312566 · slot 2",
+            "sessionUrl": "https://github.com/Graceful-Tools/astrid-web/actions/runs/47754312566",
+            "since": "2026-11-12T11:46:00.000Z", "live": true,
+            "heartbeatAt": "2026-11-12T11:59:00.000Z" } }),
+        json!({ "agentName": "Claude", "device": "cloud", "session": "run 47754312566 · slot 2",
+            "sessionUrl": "https://github.com/Graceful-Tools/astrid-web/actions/runs/47754312566",
+            "ageLabel": "14m", "live": true }),
+    );
+    row(
+        "working/a-claim-that-is-waiting-to-land",
+        json!({ "id": "t", "statusRole": "doing", "working": {
+            "agent": { "id": "ai-agent-copilot", "name": "GitHub Copilot Agent" },
+            "device": "Jons-MacBook-Air", "session": "pid 922",
+            "since": "2026-11-09T11:00:00.000Z", "live": false } }),
+        json!({ "agentName": "GitHub Copilot", "device": "Jons-MacBook-Air", "session": "pid 922",
+            "sessionUrl": null, "ageLabel": "3d", "live": false }),
+    );
+    row(
+        "working/no-device-and-no-time",
+        json!({ "id": "t", "statusRole": "doing", "working": { "agent": agent, "live": true } }),
+        json!({ "agentName": "Claude", "device": null, "session": null, "sessionUrl": null,
+            "ageLabel": null, "live": true }),
+    );
+    row(
+        "working/a-card-that-is-not-doing-draws-nothing",
+        json!({ "id": "t", "statusRole": "ready", "working": { "agent": agent, "live": true } }),
+        Value::Null,
+    );
+    row(
+        "working/a-doing-card-nobody-claimed-draws-nothing",
+        json!({ "id": "t", "statusRole": "doing" }),
+        Value::Null,
+    );
+    cases
+}
+
+/// The text of `task-working.json` (ADEV-677).
+pub fn task_working_fixture() -> Result<String, String> {
+    render(
+        task_working_cases(),
+        "crates/astrid-rules/src/working.rs (task_working) and rows/json.rs",
+        json!({
+            "canonicalSource": "astrid-core. Core-first (ADEV-677): astrid-web ADEV-676 serves `working` on a Doing task; the row carries `working: { agentName, device, session, sessionUrl, ageLabel, live }` so no client re-implements the age. The words around it (`waiting to land`) are the client's.",
+        }),
+    )
 }
 
 /// The text of `task-attention.json` (ADEV-514).
@@ -4108,6 +4173,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("board-rows.json", board_rows_fixture()?),
         ("task-attention.json", task_attention_fixture()?),
         ("board-view.json", board_view_fixture()?),
+        ("task-working.json", task_working_fixture()?),
         ("list-project-moves.json", list_project_moves_fixture()?),
         ("sidebar-projects.json", sidebar_projects_fixture()?),
         ("orchestration.json", orchestration_fixture()?),

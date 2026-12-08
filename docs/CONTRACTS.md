@@ -1995,6 +1995,15 @@ expectations of web's `taskAttention` and `floatAttentionFirst`.
   `{age}` is the row's `attention.ageLabel` (ADEV-675): `attention::age_label` of `attention.at`
   against the answer's `now`, null when the row carries no time. A shell reads it and computes
   nothing; web's `ageLabel` is the behaviour it was ported from.
+- **A Doing card's `working` label (ADEV-677).** astrid-web ADEV-676 serves `working: { agent,
+  device, session, sessionUrl, since, live, heartbeatAt }` on an open Doing task (`Task.working`).
+  The row carries `working: { agentName, device, session, sessionUrl, ageLabel, live }`, or null
+  unless the task is open, Doing and names an agent (`working::task_working`). `agentName` drops a
+  trailing ` Agent` (`Claude Agent` is `Claude`); `ageLabel` is `attention::age_label` of `since`
+  against `now`, null with no time. A shell draws `<agentName> · <device> · <ageLabel>` (device
+  omitted when null), the session as secondary text or a link to `sessionUrl`, and says "waiting to
+  land" when `live` is false. Like attention, the words are the shells' and not in `strings/`;
+  the fixture is `contracts/fixtures/task-working.json`, core-owned.
 
 ### D76 — the board follows the list's sort and filters (ADEV-695)
 

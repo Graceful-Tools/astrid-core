@@ -48,7 +48,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -116,7 +117,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -184,7 +186,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -252,7 +255,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -320,7 +324,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -383,7 +388,8 @@
               "statusRole": "doing",
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -452,7 +458,8 @@
               "statusRole": "ready",
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -517,7 +524,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",
@@ -581,7 +589,8 @@
               "statusRole": null,
               "subtaskCount": 0,
               "syncMark": null,
-              "title": ""
+              "title": "",
+              "working": null
             }
           ],
           "sortBy": "auto",

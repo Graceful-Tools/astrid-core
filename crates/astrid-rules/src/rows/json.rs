@@ -94,6 +94,16 @@ pub fn rows(rows: &[TaskRow]) -> Vec<serde_json::Value> {
                     "at": attention.at.map(crate::model::date::format),
                     "ageLabel": row.attention_age,
                 })),
+                // Always present; null unless the task is Doing with an agent on it (ADEV-677).
+                // The client owns the words; the age is the core's, null with no time.
+                "working": row.working.as_ref().map(|working| serde_json::json!({
+                    "agentName": working.agent_name,
+                    "device": working.device,
+                    "session": working.session,
+                    "sessionUrl": working.session_url,
+                    "ageLabel": working.age,
+                    "live": working.live,
+                })),
             })
         })
         .collect()
