@@ -44,10 +44,25 @@ pub(super) fn filter_options(app: &App, list_id: &str) -> Response {
             Err(error) => return Response::failed(error.into()),
         }
     };
+    // The list's default view (ADEV-694): the one control the sheet gains, "make this the default
+    // for everyone", is drawn from `canSetDefaultView`, and `followsDefaultView` tells the sheet
+    // whether the person is looking at the list's default or at a view of their own. My Tasks has
+    // no list row, so neither is ever true there.
+    let is_list = !crate::model::TaskList::is_synthesised_id(list_id);
+    let can_set_default_view = is_list
+        && app
+            .context
+            .account()
+            .current_user_id()
+            .ok()
+            .flatten()
+            .is_some_and(|me| app.context.lists().can_set_default_view(&me, &list));
     Response::ok(serde_json::json!({
         "listId": list_id,
         "isFiltered": rows::filter_picks::is_filtered(&list),
         "groups": rows::filter_picks::groups(&list),
+        "canSetDefaultView": can_set_default_view,
+        "followsDefaultView": is_list && list.follows_default_view(),
     }))
 }
 
