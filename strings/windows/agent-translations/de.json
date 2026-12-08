@@ -1,4 +1,8 @@
 {
+  "list_default_view_return.Content": "Auf den Standard der Liste zurücksetzen",
+  "list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Eigene Sortierung und Filter verwerfen und die Standardansicht der Liste sehen",
+  "list_default_view_set.Content": "Als Standard für alle festlegen",
+  "list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Alle, die keine eigene Sortierung und keine eigenen Filter gewählt haben, sehen diese Ansicht",
   "stats_completed": "{arg0} abgeschlossen",
   "stats_inspired": "{arg0} inspiriert",
   "stats_supported": "{arg0} unterstützt"

@@ -1672,6 +1672,18 @@
   <data name="list_conjunction" xml:space="preserve">
     <value>{0} и {1}</value>
   </data>
+  <data name="list_default_view_return.Content" xml:space="preserve">
+    <value>Вернуть вид списка по умолчанию</value>
+  </data>
+  <data name="list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Отказаться от своей сортировки и фильтров и показать вид списка по умолчанию</value>
+  </data>
+  <data name="list_default_view_set.Content" xml:space="preserve">
+    <value>Сделать видом по умолчанию для всех</value>
+  </data>
+  <data name="list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Этот вид увидят все, кто не выбрал свою сортировку и фильтры</value>
+  </data>
   <data name="list_favorite_switch.Header" xml:space="preserve">
     <value>Избранное</value>
   </data>
