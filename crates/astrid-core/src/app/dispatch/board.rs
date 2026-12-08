@@ -290,7 +290,10 @@ pub(super) fn board(
     // Borrowed, like the row pipeline: a board of ten thousand cards has no use for a second copy
     // of itself every time somebody moves one.
     let cards = crate::board_cards::cards(&tasks, &lists, &project_id);
-    let arrangement = crate::board_cards::BoardList::of(opened).with_done_since(done_since);
+    let me = app.context.account().current_user_id().ok().flatten();
+    let arrangement = crate::board_cards::BoardList::of(opened)
+        .with_view(opened, me.as_deref())
+        .with_done_since(done_since);
     let now = app.clock.now();
     let offset = app.clock.utc_offset();
     let held: Vec<Vec<&crate::model::Task>> = columns
@@ -896,6 +899,7 @@ pub(super) async fn drop_board_card(
 
     let tasks = domain_tasks(app, &lists, &project_id);
     let cards = crate::board_cards::cards(&tasks, &lists, &project_id);
+    let me = app.context.account().current_user_id().ok().flatten();
     let placed = crate::board_cards::reorder(
         &task,
         target,
@@ -903,7 +907,7 @@ pub(super) async fn drop_board_card(
         &columns,
         &cards,
         &lists,
-        crate::board_cards::BoardList::of(Some(opened)),
+        crate::board_cards::BoardList::of(Some(opened)).with_view(Some(opened), me.as_deref()),
         app.clock.now(),
         app.clock.utc_offset(),
     );

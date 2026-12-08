@@ -1995,3 +1995,27 @@ expectations of web's `taskAttention` and `floatAttentionFirst`.
   `{age}` is the row's `attention.ageLabel` (ADEV-675): `attention::age_label` of `attention.at`
   against the answer's `now`, null when the row carries no time. A shell reads it and computes
   nothing; web's `ageLabel` is the behaviour it was ported from.
+
+### D76 — the board follows the list's sort and filters (ADEV-695)
+
+A board opened from a list shows the cards that list's view would show, in the order it would show
+them (`board_cards::column_cards`, given a `BoardView` through `BoardList::with_view`; the `board`
+rule takes `currentUserId` for the assignee filters). The fixture is
+`contracts/fixtures/board-view.json`, generated here (core-owned).
+
+- **Filters.** Priority, due date, assignee, repeating, assigned-by and in-lists, by
+  `filters::keeps_except_completion` — the list view's own rule minus completion. An unknown value
+  keeps the card.
+- **Completion is the board's.** Done and its window decide which finished cards show; the list's
+  completion filter does not. The other filters still apply to a finished card.
+- **Order.** A sort other than `manual` orders a column through `filters::sort_by_setting`; `manual`
+  or no sort keeps the manual order as before. Cards that need a person still float first in the
+  Inbox and Ready, above the sort and outside the written order (ADEV-514).
+- **Drops.** `reorder` is computed over the shown cards; a card the filter hides keeps its place in
+  the stored order.
+- **In lists names a list.** `filterInLists` takes `list:<id>` (a regular list or a label) besides
+  `in_list`, `not_in_list` and `public_lists`: the card must also be in that list. A build that
+  predates it reads the value as unknown and keeps every card. Nothing offers the value yet; the
+  render tasks add it to the existing "in lists" filter, with no new control.
+- **Left to the shell.** Hidden columns are the viewer's own setting on web (ADEV-397), not a list
+  field, so they stay a render concern. Swimlane rows (`board_rows`) are unchanged.
