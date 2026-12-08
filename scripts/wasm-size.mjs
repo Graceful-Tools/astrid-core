@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 // The web binding's size, and the budget CI holds it to (task 4d05306d).
 //
-//   node scripts/wasm-size.mjs <file.wasm> [--budget <brotli bytes>] [--attribute]
+//   node scripts/wasm-size.mjs <file.wasm> [--budget <brotli bytes> | --budget-file <json>] [--attribute]
+//
+// CI passes `--budget-file scripts/wasm-budget.json` (ADEV-677), so raising or lowering the budget
+// is an ordinary change to that file, not to `.github/workflows/ci.yml`.
 //
 // WHY NODE AND NOT A SHELL ONE-LINER. The acceptance for this crate's size is written in brotli
 // bytes, and `brotli` is not on every machine this repo builds on — but Node's zlib has carried
@@ -22,13 +25,23 @@ import { readFileSync } from 'node:fs'
 import { gzipSync, brotliCompressSync, constants } from 'node:zlib'
 
 const args = process.argv.slice(2)
-const file = args.find((a) => !a.startsWith('--'))
+const file = args.find((a, i) => !a.startsWith('--') && !['--budget', '--budget-file'].includes(args[i - 1]))
 if (!file) {
-  console.error('usage: node scripts/wasm-size.mjs <file.wasm> [--budget <bytes>] [--attribute]')
+  console.error('usage: node scripts/wasm-size.mjs <file.wasm> [--budget <bytes> | --budget-file <json>] [--attribute]')
   process.exit(2)
 }
 const budgetAt = args.indexOf('--budget')
-const budget = budgetAt === -1 ? null : Number(args[budgetAt + 1])
+const budgetFileAt = args.indexOf('--budget-file')
+const budget = budgetAt !== -1
+  ? Number(args[budgetAt + 1])
+  : budgetFileAt !== -1
+    ? Number(JSON.parse(readFileSync(args[budgetFileAt + 1], 'utf8')).brotliBytes)
+    : null
+if (budget !== null && !(Number.isInteger(budget) && budget > 0)) {
+  console.error(`invalid budget: ${budget}`)
+  process.exit(2)
+}
+const budgetSource = budgetFileAt !== -1 && budgetAt === -1 ? args[budgetFileAt + 1] : 'HERE'
 
 const buf = readFileSync(file)
 const gzip = gzipSync(buf, { level: 9 }).length
@@ -48,7 +61,7 @@ if (budget !== null) {
   if (brotli > budget) {
     console.error(
       `\nOVER BUDGET: ${brotli} brotli bytes, budget ${budget} (${kb(brotli - budget)} over).\n` +
-        'The web loads this in a browser. If the growth is wanted, raise the budget HERE and in\n' +
+        `The web loads this in a browser. If the growth is wanted, raise the budget in ${budgetSource} and in\n` +
         "README.md in the same commit, with what it bought — not quietly, and not by rounding up.\n" +
         'Run with --attribute on an unstripped build to see which crate grew:\n' +
         "  cargo build -p astrid-rules-wasm --target wasm32-unknown-unknown --profile wasm \\\n" +
