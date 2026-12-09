@@ -3464,6 +3464,13 @@
           "$ref": "#/$defs/User",
           "description": "The agent that claimed it; its `name` is the one a client draws."
         },
+        "commentId": {
+          "description": "The newest pickup comment, so a card can open it (ADEV-734). `None` on an older server.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "device": {
           "description": "Where it runs: `cloud`, or a host name. `None` when the claim named none.",
           "type": [

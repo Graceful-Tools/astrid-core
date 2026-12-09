@@ -2064,10 +2064,11 @@ fn task_working_cases() -> Vec<Case> {
             "agent": agent, "device": "cloud", "session": "run 47754312566 · slot 2",
             "sessionUrl": "https://github.com/Graceful-Tools/astrid-web/actions/runs/47754312566",
             "since": "2026-11-12T11:46:00.000Z", "live": true,
-            "heartbeatAt": "2026-11-12T11:59:00.000Z" } }),
+            "heartbeatAt": "2026-11-12T11:59:00.000Z",
+            "commentId": "cmxfkg8kf006q08jvjhdn7aj8" } }),
         json!({ "agentName": "Claude", "device": "cloud", "session": "run 47754312566 · slot 2",
             "sessionUrl": "https://github.com/Graceful-Tools/astrid-web/actions/runs/47754312566",
-            "ageLabel": "14m", "live": true }),
+            "ageLabel": "14m", "live": true, "commentId": "cmxfkg8kf006q08jvjhdn7aj8" }),
     );
     row(
         "working/a-claim-that-is-waiting-to-land",
@@ -2076,13 +2077,13 @@ fn task_working_cases() -> Vec<Case> {
             "device": "Jons-MacBook-Air", "session": "pid 922",
             "since": "2026-11-09T11:00:00.000Z", "live": false } }),
         json!({ "agentName": "GitHub Copilot", "device": "Jons-MacBook-Air", "session": "pid 922",
-            "sessionUrl": null, "ageLabel": "3d", "live": false }),
+            "sessionUrl": null, "ageLabel": "3d", "live": false, "commentId": null }),
     );
     row(
         "working/no-device-and-no-time",
         json!({ "id": "t", "statusRole": "doing", "working": { "agent": agent, "live": true } }),
         json!({ "agentName": "Claude", "device": null, "session": null, "sessionUrl": null,
-            "ageLabel": null, "live": true }),
+            "ageLabel": null, "live": true, "commentId": null }),
     );
     row(
         "working/a-card-that-is-not-doing-draws-nothing",
@@ -2103,7 +2104,7 @@ pub fn task_working_fixture() -> Result<String, String> {
         task_working_cases(),
         "crates/astrid-rules/src/working.rs (task_working) and rows/json.rs",
         json!({
-            "canonicalSource": "astrid-core. Core-first (ADEV-677): astrid-web ADEV-676 serves `working` on a Doing task; the row carries `working: { agentName, device, session, sessionUrl, ageLabel, live }` so no client re-implements the age. The words around it (`waiting to land`) are the client's.",
+            "canonicalSource": "astrid-core. Core-first (ADEV-677): astrid-web ADEV-676 serves `working` on a Doing task; the row carries `working: { agentName, device, session, sessionUrl, ageLabel, live, commentId }` (commentId, ADEV-734: the pickup comment a card opens) so no client re-implements the age. The words around it (`waiting to land`) are the client's.",
         }),
     )
 }
