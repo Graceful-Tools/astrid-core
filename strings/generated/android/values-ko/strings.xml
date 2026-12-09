@@ -102,6 +102,8 @@
     <string name="filter_due_this_week">이번 주</string>
     <string name="filter_due_today">오늘</string>
     <string name="filter_lists">목록</string>
+    <string name="filter_lists_also_in">%1$s에도 포함</string>
+    <string name="filter_lists_also_in_unavailable">볼 수 없는 목록에도 포함</string>
     <string name="filter_lists_in_a_list">목록에 있음</string>
     <string name="filter_lists_not_in_a_list">목록에 없음</string>
     <string name="filter_lists_public">공개 목록에 있음</string>

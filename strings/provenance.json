@@ -139,6 +139,8 @@
     "tasks.tradeoffRatings.poor"
   ],
   "authored": [
+    "filter.lists.also_in",
+    "filter.lists.also_in_unavailable",
     "agents.status.connected",
     "agents.status.not_connected",
     "filter.any",

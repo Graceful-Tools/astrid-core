@@ -2445,7 +2445,7 @@ pub fn project_view_fixture() -> Result<String, String> {
         project_view_cases(),
         "crates/astrid-rules/src/project_view.rs",
         json!({
-            "canonicalSource": "astrid-web docs/specs/PROJECT_VIEW.md, core-first (ADEV-709): a project opens like a list whose tasks are the tasks of its lists. Sorted by List it is the lane board `board-rows.json` draws; otherwise one flat list or board. docs/CONTRACTS.md D77.",
+            "canonicalSource": "astrid-web docs/specs/PROJECT_VIEW.md, core-first (ADEV-709): a project opens like a list whose tasks are the tasks of its lists. Sorted by List it is the lane board `board-rows.json` draws; otherwise one flat list or board. docs/CONTRACTS.md D78.",
         }),
     )
 }

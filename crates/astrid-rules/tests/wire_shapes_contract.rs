@@ -58,6 +58,9 @@ const SURFACES: &[(&str, Kind, Shape)] = &[
     ("task.listPage.cursor", Kind::Task, Shape::Many("/tasks")),
     ("task.listPage.omitted", Kind::Task, Shape::Many("/tasks")),
     ("task.read", Kind::Task, Shape::One("/task")),
+    // A Doing task an agent holds carries `working` (web ADEV-733). Before ADEV-723 its flat
+    // `agentName` failed the whole task: `Working.agent` was required.
+    ("task.read.working", Kind::Task, Shape::One("/task")),
     ("task.event", Kind::Task, Shape::One("/v1Task")),
     ("list.read", Kind::List, Shape::One("/list")),
     ("list.event", Kind::List, Shape::One("/v1List")),
@@ -104,6 +107,25 @@ const ALLOWLIST: &[(&str, &str, &str)] = &[
          legacy 24-hour default\" is the right answer and dropping the key is that answer being \
          honest. It stopped being a decode FAILURE in this task; see \
          `deserialize_recently_completed_window`.",
+    ),
+    (
+        "task.read.working",
+        "/claimHolderId",
+        "The claim lease's bookkeeping (web ADEV-449). The server grants, renews and lapses \
+         leases; no client takes part, and what a card says about the claim comes from \
+         `working` (modelled, ADEV-723). A cached copy would be a lease no one renews.",
+    ),
+    (
+        "task.read.working",
+        "/claimHeartbeatAt",
+        "The claim lease's bookkeeping, as `/claimHolderId`. The heartbeat a card could use is \
+         `working.heartbeatAt`, which is modelled.",
+    ),
+    (
+        "task.read.working",
+        "/claimLeaseExpiresAt",
+        "The claim lease's bookkeeping, as `/claimHolderId`. Whether the lease still runs \
+         reaches a client as `working.live`, which is modelled.",
     ),
 ];
 

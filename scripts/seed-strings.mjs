@@ -93,6 +93,7 @@ const ARGS = {
   'repeat.ends_after': ['count'],
   'repeat.ends_on': ['date'],
   'tasks.addTaskToList': ['list'],
+  'filter.lists.also_in': ['list'],
 }
 
 // ── English the core needs and no catalog anywhere carries ──────────────────────────────────────
@@ -113,6 +114,9 @@ const AUTHORED = {
   'tasks.addTaskShort': 'Add task',
   'tasks.addTaskToCurrentList': 'Add a task to this list',
   'tasks.addTaskToList': 'Add a task to {list}',
+  // The "in lists" filter's per-list picks (ADEV-736).
+  'filter.lists.also_in': 'Also in {list}',
+  'filter.lists.also_in_unavailable': "Also in a list you can't see",
   'repeat.daily': 'Daily',
   'repeat.weekly': 'Weekly',
   'repeat.monthly': 'Monthly',
