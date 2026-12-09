@@ -23,6 +23,8 @@ pub struct WorkingLabel {
     pub age: Option<String>,
     /// False once the session is over and the work waits to land (PR open, run ended).
     pub live: bool,
+    /// The pickup comment a card opens (ADEV-734); `None` when the server sent none.
+    pub comment_id: Option<String>,
 }
 
 /// The agent's name as a card says it: `Claude Agent` is `Claude`.
@@ -75,6 +77,7 @@ pub fn task_working(task: &Task, now: Timestamp) -> Option<WorkingLabel> {
             .since
             .map(|since| crate::attention::age_label(since, now)),
         live: working.live,
+        comment_id: label(&working.comment_id),
     })
 }
 
@@ -108,6 +111,20 @@ mod tests {
         assert_eq!(label.session.as_deref(), Some("run 47754312566 · slot 2"));
         assert_eq!(label.age.as_deref(), Some("14m"));
         assert!(label.live);
+    }
+
+    #[test]
+    fn adev_734_the_pickup_comment_id_reaches_the_label() {
+        let task = doing(json!({
+            "agent": { "id": "a", "name": "Claude Agent" }, "commentId": " c123 "
+        }));
+        let label = task_working(&task, now()).expect("working");
+        assert_eq!(label.comment_id.as_deref(), Some("c123"));
+        let task = doing(json!({ "agent": { "id": "a", "name": "Claude Agent" } }));
+        assert_eq!(
+            task_working(&task, now()).expect("working").comment_id,
+            None
+        );
     }
 
     #[test]

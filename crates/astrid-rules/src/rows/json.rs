@@ -103,6 +103,7 @@ pub fn rows(rows: &[TaskRow]) -> Vec<serde_json::Value> {
                     "sessionUrl": working.session_url,
                     "ageLabel": working.age,
                     "live": working.live,
+                    "commentId": working.comment_id,
                 })),
             })
         })
