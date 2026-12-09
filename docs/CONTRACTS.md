@@ -2005,6 +2005,47 @@ expectations of web's `taskAttention` and `floatAttentionFirst`.
   land" when `live` is false. Like attention, the words are the shells' and not in `strings/`;
   the fixture is `contracts/fixtures/task-working.json`, core-owned.
 
+### D76 — the board follows the list's sort and filters (ADEV-695)
+
+A board opened from a list shows the cards that list's view would show, in the order it would show
+them (`board_cards::column_cards`, given a `BoardView` through `BoardList::with_view`; the `board`
+rule takes `currentUserId` for the assignee filters). The fixture is
+`contracts/fixtures/board-view.json`, generated here (core-owned).
+
+- **Filters.** Priority, due date, assignee, repeating, assigned-by and in-lists, by
+  `filters::keeps_except_completion` — the list view's own rule minus completion. An unknown value
+  keeps the card.
+- **Completion is the board's.** Done and its window decide which finished cards show; the list's
+  completion filter does not. The other filters still apply to a finished card.
+- **Order.** A sort other than `manual` orders a column through `filters::sort_by_setting`; `manual`
+  or no sort keeps the manual order as before. Cards that need a person still float first in the
+  Inbox and Ready, above the sort and outside the written order (ADEV-514).
+- **Drops.** `reorder` is computed over the shown cards; a card the filter hides keeps its place in
+  the stored order.
+- **In lists names a list.** `filterInLists` takes `list:<id>` (a regular list or a label) besides
+  `in_list`, `not_in_list` and `public_lists`: the card must also be in that list. A build that
+  predates it reads the value as unknown and keeps every card. `filterOptions` offers it since
+  ADEV-736 (D77, below).
+- **Left to the shell.** Hidden columns are the viewer's own setting on web (ADEV-397), not a list
+  field, so they stay a render concern. Swimlane rows (`board_rows`) are unchanged.
+
+### D77 — the "in lists" filter offers "Also in <list>" (ADEV-736)
+
+`filterOptions` for a list appends to the `filterInLists` group one pick per **other** list the
+viewer can see, regular and label lists (not virtual ones, milestones or iterations; the same
+`list_picks::is_destination` rule as the list picker), ordered by name ignoring case:
+
+- `value` is `list:<id>` and `titleKey` is `filter.lists.also_in` ("Also in {list}"). The new
+  `title` field on `FilterPick` carries the list's **name**, the argument the shell puts in
+  `{list}`. It is absent on every other pick, whose key is the whole title. `FilterPick.value` is
+  now a `String` (it was `&'static str`).
+- **A saved `list:<id>` whose list is gone or unreadable** stays on the sheet as the selected pick
+  under `filter.lists.also_in_unavailable` ("Also in a list you can't see"), with no `title`. It is
+  not folded into "don't filter", because the rule still narrows by it and a sheet that said
+  otherwise would hide why the list is short.
+- My Tasks offers none (it has no "in lists" filter). Choosing a pick is an ordinary `setFilter`;
+  the D76 rule does the narrowing in the list and on the board.
+
 ## Bulk edit extends the selection; there is no bulk mode (ADEV-696, 2026-12-08)
 
 Canonical: `astrid_rules::selection`, locked by `contracts/fixtures/selection.json` (hand-written

@@ -101,6 +101,8 @@
   "filter_due_this_week": "今週",
   "filter_due_today": "今日",
   "filter_lists": "リスト",
+  "filter_lists_also_in": "{list} にも含まれる",
+  "filter_lists_also_in_unavailable": "表示できないリストにも含まれる",
   "filter_lists_in_a_list": "リスト内",
   "filter_lists_not_in_a_list": "リストに含まれない",
   "filter_lists_public": "公開リスト内",

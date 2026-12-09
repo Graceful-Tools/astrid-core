@@ -26,6 +26,7 @@ pub const CORE_OWNED: &[&str] = &[
     "recently-completed-picks.json",
     "board-rows.json",
     "task-attention.json",
+    "board-view.json",
     "task-working.json",
     "list-project-moves.json",
     "repeat-summary-l10n.json",
@@ -2120,6 +2121,178 @@ pub fn task_attention_fixture() -> Result<String, String> {
     )
 }
 
+/// `board` over project `p1`, opened from `web` with `view` merged into it: the list's own filters
+/// and sort, which the board follows (ADEV-695).
+fn view_board(view: Value, tasks: Value) -> Value {
+    let mut opened = json!({ "id": "web", "name": "Web", "projectId": "p1" });
+    for (key, value) in view.as_object().expect("a view is an object") {
+        opened[key] = value.clone();
+    }
+    let in_web = |task: Value| {
+        let mut task = task;
+        if task.get("listIds").is_none() {
+            task["listIds"] = json!(["web"]);
+        }
+        task
+    };
+    let tasks: Vec<Value> = tasks
+        .as_array()
+        .expect("tasks are an array")
+        .iter()
+        .cloned()
+        .map(in_web)
+        .collect();
+    json!({
+        "kind": "board", "projectId": "p1", "boardListId": "web", "currentUserId": "me",
+        "lists": [
+            opened,
+            { "id": "ios", "name": "iOS", "projectId": "p1" },
+            { "id": "bug", "name": "Bug", "projectId": "p1", "listType": "label" },
+        ],
+        "tasks": tasks, "now": NOW,
+    })
+}
+
+/// The Inbox and Done cards of a default board; the columns between are empty.
+fn inbox_and_done(inbox: Value, done: Value) -> Value {
+    ok(json!([
+        cell("waiting", json!([])),
+        cell("__virtual_inbox__", inbox),
+        cell("ready", json!([])),
+        cell("doing", json!([])),
+        cell("__virtual_done__", done),
+    ]))
+}
+
+/// The board follows the list it was opened from (ADEV-695): the cards the list view would show,
+/// in the order it would show them, with Done and the float of cards that need a person kept by
+/// the board. Core-first; web replays this file against the rule through the WebAssembly build.
+fn board_view_cases() -> Vec<Case> {
+    let rule = "boardView";
+    let plain = || {
+        json!([
+            { "id": "p1", "priority": 1, "assigneeId": "me" },
+            { "id": "p3", "priority": 3, "assigneeId": "me" },
+            { "id": "p3-you", "priority": 3, "assigneeId": "you" },
+            { "id": "p3-ios", "priority": 3, "assigneeId": "me", "listIds": ["web", "ios"] },
+            { "id": "p2-bug", "priority": 2, "assigneeId": "me", "listIds": ["web", "bug"] },
+        ])
+    };
+    vec![
+        case(
+            "view/no-filters-shows-every-open-card",
+            rule,
+            view_board(json!({}), plain()),
+            inbox_and_done(json!(["p1", "p2-bug", "p3", "p3-ios", "p3-you"]), json!([])),
+        ),
+        case(
+            "view/a-priority-filter-keeps-that-priority",
+            rule,
+            view_board(json!({ "filterPriority": "3" }), plain()),
+            inbox_and_done(json!(["p3", "p3-ios", "p3-you"]), json!([])),
+        ),
+        case(
+            "view/an-assignee-filter-is-relative-to-the-viewer",
+            rule,
+            view_board(
+                json!({ "filterPriority": "3", "filterAssignee": "current_user" }),
+                plain(),
+            ),
+            inbox_and_done(json!(["p3", "p3-ios"]), json!([])),
+        ),
+        case(
+            "view/in-lists-against-a-second-regular-list",
+            rule,
+            view_board(json!({ "filterInLists": "list:ios" }), plain()),
+            inbox_and_done(json!(["p3-ios"]), json!([])),
+        ),
+        case(
+            "view/in-lists-against-a-label-list",
+            rule,
+            view_board(json!({ "filterInLists": "list:bug" }), plain()),
+            inbox_and_done(json!(["p2-bug"]), json!([])),
+        ),
+        case(
+            "view/an-unknown-filter-value-keeps-the-card",
+            rule,
+            view_board(
+                json!({ "filterInLists": "a_value_from_a_newer_build" }),
+                plain(),
+            ),
+            inbox_and_done(json!(["p1", "p2-bug", "p3", "p3-ios", "p3-you"]), json!([])),
+        ),
+        case(
+            "view/a-sort-orders-the-column",
+            rule,
+            view_board(json!({ "sortBy": "priority" }), plain()),
+            inbox_and_done(json!(["p3", "p3-ios", "p3-you", "p2-bug", "p1"]), json!([])),
+        ),
+        case(
+            "view/a-manual-sort-keeps-the-manual-order",
+            rule,
+            view_board(
+                json!({ "sortBy": "manual", "manualSortOrder": ["p2-bug", "p1", "p3"] }),
+                plain(),
+            ),
+            inbox_and_done(json!(["p2-bug", "p1", "p3", "p3-ios", "p3-you"]), json!([])),
+        ),
+        case(
+            "view/cards-that-need-a-person-float-above-the-sort",
+            rule,
+            view_board(
+                json!({ "sortBy": "priority" }),
+                json!([
+                    { "id": "high", "priority": 3 },
+                    { "id": "asked", "priority": 0, "attentionReason": "agent_question",
+                      "attentionAt": "2026-11-12T09:00:00.000Z" },
+                    { "id": "low", "priority": 1 },
+                ]),
+            ),
+            inbox_and_done(json!(["asked", "high", "low"]), json!([])),
+        ),
+        case(
+            "view/completion-is-the-boards-through-done-and-its-window",
+            rule,
+            view_board(
+                json!({ "filterCompletion": "default" }),
+                json!([
+                    { "id": "open" },
+                    { "id": "finished", "completed": true, "completedAt": "2026-11-12T10:00:00.000Z",
+                      "updatedAt": "2026-11-12T10:00:00.000Z" },
+                    { "id": "long-ago", "completed": true, "completedAt": "2026-10-01T10:00:00.000Z",
+                      "updatedAt": "2026-10-01T10:00:00.000Z" },
+                ]),
+            ),
+            inbox_and_done(json!(["open"]), json!(["finished"])),
+        ),
+        case(
+            "view/the-other-filters-still-apply-to-a-finished-card",
+            rule,
+            view_board(
+                json!({ "filterPriority": "3" }),
+                json!([
+                    { "id": "finished-high", "priority": 3, "completed": true,
+                      "completedAt": "2026-11-12T10:00:00.000Z", "updatedAt": "2026-11-12T10:00:00.000Z" },
+                    { "id": "finished-low", "priority": 1, "completed": true,
+                      "completedAt": "2026-11-12T10:00:00.000Z", "updatedAt": "2026-11-12T10:00:00.000Z" },
+                ]),
+            ),
+            inbox_and_done(json!([]), json!(["finished-high"])),
+        ),
+    ]
+}
+
+/// The text of `board-view.json` (ADEV-695).
+pub fn board_view_fixture() -> Result<String, String> {
+    render(
+        board_view_cases(),
+        "crates/astrid-rules/src/board_cards.rs (BoardView, column_cards) and filters::keeps_except_completion",
+        json!({
+            "canonicalSource": "astrid-core board_cards::column_cards, core-first (ADEV-695): the board shows the cards the list view would show, in its order, keeping Done's window and the float of cards that need a person. Web replaces lib/board-live-filters.ts and the row sort with this. `filterInLists` takes `list:<id>` besides in_list, not_in_list and public_lists.",
+        }),
+    )
+}
+
 /// The text of `board-rows.json` (AWTD-1676).
 pub fn board_rows_fixture() -> Result<String, String> {
     render(
@@ -4054,6 +4227,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
         ("task-attention.json", task_attention_fixture()?),
+        ("board-view.json", board_view_fixture()?),
         ("task-working.json", task_working_fixture()?),
         ("list-project-moves.json", list_project_moves_fixture()?),
         ("sidebar-projects.json", sidebar_projects_fixture()?),

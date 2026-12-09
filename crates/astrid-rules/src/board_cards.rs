@@ -118,6 +118,19 @@ pub struct BoardList<'a> {
     /// The period the board's Done header names, when it names one (ADEV-140). It decides Done
     /// in place of `filter` and `window`.
     pub done_since: Option<DoneSince>,
+    /// The opened list's own view: its filters and sort (ADEV-695). `None` draws the board as
+    /// before, from the manual order alone.
+    pub view: Option<BoardView<'a>>,
+}
+
+/// The opened list's view as the board reads it (ADEV-695): the list whose priority, assignee, due
+/// date, repeating, assigned-by and in-lists filters keep a card, and whose sort orders a column,
+/// plus who is looking (the assignee filters are relative to them). Completion is not read from
+/// it: Done and its window decide which finished cards show.
+#[derive(Debug, Clone, Copy)]
+pub struct BoardView<'a> {
+    pub list: &'a TaskList,
+    pub current_user_id: Option<&'a str>,
 }
 
 /// How far back Done reaches when the board's header names a period — "15 ✓ This week" (ADEV-131,
@@ -161,6 +174,19 @@ impl<'a> BoardList<'a> {
             filter: list.and_then(|list| list.filter_completion.as_deref()),
             window: list.and_then(|list| list.recently_completed_window.as_ref()),
             done_since: None,
+            view: None,
+        }
+    }
+
+    /// The same arrangement following `list`'s view as `current_user_id` sees it (ADEV-695): a
+    /// card shows only if the list view would keep it (completion aside), in the list's sort.
+    pub fn with_view(self, list: Option<&'a TaskList>, current_user_id: Option<&'a str>) -> Self {
+        BoardList {
+            view: list.map(|list| BoardView {
+                list,
+                current_user_id,
+            }),
+            ..self
         }
     }
 
@@ -207,6 +233,16 @@ pub fn column_cards<'a>(
         .iter()
         .copied()
         .filter(|card| board::column_for(card, columns) == column.id)
+        .filter(|card| match list.view {
+            Some(view) => crate::filters::keeps_except_completion(
+                card,
+                view.list,
+                view.current_user_id,
+                now,
+                offset,
+            ),
+            None => true,
+        })
         .filter(|card| {
             column.kind != ColumnKind::Done
                 || match list.done_since {
@@ -221,7 +257,14 @@ pub fn column_cards<'a>(
         held.sort_by_key(|card| std::cmp::Reverse(card.completed_at.or(card.updated_at)));
         return held;
     }
-    if let Some(order) = list.manual_order.filter(|order| !order.is_empty()) {
+    let sorted_by = list
+        .view
+        .and_then(|view| view.list.sort_by.as_deref())
+        .filter(|sort| *sort != "manual");
+    if let Some(sort) = sorted_by {
+        // The list's own sort, not the manual order (ADEV-695). Stable over the store order.
+        crate::filters::sort_by_setting(&mut held, Some(sort), None);
+    } else if let Some(order) = list.manual_order.filter(|order| !order.is_empty()) {
         // The first mention wins, as a dictionary built in order would keep it.
         let mut place: std::collections::HashMap<&str, usize> =
             std::collections::HashMap::with_capacity(order.len());
@@ -381,6 +424,7 @@ mod tests {
                     filter,
                     window: Some(&window),
                     done_since: None,
+                    view: None,
                 },
                 now(),
                 utc(),
@@ -420,6 +464,7 @@ mod tests {
                     filter: None,
                     window: None,
                     done_since: None,
+                    view: None,
                 },
                 now(),
                 utc(),
@@ -450,6 +495,7 @@ mod tests {
                 filter: None,
                 window: None,
                 done_since: None,
+                view: None,
             },
             now(),
             utc(),
@@ -494,6 +540,7 @@ mod tests {
                 filter: Some("show"),
                 window: None,
                 done_since: None,
+                view: None,
             },
             now(),
             utc(),
@@ -550,6 +597,7 @@ mod tests {
                     filter: None,
                     window: None,
                     done_since: None,
+                    view: None,
                 },
                 now(),
                 utc(),
@@ -635,6 +683,7 @@ mod tests {
             filter: None,
             window: None,
             done_since: None,
+            view: None,
         };
         let drop = |index: usize| {
             let dragged = tasks.iter().find(|task| task.id == "x").expect("a task");
@@ -715,6 +764,7 @@ mod tests {
             filter: None,
             window: None,
             done_since: None,
+            view: None,
         };
         let drop = |id: &str, index: usize| {
             let dragged = tasks.iter().find(|task| task.id == id).expect("a task");
@@ -740,5 +790,168 @@ mod tests {
         // To the end: just after the column's last card.
         assert_eq!(drop("x", 3).manual_order, ["a", "b", "c", "x"]);
         assert_eq!(drop("a", 9).manual_order, ["b", "c", "a", "x"]);
+    }
+
+    /// The Inbox's cards under `opened`'s view, as `me` sees them.
+    fn inbox_under(tasks: &[Task], lists: &[TaskList], opened: &TaskList, me: &str) -> Vec<String> {
+        let columns = columns_with_rows(None, lists);
+        let arrangement = BoardList::of(Some(opened)).with_view(Some(opened), Some(me));
+        ids(&column_cards(
+            &cards(tasks, lists, "p1"),
+            &column(&columns, board::VIRTUAL_INBOX_COLUMN_ID),
+            &columns,
+            arrangement,
+            now(),
+            utc(),
+        ))
+    }
+
+    /// ADEV-695: priority, assignee and in-lists filters on the opened list keep the board's cards
+    /// to the ones the list view keeps.
+    #[test]
+    fn adev695_the_board_keeps_the_cards_the_list_view_keeps() {
+        let tasks = vec![
+            task(json!({ "id": "p1", "priority": 1, "assigneeId": "me" })),
+            task(json!({ "id": "p3", "priority": 3, "assigneeId": "me" })),
+            task(json!({ "id": "p3-other", "priority": 3, "assigneeId": "you" })),
+            task(json!({ "id": "p3-label", "priority": 3, "assigneeId": "me",
+                          "listIds": ["p1-list", "bug"] })),
+        ];
+        let bug = list(json!({ "id": "bug", "name": "Bug", "listType": "label" }));
+        let lists = vec![domain(), bug];
+        let with = |filters: serde_json::Value| {
+            let mut opened = json!({ "id": "p1-list", "name": "List", "projectId": "p1" });
+            for (key, value) in filters.as_object().expect("an object") {
+                opened[key] = value.clone();
+            }
+            let opened = list(opened);
+            inbox_under(&tasks, &lists, &opened, "me")
+        };
+        let mut everything = with(json!({}));
+        everything.sort();
+        assert_eq!(everything, ["p1", "p3", "p3-label", "p3-other"]);
+        let mut high = with(json!({ "filterPriority": "3" }));
+        high.sort();
+        assert_eq!(high, ["p3", "p3-label", "p3-other"]);
+        let mut mine = with(json!({ "filterPriority": "3", "filterAssignee": "current_user" }));
+        mine.sort();
+        assert_eq!(mine, ["p3", "p3-label"]);
+        assert_eq!(
+            with(json!({ "filterInLists": "list:bug" })),
+            ["p3-label"],
+            "also in a label list"
+        );
+        assert_eq!(
+            with(json!({ "filterInLists": "list:gone" })),
+            Vec::<String>::new()
+        );
+    }
+
+    /// ADEV-695: completion is the board's. A list set to hide completed tasks still has its Done
+    /// column, and the window decides which finished cards show.
+    #[test]
+    fn adev695_completion_is_the_boards_not_the_lists() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "open" })),
+            task(json!({ "id": "done", "completed": true,
+                          "updatedAt": "2023-11-14T21:13:20Z" })),
+        ];
+        let opened = list(json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                   "filterCompletion": "default" }));
+        let columns = columns_with_rows(None, &lists);
+        let arrangement = BoardList::of(Some(&opened)).with_view(Some(&opened), None);
+        let done = column(&columns, board::VIRTUAL_DONE_COLUMN_ID);
+        assert_eq!(
+            ids(&column_cards(
+                &cards(&tasks, &lists, "p1"),
+                &done,
+                &columns,
+                arrangement,
+                now(),
+                utc()
+            )),
+            ["done"]
+        );
+        // The other filters still apply to a finished card.
+        let high = list(json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                 "filterPriority": "3" }));
+        let arrangement = BoardList::of(Some(&high)).with_view(Some(&high), None);
+        assert!(column_cards(
+            &cards(&tasks, &lists, "p1"),
+            &done,
+            &columns,
+            arrangement,
+            now(),
+            utc()
+        )
+        .is_empty());
+    }
+
+    /// ADEV-695: a non-manual sort orders a column, attention cards still float above it, and a
+    /// manual sort keeps the manual order.
+    #[test]
+    fn adev695_the_list_sort_orders_a_column_and_attention_still_floats() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "low", "priority": 1 })),
+            task(json!({ "id": "high", "priority": 3 })),
+            task(
+                json!({ "id": "asked", "priority": 0, "attentionReason": "agent_question",
+                          "attentionAt": "2026-11-30T12:00:00Z" }),
+            ),
+        ];
+        let order: Vec<String> = ["low", "high", "asked"].map(String::from).to_vec();
+        let columns = columns_with_rows(None, &lists);
+        let inbox = column(&columns, board::VIRTUAL_INBOX_COLUMN_ID);
+        let shown = |sort: &str| {
+            let opened = list(json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                       "sortBy": sort }));
+            let mut arrangement = BoardList::of(Some(&opened)).with_view(Some(&opened), None);
+            arrangement.manual_order = Some(&order);
+            ids(&column_cards(
+                &cards(&tasks, &lists, "p1"),
+                &inbox,
+                &columns,
+                arrangement,
+                now(),
+                utc(),
+            ))
+        };
+        assert_eq!(shown("priority"), ["asked", "high", "low"]);
+        assert_eq!(shown("manual"), ["asked", "low", "high"]);
+    }
+
+    /// ADEV-695: a drop is placed among the cards shown; a card the filter hides keeps its place.
+    #[test]
+    fn adev695_a_drop_leaves_hidden_cards_where_they_were() {
+        let lists = vec![domain()];
+        let tasks = vec![
+            task(json!({ "id": "a", "priority": 3 })),
+            task(json!({ "id": "hidden", "priority": 1 })),
+            task(json!({ "id": "b", "priority": 3 })),
+            task(json!({ "id": "x", "priority": 3, "statusRole": "doing" })),
+        ];
+        let opened = list(json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                   "filterPriority": "3" }));
+        let columns = columns_with_rows(None, &lists);
+        let inbox = column(&columns, board::VIRTUAL_INBOX_COLUMN_ID);
+        let order: Vec<String> = ["a", "hidden", "b", "x"].map(String::from).to_vec();
+        let mut arrangement = BoardList::of(Some(&opened)).with_view(Some(&opened), None);
+        arrangement.manual_order = Some(&order);
+        let all = cards(&tasks, &lists, "p1");
+        let dragged = tasks.iter().find(|task| task.id == "x").expect("a task");
+        let placed = reorder(
+            dragged,
+            &inbox,
+            1,
+            &columns,
+            &all,
+            &lists,
+            arrangement,
+            now(),
+            utc(),
+        );
+        assert_eq!(placed.manual_order, ["a", "hidden", "x", "b"]);
     }
 }

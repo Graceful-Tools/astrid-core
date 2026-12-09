@@ -3102,7 +3102,7 @@
               "type": "null"
             }
           ],
-          "description": "Who is working this task and where, while it is Doing (astrid-web ADEV-676 serves it;\nADEV-677 draws it). `None` from a server older than the field, and for every task nobody\nhas claimed. A client draws it through the row's `working`, never from this."
+          "description": "Who is working this task and where, while it is Doing (astrid-web ADEV-676 serves it;\nADEV-677 draws it). `None` from a server older than the field, and for every task nobody\nhas claimed. A client draws it through the row's `working`, never from this.\n\n**Decoded leniently** (ADEV-723): a `working` this build cannot read is `None`, never a\nfailed task. The served shape once differed from this struct and every agent-held Doing\ntask failed to decode."
         }
       },
       "required": [
@@ -3758,8 +3758,22 @@
       "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
       "properties": {
         "agent": {
-          "$ref": "#/$defs/User",
-          "description": "The agent that claimed it; its `name` is the one a client draws."
+          "anyOf": [
+            {
+              "$ref": "#/$defs/User"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The agent that claimed it, as an object. astrid-web serves `agentName` instead\n(ADEV-733, `lib/tasks/v1-task-working.ts`); this stays for the fixtures and older drafts."
+        },
+        "agentName": {
+          "description": "The agent's name as the server serves it (ADEV-723): `Claude Agent`.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "commentId": {
           "description": "The newest pickup comment, so a card can open it (ADEV-734). `None` on an older server.",
@@ -3811,9 +3825,6 @@
           ]
         }
       },
-      "required": [
-        "agent"
-      ],
       "type": "object"
     }
   },
@@ -4116,6 +4127,14 @@
       "properties": {
         "boardListId": {
           "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "currentUserId": {
+          "default": null,
+          "description": "Who is looking, for the opened list's assignee filters (ADEV-695). The board follows\nthat list's view: its filters and its sort, but not its completion filter.",
           "type": [
             "string",
             "null"

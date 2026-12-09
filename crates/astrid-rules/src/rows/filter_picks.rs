@@ -26,8 +26,13 @@ pub struct FilterPick {
     /// radio button that clears the wrong one.
     pub field: &'static str,
     /// The value to write back, exactly as [`crate::filters`] matches it.
-    pub value: &'static str,
+    pub value: String,
     pub title_key: &'static str,
+    /// The argument `title_key` interpolates, when it has one: a list's name, for the
+    /// "Also in {list}" picks (ADEV-736). The shell says `title_key` with `{list}` set to this.
+    /// Absent on every static pick, whose key is the whole title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
     pub is_selected: bool,
 }
 
@@ -106,6 +111,15 @@ const IN_LISTS: Choices = &[
     ("public_lists", "filter.lists.public"),
 ];
 
+/// The prefix of the value an "Also in <list>" pick writes: `list:<id>` (D76, ADEV-695).
+pub const ALSO_IN_PREFIX: &str = "list:";
+/// "Also in {list}", one per other list the viewer can see.
+pub const ALSO_IN_KEY: &str = "filter.lists.also_in";
+/// A saved `list:<id>` whose list is gone or unreadable. Kept as the selected pick, so the sheet
+/// shows why the list is narrowed, rather than falling back to "don't filter" while the rule
+/// still hides tasks (ADEV-736, D77).
+pub const ALSO_IN_UNAVAILABLE_KEY: &str = "filter.lists.also_in_unavailable";
+
 const SORT_BY: Choices = &[
     ("auto", "sort.auto"),
     ("priority", "sort.priority"),
@@ -133,16 +147,64 @@ fn group(
             .iter()
             .map(|(value, title_key)| FilterPick {
                 field,
-                value,
+                value: (*value).to_string(),
                 title_key,
+                title: None,
                 is_selected: *value == current,
             })
             .collect(),
     }
 }
 
-/// Every filter a list carries, with the current setting marked.
+/// The "in lists" group, with one "Also in <list>" pick per other list (ADEV-736).
+///
+/// `others` is every list the viewer can see; the list itself and any that is not somewhere a card
+/// can live (a virtual list, a milestone, an iteration) are left out. They are offered by name so
+/// the order is the same on every machine. A saved `list:<id>` that matches none of them stays on
+/// the sheet, selected, under [`ALSO_IN_UNAVAILABLE_KEY`] (D77).
+fn in_lists_group(list: &TaskList, others: &[TaskList]) -> FilterGroup {
+    let mut group = group(
+        "filterInLists",
+        "filter.lists",
+        IN_LISTS,
+        list.filter_in_lists.as_deref(),
+        "dont_filter",
+    );
+    let current = list.filter_in_lists.as_deref().unwrap_or("");
+    let mut offered: Vec<&TaskList> = others
+        .iter()
+        .filter(|other| other.id != list.id && super::list_picks::is_destination(other))
+        .collect();
+    offered.sort_by_key(|other| (other.name.to_lowercase(), other.id.clone()));
+    for other in offered {
+        let value = format!("{ALSO_IN_PREFIX}{}", other.id);
+        group.picks.push(FilterPick {
+            field: "filterInLists",
+            is_selected: value == current,
+            value,
+            title_key: ALSO_IN_KEY,
+            title: Some(other.name.clone()),
+        });
+    }
+    if current.starts_with(ALSO_IN_PREFIX) && !group.picks.iter().any(|pick| pick.is_selected) {
+        group.picks.push(FilterPick {
+            field: "filterInLists",
+            value: current.to_string(),
+            title_key: ALSO_IN_UNAVAILABLE_KEY,
+            title: None,
+            is_selected: true,
+        });
+    }
+    group
+}
+
+/// Every filter a list carries, with the current setting marked, and no "Also in" picks.
 pub fn groups(list: &TaskList) -> Vec<FilterGroup> {
+    groups_among(list, &[])
+}
+
+/// [`groups`], with the "in lists" group offering the other lists in `others`.
+pub fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
     vec![
         group(
             "filterCompletion",
@@ -186,13 +248,7 @@ pub fn groups(list: &TaskList) -> Vec<FilterGroup> {
             list.filter_assigned_by.as_deref(),
             "all",
         ),
-        group(
-            "filterInLists",
-            "filter.lists",
-            IN_LISTS,
-            list.filter_in_lists.as_deref(),
-            "dont_filter",
-        ),
+        in_lists_group(list, others),
         group("sortBy", "sort", SORT_BY, list.sort_by.as_deref(), "auto"),
     ]
 }
@@ -232,7 +288,7 @@ mod tests {
             .picks
             .iter()
             .filter(|pick| pick.is_selected)
-            .map(|pick| pick.value.to_string())
+            .map(|pick| pick.value.clone())
             .collect::<Vec<_>>()
             .join(",")
     }
@@ -319,7 +375,7 @@ mod tests {
                 .expect("a group")
                 .picks
                 .iter()
-                .map(|pick| pick.value)
+                .map(|pick| pick.value.as_str())
                 .collect::<Vec<_>>()
         };
         assert_eq!(
@@ -352,7 +408,11 @@ mod tests {
             .iter()
             .find(|group| group.field == "filterCompletion")
             .expect("a group");
-        let values: Vec<&str> = completion.picks.iter().map(|pick| pick.value).collect();
+        let values: Vec<&str> = completion
+            .picks
+            .iter()
+            .map(|pick| pick.value.as_str())
+            .collect();
         assert_eq!(values, vec!["default", "all", "completed", "incomplete"]);
     }
 
@@ -368,7 +428,7 @@ mod tests {
         let picks: Vec<(&str, &str)> = priority
             .picks
             .iter()
-            .map(|pick| (pick.value, pick.title_key))
+            .map(|pick| (pick.value.as_str(), pick.title_key))
             .collect();
         assert_eq!(
             picks,
@@ -401,5 +461,76 @@ mod tests {
         let mut sorted = list();
         sorted.sort_by = Some("priority".into());
         assert!(!is_filtered(&sorted));
+    }
+
+    fn lists() -> Vec<TaskList> {
+        vec![
+            TaskList::new("l1", "Work"),
+            TaskList::new("l2", "home"),
+            TaskList::new("l3", "Alpha"),
+        ]
+    }
+
+    fn in_lists(groups: Vec<FilterGroup>) -> FilterGroup {
+        groups
+            .into_iter()
+            .find(|group| group.field == "filterInLists")
+            .expect("a group")
+    }
+
+    /// ADEV-736: the "in lists" filter offers `list:<id>` for every other list, by name, with the
+    /// list's name as the title's argument.
+    #[test]
+    fn adev_736_in_lists_offers_also_in_each_other_list() {
+        let groups = groups_among(&list(), &lists());
+        let group = in_lists(groups.clone());
+        let offered: Vec<(&str, Option<&str>)> = group
+            .picks
+            .iter()
+            .skip(4)
+            .map(|pick| (pick.value.as_str(), pick.title.as_deref()))
+            .collect();
+        // Not itself; ordered by name, ignoring case.
+        assert_eq!(
+            offered,
+            vec![("list:l3", Some("Alpha")), ("list:l2", Some("home"))]
+        );
+        assert!(group
+            .picks
+            .iter()
+            .skip(4)
+            .all(|pick| pick.title_key == ALSO_IN_KEY));
+        assert_eq!(picked(&groups, "filterInLists"), "dont_filter");
+    }
+
+    #[test]
+    fn adev_736_the_saved_also_in_pick_is_the_selected_one() {
+        let mut list = list();
+        list.filter_in_lists = Some("list:l2".into());
+        let groups = groups_among(&list, &lists());
+        assert_eq!(picked(&groups, "filterInLists"), "list:l2");
+    }
+
+    /// ADEV-736, D77: a saved `list:<id>` that is gone stays selected under a fallback title, since
+    /// the rule still narrows by it.
+    #[test]
+    fn adev_736_a_vanished_list_stays_selected_under_a_fallback_title() {
+        let mut list = list();
+        list.filter_in_lists = Some("list:gone".into());
+        let group = in_lists(groups_among(&list, &lists()));
+        let selected: Vec<_> = group.picks.iter().filter(|pick| pick.is_selected).collect();
+        assert_eq!(selected.len(), 1);
+        assert_eq!(selected[0].value, "list:gone");
+        assert_eq!(selected[0].title_key, ALSO_IN_UNAVAILABLE_KEY);
+        assert_eq!(selected[0].title, None);
+    }
+
+    /// Virtual lists are not somewhere a card lives, so they are not offered.
+    #[test]
+    fn adev_736_virtual_lists_are_not_offered() {
+        let mut today = TaskList::new("v1", "Today");
+        today.is_virtual = Some(true);
+        let group = in_lists(groups_among(&list(), &[today]));
+        assert_eq!(group.picks.len(), 4);
     }
 }
