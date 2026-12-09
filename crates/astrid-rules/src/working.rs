@@ -53,17 +53,17 @@ pub fn task_working(task: &Task, now: Timestamp) -> Option<WorkingLabel> {
         return None;
     }
     let working = task.working.as_ref()?;
+    // The served `agentName` (ADEV-723) first, then the `agent` object's name, then its email.
+    let agent = working.agent.as_ref();
     let agent_name = working
-        .agent
-        .name
+        .agent_name
         .as_deref()
+        .or_else(|| agent.and_then(|agent| agent.name.as_deref()))
         .map(short_name)
         .filter(|name| !name.is_empty())
         .or_else(|| {
-            working
-                .agent
-                .email
-                .as_deref()
+            agent
+                .and_then(|agent| agent.email.as_deref())
                 .map(str::trim)
                 .filter(|email| !email.is_empty())
                 .map(str::to_string)
@@ -95,6 +95,30 @@ mod tests {
 
     fn now() -> Timestamp {
         "2026-12-08T13:00:00Z".parse().expect("a time")
+    }
+
+    /// The shape astrid-web serves since ADEV-733 (`lib/tasks/v1-task-working.ts`): a flat
+    /// `agentName`, no `agent` object. Before ADEV-723 the whole task failed to decode.
+    #[test]
+    fn adev_723_the_served_shape_decodes_and_names_the_agent() {
+        let task = doing(json!({
+            "agentName": "Claude Agent", "device": "Mac", "session": "pid 19944",
+            "sessionUrl": null, "since": "2026-12-08T12:46:00Z", "live": true,
+            "heartbeatAt": "2026-12-08T12:59:00Z", "commentId": "cmxfr1m9i"
+        }));
+        let label = task_working(&task, now()).expect("working");
+        assert_eq!(label.agent_name, "Claude");
+        assert_eq!(label.age.as_deref(), Some("14m"));
+        assert_eq!(label.comment_id.as_deref(), Some("cmxfr1m9i"));
+        assert!(label.live);
+    }
+
+    /// A `working` this build cannot read is dropped, never the task carrying it.
+    #[test]
+    fn adev_723_an_unreadable_working_never_fails_the_task() {
+        let task = doing(json!({ "live": "yes", "since": 42 }));
+        assert_eq!(task.title, "t");
+        assert_eq!(task_working(&task, now()), None);
     }
 
     #[test]

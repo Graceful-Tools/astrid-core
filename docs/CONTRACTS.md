@@ -2024,7 +2024,24 @@ rule takes `currentUserId` for the assignee filters). The fixture is
   the stored order.
 - **In lists names a list.** `filterInLists` takes `list:<id>` (a regular list or a label) besides
   `in_list`, `not_in_list` and `public_lists`: the card must also be in that list. A build that
-  predates it reads the value as unknown and keeps every card. Nothing offers the value yet; the
-  render tasks add it to the existing "in lists" filter, with no new control.
+  predates it reads the value as unknown and keeps every card. `filterOptions` offers it since
+  ADEV-736 (D77, below).
 - **Left to the shell.** Hidden columns are the viewer's own setting on web (ADEV-397), not a list
   field, so they stay a render concern. Swimlane rows (`board_rows`) are unchanged.
+
+### D77 — the "in lists" filter offers "Also in <list>" (ADEV-736)
+
+`filterOptions` for a list appends to the `filterInLists` group one pick per **other** list the
+viewer can see, regular and label lists (not virtual ones, milestones or iterations; the same
+`list_picks::is_destination` rule as the list picker), ordered by name ignoring case:
+
+- `value` is `list:<id>` and `titleKey` is `filter.lists.also_in` ("Also in {list}"). The new
+  `title` field on `FilterPick` carries the list's **name**, the argument the shell puts in
+  `{list}`. It is absent on every other pick, whose key is the whole title. `FilterPick.value` is
+  now a `String` (it was `&'static str`).
+- **A saved `list:<id>` whose list is gone or unreadable** stays on the sheet as the selected pick
+  under `filter.lists.also_in_unavailable` ("Also in a list you can't see"), with no `title`. It is
+  not folded into "don't filter", because the rule still narrows by it and a sheet that said
+  otherwise would hide why the list is short.
+- My Tasks offers none (it has no "in lists" filter). Choosing a pick is an ordinary `setFilter`;
+  the D76 rule does the narrowing in the list and on the board.

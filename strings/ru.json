@@ -28,6 +28,8 @@
   "filter.due.this_week": "Эта неделя",
   "filter.due.today": "Сегодня",
   "filter.lists": "Списки",
+  "filter.lists.also_in": "Также в {list}",
+  "filter.lists.also_in_unavailable": "Также в списке, который вам недоступен",
   "filter.lists.in_a_list": "В списке",
   "filter.lists.not_in_a_list": "Не в списке",
   "filter.lists.public": "В общедоступном списке",

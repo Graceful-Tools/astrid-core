@@ -1300,6 +1300,12 @@
   <data name="filter_lists" xml:space="preserve">
     <value>Listen</value>
   </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>Auch in {0}</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>Auch in einer Liste, die du nicht sehen kannst</value>
+  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>In einer Liste</value>
   </data>
