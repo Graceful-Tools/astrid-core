@@ -359,8 +359,13 @@ impl TaskDraft {
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Working {
-    /// The agent that claimed it; its `name` is the one a client draws.
-    pub agent: User,
+    /// The agent that claimed it, as an object. astrid-web serves `agentName` instead
+    /// (ADEV-733, `lib/tasks/v1-task-working.ts`); this stays for the fixtures and older drafts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent: Option<User>,
+    /// The agent's name as the server serves it (ADEV-723): `Claude Agent`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent_name: Option<String>,
     /// Where it runs: `cloud`, or a host name. `None` when the claim named none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub device: Option<String>,
@@ -461,7 +466,15 @@ pub struct Task {
     /// Who is working this task and where, while it is Doing (astrid-web ADEV-676 serves it;
     /// ADEV-677 draws it). `None` from a server older than the field, and for every task nobody
     /// has claimed. A client draws it through the row's `working`, never from this.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    ///
+    /// **Decoded leniently** (ADEV-723): a `working` this build cannot read is `None`, never a
+    /// failed task. The served shape once differed from this struct and every agent-held Doing
+    /// task failed to decode.
+    #[serde(
+        default,
+        deserialize_with = "lenient_working",
+        skip_serializing_if = "Option::is_none"
+    )]
     pub working: Option<Working>,
     /// The single source of truth for when the task is due. See [`super::date`] for what this
     /// means when [`Task::is_all_day`] is set.
@@ -663,6 +676,17 @@ pub const CLOSED_REASONS: [&str; 3] = ["canceled", "duplicate", "not_planned"];
 /// Whether `value` is a reason the server will accept.
 pub fn is_closed_reason(value: &str) -> bool {
     CLOSED_REASONS.contains(&value)
+}
+
+/// `working`, or `None` when it is absent, null or a shape this build cannot read (ADEV-723).
+fn lenient_working<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<Option<Working>, D::Error> {
+    let raw = Option::<serde_json::Value>::deserialize(deserializer)?;
+    Ok(match raw {
+        None | Some(serde_json::Value::Null) => None,
+        Some(value) => serde_json::from_value::<Working>(value).ok(),
+    })
 }
 
 /// A key that is present, even as `null`, decodes as `Some`; serde's own `Option<Option<T>>`
