@@ -1,0 +1,53 @@
+# Re-run a CI job that GitHub never gave a runner (ADEV-727).
+# macOS arm64 capacity is shared with astrid-ios. GitHub gives up on a queued macOS job after ~15 min
+# ("The job was not acquired by Runner of type hosted even after multiple attempts") and the job ends
+# `cancelled` with 0 steps. A required check in that state blocks the PR, so press "Re-run failed jobs".
+#
+# It checks out nothing and only reads job metadata, so untrusted PR code never runs here. A real
+# failure, or a run cancelled by the concurrency group, has steps or no "not acquired" annotation and
+# is left alone. Retries stop at the fourth attempt.
+name: Re-run unacquired CI jobs
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  actions: write
+  checks: read
+
+jobs:
+  rerun:
+    if: ${{ github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'cancelled' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+    steps:
+      - name: Re-run failed jobs when one was never acquired
+        run: |
+          set -euo pipefail
+          if [ "$ATTEMPT" -ge 4 ]; then
+            echo "attempt $ATTEMPT: giving up, a person looks at it"
+            exit 0
+          fi
+          # Jobs of this attempt that never ran a step.
+          ids=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" --paginate \
+            --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .id')
+          unacquired=0
+          for id in $ids; do
+            if gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message' \
+              | grep -q "was not acquired by Runner"; then
+              echo "job $id was never acquired by a runner"
+              unacquired=1
+            fi
+          done
+          if [ "$unacquired" = 1 ]; then
+            gh run rerun "$RUN_ID" --repo "$REPO" --failed
+          else
+            echo "no unacquired job: a real failure or a superseded run, leaving it"
+          fi
