@@ -260,7 +260,8 @@ pub fn column_cards<'a>(
     let sorted_by = list
         .view
         .and_then(|view| view.list.sort_by.as_deref())
-        .filter(|sort| *sort != "manual");
+        // `list` groups the project view by list; inside a group the list's manual order applies.
+        .filter(|sort| !matches!(*sort, "manual" | "list"));
     if let Some(sort) = sorted_by {
         // The list's own sort, not the manual order (ADEV-695). Stable over the store order.
         crate::filters::sort_by_setting(&mut held, Some(sort), None);

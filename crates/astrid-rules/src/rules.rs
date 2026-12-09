@@ -222,6 +222,73 @@ pub enum Rule {
         #[serde(default)]
         utc_offset_minutes: i32,
     },
+    /// The project view — a project opened like a list of its lists' tasks — see
+    /// [`crate::project_view`] (ADEV-709). `view` is the person's saved sort and filters for the
+    /// project, under a list's field names; `view_mode` is `"list"` or `"board"`; `wide` says
+    /// which screen's defaults apply. `saved_list_ids` is as for [`Rule::BoardRows`].
+    ProjectView {
+        project_id: String,
+        #[serde(default)]
+        saved_list_ids: Option<Vec<String>>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        tasks: Vec<Task>,
+        #[serde(default)]
+        view: Option<Box<crate::model::TaskList>>,
+        #[serde(default)]
+        view_mode: Option<String>,
+        #[serde(default)]
+        default_list_id: Option<String>,
+        /// The PROJECT's columns.
+        #[serde(default)]
+        custom_states: Option<serde_json::Value>,
+        #[serde(default)]
+        current_user_id: Option<String>,
+        #[serde(default)]
+        wide: bool,
+        #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
+        #[serde(with = "date::required")]
+        now: Timestamp,
+        #[serde(default)]
+        utc_offset_minutes: i32,
+    },
+    /// Where a new task goes in the project view (spec rule 7): the group it was added in, else the
+    /// one list the view is filtered to, else the person's default list. Answers `{ "listId" }`.
+    ProjectViewNewTask {
+        project_id: String,
+        #[serde(default)]
+        saved_list_ids: Option<Vec<String>>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        group_list_id: Option<String>,
+        #[serde(default)]
+        filter_in_lists: Option<String>,
+        #[serde(default)]
+        default_list_id: Option<String>,
+    },
+    /// What a drop writes in the project view (spec rule 6). With `group_list_id` it is that list's
+    /// reorder; without, a flat board: a status change, or nothing within a column.
+    ProjectViewDrop {
+        task: Box<Task>,
+        column: String,
+        #[serde(default)]
+        index: usize,
+        #[serde(default)]
+        group_list_id: Option<String>,
+        #[serde(default)]
+        custom_states: Option<serde_json::Value>,
+        #[serde(default)]
+        tasks: Vec<Task>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
+        #[serde(with = "date::required")]
+        now: Timestamp,
+        #[serde(default)]
+        utc_offset_minutes: i32,
+    },
     /// What dropping `task` on the column `column` (an id from [`Rule::Board`]) writes — see
     /// [`crate::board::resolve_move`]. A drop on Done answers `completed: true`; a shell completes
     /// through [`Rule::Completion`] so a repeating task rolls forward.
@@ -1248,6 +1315,96 @@ pub fn run(rule: Rule) -> Response {
                     })
                     .collect::<Vec<_>>(),
             )
+        }
+        Rule::ProjectView {
+            project_id,
+            saved_list_ids,
+            lists,
+            tasks,
+            view,
+            view_mode,
+            default_list_id,
+            custom_states,
+            current_user_id,
+            wide,
+            now,
+            utc_offset_minutes,
+        } => {
+            let offset = match utc_offset(utc_offset_minutes) {
+                Ok(offset) => offset,
+                Err(failure) => return Response::failed(failure),
+            };
+            let columns = crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists);
+            let view = view.map(|view| *view).unwrap_or_else(|| {
+                serde_json::from_value(serde_json::json!({ "id": "project-view", "name": "" }))
+                    .expect("an empty view")
+            });
+            Response::ok(crate::project_view::build(&crate::project_view::Request {
+                project_id: &project_id,
+                saved_list_ids: saved_list_ids.as_deref(),
+                lists: &lists,
+                tasks: &tasks,
+                view: &view,
+                view_mode: view_mode.as_deref(),
+                default_list_id: default_list_id.as_deref(),
+                columns: &columns,
+                current_user_id: current_user_id.as_deref(),
+                wide,
+                now,
+                offset,
+            }))
+        }
+        Rule::ProjectViewNewTask {
+            project_id,
+            saved_list_ids,
+            lists,
+            group_list_id,
+            filter_in_lists,
+            default_list_id,
+        } => {
+            let rows = crate::board_rows::resolve(saved_list_ids.as_deref(), &project_id, &lists);
+            let list_id = crate::project_view::new_task_list_id(
+                group_list_id.as_deref(),
+                filter_in_lists.as_deref(),
+                &rows,
+                default_list_id.as_deref(),
+            );
+            Response::ok(serde_json::json!({ "listId": list_id }))
+        }
+        Rule::ProjectViewDrop {
+            task,
+            column,
+            index,
+            group_list_id,
+            custom_states,
+            tasks,
+            lists,
+            now,
+            utc_offset_minutes,
+        } => {
+            let offset = match utc_offset(utc_offset_minutes) {
+                Ok(offset) => offset,
+                Err(failure) => return Response::failed(failure),
+            };
+            let columns = crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists);
+            let Some(target) = columns.iter().find(|candidate| candidate.id == column) else {
+                return Response::failed(Failure::bad_request(format!(
+                    "{column} is not a column of this board"
+                )));
+            };
+            match group_list_id {
+                Some(id) => match lists.iter().find(|list| list.id == id) {
+                    Some(group) => Response::ok(crate::project_view::reorder(
+                        &task, target, index, &columns, group, &tasks, &lists, now, offset,
+                    )),
+                    None => Response::failed(Failure::bad_request(format!(
+                        "{id} is not a list of this project"
+                    ))),
+                },
+                None => Response::ok(crate::project_view::drop_on_column(
+                    &task, target, &columns, &lists,
+                )),
+            }
         }
         Rule::BoardMove {
             task,

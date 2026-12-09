@@ -72,7 +72,8 @@ const browserKinds = [
   'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
   'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
-  'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'reminderSnooze',
+  'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
+  'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',
   'replyHandBack', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']

@@ -2046,6 +2046,31 @@ viewer can see, regular and label lists (not virtual ones, milestones or iterati
 - My Tasks offers none (it has no "in lists" filter). Choosing a pick is an ordinary `setFilter`;
   the D76 rule does the narrowing in the list and on the board.
 
+### D78 — the project view (ADEV-709)
+
+A project opens like a list whose tasks are the tasks of its lists (`project_view`; spec
+`astrid-web docs/specs/PROJECT_VIEW.md`, decided by Jon 2026-12-08). The fixture is
+`contracts/fixtures/project-view.json`, generated here (core-owned). Rules: `projectView`,
+`projectViewNewTask`, `projectViewDrop`.
+
+- **Contents.** The top-level tasks of `board_rows::resolve`'s lists, each once.
+- **Sorted by `list`** the answer has one group per list, in that order; a task in two lists is in
+  both groups, as a card on two row lists is in both lanes. Each group's board is what `board_rows`
+  draws for that list (`column_cards` with that list's manual order); the view's filters apply.
+  Otherwise there is one group with no `listId`. `column_cards` reads `list` as "not a column sort".
+- **Chips.** Every list the task is in that the viewer can see (`lists` is what they can see), the
+  project's lists first in order, then the rest. A group drops its own list's chip; a project with
+  one list is never grouped and has no chip for that list.
+- **Defaults.** No saved mode or sort: a wide screen opens as a board sorted by `list`, a phone as a
+  list with the automatic sort. The answer says which (`viewMode`, `sortBy`).
+- **New task.** The group's list; else the one list `filterInLists: "list:<id>"` names, if it is one
+  of the project's; else the default list: the chosen one while it is among the project's lists,
+  else the first.
+- **Drops.** In a group, the reorder of that list (its manual order). In the flat board, another
+  column changes status and the same column writes nothing; no order is stored on the project.
+- **Not here.** The sort name `list` in `filters.json` is web's exporter's (that file is generated
+  from web); the server columns for the person's view are astrid-web's.
+
 ## Bulk edit extends the selection; there is no bulk mode (ADEV-696, 2026-12-08)
 
 Canonical: `astrid_rules::selection`, locked by `contracts/fixtures/selection.json` (hand-written
