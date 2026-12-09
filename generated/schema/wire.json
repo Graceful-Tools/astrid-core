@@ -5062,6 +5062,18 @@
       ],
       "type": "object"
     },
+    "ViewState": {
+      "description": "The part of a list window's and a board's answer that says whether the view narrows the list\n(ADEV-738): `isFiltered` beside `sortBy`, the same test as `filterOptions`' own. The answers are\nassembled by hand, so this type is what puts the name in the wire schema a shell's bindings gate\nreads.",
+      "properties": {
+        "isFiltered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isFiltered"
+      ],
+      "type": "object"
+    },
     "Working": {
       "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
       "properties": {
@@ -5253,6 +5265,9 @@
     },
     "user": {
       "$ref": "#/$defs/User"
+    },
+    "viewState": {
+      "$ref": "#/$defs/ViewState"
     }
   },
   "required": [
@@ -5276,6 +5291,7 @@
     "repeatPreset",
     "assigneeOption",
     "filterGroup",
+    "viewState",
     "listPicks",
     "listToggles",
     "listDefaultPicks",

@@ -110,3 +110,70 @@ async fn a_filter_can_be_read_and_then_set() {
         .collect();
     assert_eq!(selected, vec!["today"]);
 }
+
+/// Task 5f9deee8 (ADEV-738): the list window and the board say whether the view narrows the list,
+/// so a shell draws the Filters button as soon as the list opens rather than when the sheet does.
+/// Each case is held to `filterOptions`, the answer that said it before.
+#[tokio::test]
+async fn adev_738_rows_and_board_answer_is_filtered_as_the_filter_sheet_does() {
+    let app = app_with(StubTransport::new());
+    app.store
+        .upsert_projects(&[
+            serde_json::from_value(json!({ "id": "p1", "name": "Work" })).expect("a project"),
+        ])
+        .expect("stores");
+    let cases = [
+        (json!({ "id": "plain", "name": "Plain" }), false),
+        (
+            json!({ "id": "sorted", "name": "Sorted", "sortBy": "priority" }),
+            false,
+        ),
+        // A view of their own: a personal preference saved on the list.
+        (
+            json!({ "id": "mine", "name": "Mine", "filterDueDate": "today",
+                    "followsDefaultView": false }),
+            true,
+        ),
+        // The list's default view, which the caller follows.
+        (
+            json!({ "id": "default", "name": "Default", "filterPriority": "3",
+                    "followsDefaultView": true }),
+            true,
+        ),
+    ];
+    for (mut list, expected) in cases {
+        list["projectId"] = json!("p1");
+        let id = list["id"].as_str().expect("an id").to_string();
+        app.store
+            .upsert_list(&serde_json::from_value(list).expect("a list"))
+            .expect("stores");
+
+        let sheet = call(&app, json!({ "kind": "filterOptions", "listId": id })).await;
+        let window = call(&app, json!({ "kind": "rowsForList", "listId": id })).await;
+        let ids = call(
+            &app,
+            json!({ "kind": "rowsForList", "listId": id, "idsOnly": true }),
+        )
+        .await;
+        let board = call(&app, json!({ "kind": "board", "listId": id })).await;
+        let board_ids = call(
+            &app,
+            json!({ "kind": "board", "listId": id, "idsOnly": true }),
+        )
+        .await;
+
+        assert_eq!(sheet["value"]["isFiltered"], expected, "{id}: {sheet}");
+        for answer in [&window, &ids, &board, &board_ids] {
+            assert_eq!(answer["value"]["isFiltered"], expected, "{id}: {answer}");
+        }
+    }
+
+    let missing = call(&app, json!({ "kind": "rowsForList", "listId": "nope" })).await;
+    assert_eq!(missing["ok"], false, "{missing}");
+    let my_tasks = call(
+        &app,
+        json!({ "kind": "rowsForList", "listId": "virtual:my-tasks" }),
+    )
+    .await;
+    assert_eq!(my_tasks["value"]["isFiltered"], false, "{my_tasks}");
+}

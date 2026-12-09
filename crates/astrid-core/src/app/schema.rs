@@ -115,6 +115,7 @@ pub struct WireModels {
     repeat_preset: astrid_rules::rows::repeat::RepeatPreset,
     assignee_option: astrid_rules::rows::assignee::AssigneeOption,
     filter_group: astrid_rules::rows::filter_picks::FilterGroup,
+    view_state: astrid_rules::rows::filter_picks::ViewState,
     list_picks: astrid_rules::rows::list_picks::ListPicks,
     list_toggles: astrid_rules::rows::list_picks::ListToggles,
     list_default_picks: astrid_rules::rows::list_default_picks::ListDefaultPicks,
