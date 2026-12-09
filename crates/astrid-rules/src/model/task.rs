@@ -389,6 +389,9 @@ pub struct Working {
         skip_serializing_if = "Option::is_none"
     )]
     pub heartbeat_at: Option<Timestamp>,
+    /// The newest pickup comment, so a card can open it (ADEV-734). `None` on an older server.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub comment_id: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
