@@ -63,6 +63,11 @@
     <string name="chat_send">发送</string>
     <string name="chat_show_messages">显示消息</string>
     <string name="chat_toggle_tasks">任务</string>
+    <string name="comment_attach_camera">从相机</string>
+    <string name="comment_attach_decision">请求决定</string>
+    <string name="comment_attach_documents">从文档</string>
+    <string name="comment_attach_file">添加附件</string>
+    <string name="comment_attach_photos">从照片</string>
     <string name="comments">评论</string>
     <string name="comments_add_placeholder">添加评论...</string>
     <string name="comments_count">评论（%1$s）</string>

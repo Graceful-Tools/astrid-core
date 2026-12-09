@@ -63,6 +63,11 @@
     <string name="chat_send">보내기</string>
     <string name="chat_show_messages">메시지 표시</string>
     <string name="chat_toggle_tasks">작업</string>
+    <string name="comment_attach_camera">카메라에서</string>
+    <string name="comment_attach_decision">결정 요청</string>
+    <string name="comment_attach_documents">문서에서</string>
+    <string name="comment_attach_file">파일 첨부</string>
+    <string name="comment_attach_photos">사진에서</string>
     <string name="comments">댓글</string>
     <string name="comments_add_placeholder">댓글 추가...</string>
     <string name="comments_count">댓글 (%1$s)</string>

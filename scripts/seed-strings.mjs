@@ -117,6 +117,10 @@ const AUTHORED = {
   // The "in lists" filter's per-list picks (ADEV-736).
   'filter.lists.also_in': 'Also in {list}',
   'filter.lists.also_in_unavailable': "Also in a list you can't see",
+  // The comment bar's attach menu (ADEV-755). iOS's wording; decision and file are harvested.
+  'comment_attach.camera': 'From Camera',
+  'comment_attach.documents': 'From Documents',
+  'comment_attach.photos': 'From Photos',
   'repeat.daily': 'Daily',
   'repeat.weekly': 'Weekly',
   'repeat.monthly': 'Monthly',

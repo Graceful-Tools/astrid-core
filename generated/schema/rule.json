@@ -437,6 +437,22 @@
       ],
       "type": "object"
     },
+    "Capabilities": {
+      "description": "What the platform can do.",
+      "properties": {
+        "camera": {
+          "default": false,
+          "description": "The device has a camera the app may open.",
+          "type": "boolean"
+        },
+        "photoLibrary": {
+          "default": false,
+          "description": "The platform has a photo library apart from its files (iOS).",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "ColumnKind": {
       "enum": [
         "inbox",
@@ -2684,6 +2700,21 @@
       ],
       "type": "object"
     },
+    "Surface": {
+      "description": "Where the comment bar is.",
+      "oneOf": [
+        {
+          "const": "taskComment",
+          "description": "The comments under a task.",
+          "type": "string"
+        },
+        {
+          "const": "listChat",
+          "description": "A list's chat.",
+          "type": "string"
+        }
+      ]
+    },
     "Target": {
       "description": "What the shell knows about one selected task.",
       "properties": {
@@ -4856,6 +4887,26 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The entries under the comment bar's paperclip, in order —\n[`crate::comment_attach_menu::menu`] (ADEV-755). Answers `[{ id, labelKey }]`. In every\nbuild: the browser's composer asks it.",
+      "properties": {
+        "capabilities": {
+          "$ref": "#/$defs/Capabilities"
+        },
+        "kind": {
+          "const": "commentAttachMenu",
+          "type": "string"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface"
+        }
+      },
+      "required": [
+        "kind",
+        "surface"
       ],
       "type": "object"
     },

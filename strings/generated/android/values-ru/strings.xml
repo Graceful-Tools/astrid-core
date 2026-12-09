@@ -63,6 +63,11 @@
     <string name="chat_send">Отправить</string>
     <string name="chat_show_messages">Показать сообщения</string>
     <string name="chat_toggle_tasks">Задачи</string>
+    <string name="comment_attach_camera">С камеры</string>
+    <string name="comment_attach_decision">Запросить решение</string>
+    <string name="comment_attach_documents">Из документов</string>
+    <string name="comment_attach_file">Прикрепить файл</string>
+    <string name="comment_attach_photos">Из фото</string>
     <string name="comments">Комментарии</string>
     <string name="comments_add_placeholder">Добавить комментарий...</string>
     <string name="comments_count">Комментарии (%1$s)</string>

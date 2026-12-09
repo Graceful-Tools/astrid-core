@@ -63,6 +63,11 @@
     <string name="chat_send">Send</string>
     <string name="chat_show_messages">Show messages</string>
     <string name="chat_toggle_tasks">Tasks</string>
+    <string name="comment_attach_camera">From Camera</string>
+    <string name="comment_attach_decision">Ask for a decision</string>
+    <string name="comment_attach_documents">From Documents</string>
+    <string name="comment_attach_file">Attach file</string>
+    <string name="comment_attach_photos">From Photos</string>
     <string name="comments">Comments</string>
     <string name="comments_add_placeholder">Add a comment...</string>
     <string name="comments_count">Comments (%1$s)</string>

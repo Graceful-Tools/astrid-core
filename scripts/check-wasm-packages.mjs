@@ -70,7 +70,7 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 // server answers all of them.
 const browserKinds = [
   'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
-  'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
+  'commentAttachMenu', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
   'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
   'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',

@@ -38,6 +38,7 @@ pub const CORE_OWNED: &[&str] = &[
     "tradeoff.json",
     "questions.json",
     "hand-back.json",
+    "comment-attach-menu.json",
     "agents-connections.json",
     "search.json",
     "permissions.json",
@@ -3568,6 +3569,74 @@ pub fn hand_back_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `comment-attach-menu.json` records (ADEV-755): the entries under the comment bar's
+/// paperclip, per surface and platform capability.
+fn comment_attach_menu_cases() -> Vec<Case> {
+    let request = |surface: &str, camera: bool, photo_library: bool| {
+        json!({
+            "kind": "commentAttachMenu", "surface": surface,
+            "capabilities": { "camera": camera, "photoLibrary": photo_library },
+        })
+    };
+    let entry = |id: &str| json!({ "id": id, "labelKey": format!("comment_attach.{id}") });
+    let menu = |ids: &[&str]| ok(Value::Array(ids.iter().map(|id| entry(id)).collect()));
+    vec![
+        case(
+            "ios/task-comment-asks-for-a-decision-then-camera-documents-photos",
+            "commentAttachMenu",
+            request("taskComment", true, true),
+            menu(&["decision", "camera", "documents", "photos"]),
+        ),
+        case(
+            "web/task-comment-asks-for-a-decision-then-attaches-a-file",
+            "commentAttachMenu",
+            request("taskComment", false, false),
+            menu(&["decision", "file"]),
+        ),
+        case(
+            "no-camera/a-device-without-one-drops-the-entry",
+            "commentAttachMenu",
+            request("taskComment", false, true),
+            menu(&["decision", "documents", "photos"]),
+        ),
+        case(
+            "camera-without-a-photo-library/camera-then-the-single-file-entry",
+            "commentAttachMenu",
+            request("taskComment", true, false),
+            menu(&["decision", "camera", "file"]),
+        ),
+        case(
+            "list-chat/has-no-decision-with-a-photo-library",
+            "commentAttachMenu",
+            request("listChat", true, true),
+            menu(&["camera", "documents", "photos"]),
+        ),
+        case(
+            "list-chat/has-no-decision-on-the-web",
+            "commentAttachMenu",
+            request("listChat", false, false),
+            menu(&["file"]),
+        ),
+        case(
+            "capabilities/omitted-means-none",
+            "commentAttachMenu",
+            json!({ "kind": "commentAttachMenu", "surface": "taskComment" }),
+            menu(&["decision", "file"]),
+        ),
+    ]
+}
+
+/// The text of `comment-attach-menu.json` (ADEV-755).
+pub fn comment_attach_menu_fixture() -> Result<String, String> {
+    render(
+        comment_attach_menu_cases(),
+        "crates/astrid-rules/src/comment_attach_menu.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/comment_attach_menu.rs — core-first (ADEV-755). The entries under the comment bar's paperclip and their order; astrid-ios and astrid-web render the menu from it. Ids: decision, camera, documents, photos, file. docs/CONTRACTS.md, the ADEV-755 section.",
+        }),
+    )
+}
+
 const NOW_AC: &str = "2026-11-29T12:00:00.000Z";
 
 fn ac_section(kind: &str, acts_as: Value) -> Value {
@@ -4394,6 +4463,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("tradeoff.json", tradeoff_fixture()?),
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
+        ("comment-attach-menu.json", comment_attach_menu_fixture()?),
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),

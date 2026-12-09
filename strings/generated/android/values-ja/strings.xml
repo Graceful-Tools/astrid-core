@@ -63,6 +63,11 @@
     <string name="chat_send">送信</string>
     <string name="chat_show_messages">メッセージを表示</string>
     <string name="chat_toggle_tasks">タスク</string>
+    <string name="comment_attach_camera">カメラから</string>
+    <string name="comment_attach_decision">決定を依頼</string>
+    <string name="comment_attach_documents">書類から</string>
+    <string name="comment_attach_file">ファイルを添付</string>
+    <string name="comment_attach_photos">写真から</string>
     <string name="comments">コメント</string>
     <string name="comments_add_placeholder">コメントを追加...</string>
     <string name="comments_count">コメント (%1$s)</string>
