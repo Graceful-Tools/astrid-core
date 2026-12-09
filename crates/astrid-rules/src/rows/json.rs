@@ -25,6 +25,7 @@ pub fn answer(assembled: &Assembled, ids_only: bool) -> serde_json::Value {
             "matched": assembled.matched,
             "ids": assembled.ids,
             "sortBy": assembled.sort_by,
+            "isFiltered": assembled.is_filtered,
         });
     }
     serde_json::json!({
@@ -39,6 +40,8 @@ pub fn answer(assembled: &Assembled, ids_only: bool) -> serde_json::Value {
         // How the rows were sorted, so the shell knows whether a drag may rearrange them
         // (task 7883f710): only an order made by hand survives a refresh.
         "sortBy": assembled.sort_by,
+        // Whether the view narrows the list, as `filterOptions` says (ADEV-738).
+        "isFiltered": assembled.is_filtered,
         // Whether the quick-add bar is offered here (iOS ListPermissions.canAddTasks, AATD-37).
         "canAddTasks": assembled.can_add_tasks,
     })

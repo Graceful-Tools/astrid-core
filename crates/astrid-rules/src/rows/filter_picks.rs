@@ -253,6 +253,25 @@ pub fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
     ]
 }
 
+/// The part of a list window's and a board's answer that says whether the view narrows the list
+/// (ADEV-738): `isFiltered` beside `sortBy`, the same test as `filterOptions`' own. The answers are
+/// assembled by hand, so this type is what puts the name in the wire schema a shell's bindings gate
+/// reads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct ViewState {
+    pub is_filtered: bool,
+}
+
+impl ViewState {
+    pub fn of(list: &TaskList) -> Self {
+        ViewState {
+            is_filtered: is_filtered(list),
+        }
+    }
+}
+
 /// Whether any filter is narrowing what the list shows.
 ///
 /// What the button says: a list quietly hiding half its tasks because of a setting somebody made

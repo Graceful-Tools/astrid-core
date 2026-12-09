@@ -268,6 +268,7 @@ pub(super) fn board(
         return Response::ok(serde_json::json!({
             "projectId": serde_json::Value::Null,
             "columns": [],
+            "isFiltered": false,
         }));
     };
 
@@ -313,6 +314,9 @@ pub(super) fn board(
             tasks: &tasks,
             now,
             offset,
+            // The view the cards were just chosen by (ADEV-738), asked the way `filterOptions`
+            // asks it.
+            is_filtered: opened.is_some_and(rows::filter_picks::is_filtered),
         },
         limit,
         ids_only,
@@ -330,6 +334,8 @@ struct Drawn<'a> {
     /// The instant and offset the cards were chosen at, so a card's due label reads the same.
     now: jiff::Timestamp,
     offset: jiff::tz::Offset,
+    /// Whether the view the cards follow narrows the list (ADEV-738).
+    is_filtered: bool,
 }
 
 /// A board's answer, from its columns and their cards: each column's ids when `ids_only`, rows
@@ -350,6 +356,7 @@ fn draw_board(
         tasks,
         now,
         offset,
+        is_filtered,
     } = drawn;
     if ids_only {
         let drawn: Vec<serde_json::Value> = columns
@@ -373,6 +380,7 @@ fn draw_board(
             "projectId": project_id,
             "listId": list_id,
             "columns": drawn,
+            "isFiltered": is_filtered,
         }));
     }
 
@@ -427,6 +435,7 @@ fn draw_board(
         "projectId": project_id,
         "listId": list_id,
         "columns": drawn,
+        "isFiltered": is_filtered,
     }))
 }
 
@@ -501,6 +510,8 @@ fn board_row(
             tasks: &tasks,
             now,
             offset,
+            // A row of the multi-list board is the list's cards by status alone, not its view.
+            is_filtered: false,
         },
         limit,
         ids_only,
