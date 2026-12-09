@@ -634,6 +634,21 @@
   <data name="comment_ask_decision.Text" xml:space="preserve">
     <value>Запросить решение</value>
   </data>
+  <data name="comment_attach_camera" xml:space="preserve">
+    <value>С камеры</value>
+  </data>
+  <data name="comment_attach_decision" xml:space="preserve">
+    <value>Запросить решение</value>
+  </data>
+  <data name="comment_attach_documents" xml:space="preserve">
+    <value>Из документов</value>
+  </data>
+  <data name="comment_attach_file" xml:space="preserve">
+    <value>Прикрепить файл</value>
+  </data>
+  <data name="comment_attach_photos" xml:space="preserve">
+    <value>Из фото</value>
+  </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Прикрепить файл</value>
   </data>

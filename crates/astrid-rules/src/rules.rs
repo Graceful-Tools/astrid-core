@@ -397,6 +397,14 @@ pub enum Rule {
     /// it offers no hand-back — [`crate::reply_hand_back::target`] (ADEV-399). Answers
     /// `{ userId, name, isAgent, statusRole }`. In every build: the browser's composer asks it.
     ReplyHandBack(Box<crate::reply_hand_back::HandBackInput>),
+    /// The entries under the comment bar's paperclip, in order —
+    /// [`crate::comment_attach_menu::menu`] (ADEV-755). Answers `[{ id, labelKey }]`. In every
+    /// build: the browser's composer asks it.
+    CommentAttachMenu {
+        surface: crate::comment_attach_menu::Surface,
+        #[serde(default)]
+        capabilities: crate::comment_attach_menu::Capabilities,
+    },
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
     /// [`crate::agent_connections::section`]. Answers `{section, rowKey?}`.
@@ -1507,6 +1515,10 @@ pub fn run(rule: Rule) -> Response {
             Response::ok(crate::questions::marker_mailbox(&comment))
         }
         Rule::ReplyHandBack(input) => Response::ok(crate::reply_hand_back::target(&input)),
+        Rule::CommentAttachMenu {
+            surface,
+            capabilities,
+        } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
         Rule::AgentSection {
             connection_kind,
             acts_as,

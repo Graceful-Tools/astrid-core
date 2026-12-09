@@ -21,6 +21,7 @@ pub mod board_cards;
 pub mod board_rows;
 pub mod brand_colors;
 pub mod capabilities;
+pub mod comment_attach_menu;
 pub mod copy;
 pub mod decisions;
 pub mod editing;

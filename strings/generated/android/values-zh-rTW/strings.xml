@@ -63,6 +63,11 @@
     <string name="chat_send">傳送</string>
     <string name="chat_show_messages">顯示訊息</string>
     <string name="chat_toggle_tasks">任務</string>
+    <string name="comment_attach_camera">從相機</string>
+    <string name="comment_attach_decision">請求決定</string>
+    <string name="comment_attach_documents">從文件</string>
+    <string name="comment_attach_file">附加檔案</string>
+    <string name="comment_attach_photos">從照片</string>
     <string name="comments">評論</string>
     <string name="comments_add_placeholder">新增評論...</string>
     <string name="comments_count">評論（%1$s）</string>

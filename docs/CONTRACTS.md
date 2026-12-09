@@ -2097,3 +2097,19 @@ and `selectionPlan` (which tasks an action reaches), and acted on through the co
   file is generated from web's `KEYBOARD_SHORTCUTS` and parity-tested against it, so the web render
   task adds them there first. Touch selection and its collision with drag-to-reorder is the render
   tasks' Decision, as the task says. No selection across lists in one gesture; no cap on size.
+
+### The comment bar's attach menu (ADEV-755)
+
+The entries under the comment bar's paperclip, and their order, are the core's
+(`comment_attach_menu`; rule `commentAttachMenu`; fixture `contracts/fixtures/comment-attach-menu.json`,
+generated here). iOS, web and Windows each hardcoded it, and web's order (Ask for a decision, then
+Attach file) had drifted from iOS's (Ask for a decision, From Camera, From Documents, From Photos).
+Input: `surface` (`taskComment` | `listChat`) and `capabilities` (`camera`, `photoLibrary`, both
+default false). Answer: `[{ id, labelKey }]`.
+
+- **Ids** are `decision`, `camera`, `documents`, `photos`, `file`; keys are `comment_attach.<id>`.
+- **Order**: `decision`, `camera`, then `documents` and `photos`, or `file`.
+- **`decision` only on `taskComment`**: a decision is asked about a task, not in a list's chat.
+- **A photo library means the split**: `documents` + `photos` (iOS). Without one, a single `file`.
+  Never both. `camera` only where the device has one.
+- **Left to the shell**: the action and icon behind each id, and the words (the catalog).

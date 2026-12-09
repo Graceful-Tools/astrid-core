@@ -634,6 +634,21 @@
   <data name="comment_ask_decision.Text" xml:space="preserve">
     <value>Om een beslissing vragen</value>
   </data>
+  <data name="comment_attach_camera" xml:space="preserve">
+    <value>Vanuit de camera</value>
+  </data>
+  <data name="comment_attach_decision" xml:space="preserve">
+    <value>Om een beslissing vragen</value>
+  </data>
+  <data name="comment_attach_documents" xml:space="preserve">
+    <value>Uit documenten</value>
+  </data>
+  <data name="comment_attach_file" xml:space="preserve">
+    <value>Bestand bijvoegen</value>
+  </data>
+  <data name="comment_attach_photos" xml:space="preserve">
+    <value>Uit foto’s</value>
+  </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Een bestand bijvoegen</value>
   </data>

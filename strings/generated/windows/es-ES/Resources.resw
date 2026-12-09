@@ -634,6 +634,21 @@
   <data name="comment_ask_decision.Text" xml:space="preserve">
     <value>Pedir una decisión</value>
   </data>
+  <data name="comment_attach_camera" xml:space="preserve">
+    <value>Desde la cámara</value>
+  </data>
+  <data name="comment_attach_decision" xml:space="preserve">
+    <value>Pedir una decisión</value>
+  </data>
+  <data name="comment_attach_documents" xml:space="preserve">
+    <value>Desde documentos</value>
+  </data>
+  <data name="comment_attach_file" xml:space="preserve">
+    <value>Adjuntar archivo</value>
+  </data>
+  <data name="comment_attach_photos" xml:space="preserve">
+    <value>Desde fotos</value>
+  </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Adjuntar un archivo</value>
   </data>

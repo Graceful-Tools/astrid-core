@@ -634,6 +634,21 @@
   <data name="comment_ask_decision.Text" xml:space="preserve">
     <value>결정 요청</value>
   </data>
+  <data name="comment_attach_camera" xml:space="preserve">
+    <value>카메라에서</value>
+  </data>
+  <data name="comment_attach_decision" xml:space="preserve">
+    <value>결정 요청</value>
+  </data>
+  <data name="comment_attach_documents" xml:space="preserve">
+    <value>문서에서</value>
+  </data>
+  <data name="comment_attach_file" xml:space="preserve">
+    <value>파일 첨부</value>
+  </data>
+  <data name="comment_attach_photos" xml:space="preserve">
+    <value>사진에서</value>
+  </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>파일 첨부</value>
   </data>

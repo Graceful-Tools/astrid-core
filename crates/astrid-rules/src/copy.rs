@@ -142,6 +142,13 @@ pub fn keys() -> Vec<String> {
             .map(str::to_string),
     );
 
+    // The comment bar's attach menu (ADEV-755).
+    keys.extend(
+        crate::comment_attach_menu::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // The Recently completed window picker's heading, description and rows (ADEV-577).
     keys.extend(
         crate::rows::recently_completed_picks::keys()

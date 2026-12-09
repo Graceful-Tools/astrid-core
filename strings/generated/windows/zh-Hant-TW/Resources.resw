@@ -634,6 +634,21 @@
   <data name="comment_ask_decision.Text" xml:space="preserve">
     <value>請求決定</value>
   </data>
+  <data name="comment_attach_camera" xml:space="preserve">
+    <value>從相機</value>
+  </data>
+  <data name="comment_attach_decision" xml:space="preserve">
+    <value>請求決定</value>
+  </data>
+  <data name="comment_attach_documents" xml:space="preserve">
+    <value>從文件</value>
+  </data>
+  <data name="comment_attach_file" xml:space="preserve">
+    <value>附加檔案</value>
+  </data>
+  <data name="comment_attach_photos" xml:space="preserve">
+    <value>從照片</value>
+  </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>附加檔案</value>
   </data>
