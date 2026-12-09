@@ -46,7 +46,7 @@ use std::collections::HashMap;
 use jiff::tz::Offset;
 use jiff::Timestamp;
 
-use super::{RowContext, Surface, TaskRow};
+use super::{filter_picks, RowContext, Surface, TaskRow};
 use crate::filters;
 use crate::model::{Task, TaskList, User};
 
@@ -108,6 +108,8 @@ pub struct Assembled {
     pub sort_by: String,
     /// Whether the quick-add bar is offered here (iOS `ListPermissions.canAddTasks`, AATD-37).
     pub can_add_tasks: bool,
+    /// Whether the view narrows the list (ADEV-738): what `filterOptions` answers as `isFiltered`.
+    pub is_filtered: bool,
 }
 
 /// Filter, sort and splice `inputs` into the order a list draws, then return the asked-for window.
@@ -192,6 +194,9 @@ pub fn select<'a>(inputs: &Inputs<'a>) -> Selection<'a> {
             || inputs.current_user_id.is_some_and(|me| {
                 crate::permissions::can_edit_tasks(me, &crate::permissions::access_of(list))
             }),
+        // The same test the filter sheet asks, over the view the rows were just filtered by
+        // (ADEV-738), so a shell can say "filtered" the moment the list opens.
+        is_filtered: filter_picks::is_filtered(list),
     }
 }
 
@@ -204,6 +209,7 @@ pub struct Selection<'a> {
     /// How the rows were sorted — the resolved setting, with `auto` standing for unset.
     pub sort_by: String,
     pub can_add_tasks: bool,
+    pub is_filtered: bool,
 }
 
 /// [`select`], then project the window into rows.
@@ -274,5 +280,6 @@ pub fn finish(selected: Selection<'_>, rows: Vec<TaskRow>) -> Assembled {
         rows,
         sort_by: selected.sort_by,
         can_add_tasks: selected.can_add_tasks,
+        is_filtered: selected.is_filtered,
     }
 }

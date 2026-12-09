@@ -70,11 +70,12 @@ pub(super) fn run(app: &App, command: Command) -> Response {
         Command::ResolveShortcut {
             key,
             has_selection,
+            selection_count,
             is_text_field_focused,
             is_modal_presented,
         } => {
             let context = crate::keyboard::Context {
-                has_selection,
+                has_selection: has_selection || selection_count > 0,
                 is_text_field_focused,
                 is_modal_presented,
             };

@@ -437,6 +437,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Ok(None) => Response::failed(Failure::not_found("task", &task_id)),
             Err(error) => Response::failed(error.into()),
         },
+        Command::ApplySelection { task_ids, action } => {
+            super::selection::apply(app, task_ids, action).await
+        }
         Command::StartTimer { task_id } => start_timer(app, &task_id),
         Command::StopTimer { task_id } => stop_timer(app, &task_id),
         // `super::run` is one exhaustive match over every variant and the groups it routes are

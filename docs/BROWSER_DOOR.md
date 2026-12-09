@@ -15,8 +15,9 @@ client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: t
 headers ask it client-side), `boardMove`,
 `boardPresets`, `boardRow`, `boardRows`, `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
-list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
-composer asks it client-side, so it is in no group), `rows`, `searchParse`, `smartParse` and
+list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
+composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
+`selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.
