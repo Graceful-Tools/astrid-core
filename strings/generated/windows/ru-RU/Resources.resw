@@ -1300,6 +1300,12 @@
   <data name="filter_lists" xml:space="preserve">
     <value>Списки</value>
   </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>Также в {0}</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>Также в списке, который вам недоступен</value>
+  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>В списке</value>
   </data>

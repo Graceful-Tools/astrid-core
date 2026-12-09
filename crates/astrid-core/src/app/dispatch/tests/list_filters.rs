@@ -110,3 +110,55 @@ async fn a_filter_can_be_read_and_then_set() {
         .collect();
     assert_eq!(selected, vec!["today"]);
 }
+
+/// ADEV-736: `filterOptions` offers "Also in <list>" for the account's other lists, and choosing
+/// one (an ordinary `setFilter`) marks it selected.
+#[tokio::test]
+async fn adev_736_filter_options_offer_also_in_the_other_lists() {
+    let app = app_with(StubTransport::new());
+    let work = call(&app, json!({ "kind": "createList", "name": "Work" })).await;
+    let work = work["value"]["id"].as_str().expect("an id").to_string();
+    let home = call(&app, json!({ "kind": "createList", "name": "Home" })).await;
+    let home = home["value"]["id"].as_str().expect("an id").to_string();
+
+    let in_lists = |sheet: &serde_json::Value| {
+        sheet["value"]["groups"]
+            .as_array()
+            .expect("groups")
+            .iter()
+            .find(|group| group["field"] == "filterInLists")
+            .expect("an in-lists group")["picks"]
+            .as_array()
+            .expect("picks")
+            .clone()
+    };
+
+    let offered = in_lists(&call(&app, json!({ "kind": "filterOptions", "listId": work })).await);
+    let also: Vec<_> = offered
+        .iter()
+        .filter(|pick| pick["titleKey"] == "filter.lists.also_in")
+        .collect();
+    assert_eq!(also.len(), 1, "only the other list: {offered:?}");
+    assert_eq!(also[0]["value"], format!("list:{home}"));
+    assert_eq!(also[0]["title"], "Home");
+
+    let set = call(
+        &app,
+        json!({
+            "kind": "setFilter",
+            "listId": work,
+            "field": "filterInLists",
+            "value": format!("list:{home}"),
+        }),
+    )
+    .await;
+    assert_eq!(set["ok"], true);
+
+    let again = in_lists(&call(&app, json!({ "kind": "filterOptions", "listId": work })).await);
+    let selected: Vec<_> = again
+        .iter()
+        .filter(|pick| pick["isSelected"] == true)
+        .map(|pick| pick["value"].clone())
+        .collect();
+    assert_eq!(selected, vec![json!(format!("list:{home}"))]);
+}

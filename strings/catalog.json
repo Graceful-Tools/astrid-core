@@ -29,6 +29,12 @@
     "filter.due.this_week": {},
     "filter.due.today": {},
     "filter.lists": {},
+    "filter.lists.also_in": {
+      "args": [
+        "list"
+      ]
+    },
+    "filter.lists.also_in_unavailable": {},
     "filter.lists.in_a_list": {},
     "filter.lists.not_in_a_list": {},
     "filter.lists.public": {},

@@ -101,6 +101,8 @@
   "filter_due_this_week": "Deze week",
   "filter_due_today": "Vandaag",
   "filter_lists": "Lijsten",
+  "filter_lists_also_in": "Ook in {list}",
+  "filter_lists_also_in_unavailable": "Ook in een lijst die je niet kunt zien",
   "filter_lists_in_a_list": "In een lijst",
   "filter_lists_not_in_a_list": "Niet in een lijst",
   "filter_lists_public": "In een openbare lijst",
