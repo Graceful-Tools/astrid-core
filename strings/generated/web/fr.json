@@ -101,6 +101,8 @@
   "filter_due_this_week": "Cette semaine",
   "filter_due_today": "Aujourd'hui",
   "filter_lists": "Listes",
+  "filter_lists_also_in": "Aussi dans {list}",
+  "filter_lists_also_in_unavailable": "Aussi dans une liste que vous ne pouvez pas voir",
   "filter_lists_in_a_list": "Dans une liste",
   "filter_lists_not_in_a_list": "Dans aucune liste",
   "filter_lists_public": "Dans une liste publique",

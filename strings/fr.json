@@ -28,6 +28,8 @@
   "filter.due.this_week": "Cette semaine",
   "filter.due.today": "Aujourd'hui",
   "filter.lists": "Listes",
+  "filter.lists.also_in": "Aussi dans {list}",
+  "filter.lists.also_in_unavailable": "Aussi dans une liste que vous ne pouvez pas voir",
   "filter.lists.in_a_list": "Dans une liste",
   "filter.lists.not_in_a_list": "Dans aucune liste",
   "filter.lists.public": "Dans une liste publique",

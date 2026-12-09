@@ -28,6 +28,8 @@
   "filter.due.this_week": "이번 주",
   "filter.due.today": "오늘",
   "filter.lists": "목록",
+  "filter.lists.also_in": "{list}에도 포함",
+  "filter.lists.also_in_unavailable": "볼 수 없는 목록에도 포함",
   "filter.lists.in_a_list": "목록에 있음",
   "filter.lists.not_in_a_list": "목록에 없음",
   "filter.lists.public": "공개 목록에 있음",

@@ -102,6 +102,8 @@
     <string name="filter_due_this_week">本周</string>
     <string name="filter_due_today">今天</string>
     <string name="filter_lists">列表</string>
+    <string name="filter_lists_also_in">同时在%1$s中</string>
+    <string name="filter_lists_also_in_unavailable">同时在你无法查看的列表中</string>
     <string name="filter_lists_in_a_list">在列表中</string>
     <string name="filter_lists_not_in_a_list">不在任何列表中</string>
     <string name="filter_lists_public">在公开列表中</string>

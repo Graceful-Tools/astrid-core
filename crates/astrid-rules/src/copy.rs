@@ -61,6 +61,10 @@ pub fn keys() -> Vec<String> {
         keys.extend(group.picks.iter().map(|pick| pick.title_key.to_string()));
     }
 
+    // The "Also in {list}" picks are built per list, so the table above never holds their keys.
+    keys.insert(filter_picks::ALSO_IN_KEY.to_string());
+    keys.insert(filter_picks::ALSO_IN_UNAVAILABLE_KEY.to_string());
+
     // The due picker's quick dates and times.
     keys.extend(
         due_picks::DATE_OPTIONS

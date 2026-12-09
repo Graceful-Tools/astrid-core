@@ -1719,6 +1719,13 @@
         "isSelected": {
           "type": "boolean"
         },
+        "title": {
+          "description": "The argument `title_key` interpolates, when it has one: a list's name, for the\n\"Also in {list}\" picks (ADEV-736). The shell says `title_key` with `{list}` set to this.\nAbsent on every static pick, whose key is the whole title.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "titleKey": {
           "type": "string"
         },

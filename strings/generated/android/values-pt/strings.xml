@@ -102,6 +102,8 @@
     <string name="filter_due_this_week">Esta semana</string>
     <string name="filter_due_today">Hoje</string>
     <string name="filter_lists">Listas</string>
+    <string name="filter_lists_also_in">Também em %1$s</string>
+    <string name="filter_lists_also_in_unavailable">Também numa lista que não pode ver</string>
     <string name="filter_lists_in_a_list">Numa lista</string>
     <string name="filter_lists_not_in_a_list">Sem lista</string>
     <string name="filter_lists_public">Numa lista pública</string>

@@ -57,10 +57,20 @@ pub(super) fn filter_options(app: &App, list_id: &str) -> Response {
             .ok()
             .flatten()
             .is_some_and(|me| app.context.lists().can_set_default_view(&me, &list));
+    // "Also in <list>" (ADEV-736): the other lists the viewer can see. My Tasks has no "in lists"
+    // filter to set, so it offers none.
+    let others = if is_list {
+        match app.context.lists().all() {
+            Ok(lists) => lists,
+            Err(error) => return Response::failed(error.into()),
+        }
+    } else {
+        Vec::new()
+    };
     Response::ok(serde_json::json!({
         "listId": list_id,
         "isFiltered": rows::filter_picks::is_filtered(&list),
-        "groups": rows::filter_picks::groups(&list),
+        "groups": rows::filter_picks::groups_among(&list, &others),
         "canSetDefaultView": can_set_default_view,
         "followsDefaultView": is_list && list.follows_default_view(),
     }))
