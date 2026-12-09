@@ -624,6 +624,9 @@ pub enum Rule {
         key: String,
         #[serde(default)]
         has_selection: bool,
+        /// How many tasks are selected (ADEV-696); above zero is a selection.
+        #[serde(default)]
+        selection_count: usize,
         #[serde(default)]
         is_text_field_focused: bool,
         #[serde(default)]
@@ -752,6 +755,24 @@ pub enum Rule {
         /// Everything in the list now, oldest first.
         #[serde(default)]
         in_list_by_creation: Vec<String>,
+    },
+    /// The selection after one gesture - [`crate::selection::step`] (ADEV-696). `displayed` is the
+    /// sequence the gesture happens in; `visible` is everything on screen and defaults to it.
+    Selection {
+        #[serde(default)]
+        selection: crate::selection::Selection,
+        gesture: crate::selection::Gesture,
+        #[serde(default)]
+        displayed: Vec<String>,
+        #[serde(default)]
+        visible: Option<Vec<String>>,
+    },
+    /// Which selected tasks an action applies to, and which it skips and why -
+    /// [`crate::selection::plan`] (ADEV-696).
+    SelectionPlan {
+        action: crate::selection::Action,
+        #[serde(default)]
+        targets: Vec<crate::selection::Target>,
     },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
@@ -1739,6 +1760,20 @@ pub fn run(rule: Rule) -> Response {
             &requested,
             &in_list_by_creation,
         )),
+        Rule::Selection {
+            selection,
+            gesture,
+            displayed,
+            visible,
+        } => Response::ok(crate::selection::step(
+            &selection,
+            &gesture,
+            &displayed,
+            visible.as_deref(),
+        )),
+        Rule::SelectionPlan { action, targets } => {
+            Response::ok(crate::selection::plan(&action, &targets))
+        }
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }
@@ -1773,11 +1808,12 @@ pub fn run(rule: Rule) -> Response {
         Rule::Shortcut {
             key,
             has_selection,
+            selection_count,
             is_text_field_focused,
             is_modal_presented,
         } => {
             let context = crate::keyboard::Context {
-                has_selection,
+                has_selection: has_selection || selection_count > 0,
                 is_text_field_focused,
                 is_modal_presented,
             };

@@ -73,7 +73,7 @@ const browserKinds = [
   'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
   'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'reminderSnooze',
-  'replyHandBack', 'rows', 'searchParse', 'smartParse', 'theme',
+  'replyHandBack', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']
 const webKinds = [...webPkg.kinds()]

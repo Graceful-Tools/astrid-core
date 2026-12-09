@@ -9,14 +9,15 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 27 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 30 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
 `agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
 client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: the board's column
 headers ask it client-side), `boardMove`,
 `boardPresets`, `boardRow`, `boardRows`, `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
-list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
-composer asks it client-side, so it is in no group), `rows`, `searchParse`, `smartParse` and
+list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
+composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
+`selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.

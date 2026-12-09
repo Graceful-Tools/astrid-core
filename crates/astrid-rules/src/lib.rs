@@ -48,6 +48,7 @@ pub mod reply_hand_back;
 pub mod results;
 pub mod rows;
 pub mod rules;
+pub mod selection;
 pub mod smart_tasks;
 pub mod theme;
 pub mod title_display;

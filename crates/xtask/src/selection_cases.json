@@ -1,0 +1,45 @@
+{
+  "_comment": "ADEV-696. Bulk edit by extending the selection. `selection` cases step the selection rule (astrid_rules::selection); `plans` cases say which tasks a selection-wide action applies to. Hand-written in astrid-core: bulk selection has no web implementation yet, and the web render task consumes this.",
+  "selection": [
+    {"id": "click/selects one", "displayed": ["a","b","c","d","e"], "selection": {"ids": [], "anchor": null, "focus": null}, "gesture": {"kind": "click", "id": "c"}, "expect": {"ids": ["c"], "anchor": "c", "focus": "c"}},
+    {"id": "click/replaces a range", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a","b","c"], "anchor": "a", "focus": "c"}, "gesture": {"kind": "click", "id": "e"}, "expect": {"ids": ["e"], "anchor": "e", "focus": "e"}},
+    {"id": "click/unknown task is ignored", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a"], "anchor": "a", "focus": "a"}, "gesture": {"kind": "click", "id": "zz"}, "expect": {"ids": ["a"], "anchor": "a", "focus": "a"}},
+    {"id": "extend/range from the anchor down", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["b"], "anchor": "b", "focus": "b"}, "gesture": {"kind": "extend", "id": "d"}, "expect": {"ids": ["b","c","d"], "anchor": "b", "focus": "d"}},
+    {"id": "extend/range from the anchor up is in displayed order", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["d"], "anchor": "d", "focus": "d"}, "gesture": {"kind": "extend", "id": "b"}, "expect": {"ids": ["b","c","d"], "anchor": "d", "focus": "b"}},
+    {"id": "extend/shrinks back toward the anchor", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["b","c","d"], "anchor": "b", "focus": "d"}, "gesture": {"kind": "extend", "id": "c"}, "expect": {"ids": ["b","c"], "anchor": "b", "focus": "c"}},
+    {"id": "extend/without an anchor is a click", "displayed": ["a","b","c","d","e"], "selection": {"ids": [], "anchor": null, "focus": null}, "gesture": {"kind": "extend", "id": "c"}, "expect": {"ids": ["c"], "anchor": "c", "focus": "c"}},
+    {"id": "extend/replaces a toggled set", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a","c"], "anchor": "c", "focus": "c"}, "gesture": {"kind": "extend", "id": "e"}, "expect": {"ids": ["c","d","e"], "anchor": "c", "focus": "e"}},
+    {"id": "step/down extends by one", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["b"], "anchor": "b", "focus": "b"}, "gesture": {"kind": "step", "direction": "down"}, "expect": {"ids": ["b","c"], "anchor": "b", "focus": "c"}},
+    {"id": "step/up past the anchor flips the range", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["b","c"], "anchor": "c", "focus": "b"}, "gesture": {"kind": "step", "direction": "up"}, "expect": {"ids": ["a","b","c"], "anchor": "c", "focus": "a"}},
+    {"id": "step/stops at the edge", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["d","e"], "anchor": "d", "focus": "e"}, "gesture": {"kind": "step", "direction": "down"}, "expect": {"ids": ["d","e"], "anchor": "d", "focus": "e"}},
+    {"id": "step/with nothing selected selects the first", "displayed": ["a","b","c","d","e"], "selection": {"ids": [], "anchor": null, "focus": null}, "gesture": {"kind": "step", "direction": "down"}, "expect": {"ids": ["a"], "anchor": "a", "focus": "a"}},
+    {"id": "step/up with nothing selected selects the last", "displayed": ["a","b","c","d","e"], "selection": {"ids": [], "anchor": null, "focus": null}, "gesture": {"kind": "step", "direction": "up"}, "expect": {"ids": ["e"], "anchor": "e", "focus": "e"}},
+    {"id": "toggle/adds one", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a"], "anchor": "a", "focus": "a"}, "gesture": {"kind": "toggle", "id": "d"}, "expect": {"ids": ["a","d"], "anchor": "d", "focus": "d"}},
+    {"id": "toggle/removes one, the focus falls back to the last still selected", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a","d"], "anchor": "d", "focus": "d"}, "gesture": {"kind": "toggle", "id": "d"}, "expect": {"ids": ["a"], "anchor": "d", "focus": "a"}},
+    {"id": "toggle/removing the only task leaves nothing", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a"], "anchor": "a", "focus": "a"}, "gesture": {"kind": "toggle", "id": "a"}, "expect": {"ids": [], "anchor": "a", "focus": null}},
+    {"id": "toggle/adds a card from another column", "displayed": ["a","b","c","d","e"], "visible": ["a","b","c","d","e","x","y"], "selection": {"ids": ["a"], "anchor": "a", "focus": "a"}, "gesture": {"kind": "toggle", "id": "x"}, "expect": {"ids": ["a","x"], "anchor": "x", "focus": "x"}},
+    {"id": "extend/never leaves the column it is asked in", "displayed": ["a","b","c","d","e"], "visible": ["a","b","c","d","e","x","y"], "selection": {"ids": ["x"], "anchor": "x", "focus": "x"}, "gesture": {"kind": "extend", "id": "a"}, "expect": {"ids": ["a"], "anchor": "a", "focus": "a"}},
+    {"id": "clear/returns to the focused task", "displayed": ["a","b","c","d","e"], "selection": {"ids": ["a","b","c"], "anchor": "a", "focus": "c"}, "gesture": {"kind": "clear"}, "expect": {"ids": ["c"], "anchor": "c", "focus": "c"}},
+    {"id": "clear/with nothing selected stays empty", "displayed": ["a","b","c","d","e"], "selection": {"ids": [], "anchor": null, "focus": null}, "gesture": {"kind": "clear"}, "expect": {"ids": [], "anchor": null, "focus": null}},
+    {"id": "refresh/survives a re-sort by id", "displayed": ["e","d","c","b","a"], "selection": {"ids": ["a","b"], "anchor": "a", "focus": "b"}, "gesture": {"kind": "refresh"}, "expect": {"ids": ["a","b"], "anchor": "a", "focus": "b"}},
+    {"id": "refresh/drops a task that left the view", "displayed": ["b","c","d"], "selection": {"ids": ["a","b","c"], "anchor": "a", "focus": "c"}, "gesture": {"kind": "refresh"}, "expect": {"ids": ["b","c"], "anchor": "b", "focus": "c"}},
+    {"id": "refresh/focus falls back when it left the view", "displayed": ["a","b","d"], "selection": {"ids": ["a","b","c"], "anchor": "a", "focus": "c"}, "gesture": {"kind": "refresh"}, "expect": {"ids": ["a","b"], "anchor": "a", "focus": "b"}},
+    {"id": "refresh/everything left the view", "displayed": ["x"], "selection": {"ids": ["a","b"], "anchor": "a", "focus": "b"}, "gesture": {"kind": "refresh"}, "expect": {"ids": [], "anchor": null, "focus": null}},
+    {"id": "extend/after a re-sort ranges over the new order", "displayed": ["c","b","a","d","e"], "selection": {"ids": ["b"], "anchor": "b", "focus": "b"}, "gesture": {"kind": "extend", "id": "d"}, "expect": {"ids": ["b","a","d"], "anchor": "b", "focus": "d"}}
+  ],
+  "plans": [
+    {"id": "plan/everything applies", "action": {"kind": "complete"}, "targets": [{"id": "a"}, {"id": "b"}], "applied": ["a","b"], "skipped": []},
+    {"id": "plan/a task the person may not edit is skipped", "action": {"kind": "setPriority"}, "targets": [{"id": "a"}, {"id": "b", "canEdit": false}, {"id": "c"}], "applied": ["a","c"], "skipped": [{"id": "b", "reason": "cannotEdit"}]},
+    {"id": "plan/an unknown task is skipped", "action": {"kind": "delete"}, "targets": [{"id": "a"}, {"id": "b", "found": false}], "applied": ["a"], "skipped": [{"id": "b", "reason": "notFound"}]},
+    {"id": "plan/waiting needs a condition for each task", "action": {"kind": "moveToColumn", "waiting": true}, "targets": [{"id": "a"}, {"id": "b", "hasWaitCondition": true}], "applied": ["b"], "skipped": [{"id": "a", "reason": "needsWaitCondition"}]},
+    {"id": "plan/waiting with a date named applies to all", "action": {"kind": "moveToColumn", "waiting": true, "namesCondition": true}, "targets": [{"id": "a"}, {"id": "b"}], "applied": ["a","b"], "skipped": []},
+    {"id": "plan/a non-waiting move ignores conditions", "action": {"kind": "moveToColumn"}, "targets": [{"id": "a"}], "applied": ["a"], "skipped": []},
+    {"id": "plan/cannot edit wins over the missing condition", "action": {"kind": "moveToColumn", "waiting": true}, "targets": [{"id": "a", "canEdit": false}], "applied": [], "skipped": [{"id": "a", "reason": "cannotEdit"}]}
+  ],
+  "gestures": [
+    {"gesture": "click", "pointer": "click"},
+    {"gesture": "extend", "pointer": "shift+click", "keyboard": "shift+arrow"},
+    {"gesture": "toggle", "pointer": "cmd/ctrl+click"},
+    {"gesture": "clear", "keyboard": "escape"}
+  ]
+}

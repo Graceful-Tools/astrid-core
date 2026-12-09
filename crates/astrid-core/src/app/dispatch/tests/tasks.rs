@@ -64,6 +64,79 @@ async fn quick_add_takes_the_list_s_defaults_for_what_it_did_not_say_task_c4102c
     assert_eq!(settings["value"]["defaults"]["assigneeId"], "unassigned");
 }
 
+/// ADEV-696: a selection-wide action is the single-task write, once per task, and what it cannot
+/// do to a task is reported rather than half done.
+#[tokio::test]
+async fn apply_selection_writes_each_task_as_a_single_edit_would_adev_696() {
+    let app = app_with(StubTransport::new());
+    let mut ids = Vec::new();
+    for title in ["One", "Two"] {
+        let made = call(&app, json!({ "kind": "createTask", "title": title })).await;
+        assert_eq!(made["ok"], true, "{made}");
+        ids.push(made["value"]["id"].as_str().expect("an id").to_string());
+    }
+    let before = call(&app, json!({ "kind": "outboxStats" })).await;
+
+    let mut task_ids = ids.clone();
+    task_ids.push("no-such-task".to_string());
+    let answer = call(
+        &app,
+        json!({
+            "kind": "applySelection",
+            "taskIds": task_ids,
+            "action": { "kind": "setPriority", "priority": 3 },
+        }),
+    )
+    .await;
+    assert_eq!(answer["ok"], true, "{answer}");
+    assert_eq!(answer["value"]["applied"], json!(ids), "{answer}");
+    assert_eq!(
+        answer["value"]["skipped"],
+        json!([{ "id": "no-such-task", "reason": "notFound" }])
+    );
+    assert_eq!(answer["value"]["notice"]["skipped"], 1);
+    for id in &ids {
+        let task = call(&app, json!({ "kind": "task", "taskId": id })).await;
+        assert_eq!(task["value"]["priority"], 3, "{task}");
+    }
+
+    // One journal entry per task: nothing batched.
+    let after = call(&app, json!({ "kind": "outboxStats" })).await;
+    assert_eq!(
+        after["value"]["pending"].as_i64().unwrap_or_default()
+            - before["value"]["pending"].as_i64().unwrap_or_default(),
+        ids.len() as i64,
+        "{before} -> {after}"
+    );
+}
+
+/// ADEV-696: a move to Waiting still needs a condition for each task, so a task with none is
+/// skipped and left exactly as it was.
+#[tokio::test]
+async fn apply_selection_skips_a_task_that_cannot_wait_adev_696() {
+    let app = app_with(StubTransport::new());
+    let made = call(&app, json!({ "kind": "createTask", "title": "One" })).await;
+    let id = made["value"]["id"].as_str().expect("an id").to_string();
+
+    let answer = call(
+        &app,
+        json!({
+            "kind": "applySelection",
+            "taskIds": [id],
+            "action": { "kind": "moveToColumn", "columnId": "waiting", "waiting": true },
+        }),
+    )
+    .await;
+    assert_eq!(answer["ok"], true, "{answer}");
+    assert_eq!(answer["value"]["applied"], json!([]), "{answer}");
+    assert_eq!(
+        answer["value"]["skipped"],
+        json!([{ "id": id, "reason": "needsWaitCondition" }])
+    );
+    let task = call(&app, json!({ "kind": "task", "taskId": id })).await;
+    assert!(task["value"]["statusRole"].is_null(), "{task}");
+}
+
 /// The detail's list editor: add, remove, and what it offers in between (task d3f3b111).
 #[tokio::test]
 async fn a_task_can_be_added_to_and_removed_from_a_list_from_its_editor_task_d3f3b111() {

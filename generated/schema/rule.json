@@ -45,6 +45,140 @@
         }
       ]
     },
+    "Action2": {
+      "description": "The actions that work on a whole selection. All of them already exist for one task.",
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "complete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "reopen",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "setPriority",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "setDueDate",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "setAssignee",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "addToList",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "removeFromList",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Drop on a board column, or pick one from the menu. `waiting` is whether that column is\nWaiting; `names_condition` is whether the move itself carries a date or a blocker.",
+          "properties": {
+            "kind": {
+              "const": "moveToColumn",
+              "type": "string"
+            },
+            "namesCondition": {
+              "default": false,
+              "type": "boolean"
+            },
+            "waiting": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "close",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "kind": {
+              "const": "delete",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "AskInput": {
       "description": "Q1: everything [`ask`] reads.",
       "properties": {
@@ -622,6 +756,13 @@
         }
       ]
     },
+    "Direction2": {
+      "enum": [
+        "up",
+        "down"
+      ],
+      "type": "string"
+    },
     "DurationUnit": {
       "enum": [
         "hour",
@@ -809,6 +950,105 @@
         }
       },
       "type": "object"
+    },
+    "Gesture": {
+      "description": "One input that changes the selection.",
+      "oneOf": [
+        {
+          "description": "A plain click: back to one task.",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "click",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Shift+click: the range from the anchor to `id`, over the displayed sequence.",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "extend",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Shift+arrow: [`Gesture::Extend`] to the neighbour of the focus.",
+          "properties": {
+            "direction": {
+              "$ref": "#/$defs/Direction2"
+            },
+            "kind": {
+              "const": "step",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "direction"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Cmd/Ctrl+click: add `id`, or take it out.",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "toggle",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Escape: back to the focused task alone.",
+          "properties": {
+            "kind": {
+              "const": "clear",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "The view changed (a re-sort, a filter, a task moved away): drop what is no longer shown.",
+          "properties": {
+            "kind": {
+              "const": "refresh",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "GoalDirection": {
       "description": "Which way a goal's metric is better. Serialises as web's `GoalMetric[\"direction\"]`.",
@@ -2312,6 +2552,36 @@
       ],
       "type": "object"
     },
+    "Selection": {
+      "description": "The selected tasks, and the two ends that matter.",
+      "properties": {
+        "anchor": {
+          "default": null,
+          "description": "Where the current range started. Shift-click and shift+arrow measure from here.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "focus": {
+          "default": null,
+          "description": "The task last selected: the one the detail pane keeps showing, and the end shift+arrow moves.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ids": {
+          "default": [],
+          "description": "The selected task ids, in the order the selection holds them: a range in displayed order,\na toggled task after the ones already there.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "SourceService": {
       "description": "A service a source may be connected to, as `/api/v1/capabilities` lists it.",
       "properties": {
@@ -2411,6 +2681,33 @@
       "required": [
         "mode",
         "now"
+      ],
+      "type": "object"
+    },
+    "Target": {
+      "description": "What the shell knows about one selected task.",
+      "properties": {
+        "canEdit": {
+          "default": true,
+          "description": "Whether the person may edit it ([`crate::permissions::can_edit_task`]). Absent is yes.",
+          "type": "boolean"
+        },
+        "found": {
+          "default": true,
+          "description": "Whether the task is in the cache at all. Absent is yes.",
+          "type": "boolean"
+        },
+        "hasWaitCondition": {
+          "default": false,
+          "description": "Whether it already has a date in the future or an open blocker (`waiting::has_wait_condition`).",
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
       ],
       "type": "object"
     },
@@ -5275,6 +5572,13 @@
         "kind": {
           "const": "shortcut",
           "type": "string"
+        },
+        "selectionCount": {
+          "default": 0,
+          "description": "How many tasks are selected (ADEV-696); above zero is a selection.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
         }
       },
       "required": [
@@ -5539,6 +5843,71 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The selection after one gesture - [`crate::selection::step`] (ADEV-696). `displayed` is the\nsequence the gesture happens in; `visible` is everything on screen and defaults to it.",
+      "properties": {
+        "displayed": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "gesture": {
+          "$ref": "#/$defs/Gesture"
+        },
+        "kind": {
+          "const": "selection",
+          "type": "string"
+        },
+        "selection": {
+          "$ref": "#/$defs/Selection",
+          "default": {
+            "anchor": null,
+            "focus": null,
+            "ids": []
+          }
+        },
+        "visible": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "gesture"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Which selected tasks an action applies to, and which it skips and why -\n[`crate::selection::plan`] (ADEV-696).",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/Action2"
+        },
+        "kind": {
+          "const": "selectionPlan",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/Target"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "action"
       ],
       "type": "object"
     },
