@@ -67,6 +67,19 @@ pub fn keeps(
     if !shown_by_completion(task, list, now, offset) {
         return false;
     }
+    keeps_except_completion(task, list, current_user_id, now, offset)
+}
+
+/// [`keeps`] without the completion filter: priority, due date, assignee, repeating, assigned-by
+/// and in-lists. The board reads exactly these from the list it was opened from and decides
+/// completion itself, through its Done column and window (ADEV-695).
+pub fn keeps_except_completion(
+    task: &Task,
+    list: &TaskList,
+    current_user_id: Option<&str>,
+    now: Timestamp,
+    offset: Offset,
+) -> bool {
     matches_priority(task, list.filter_priority.as_deref())
         && matches_due_date(task, list.filter_due_date.as_deref(), now, offset)
         && matches_assignee(task, list.filter_assignee.as_deref(), current_user_id)
@@ -265,7 +278,16 @@ fn matches_in_lists(task: &Task, filter: Option<&str>) -> bool {
             .iter()
             .flatten()
             .any(|list| list.privacy == Some(Privacy::Public)),
-        _ => true,
+        // One named list, regular or label (a label is a flavour of list): "also in that list",
+        // which is how a board is filtered by another list (ADEV-695). A build that predates this
+        // reads the value as unknown and keeps everything.
+        other => match other.strip_prefix("list:") {
+            Some(id) => task
+                .effective_list_ids()
+                .iter()
+                .any(|list_id| list_id == id),
+            None => true,
+        },
     }
 }
 

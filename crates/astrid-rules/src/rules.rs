@@ -160,6 +160,10 @@ pub enum Rule {
         /// The person's offset from UTC now, in minutes: where their day starts for Done's window.
         #[serde(default)]
         utc_offset_minutes: i32,
+        /// Who is looking, for the opened list's assignee filters (ADEV-695). The board follows
+        /// that list's view: its filters and its sort, but not its completion filter.
+        #[serde(default)]
+        current_user_id: Option<String>,
     },
     /// Which lists a project's multi-list board draws as rows, in order, and which lists could be
     /// added — see [`crate::board_rows`] (AWTD-1676). `saved_list_ids` is what
@@ -1131,6 +1135,7 @@ pub fn run(rule: Rule) -> Response {
             board_list_id,
             now,
             utc_offset_minutes,
+            current_user_id,
         } => {
             let offset = match utc_offset(utc_offset_minutes) {
                 Ok(offset) => offset,
@@ -1138,11 +1143,11 @@ pub fn run(rule: Rule) -> Response {
             };
             let columns = crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists);
             let cards = crate::board_cards::cards(&tasks, &lists, &project_id);
-            let list = crate::board_cards::BoardList::of(
-                board_list_id
-                    .as_deref()
-                    .and_then(|id| lists.iter().find(|list| list.id == id)),
-            );
+            let opened = board_list_id
+                .as_deref()
+                .and_then(|id| lists.iter().find(|list| list.id == id));
+            let list = crate::board_cards::BoardList::of(opened)
+                .with_view(opened, current_user_id.as_deref());
             Response::ok(
                 columns
                     .iter()

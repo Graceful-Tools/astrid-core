@@ -3824,6 +3824,14 @@
             "null"
           ]
         },
+        "currentUserId": {
+          "default": null,
+          "description": "Who is looking, for the opened list's assignee filters (ADEV-695). The board follows\nthat list's view: its filters and its sort, but not its completion filter.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "customStates": {
           "default": null
         },
