@@ -4038,6 +4038,213 @@
       "type": "object"
     },
     {
+      "description": "The project view — a project opened like a list of its lists' tasks — see\n[`crate::project_view`] (ADEV-709). `view` is the person's saved sort and filters for the\nproject, under a list's field names; `view_mode` is `\"list\"` or `\"board\"`; `wide` says\nwhich screen's defaults apply. `saved_list_ids` is as for [`Rule::BoardRows`].",
+      "properties": {
+        "currentUserId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "customStates": {
+          "default": null,
+          "description": "The PROJECT's columns."
+        },
+        "defaultListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "projectView",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "savedListIds": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "tasks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        },
+        "utcOffsetMinutes": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "viewMode": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wide": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "now"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Where a new task goes in the project view (spec rule 7): the group it was added in, else the\none list the view is filtered to, else the person's default list. Answers `{ \"listId\" }`.",
+      "properties": {
+        "defaultListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterInLists": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "projectViewNewTask",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "savedListIds": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What a drop writes in the project view (spec rule 6). With `group_list_id` it is that list's\nreorder; without, a flat board: a status change, or nothing within a column.",
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "customStates": {
+          "default": null
+        },
+        "groupListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "index": {
+          "default": 0,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "const": "projectViewDrop",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "tasks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        },
+        "utcOffsetMinutes": {
+          "default": 0,
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "task",
+        "column",
+        "now"
+      ],
+      "type": "object"
+    },
+    {
       "description": "What dropping `task` on the column `column` (an id from [`Rule::Board`]) writes — see\n[`crate::board::resolve_move`]. A drop on Done answers `completed: true`; a shell completes\nthrough [`Rule::Completion`] so a repeating task rolls forward.",
       "properties": {
         "column": {

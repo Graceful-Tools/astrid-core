@@ -27,6 +27,7 @@ pub const CORE_OWNED: &[&str] = &[
     "board-rows.json",
     "task-attention.json",
     "board-view.json",
+    "project-view.json",
     "task-working.json",
     "list-project-moves.json",
     "repeat-summary-l10n.json",
@@ -2292,6 +2293,163 @@ pub fn board_view_fixture() -> Result<String, String> {
     )
 }
 
+/// The project view (ADEV-709): a project opened like a list of its lists' tasks.
+fn project_view_cases() -> Vec<Case> {
+    let rule = "projectView";
+    let lists = || {
+        json!([
+            { "id": "web", "name": "Web", "projectId": "p1" },
+            { "id": "ios", "name": "iOS", "projectId": "p1" },
+            { "id": "home", "name": "Home" },
+        ])
+    };
+    let tasks = || {
+        json!([
+            { "id": "a", "listIds": ["web"] },
+            { "id": "b", "listIds": ["ios", "web", "home", "secret"] },
+            { "id": "c", "listIds": ["ios"] },
+            { "id": "elsewhere", "listIds": ["home"] },
+        ])
+    };
+    let view = |wide: bool, view: Value, lists: Value| {
+        json!({
+            "kind": "projectView", "projectId": "p1", "lists": lists, "tasks": tasks(),
+            "view": view, "wide": wide, "now": NOW,
+        })
+    };
+    let new_task = |group: Value, filter: Value, default: Value| {
+        json!({
+            "kind": "projectViewNewTask", "projectId": "p1", "lists": lists(),
+            "groupListId": group, "filterInLists": filter, "defaultListId": default,
+        })
+    };
+    let drop_req = |group: Value, column: &str| {
+        json!({
+            "kind": "projectViewDrop", "projectId": "p1", "column": column, "index": 0,
+            "groupListId": group, "now": NOW,
+            "lists": [
+                { "id": "web", "name": "Web", "projectId": "p1", "manualSortOrder": ["x"] },
+                { "id": "ios", "name": "iOS", "projectId": "p1" },
+            ],
+            "task": { "id": "a", "listIds": ["web"], "statusRole": "doing" },
+            "tasks": [
+                { "id": "a", "listIds": ["web"], "statusRole": "doing" },
+                { "id": "x", "listIds": ["web"], "statusRole": "ready" },
+            ],
+        })
+    };
+    vec![
+        case(
+            "sorted-by-list/one-group-per-list-a-task-in-two-is-in-both-and-drops-the-groups-own-chip",
+            rule,
+            view(true, json!({ "id": "v", "name": "v" }), lists()),
+            ok(json!({
+                "viewMode": "board", "sortBy": "list", "grouped": true, "defaultListId": "web",
+                "groups": [
+                    { "listId": "web", "taskIds": ["a", "b"],
+                      "chips": { "a": [], "b": ["ios", "home"] } },
+                    { "listId": "ios", "taskIds": ["b", "c"],
+                      "chips": { "b": ["web", "home"], "c": [] } },
+                ],
+            })),
+        ),
+        case(
+            "phone/opens-in-list-view-with-the-automatic-sort-and-every-chip-of-the-projects-lists",
+            rule,
+            view(false, json!({ "id": "v", "name": "v" }), lists()),
+            ok(json!({
+                "viewMode": "list", "sortBy": null, "grouped": false,
+                "groups": [{
+                    "listId": null, "taskIds": ["a", "b", "c"],
+                    "chips": { "a": ["web"], "b": ["web", "ios", "home"], "c": ["ios"] },
+                }],
+            })),
+        ),
+        case(
+            "chips/a-list-the-viewer-cannot-see-is-never-named",
+            rule,
+            view(false, json!({ "id": "v", "name": "v" }), lists()),
+            ok(json!({ "groups": [{ "chips": { "b": ["web", "ios", "home"] } }] })),
+        ),
+        case(
+            "filter/in-lists-limits-the-project-view-to-one-list",
+            rule,
+            view(
+                false,
+                json!({ "id": "v", "name": "v", "filterInLists": "list:ios" }),
+                lists(),
+            ),
+            ok(json!({ "groups": [{ "taskIds": ["b", "c"] }] })),
+        ),
+        case(
+            "project-with-one-list/yields-no-groups-and-no-chip-for-that-list",
+            rule,
+            view(
+                true,
+                json!({ "id": "v", "name": "v" }),
+                json!([{ "id": "web", "name": "Web", "projectId": "p1" }]),
+            ),
+            ok(json!({
+                "grouped": false,
+                "groups": [{ "listId": null, "taskIds": ["a", "b"], "chips": { "a": [], "b": [] } }],
+            })),
+        ),
+        case(
+            "new-task/in-a-group-goes-to-that-groups-list",
+            "projectViewNewTask",
+            new_task(json!("ios"), json!("list:web"), json!("web")),
+            ok(json!({ "listId": "ios" })),
+        ),
+        case(
+            "new-task/filtered-to-one-list-goes-there",
+            "projectViewNewTask",
+            new_task(Value::Null, json!("list:ios"), json!("web")),
+            ok(json!({ "listId": "ios" })),
+        ),
+        case(
+            "new-task/otherwise-the-chosen-default",
+            "projectViewNewTask",
+            new_task(Value::Null, Value::Null, json!("ios")),
+            ok(json!({ "listId": "ios" })),
+        ),
+        case(
+            "new-task/a-default-no-longer-among-the-lists-is-the-first",
+            "projectViewNewTask",
+            new_task(Value::Null, Value::Null, json!("gone")),
+            ok(json!({ "listId": "web" })),
+        ),
+        case(
+            "drop/in-a-group-writes-that-lists-manual-order",
+            "projectViewDrop",
+            drop_req(json!("web"), "ready"),
+            ok(json!({ "columnMove": { "statusRole": "ready" }, "manualOrder": ["a", "x"] })),
+        ),
+        case(
+            "drop/flat-board-another-column-changes-status-and_writes-no-order",
+            "projectViewDrop",
+            drop_req(Value::Null, "ready"),
+            ok(json!({ "columnMove": { "statusRole": "ready" }, "manualOrder": null })),
+        ),
+        case(
+            "drop/flat-board-within-a-column-writes-nothing",
+            "projectViewDrop",
+            drop_req(Value::Null, "doing"),
+            ok(json!({ "columnMove": null, "manualOrder": null })),
+        ),
+    ]
+}
+
+/// The text of `project-view.json` (ADEV-709).
+pub fn project_view_fixture() -> Result<String, String> {
+    render(
+        project_view_cases(),
+        "crates/astrid-rules/src/project_view.rs",
+        json!({
+            "canonicalSource": "astrid-web docs/specs/PROJECT_VIEW.md, core-first (ADEV-709): a project opens like a list whose tasks are the tasks of its lists. Sorted by List it is the lane board `board-rows.json` draws; otherwise one flat list or board. docs/CONTRACTS.md D77.",
+        }),
+    )
+}
+
 /// The text of `board-rows.json` (AWTD-1676).
 pub fn board_rows_fixture() -> Result<String, String> {
     render(
@@ -4174,6 +4332,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("board-rows.json", board_rows_fixture()?),
         ("task-attention.json", task_attention_fixture()?),
         ("board-view.json", board_view_fixture()?),
+        ("project-view.json", project_view_fixture()?),
         ("task-working.json", task_working_fixture()?),
         ("list-project-moves.json", list_project_moves_fixture()?),
         ("sidebar-projects.json", sidebar_projects_fixture()?),
