@@ -136,6 +136,13 @@ const LABELLED_FILLS: &[(&str, &str)] = &[
     ("accent", "accent-text"),
     ("accent-hover", "accent-text"),
     ("error", "accent-text"),
+    // A row's board-status pill is solid with a white label in every theme (ADEV-760).
+    ("status-fill-inbox", "status-fill-text"),
+    ("status-fill-waiting", "status-fill-text"),
+    ("status-fill-ready", "status-fill-text"),
+    ("status-fill-doing", "status-fill-text"),
+    ("status-fill-done", "status-fill-text"),
+    ("status-fill-custom", "status-fill-text"),
 ];
 
 /// WCAG 1.4.11 for a line that carries meaning on its own: the focus ring.
@@ -2294,6 +2301,24 @@ mod tests {
 
     /// The committed fills carry their labels in every theme, and the values are the ones the
     /// register records (DS26).
+    #[test]
+    fn every_board_status_has_a_solid_fill_in_every_theme_adev_760() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        for (name, theme) in &tokens.themes {
+            for kind in ["inbox", "waiting", "ready", "doing", "done", "custom"] {
+                let fill = format!("status-fill-{kind}");
+                assert!(theme.colours.contains_key(&fill), "{name}: {fill}");
+                assert!(
+                    LABELLED_FILLS.contains(&(fill.as_str(), "status-fill-text")),
+                    "{fill} is not held to 4.5:1"
+                );
+            }
+            assert!(theme.colours.contains_key("status-fill-text"), "{name}");
+        }
+    }
+
     #[test]
     fn the_committed_fills_carry_their_labels() {
         let root = crate::repo_root();
