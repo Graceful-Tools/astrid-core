@@ -65,9 +65,9 @@
     <string name="chat_toggle_tasks">Tâches</string>
     <string name="comment_attach_camera">Depuis l\'appareil photo</string>
     <string name="comment_attach_decision">Demander une décision</string>
-    <string name="comment_attach_documents">Depuis les documents</string>
+    <string name="comment_attach_documents">Depuis Fichiers</string>
     <string name="comment_attach_file">Joindre un fichier</string>
-    <string name="comment_attach_photos">Depuis les photos</string>
+    <string name="comment_attach_photos">Depuis Photos</string>
     <string name="comments">Commentaires</string>
     <string name="comments_add_placeholder">Ajouter un commentaire...</string>
     <string name="comments_count">Commentaires (%1$s)</string>

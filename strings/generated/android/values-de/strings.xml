@@ -63,9 +63,9 @@
     <string name="chat_send">Senden</string>
     <string name="chat_show_messages">Nachrichten einblenden</string>
     <string name="chat_toggle_tasks">Aufgaben</string>
-    <string name="comment_attach_camera">Von der Kamera</string>
+    <string name="comment_attach_camera">Mit Kamera</string>
     <string name="comment_attach_decision">Um eine Entscheidung bitten</string>
-    <string name="comment_attach_documents">Aus Dokumenten</string>
+    <string name="comment_attach_documents">Aus Dateien</string>
     <string name="comment_attach_file">Datei anhängen</string>
     <string name="comment_attach_photos">Aus Fotos</string>
     <string name="comments">Kommentare</string>

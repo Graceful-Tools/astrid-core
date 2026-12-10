@@ -641,13 +641,13 @@
     <value>Demander une décision</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>Depuis les documents</value>
+    <value>Depuis Fichiers</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>Joindre un fichier</value>
   </data>
   <data name="comment_attach_photos" xml:space="preserve">
-    <value>Depuis les photos</value>
+    <value>Depuis Photos</value>
   </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Joindre un fichier</value>

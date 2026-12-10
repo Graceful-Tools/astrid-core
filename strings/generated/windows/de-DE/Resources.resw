@@ -635,13 +635,13 @@
     <value>Um eine Entscheidung bitten</value>
   </data>
   <data name="comment_attach_camera" xml:space="preserve">
-    <value>Von der Kamera</value>
+    <value>Mit Kamera</value>
   </data>
   <data name="comment_attach_decision" xml:space="preserve">
     <value>Um eine Entscheidung bitten</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>Aus Dokumenten</value>
+    <value>Aus Dateien</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>Datei anhängen</value>

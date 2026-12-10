@@ -635,13 +635,13 @@
     <value>결정 요청</value>
   </data>
   <data name="comment_attach_camera" xml:space="preserve">
-    <value>카메라에서</value>
+    <value>카메라로 촬영</value>
   </data>
   <data name="comment_attach_decision" xml:space="preserve">
     <value>결정 요청</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>문서에서</value>
+    <value>파일에서</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>파일 첨부</value>

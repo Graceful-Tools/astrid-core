@@ -1,9 +1,6 @@
 {
   "$note": "Translations WRITTEN FOR THIS CATALOG, because no reachable catalog carries the key. See strings/README.md: these want a native speaker's pass, and correcting one here survives a re-run of seed-strings.mjs. Harvested translations are not in this file.",
 
-  "comment_attach.camera": { "de": "Von der Kamera", "es": "Desde la cámara", "fr": "Depuis l'appareil photo", "it": "Dalla fotocamera", "pt": "Da câmara", "nl": "Vanuit de camera", "ru": "С камеры", "ja": "カメラから", "ko": "카메라에서", "zh-CN": "从相机", "zh-TW": "從相機" },
-  "comment_attach.documents": { "de": "Aus Dokumenten", "es": "Desde documentos", "fr": "Depuis les documents", "it": "Dai documenti", "pt": "Dos documentos", "nl": "Uit documenten", "ru": "Из документов", "ja": "書類から", "ko": "문서에서", "zh-CN": "从文档", "zh-TW": "從文件" },
-  "comment_attach.photos": { "de": "Aus Fotos", "es": "Desde fotos", "fr": "Depuis les photos", "it": "Dalle foto", "pt": "Das fotos", "nl": "Uit foto’s", "ru": "Из фото", "ja": "写真から", "ko": "사진에서", "zh-CN": "从照片", "zh-TW": "從照片" },
   "agents.status.connected": { "de": "Verbunden", "es": "Conectado", "fr": "Connecté", "it": "Collegato", "pt": "Conectado", "nl": "Verbonden", "ru": "Подключён", "ja": "接続済み", "ko": "연결됨", "zh-CN": "已连接", "zh-TW": "已連接" },
   "agents.status.not_connected": { "de": "Nicht verbunden", "es": "No conectado", "fr": "Non connecté", "it": "Non collegato", "pt": "Não conectado", "nl": "Niet verbonden", "ru": "Не подключён", "ja": "未接続", "ko": "연결 안 됨", "zh-CN": "未连接", "zh-TW": "未連接" },
   "filter.lists.also_in": { "de": "Auch in {list}", "es": "También en {list}", "fr": "Aussi dans {list}", "it": "Anche in {list}", "pt": "Também em {list}", "nl": "Ook in {list}", "ru": "Также в {list}", "ja": "{list} にも含まれる", "ko": "{list}에도 포함", "zh-CN": "同时在{list}中", "zh-TW": "同時在{list}中" },

@@ -635,13 +635,13 @@
     <value>決定を依頼</value>
   </data>
   <data name="comment_attach_camera" xml:space="preserve">
-    <value>カメラから</value>
+    <value>カメラで撮影</value>
   </data>
   <data name="comment_attach_decision" xml:space="preserve">
     <value>決定を依頼</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>書類から</value>
+    <value>ファイルから</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>ファイルを添付</value>

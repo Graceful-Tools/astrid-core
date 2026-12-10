@@ -635,19 +635,19 @@
     <value>Pedir uma decisão</value>
   </data>
   <data name="comment_attach_camera" xml:space="preserve">
-    <value>Da câmara</value>
+    <value>Da câmera</value>
   </data>
   <data name="comment_attach_decision" xml:space="preserve">
     <value>Pedir uma decisão</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>Dos documentos</value>
+    <value>De Arquivos</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>Anexar arquivo</value>
   </data>
   <data name="comment_attach_photos" xml:space="preserve">
-    <value>Das fotos</value>
+    <value>De Fotos</value>
   </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Anexar um ficheiro</value>
