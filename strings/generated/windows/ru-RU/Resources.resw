@@ -641,13 +641,13 @@
     <value>Запросить решение</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>Из документов</value>
+    <value>Из «Файлов»</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>Прикрепить файл</value>
   </data>
   <data name="comment_attach_photos" xml:space="preserve">
-    <value>Из фото</value>
+    <value>Из «Фото»</value>
   </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>Прикрепить файл</value>

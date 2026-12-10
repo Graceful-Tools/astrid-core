@@ -7,8 +7,11 @@
     "board.empty.inbox",
     "board.empty.ready",
     "board.empty.waiting",
+    "comment_attach.camera",
     "comment_attach.decision",
+    "comment_attach.documents",
     "comment_attach.file",
+    "comment_attach.photos",
     "defaults.all_day",
     "filter.assigned_by",
     "filter.assigned_by.me",
@@ -141,9 +144,6 @@
     "tasks.tradeoffRatings.poor"
   ],
   "authored": [
-    "comment_attach.camera",
-    "comment_attach.documents",
-    "comment_attach.photos",
     "filter.lists.also_in",
     "filter.lists.also_in_unavailable",
     "agents.status.connected",

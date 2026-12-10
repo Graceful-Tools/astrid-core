@@ -635,19 +635,19 @@
     <value>请求决定</value>
   </data>
   <data name="comment_attach_camera" xml:space="preserve">
-    <value>从相机</value>
+    <value>用相机拍摄</value>
   </data>
   <data name="comment_attach_decision" xml:space="preserve">
     <value>请求决定</value>
   </data>
   <data name="comment_attach_documents" xml:space="preserve">
-    <value>从文档</value>
+    <value>从文件选取</value>
   </data>
   <data name="comment_attach_file" xml:space="preserve">
     <value>添加附件</value>
   </data>
   <data name="comment_attach_photos" xml:space="preserve">
-    <value>从照片</value>
+    <value>从照片选取</value>
   </data>
   <data name="comment_attach_file.Text" xml:space="preserve">
     <value>附加文件</value>

@@ -63,11 +63,11 @@
     <string name="chat_send">Verzenden</string>
     <string name="chat_show_messages">Berichten tonen</string>
     <string name="chat_toggle_tasks">Taken</string>
-    <string name="comment_attach_camera">Vanuit de camera</string>
+    <string name="comment_attach_camera">Met camera</string>
     <string name="comment_attach_decision">Om een beslissing vragen</string>
-    <string name="comment_attach_documents">Uit documenten</string>
+    <string name="comment_attach_documents">Uit Bestanden</string>
     <string name="comment_attach_file">Bestand bijvoegen</string>
-    <string name="comment_attach_photos">Uit foto’s</string>
+    <string name="comment_attach_photos">Uit Foto\'s</string>
     <string name="comments">Reacties</string>
     <string name="comments_add_placeholder">Opmerking toevoegen...</string>
     <string name="comments_count">Opmerkingen (%1$s)</string>
