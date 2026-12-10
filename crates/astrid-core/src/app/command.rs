@@ -1913,16 +1913,19 @@ pub enum Command {
     /// Which lists this person's multi-list board for a project draws as rows, and which could be
     /// added (AWTD-1676; web AWTD-1660). Read from `GET /api/v1/projects/{id}/board-rows`; offline,
     /// the last answer, with `fromCache: true`. Answers `{ projectId, savedListIds, rowListIds,
-    /// candidateListIds, canAddRow, fromCache }` — `savedListIds` is the server's (`null` for
+    /// candidateListIds, canAddRow, view, fromCache }` — `savedListIds` is the server's (`null` for
     /// nothing saved), `rowListIds` the rows to draw, in order ([`crate::board_rows::resolve`]).
+    /// `view` is the person's saved project view (web ADEV-735, ADEV-766): `{ viewMode, sortBy,
+    /// filter*, defaultListId }`, each `null` when unset, or `null` when the server sent none.
     ProjectBoardRows {
         project_id: String,
     },
-    /// Save a project board's rows (AWTD-1676): exactly one of the whole ordered `listIds`, a list
+    /// Save a project board's rows (AWTD-1676): at most one of the whole ordered `listIds`, a list
     /// to add at the end (`addListId`) or one to remove (`removeListId`) — the core does the
-    /// arithmetic against the rows it last drew. Online only, like web: it is a view preference
-    /// the server checks against what this person can see, not task data. Answers as
-    /// [`Command::ProjectBoardRows`].
+    /// arithmetic against the rows it last drew — and/or `view`, a patch of the project view
+    /// (ADEV-766: a key left out stays as saved, `null` clears it; the server validates it). One
+    /// of the four is required. Online only, like web: it is a view preference the server checks
+    /// against what this person can see, not task data. Answers as [`Command::ProjectBoardRows`].
     SaveProjectBoardRows {
         project_id: String,
         #[serde(default)]
@@ -1931,6 +1934,8 @@ pub enum Command {
         add_list_id: Option<String>,
         #[serde(default)]
         remove_list_id: Option<String>,
+        #[serde(default)]
+        view: Option<serde_json::Map<String, serde_json::Value>>,
     },
     /// One row of a project's multi-list board: `listId`'s cards under the PROJECT's columns, in
     /// [`Command::Board`]'s shape (AWTD-1676, D67). The row list's manual order and Done window

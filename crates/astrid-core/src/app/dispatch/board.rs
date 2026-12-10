@@ -147,12 +147,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         }
         Command::ProjectBoardRows { project_id } => {
             match app.context.boards().board_rows(&project_id).await {
-                Ok(saved) => board_rows(
-                    app,
-                    &project_id,
-                    saved.list_ids.as_deref(),
-                    saved.from_cache,
-                ),
+                Ok(saved) => board_rows(app, &project_id, &saved),
                 Err(error) => Response::failed(error.into()),
             }
         }
@@ -161,7 +156,18 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             list_ids,
             add_list_id,
             remove_list_id,
-        } => save_board_rows(app, &project_id, list_ids, add_list_id, remove_list_id).await,
+            view,
+        } => {
+            save_board_rows(
+                app,
+                &project_id,
+                list_ids,
+                add_list_id,
+                remove_list_id,
+                view,
+            )
+            .await
+        }
         Command::ProjectBoardRow {
             project_id,
             list_id,
@@ -519,8 +525,9 @@ fn board_row(
 }
 
 /// The answer to [`Command::ProjectBoardRows`] and [`Command::SaveProjectBoardRows`]: what the
-/// server holds, the rows that draws, and what *Add list* offers.
-fn board_rows(app: &App, project_id: &str, saved: Option<&[String]>, from_cache: bool) -> Response {
+/// server holds, the rows that draws, what *Add list* offers, and the saved project view.
+fn board_rows(app: &App, project_id: &str, held: &crate::services::SavedBoardRows) -> Response {
+    let saved = held.list_ids.as_deref();
     let lists = app.store.lists().unwrap_or_default();
     let rows: Vec<String> = crate::board_rows::resolve(saved, project_id, &lists)
         .into_iter()
@@ -536,7 +543,8 @@ fn board_rows(app: &App, project_id: &str, saved: Option<&[String]>, from_cache:
         "canAddRow": rows.len() < crate::board_rows::MAX_ROWS,
         "rowListIds": rows,
         "candidateListIds": candidates,
-        "fromCache": from_cache,
+        "view": held.view,
+        "fromCache": held.from_cache,
     }))
 }
 
@@ -547,6 +555,7 @@ async fn save_board_rows(
     list_ids: Option<Vec<String>>,
     add_list_id: Option<String>,
     remove_list_id: Option<String>,
+    view: Option<serde_json::Map<String, serde_json::Value>>,
 ) -> Response {
     let boards = app.context.boards();
     let current = || -> Vec<String> {
@@ -557,22 +566,29 @@ async fn save_board_rows(
             .map(|list| list.id.clone())
             .collect()
     };
-    let wanted = match (list_ids, add_list_id, remove_list_id) {
-        (Some(list_ids), None, None) => list_ids,
-        (None, Some(add), None) => crate::board_rows::add(&current(), &add),
-        (None, None, Some(remove)) => crate::board_rows::remove(&current(), &remove),
+    let wanted = match (list_ids, add_list_id, remove_list_id, view.is_some()) {
+        (Some(list_ids), None, None, _) => Some(list_ids),
+        (None, Some(add), None, _) => Some(crate::board_rows::add(&current(), &add)),
+        (None, None, Some(remove), _) => Some(crate::board_rows::remove(&current(), &remove)),
+        (None, None, None, true) => None,
         _ => {
             return Response::failed(Failure::bad_request(
-                "send exactly one of listIds, addListId and removeListId",
+                "send at most one of listIds, addListId and removeListId, and at least one of them or view",
             ))
         }
     };
-    let wanted = match crate::board_rows::normalize(&wanted) {
+    let wanted = match wanted
+        .map(|wanted| crate::board_rows::normalize(&wanted))
+        .transpose()
+    {
         Ok(wanted) => wanted,
         Err(refusal) => return Response::failed(Failure::bad_request(refusal.message())),
     };
-    match boards.save_board_rows(project_id, &wanted).await {
-        Ok(saved) => board_rows(app, project_id, Some(&saved), false),
+    match boards
+        .save_board_rows(project_id, wanted.as_deref(), view.as_ref())
+        .await
+    {
+        Ok(saved) => board_rows(app, project_id, &saved),
         Err(error) => Response::failed(error.into()),
     }
 }
