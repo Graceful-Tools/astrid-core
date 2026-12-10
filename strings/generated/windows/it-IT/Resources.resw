@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Cerca attività…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>Eliminare {0} attività?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>Eliminare {0} attività?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>Eliminare {0} attività?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>Eliminare {0} attività?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} attività saltate: non puoi modificarle</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} attività saltate: non puoi modificarle</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} attività saltata: non puoi modificarla</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} attività saltate: non puoi modificarle</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} attività saltate: l’attesa richiede una data o un blocco</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} attività saltate: l’attesa richiede una data o un blocco</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} attività saltata: l’attesa richiede una data o un blocco</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} attività saltate: l’attesa richiede una data o un blocco</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} attività saltate: non esistono più</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} attività saltate: non esistono più</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} attività saltata: non esiste più</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} attività saltate: non esistono più</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Invia</value>
   </data>

@@ -259,6 +259,19 @@
   "s.Content": "S",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "コメントを保存",
   "save_custom_repeat.Content": "カスタム繰り返しを保存",
+  "selection_delete_confirm": {
+    "other": "{arg0} 件のタスクを削除しますか？"
+  },
+  "selection_delete_yes": "削除",
+  "selection_skipped_cannot_edit": {
+    "other": "{arg0} 件のタスクをスキップしました: 編集権限がありません"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "{arg0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です"
+  },
+  "selection_skipped_not_found": {
+    "other": "{arg0} 件のタスクをスキップしました: 見つかりません"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "返信を送信",
   "send_a_test.Content": "テストを送信",
   "settings_agents_line": "AI アシスタントとコーディングエージェント（お客様の API キーを使用）",

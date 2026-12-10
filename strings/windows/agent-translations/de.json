@@ -3,6 +3,23 @@
   "list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Eigene Sortierung und Filter verwerfen und die Standardansicht der Liste sehen",
   "list_default_view_set.Content": "Als Standard für alle festlegen",
   "list_default_view_set.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Alle, die keine eigene Sortierung und keine eigenen Filter gewählt haben, sehen diese Ansicht",
+  "selection_delete_confirm": {
+    "one": "{arg0} Aufgabe löschen?",
+    "other": "{arg0} Aufgaben löschen?"
+  },
+  "selection_delete_yes": "Löschen",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} Aufgabe übersprungen: keine Bearbeitungsrechte",
+    "other": "{arg0} Aufgaben übersprungen: keine Bearbeitungsrechte"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} Aufgabe übersprungen: Warten braucht ein Datum oder einen Blocker",
+    "other": "{arg0} Aufgaben übersprungen: Warten braucht ein Datum oder einen Blocker"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} Aufgabe übersprungen: nicht mehr vorhanden",
+    "other": "{arg0} Aufgaben übersprungen: nicht mehr vorhanden"
+  },
   "stats_completed": "{arg0} abgeschlossen",
   "stats_inspired": "{arg0} inspiriert",
   "stats_supported": "{arg0} unterstützt"

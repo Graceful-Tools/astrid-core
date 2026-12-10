@@ -259,6 +259,19 @@
   "s.Content": "S",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "儲存留言",
   "save_custom_repeat.Content": "儲存自訂重複",
+  "selection_delete_confirm": {
+    "other": "刪除 {arg0} 個任務？"
+  },
+  "selection_delete_yes": "刪除",
+  "selection_skipped_cannot_edit": {
+    "other": "已略過 {arg0} 個任務：你無權編輯"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "已略過 {arg0} 個任務：等待需要日期或阻擋項目"
+  },
+  "selection_skipped_not_found": {
+    "other": "已略過 {arg0} 個任務：已不存在"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "傳送回覆",
   "send_a_test.Content": "傳送測試",
   "settings_agents_line": "AI 助理與程式碼代理，搭配你的 API 金鑰",

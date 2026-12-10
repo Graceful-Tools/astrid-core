@@ -655,6 +655,27 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Rechercher des tâches…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Rechercher des tâches…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Rechercher des tâches…",
+  "selection_delete_confirm": {
+    "one": "Supprimer {arg0} tâche ?",
+    "many": "Supprimer {arg0} tâches ?",
+    "other": "Supprimer {arg0} tâches ?"
+  },
+  "selection_delete_yes": "Supprimer",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} tâche ignorée : vous ne pouvez pas la modifier",
+    "many": "{arg0} tâches ignorées : vous ne pouvez pas les modifier",
+    "other": "{arg0} tâches ignorées : vous ne pouvez pas les modifier"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} tâche ignorée : l’attente demande une date ou un blocage",
+    "many": "{arg0} tâches ignorées : l’attente demande une date ou un blocage",
+    "other": "{arg0} tâches ignorées : l’attente demande une date ou un blocage"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} tâche ignorée : elle n’existe plus",
+    "many": "{arg0} tâches ignorées : elles n’existent plus",
+    "other": "{arg0} tâches ignorées : elles n’existent plus"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Envoyer",
   "send_2.Content": "Envoyer",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Envoyer la réponse",

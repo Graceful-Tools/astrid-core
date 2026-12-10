@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Rechercher des tâches…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>Supprimer {0} tâches ?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>Supprimer {0} tâches ?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>Supprimer {0} tâche ?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>Supprimer {0} tâches ?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} tâches ignorées : vous ne pouvez pas les modifier</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} tâches ignorées : vous ne pouvez pas les modifier</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} tâche ignorée : vous ne pouvez pas la modifier</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} tâches ignorées : vous ne pouvez pas les modifier</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} tâches ignorées : l’attente demande une date ou un blocage</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} tâches ignorées : l’attente demande une date ou un blocage</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} tâche ignorée : l’attente demande une date ou un blocage</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} tâches ignorées : l’attente demande une date ou un blocage</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} tâches ignorées : elles n’existent plus</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} tâches ignorées : elles n’existent plus</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} tâche ignorée : elle n’existe plus</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} tâches ignorées : elles n’existent plus</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Envoyer</value>
   </data>

@@ -655,6 +655,23 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Search tasks",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Search tasks",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Search tasks",
+  "selection_delete_confirm": {
+    "one": "Delete {arg0} task?",
+    "other": "Delete {arg0} tasks?"
+  },
+  "selection_delete_yes": "Delete",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} task skipped: you can't edit it",
+    "other": "{arg0} tasks skipped: you can't edit them"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} task skipped: waiting needs a date or a blocker",
+    "other": "{arg0} tasks skipped: waiting needs a date or a blocker"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} task skipped: it's no longer here",
+    "other": "{arg0} tasks skipped: they're no longer here"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Send",
   "send_2.Content": "Send",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Send reply",

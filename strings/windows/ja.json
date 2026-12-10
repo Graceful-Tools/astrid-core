@@ -655,6 +655,19 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "タスクを検索…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "タスクを検索…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "タスクを検索…",
+  "selection_delete_confirm": {
+    "other": "{arg0} 件のタスクを削除しますか？"
+  },
+  "selection_delete_yes": "削除",
+  "selection_skipped_cannot_edit": {
+    "other": "{arg0} 件のタスクをスキップしました: 編集権限がありません"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "{arg0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です"
+  },
+  "selection_skipped_not_found": {
+    "other": "{arg0} 件のタスクをスキップしました: 見つかりません"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "送信",
   "send_2.Content": "送信",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "返信を送信",

@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Buscar tareas…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>¿Eliminar {0} tareas?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>¿Eliminar {0} tareas?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>¿Eliminar {0} tarea?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>¿Eliminar {0} tareas?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} tareas omitidas: no puedes editarlas</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} tareas omitidas: no puedes editarlas</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} tarea omitida: no puedes editarla</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} tareas omitidas: no puedes editarlas</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} tareas omitidas: para esperar hace falta una fecha o un bloqueo</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} tareas omitidas: para esperar hace falta una fecha o un bloqueo</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} tarea omitida: para esperar hace falta una fecha o un bloqueo</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} tareas omitidas: para esperar hace falta una fecha o un bloqueo</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} tareas omitidas: ya no existen</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} tareas omitidas: ya no existen</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} tarea omitida: ya no existe</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} tareas omitidas: ya no existen</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Enviar</value>
   </data>

@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Aufgaben suchen</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>{0} Aufgaben löschen?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>{0} Aufgaben löschen?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>{0} Aufgabe löschen?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>{0} Aufgaben löschen?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: keine Bearbeitungsrechte</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: keine Bearbeitungsrechte</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} Aufgabe übersprungen: keine Bearbeitungsrechte</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: keine Bearbeitungsrechte</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: Warten braucht ein Datum oder einen Blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: Warten braucht ein Datum oder einen Blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} Aufgabe übersprungen: Warten braucht ein Datum oder einen Blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: Warten braucht ein Datum oder einen Blocker</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: nicht mehr vorhanden</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: nicht mehr vorhanden</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} Aufgabe übersprungen: nicht mehr vorhanden</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} Aufgaben übersprungen: nicht mehr vorhanden</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Senden</value>
   </data>

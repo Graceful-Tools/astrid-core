@@ -655,6 +655,31 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Поиск задач…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Поиск задач…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Поиск задач…",
+  "selection_delete_confirm": {
+    "one": "Удалить {arg0} задачу?",
+    "few": "Удалить {arg0} задачи?",
+    "many": "Удалить {arg0} задач?",
+    "other": "Удалить {arg0} задачи?"
+  },
+  "selection_delete_yes": "Удалить",
+  "selection_skipped_cannot_edit": {
+    "one": "Пропущена {arg0} задача: нет прав на изменение",
+    "few": "Пропущено {arg0} задачи: нет прав на изменение",
+    "many": "Пропущено {arg0} задач: нет прав на изменение",
+    "other": "Пропущено {arg0} задачи: нет прав на изменение"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "Пропущена {arg0} задача: для ожидания нужна дата или блокирующая задача",
+    "few": "Пропущено {arg0} задачи: для ожидания нужна дата или блокирующая задача",
+    "many": "Пропущено {arg0} задач: для ожидания нужна дата или блокирующая задача",
+    "other": "Пропущено {arg0} задачи: для ожидания нужна дата или блокирующая задача"
+  },
+  "selection_skipped_not_found": {
+    "one": "Пропущена {arg0} задача: не найдена",
+    "few": "Пропущено {arg0} задачи: не найдены",
+    "many": "Пропущено {arg0} задач: не найдены",
+    "other": "Пропущено {arg0} задачи: не найдены"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Отправить",
   "send_2.Content": "Отправить",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Отправить ответ",

@@ -907,6 +907,31 @@
     "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": {},
+    "selection_delete_confirm": {
+      "args": [
+        "arg0"
+      ],
+      "plural": true
+    },
+    "selection_delete_yes": {},
+    "selection_skipped_cannot_edit": {
+      "args": [
+        "arg0"
+      ],
+      "plural": true
+    },
+    "selection_skipped_needs_wait": {
+      "args": [
+        "arg0"
+      ],
+      "plural": true
+    },
+    "selection_skipped_not_found": {
+      "args": [
+        "arg0"
+      ],
+      "plural": true
+    },
     "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "send_2.Content": {},
     "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},

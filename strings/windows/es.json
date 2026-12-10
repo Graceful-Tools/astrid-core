@@ -655,6 +655,27 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Buscar tareas…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Buscar tareas…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Buscar tareas…",
+  "selection_delete_confirm": {
+    "one": "¿Eliminar {arg0} tarea?",
+    "many": "¿Eliminar {arg0} tareas?",
+    "other": "¿Eliminar {arg0} tareas?"
+  },
+  "selection_delete_yes": "Eliminar",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} tarea omitida: no puedes editarla",
+    "many": "{arg0} tareas omitidas: no puedes editarlas",
+    "other": "{arg0} tareas omitidas: no puedes editarlas"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} tarea omitida: para esperar hace falta una fecha o un bloqueo",
+    "many": "{arg0} tareas omitidas: para esperar hace falta una fecha o un bloqueo",
+    "other": "{arg0} tareas omitidas: para esperar hace falta una fecha o un bloqueo"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} tarea omitida: ya no existe",
+    "many": "{arg0} tareas omitidas: ya no existen",
+    "other": "{arg0} tareas omitidas: ya no existen"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Enviar",
   "send_2.Content": "Enviar",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Enviar respuesta",

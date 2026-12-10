@@ -259,6 +259,19 @@
   "s.Content": "S",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "댓글 저장",
   "save_custom_repeat.Content": "사용자 지정 반복 저장",
+  "selection_delete_confirm": {
+    "other": "작업 {arg0}개를 삭제할까요?"
+  },
+  "selection_delete_yes": "삭제",
+  "selection_skipped_cannot_edit": {
+    "other": "작업 {arg0}개를 건너뛰었습니다: 편집 권한이 없습니다"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "작업 {arg0}개를 건너뛰었습니다: 대기하려면 날짜나 차단 항목이 필요합니다"
+  },
+  "selection_skipped_not_found": {
+    "other": "작업 {arg0}개를 건너뛰었습니다: 더 이상 없습니다"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "답글 보내기",
   "send_a_test.Content": "테스트 보내기",
   "settings_agents_line": "AI 어시스턴트와 코딩 에이전트, 내 API 키 사용",

@@ -655,6 +655,19 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "搜尋任務…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "搜尋任務…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "搜尋任務…",
+  "selection_delete_confirm": {
+    "other": "刪除 {arg0} 個任務？"
+  },
+  "selection_delete_yes": "刪除",
+  "selection_skipped_cannot_edit": {
+    "other": "已略過 {arg0} 個任務：你無權編輯"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "已略過 {arg0} 個任務：等待需要日期或阻擋項目"
+  },
+  "selection_skipped_not_found": {
+    "other": "已略過 {arg0} 個任務：已不存在"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "傳送",
   "send_2.Content": "傳送",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "傳送回覆",

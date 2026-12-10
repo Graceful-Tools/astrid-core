@@ -655,6 +655,23 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Aufgaben suchen",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Aufgaben suchen",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Aufgaben suchen",
+  "selection_delete_confirm": {
+    "one": "{arg0} Aufgabe löschen?",
+    "other": "{arg0} Aufgaben löschen?"
+  },
+  "selection_delete_yes": "Löschen",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} Aufgabe übersprungen: keine Bearbeitungsrechte",
+    "other": "{arg0} Aufgaben übersprungen: keine Bearbeitungsrechte"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} Aufgabe übersprungen: Warten braucht ein Datum oder einen Blocker",
+    "other": "{arg0} Aufgaben übersprungen: Warten braucht ein Datum oder einen Blocker"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} Aufgabe übersprungen: nicht mehr vorhanden",
+    "other": "{arg0} Aufgaben übersprungen: nicht mehr vorhanden"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Senden",
   "send_2.Content": "Senden",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Antwort senden",

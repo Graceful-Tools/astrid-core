@@ -655,6 +655,19 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "搜索任务…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "搜索任务…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "搜索任务…",
+  "selection_delete_confirm": {
+    "other": "删除 {arg0} 个任务？"
+  },
+  "selection_delete_yes": "删除",
+  "selection_skipped_cannot_edit": {
+    "other": "已跳过 {arg0} 个任务：你无权编辑"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "已跳过 {arg0} 个任务：等待需要日期或阻塞项"
+  },
+  "selection_skipped_not_found": {
+    "other": "已跳过 {arg0} 个任务：已不存在"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "发送",
   "send_2.Content": "发送",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "发送回复",
