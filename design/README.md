@@ -138,6 +138,11 @@ are the accent on a light theme and the accent's dark ink on a dark one, as is D
 medium amber is 1.67:1 on a light card (DS22). Any other accent or error line on a dark surface (a
 border, a ring a client draws from `accent`) should read the ink there.
 
+**A board-status pill is a solid fill** (ADEV-760): `status-fill-inbox`, `-waiting`, `-ready`,
+`-doing`, `-done` and `-custom` (red, amber, green, teal, the accent blue, grey) carry
+`status-fill-text` (white, `accent-text`) in light, dark and Ocean. The generator holds each pair to
+4.5:1 as it does the accent's. The washes above stay for marks and tints, not for a pill's label.
+
 The generator holds each ink to 4.5:1 on `bg-secondary`, on the card (`bg-hover` in a light theme,
 `bg-secondary` in a dark one; DS9) and on its own 12% wash over the card. The page is not checked:
 Ocean's is cyan, where an ink is 3.1-3.5:1, and a status colour belongs on a card there.
