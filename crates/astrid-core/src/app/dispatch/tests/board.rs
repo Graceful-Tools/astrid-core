@@ -1367,6 +1367,7 @@ async fn the_board_rows_are_read_from_the_server_and_drawn_offline_awtd_1676() {
             "rowListIds": ["web", "ios"],
             "candidateListIds": ["home", "other"],
             "canAddRow": true,
+            "view": null,
             "fromCache": false,
         })
     );
@@ -1496,6 +1497,72 @@ async fn saving_the_board_rows_puts_the_whole_ordered_list_awtd_1676() {
     )
     .await;
     assert_eq!(cached["value"]["rowListIds"], json!(["ios", "home"]));
+}
+
+/// The person's project view (view mode, sort, filters, default list) is read from and saved to
+/// the server's board-rows row, so it follows them to every device, and an offline open draws the
+/// last one (ADEV-766; web ADEV-735). A view-only save sends only the patch, never `listIds`.
+#[tokio::test]
+async fn the_project_view_is_read_and_saved_with_the_board_rows_adev_766() {
+    let view = json!({
+        "viewMode": "board", "sortBy": "list", "filterPriority": null, "filterAssignee": null,
+        "filterDueDate": null, "filterCompletion": null, "filterRepeating": null,
+        "filterAssignedBy": null, "filterInLists": null, "defaultListId": "ios",
+    });
+    let mut changed = view.clone();
+    changed["viewMode"] = json!("list");
+    changed["sortBy"] = json!("when");
+    let (app, transport) = board_rows_app(
+        StubTransport::new()
+            .push_json(
+                "/projects/p1/board-rows",
+                200,
+                json!({ "listIds": ["web"], "view": view }),
+            )
+            .push_json(
+                "/projects/p1/board-rows",
+                200,
+                json!({ "listIds": ["web"], "view": changed }),
+            )
+            .push(
+                "/projects/p1/board-rows",
+                Err(crate::api::TransportError::Unreachable("offline".into())),
+            ),
+    );
+
+    let read = call(
+        &app,
+        json!({ "kind": "projectBoardRows", "projectId": "p1" }),
+    )
+    .await;
+    assert_eq!(read["ok"], true, "{read}");
+    assert_eq!(read["value"]["view"], view);
+
+    let saved = call(
+        &app,
+        json!({
+            "kind": "saveProjectBoardRows", "projectId": "p1",
+            "view": { "viewMode": "list", "sortBy": "when" },
+        }),
+    )
+    .await;
+    assert_eq!(saved["ok"], true, "{saved}");
+    assert_eq!(saved["value"]["view"], changed);
+    assert_eq!(saved["value"]["rowListIds"], json!(["web"]));
+    let put = &transport.requests()[1];
+    assert_eq!(put.method, crate::api::Method::Put);
+    let body: serde_json::Value =
+        serde_json::from_slice(put.body.as_deref().expect("a body")).expect("JSON");
+    assert_eq!(body, json!({ "viewMode": "list", "sortBy": "when" }));
+
+    let offline = call(
+        &app,
+        json!({ "kind": "projectBoardRows", "projectId": "p1" }),
+    )
+    .await;
+    assert_eq!(offline["value"]["fromCache"], true);
+    assert_eq!(offline["value"]["view"], changed);
+    assert_eq!(offline["value"]["rowListIds"], json!(["web"]));
 }
 
 /// One row of the board: the row list's cards under the PROJECT's columns (AWTD-1676, D67).
