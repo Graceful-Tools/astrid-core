@@ -1127,6 +1127,12 @@ pub fn check(root: &Path) -> ExitCode {
         }
     };
 
+    let twins = ios_twins(root);
+    if !twins.is_empty() {
+        eprintln!("{}", twins.join("\n"));
+        return ExitCode::FAILURE;
+    }
+
     let mut stale = 0usize;
     for (relative, expected) in &files {
         match std::fs::read_to_string(root.join(relative)) {
@@ -1168,6 +1174,158 @@ pub fn check(root: &Path) -> ExitCode {
         astrid_rules::copy::keys().len(),
     );
     ExitCode::SUCCESS
+}
+
+// ── Authored words that iOS already translates (ADEV-776) ───────────────────────────────────────
+
+/// The form two strings are compared in when asking "is this the same English": case, spacing, a
+/// trailing ellipsis and any placeholder (`{list}`, `%@`, `%1$@`) do not change what is said.
+/// The same rule as `sameWords` in scripts/catalogs.mjs.
+fn same_words(text: &str) -> String {
+    let mut plain = String::with_capacity(text.len());
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '{' => {
+                for next in chars.by_ref() {
+                    if next == '}' {
+                        break;
+                    }
+                }
+                plain.push(' ');
+            }
+            '%' => {
+                while let Some(&next) = chars.peek() {
+                    chars.next();
+                    if next.is_ascii_alphabetic() || next == '@' || next == '%' {
+                        break;
+                    }
+                }
+                plain.push(' ');
+            }
+            _ => plain.push(c),
+        }
+    }
+    plain
+        .trim_end_matches(['.', '\u{2026}'])
+        .split_whitespace()
+        .collect::<Vec<_>>()
+        .join(" ")
+        .to_lowercase()
+}
+
+/// An iOS `Localizable.strings` as key → value. Comments are skipped first, since a quote inside
+/// one would otherwise start a phantom entry.
+fn parse_apple_strings(source: &str) -> BTreeMap<String, String> {
+    let mut table = BTreeMap::new();
+    let mut quoted: Vec<String> = Vec::new();
+    let mut chars = source.chars().peekable();
+    let mut current: Option<String> = None;
+    while let Some(c) = chars.next() {
+        match (&mut current, c) {
+            (Some(text), '\\') => match chars.next() {
+                Some('n') => text.push('\n'),
+                Some(other) => text.push(other),
+                None => {}
+            },
+            (Some(_), '"') => quoted.extend(current.take()),
+            (Some(text), other) => text.push(other),
+            (None, '"') => current = Some(String::new()),
+            (None, '/') if chars.peek() == Some(&'*') => {
+                let mut last = ' ';
+                for next in chars.by_ref() {
+                    if last == '*' && next == '/' {
+                        break;
+                    }
+                    last = next;
+                }
+            }
+            (None, '/') if chars.peek() == Some(&'/') => {
+                for next in chars.by_ref() {
+                    if next == '\n' {
+                        break;
+                    }
+                }
+            }
+            (None, ';') => {
+                if let [key, value] = quoted.as_slice() {
+                    table.insert(key.clone(), value.clone());
+                }
+                quoted.clear();
+            }
+            _ => {}
+        }
+    }
+    table
+}
+
+/// Every key `provenance.json` records as `authored` whose English is also an iOS string.
+///
+/// iOS translates that English in eleven languages, so the key should have been harvested. It is
+/// authored only because the seeder ran without astrid-ios beside it and fell back to
+/// `authored-translations.json` without saying so (ADEV-755 shipped hand-written
+/// "From Camera"/"From Documents"/"From Photos" that way).
+fn ios_twin_problems(
+    authored: &[String],
+    catalog: &Catalog,
+    ios_english: &BTreeMap<String, String>,
+) -> Vec<String> {
+    let mut by_words: BTreeMap<String, &str> = BTreeMap::new();
+    for (ios_key, text) in ios_english {
+        by_words.entry(same_words(text)).or_insert(ios_key);
+    }
+    let mut problems = Vec::new();
+    for key in authored {
+        let Some(Message::Simple(text)) = catalog.messages.get("en").and_then(|t| t.get(key))
+        else {
+            continue;
+        };
+        let words = same_words(text);
+        if words.is_empty() {
+            continue;
+        }
+        if let Some(ios_key) = by_words.get(&words) {
+            problems.push(format!(
+                "{key} (\"{text}\") is recorded as authored in strings/provenance.json, but \
+                 astrid-ios already translates the same English as {ios_key}. Run \
+                 `node scripts/seed-strings.mjs` with astrid-ios beside this checkout so it is \
+                 harvested (ADEV-776)."
+            ));
+        }
+    }
+    problems
+}
+
+/// iOS's English strings, if astrid-ios is beside this checkout (or named by `ASTRID_IOS_DIR`).
+fn ios_english(root: &Path) -> Option<BTreeMap<String, String>> {
+    let ios = std::env::var_os("ASTRID_IOS_DIR")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| root.join("..").join("astrid-ios"));
+    let file = ios.join("Astrid App/Resources/Localizations/en.lproj/Localizable.strings");
+    std::fs::read_to_string(file)
+        .ok()
+        .map(|source| parse_apple_strings(&source))
+}
+
+/// The iOS-twin check, where astrid-ios is present. CI's `consumer pins` job and a developer's full
+/// checkout have it; a fork does not, and is told so rather than failed.
+fn ios_twins(root: &Path) -> Vec<String> {
+    let Some(ios) = ios_english(root) else {
+        println!("skipped  authored-vs-iOS check: astrid-ios is not beside this checkout");
+        return Vec::new();
+    };
+    let Ok(catalog) = read_catalog(root) else {
+        return Vec::new();
+    };
+    let authored: Vec<String> = read_json(&root.join(SOURCE).join("provenance.json"))
+        .ok()
+        .and_then(|value| value.get("authored").cloned())
+        .and_then(|list| list.as_array().cloned())
+        .into_iter()
+        .flatten()
+        .filter_map(|key| key.as_str().map(str::to_string))
+        .collect();
+    ios_twin_problems(&authored, &catalog, &ios)
 }
 
 /// Generated files on disk that `all_outputs` no longer names.
@@ -1590,6 +1748,35 @@ mod tests {
 
     fn about<'a>(problems: &'a [String], key: &str) -> Vec<&'a String> {
         problems.iter().filter(|p| p.contains(key)).collect()
+    }
+
+    /// ADEV-776: a key recorded as authored whose English iOS already translates fails, because
+    /// the seeder was run without astrid-ios and fell back to hand-written words.
+    #[test]
+    fn adev776_an_authored_key_ios_already_translates_fails() {
+        let catalog = catalog_of(&[
+            ("comment_attach.camera", spec(&[]), "From Camera"),
+            ("repeat.daily", spec(&[]), "Daily"),
+            (
+                "tasks.addTaskToList",
+                spec(&["list"]),
+                "Add a task to {list}",
+            ),
+        ]);
+        let ios = parse_apple_strings(
+            "/* a \"comment\" */\n\"photo.camera\" = \"From Camera\";\n\"x\" = \"Add a task to %@\";\n",
+        );
+        let authored: Vec<String> = [
+            "comment_attach.camera",
+            "repeat.daily",
+            "tasks.addTaskToList",
+        ]
+        .map(String::from)
+        .to_vec();
+        let found = ios_twin_problems(&authored, &catalog, &ios);
+        assert_eq!(found.len(), 2, "{found:?}");
+        assert!(found[0].contains("comment_attach.camera") && found[0].contains("photo.camera"));
+        assert!(found[1].contains("tasks.addTaskToList"));
     }
 
     /// Jon chose option 1: the strings iOS and web share go into the catalog in a section of their
