@@ -57,6 +57,10 @@ pub enum StatusOutcome {
 pub struct SavedBoardRows {
     /// The server's `listIds`: `None` for nothing saved — the project's own lists.
     pub list_ids: Option<Vec<String>>,
+    /// The person's saved project view (web ADEV-735, core ADEV-766): the server's `view` object —
+    /// `viewMode`, `sortBy`, the `filter*` strings and `defaultListId`, each `null` when unset.
+    /// `None` when the server sent none. The server validates the fields; the core passes them on.
+    pub view: Option<serde_json::Map<String, serde_json::Value>>,
     /// The server could not be reached, and this is the last answer kept.
     pub from_cache: bool,
 }
@@ -64,6 +68,21 @@ pub struct SavedBoardRows {
 /// Where a project's last-read rows are kept. Metadata, so sign-out forgets them with the rest.
 fn board_rows_key(project_id: &str) -> String {
     format!("project-board-rows.{project_id}")
+}
+
+/// Where a project's last-read view is kept, beside its rows (ADEV-766).
+fn project_view_key(project_id: &str) -> String {
+    format!("project-board-view.{project_id}")
+}
+
+/// The `view` of a board-rows answer: an object, or `None` when absent or not one.
+fn read_project_view(
+    answer: &serde_json::Value,
+) -> Option<serde_json::Map<String, serde_json::Value>> {
+    answer
+        .get("view")
+        .and_then(|view| view.as_object())
+        .cloned()
 }
 
 /// The `listIds` of a board-rows answer: `null` or absent for nothing saved; anything else that is
@@ -392,14 +411,18 @@ impl BoardService {
         match self.context.client.send(request).await {
             Ok(answer) => {
                 let list_ids = read_board_rows(&answer)?;
+                let view = read_project_view(&answer);
                 self.keep_board_rows(project_id, list_ids.as_deref())?;
+                self.keep_project_view(project_id, view.as_ref())?;
                 Ok(SavedBoardRows {
                     list_ids,
+                    view,
                     from_cache: false,
                 })
             }
             Err(error) if error.is_retryable() => Ok(SavedBoardRows {
                 list_ids: self.cached_board_rows(project_id)?,
+                view: self.cached_project_view(project_id)?,
                 from_cache: true,
             }),
             Err(error) => Err(error.into()),
@@ -416,24 +439,79 @@ impl BoardService {
             .flatten())
     }
 
-    /// Save the rows, in order. Straight to the server and not through the Outbox, as web and the
-    /// Mac do it: a view preference the server checks against what this person can see, which
-    /// refuses the whole write (403) when one list is not. The kept answer changes only when the
-    /// server took it. `list_ids` should already be [`crate::board_rows::normalize`]d.
+    /// The view last read or saved for `project_id`, or `None` for nothing kept (ADEV-766).
+    pub fn cached_project_view(
+        &self,
+        project_id: &str,
+    ) -> Result<Option<serde_json::Map<String, serde_json::Value>>> {
+        Ok(self
+            .context
+            .store
+            .metadata(&project_view_key(project_id))?
+            .and_then(|kept| {
+                serde_json::from_str::<Option<serde_json::Map<String, serde_json::Value>>>(&kept)
+                    .ok()
+            })
+            .flatten())
+    }
+
+    /// Save the rows, in order, and/or part of the project view. Straight to the server and not
+    /// through the Outbox, as web and the Mac do it: a view preference the server checks against
+    /// what this person can see, which refuses the whole write (403) when one list is not. The
+    /// kept answer changes only when the server took it. `list_ids` should already be
+    /// [`crate::board_rows::normalize`]d; `None` leaves the rows as saved. `view` is a patch: a key
+    /// left out stays as saved, `null` clears it (ADEV-766).
     pub async fn save_board_rows(
         &self,
         project_id: &str,
-        list_ids: &[String],
-    ) -> Result<Vec<String>> {
+        list_ids: Option<&[String]>,
+        view: Option<&serde_json::Map<String, serde_json::Value>>,
+    ) -> Result<SavedBoardRows> {
+        let mut body = view.cloned().unwrap_or_default();
+        if let Some(list_ids) = list_ids {
+            body.insert("listIds".into(), json!(list_ids));
+        }
         let request = self
             .context
             .client
             .put(endpoints::project_board_rows(project_id))
-            .value(json!({ "listIds": list_ids }));
+            .value(serde_json::Value::Object(body));
         let answer = self.context.client.send(request).await?;
-        let saved = read_board_rows(&answer)?.unwrap_or_else(|| list_ids.to_vec());
-        self.keep_board_rows(project_id, Some(&saved))?;
-        Ok(saved)
+        let saved = match (read_board_rows(&answer)?, list_ids) {
+            (Some(saved), _) => Some(saved),
+            (None, Some(sent)) => Some(sent.to_vec()),
+            (None, None) => self.cached_board_rows(project_id)?,
+        };
+        self.keep_board_rows(project_id, saved.as_deref())?;
+        let view = match read_project_view(&answer) {
+            Some(view) => Some(view),
+            None => {
+                let mut kept = self.cached_project_view(project_id)?.unwrap_or_default();
+                if let Some(patch) = view {
+                    kept.extend(patch.clone());
+                }
+                (!kept.is_empty()).then_some(kept)
+            }
+        };
+        self.keep_project_view(project_id, view.as_ref())?;
+        Ok(SavedBoardRows {
+            list_ids: saved,
+            view,
+            from_cache: false,
+        })
+    }
+
+    fn keep_project_view(
+        &self,
+        project_id: &str,
+        view: Option<&serde_json::Map<String, serde_json::Value>>,
+    ) -> Result<()> {
+        let kept = serde_json::to_string(&view)
+            .map_err(|error| crate::api::ApiError::Decode(error.to_string()))?;
+        Ok(self
+            .context
+            .store
+            .set_metadata(&project_view_key(project_id), &kept)?)
     }
 
     fn keep_board_rows(&self, project_id: &str, list_ids: Option<&[String]>) -> Result<()> {
