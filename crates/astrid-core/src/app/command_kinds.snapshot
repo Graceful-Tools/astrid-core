@@ -110,6 +110,7 @@ markAllNotificationsRead
 markNotificationsRead
 mintAccessToken
 mintTransportCredentials
+moveProjectViewCard
 moveTaskToColumn
 myTasksFilters
 myTasksList
@@ -127,6 +128,8 @@ profileStats
 profileTasks
 projectBoardRow
 projectBoardRows
+projectView
+projectViewNewTaskList
 projects
 publicList
 publicLists

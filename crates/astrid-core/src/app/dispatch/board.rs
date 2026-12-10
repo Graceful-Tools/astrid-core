@@ -178,6 +178,35 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Ok(done_since) => board_row(app, &project_id, &list_id, limit, ids_only, done_since),
             Err(failure) => Response::failed(failure),
         },
+        Command::ProjectView {
+            project_id,
+            wide,
+            view_mode,
+            limit,
+        } => project_view(app, &project_id, wide, view_mode.as_deref(), limit),
+        Command::ProjectViewNewTaskList {
+            project_id,
+            group_list_id,
+        } => project_view_new_task_list(app, &project_id, group_list_id.as_deref()),
+        Command::MoveProjectViewCard {
+            project_id,
+            task_id,
+            column,
+            index,
+            group_list_id,
+            wait,
+        } => {
+            move_project_view_card(
+                app,
+                &project_id,
+                &task_id,
+                &column,
+                index,
+                group_list_id.as_deref(),
+                &wait,
+            )
+            .await
+        }
         // `super::run` is one exhaustive match over every variant and the groups it routes are
         // disjoint, so the compiler has already proved nothing else reaches this arm.
         _ => misrouted("board"),
@@ -940,57 +969,285 @@ pub(super) async fn drop_board_card(
     );
     let moved = &placed.column_move;
 
-    // The Waiting rules first, before anything is written — see `move_to_column`.
-    let wait_due = match parse_wait_due(wait) {
-        Ok(due) => due,
+    let task = match write_column_move(app, &task, moved, wait).await {
+        Ok(task) => task,
         Err(failure) => return Response::failed(failure),
     };
-    let resolved = match resolve_waiting(
+    let list = match write_manual_order(app, opened, &placed.manual_order) {
+        Ok(list) => list,
+        Err(failure) => return Response::failed(failure),
+    };
+    Response::ok(serde_json::json!({ "task": task, "list": list }))
+}
+
+/// What a card's drop writes to the card: the Waiting rules first, before anything is written (see
+/// [`move_to_column`]); then the completion change through the completion service, the lists and
+/// the role. The tail a board drop and a project-view drop share.
+async fn write_column_move(
+    app: &App,
+    task: &crate::model::Task,
+    moved: &crate::board::ColumnMove,
+    wait: &WaitOptions,
+) -> Result<crate::model::Task, Failure> {
+    let task_id = &task.id;
+    let wait_due = parse_wait_due(wait)?;
+    let resolved = resolve_waiting(
         app,
-        &task,
+        task,
         Some(moved.status_role.clone()),
         wait_due.map(Some),
         wait,
-    ) {
-        Ok(resolved) => resolved,
-        Err(failure) => return Response::failed(failure),
-    };
+    )?;
 
     if moved.completed != task.completed {
-        if let Err(error) = app
-            .context
+        app.context
             .tasks()
             .complete(task_id, moved.completed, None, None)
-        {
-            return Response::failed(error.into());
-        }
+            .map_err(Failure::from)?;
     }
     if moved.list_ids != task.effective_list_ids() {
-        if let Err(error) = app
-            .context
+        app.context
             .tasks()
             .set_lists(task_id, moved.list_ids.clone())
-        {
-            return Response::failed(error.into());
-        }
+            .map_err(Failure::from)?;
     }
-    if let Err(failure) = attach_wait_blocker(app, task_id, wait).await {
-        return Response::failed(failure);
-    }
+    attach_wait_blocker(app, task_id, wait).await?;
     let changes = waiting_changes(&resolved, wait_due, wait);
-    let task = match app.context.tasks().update(task_id, &changes) {
-        Ok(task) => task,
-        Err(error) => return Response::failed(error.into()),
-    };
+    app.context
+        .tasks()
+        .update(task_id, &changes)
+        .map_err(Failure::from)
+}
 
-    let list_changes = crate::services::ListChanges {
-        manual_sort_order: Some(placed.manual_order.clone()),
-        sort_by: (opened.sort_by.as_deref() != Some("manual")).then(|| Some("manual".to_string())),
+/// A list's manual order after a drop, with its sort set to manual so the order shows.
+fn write_manual_order(
+    app: &App,
+    list: &crate::model::TaskList,
+    order: &[String],
+) -> Result<crate::model::TaskList, Failure> {
+    let changes = crate::services::ListChanges {
+        manual_sort_order: Some(order.to_vec()),
+        sort_by: (list.sort_by.as_deref() != Some("manual")).then(|| Some("manual".to_string())),
         ..Default::default()
     };
-    let list = match app.context.lists().update(list_id, &list_changes) {
-        Ok(list) => list,
+    app.context
+        .lists()
+        .update(&list.id, &changes)
+        .map_err(Failure::from)
+}
+
+// ─── The project view (ADEV-782; astrid_rules::project_view, ADEV-709) ───────────────────────
+//
+// The rules take every list and task as arguments, which suits a shell that holds them. A shell
+// that asks the core (Windows, Android) names the project and gets the view built from the store:
+// the data assembly is here, the arrangement is the rule's.
+
+/// The project's lists that draw as rows, and the person's saved project view, as cached.
+struct SavedProjectView {
+    saved_list_ids: Option<Vec<String>>,
+    view: Option<serde_json::Map<String, serde_json::Value>>,
+}
+
+fn saved_project_view(app: &App, project_id: &str) -> Result<SavedProjectView, Failure> {
+    let boards = app.context.boards();
+    Ok(SavedProjectView {
+        saved_list_ids: boards
+            .cached_board_rows(project_id)
+            .map_err(Failure::from)?,
+        view: boards
+            .cached_project_view(project_id)
+            .map_err(Failure::from)?,
+    })
+}
+
+impl SavedProjectView {
+    fn text(&self, key: &str) -> Option<&str> {
+        self.view.as_ref()?.get(key)?.as_str()
+    }
+
+    /// The saved sort and filters as the list the rules read them from. `viewMode` and
+    /// `defaultListId` are the view's own, not a list's.
+    fn as_list(&self) -> crate::model::TaskList {
+        let mut list = serde_json::Map::new();
+        list.insert("id".into(), "project-view".into());
+        list.insert("name".into(), "".into());
+        for (key, value) in self.view.iter().flatten() {
+            if !value.is_null() && !matches!(key.as_str(), "viewMode" | "defaultListId") {
+                list.insert(key.clone(), value.clone());
+            }
+        }
+        serde_json::from_value(serde_json::Value::Object(list))
+            .unwrap_or_else(|_| crate::model::TaskList::new("project-view", ""))
+    }
+}
+
+fn project_view(
+    app: &App,
+    project_id: &str,
+    wide: bool,
+    view_mode: Option<&str>,
+    limit: Option<usize>,
+) -> Response {
+    let saved = match saved_project_view(app, project_id) {
+        Ok(saved) => saved,
+        Err(failure) => return Response::failed(failure),
+    };
+    let lists = app.store.lists().unwrap_or_default();
+    let row_ids: Vec<String> =
+        crate::board_rows::resolve(saved.saved_list_ids.as_deref(), project_id, &lists)
+            .into_iter()
+            .map(|list| list.id.clone())
+            .collect();
+    let tasks = app.store.tasks_in_lists(&row_ids).unwrap_or_default();
+    let columns = board_columns_with_rows(app, Some(project_id), &lists);
+    let me = app.context.account().current_user_id().ok().flatten();
+    let (now, offset) = (app.clock.now(), app.clock.utc_offset());
+    let view = saved.as_list();
+    let view_mode = view_mode.or_else(|| saved.text("viewMode"));
+    let built = astrid_rules::project_view::build(&astrid_rules::project_view::Request {
+        project_id,
+        saved_list_ids: saved.saved_list_ids.as_deref(),
+        lists: &lists,
+        tasks: &tasks,
+        view: &view,
+        view_mode,
+        default_list_id: saved.text("defaultListId"),
+        columns: &columns,
+        current_user_id: me.as_deref(),
+        wide,
+        now,
+        offset,
+    });
+
+    // Each drawn task's row once, however many groups and columns name it: the ids in the order
+    // first drawn.
+    let mut drawn: Vec<&str> = Vec::new();
+    for group in &built.groups {
+        let named = group.task_ids.iter().chain(
+            group
+                .columns
+                .iter()
+                .flat_map(|column| column.task_ids.iter()),
+        );
+        for id in named {
+            if !drawn.contains(&id.as_str()) {
+                drawn.push(id);
+            }
+        }
+    }
+    let shown: Vec<&crate::model::Task> = drawn
+        .iter()
+        .take(limit.unwrap_or(usize::MAX))
+        .filter_map(|id| tasks.iter().find(|task| task.id == *id))
+        .collect();
+    let users: Vec<crate::model::User> = shown
+        .iter()
+        .filter_map(|task| task.assignee_id.as_deref())
+        .filter_map(|id| app.store.user(id).ok().flatten())
+        .collect();
+    let depths = std::collections::HashMap::new();
+    let counts = rows::subtask_counts(&app.store.subtasks().unwrap_or_default());
+    let context = RowContext {
+        current_user_id: me.as_deref(),
+        surface: if built.view_mode == "board" {
+            rows::Surface::BoardCard
+        } else {
+            rows::Surface::ListRow
+        },
+        now,
+        offset,
+        lists: &lists,
+        // Which lists to draw as chips is the group's, in `chips`; a task in two groups is one row.
+        hidden_list_ids: &[],
+        users: &users,
+        depths: &depths,
+        subtask_counts: &counts,
+    };
+    let mut answer = serde_json::to_value(&built).unwrap_or_default();
+    answer["rows"] = serde_json::json!(serialize_rows(&TaskRow::build_all(&shown, &context)));
+    answer["isFiltered"] = serde_json::json!(rows::filter_picks::is_filtered(&view));
+    Response::ok(answer)
+}
+
+fn project_view_new_task_list(
+    app: &App,
+    project_id: &str,
+    group_list_id: Option<&str>,
+) -> Response {
+    let saved = match saved_project_view(app, project_id) {
+        Ok(saved) => saved,
+        Err(failure) => return Response::failed(failure),
+    };
+    let lists = app.store.lists().unwrap_or_default();
+    let rows = crate::board_rows::resolve(saved.saved_list_ids.as_deref(), project_id, &lists);
+    let list_id = astrid_rules::project_view::new_task_list_id(
+        group_list_id,
+        saved.text("filterInLists"),
+        &rows,
+        saved.text("defaultListId"),
+    );
+    Response::ok(serde_json::json!({ "listId": list_id }))
+}
+
+async fn move_project_view_card(
+    app: &App,
+    project_id: &str,
+    task_id: &str,
+    column_id: &str,
+    index: usize,
+    group_list_id: Option<&str>,
+    wait: &WaitOptions,
+) -> Response {
+    let task = match app.context.tasks().task(task_id) {
+        Ok(Some(task)) => task,
+        Ok(None) => return Response::failed(Failure::not_found("task", task_id)),
         Err(error) => return Response::failed(error.into()),
+    };
+    let lists = app.store.lists().unwrap_or_default();
+    let columns = board_columns_with_rows(app, Some(project_id), &lists);
+    let Some(target) = columns.iter().find(|column| column.id == column_id) else {
+        return Response::failed(Failure::bad_request("that column is not on this board"));
+    };
+    let group = match group_list_id {
+        Some(id) => match lists.iter().find(|list| list.id == id) {
+            Some(group) => Some(group),
+            None => return Response::failed(Failure::not_found("list", id)),
+        },
+        None => None,
+    };
+    let dropped = match group {
+        Some(group) => {
+            let tasks = app
+                .store
+                .tasks_in_lists(std::slice::from_ref(&group.id))
+                .unwrap_or_default();
+            astrid_rules::project_view::reorder(
+                &task,
+                target,
+                index,
+                &columns,
+                group,
+                &tasks,
+                &lists,
+                app.clock.now(),
+                app.clock.utc_offset(),
+            )
+        }
+        None => astrid_rules::project_view::drop_on_column(&task, target, &columns, &lists),
+    };
+    let task = match &dropped.column_move {
+        Some(moved) => match write_column_move(app, &task, moved, wait).await {
+            Ok(task) => task,
+            Err(failure) => return Response::failed(failure),
+        },
+        None => task,
+    };
+    let list = match (group, &dropped.manual_order) {
+        (Some(group), Some(order)) => match write_manual_order(app, group, order) {
+            Ok(list) => Some(list),
+            Err(failure) => return Response::failed(failure),
+        },
+        _ => None,
     };
     Response::ok(serde_json::json!({ "task": task, "list": list }))
 }

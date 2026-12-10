@@ -8624,6 +8624,130 @@
       "type": "object"
     },
     {
+      "description": "The project view (ADEV-782; [`astrid_rules::project_view`], ADEV-709): a project opened like\na list whose tasks are the tasks of its lists, built from the store — the lists, the tasks\nof the rows, the cached saved rows and view ([`Command::ProjectBoardRows`] keeps them), the\ncurrent user, now and the offset. Never touches the network.\n\nThe saved view's `sortBy` and `filter*` shape the view as they shape a list; `viewMode`, when\ngiven, wins over the saved one so the switch can flip before its save returns; `wide` says\nwhich screen's defaults apply. Answers the rule's shape — `viewMode`, `sortBy`, `grouped`,\n`groups[{ listId, taskIds, columns[{…, taskIds}], chips }]`, `defaultListId` — plus `rows`,\neach drawn task's row once, in [`Command::RowsForList`]'s shape on the board-card surface\nfor the board and the list-row surface for the list (a group's `chips` name the lists to\ndraw), and `isFiltered`. `limit` windows `rows` only; every group names every task.",
+      "properties": {
+        "kind": {
+          "const": "projectView",
+          "type": "string"
+        },
+        "limit": {
+          "default": null,
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "viewMode": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wide": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it\nwas added in, else the one list the saved filter names (`list:<id>`), else the person's\ndefault list. Answers `{ listId }`.",
+      "properties": {
+        "groupListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "projectViewNewTaskList",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Drop a card in the project view (ADEV-782, spec rule 6). With `groupListId` it is that list's\nreorder: the card's status and the list's manual order (the list's sort becomes manual);\nwithout, the flat board: another column changes status, the same column writes nothing.\nA drop on Done completes through the completion service. Every write goes through the\nservices, so the Outbox has it. Answers `{ task, list }`, `list` null when none was written.",
+      "properties": {
+        "column": {
+          "type": "string"
+        },
+        "dueDateTime": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "index": {
+          "default": 0,
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "isAllDay": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "keepAssignee": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "moveProjectViewCard",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "taskId": {
+          "type": "string"
+        },
+        "waitOnTaskId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "taskId",
+        "column"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Fetch what the deployment supports.",
       "properties": {
         "kind": {
