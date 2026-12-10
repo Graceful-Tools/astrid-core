@@ -424,6 +424,11 @@
     "Blocker": {
       "description": "One task this task waits on, and whether it is done.",
       "properties": {
+        "codeMerged": {
+          "default": false,
+          "description": "ADEV-775 (R9): the blocker's latest `AWAITING-DEPLOY` / `Awaiting build` / `AWAITING-MERGE`\nmarker names a sha that is on its repo's `main`. The server computes it; absent is `false`.",
+          "type": "boolean"
+        },
         "completed": {
           "default": false,
           "type": "boolean"
