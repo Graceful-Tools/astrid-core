@@ -46,6 +46,19 @@
 //! Waiting remembers nobody and still unassigns. A finished task cannot be handed off
 //! ([`HANDOFF_SOURCE_DONE`]).
 //!
+//! ## R9 — a code dependency wakes on merge (ADEV-775)
+//!
+//! A blocker whose work is on its repo's `main` no longer holds its waiter, though the blocker
+//! itself is not complete (iOS/Mac complete on a VALID TestFlight build, web on a deploy). The
+//! server sets [`Blocker::code_merged`] when the blocker's **latest** marker (`Awaiting build:`,
+//! `AWAITING-DEPLOY`, `AWAITING-MERGE`) names a sha reachable from `main`. Edge cases:
+//! - *Superseded marker*: only the latest marker counts; a newer one naming a sha not yet on
+//!   `main` makes the flag false again.
+//! - *Reverted merge*: the flag is recomputed each tick and is not sticky. A waiter that already
+//!   woke stays awake (waking is not undone); one still waiting stays held.
+//! - *No marker*, or a sha not on `main`: false, so R1 is unchanged. "Done" for the blocker is
+//!   unchanged too; it still completes on its build or deploy.
+//!
 //! ## "Due to start"
 //!
 //! Ported from astrid-web `lib/ready-queue-scope.ts` `isDueToStart`: a task with no (readable) date
@@ -74,6 +87,10 @@ pub struct Blocker {
     pub id: String,
     #[serde(default)]
     pub completed: bool,
+    /// ADEV-775 (R9): the blocker's latest `AWAITING-DEPLOY` / `Awaiting build` / `AWAITING-MERGE`
+    /// marker names a sha that is on its repo's `main`. The server computes it; absent is `false`.
+    #[serde(default)]
+    pub code_merged: bool,
 }
 
 impl Blocker {
@@ -81,7 +98,19 @@ impl Blocker {
         Blocker {
             id: id.into(),
             completed,
+            code_merged: false,
         }
+    }
+
+    /// This blocker with R9's code-merged flag set.
+    pub fn with_code_merged(mut self, code_merged: bool) -> Self {
+        self.code_merged = code_merged;
+        self
+    }
+
+    /// R1/R9: whether it still holds its waiter back — neither done nor merged.
+    pub fn is_open(&self) -> bool {
+        !self.completed && !self.code_merged
     }
 }
 
@@ -189,7 +218,7 @@ pub fn is_due_to_start(due: Option<Timestamp>, now: Timestamp) -> bool {
 
 /// R1: whether a date and a set of blockers hold a task in Waiting at `now`.
 pub fn has_wait_condition(due: Option<Timestamp>, blockers: &[Blocker], now: Timestamp) -> bool {
-    !is_due_to_start(due, now) || blockers.iter().any(|blocker| !blocker.completed)
+    !is_due_to_start(due, now) || blockers.iter().any(Blocker::is_open)
 }
 
 /// Whether a task is in the Waiting lane: the role, and not finished (Done has no status).
@@ -831,6 +860,67 @@ mod tests {
         assert_eq!(resolved.transition, Transition::Wake);
         assert_eq!(resolved.assignee, AssigneeWrite::Return);
         assert_eq!(resolved.return_assignee_id.as_deref(), Some("agent"));
+    }
+
+    #[test]
+    fn adev_775_a_blocker_whose_code_is_merged_no_longer_holds_the_wait() {
+        let merged = Blocker::new("b", false).with_code_merged(true);
+        assert!(!has_wait_condition(
+            None,
+            std::slice::from_ref(&merged),
+            at(NOW)
+        ));
+        // It still holds nothing back from a date, and an open sibling still holds.
+        assert!(has_wait_condition(
+            Some(at("2026-11-13T00:00:00Z")),
+            std::slice::from_ref(&merged),
+            at(NOW)
+        ));
+        assert!(has_wait_condition(
+            None,
+            &[merged.clone(), Blocker::new("c", false)],
+            at(NOW)
+        ));
+        // Entering Waiting on it alone is refused: there is nothing to wait for.
+        assert_eq!(
+            resolve_status_write(
+                &task(Some("doing"), None, None),
+                &[],
+                &StatusChange {
+                    add_blockers: vec![merged.clone()],
+                    ..to_waiting()
+                },
+                at(NOW)
+            ),
+            Err(WaitingError::WaitingNeedsCondition)
+        );
+    }
+
+    #[test]
+    fn adev_775_a_waiting_task_wakes_when_its_blockers_code_merges() {
+        let waiting = task(Some("waiting"), None, None);
+        let merged = Blocker::new("b", false).with_code_merged(true);
+        assert_eq!(
+            wake(&waiting, std::slice::from_ref(&merged), at(NOW)),
+            Wake::WakeToReady
+        );
+        let settled = settle_returning(&waiting, &[merged], Some("agent"), at(NOW));
+        assert_eq!(settled.action, SettleAction::WakeToReady);
+        assert_eq!(settled.return_assignee_id.as_deref(), Some("agent"));
+        // A reverted merge (flag false again) holds a task that is still waiting.
+        assert_eq!(
+            wake(&waiting, &[Blocker::new("b", false)], at(NOW)),
+            Wake::Stay
+        );
+    }
+
+    #[test]
+    fn adev_775_the_flag_reads_absent_as_false() {
+        let blocker: Blocker = serde_json::from_value(serde_json::json!({ "id": "b" })).unwrap();
+        assert!(!blocker.code_merged);
+        let merged: Blocker =
+            serde_json::from_value(serde_json::json!({ "id": "b", "codeMerged": true })).unwrap();
+        assert!(merged.code_merged);
     }
 
     #[test]
