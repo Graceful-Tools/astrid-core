@@ -128,6 +128,20 @@ const SORT_BY: Choices = &[
     ("manual", "sort.manual"),
 ];
 
+/// A project view's sort choices: a list's, with **List** added (ADEV-786, spec `PROJECT_VIEW.md`
+/// rule 5). Its value is [`crate::project_view::LIST_SORT`].
+const PROJECT_SORT_BY: Choices = &[
+    ("auto", "sort.auto"),
+    (crate::project_view::LIST_SORT, PROJECT_SORT_LIST_KEY),
+    ("priority", "sort.priority"),
+    ("when", "sort.when"),
+    ("createdAt", "sort.created"),
+    ("manual", "sort.manual"),
+];
+
+/// The word for the List sort, offered only in a project view.
+pub const PROJECT_SORT_LIST_KEY: &str = "sort.list";
+
 fn group(
     field: &'static str,
     title_key: &'static str,
@@ -251,6 +265,32 @@ pub fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
         in_lists_group(list, others),
         group("sortBy", "sort", SORT_BY, list.sort_by.as_deref(), "auto"),
     ]
+}
+
+/// A project view's Sort & Filters (ADEV-786), filled from the person's saved view (`view`, in the
+/// shape of a list) and drawn for a wide screen or a phone.
+///
+/// The same groups as a list's, except that `sortBy` gains **List** (rule 5), selected when nothing
+/// is saved and `wide` — a phone's default stays `auto` — and the "in lists" picks are limited to
+/// `rows`, the project's resolved lists (rule 4). Every pick's `field` and `value` is what the view
+/// saves under that name.
+pub fn project_view_groups(view: &TaskList, rows: &[TaskList], wide: bool) -> Vec<FilterGroup> {
+    let mut groups = groups_among(view, rows);
+    if let Some(sort) = groups.iter_mut().find(|group| group.field == "sortBy") {
+        let fallback = if wide {
+            crate::project_view::LIST_SORT
+        } else {
+            "auto"
+        };
+        *sort = group(
+            "sortBy",
+            "sort",
+            PROJECT_SORT_BY,
+            view.sort_by.as_deref(),
+            fallback,
+        );
+    }
+    groups
 }
 
 /// The part of a list window's and a board's answer that says whether the view narrows the list
@@ -542,6 +582,57 @@ mod tests {
         assert_eq!(selected[0].value, "list:gone");
         assert_eq!(selected[0].title_key, ALSO_IN_UNAVAILABLE_KEY);
         assert_eq!(selected[0].title, None);
+    }
+
+    fn sort_of(groups: &[FilterGroup]) -> &FilterGroup {
+        groups.iter().find(|g| g.field == "sortBy").expect("sort")
+    }
+
+    /// ADEV-786: a project view's sort offers List, selected by default on a wide screen only.
+    #[test]
+    fn adev_786_project_sort_offers_list_defaulting_by_screen() {
+        let view = TaskList::new("project-view", "");
+        let wide = project_view_groups(&view, &[], true);
+        let values: Vec<&str> = sort_of(&wide)
+            .picks
+            .iter()
+            .map(|p| p.value.as_str())
+            .collect();
+        assert_eq!(
+            values,
+            vec!["auto", "list", "priority", "when", "createdAt", "manual"]
+        );
+        assert_eq!(picked(&wide, "sortBy"), "list");
+        assert_eq!(
+            picked(&project_view_groups(&view, &[], false), "sortBy"),
+            "auto"
+        );
+
+        let mut saved = view.clone();
+        saved.sort_by = Some("priority".into());
+        assert_eq!(
+            picked(&project_view_groups(&saved, &[], true), "sortBy"),
+            "priority"
+        );
+        // A list's own sheet never offers it.
+        assert!(!sort_of(&groups(&view))
+            .picks
+            .iter()
+            .any(|p| p.value == "list"));
+    }
+
+    /// ADEV-786: "Also in" is the project's lists, not every list the viewer can see.
+    #[test]
+    fn adev_786_project_in_lists_are_the_projects_lists() {
+        let view = TaskList::new("project-view", "");
+        let group = in_lists(project_view_groups(&view, &lists()[..2], true));
+        let offered: Vec<&str> = group
+            .picks
+            .iter()
+            .skip(4)
+            .map(|p| p.value.as_str())
+            .collect();
+        assert_eq!(offered, vec!["list:l2", "list:l1"]);
     }
 
     /// Virtual lists are not somewhere a card lives, so they are not offered.

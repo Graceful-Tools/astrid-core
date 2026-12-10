@@ -4147,6 +4147,9 @@
   <data name="sort_created" xml:space="preserve">
     <value>添加时间</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>按列表分组</value>
+  </data>
   <data name="sort_manual" xml:space="preserve">
     <value>我排列的顺序</value>
   </data>

@@ -129,6 +129,81 @@ async fn project_view_carries_each_tasks_row_and_whether_it_is_filtered_adev_782
     assert_eq!(filtered["value"]["isFiltered"], true, "{filtered}");
 }
 
+fn sheet_group<'a>(answer: &'a serde_json::Value, field: &str) -> &'a serde_json::Value {
+    answer["value"]["groups"]
+        .as_array()
+        .expect("groups")
+        .iter()
+        .find(|group| group["field"] == field)
+        .unwrap_or_else(|| panic!("no {field} group in {answer}"))
+}
+
+fn picked(group: &serde_json::Value) -> Vec<&str> {
+    group["picks"]
+        .as_array()
+        .expect("picks")
+        .iter()
+        .filter(|pick| pick["isSelected"] == true)
+        .filter_map(|pick| pick["value"].as_str())
+        .collect()
+}
+
+/// ADEV-786: the project view's Sort & Filters offers List (selected by default on a wide screen
+/// only), "Also in" is the project's resolved lists, and the saved view marks the choices.
+#[tokio::test]
+async fn project_view_filter_options_offer_list_and_the_projects_lists_adev_786() {
+    let cases = fixture_cases();
+    let request = &named(&cases, "sorted-by-list")["request"];
+    let (app, _) = app_and_transport(StubTransport::new());
+    seed(&app, &request["lists"], &request["tasks"], None);
+
+    let wide = call(
+        &app,
+        json!({ "kind": "projectViewFilterOptions", "projectId": "p1", "wide": true }),
+    )
+    .await;
+    assert_eq!(wide["ok"], true, "{wide}");
+    assert_eq!(wide["value"]["isFiltered"], false);
+    let sort = sheet_group(&wide, "sortBy");
+    assert_eq!(picked(sort), ["list"]);
+    assert!(sort["picks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|pick| pick["value"] == "list" && pick["titleKey"] == "sort.list"));
+    let also_in: Vec<&str> = sheet_group(&wide, "filterInLists")["picks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter_map(|pick| pick["value"].as_str())
+        .filter(|value| value.starts_with("list:"))
+        .collect();
+    // The project's lists only: the fixture's `home` is not in `p1`.
+    assert_eq!(also_in, ["list:ios", "list:web"], "{wide}");
+
+    let phone = call(
+        &app,
+        json!({ "kind": "projectViewFilterOptions", "projectId": "p1" }),
+    )
+    .await;
+    assert_eq!(picked(sheet_group(&phone, "sortBy")), ["auto"]);
+
+    app.store
+        .set_metadata(
+            "project-board-view.p1",
+            &json!({ "sortBy": "priority", "filterInLists": "list:ios" }).to_string(),
+        )
+        .expect("keeps");
+    let saved = call(
+        &app,
+        json!({ "kind": "projectViewFilterOptions", "projectId": "p1", "wide": true }),
+    )
+    .await;
+    assert_eq!(saved["value"]["isFiltered"], true);
+    assert_eq!(picked(sheet_group(&saved, "sortBy")), ["priority"]);
+    assert_eq!(picked(sheet_group(&saved, "filterInLists")), ["list:ios"]);
+}
+
 /// ADEV-782: the argument's mode wins over the saved one, so the switch can flip before the save
 /// returns; without it the saved mode, then the screen's default, applies.
 #[tokio::test]

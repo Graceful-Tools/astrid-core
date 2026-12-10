@@ -184,6 +184,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             view_mode,
             limit,
         } => project_view(app, &project_id, wide, view_mode.as_deref(), limit),
+        Command::ProjectViewFilterOptions { project_id, wide } => {
+            project_view_filter_options(app, &project_id, wide)
+        }
         Command::ProjectViewNewTaskList {
             project_id,
             group_list_id,
@@ -1167,6 +1170,26 @@ fn project_view(
     answer["rows"] = serde_json::json!(serialize_rows(&TaskRow::build_all(&shown, &context)));
     answer["isFiltered"] = serde_json::json!(rows::filter_picks::is_filtered(&view));
     Response::ok(answer)
+}
+
+/// The project view's Sort & Filters sheet (ADEV-786), from the saved view as `projectView` reads it.
+fn project_view_filter_options(app: &App, project_id: &str, wide: bool) -> Response {
+    let saved = match saved_project_view(app, project_id) {
+        Ok(saved) => saved,
+        Err(failure) => return Response::failed(failure),
+    };
+    let lists = app.store.lists().unwrap_or_default();
+    let rows: Vec<crate::model::TaskList> =
+        crate::board_rows::resolve(saved.saved_list_ids.as_deref(), project_id, &lists)
+            .into_iter()
+            .cloned()
+            .collect();
+    let view = saved.as_list();
+    Response::ok(serde_json::json!({
+        "projectId": project_id,
+        "isFiltered": rows::filter_picks::is_filtered(&view),
+        "groups": rows::filter_picks::project_view_groups(&view, &rows, wide),
+    }))
 }
 
 fn project_view_new_task_list(

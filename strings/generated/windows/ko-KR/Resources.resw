@@ -4147,6 +4147,9 @@
   <data name="sort_created" xml:space="preserve">
     <value>추가된 시점</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>목록별로 그룹화</value>
+  </data>
   <data name="sort_manual" xml:space="preserve">
     <value>내가 정한 순서</value>
   </data>

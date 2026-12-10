@@ -1976,6 +1976,17 @@ pub enum Command {
         #[serde(default)]
         limit: Option<usize>,
     },
+    /// The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape
+    /// [`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's
+    /// saved view for the project. `sortBy` offers **List** (`sort.list`), selected by default when
+    /// `wide` and nothing is saved; the "in lists" group's "Also in" picks are the project's
+    /// resolved lists. Every pick's `field` and `value` is what `saveProjectBoardRows { view }`
+    /// takes. Never touches the network.
+    ProjectViewFilterOptions {
+        project_id: String,
+        #[serde(default)]
+        wide: bool,
+    },
     /// Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it
     /// was added in, else the one list the saved filter names (`list:<id>`), else the person's
     /// default list. Answers `{ listId }`.

@@ -209,6 +209,7 @@
     "smart.offset.1_week",
     "smart.time.17_00",
     "sort.created",
+    "sort.list",
     "sort.manual",
     "sort.when",
     "tasks.addNewTask",

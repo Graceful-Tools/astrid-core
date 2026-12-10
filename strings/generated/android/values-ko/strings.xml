@@ -670,6 +670,7 @@
     <string name="sort">정렬 기준</string>
     <string name="sort_auto">자동</string>
     <string name="sort_created">추가된 시점</string>
+    <string name="sort_list">목록별로 그룹화</string>
     <string name="sort_manual">내가 정한 순서</string>
     <string name="sort_priority">우선순위</string>
     <string name="sort_when">기한</string>

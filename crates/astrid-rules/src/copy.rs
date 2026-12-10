@@ -64,6 +64,8 @@ pub fn keys() -> Vec<String> {
     // The "Also in {list}" picks are built per list, so the table above never holds their keys.
     keys.insert(filter_picks::ALSO_IN_KEY.to_string());
     keys.insert(filter_picks::ALSO_IN_UNAVAILABLE_KEY.to_string());
+    // The project view's List sort (ADEV-786) is offered only by `project_view_groups`.
+    keys.insert(filter_picks::PROJECT_SORT_LIST_KEY.to_string());
 
     // The due picker's quick dates and times.
     keys.extend(

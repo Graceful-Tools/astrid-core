@@ -141,6 +141,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::SaveProjectBoardRows { .. }
         | Command::ProjectBoardRow { .. }
         | Command::ProjectView { .. }
+        | Command::ProjectViewFilterOptions { .. }
         | Command::ProjectViewNewTaskList { .. }
         | Command::MoveProjectViewCard { .. }) => board::run(app, command).await,
         // ── Comments ──

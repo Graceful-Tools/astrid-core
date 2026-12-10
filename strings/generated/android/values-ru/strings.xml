@@ -670,6 +670,7 @@
     <string name="sort">Сортировать по</string>
     <string name="sort_auto">Автоматически</string>
     <string name="sort_created">По дате добавления</string>
+    <string name="sort_list">По спискам</string>
     <string name="sort_manual">Мой порядок</string>
     <string name="sort_priority">Приоритет</string>
     <string name="sort_when">По сроку</string>

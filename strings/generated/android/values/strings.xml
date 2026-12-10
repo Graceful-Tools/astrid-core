@@ -677,6 +677,7 @@
     <string name="sort">Sort by</string>
     <string name="sort_auto">Automatic</string>
     <string name="sort_created">When it was added</string>
+    <string name="sort_list">Grouped by list</string>
     <string name="sort_manual">The order I arranged</string>
     <string name="sort_priority">Priority</string>
     <string name="sort_when">When it is due</string>

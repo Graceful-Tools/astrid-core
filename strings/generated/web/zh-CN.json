@@ -661,6 +661,7 @@
   "sort": "排序方式",
   "sort_auto": "自动",
   "sort_created": "添加时间",
+  "sort_list": "按列表分组",
   "sort_manual": "我排列的顺序",
   "sort_priority": "优先级",
   "sort_when": "到期时间",

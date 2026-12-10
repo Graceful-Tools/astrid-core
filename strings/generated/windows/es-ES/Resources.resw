@@ -4147,6 +4147,9 @@
   <data name="sort_created" xml:space="preserve">
     <value>Fecha de creación</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>Agrupado por lista</value>
+  </data>
   <data name="sort_manual" xml:space="preserve">
     <value>El orden que elegí</value>
   </data>

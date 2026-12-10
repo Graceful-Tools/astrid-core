@@ -661,6 +661,7 @@
   "sort": "排序方式",
   "sort_auto": "自動",
   "sort_created": "加入時間",
+  "sort_list": "依清單分組",
   "sort_manual": "我排列的順序",
   "sort_priority": "優先順序",
   "sort_when": "到期時間",
