@@ -1955,6 +1955,52 @@ pub enum Command {
         #[serde(default)]
         done_since: Option<String>,
     },
+    /// The project view (ADEV-782; [`astrid_rules::project_view`], ADEV-709): a project opened like
+    /// a list whose tasks are the tasks of its lists, built from the store — the lists, the tasks
+    /// of the rows, the cached saved rows and view ([`Command::ProjectBoardRows`] keeps them), the
+    /// current user, now and the offset. Never touches the network.
+    ///
+    /// The saved view's `sortBy` and `filter*` shape the view as they shape a list; `viewMode`, when
+    /// given, wins over the saved one so the switch can flip before its save returns; `wide` says
+    /// which screen's defaults apply. Answers the rule's shape — `viewMode`, `sortBy`, `grouped`,
+    /// `groups[{ listId, taskIds, columns[{…, taskIds}], chips }]`, `defaultListId` — plus `rows`,
+    /// each drawn task's row once, in [`Command::RowsForList`]'s shape on the board-card surface
+    /// for the board and the list-row surface for the list (a group's `chips` name the lists to
+    /// draw), and `isFiltered`. `limit` windows `rows` only; every group names every task.
+    ProjectView {
+        project_id: String,
+        #[serde(default)]
+        wide: bool,
+        #[serde(default)]
+        view_mode: Option<String>,
+        #[serde(default)]
+        limit: Option<usize>,
+    },
+    /// Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it
+    /// was added in, else the one list the saved filter names (`list:<id>`), else the person's
+    /// default list. Answers `{ listId }`.
+    ProjectViewNewTaskList {
+        project_id: String,
+        #[serde(default)]
+        group_list_id: Option<String>,
+    },
+    /// Drop a card in the project view (ADEV-782, spec rule 6). With `groupListId` it is that list's
+    /// reorder: the card's status and the list's manual order (the list's sort becomes manual);
+    /// without, the flat board: another column changes status, the same column writes nothing.
+    /// A drop on Done completes through the completion service. Every write goes through the
+    /// services, so the Outbox has it. Answers `{ task, list }`, `list` null when none was written.
+    MoveProjectViewCard {
+        project_id: String,
+        task_id: String,
+        column: String,
+        #[serde(default)]
+        index: usize,
+        #[serde(default)]
+        group_list_id: Option<String>,
+        /// The wait condition and `keepAssignee`, for a drop on Waiting — see [`WaitOptions`].
+        #[serde(flatten)]
+        wait: WaitOptions,
+    },
     /// Fetch what the deployment supports.
     RefreshCapabilities,
     /// The public list this deployment's Report an Issue opens, from the cached capabilities, or

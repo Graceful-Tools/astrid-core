@@ -139,7 +139,10 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::DeleteProject { .. }
         | Command::ProjectBoardRows { .. }
         | Command::SaveProjectBoardRows { .. }
-        | Command::ProjectBoardRow { .. }) => board::run(app, command).await,
+        | Command::ProjectBoardRow { .. }
+        | Command::ProjectView { .. }
+        | Command::ProjectViewNewTaskList { .. }
+        | Command::MoveProjectViewCard { .. }) => board::run(app, command).await,
         // ── Comments ──
         command @ (Command::Comments { .. }
         | Command::PostComment { .. }

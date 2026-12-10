@@ -2070,6 +2070,25 @@ A project opens like a list whose tasks are the tasks of its lists (`project_vie
   column changes status and the same column writes nothing; no order is stored on the project.
 - **Not here.** The sort name `list` in `filters.json` is web's exporter's (that file is generated
   from web); the server columns for the person's view are astrid-web's.
+- **App commands over the store (ADEV-782).** A shell that asks the core (Windows, Android) never
+  gathers lists and tasks for these rules (ASTRID.md §0: no business logic in `app/`). It names the
+  project:
+  - `projectView { projectId, wide, viewMode?, limit? }` builds the view from the store: the lists,
+    the tasks of the rows, the cached saved rows and the cached saved view (`sortBy`, `filter*` as
+    a list's, `defaultListId`), the current user, now and the offset. No network, so offline is the
+    ordinary case. `viewMode` wins over the saved one. The answer is the `projectView` rule's, plus
+    `rows` (each drawn task once, in `rowsForList`'s shape: board-card surface in board mode, list
+    row otherwise; a group's `chips` say which lists to draw; `limit` windows `rows` only) and
+    `isFiltered`.
+  - `projectViewNewTaskList { projectId, groupListId? }` answers `{ listId }`, as
+    `projectViewNewTask` does, from the saved filter and default list.
+  - `moveProjectViewCard { projectId, taskId, column, index?, groupListId?, …waitOptions }` is
+    `projectViewDrop` written: the status through the services (a drop on Done completes through
+    `TaskService::complete`, Waiting needs its condition), and in a group that list's manual order
+    with its sort set to manual. Answers `{ task, list }`, `list` null on the flat board. All of it
+    goes through the Outbox.
+  - Saving mode, sort and filters is `saveProjectBoardRows { view }` (ADEV-766); nothing new.
+  The dispatch tests replay the `projectView` and `projectViewNewTask` cases of the fixture.
 
 ## Bulk edit extends the selection; there is no bulk mode (ADEV-696, 2026-12-08)
 
