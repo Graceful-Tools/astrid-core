@@ -20,7 +20,7 @@
       "board-column-header-padding-x": 12,
       "board-column-min-width": 300,
       "board-column-radius": 12,
-      "board-column-wall": 6,
+      "board-column-wall": 5,
       "detail-icon-column": 62,
       "detail-label-column": 80,
       "detail-panel-radius": 16,
