@@ -1241,7 +1241,9 @@ mod tests {
         let mut from_catalog: Vec<(String, bool)> = catalog
             .keys
             .iter()
-            .filter(|(_, spec)| spec.plural)
+            // The Windows section is that client's own words, plural or not: PLURAL_KEYS publishes
+            // the keys the core emits (ADEV-696 put the first plural in that section).
+            .filter(|(_, spec)| spec.plural && spec.section != Section::Windows)
             .map(|(key, spec)| (key.clone(), spec.ordinal))
             .collect();
         from_catalog.sort();
