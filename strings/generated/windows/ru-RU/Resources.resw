@@ -4147,6 +4147,9 @@
   <data name="sort_created" xml:space="preserve">
     <value>По дате добавления</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>По спискам</value>
+  </data>
   <data name="sort_manual" xml:space="preserve">
     <value>Мой порядок</value>
   </data>

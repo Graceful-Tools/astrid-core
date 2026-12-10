@@ -4147,6 +4147,9 @@
   <data name="sort_created" xml:space="preserve">
     <value>追加した日時</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>リストごとにグループ化</value>
+  </data>
   <data name="sort_manual" xml:space="preserve">
     <value>自分で並べた順</value>
   </data>

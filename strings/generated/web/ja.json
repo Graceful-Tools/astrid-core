@@ -661,6 +661,7 @@
   "sort": "並べ替え",
   "sort_auto": "自動",
   "sort_created": "追加した日時",
+  "sort_list": "リストごとにグループ化",
   "sort_manual": "自分で並べた順",
   "sort_priority": "優先度",
   "sort_when": "期限",

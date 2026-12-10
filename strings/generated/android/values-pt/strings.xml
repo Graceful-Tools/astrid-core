@@ -674,6 +674,7 @@
     <string name="sort">Ordenar por</string>
     <string name="sort_auto">Automático</string>
     <string name="sort_created">Data de criação</string>
+    <string name="sort_list">Agrupado por lista</string>
     <string name="sort_manual">A ordem que defini</string>
     <string name="sort_priority">Prioridade</string>
     <string name="sort_when">Data de vencimento</string>

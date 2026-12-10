@@ -670,6 +670,7 @@
     <string name="sort">排序方式</string>
     <string name="sort_auto">自動</string>
     <string name="sort_created">加入時間</string>
+    <string name="sort_list">依清單分組</string>
     <string name="sort_manual">我排列的順序</string>
     <string name="sort_priority">優先順序</string>
     <string name="sort_when">到期時間</string>

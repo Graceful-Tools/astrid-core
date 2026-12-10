@@ -661,6 +661,7 @@
   "sort": "정렬 기준",
   "sort_auto": "자동",
   "sort_created": "추가된 시점",
+  "sort_list": "목록별로 그룹화",
   "sort_manual": "내가 정한 순서",
   "sort_priority": "우선순위",
   "sort_when": "기한",

@@ -674,6 +674,7 @@
     <string name="sort">Sorteren op</string>
     <string name="sort_auto">Automatisch</string>
     <string name="sort_created">Toegevoegd op</string>
+    <string name="sort_list">Gegroepeerd per lijst</string>
     <string name="sort_manual">De volgorde die ik koos</string>
     <string name="sort_priority">Prioriteit</string>
     <string name="sort_when">Vervaldatum</string>

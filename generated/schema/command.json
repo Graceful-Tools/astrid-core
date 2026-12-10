@@ -8661,6 +8661,27 @@
       "type": "object"
     },
     {
+      "description": "The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape\n[`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's\nsaved view for the project. `sortBy` offers **List** (`sort.list`), selected by default when\n`wide` and nothing is saved; the \"in lists\" group's \"Also in\" picks are the project's\nresolved lists. Every pick's `field` and `value` is what `saveProjectBoardRows { view }`\ntakes. Never touches the network.",
+      "properties": {
+        "kind": {
+          "const": "projectViewFilterOptions",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "wide": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it\nwas added in, else the one list the saved filter names (`list:<id>`), else the person's\ndefault list. Answers `{ listId }`.",
       "properties": {
         "groupListId": {

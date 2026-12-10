@@ -2132,3 +2132,19 @@ default false). Answer: `[{ id, labelKey }]`.
 - **A photo library means the split**: `documents` + `photos` (iOS). Without one, a single `file`.
   Never both. `camera` only where the device has one.
 - **Left to the shell**: the action and icon behind each id, and the words (the catalog).
+
+### The project view's Sort & Filters (ADEV-786)
+
+`projectViewFilterOptions { projectId, wide }` answers `{ projectId, isFiltered, groups }`, the
+shape `filterOptions` answers, filled from the person's saved project view (spec
+`astrid-web docs/specs/PROJECT_VIEW.md`, rules 4, 5, 7, 8).
+
+- **`sortBy` gains `list`** (`sort.list`, "Grouped by list"), second after `auto`. It is selected
+  when nothing is saved and `wide`; a phone's default stays `auto`.
+- **"Also in {list}"** offers the project's resolved lists only (rule 4), not every list.
+- **Every pick's `field` and `value`** is what `saveProjectBoardRows { view: { <field>: <value> } }`
+  takes, so a shell writes a pick back untranslated. Defaults are written as their own values
+  (`all`, `dont_filter`, `auto`), as a list's are.
+- **`tasks.addTaskToList`** needs no new `strings/windows/` entry: the core section already
+  generates it into every Windows `Resources.resw` as `tasks_addTaskToList` (`{0}` = the list),
+  and a Windows-section name flattening onto it would be refused by `check-strings`.
