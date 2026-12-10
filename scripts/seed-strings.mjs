@@ -186,8 +186,16 @@ function coreKeys() {
  * entries are `["key"] = "text",` with C# escapes; only `\"` and `\\` occur.
  */
 function windowsEnglish() {
-  const source = readFileSync(join(windows, 'app/Astrid.App/Strings.cs'), 'utf8')
   const table = {}
+  let source
+  try {
+    source = readFileSync(join(windows, 'app/Astrid.App/Strings.cs'), 'utf8')
+  } catch {
+    // Optional like astrid-ios (ADEV-776): a key whose English only the shell carries is then
+    // reported under NO ENGLISH AT ALL rather than the whole run failing.
+    console.warn('astrid-windows is not beside this checkout: seeding without its Strings.cs and German')
+    return table
+  }
   for (const match of source.matchAll(/\["([^"]+)"\]\s*=\s*"((?:[^"\\]|\\.)*)"/g)) {
     table[match[1]] = match[2].replace(/\\"/g, '"').replace(/\\\\/g, '\\')
   }
@@ -256,6 +264,14 @@ for (const [key, text] of Object.entries(catalogs.en)) {
 
 // iOS's twelve, and the same English index over them (AITD-660).
 const iosCatalogs = Object.fromEntries(LOCALES.map((locale) => [locale.tag, iosCatalog(locale)]))
+// Said out loud (ADEV-776): seeding without astrid-ios used to fall back to
+// `authored-translations.json` silently, which shipped hand-written words for English iOS already
+// translates (ADEV-755).
+if (Object.keys(iosCatalogs.en).length === 0) {
+  console.warn(
+    'WARNING: astrid-ios is not beside this checkout. Nothing is harvested from it, and new keys\nfall back to authored-translations.json; `cargo xtask check-strings` fails such a key later.',
+  )
+}
 // An alias naming an iOS key that has gone is a rename on that side, and it would quietly fall
 // back to the authored words; say so instead. Skipped when astrid-ios is not beside this checkout.
 if (Object.keys(iosCatalogs.en).length > 0) {
