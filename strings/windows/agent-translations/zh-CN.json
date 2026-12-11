@@ -259,6 +259,19 @@
   "s.Content": "S",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "保存评论",
   "save_custom_repeat.Content": "保存自定义重复",
+  "selection_delete_confirm": {
+    "other": "删除 {arg0} 个任务？"
+  },
+  "selection_delete_yes": "删除",
+  "selection_skipped_cannot_edit": {
+    "other": "已跳过 {arg0} 个任务：你无权编辑"
+  },
+  "selection_skipped_needs_wait": {
+    "other": "已跳过 {arg0} 个任务：等待需要日期或阻塞项"
+  },
+  "selection_skipped_not_found": {
+    "other": "已跳过 {arg0} 个任务：已不存在"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "发送回复",
   "send_a_test.Content": "发送测试",
   "settings_agents_line": "AI 助手和编码智能体，使用你的 API 密钥",

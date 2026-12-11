@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Поиск задач…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>Удалить {0} задачи?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>Удалить {0} задач?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>Удалить {0} задачу?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>Удалить {0} задачи?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>Пропущено {0} задачи: нет прав на изменение</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>Пропущено {0} задач: нет прав на изменение</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>Пропущена {0} задача: нет прав на изменение</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>Пропущено {0} задачи: нет прав на изменение</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>Пропущено {0} задачи: для ожидания нужна дата или блокирующая задача</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>Пропущено {0} задач: для ожидания нужна дата или блокирующая задача</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>Пропущена {0} задача: для ожидания нужна дата или блокирующая задача</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>Пропущено {0} задачи: для ожидания нужна дата или блокирующая задача</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>Пропущено {0} задачи: не найдены</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>Пропущено {0} задач: не найдены</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>Пропущена {0} задача: не найдена</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>Пропущено {0} задачи: не найдены</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Отправить</value>
   </data>

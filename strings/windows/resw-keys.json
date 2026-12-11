@@ -730,6 +730,23 @@
     "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip",
+    "selection_delete_confirm_few",
+    "selection_delete_confirm_many",
+    "selection_delete_confirm_one",
+    "selection_delete_confirm_other",
+    "selection_delete_yes",
+    "selection_skipped_cannot_edit_few",
+    "selection_skipped_cannot_edit_many",
+    "selection_skipped_cannot_edit_one",
+    "selection_skipped_cannot_edit_other",
+    "selection_skipped_needs_wait_few",
+    "selection_skipped_needs_wait_many",
+    "selection_skipped_needs_wait_one",
+    "selection_skipped_needs_wait_other",
+    "selection_skipped_not_found_few",
+    "selection_skipped_not_found_many",
+    "selection_skipped_not_found_one",
+    "selection_skipped_not_found_other",
     "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "send_2.Content",
     "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
@@ -908,6 +925,54 @@
     "repeat_on_month_and_day": [
       0,
       1
+    ],
+    "selection_delete_confirm_few": [
+      0
+    ],
+    "selection_delete_confirm_many": [
+      0
+    ],
+    "selection_delete_confirm_one": [
+      0
+    ],
+    "selection_delete_confirm_other": [
+      0
+    ],
+    "selection_skipped_cannot_edit_few": [
+      0
+    ],
+    "selection_skipped_cannot_edit_many": [
+      0
+    ],
+    "selection_skipped_cannot_edit_one": [
+      0
+    ],
+    "selection_skipped_cannot_edit_other": [
+      0
+    ],
+    "selection_skipped_needs_wait_few": [
+      0
+    ],
+    "selection_skipped_needs_wait_many": [
+      0
+    ],
+    "selection_skipped_needs_wait_one": [
+      0
+    ],
+    "selection_skipped_needs_wait_other": [
+      0
+    ],
+    "selection_skipped_not_found_few": [
+      0
+    ],
+    "selection_skipped_not_found_many": [
+      0
+    ],
+    "selection_skipped_not_found_one": [
+      0
+    ],
+    "selection_skipped_not_found_other": [
+      0
     ],
     "stats_completed": [
       0

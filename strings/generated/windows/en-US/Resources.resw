@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Search tasks</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>Delete {0} tasks?</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>Delete {0} tasks?</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>Delete {0} task?</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>Delete {0} tasks?</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} tasks skipped: you can't edit them</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} tasks skipped: you can't edit them</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} task skipped: you can't edit it</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} tasks skipped: you can't edit them</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} tasks skipped: waiting needs a date or a blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} tasks skipped: waiting needs a date or a blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} task skipped: waiting needs a date or a blocker</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} tasks skipped: waiting needs a date or a blocker</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} tasks skipped: they're no longer here</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} tasks skipped: they're no longer here</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} task skipped: it's no longer here</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} tasks skipped: they're no longer here</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>Send</value>
   </data>

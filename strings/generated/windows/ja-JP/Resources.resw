@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>タスクを検索…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>{0} 件のタスクを削除しますか？</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>{0} 件のタスクを削除しますか？</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>{0} 件のタスクを削除しますか？</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>{0} 件のタスクを削除しますか？</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 編集権限がありません</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 編集権限がありません</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 編集権限がありません</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 編集権限がありません</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 待機には日付またはブロッカーが必要です</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 見つかりません</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 見つかりません</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 見つかりません</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>{0} 件のタスクをスキップしました: 見つかりません</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>送信</value>
   </data>

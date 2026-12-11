@@ -259,6 +259,27 @@
   "s.Content": "S",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Guardar comentario",
   "save_custom_repeat.Content": "Guardar repetición personalizada",
+  "selection_delete_confirm": {
+    "one": "¿Eliminar {arg0} tarea?",
+    "many": "¿Eliminar {arg0} tareas?",
+    "other": "¿Eliminar {arg0} tareas?"
+  },
+  "selection_delete_yes": "Eliminar",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} tarea omitida: no puedes editarla",
+    "many": "{arg0} tareas omitidas: no puedes editarlas",
+    "other": "{arg0} tareas omitidas: no puedes editarlas"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} tarea omitida: para esperar hace falta una fecha o un bloqueo",
+    "many": "{arg0} tareas omitidas: para esperar hace falta una fecha o un bloqueo",
+    "other": "{arg0} tareas omitidas: para esperar hace falta una fecha o un bloqueo"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} tarea omitida: ya no existe",
+    "many": "{arg0} tareas omitidas: ya no existen",
+    "other": "{arg0} tareas omitidas: ya no existen"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Enviar respuesta",
   "send_a_test.Content": "Enviar una prueba",
   "settings_agents_line": "Asistentes de IA y agentes de programación, con tus claves de API",

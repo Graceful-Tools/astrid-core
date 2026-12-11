@@ -655,6 +655,27 @@
   "search_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Cerca attività…",
   "search_tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Cerca attività…",
   "search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Cerca attività…",
+  "selection_delete_confirm": {
+    "one": "Eliminare {arg0} attività?",
+    "many": "Eliminare {arg0} attività?",
+    "other": "Eliminare {arg0} attività?"
+  },
+  "selection_delete_yes": "Elimina",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} attività saltata: non puoi modificarla",
+    "many": "{arg0} attività saltate: non puoi modificarle",
+    "other": "{arg0} attività saltate: non puoi modificarle"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} attività saltata: l’attesa richiede una data o un blocco",
+    "many": "{arg0} attività saltate: l’attesa richiede una data o un blocco",
+    "other": "{arg0} attività saltate: l’attesa richiede una data o un blocco"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} attività saltata: non esiste più",
+    "many": "{arg0} attività saltate: non esistono più",
+    "other": "{arg0} attività saltate: non esistono più"
+  },
   "send.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Invia",
   "send_2.Content": "Invia",
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Invia risposta",

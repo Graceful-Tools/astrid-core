@@ -3559,6 +3559,57 @@
   <data name="search_tasks.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>搜尋任務…</value>
   </data>
+  <data name="selection_delete_confirm_few" xml:space="preserve">
+    <value>刪除 {0} 個任務？</value>
+  </data>
+  <data name="selection_delete_confirm_many" xml:space="preserve">
+    <value>刪除 {0} 個任務？</value>
+  </data>
+  <data name="selection_delete_confirm_one" xml:space="preserve">
+    <value>刪除 {0} 個任務？</value>
+  </data>
+  <data name="selection_delete_confirm_other" xml:space="preserve">
+    <value>刪除 {0} 個任務？</value>
+  </data>
+  <data name="selection_delete_yes" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_few" xml:space="preserve">
+    <value>已略過 {0} 個任務：你無權編輯</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_many" xml:space="preserve">
+    <value>已略過 {0} 個任務：你無權編輯</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_one" xml:space="preserve">
+    <value>已略過 {0} 個任務：你無權編輯</value>
+  </data>
+  <data name="selection_skipped_cannot_edit_other" xml:space="preserve">
+    <value>已略過 {0} 個任務：你無權編輯</value>
+  </data>
+  <data name="selection_skipped_needs_wait_few" xml:space="preserve">
+    <value>已略過 {0} 個任務：等待需要日期或阻擋項目</value>
+  </data>
+  <data name="selection_skipped_needs_wait_many" xml:space="preserve">
+    <value>已略過 {0} 個任務：等待需要日期或阻擋項目</value>
+  </data>
+  <data name="selection_skipped_needs_wait_one" xml:space="preserve">
+    <value>已略過 {0} 個任務：等待需要日期或阻擋項目</value>
+  </data>
+  <data name="selection_skipped_needs_wait_other" xml:space="preserve">
+    <value>已略過 {0} 個任務：等待需要日期或阻擋項目</value>
+  </data>
+  <data name="selection_skipped_not_found_few" xml:space="preserve">
+    <value>已略過 {0} 個任務：已不存在</value>
+  </data>
+  <data name="selection_skipped_not_found_many" xml:space="preserve">
+    <value>已略過 {0} 個任務：已不存在</value>
+  </data>
+  <data name="selection_skipped_not_found_one" xml:space="preserve">
+    <value>已略過 {0} 個任務：已不存在</value>
+  </data>
+  <data name="selection_skipped_not_found_other" xml:space="preserve">
+    <value>已略過 {0} 個任務：已不存在</value>
+  </data>
   <data name="send" xml:space="preserve">
     <value>傳送</value>
   </data>

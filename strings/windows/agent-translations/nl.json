@@ -259,6 +259,23 @@
   "s.Content": "Z",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Opmerking opslaan",
   "save_custom_repeat.Content": "Aangepaste herhaling opslaan",
+  "selection_delete_confirm": {
+    "one": "{arg0} taak verwijderen?",
+    "other": "{arg0} taken verwijderen?"
+  },
+  "selection_delete_yes": "Verwijderen",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} taak overgeslagen: je kunt die niet bewerken",
+    "other": "{arg0} taken overgeslagen: je kunt ze niet bewerken"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} taak overgeslagen: wachten vraagt een datum of een blokkade",
+    "other": "{arg0} taken overgeslagen: wachten vraagt een datum of een blokkade"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} taak overgeslagen: bestaat niet meer",
+    "other": "{arg0} taken overgeslagen: bestaan niet meer"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Antwoord verzenden",
   "send_a_test.Content": "Een test verzenden",
   "settings_agents_line": "AI-assistenten en codeeragents, met je API-sleutels",

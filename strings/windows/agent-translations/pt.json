@@ -259,6 +259,27 @@
   "s.Content": "D",
   "save_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Guardar comentário",
   "save_custom_repeat.Content": "Guardar repetição personalizada",
+  "selection_delete_confirm": {
+    "one": "Eliminar {arg0} tarefa?",
+    "many": "Eliminar {arg0} tarefas?",
+    "other": "Eliminar {arg0} tarefas?"
+  },
+  "selection_delete_yes": "Eliminar",
+  "selection_skipped_cannot_edit": {
+    "one": "{arg0} tarefa ignorada: não a pode editar",
+    "many": "{arg0} tarefas ignoradas: não as pode editar",
+    "other": "{arg0} tarefas ignoradas: não as pode editar"
+  },
+  "selection_skipped_needs_wait": {
+    "one": "{arg0} tarefa ignorada: a espera precisa de uma data ou de um bloqueio",
+    "many": "{arg0} tarefas ignoradas: a espera precisa de uma data ou de um bloqueio",
+    "other": "{arg0} tarefas ignoradas: a espera precisa de uma data ou de um bloqueio"
+  },
+  "selection_skipped_not_found": {
+    "one": "{arg0} tarefa ignorada: já não existe",
+    "many": "{arg0} tarefas ignoradas: já não existem",
+    "other": "{arg0} tarefas ignoradas: já não existem"
+  },
   "send_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Enviar resposta",
   "send_a_test.Content": "Enviar um teste",
   "settings_agents_line": "Assistentes de IA e agentes de programação, com as suas chaves de API",
