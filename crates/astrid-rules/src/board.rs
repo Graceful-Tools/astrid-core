@@ -103,15 +103,26 @@ pub enum BoardColumnSymbol {
     Ready,
     Doing,
     Waiting,
+    /// A testing or experimenting column someone added: an arrow forking two ways (ADEV-818,
+    /// iOS ADEV-817).
+    Testing,
     Results,
     Done,
 }
 
 /// Which symbol leads a column's header, if any. Inbox and Done go by `kind`; ready, doing,
-/// waiting and results go by `id`, because the id of a built-in column is its role. A custom
-/// column, or a renamed built-in (which keeps its id and so its symbol), has none for any other
-/// id: its title starts in the same place, with the symbol's slot left empty.
-pub fn board_column_symbol(id: &str, kind: ColumnKind) -> Option<BoardColumnSymbol> {
+/// waiting and results go by `id`, because the id of a built-in column is its role. A column
+/// someone added leads with Testing when its `name` (or, without one, its id) reads as testing or
+/// experimenting, by the same loose rule that gives it the deciding art when empty
+/// ([`crate::empathy::is_deciding_column_name`], ADEV-604; ADEV-818). Any other custom column, or
+/// a renamed built-in (which keeps its id and so its symbol), has none: its title starts in the
+/// same place, with the symbol's slot left empty.
+pub fn board_column_symbol(
+    id: &str,
+    kind: ColumnKind,
+    name: Option<&str>,
+) -> Option<BoardColumnSymbol> {
+    use crate::empathy::is_deciding_column_name;
     match kind {
         ColumnKind::Inbox => Some(BoardColumnSymbol::Ideas),
         ColumnKind::Done => Some(BoardColumnSymbol::Done),
@@ -120,7 +131,8 @@ pub fn board_column_symbol(id: &str, kind: ColumnKind) -> Option<BoardColumnSymb
             DOING_STATUS_ROLE => Some(BoardColumnSymbol::Doing),
             WAITING_STATUS_ROLE => Some(BoardColumnSymbol::Waiting),
             RESULTS_STATUS_ROLE => Some(BoardColumnSymbol::Results),
-            _ => None,
+            _ => (is_deciding_column_name(name) || is_deciding_column_name(Some(id)))
+                .then_some(BoardColumnSymbol::Testing),
         },
     }
 }
@@ -895,7 +907,7 @@ mod tests {
     #[test]
     fn a_column_header_symbol_goes_by_kind_then_id_adev_512() {
         use BoardColumnSymbol::*;
-        let by = |id: &str, kind| board_column_symbol(id, kind);
+        let by = |id: &str, kind| board_column_symbol(id, kind, None);
         assert_eq!(by(VIRTUAL_INBOX_COLUMN_ID, ColumnKind::Inbox), Some(Ideas));
         assert_eq!(by(VIRTUAL_DONE_COLUMN_ID, ColumnKind::Done), Some(Done));
         assert_eq!(by("ready", ColumnKind::Status), Some(Ready));
@@ -905,6 +917,44 @@ mod tests {
         assert_eq!(by("review", ColumnKind::Status), None);
         // Kind wins over id: a status column cannot borrow Inbox's bulb by its id.
         assert_eq!(by("ready", ColumnKind::Done), Some(Done));
+    }
+
+    /// ADEV-818 (iOS ADEV-817): a column someone added whose name, or without one its role, reads
+    /// as testing or experimenting leads with the testing symbol, by the empathy art's loose name
+    /// rule. The built-ins keep theirs whatever they are called.
+    #[test]
+    fn a_testing_or_experimenting_column_leads_with_the_testing_symbol_adev_818() {
+        use BoardColumnSymbol::*;
+        let by = |id: &str, kind, name| board_column_symbol(id, kind, name);
+        assert_eq!(
+            by("custom-1", ColumnKind::Status, Some("QA")),
+            Some(Testing)
+        );
+        assert_eq!(
+            by("custom-2", ColumnKind::Status, Some("A/B tests")),
+            Some(Testing)
+        );
+        assert_eq!(
+            by("custom-3", ColumnKind::Status, Some("Experiments")),
+            Some(Testing)
+        );
+        assert_eq!(
+            by(TESTING_STATUS_ROLE, ColumnKind::Status, None),
+            Some(Testing)
+        );
+        assert_eq!(by("review", ColumnKind::Status, Some("Review")), None);
+        assert_eq!(
+            by("ready", ColumnKind::Status, Some("Testing")),
+            Some(Ready)
+        );
+        assert_eq!(
+            by("results", ColumnKind::Status, Some("A/B")),
+            Some(Results)
+        );
+        assert_eq!(
+            by(VIRTUAL_INBOX_COLUMN_ID, ColumnKind::Inbox, Some("Trials")),
+            Some(Ideas)
+        );
     }
 
     #[test]

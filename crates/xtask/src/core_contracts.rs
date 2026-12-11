@@ -1866,7 +1866,44 @@ fn board_column_symbol_cases() -> Vec<Case> {
         named("results/by-id", "results", "status", json!("results")),
         named("custom/has-none", "review", "status", Value::Null),
         named("done/kind-beats-id", "ready", "done", json!("done")),
+        // ADEV-818 (iOS ADEV-817): a column someone added that reads as testing or experimenting,
+        // by its name or, without one, its role. A built-in keeps its own whatever it is called.
+        titled(
+            "testing/by-name",
+            "custom-1a2b",
+            "status",
+            "QA",
+            json!("testing"),
+        ),
+        titled(
+            "testing/a-then-b",
+            "custom-3c4d",
+            "status",
+            "A/B tests",
+            json!("testing"),
+        ),
+        named("testing/by-role", "testing", "status", json!("testing")),
+        titled(
+            "custom/other-name-has-none",
+            "custom-5e6f",
+            "status",
+            "Review",
+            Value::Null,
+        ),
+        titled(
+            "ready/name-does-not-matter",
+            "ready",
+            "status",
+            "Testing",
+            json!("ready"),
+        ),
     ]
+}
+
+/// A [`board_column_symbol_cases`] case for a column with a title (ADEV-818).
+fn titled(name: &'static str, id: &str, kind: &str, title: &str, symbol: Value) -> Case {
+    let ask = json!({ "kind": "boardColumnSymbol", "id": id, "columnKind": kind, "name": title });
+    case(name, "boardColumnSymbol", ask, ok(symbol))
 }
 
 /// The text of `board-column-symbol.json` (ADEV-512).

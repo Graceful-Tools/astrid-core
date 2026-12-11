@@ -21,7 +21,9 @@ fn the_fixture_covers_every_symbol_and_a_custom_column() {
         .iter()
         .map(|case| case["answer"]["value"].clone())
         .collect();
-    for symbol in ["ideas", "ready", "doing", "waiting", "results", "done"] {
+    for symbol in [
+        "ideas", "ready", "doing", "waiting", "testing", "results", "done",
+    ] {
         assert!(
             answers.contains(&Value::from(symbol)),
             "no case for {symbol}"
@@ -36,13 +38,18 @@ fn the_rule_answers_every_fixture_case_adev_512() {
         let request = &case["request"];
         let kind: ColumnKind =
             serde_json::from_value(request["columnKind"].clone()).expect("a column kind");
-        let got = board_column_symbol(request["id"].as_str().expect("id"), kind);
+        let got = board_column_symbol(
+            request["id"].as_str().expect("id"),
+            kind,
+            request["name"].as_str(),
+        );
         let want = match case["answer"]["value"].as_str() {
             None => None,
             Some("ideas") => Some(BoardColumnSymbol::Ideas),
             Some("ready") => Some(BoardColumnSymbol::Ready),
             Some("doing") => Some(BoardColumnSymbol::Doing),
             Some("waiting") => Some(BoardColumnSymbol::Waiting),
+            Some("testing") => Some(BoardColumnSymbol::Testing),
             Some("results") => Some(BoardColumnSymbol::Results),
             Some("done") => Some(BoardColumnSymbol::Done),
             Some(other) => panic!("unknown symbol {other}"),
