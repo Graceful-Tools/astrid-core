@@ -95,6 +95,10 @@ const INK_ON_OWN_SURFACE: &[(&str, &str)] = &[("agent-ink", "agent-bubble")];
 /// theme's text is held to body text on it.
 const SURFACE_INVERSE: &str = "surface-inverse";
 
+/// A switch's thumb: white in every theme, on the accent track and on the off track alike, as
+/// iOS's system switch draws it (ADEV-840). Not `surface`, which is the dark card in Dark.
+const CONTROL_THUMB: &str = "control-thumb";
+
 /// How strong a status wash is: the meaning's base colour at this opacity over the surface, behind
 /// a notice or a badge whose label is the ink. The web's `--theme-wash-opacity`.
 const INK_WASH: f64 = 0.12;
@@ -166,8 +170,9 @@ const FAINT_PRIORITIES: &[(&str, &str)] = &[("light", "priority-medium")];
 
 /// Colours that are one value in every theme: the art's own colours, which a theme does not
 /// restyle. The check mark is the checkbox art's green (`design/assets/checkbox`, AWTD-1605).
-/// `surface-inverse` is the same dark in every theme: that is what it is for.
-pub const THEME_INVARIANT: &[&str] = &["checkbox-check", SURFACE_INVERSE];
+/// `surface-inverse` is the same dark in every theme: that is what it is for. `control-thumb` is
+/// the switch's white, which iOS's system switch keeps in every theme.
+pub const THEME_INVARIANT: &[&str] = &["checkbox-check", SURFACE_INVERSE, CONTROL_THUMB];
 
 /// One colour: a literal, or the brand's, which a partner build replaces.
 #[derive(Debug, Clone, PartialEq)]
@@ -2429,6 +2434,24 @@ mod tests {
             assert_eq!(
                 theme.colours["checkbox-check"],
                 Colour::Hex(0x89, 0xA9, 0x12),
+                "{name}"
+            );
+        }
+    }
+
+    /// ADEV-840 (task afdbc15b): a switch's thumb is white in every theme, as iOS's system switch
+    /// draws it. The web drew it in `surface`, a dark circle in Dark. It is a token of its own, and
+    /// one no theme restyles.
+    #[test]
+    fn the_switch_thumb_is_white_in_every_theme_adev_840() {
+        assert!(THEME_INVARIANT.contains(&CONTROL_THUMB));
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        for (name, theme) in &tokens.themes {
+            assert_eq!(
+                theme.colours.get(CONTROL_THUMB),
+                Some(&Colour::Hex(0xFF, 0xFF, 0xFF)),
                 "{name}"
             );
         }
