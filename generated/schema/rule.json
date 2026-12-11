@@ -6456,7 +6456,7 @@
       "type": "object"
     },
     {
-      "description": "Which state symbol leads a board column's header, or null for none -\n[`crate::board::board_column_symbol`] (ADEV-512; register row DS41). `id` and `kind` are\na column's, as [`Rule::Board`] answers them (`kind` is the request's tag, so the column's\nkind is `columnKind`).",
+      "description": "Which state symbol leads a board column's header, or null for none -\n[`crate::board::board_column_symbol`] (ADEV-512; register row DS41). `id` and `kind` are\na column's, as [`Rule::Board`] answers them (`kind` is the request's tag, so the column's\nkind is `columnKind`). `name` is the column's title, when it has one: a column someone\nadded that reads as testing or experimenting answers `testing` (ADEV-818). A request\nwithout it is answered from the id alone.",
       "properties": {
         "columnKind": {
           "$ref": "#/$defs/ColumnKind"
@@ -6467,6 +6467,13 @@
         "kind": {
           "const": "boardColumnSymbol",
           "type": "string"
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [

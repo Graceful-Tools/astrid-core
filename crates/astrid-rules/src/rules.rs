@@ -981,10 +981,14 @@ pub enum Rule {
     /// Which state symbol leads a board column's header, or null for none -
     /// [`crate::board::board_column_symbol`] (ADEV-512; register row DS41). `id` and `kind` are
     /// a column's, as [`Rule::Board`] answers them (`kind` is the request's tag, so the column's
-    /// kind is `columnKind`).
+    /// kind is `columnKind`). `name` is the column's title, when it has one: a column someone
+    /// added that reads as testing or experimenting answers `testing` (ADEV-818). A request
+    /// without it is answered from the id alone.
     BoardColumnSymbol {
         id: String,
         column_kind: crate::board::ColumnKind,
+        #[serde(default)]
+        name: Option<String>,
     },
 }
 
@@ -1967,9 +1971,15 @@ pub fn run(rule: Rule) -> Response {
             width,
             height,
         } => Response::ok(crate::rows::callout::place(anchor, viewport, width, height)),
-        Rule::BoardColumnSymbol { id, column_kind } => {
-            Response::ok(crate::board::board_column_symbol(&id, column_kind))
-        }
+        Rule::BoardColumnSymbol {
+            id,
+            column_kind,
+            name,
+        } => Response::ok(crate::board::board_column_symbol(
+            &id,
+            column_kind,
+            name.as_deref(),
+        )),
         Rule::Theme { stored } => {
             Response::ok(crate::theme::Theme::parse(stored.as_deref().unwrap_or_default()).wire())
         }
