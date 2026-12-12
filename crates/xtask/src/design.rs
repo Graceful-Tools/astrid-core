@@ -1402,7 +1402,10 @@ fn high_contrast_colour(key: &str) -> &'static str {
         "SystemColorHighlightTextColor"
     } else if key.starts_with("bg-")
         || key.ends_with("-bg")
-        || matches!(key, "surface" | "surface-hover" | "surface-inverse")
+        || matches!(
+            key,
+            "surface" | "surface-hover" | "surface-inverse" | "bubble-mine" | "bubble-other"
+        )
     {
         "SystemColorWindowColor"
     } else if key.contains("disabled") {
@@ -3028,6 +3031,93 @@ mod tests {
         assert!(
             css.contains("  --astrid-pill-ready-ink: var(--astrid-success-ink);"),
             "{css}"
+        );
+    }
+
+    /// ADEV-839 (task acaf1175): the values the UI convergence audit (ADEV-824) found typed out on
+    /// web because the core had no token for them, at the numbers iOS draws (the Mac's for compact).
+    #[test]
+    fn the_convergence_audit_tokens_hold_ios_s_values_adev_839() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let raw = &tokens.raw;
+        // L2: metadata at subheadline (TaskRowView.swift:247); compact already had 11.
+        assert_eq!(
+            raw["type"]["comfortable"]["row-meta"]["size"].as_f64(),
+            Some(15.0)
+        );
+        assert_eq!(
+            raw["type"]["comfortable"]["row-meta"]["weight"].as_f64(),
+            Some(400.0)
+        );
+        let lengths = [
+            // L3: title to metadata (TaskRowView.swift:154; MacTaskRow.swift:189).
+            ("comfortable", "row-meta-gap", 6.0),
+            ("compact", "row-meta-gap", 4.0),
+            // L8: the chip (TaskRowView.swift:298-305; compact MacTaskRow.swift:242, a capsule).
+            ("comfortable", "chip-padding-x", 10.0),
+            ("comfortable", "chip-padding-y", 4.0),
+            ("comfortable", "chip-radius", 12.0),
+            ("comfortable", "chip-border-width", 1.0),
+            ("compact", "chip-padding-x", 7.0),
+            ("compact", "chip-padding-y", 2.0),
+            // B4, B8, B11: the board.
+            ("comfortable", "board-column-symbol", 24.0),
+            ("comfortable", "board-drop-ring", 3.0),
+            ("comfortable", "board-padding", 8.0),
+        ];
+        for (density, key, value) in lengths {
+            assert_eq!(
+                raw["layout"][density][key].as_f64(),
+                Some(value),
+                "layout.{density}.{key}"
+            );
+        }
+        // P6: the error banner (AppErrorBanner.swift:24-28), the same at every density.
+        for (key, value) in [
+            ("toast-radius", 10.0),
+            ("toast-padding-x", 14.0),
+            ("toast-padding-y", 10.0),
+            ("toast-inset", 16.0),
+            ("toast-max-width", 520.0),
+        ] {
+            assert_eq!(raw["layout"][key].as_f64(), Some(value), "layout.{key}");
+        }
+        // C3: chat bubbles per theme (ChatMessageBubble.swift:25-44). Ocean's other bubble is
+        // white at 50% over the ocean background.
+        let bubbles = [
+            ("light", "bubble-mine", Colour::Hex(0xF9, 0xFA, 0xFB)),
+            ("light", "bubble-other", Colour::Hex(0xFF, 0xFF, 0xFF)),
+            ("dark", "bubble-mine", Colour::Hex(0x1F, 0x29, 0x37)),
+            ("dark", "bubble-other", Colour::Hex(0x11, 0x18, 0x27)),
+            ("ocean", "bubble-mine", Colour::Hex(0xFF, 0xFF, 0xFF)),
+            ("ocean", "bubble-other", Colour::Hex(0xC4, 0xEE, 0xFC)),
+        ];
+        for (theme, key, expected) in bubbles {
+            let (_, resolved) = tokens
+                .themes
+                .iter()
+                .find(|(name, _)| name == theme)
+                .expect("theme");
+            assert_eq!(resolved.colours.get(key), Some(&expected), "{theme}.{key}");
+        }
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-layout-comfortable-chip-radius: 12px;"),
+            "{css}"
+        );
+        assert!(
+            css.contains("  --astrid-layout-toast-max-width: 520px;"),
+            "{css}"
+        );
+        assert_eq!(
+            high_contrast_colour("bubble-mine"),
+            "SystemColorWindowColor"
+        );
+        assert_eq!(
+            high_contrast_colour("bubble-other"),
+            "SystemColorWindowColor"
         );
     }
 
