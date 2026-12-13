@@ -511,6 +511,9 @@ impl ListService {
         list.color = color.clone();
         list.privacy = privacy;
         list.project_id = project_id.clone();
+        // Yours from the moment you make it, so its creator can add to it before the server
+        // answers (ADEV-881). Only in the cache: the body below names no owner, the server decides.
+        list.owner_id = crate::services::account::current_user_id_in(&self.context.store);
         list.created_at = Some(now);
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;
@@ -1240,6 +1243,43 @@ mod tests {
         let entries = journal::all(&fixture.store).expect("reads");
         assert_eq!(entries[0].kind, kind::CREATE_LIST);
         assert_eq!(entries[0].payload["body"]["name"], "Home");
+    }
+
+    /// ADEV-881: a list you just made is yours before the server answers. It was stored with no
+    /// owner and no members, so its own creator could not add to it: the Apple apps hid quick-add
+    /// and list settings on every list made offline or with no account. The server still decides
+    /// ownership: the create's body names no owner.
+    #[test]
+    fn adev_881_a_created_list_belongs_to_its_creator() {
+        let fixture = fixture();
+        fixture
+            .store
+            .set_metadata(
+                crate::services::account::CURRENT_USER_KEY,
+                r#"{"id":"local_me","name":"Me"}"#,
+            )
+            .expect("remembers");
+
+        let created = fixture.service.create("Home", None).expect("creates");
+
+        assert_eq!(created.owner_id.as_deref(), Some("local_me"));
+        let stored = fixture
+            .store
+            .list(&created.id)
+            .expect("reads")
+            .expect("stored");
+        assert!(fixture.service.can_edit_tasks("local_me", &stored));
+        assert!(fixture.service.can_manage("local_me", &stored));
+        let entries = journal::all(&fixture.store).expect("reads");
+        assert!(entries[0].payload["body"].get("ownerId").is_none());
+    }
+
+    /// ADEV-881: with nobody recorded, a created list stays ownerless rather than guessing.
+    #[test]
+    fn adev_881_a_list_made_with_nobody_recorded_names_no_owner() {
+        let fixture = fixture();
+        let created = fixture.service.create("Home", None).expect("creates");
+        assert_eq!(created.owner_id, None);
     }
 
     #[test]

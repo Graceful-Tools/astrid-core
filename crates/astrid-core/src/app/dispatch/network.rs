@@ -83,6 +83,14 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             messages,
         } => {
             let store = &app.store;
+            // Who is here is recorded whatever the cache holds: the Apple apps name the
+            // no-account user with a seed that carries only `currentUser`, on restoring that mode
+            // too, when the cache is already full (ADEV-881).
+            if let Some(user) = &current_user {
+                if let Err(error) = app.context.account().set_current_user(user).await {
+                    return Response::failed(error.into());
+                }
+            }
             // Only into an empty cache: a seed over one this crate already filled would put a
             // stale copy over what the server said. `EXISTS`, so the usual answer — a cache that
             // is not empty, on every launch after the first — stops at one row instead of
@@ -100,11 +108,6 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 .and_then(|()| store.upsert_projects(&projects))
                 .and_then(|()| store.upsert_channels(&channels))
                 .and_then(|()| store.upsert_messages(&messages));
-            if let (Ok(()), Some(user)) = (&written, current_user) {
-                if let Err(error) = app.context.account().set_current_user(&user).await {
-                    return Response::failed(error.into());
-                }
-            }
             match written {
                 Ok(()) => Response::ok(serde_json::json!({
                     "seeded": true,
