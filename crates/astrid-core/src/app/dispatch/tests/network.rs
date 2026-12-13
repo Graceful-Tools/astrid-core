@@ -150,6 +150,38 @@ async fn a_seed_fills_an_empty_cache_once() {
     assert_eq!(tasks["value"].as_array().map(Vec::len), Some(1));
 }
 
+/// ADEV-881: the Apple apps say who the no-account user is with a seed that names only
+/// `currentUser`, on entering and on restoring that mode. A restored cache already holds tasks,
+/// so the seed used to stop before recording anyone, and lists made then had no owner. The user
+/// is recorded either way; a filled cache still keeps its lists and tasks.
+#[tokio::test]
+async fn adev_881_a_seed_over_a_filled_cache_still_records_who_is_here() {
+    let app = app_with(StubTransport::new());
+    call(
+        &app,
+        json!({ "kind": "seedCache", "tasks": [{ "id": "t1", "title": "Kept" }] }),
+    )
+    .await;
+
+    let again = call(
+        &app,
+        json!({ "kind": "seedCache",
+                "currentUser": { "id": "local_me", "name": "Me" },
+                "tasks": [{ "id": "t2", "title": "Stale" }] }),
+    )
+    .await;
+
+    assert_eq!(again["value"]["seeded"], false, "{again}");
+    assert_eq!(
+        call(&app, json!({ "kind": "currentUser" })).await["value"]["id"],
+        "local_me"
+    );
+    let tasks = call(&app, json!({ "kind": "tasks" })).await;
+    assert_eq!(tasks["value"].as_array().map(Vec::len), Some(1), "{tasks}");
+    let created = call(&app, json!({ "kind": "createList", "name": "Home" })).await;
+    assert_eq!(created["value"]["ownerId"], "local_me", "{created}");
+}
+
 /// AATD-18. A UI-test build seeds who is signed in, exactly as sign-in records it, so My Tasks —
 /// which is only what is assigned to the reader (D25) — has someone to be about.
 #[tokio::test]
