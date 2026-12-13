@@ -1806,6 +1806,52 @@ the `project_mode` flag and the cached projects).
 
 Locked by `contracts/fixtures/sidebar-projects.json` (8 cases).
 
+### D79 — the "Public Shared Lists" and "Public Lists" sections hide and show (ADEV-885)
+
+**Core-first, following the project sections** (Jon, 2026-12-13: "make Public Shared Lists
+collapsible on all interfaces. This should be part of our shared design."). A project section has
+had a hide/show chevron since web ADEV-61 (`useSidebarProjectHidden`, `ProjectsSection.tsx`) and iOS
+ADEV-57 (`SidebarProjectCollapse`). The two sidebar sections below My Tasks, Favorites, Lists and
+Projects get the same behaviour. This is a client-side presentation rule: nothing is added to the
+`sidebar` projection or the wire, and the core does not store the state.
+
+1. **Which sections.** Both **Public Shared Lists** (collaborative public lists the reader does not
+   own or administer) and **Public Lists** (suggested public lists, copy-only). Decided to include
+   Public Lists: it is the same shape (a heading over a short run of rows, then a "See all" link),
+   and one that collapsed beside one that could not would be the divergence this rule exists to
+   prevent. No reason found not to.
+2. **Same control as a project section.** The same chevron component, in the same place (leading
+   edge of the heading row), pointing right when hidden and rotated a quarter turn down when shown,
+   with the same transition. The project row's chevron is a button apart from the name because the
+   name opens a board; these headings open nothing, so the **whole heading row is the toggle's hit
+   target**, with the chevron as its indicator.
+3. **What hides.** Everything under the heading: the rows **and** the "See all …" link. The heading
+   stays, so the section can be shown again. A section the reader has no rows for still draws no
+   heading at all (unchanged); hiding never changes which rows are offered or in what order.
+4. **Default: shown.** A section is expanded until the reader hides it, as a project's lists are.
+   Server-rendered or first-paint markup is the expanded one, so hydration matches.
+5. **Where it is stored: per device, never synced, one flag per section**, reusing the project
+   sections' mechanism (web: the persisted-flag store over `localStorage`; iOS: its
+   `SidebarProjectCollapse` store). Key: `astrid.sidebarSectionHidden.<section>` with `<section>`
+   one of `publicSharedLists` or `publicLists` (project sections keep `astrid.sidebarProjectHidden.<projectId>`).
+   Only "hidden" is remembered; showing clears the flag. No server field, no Outbox write, no
+   per-account scope. A client without a project-collapse store builds one of the same shape.
+6. **Accessibility.** The toggle is a button (a real control, focusable, Enter and Space):
+   - **Expanded/collapsed state:** `aria-expanded` is `true` when the rows are shown and `false`
+     when hidden. On Apple, the `.isButton` trait with an accessibility value of "expanded" or
+     "collapsed"; on Windows, the `ExpandCollapse` automation pattern; on Android,
+     `stateDescription` of expanded or collapsed.
+   - **Label:** names the action and the section, as the project chevron's "Show lists in {name}" /
+     "Hide lists in {name}" does: **"Show {section}"** when hidden, **"Hide {section}"** when shown,
+     where `{section}` is the heading's own localised text ("Public Shared Lists" or "Public
+     Lists"). Each client words these from its own catalog for now, like the project labels; they are not core keys.
+   - The chevron icon itself is decorative (`aria-hidden`); the label comes from the button.
+7. **Not part of this.** Hiding the whole sidebar (`useSidebarCollapsed`) is a different control
+   and is unchanged. The Lists, Favorites and My Tasks sections are not collapsible by this rule.
+
+Clients implement this in their own tasks, each waiting on ADEV-885. Locked by this prose and not a
+fixture, since it is state a shell keeps and the core never sees.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core
