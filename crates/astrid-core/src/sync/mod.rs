@@ -614,17 +614,6 @@ impl SyncManager {
             } else {
                 Vec::new()
             };
-            // Absent from a paged listing is not proof: a row shifts pages when another is deleted
-            // mid-walk, and a feed can leave out what the account can still open. Each one is asked
-            // about on its own and only a server that says it is gone deletes it — a bounded number
-            // per pass, the rest on the next.
-            for id in absent_tasks.into_iter().take(MAX_CONFIRMED_PER_PASS) {
-                if self.confirmed_gone(endpoints::task(&id)).await {
-                    self.store.delete_task(&id)?;
-                    report.tasks_deleted += 1;
-                    report.changed_task_ids.push(id);
-                }
-            }
             let seen_lists: std::collections::HashSet<&str> =
                 lists.items.iter().map(|list| list.id.as_str()).collect();
             // The same, and the virtual lists are left out by the read rather than filtered here:
@@ -644,16 +633,81 @@ impl SyncManager {
             } else {
                 Vec::new()
             };
+            // Read before any list goes: deleting a list drops its task memberships with it.
+            let mut lists_of_absent = Vec::with_capacity(absent_tasks.len());
+            for id in absent_tasks {
+                let lists = self.store.list_ids_for_task(&id)?;
+                lists_of_absent.push((id, lists));
+            }
+            let me = crate::services::account::current_user_id_in(&self.store);
+            let mut lost_lists = std::collections::HashSet::new();
             for id in absent_lists.into_iter().take(MAX_CONFIRMED_PER_PASS) {
-                if self.confirmed_gone(endpoints::list(&id)).await {
+                if self.list_no_longer_held(&id, me.as_deref()).await {
                     self.store.delete_list(&id)?;
                     report.lists_deleted += 1;
-                    report.changed_list_ids.push(id);
+                    report.changed_list_ids.push(id.clone());
+                    lost_lists.insert(id);
                 }
+            }
+            // Absent from a paged listing is not proof: a row shifts pages when another is deleted
+            // mid-walk, and a feed can leave out what the account can still open. Each one is asked
+            // about on its own and only a server that says it is gone deletes it — a bounded number
+            // per pass, the rest on the next.
+            //
+            // Except a task whose every list just went above (ADEV-899): it was synced because this
+            // account held that list, and asking would only hear the public list's 200 again.
+            let mut asked = 0;
+            for (id, lists) in lists_of_absent {
+                let orphaned =
+                    !lists.is_empty() && lists.iter().all(|list| lost_lists.contains(list));
+                if !orphaned {
+                    if asked == MAX_CONFIRMED_PER_PASS {
+                        continue;
+                    }
+                    asked += 1;
+                    if !self.confirmed_gone(endpoints::task(&id)).await {
+                        continue;
+                    }
+                }
+                self.store.delete_task(&id)?;
+                report.tasks_deleted += 1;
+                report.changed_task_ids.push(id);
             }
         }
 
         Ok((report, server_time))
+    }
+
+    /// Whether a cached list the full listing left out is no longer this account's: the server
+    /// says it is gone, or (ADEV-899) it still answers — as it does to anyone for a PUBLIC list —
+    /// but names an owner and does not seat this account on it. "Seated" is the shared role rule
+    /// with the public-viewer fallback taken away, so a viewer membership still counts. An answer
+    /// that names no owner, a list that is not public, or an unknown signed-in user proves nothing
+    /// and keeps it.
+    async fn list_no_longer_held(&self, id: &str, me: Option<&str>) -> bool {
+        let answer = match self.client.send(self.client.get(endpoints::list(id))).await {
+            Ok(answer) => answer,
+            Err(ApiError::Http {
+                status: 403 | 404 | 410,
+                ..
+            }) => return true,
+            Err(_) => return false,
+        };
+        let Some(me) = me else { return false };
+        let body = answer.get("list").cloned().unwrap_or(answer);
+        let Ok(list) = serde_json::from_value::<TaskList>(body) else {
+            return false;
+        };
+        let mut access = crate::permissions::access_of(&list);
+        let names_an_owner =
+            !access.owner_id.is_empty() || access.owner.as_ref().is_some_and(|o| !o.id.is_empty());
+        // Only a public list answers an outsider. Any other 200 means the server found a way in —
+        // a board's membership, which no client payload carries — so it is kept.
+        if !names_an_owner || list.privacy != Some(crate::model::Privacy::Public) {
+            return false;
+        }
+        access.privacy = "PRIVATE".to_string();
+        crate::permissions::role_in_list(me, &access).is_none()
     }
 
     /// Whether the server says this row is gone — not found, or no longer this account's. Any other
@@ -1779,6 +1833,110 @@ mod tests {
             store.task("just-confirmed").expect("reads").is_some(),
             "moved after the pass began"
         );
+    }
+
+    /// ADEV-899. Leaving a PUBLIC list does not make it 404: `GET /lists/:id` still answers 200 to
+    /// anyone, so the absence check above kept it, with the roster from when this account was an
+    /// admin and the tasks synced back then — and the sidebar treated it as still yours (found as
+    /// "Astrid Onboarding" badging 3 with 6 open, ADEV-888). A full pass that does not list it and
+    /// a server that answers without this account on it means it is no longer one of yours: it
+    /// goes, and so do its cached tasks that were absent too and belong to no list still held.
+    ///
+    /// Not every 200 is that. A public list that still names this account stays, and so does one
+    /// whose answer names no owner at all — an answer that says nothing about who holds it is not
+    /// proof this account does not.
+    #[tokio::test]
+    async fn adev_899_a_full_pass_forgets_a_public_list_this_account_left() {
+        let public = |id: &str, owner: &str, members: serde_json::Value| {
+            json!({ "list": {
+                "id": id, "name": id, "privacy": "PUBLIC", "ownerId": owner,
+                "listMembers": members,
+            } })
+        };
+        let fixture = fixture(
+            StubTransport::new()
+                .push_json("/api/v1/lists", 200, json!({ "lists": [] }))
+                .push_json("/api/v1/tasks", 200, json!({ "tasks": [] }))
+                .push_json(
+                    "/api/v1/lists/left",
+                    200,
+                    public(
+                        "left",
+                        "someone",
+                        json!([{ "userId": "someone", "role": "admin" }]),
+                    ),
+                )
+                .push_json(
+                    "/api/v1/lists/still-mine",
+                    200,
+                    public(
+                        "still-mine",
+                        "someone",
+                        json!([{ "userId": "me", "role": "member" }]),
+                    ),
+                )
+                .push_json(
+                    "/api/v1/lists/anonymous",
+                    200,
+                    json!({ "list": { "id": "anonymous", "name": "anonymous", "privacy": "PUBLIC" } }),
+                )
+                .push_json(
+                    "/api/v1/tasks/kept-by-another-list",
+                    200,
+                    json!({ "task": { "id": "kept-by-another-list", "title": "Also in mine" } }),
+                ),
+        );
+        let store = &fixture.store;
+        store
+            .set_metadata(
+                crate::services::account::CURRENT_USER_KEY,
+                &json!({ "id": "me" }).to_string(),
+            )
+            .expect("stores");
+        let cached = |id: &str| -> TaskList {
+            serde_json::from_value(json!({
+                "id": id, "name": id, "privacy": "PUBLIC", "ownerId": "someone",
+                "listMembers": [{ "userId": "me", "role": "admin" }],
+                "updatedAt": "2026-09-01T00:00:00Z",
+            }))
+            .expect("decodes")
+        };
+        for id in ["left", "still-mine", "anonymous"] {
+            store.upsert_list(&cached(id)).expect("stores");
+        }
+        let mut only_there = task("only-there", "2026-09-01T00:00:00Z");
+        only_there.list_ids = Some(vec!["left".into()]);
+        store.upsert_task(&only_there).expect("stores");
+        let mut also_mine = task("kept-by-another-list", "2026-09-01T00:00:00Z");
+        also_mine.list_ids = Some(vec!["left".into(), "still-mine".into()]);
+        store.upsert_task(&also_mine).expect("stores");
+
+        let report = fixture.sync.sync().await;
+
+        assert!(!report.delta, "no stamp: a full pass");
+        assert!(
+            store.list("left").expect("reads").is_none(),
+            "a public list this account is no longer on is not one of its lists"
+        );
+        assert!(
+            store.task("only-there").expect("reads").is_none(),
+            "its tasks went with it"
+        );
+        assert!(
+            store.list("still-mine").expect("reads").is_some(),
+            "still a member"
+        );
+        assert!(
+            store.list("anonymous").expect("reads").is_some(),
+            "an answer naming no owner proves nothing"
+        );
+        assert!(
+            store.task("kept-by-another-list").expect("reads").is_some(),
+            "a task also in a list still held is asked about, as before"
+        );
+        assert_eq!(report.lists_deleted, 1);
+        assert!(report.changed_list_ids.contains(&"left".to_string()));
+        assert!(report.changed_task_ids.contains(&"only-there".to_string()));
     }
 
     /// Answers 404 to anything not explicitly queued — which, once the pages are consumed, is

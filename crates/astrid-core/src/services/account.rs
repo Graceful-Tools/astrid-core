@@ -20,7 +20,19 @@ use crate::model::User;
 use crate::platform::CURRENT_USER_ID_KEY;
 
 /// Cache keys for the things that are one value under one name.
-const CURRENT_USER_KEY: &str = "account.current-user";
+pub(crate) const CURRENT_USER_KEY: &str = "account.current-user";
+
+/// The signed-in user's id, from the cache, for code that holds the store but not the service —
+/// the sync pass deciding whether a public list still seats this account (ADEV-899). `None` when
+/// nobody is recorded or the record does not read.
+pub(crate) fn current_user_id_in(store: &crate::store::Store) -> Option<String> {
+    store
+        .metadata(CURRENT_USER_KEY)
+        .ok()
+        .flatten()
+        .and_then(|json| serde_json::from_str::<User>(&json).ok())
+        .map(|user| user.id)
+}
 
 /// Where My Tasks' filters are cached, so the view draws before the network answers.
 const MY_TASKS_PREFERENCES_KEY: &str = "account.myTasksPreferences";
