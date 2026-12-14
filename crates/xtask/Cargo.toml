@@ -23,7 +23,7 @@ sha2 = { workspace = true }
 # `memmap-fonts`, `raster-images`, `gif`, `image-webp` and `svgz`, none of which an app icon uses,
 # leaving `usvg` to parse and `tiny-skia` to render and encode the PNG. MPL-2.0, which `deny.toml`
 # already allows. Nothing a client ships depends on this: xtask is `publish = false` tooling.
-resvg = { version = "0.50", default-features = false }
+resvg = { version = "0.51", default-features = false }
 
 [dev-dependencies]
 # The icon tests DECODE what the renderer wrote, rather than re-rendering and comparing the
