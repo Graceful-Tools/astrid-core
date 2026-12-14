@@ -182,6 +182,38 @@ async fn adev_881_a_seed_over_a_filled_cache_still_records_who_is_here() {
     assert_eq!(created["value"]["ownerId"], "local_me", "{created}");
 }
 
+/// ADEV-903: a list made with no account before the core stamped its maker sits in the cache
+/// ownerless under its `temp_` id. Restoring no-account mode names the person, and that makes it
+/// theirs, so the Apple apps no longer have to fill the owner in themselves.
+#[tokio::test]
+async fn adev_903_naming_who_is_here_adopts_their_ownerless_unsent_lists() {
+    let app = app_with(StubTransport::new());
+    call(
+        &app,
+        json!({ "kind": "seedCache",
+                "tasks": [{ "id": "t1", "title": "Kept" }],
+                "lists": [{ "id": "temp_old", "name": "Groceries" },
+                          { "id": "l-real", "name": "Synced" }] }),
+    )
+    .await;
+
+    call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "local_me", "name": "Me" } }),
+    )
+    .await;
+
+    let lists = call(&app, json!({ "kind": "lists" })).await;
+    let owner = |id: &str| {
+        lists["value"]
+            .as_array()
+            .and_then(|all| all.iter().find(|list| list["id"] == id))
+            .map(|list| list["ownerId"].clone())
+    };
+    assert_eq!(owner("temp_old"), Some(json!("local_me")), "{lists}");
+    assert_ne!(owner("l-real"), Some(json!("local_me")), "{lists}");
+}
+
 /// AATD-18. A UI-test build seeds who is signed in, exactly as sign-in records it, so My Tasks —
 /// which is only what is assigned to the reader (D25) — has someone to be about.
 #[tokio::test]
