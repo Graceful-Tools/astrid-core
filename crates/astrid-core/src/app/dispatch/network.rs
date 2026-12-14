@@ -90,6 +90,11 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 if let Err(error) = app.context.account().set_current_user(user).await {
                     return Response::failed(error.into());
                 }
+                // A list made here before the core stamped its maker is still ownerless and, with
+                // no account, unanswered: it is this person's (ADEV-903).
+                if let Err(error) = app.context.lists().adopt_unanswered(&user.id) {
+                    return Response::failed(error.into());
+                }
             }
             // Only into an empty cache: a seed over one this crate already filled would put a
             // stale copy over what the server said. `EXISTS`, so the usual answer — a cache that
