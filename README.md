@@ -125,7 +125,7 @@ nothing.
 ## The web binding's size is a budget
 
 The browser has to **load** `astrid-rules-wasm`, so its compressed size is a product requirement.
-CI's `wasm` job holds it to **252,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
+CI's `wasm` job holds it to **256,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
 pre-`wasm-bindgen` `wasm`-profile artifact, which is what that job already builds. **The budget
 ratchets down after each saving.** Raising it is allowed; doing either without saying what it
 bought is not.
@@ -134,6 +134,7 @@ Measured on that artifact (task `4d05306d`):
 
 | | raw | gzip | brotli | |
 |---|---:|---:|---:|---|
+| **Composer** | 1,356,490 | 347,181 | **252,258** | ADEV-943 (core#265): the `composer` rule in the browser build, so every client asks one rule what the add-task input shows and does on a surface. CI measured 252,258, 258 over the 252,000 budget. Budget **252,000 → 256,000**: about 3,700 spare on CI. The ratchet still applies |
 | **Project view** | 1,325,140 | 341,386 | **247,953** | ADEV-709 (core#229): `projectView`, `projectViewNewTask` and `projectViewDrop` in the browser build, so every client opens a project as one list of its lists' tasks (flat, or grouped by list) through one rule instead of its own. CI measured 247,953 on the merge, 16,953 over the 231,000 budget. Budget **231,000 → 252,000**: about 4,000 spare on CI, so the next door rule does not turn every core PR red. The ratchet still applies |
 | **Bulk selection** | 1,154,968 | 299,241 | **227,200** | ADEV-696 (core#224): `selection`, `selectionPlan` and `applySelection` in the browser build, so every client extends a selection and applies an action to several tasks through one rule, one journal entry per task. +7,740 brotli over the working-label row on macOS (both measured here). Board-follows-list-view (core#222) adds about 640 more. Budget **222,000 → 231,000** in `scripts/wasm-budget.json`, about 3,100 spare with both on CI, so the next door rule does not turn every core PR red. The ratchet still applies |
 | **Working label** | 1,089,418 | 289,654 | **219,159** | ADEV-677 (core#221): `Task.working` and its `ageLabel` on the board row, so every client draws who is on a Doing task (agent, device, session, how long) from one rule instead of its own. +1,488 brotli over main, which sat 28 bytes under 218,000 on macOS (217,972), so any new rule turned the job red. 219,159 is CI's measurement (219,460 on macOS). Budget **218,000 → 222,000**: about 2,840 spare on CI, enough that the next door rule does not turn every core PR red. The ratchet still applies. From this row on, the number lives in `scripts/wasm-budget.json`, so a raise no longer touches `.github/` |
