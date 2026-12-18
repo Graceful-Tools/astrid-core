@@ -39,6 +39,7 @@ pub const CORE_OWNED: &[&str] = &[
     "questions.json",
     "hand-back.json",
     "comment-attach-menu.json",
+    "composer.json",
     "agents-connections.json",
     "search.json",
     "permissions.json",
@@ -3688,6 +3689,256 @@ fn comment_attach_menu_cases() -> Vec<Case> {
     ]
 }
 
+/// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
+/// surface — the gate, the prompt, the sheet's rows and what follows a create.
+fn composer_cases() -> Vec<Case> {
+    let mine = |id: &str, name: &str| json!({ "id": id, "name": name, "ownerId": "me", "color": "#ef4444" });
+    let viewer = json!({ "userId": "me" });
+    let prompt = |key: &str, name: Value| json!({ "key": key, "listName": name });
+    let pick = |id: &str, name: &str| json!({ "id": id, "name": name, "color": "#ef4444" });
+    let defaults =
+        |list_id: Value, follows: bool| json!({ "listId": list_id, "followsPickedList": follows });
+    let sheet = |rows: &[&str]| {
+        rows.iter()
+            .map(|id| json!({ "id": id }))
+            .collect::<Vec<_>>()
+    };
+    let answer = |can_add: bool,
+                  copy_only: bool,
+                  placement: &str,
+                  layout: &str,
+                  placeholder: Value,
+                  defaults: Value,
+                  rows: Vec<Value>,
+                  after: &str| {
+        ok(json!({
+            "canAdd": can_add, "copyOnly": copy_only, "placement": placement, "layout": layout,
+            "placeholder": placeholder, "defaults": defaults, "rows": rows, "afterCreate": after,
+        }))
+    };
+    let public_list =
+        json!({ "id": "p", "name": "Recipes", "ownerId": "someone-else", "privacy": "PUBLIC" });
+    let both = vec![pick("a", "Work"), pick("b", "Home")];
+    let with_list_row = |choices: Vec<Value>, rest: &[&str]| {
+        let mut rows = vec![json!({ "id": "list", "choices": choices })];
+        rows.extend(sheet(rest));
+        rows
+    };
+    vec![
+        case(
+            "list/the-owner-adds-and-the-new-task-opens",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/wide-names-the-list-in-the-prompt",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "wide" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "threeColumn",
+                prompt("tasks.addTaskToList", json!("Work")),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/compact-is-fixed-to-the-bottom",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "compact" }),
+            answer(
+                true,
+                false,
+                "fixedBottom",
+                "oneColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/my-tasks-needs-only-a-signed-in-viewer",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/a-read-only-public-list-is-copy-only",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": public_list,
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                false,
+                true,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("p"), false),
+                vec![],
+                "openTask",
+            ),
+        ),
+        case(
+            "list/nobody-signed-in-can-neither-add-nor-copy",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"), "widthClass": "regular" }),
+            answer(
+                false,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                vec![],
+                "openTask",
+            ),
+        ),
+        case(
+            "boardColumn/is-inline-carries-its-status-and-stays",
+            "composer",
+            json!({ "kind": "composer", "surface": "boardColumn", "list": mine("a", "Work"),
+                    "statusRole": "doing", "viewer": viewer, "widthClass": "compact" }),
+            ok(json!({
+                "canAdd": true, "copyOnly": false, "placement": "inline", "layout": "oneColumn",
+                "placeholder": prompt("tasks.addNewTask", Value::Null),
+                "defaults": { "listId": "a", "statusRole": "doing", "followsPickedList": false },
+                "rows": sheet(&["who", "priority", "due"]), "afterCreate": "stay",
+            })),
+        ),
+        case(
+            "project/several-lists-offer-the-list-row-and-stay",
+            "composer",
+            json!({ "kind": "composer", "surface": "project", "lists": [mine("a", "Work"), mine("b", "Home")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, true),
+                with_list_row(both.clone(), &["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "project/one-list-has-nothing-to-choose",
+            "composer",
+            json!({ "kind": "composer", "surface": "project", "lists": [mine("a", "Work")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "project/lists-the-viewer-cannot-add-to-are-not-offered",
+            "composer",
+            json!({ "kind": "composer", "surface": "project",
+                    "lists": [mine("a", "Work"), public_list],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "projectBoardColumn/offers-the-list-row-inside-the-column",
+            "composer",
+            json!({ "kind": "composer", "surface": "projectBoardColumn", "statusRole": "todo",
+                    "lists": [mine("a", "Work"), mine("b", "Home")], "viewer": viewer, "widthClass": "wide" }),
+            ok(json!({
+                "canAdd": true, "copyOnly": false, "placement": "inline", "layout": "threeColumn",
+                "placeholder": prompt("tasks.addTaskToCurrentList", Value::Null),
+                "defaults": { "listId": null, "statusRole": "todo", "followsPickedList": true },
+                "rows": with_list_row(both.clone(), &["who", "priority", "due"]),
+                "afterCreate": "stay",
+            })),
+        ),
+        case(
+            "share/chooses-a-list-and-has-no-who-row",
+            "composer",
+            json!({ "kind": "composer", "surface": "share", "lists": [mine("a", "Work")],
+                    "viewer": viewer, "widthClass": "compact" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "oneColumn",
+                prompt("tasks.addNewTask", Value::Null),
+                defaults(json!("a"), true),
+                with_list_row(vec![pick("a", "Work")], &["priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "globalEntry/offers-the-list-row-and-opens-the-task",
+            "composer",
+            json!({ "kind": "composer", "surface": "globalEntry", "lists": [mine("a", "Work"), mine("b", "Home")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, true),
+                with_list_row(both, &["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+    ]
+}
+
+/// The text of `composer.json` (ADEV-943).
+pub fn composer_fixture() -> Result<String, String> {
+    render(
+        composer_cases(),
+        "crates/astrid-rules/src/composer.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/composer.rs — core-first (ADEV-943). What the add-task input shows and does on one surface: the gate (canAdd / copyOnly), placement, layout, placeholder, defaults, the options sheet's rows in order, and what follows a create. Surfaces: list, boardColumn, project, projectBoardColumn, share, globalEntry. docs/CONTRACTS.md, the ADEV-943 section.",
+        }),
+    )
+}
+
 /// The text of `comment-attach-menu.json` (ADEV-755).
 pub fn comment_attach_menu_fixture() -> Result<String, String> {
     render(
@@ -4526,6 +4777,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
         ("comment-attach-menu.json", comment_attach_menu_fixture()?),
+        ("composer.json", composer_fixture()?),
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),

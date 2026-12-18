@@ -2197,6 +2197,44 @@ default false). Answer: `[{ id, labelKey }]`.
   Never both. `camera` only where the device has one.
 - **Left to the shell**: the action and icon behind each id, and the words (the catalog).
 
+### The composer (ADEV-943)
+
+What the add-task input shows and does on one surface is the core's (`composer`; rule `composer`;
+fixture `contracts/fixtures/composer.json`, generated here; in the browser build too). It composes
+the pieces the core already owned — placement, layout and placeholder (`parse::quick_add`), the
+list gate (`permissions::can_edit_tasks`), `list_picks`' destinations — so a surface asks once
+instead of wiring them itself (web had four "may this person add here" gates; the List row took
+four fixes across two repos in a week). Input: `surface` (`list` | `boardColumn` | `project` |
+`projectBoardColumn` | `share` | `globalEntry`), `list` (the surface's list; absent for My Tasks),
+`lists` (a project's lists, or a share's destinations), `statusRole` (a board column's),
+`viewer.userId`, `widthClass` (`compact` | `regular` | `wide`). Answer: `canAdd`, `copyOnly`,
+`placement`, `layout`, `placeholder { key, listName }`, `defaults { listId, statusRole?,
+followsPickedList }`, `rows`, `afterCreate`.
+
+- **The gate**: `canAdd` is "may edit tasks" on the list (on a surface with several destinations, on
+  any one). A viewer by the public fallback (a public list that is not collaborative) cannot add
+  but `copyOnly`. Nobody signed in is neither. My Tasks needs only a signed-in viewer.
+- **Placement**: fixed to the bottom only on a `compact` list, project or global entry. A board
+  column and the share sheet are always inline. Layout follows the width class; the placeholder is
+  `quick_add::placeholder`'s answer for both.
+- **Rows**, in order, ids `list`, `who`, `priority`, `due`. `list` (with `choices`, the
+  destinations the viewer may add to) only where there is something to choose: more than one
+  destination, or the share sheet; never on `list`. A project with one list has no row and takes
+  that list's defaults. `who` follows the picked list (ask `assigneeOptions` for it); the share
+  sheet has none.
+- **Decided: a due row on every client.** iOS's sheet is the reference (README rule 7), and the
+  date is the field people reach for first after the title. Web and Windows add it.
+- **`afterCreate`**: `openTask` on a list and the global entry, `stay` everywhere else (iOS: the
+  list opens the new task, the board does not).
+- **`defaults`** says which list's defaults apply (what `quickAddDefaults` is asked with), the
+  column's status role, and whether the picked list replaces the list.
+- **Appearance** (`design/tokens.json`, `layout.comfortable.composer-*`, from the 2026-12 audit's
+  L13, L15, B1): the field is `input-bg` with a 1 px `input-border`, `radius.md`, padding 13 × 12;
+  the assignee face fills its square (scale 1.0); a board column draws no header, outline or
+  add-field divider (`board-column-divider-width` 0). **Not recorded here**: the sheet's row
+  metrics and the send button's size, which were not readable without the iOS source (the audit
+  says only `plus.circle.fill` in the accent); an iOS-side task should add them.
+
 ### The project view's Sort & Filters (ADEV-786)
 
 `projectViewFilterOptions { projectId, wide }` answers `{ projectId, isFiltered, groups }`, the

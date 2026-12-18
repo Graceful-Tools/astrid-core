@@ -409,6 +409,10 @@ pub enum Rule {
         #[serde(default)]
         capabilities: crate::comment_attach_menu::Capabilities,
     },
+    /// What the add-task input shows and does on one surface — [`crate::composer::composer`]
+    /// (ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,
+    /// afterCreate }`. In every build: the browser's composer asks it.
+    Composer(Box<crate::composer::Input>),
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
     /// [`crate::agent_connections::section`]. Answers `{section, rowKey?}`.
@@ -1528,6 +1532,7 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::AgentSection {
             connection_kind,
             acts_as,

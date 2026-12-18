@@ -1309,6 +1309,52 @@
       },
       "type": "object"
     },
+    "Input": {
+      "description": "One composer question.",
+      "properties": {
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The list the surface is on. Absent for My Tasks and the other synthesised views, and for\nthe surfaces that have none."
+        },
+        "lists": {
+          "default": [],
+          "description": "The destinations on offer: a project's lists, or every list a share can file into.",
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "statusRole": {
+          "default": null,
+          "description": "The column's status role, on a board column.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface2"
+        },
+        "viewer": {
+          "$ref": "#/$defs/Viewer"
+        },
+        "widthClass": {
+          "$ref": "#/$defs/WidthClass"
+        }
+      },
+      "required": [
+        "surface"
+      ],
+      "type": "object"
+    },
     "Label": {
       "description": "What an estimate earns. Ordered most to least permissive, so the stricter of two is the\ngreater, and the order is the first element of the sort key.",
       "oneOf": [
@@ -2720,6 +2766,41 @@
         }
       ]
     },
+    "Surface2": {
+      "description": "Where the composer is.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "One list's task list (or My Tasks, which has no `list`).",
+          "type": "string"
+        },
+        {
+          "const": "boardColumn",
+          "description": "A column of a list's status board.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "A project's task list: the destinations are the project's lists.",
+          "type": "string"
+        },
+        {
+          "const": "projectBoardColumn",
+          "description": "A column of a project's status board.",
+          "type": "string"
+        },
+        {
+          "const": "share",
+          "description": "The share sheet / extension.",
+          "type": "string"
+        },
+        {
+          "const": "globalEntry",
+          "description": "The global quick-entry (a hotkey, a widget, the \"+\" with no list behind it).",
+          "type": "string"
+        }
+      ]
+    },
     "Target": {
       "description": "What the shell knows about one selected task.",
       "properties": {
@@ -3787,6 +3868,29 @@
         "improving",
         "regressing",
         "inconclusive"
+      ],
+      "type": "string"
+    },
+    "Viewer": {
+      "description": "Who is asking.",
+      "properties": {
+        "userId": {
+          "default": null,
+          "description": "Absent before anybody is signed in.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "WidthClass": {
+      "description": "How much room the surface has.",
+      "enum": [
+        "compact",
+        "regular",
+        "wide"
       ],
       "type": "string"
     },
@@ -4919,6 +5023,20 @@
       "required": [
         "kind",
         "surface"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input",
+      "description": "What the add-task input shows and does on one surface — [`crate::composer::composer`]\n(ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,\nafterCreate }`. In every build: the browser's composer asks it.",
+      "properties": {
+        "kind": {
+          "const": "composer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },
