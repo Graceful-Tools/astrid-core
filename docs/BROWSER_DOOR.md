@@ -166,4 +166,10 @@ the browser.**
 2. ~~The feature groups and `kinds()` (§3).~~ **Done** (AWTD2-162, same PR as 3).
 3. ~~Turn the browser's set down to what §4 decides.~~ **Done**; the budget ratchet waits on
    CI's brotli number (the raw artifact is 756,284 bytes).
+5. **The shell rules web re-decided (ADEV-944).** `quickAddDefaults`, `detailLayout`, `listChips`,
+   `leadingPicker`, `nesting`, `listDefaultPicks`, `shortcut`, `sidebar` and `copyOnly` moved out
+   of `rules-shell` into `rules-browser-shell`, which `rules-shell` implies (native clients and the
+   Node package answer what they always did) and which `astrid-rules-wasm` turns on by default, so
+   the browser answers 43 rules. Cost: +21,201 brotli (249,735 → 270,936), +149,919 raw; the
+   budget moved 252,000 → 275,000 (README → size table). The other `rules-shell` rules stay out.
 4. ~~`rows` (§4.1), then whatever else the 150,000 still needs.~~ Not taken: Jon accepted ~187 KB on 2026-11-17 so `rows` stays for web's list pipeline.
