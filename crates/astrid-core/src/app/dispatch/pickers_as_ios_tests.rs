@@ -167,6 +167,7 @@ async fn aitd461_a_time_pick_stays_on_an_all_day_tasks_date() {
             platform: Default::default(),
             url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
             handoff_client_id: None,
+            app_version: None,
         },
         std::sync::Arc::new(crate::platform::MemorySecureStore::new()),
         std::sync::Arc::new(StubTransport::new()),

@@ -283,6 +283,13 @@ values fall back the same way, so a shell that says nothing is Astrid byte for b
 side of the same choice is `BRAND.appUrlScheme` and its `DesktopClient` registry: a partner build
 must register the same scheme with its OS and the same id with its server.
 
+**The app's build (`appVersion`, ADEV-938).** The shell may name its build in `Config`; the core
+sends it as `x-app-version` on every request. It is the build that identifies a release: iOS and
+Mac use `CFBundleVersion`, Android `versionCode`, Windows its package version. Absent or blank,
+the header is left out, never sent empty. The server keeps at most 40 characters of
+`[A-Za-z0-9_.+()- ]` and ignores anything else (`normalizeAppVersion`, astrid-web
+`lib/analytics-events.ts`), so a shell passes its build as is.
+
 **The server is the shell's to name, and it is required (AWTD-1627).** A start config without
 `baseUrl` (absent or `null`) fails with `CONFIG_BASE_URL_REQUIRED` at the head of the error's text,
 in every build. The core carries no server of its own, so a white-label binary holds no Astrid
