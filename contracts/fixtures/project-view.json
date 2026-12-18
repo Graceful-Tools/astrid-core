@@ -718,7 +718,12 @@
       "answer": {
         "ok": true,
         "value": {
-          "listId": "ios"
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "ios",
+          "offersPicker": false
         }
       },
       "name": "new-task/in-a-group-goes-to-that-groups-list",
@@ -751,7 +756,12 @@
       "answer": {
         "ok": true,
         "value": {
-          "listId": "ios"
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "ios",
+          "offersPicker": true
         }
       },
       "name": "new-task/filtered-to-one-list-goes-there",
@@ -784,7 +794,12 @@
       "answer": {
         "ok": true,
         "value": {
-          "listId": "ios"
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "ios",
+          "offersPicker": true
         }
       },
       "name": "new-task/otherwise-the-chosen-default",
@@ -817,7 +832,12 @@
       "answer": {
         "ok": true,
         "value": {
-          "listId": "web"
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "web",
+          "offersPicker": true
         }
       },
       "name": "new-task/a-default-no-longer-among-the-lists-is-the-first",
@@ -842,6 +862,123 @@
             "name": "Home"
           }
         ],
+        "projectId": "p1"
+      },
+      "rule": "projectViewNewTask"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "ios",
+          "offersPicker": true
+        }
+      },
+      "name": "new-task/a-quick-add-pick-wins-over-the-filter-and-the-default",
+      "request": {
+        "defaultListId": "web",
+        "filterInLists": "list:web",
+        "groupListId": null,
+        "kind": "projectViewNewTask",
+        "lists": [
+          {
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "home",
+            "name": "Home"
+          }
+        ],
+        "pickedListId": "ios",
+        "projectId": "p1"
+      },
+      "rule": "projectViewNewTask"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "web",
+          "offersPicker": false
+        }
+      },
+      "name": "new-task/a-quick-add-pick-never-beats-the-group",
+      "request": {
+        "defaultListId": "web",
+        "filterInLists": "list:web",
+        "groupListId": "web",
+        "kind": "projectViewNewTask",
+        "lists": [
+          {
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "home",
+            "name": "Home"
+          }
+        ],
+        "pickedListId": "ios",
+        "projectId": "p1"
+      },
+      "rule": "projectViewNewTask"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "choices": [
+            "web",
+            "ios"
+          ],
+          "listId": "web",
+          "offersPicker": true
+        }
+      },
+      "name": "new-task/a-pick-no-longer-among-the-lists-falls-back",
+      "request": {
+        "defaultListId": "web",
+        "filterInLists": "list:web",
+        "groupListId": null,
+        "kind": "projectViewNewTask",
+        "lists": [
+          {
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "home",
+            "name": "Home"
+          }
+        ],
+        "pickedListId": "home",
         "projectId": "p1"
       },
       "rule": "projectViewNewTask"

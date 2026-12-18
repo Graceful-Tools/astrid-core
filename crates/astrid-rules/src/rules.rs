@@ -254,7 +254,9 @@ pub enum Rule {
         utc_offset_minutes: i32,
     },
     /// Where a new task goes in the project view (spec rule 7): the group it was added in, else the
-    /// one list the view is filtered to, else the person's default list. Answers `{ "listId" }`.
+    /// list picked in the quick-add List row (ADEV-930), else the one list the view is filtered to,
+    /// else the person's default list. Answers `{ listId, choices, offersPicker }`
+    /// (`project_view::NewTask`).
     ProjectViewNewTask {
         project_id: String,
         #[serde(default)]
@@ -263,6 +265,8 @@ pub enum Rule {
         lists: Vec<crate::model::TaskList>,
         #[serde(default)]
         group_list_id: Option<String>,
+        #[serde(default)]
+        picked_list_id: Option<String>,
         #[serde(default)]
         filter_in_lists: Option<String>,
         #[serde(default)]
@@ -1371,17 +1375,18 @@ pub fn run(rule: Rule) -> Response {
             saved_list_ids,
             lists,
             group_list_id,
+            picked_list_id,
             filter_in_lists,
             default_list_id,
         } => {
             let rows = crate::board_rows::resolve(saved_list_ids.as_deref(), &project_id, &lists);
-            let list_id = crate::project_view::new_task_list_id(
+            Response::ok(crate::project_view::new_task(
                 group_list_id.as_deref(),
+                picked_list_id.as_deref(),
                 filter_in_lists.as_deref(),
                 &rows,
                 default_list_id.as_deref(),
-            );
-            Response::ok(serde_json::json!({ "listId": list_id }))
+            ))
         }
         Rule::ProjectViewDrop {
             task,

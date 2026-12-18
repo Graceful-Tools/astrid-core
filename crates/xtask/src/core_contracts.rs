@@ -2362,6 +2362,13 @@ fn project_view_cases() -> Vec<Case> {
             "groupListId": group, "filterInLists": filter, "defaultListId": default,
         })
     };
+    let picked = |group: Value, picked: &str| {
+        json!({
+            "kind": "projectViewNewTask", "projectId": "p1", "lists": lists(),
+            "groupListId": group, "pickedListId": picked, "filterInLists": "list:web",
+            "defaultListId": "web",
+        })
+    };
     let drop_req = |group: Value, column: &str| {
         json!({
             "kind": "projectViewDrop", "projectId": "p1", "column": column, "index": 0,
@@ -2456,6 +2463,24 @@ fn project_view_cases() -> Vec<Case> {
             "projectViewNewTask",
             new_task(Value::Null, Value::Null, json!("gone")),
             ok(json!({ "listId": "web" })),
+        ),
+        case(
+            "new-task/a-quick-add-pick-wins-over-the-filter-and-the-default",
+            "projectViewNewTask",
+            picked(Value::Null, "ios"),
+            ok(json!({ "listId": "ios", "choices": ["web", "ios"], "offersPicker": true })),
+        ),
+        case(
+            "new-task/a-quick-add-pick-never-beats-the-group",
+            "projectViewNewTask",
+            picked(json!("web"), "ios"),
+            ok(json!({ "listId": "web", "choices": ["web", "ios"], "offersPicker": false })),
+        ),
+        case(
+            "new-task/a-pick-no-longer-among-the-lists-falls-back",
+            "projectViewNewTask",
+            picked(Value::Null, "home"),
+            ok(json!({ "listId": "web", "choices": ["web", "ios"], "offersPicker": true })),
         ),
         case(
             "drop/in-a-group-writes-that-lists-manual-order",
