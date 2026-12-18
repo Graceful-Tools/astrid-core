@@ -9,11 +9,11 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 31 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 33 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
 `agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
 client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: the board's column
 headers ask it client-side), `boardMove`,
-`boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `identifierFormat`, `identifierLinks`, `identifierParse`,
+`boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `emptyState` and `surfaceHeader` (ADEV-945), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
 list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
@@ -166,4 +166,10 @@ the browser.**
 2. ~~The feature groups and `kinds()` (§3).~~ **Done** (AWTD2-162, same PR as 3).
 3. ~~Turn the browser's set down to what §4 decides.~~ **Done**; the budget ratchet waits on
    CI's brotli number (the raw artifact is 756,284 bytes).
+5. **The shell rules web re-decided (ADEV-944).** `quickAddDefaults`, `detailLayout`, `listChips`,
+   `leadingPicker`, `nesting`, `listDefaultPicks`, `shortcut`, `sidebar` and `copyOnly` moved out
+   of `rules-shell` into `rules-browser-shell`, which `rules-shell` implies (native clients and the
+   Node package answer what they always did) and which `astrid-rules-wasm` turns on by default, so
+   the browser answers 43 rules. Cost: +21,201 brotli (249,735 → 270,936), +149,919 raw; the
+   budget moved 252,000 → 275,000 (README → size table). The other `rules-shell` rules stay out.
 4. ~~`rows` (§4.1), then whatever else the 150,000 still needs.~~ Not taken: Jon accepted ~187 KB on 2026-11-17 so `rows` stays for web's list pipeline.

@@ -251,6 +251,9 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "commentAttachMenu",
         // ADEV-943: what the add-task input shows and does on one surface.
         "composer",
+        // ADEV-945: what an empty list says, and the controls of each surface's header.
+        "emptyState",
+        "surfaceHeader",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         // ADEV-696: bulk edit by extending the selection, stepped client-side on every click.
@@ -261,6 +264,27 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "smartParse",
         "theme",
     ];
+    // ADEV-944: the shell rules web re-decided in TypeScript. `astrid-rules-wasm` turns the
+    // feature on for the browser; a build of this crate without it refuses all nine by name.
+    let browser_shell = [
+        "copyOnly",
+        "detailLayout",
+        "leadingPicker",
+        "listChips",
+        "listDefaultPicks",
+        "nesting",
+        "quickAddDefaults",
+        "shortcut",
+        "sidebar",
+    ];
+    if cfg!(feature = "rules-browser-shell") {
+        expected.extend(browser_shell);
+    } else {
+        let kinds = astrid_rules::rules::kinds();
+        for kind in browser_shell {
+            assert!(!kinds.iter().any(|k| k == kind), "{kind} is not gated");
+        }
+    }
     expected.sort();
     assert_eq!(astrid_rules::rules::kinds(), expected);
 }

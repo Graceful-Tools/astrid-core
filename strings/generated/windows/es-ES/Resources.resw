@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Recordatorios por correo</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>¡No hay tareas asignadas aún! Vuelve más tarde o crea tareas para tu equipo.</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>¡Llenemos "{0}"! Agrega tu primera tarea para comenzar.</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>¡Hora de organizarse! Agrega tu primera tarea para comenzar.</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>¡Esta lista está vacía ahora! Cópiala para hacerla tuya y empezar a agregar tareas.</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>¡Estás al día! No hay tareas asignadas ahora. ¡Hora de relajarse!</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>Aún no hay listas. ¡Crea tu primera lista para comenzar!</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>¡No hay tareas huérfanas! Todas tus tareas están organizadas en listas.</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>¿Listo para capturar tus pensamientos? ¡Toca agregar tarea para crear tu primera tarea!</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>¡Aún no hay nada en este proyecto! Agrega una tarea para ponerlo en marcha.</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>¡Comparte tus ideas con el mundo! Agrega tareas - todos pueden ver esta lista pública.</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>¡Comienza a colaborar! Agrega una tarea para iniciar esta lista compartida.</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>¡Nada programado para hoy! Disfruta el tiempo libre o agrega algo nuevo.</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>¡Llenemos "{0}"! Agrega tu primera tarea para comenzar.</value>
   </data>

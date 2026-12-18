@@ -27,6 +27,7 @@ pub mod copy;
 pub mod decisions;
 pub mod editing;
 pub mod empathy;
+pub mod empty_state;
 pub mod envelope;
 pub mod filters;
 pub mod identifier;
@@ -53,6 +54,7 @@ pub mod rows;
 pub mod rules;
 pub mod selection;
 pub mod smart_tasks;
+pub mod surface_header;
 pub mod theme;
 pub mod title_display;
 #[cfg(feature = "orchestration")]

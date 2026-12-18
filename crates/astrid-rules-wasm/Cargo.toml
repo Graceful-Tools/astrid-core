@@ -12,6 +12,8 @@ publish = false
 crate-type = ["cdylib", "rlib"]
 
 [features]
+# The browser build is the default one: only what web's client-side code asks (docs/BROWSER_DOOR.md).
+default = ["rules-browser-shell"]
 # OFF by default, so `cargo build -p astrid-rules-wasm` is the BROWSER build: no markdown renderer,
 # and no rule that can only be answered by running one (task 4d05306d). The browser renders
 # markdown itself, and `pulldown-cmark` would be bytes it downloads and never calls.
@@ -36,6 +38,9 @@ rules-repeating = ["astrid-rules/rules-repeating"]
 rules-waiting = ["astrid-rules/rules-waiting"]
 rules-decisions = ["astrid-rules/rules-decisions"]
 rules-shell = ["astrid-rules/rules-shell"]
+# The shell rules web re-decides in TypeScript (ADEV-944). ON in the browser build, see
+# `default` below; `full` already carries them through `rules-shell`.
+rules-browser-shell = ["astrid-rules/rules-browser-shell"]
 # Everything: the Node package (`scripts/build-wasm.sh`). astrid-web's server answers every rule
 # through it, so it must keep every one the door has.
 full = [

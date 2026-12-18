@@ -70,13 +70,16 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 // server answers all of them.
 const browserKinds = [
   'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
-  'commentAttachMenu', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
+  'commentAttachMenu', 'emptyState', 'surfaceHeader', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
   'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
   'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',
   'replyHandBack', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
+  // ADEV-944: the shell rules web used to re-decide in TypeScript (`rules-browser-shell`).
+  'copyOnly', 'detailLayout', 'leadingPicker', 'listChips', 'listDefaultPicks', 'nesting',
+  'quickAddDefaults', 'shortcut', 'sidebar',
 ]
-const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'sidebar', 'shortcut']
+const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]
 expect(JSON.stringify(webKinds) === JSON.stringify([...browserKinds].sort()),
   `web/ must list exactly the browser's rules: ${JSON.stringify(webKinds)}`)

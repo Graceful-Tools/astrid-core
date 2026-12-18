@@ -2250,3 +2250,49 @@ shape `filterOptions` answers, filled from the person's saved project view (spec
 - **`tasks.addTaskToList`** needs no new `strings/windows/` entry: the core section already
   generates it into every Windows `Resources.resw` as `tasks_addTaskToList` (`{0}` = the list),
   and a Windows-section name flattening onto it would be refused by `check-strings`.
+
+### The surface header and the empty list (ADEV-945)
+
+Two shell patterns that had no home in the core now have one. Both are answered in every build,
+the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
+`contracts/fixtures/surface-header.json` and `empty-state.json`, generated here).
+
+**`surfaceHeader`** — in: `surface` (`list` | `systemList` | `savedView` | `project`), `view`
+(`list` | `board`, a board of a list or of a project), `width` (`compact` | `regular`), `canManage`,
+`public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`. Out: `[{ id, opens? }]`, the
+controls in order. Ids: `sidebarToggle` (opens `sidebar`), `title`, `viewSwitch` (`view`), `funnel`
+(`sortAndFilters`), `gear` (`listSettings` or `projectSettings`), `share` (`share`), `chatToggle`
+(`chatPane`).
+
+- **The funnel is sort and filters on every surface.** A system list's funnel used to open settings;
+  sort and filters are the viewer's own, so a system list and a saved view have them, and neither
+  has a gear (no list to configure).
+- **A project's header is a list's**, with `projectSettings` behind the gear and the view switch
+  always present.
+- **Read-only browsing** (a featured list; a public list the viewer does not manage) keeps the title
+  alone: web's `canUseListControls`.
+- **`share` follows `canManage`; the gear does not** (a member may open settings, which limit
+  themselves).
+- **`sidebarToggle`**: always on a compact width (the sidebar is a drawer), only while collapsed
+  otherwise. **`chatToggle`**: a list's board with its messages pane hidden.
+- **Left to the shell**: the icons, the labels (existing catalog keys) and the tokens
+  (`layout.<density>.header-control-size`, `header-control-gap`).
+
+**`emptyState`** — in: `surface` (`list` | `project`), `system` (`today` | `myTasks` | `assigned` |
+`notInList` | `public`), `public`, `memberCount`, `featured`, `listCount`, `listName`, `canAdd`
+(default true). Out: `{ messageKey, listName?, art, showAddPrompt }`. Keys `empty.*` replace web's
+`emptyState.*`, iOS's `EmptyStateMessage.decide` words and the Mac's `mac.empty.*`.
+
+- **Order**: featured, then a system list's own line, then (a project) no lists / project, then
+  (a list) public, shared (more than one member), personal, and a list of unknown kind says
+  `empty.default` with its name or `empty.default_no_name`.
+- **A project is never silent**: `empty.project` with lists, `empty.no_lists` without (and then
+  nowhere to add, so no prompt). Web's dashed box and bare list are retired by adopting this.
+- **`art` is `astrid`** (the character beside a speech bubble) on every surface today.
+- **`showAddPrompt`** is `canAdd`, not featured, and not a project with no lists.
+
+**Tokens**: `layout.<density>.header-control-size` and `header-control-gap`, and for a picker
+`picker-row-min-height`, `picker-row-gap` and `picker-sheet-radius`. These are **not verified
+against iOS**: no iOS checkout was available when they were added. They follow the existing row
+and hit-target tokens (44 comfortable; the Mac's compact density smaller), and the first client
+task to adopt them confirms or corrects them against `astrid-ios`.
