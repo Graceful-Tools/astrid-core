@@ -65,6 +65,7 @@ async fn resolving_a_shortcut_reaches_no_network() {
             platform: Default::default(),
             url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
             handoff_client_id: None,
+            app_version: None,
         },
         std::sync::Arc::new(crate::platform::MemorySecureStore::new()),
         transport.clone(),
