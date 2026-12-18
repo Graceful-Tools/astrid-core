@@ -193,7 +193,7 @@ pub enum Rule {
     /// `sidebar` answers the same over the cache; this one is for a shell that holds its own
     /// lists, as web does. `projects` is absent or `null` without Project Mode, and otherwise every
     /// project the reader can see. `badges` is the number per list id, as `listBadges` answers.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     Sidebar {
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
@@ -550,7 +550,7 @@ pub enum Rule {
     ///
     /// The fields are the list's `default*` columns as the wire spells them; all four are
     /// optional, because an unconfigured list has none of them and that is itself an answer.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     ListDefaultPicks {
         #[serde(default)]
         priority: Option<i64>,
@@ -618,7 +618,7 @@ pub enum Rule {
     ///
     /// `tasks` is the rows as drawn, and must include `dragged_id` — the whole answer turns on
     /// the dragged row's own parent, so a missing one is refused rather than answered `none`.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     Nesting {
         zone: NestingZone,
         dragged_id: String,
@@ -650,7 +650,7 @@ pub enum Rule {
     /// Whether this reader can only copy `task` rather than edit it — [`crate::rows::copy_only`].
     /// iOS's `Tasks/TaskCapabilities.swift` (task `75a27f7f`), asked as a row draws its leading
     /// control. `lists` is the lists the task is on, as the wire carries them.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     CopyOnly {
         task: Box<Task>,
         #[serde(default)]
@@ -697,7 +697,7 @@ pub enum Rule {
     /// Suppression is part of the answer, not the caller's job: a key pressed into a text field or
     /// under a modal is text, and an unbound key is `null` too. A shell that decided that itself
     /// would be a second copy of the guard.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     Shortcut {
         /// The canonical key, an alias, or a Windows event name (`ArrowDown`).
         key: String,
@@ -724,7 +724,7 @@ pub enum Rule {
     /// what makes that field said — a default never overrides a choice. Nothing here parses the
     /// title: a control that changed as somebody typed "urgent" would fight the choice they made
     /// in it.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     QuickAddDefaults {
         #[serde(default)]
         list: Option<Box<crate::model::TaskList>>,
@@ -923,7 +923,7 @@ pub enum Rule {
     /// `TaskDetailProjectStateRow.isVisible`, tasks c8a1ff51, AITD-327/332/555).
     ///
     /// Asked on its own because the Apple detail views do not read the App door's `taskDetail`.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     DetailLayout {
         #[serde(default)]
         is_in_project: bool,
@@ -935,7 +935,7 @@ pub enum Rule {
     /// What the leading control's picker offers, and whose task this is -
     /// [`crate::rows::LeadingControl::picker_shows_project_state`] and
     /// [`crate::rows::LeadingControl::is_someone_elses_task`] (AWTD2-216; tasks AITD-375, 42013da7).
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     LeadingPicker {
         /// `listRow`, `boardCard` or `detail`; anything else reads as `listRow`.
         #[serde(default)]
@@ -947,7 +947,7 @@ pub enum Rule {
     },
     /// The lists a row draws as chips - [`crate::rows::list_chips`] (AWTD2-216; iOS's
     /// `chipListsForTaskRow`). `hidden_list_ids` are the lists the surrounding view already shows.
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     ListChips {
         #[serde(default)]
         list_ids: Vec<String>,
@@ -1035,7 +1035,7 @@ impl From<NestingZone> for crate::rows::nesting::Zone {
 /// `leading` is `dispatch::row_json`'s wire shape rather than this crate's.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct QuickAddDefaultsAnswer {
     priority: i64,
     assignee_id: Option<String>,
@@ -1059,13 +1059,13 @@ struct ReminderTriageAnswer {
 /// one. `parent_id` is always present so a shell can read one shape rather than two.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct NestingAnswer {
     outcome: &'static str,
     parent_id: Option<String>,
 }
 
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 impl From<crate::rows::nesting::Outcome> for NestingAnswer {
     fn from(outcome: crate::rows::nesting::Outcome) -> Self {
         Self {
@@ -1293,7 +1293,7 @@ pub fn run(rule: Rule) -> Response {
             list.as_deref(),
             &projects,
         )),
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::Sidebar {
             lists,
             my_tasks,
@@ -1632,7 +1632,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::TradeoffGrid { rows } => Response::ok(crate::decisions::read_grid(&rows)),
         #[cfg(feature = "rules-decisions")]
         Rule::RatingKey => Response::ok(crate::decisions::rating_key()),
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::ListDefaultPicks {
             priority,
             repeating,
@@ -1684,7 +1684,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::IdentifierFormat { key, sequence } => {
             Response::ok(crate::identifier::format_identifier(&key, sequence))
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::Nesting {
             zone,
             dragged_id,
@@ -1721,7 +1721,7 @@ pub fn run(rule: Rule) -> Response {
                 crate::parse::mentions::insert(&text, caret, trigger_kind, &label, &id);
             Response::ok(MentionInsertAnswer { text, caret })
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::QuickAddDefaults {
             list,
             user_id,
@@ -1805,7 +1805,7 @@ pub fn run(rule: Rule) -> Response {
                 task_ids: deck.into_iter().map(|task| task.id.clone()).collect(),
             })
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::CopyOnly {
             task,
             lists,
@@ -1832,7 +1832,7 @@ pub fn run(rule: Rule) -> Response {
         }
         #[cfg(feature = "rules-shell")]
         Rule::PaletteRank { query, titles } => Response::ok(crate::palette::rank(&query, &titles)),
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::DetailLayout {
             is_in_project,
             is_read_only,
@@ -1849,7 +1849,7 @@ pub fn run(rule: Rule) -> Response {
                 has_blockers,
             ),
         }),
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::LeadingPicker {
             surface,
             assignee_id,
@@ -1867,7 +1867,7 @@ pub fn run(rule: Rule) -> Response {
                 is_someone_elses_task: is_someone_elses,
             })
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::ListChips {
             list_ids,
             lists,
@@ -1988,7 +1988,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::Theme { stored } => {
             Response::ok(crate::theme::Theme::parse(stored.as_deref().unwrap_or_default()).wire())
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::Shortcut {
             key,
             has_selection,
@@ -2053,7 +2053,7 @@ struct VisibleFile {
 /// [`Rule::Shortcut`]'s answer, when a key does something.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct ShortcutAnswer {
     action: &'static str,
     title: &'static str,
@@ -2063,7 +2063,7 @@ struct ShortcutAnswer {
 /// [`Rule::DetailLayout`]'s answer.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct DetailLayoutAnswer {
     /// Field names (`assignee`, `when`, `priority`, `lists`), top to bottom under the title.
     field_order: Vec<&'static str>,
@@ -2074,7 +2074,7 @@ struct DetailLayoutAnswer {
 /// [`Rule::LeadingPicker`]'s answer.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct LeadingPickerAnswer {
     picker_shows_project_state: bool,
     is_someone_elses_task: bool,
