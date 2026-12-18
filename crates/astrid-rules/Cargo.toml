@@ -44,7 +44,12 @@ rules-decisions = []
 # `reminderTriage`, `pluralCategory`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
 # `listChips`, `dayOffset`. Web has its own component for each. (`listSettings`,
 # `projectSourceOffering` and `projectSourceConnectFields` are in every build since ADEV-535.)
-rules-shell = []
+rules-shell = ["rules-browser-shell"]
+# The slice of `rules-shell` the browser asks (ADEV-944): web re-decides each of these in
+# TypeScript because it could not ask the core from the page. `quickAddDefaults`, `detailLayout`,
+# `listChips`, `leadingPicker`, `nesting`, `listDefaultPicks`, `shortcut`, `sidebar`, `copyOnly`.
+# `rules-shell` turns it on, so every native client and the Node package are unchanged.
+rules-browser-shell = []
 # The markdown renderer, and everything that can only be answered by running it: `renderMarkdown`,
 # the chat transcript, and a comment row's `blocks`. ON by default — every shell draws comments —
 # and turned OFF by `astrid-rules-wasm`, because the browser has its own renderer and `renderMarkdown`
