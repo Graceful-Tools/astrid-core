@@ -249,6 +249,9 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "projectGoalDirection",
         // ADEV-755: the comment bar's attach menu entries and their order.
         "commentAttachMenu",
+        // ADEV-945: what an empty list says, and the controls of each surface's header.
+        "emptyState",
+        "surfaceHeader",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         // ADEV-696: bulk edit by extending the selection, stepped client-side on every click.

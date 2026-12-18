@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>邮件提醒</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>还没有任务！稍后再来或为团队创建任务。</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>让我们填满「{0}」！添加你的第一个任务开始吧。</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>是时候整理一下了！添加你的第一个任务开始吧。</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>这个列表目前是空的！复制它并开始添加任务吧。</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>全部完成！目前没有分配给你的任务。休息一下吧！</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>还没有列表。创建你的第一个列表开始吧！</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>没有孤立任务！所有任务都已归类到列表中。</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>准备记录想法了吗？点击添加任务创建你的第一个任务！</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>这个项目里还没有任何内容！添加一个任务来开始吧。</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>与世界分享你的想法！添加任务 - 所有人都能看到这个公开列表。</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>开始协作吧！添加一个任务来启动这个共享列表。</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>今天没有安排！享受空闲时间，或添加新任务。</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>让我们填满 "{0}"！添加您的第一个任务开始吧。</value>
   </data>
