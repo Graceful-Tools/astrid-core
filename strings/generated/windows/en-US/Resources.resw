@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Email reminders</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>No tasks assigned yet! Check back later or create tasks for your team.</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>Let's fill up "{0}"! Add your first task to get started.</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>Time to get organized! Add your first task to get started.</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>This list is empty right now! Copy it to make it your own and start adding tasks.</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>You're all caught up! No tasks assigned to you right now. Time to relax!</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>No lists yet. Create your first list to get started!</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>No orphaned tasks! All your tasks are organized in lists.</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>Ready to capture your thoughts? Tap add a task to create your first task!</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>Nothing in this project yet! Add a task to get it going.</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>Share your ideas with the world! Add tasks - anyone can see this public list.</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>Start collaborating! Add a task to get this shared list going.</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>Nothing scheduled for today! Enjoy the free time, or add something new.</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Let's fill up "{0}"! Add your first task to get started.</value>
   </data>

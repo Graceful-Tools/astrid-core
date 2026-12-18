@@ -93,6 +93,7 @@ const ARGS = {
   'repeat.ends_after': ['count'],
   'repeat.ends_on': ['date'],
   'tasks.addTaskToList': ['list'],
+  'empty.default': ['list'],
   'filter.lists.also_in': ['list'],
 }
 
@@ -117,6 +118,20 @@ const AUTHORED = {
   // The "in lists" filter's per-list picks (ADEV-736).
   'filter.lists.also_in': 'Also in {list}',
   'filter.lists.also_in_unavailable': "Also in a list you can't see",
+  // What an empty list or project says (ADEV-945). The English is web's `emptyState.*`, word for
+  // word, so the twelve languages are harvested from web; only the project's two lines are new.
+  'empty.featured': 'This list is empty right now! Copy it to make it your own and start adding tasks.',
+  'empty.today': 'Nothing scheduled for today! Enjoy the free time, or add something new.',
+  'empty.my_tasks': "You're all caught up! No tasks assigned to you right now. Time to relax!",
+  'empty.assigned': 'No tasks assigned yet! Check back later or create tasks for your team.',
+  'empty.not_in_list': 'No orphaned tasks! All your tasks are organized in lists.',
+  'empty.shared': 'Start collaborating! Add a task to get this shared list going.',
+  'empty.public': 'Share your ideas with the world! Add tasks - anyone can see this public list.',
+  'empty.personal': 'Ready to capture your thoughts? Tap add a task to create your first task!',
+  'empty.default': 'Let\'s fill up "{list}"! Add your first task to get started.',
+  'empty.default_no_name': 'Time to get organized! Add your first task to get started.',
+  'empty.no_lists': 'No lists yet. Create your first list to get started!',
+  'empty.project': 'Nothing in this project yet! Add a task to get it going.',
   // The comment bar's attach menu (ADEV-755). iOS's wording; decision and file are harvested.
   'comment_attach.camera': 'From Camera',
   'comment_attach.documents': 'From Documents',

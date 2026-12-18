@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>メールリマインダー</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>まだ割り当てられたタスクはありません！後で確認するか、チームのタスクを作成してください。</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>「{0}」を埋めましょう！最初のタスクを追加して始めましょう。</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>整理整頓の時間です！最初のタスクを追加して始めましょう。</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>このリストは現在空です！コピーして自分のものにし、タスクを追加し始めましょう。</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>全て完了しています！現在割り当てられたタスクはありません。リラックスする時間です！</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>まだリストがありません。最初のリストを作成して始めましょう！</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>孤立したタスクはありません！すべてのタスクはリストに整理されています。</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>考えを記録する準備は？タスクを追加をタップして最初のタスクを作成しましょう！</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>このプロジェクトにはまだ何もありません！タスクを追加して始めましょう。</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>アイデアを世界と共有しましょう！タスクを追加 - 誰でもこの公開リストを見ることができます。</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>コラボレーションを始めましょう！この共有リストを開始するためにタスクを追加してください。</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>今日の予定はありません！自由時間を楽しむか、何か新しいことを追加しましょう。</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>"{0}"を埋めましょう！最初のタスクを追加して始めましょう。</value>
   </data>

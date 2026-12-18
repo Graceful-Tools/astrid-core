@@ -409,6 +409,14 @@ pub enum Rule {
         #[serde(default)]
         capabilities: crate::comment_attach_menu::Capabilities,
     },
+    /// What an empty list or project says, and whether the add-task prompt stays under it —
+    /// [`crate::empty_state::decide`] (ADEV-945). Answers `{ messageKey, listName?, art,
+    /// showAddPrompt }`. In every build: every surface draws its empty state client-side.
+    EmptyState(Box<crate::empty_state::Input>),
+    /// The controls of a list's, project's or board's header, in order, and what each opens —
+    /// [`crate::surface_header::controls`] (ADEV-945). Answers `[{ id, opens? }]`. In every
+    /// build: the browser draws its header client-side.
+    SurfaceHeader(Box<crate::surface_header::Input>),
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
     /// [`crate::agent_connections::section`]. Answers `{section, rowKey?}`.
@@ -1528,6 +1536,8 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
+        Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),
         Rule::AgentSection {
             connection_kind,
             acts_as,
