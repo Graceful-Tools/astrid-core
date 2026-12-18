@@ -249,6 +249,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "projectGoalDirection",
         // ADEV-755: the comment bar's attach menu entries and their order.
         "commentAttachMenu",
+        // ADEV-943: what the add-task input shows and does on one surface.
+        "composer",
         // ADEV-945: what an empty list says, and the controls of each surface's header.
         "emptyState",
         "surfaceHeader",

@@ -1310,6 +1310,52 @@
       "type": "object"
     },
     "Input": {
+      "description": "One composer question.",
+      "properties": {
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The list the surface is on. Absent for My Tasks and the other synthesised views, and for\nthe surfaces that have none."
+        },
+        "lists": {
+          "default": [],
+          "description": "The destinations on offer: a project's lists, or every list a share can file into.",
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "statusRole": {
+          "default": null,
+          "description": "The column's status role, on a board column.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface2"
+        },
+        "viewer": {
+          "$ref": "#/$defs/Viewer"
+        },
+        "widthClass": {
+          "$ref": "#/$defs/WidthClass"
+        }
+      },
+      "required": [
+        "surface"
+      ],
+      "type": "object"
+    },
+    "Input2": {
       "description": "What the rule needs to know about the surface.",
       "properties": {
         "canAdd": {
@@ -1350,7 +1396,7 @@
           "type": "boolean"
         },
         "surface": {
-          "$ref": "#/$defs/Surface2"
+          "$ref": "#/$defs/Surface3"
         },
         "system": {
           "anyOf": [
@@ -1369,7 +1415,7 @@
       ],
       "type": "object"
     },
-    "Input2": {
+    "Input3": {
       "description": "What the header needs to know.",
       "properties": {
         "canManage": {
@@ -1403,7 +1449,7 @@
           "type": "boolean"
         },
         "surface": {
-          "$ref": "#/$defs/Surface3"
+          "$ref": "#/$defs/Surface4"
         },
         "view": {
           "$ref": "#/$defs/View"
@@ -2829,6 +2875,41 @@
       ]
     },
     "Surface2": {
+      "description": "Where the composer is.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "One list's task list (or My Tasks, which has no `list`).",
+          "type": "string"
+        },
+        {
+          "const": "boardColumn",
+          "description": "A column of a list's status board.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "A project's task list: the destinations are the project's lists.",
+          "type": "string"
+        },
+        {
+          "const": "projectBoardColumn",
+          "description": "A column of a project's status board.",
+          "type": "string"
+        },
+        {
+          "const": "share",
+          "description": "The share sheet / extension.",
+          "type": "string"
+        },
+        {
+          "const": "globalEntry",
+          "description": "The global quick-entry (a hotkey, a widget, the \"+\" with no list behind it).",
+          "type": "string"
+        }
+      ]
+    },
+    "Surface3": {
       "description": "What is empty.",
       "oneOf": [
         {
@@ -2843,7 +2924,7 @@
         }
       ]
     },
-    "Surface3": {
+    "Surface4": {
       "description": "What the header sits on.",
       "oneOf": [
         {
@@ -3965,6 +4046,20 @@
         }
       ]
     },
+    "Viewer": {
+      "description": "Who is asking.",
+      "properties": {
+        "userId": {
+          "default": null,
+          "description": "Absent before anybody is signed in.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Width": {
       "description": "How much room there is.",
       "oneOf": [
@@ -3979,6 +4074,15 @@
           "type": "string"
         }
       ]
+    },
+    "WidthClass": {
+      "description": "How much room the surface has.",
+      "enum": [
+        "compact",
+        "regular",
+        "wide"
+      ],
+      "type": "string"
     },
     "Working": {
       "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
@@ -5114,6 +5218,20 @@
     },
     {
       "$ref": "#/$defs/Input",
+      "description": "What the add-task input shows and does on one surface — [`crate::composer::composer`]\n(ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,\nafterCreate }`. In every build: the browser's composer asks it.",
+      "properties": {
+        "kind": {
+          "const": "composer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input2",
       "description": "What an empty list or project says, and whether the add-task prompt stays under it —\n[`crate::empty_state::decide`] (ADEV-945). Answers `{ messageKey, listName?, art,\nshowAddPrompt }`. In every build: every surface draws its empty state client-side.",
       "properties": {
         "kind": {
@@ -5127,7 +5245,7 @@
       "type": "object"
     },
     {
-      "$ref": "#/$defs/Input2",
+      "$ref": "#/$defs/Input3",
       "description": "The controls of a list's, project's or board's header, in order, and what each opens —\n[`crate::surface_header::controls`] (ADEV-945). Answers `[{ id, opens? }]`. In every\nbuild: the browser draws its header client-side.",
       "properties": {
         "kind": {

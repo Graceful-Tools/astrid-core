@@ -409,6 +409,10 @@ pub enum Rule {
         #[serde(default)]
         capabilities: crate::comment_attach_menu::Capabilities,
     },
+    /// What the add-task input shows and does on one surface — [`crate::composer::composer`]
+    /// (ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,
+    /// afterCreate }`. In every build: the browser's composer asks it.
+    Composer(Box<crate::composer::Input>),
     /// What an empty list or project says, and whether the add-task prompt stays under it —
     /// [`crate::empty_state::decide`] (ADEV-945). Answers `{ messageKey, listName?, art,
     /// showAddPrompt }`. In every build: every surface draws its empty state client-side.
@@ -1536,6 +1540,7 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
         Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),
         Rule::AgentSection {

@@ -78,6 +78,8 @@ const browserKinds = [
   // ADEV-944: the shell rules web used to re-decide in TypeScript (`rules-browser-shell`).
   'copyOnly', 'detailLayout', 'leadingPicker', 'listChips', 'listDefaultPicks', 'nesting',
   'quickAddDefaults', 'shortcut', 'sidebar',
+  // ADEV-943: what the add-task input shows and does on each surface.
+  'composer',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]
