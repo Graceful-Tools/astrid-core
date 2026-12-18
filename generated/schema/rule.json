@@ -4473,7 +4473,7 @@
       "type": "object"
     },
     {
-      "description": "Where a new task goes in the project view (spec rule 7): the group it was added in, else the\none list the view is filtered to, else the person's default list. Answers `{ \"listId\" }`.",
+      "description": "Where a new task goes in the project view (spec rule 7): the group it was added in, else the\nlist picked in the quick-add List row (ADEV-930), else the one list the view is filtered to,\nelse the person's default list. Answers `{ listId, choices, offersPicker }`\n(`project_view::NewTask`).",
       "properties": {
         "defaultListId": {
           "default": null,
@@ -4506,6 +4506,13 @@
             "$ref": "#/$defs/TaskList"
           },
           "type": "array"
+        },
+        "pickedListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "projectId": {
           "type": "string"

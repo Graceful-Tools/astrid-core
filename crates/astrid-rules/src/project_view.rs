@@ -129,6 +129,47 @@ pub fn new_task_list_id<'a>(
     default_list_id(chosen_default, rows)
 }
 
+/// The project's quick add (ADEV-927 on iOS, ADEV-930 in core): where a new task goes, and the List
+/// row the composer's List / Who / Priority sheet offers. Every client's composer — the list view's
+/// and each flat-board column's — draws the same row from this answer.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NewTask {
+    /// The list the new task joins.
+    pub list_id: Option<String>,
+    /// The lists the List row offers: the project's rows, in their order, that hold tasks.
+    pub choices: Vec<String>,
+    /// Whether the List row is drawn: not in a group (the group is the list) and not for one list,
+    /// which is no choice.
+    pub offers_picker: bool,
+}
+
+/// [`new_task_list_id`], with the person's pick from the quick-add List row (`picked_list_id`): it
+/// wins over the filter and the default while it is still one of the choices, never over a group.
+pub fn new_task(
+    group_list_id: Option<&str>,
+    picked_list_id: Option<&str>,
+    filter_in_lists: Option<&str>,
+    rows: &[&TaskList],
+    chosen_default: Option<&str>,
+) -> NewTask {
+    let choices: Vec<String> = rows
+        .iter()
+        .filter(|list| list.is_domain_list())
+        .map(|list| list.id.clone())
+        .collect();
+    let picked = picked_list_id
+        .filter(|id| group_list_id.is_none() && choices.iter().any(|choice| choice == id));
+    let list_id = picked
+        .or_else(|| new_task_list_id(group_list_id, filter_in_lists, rows, chosen_default))
+        .map(str::to_owned);
+    NewTask {
+        offers_picker: group_list_id.is_none() && choices.len() > 1,
+        list_id,
+        choices,
+    }
+}
+
 /// Every list `task` is in that the viewer can see (`lists`), the project's rows first in their
 /// order, then the rest in the task's own order; `hide` is a group's own list.
 pub fn chips(
@@ -534,6 +575,25 @@ mod tests {
             new_task_list_id(None, None, &rows, Some("gone")),
             Some("web")
         );
+    }
+
+    /// ADEV-930: the quick-add List row offers the project's lists; a pick wins over the filter
+    /// and the default, never over a group, and a pick no longer among them falls back.
+    #[test]
+    fn the_quick_add_list_row_offers_the_rows_and_a_pick_wins_adev_930() {
+        let lists = lists();
+        let rows = board_rows::resolve(None, "p1", &lists);
+        let picked = new_task(None, Some("ios"), Some("list:web"), &rows, Some("web"));
+        assert_eq!(picked.list_id.as_deref(), Some("ios"));
+        assert_eq!(picked.choices, vec!["web".to_string(), "ios".to_string()]);
+        assert!(picked.offers_picker);
+        let in_group = new_task(Some("web"), Some("ios"), None, &rows, None);
+        assert_eq!(in_group.list_id.as_deref(), Some("web"));
+        assert!(!in_group.offers_picker);
+        let gone = new_task(None, Some("home"), None, &rows, Some("ios"));
+        assert_eq!(gone.list_id.as_deref(), Some("ios"));
+        let one = [rows[0]];
+        assert!(!new_task(None, None, None, &one, None).offers_picker);
     }
 
     /// ADEV-709: a drop in the flat board changes status; within a column it writes nothing.

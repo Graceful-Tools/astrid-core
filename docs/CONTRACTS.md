@@ -2109,9 +2109,20 @@ A project opens like a list whose tasks are the tasks of its lists (`project_vie
   one list is never grouped and has no chip for that list.
 - **Defaults.** No saved mode or sort: a wide screen opens as a board sorted by `list`, a phone as a
   list with the automatic sort. The answer says which (`viewMode`, `sortBy`).
-- **New task.** The group's list; else the one list `filterInLists: "list:<id>"` names, if it is one
-  of the project's; else the default list: the chosen one while it is among the project's lists,
-  else the first.
+- **New task.** The group's list; else the list picked in the quick-add List row
+  (`pickedListId`, ADEV-930) while it is one of the choices; else the one list
+  `filterInLists: "list:<id>"` names, if it is one of the project's; else the default list: the
+  chosen one while it is among the project's lists, else the first. The answer is
+  `{ listId, choices, offersPicker }`: `choices` are the project's lists in row order,
+  `offersPicker` is false in a group (the group is the list) and for a project with one list.
+- **Quick add (ADEV-930, iOS ADEV-927 is the design).** Every composer in a project view — the list
+  view's and each flat-board column's "+ Add task" — opens the same sheet from its checkbox, with
+  rows in this order: **List**, **Who**, **Priority**. Each row is drawn as the task details draw
+  that field: its mark on the left (the list, person and `!!!` marks), its choices to the right.
+  The List row is a menu that fills its row (the list's dot, its name on one line, a chevron at
+  the trailing edge) and is drawn only when `offersPicker`. A pick holds while the project view is
+  open and the new task takes that list's defaults (priority, assignee). A lane in a board grouped
+  by list has no List row: the lane is the list.
 - **Drops.** In a group, the reorder of that list (its manual order). In the flat board, another
   column changes status and the same column writes nothing; no order is stored on the project.
 - **Not here.** The sort name `list` in `filters.json` is web's exporter's (that file is generated
