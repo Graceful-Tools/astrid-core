@@ -283,6 +283,13 @@ values fall back the same way, so a shell that says nothing is Astrid byte for b
 side of the same choice is `BRAND.appUrlScheme` and its `DesktopClient` registry: a partner build
 must register the same scheme with its OS and the same id with its server.
 
+**The app's build (`appVersion`, ADEV-938).** The shell may name its build in `Config`; the core
+sends it as `x-app-version` on every request. It is the build that identifies a release: iOS and
+Mac use `CFBundleVersion`, Android `versionCode`, Windows its package version. Absent or blank,
+the header is left out, never sent empty. The server keeps at most 40 characters of
+`[A-Za-z0-9_.+()- ]` and ignores anything else (`normalizeAppVersion`, astrid-web
+`lib/analytics-events.ts`), so a shell passes its build as is.
+
 **The server is the shell's to name, and it is required (AWTD-1627).** A start config without
 `baseUrl` (absent or `null`) fails with `CONFIG_BASE_URL_REQUIRED` at the head of the error's text,
 in every build. The core carries no server of its own, so a white-label binary holds no Astrid
@@ -1806,6 +1813,52 @@ the `project_mode` flag and the cached projects).
 
 Locked by `contracts/fixtures/sidebar-projects.json` (8 cases).
 
+### D79 — the "Public Shared Lists" and "Public Lists" sections hide and show (ADEV-885)
+
+**Core-first, following the project sections** (Jon, 2026-12-13: "make Public Shared Lists
+collapsible on all interfaces. This should be part of our shared design."). A project section has
+had a hide/show chevron since web ADEV-61 (`useSidebarProjectHidden`, `ProjectsSection.tsx`) and iOS
+ADEV-57 (`SidebarProjectCollapse`). The two sidebar sections below My Tasks, Favorites, Lists and
+Projects get the same behaviour. This is a client-side presentation rule: nothing is added to the
+`sidebar` projection or the wire, and the core does not store the state.
+
+1. **Which sections.** Both **Public Shared Lists** (collaborative public lists the reader does not
+   own or administer) and **Public Lists** (suggested public lists, copy-only). Decided to include
+   Public Lists: it is the same shape (a heading over a short run of rows, then a "See all" link),
+   and one that collapsed beside one that could not would be the divergence this rule exists to
+   prevent. No reason found not to.
+2. **Same control as a project section.** The same chevron component, in the same place (leading
+   edge of the heading row), pointing right when hidden and rotated a quarter turn down when shown,
+   with the same transition. The project row's chevron is a button apart from the name because the
+   name opens a board; these headings open nothing, so the **whole heading row is the toggle's hit
+   target**, with the chevron as its indicator.
+3. **What hides.** Everything under the heading: the rows **and** the "See all …" link. The heading
+   stays, so the section can be shown again. A section the reader has no rows for still draws no
+   heading at all (unchanged); hiding never changes which rows are offered or in what order.
+4. **Default: shown.** A section is expanded until the reader hides it, as a project's lists are.
+   Server-rendered or first-paint markup is the expanded one, so hydration matches.
+5. **Where it is stored: per device, never synced, one flag per section**, reusing the project
+   sections' mechanism (web: the persisted-flag store over `localStorage`; iOS: its
+   `SidebarProjectCollapse` store). Key: `astrid.sidebarSectionHidden.<section>` with `<section>`
+   one of `publicSharedLists` or `publicLists` (project sections keep `astrid.sidebarProjectHidden.<projectId>`).
+   Only "hidden" is remembered; showing clears the flag. No server field, no Outbox write, no
+   per-account scope. A client without a project-collapse store builds one of the same shape.
+6. **Accessibility.** The toggle is a button (a real control, focusable, Enter and Space):
+   - **Expanded/collapsed state:** `aria-expanded` is `true` when the rows are shown and `false`
+     when hidden. On Apple, the `.isButton` trait with an accessibility value of "expanded" or
+     "collapsed"; on Windows, the `ExpandCollapse` automation pattern; on Android,
+     `stateDescription` of expanded or collapsed.
+   - **Label:** names the action and the section, as the project chevron's "Show lists in {name}" /
+     "Hide lists in {name}" does: **"Show {section}"** when hidden, **"Hide {section}"** when shown,
+     where `{section}` is the heading's own localised text ("Public Shared Lists" or "Public
+     Lists"). Each client words these from its own catalog for now, like the project labels; they are not core keys.
+   - The chevron icon itself is decorative (`aria-hidden`); the label comes from the button.
+7. **Not part of this.** Hiding the whole sidebar (`useSidebarCollapsed`) is a different control
+   and is unchanged. The Lists, Favorites and My Tasks sections are not collapsible by this rule.
+
+Clients implement this in their own tasks, each waiting on ADEV-885. Locked by this prose and not a
+fixture, since it is state a shell keeps and the core never sees.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core
@@ -2063,9 +2116,20 @@ A project opens like a list whose tasks are the tasks of its lists (`project_vie
   one list is never grouped and has no chip for that list.
 - **Defaults.** No saved mode or sort: a wide screen opens as a board sorted by `list`, a phone as a
   list with the automatic sort. The answer says which (`viewMode`, `sortBy`).
-- **New task.** The group's list; else the one list `filterInLists: "list:<id>"` names, if it is one
-  of the project's; else the default list: the chosen one while it is among the project's lists,
-  else the first.
+- **New task.** The group's list; else the list picked in the quick-add List row
+  (`pickedListId`, ADEV-930) while it is one of the choices; else the one list
+  `filterInLists: "list:<id>"` names, if it is one of the project's; else the default list: the
+  chosen one while it is among the project's lists, else the first. The answer is
+  `{ listId, choices, offersPicker }`: `choices` are the project's lists in row order,
+  `offersPicker` is false in a group (the group is the list) and for a project with one list.
+- **Quick add (ADEV-930, iOS ADEV-927 is the design).** Every composer in a project view — the list
+  view's and each flat-board column's "+ Add task" — opens the same sheet from its checkbox, with
+  rows in this order: **List**, **Who**, **Priority**. Each row is drawn as the task details draw
+  that field: its mark on the left (the list, person and `!!!` marks), its choices to the right.
+  The List row is a menu that fills its row (the list's dot, its name on one line, a chevron at
+  the trailing edge) and is drawn only when `offersPicker`. A pick holds while the project view is
+  open and the new task takes that list's defaults (priority, assignee). A lane in a board grouped
+  by list has no List row: the lane is the list.
 - **Drops.** In a group, the reorder of that list (its manual order). In the flat board, another
   column changes status and the same column writes nothing; no order is stored on the project.
 - **Not here.** The sort name `list` in `filters.json` is web's exporter's (that file is generated
@@ -2133,6 +2197,44 @@ default false). Answer: `[{ id, labelKey }]`.
   Never both. `camera` only where the device has one.
 - **Left to the shell**: the action and icon behind each id, and the words (the catalog).
 
+### The composer (ADEV-943)
+
+What the add-task input shows and does on one surface is the core's (`composer`; rule `composer`;
+fixture `contracts/fixtures/composer.json`, generated here; in the browser build too). It composes
+the pieces the core already owned — placement, layout and placeholder (`parse::quick_add`), the
+list gate (`permissions::can_edit_tasks`), `list_picks`' destinations — so a surface asks once
+instead of wiring them itself (web had four "may this person add here" gates; the List row took
+four fixes across two repos in a week). Input: `surface` (`list` | `boardColumn` | `project` |
+`projectBoardColumn` | `share` | `globalEntry`), `list` (the surface's list; absent for My Tasks),
+`lists` (a project's lists, or a share's destinations), `statusRole` (a board column's),
+`viewer.userId`, `widthClass` (`compact` | `regular` | `wide`). Answer: `canAdd`, `copyOnly`,
+`placement`, `layout`, `placeholder { key, listName }`, `defaults { listId, statusRole?,
+followsPickedList }`, `rows`, `afterCreate`.
+
+- **The gate**: `canAdd` is "may edit tasks" on the list (on a surface with several destinations, on
+  any one). A viewer by the public fallback (a public list that is not collaborative) cannot add
+  but `copyOnly`. Nobody signed in is neither. My Tasks needs only a signed-in viewer.
+- **Placement**: fixed to the bottom only on a `compact` list, project or global entry. A board
+  column and the share sheet are always inline. Layout follows the width class; the placeholder is
+  `quick_add::placeholder`'s answer for both.
+- **Rows**, in order, ids `list`, `who`, `priority`, `due`. `list` (with `choices`, the
+  destinations the viewer may add to) only where there is something to choose: more than one
+  destination, or the share sheet; never on `list`. A project with one list has no row and takes
+  that list's defaults. `who` follows the picked list (ask `assigneeOptions` for it); the share
+  sheet has none.
+- **Decided: a due row on every client.** iOS's sheet is the reference (README rule 7), and the
+  date is the field people reach for first after the title. Web and Windows add it.
+- **`afterCreate`**: `openTask` on a list and the global entry, `stay` everywhere else (iOS: the
+  list opens the new task, the board does not).
+- **`defaults`** says which list's defaults apply (what `quickAddDefaults` is asked with), the
+  column's status role, and whether the picked list replaces the list.
+- **Appearance** (`design/tokens.json`, `layout.comfortable.composer-*`, from the 2026-12 audit's
+  L13, L15, B1): the field is `input-bg` with a 1 px `input-border`, `radius.md`, padding 13 × 12;
+  the assignee face fills its square (scale 1.0); a board column draws no header, outline or
+  add-field divider (`board-column-divider-width` 0). **Not recorded here**: the sheet's row
+  metrics and the send button's size, which were not readable without the iOS source (the audit
+  says only `plus.circle.fill` in the accent); an iOS-side task should add them.
+
 ### The project view's Sort & Filters (ADEV-786)
 
 `projectViewFilterOptions { projectId, wide }` answers `{ projectId, isFiltered, groups }`, the
@@ -2148,3 +2250,49 @@ shape `filterOptions` answers, filled from the person's saved project view (spec
 - **`tasks.addTaskToList`** needs no new `strings/windows/` entry: the core section already
   generates it into every Windows `Resources.resw` as `tasks_addTaskToList` (`{0}` = the list),
   and a Windows-section name flattening onto it would be refused by `check-strings`.
+
+### The surface header and the empty list (ADEV-945)
+
+Two shell patterns that had no home in the core now have one. Both are answered in every build,
+the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
+`contracts/fixtures/surface-header.json` and `empty-state.json`, generated here).
+
+**`surfaceHeader`** — in: `surface` (`list` | `systemList` | `savedView` | `project`), `view`
+(`list` | `board`, a board of a list or of a project), `width` (`compact` | `regular`), `canManage`,
+`public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`. Out: `[{ id, opens? }]`, the
+controls in order. Ids: `sidebarToggle` (opens `sidebar`), `title`, `viewSwitch` (`view`), `funnel`
+(`sortAndFilters`), `gear` (`listSettings` or `projectSettings`), `share` (`share`), `chatToggle`
+(`chatPane`).
+
+- **The funnel is sort and filters on every surface.** A system list's funnel used to open settings;
+  sort and filters are the viewer's own, so a system list and a saved view have them, and neither
+  has a gear (no list to configure).
+- **A project's header is a list's**, with `projectSettings` behind the gear and the view switch
+  always present.
+- **Read-only browsing** (a featured list; a public list the viewer does not manage) keeps the title
+  alone: web's `canUseListControls`.
+- **`share` follows `canManage`; the gear does not** (a member may open settings, which limit
+  themselves).
+- **`sidebarToggle`**: always on a compact width (the sidebar is a drawer), only while collapsed
+  otherwise. **`chatToggle`**: a list's board with its messages pane hidden.
+- **Left to the shell**: the icons, the labels (existing catalog keys) and the tokens
+  (`layout.<density>.header-control-size`, `header-control-gap`).
+
+**`emptyState`** — in: `surface` (`list` | `project`), `system` (`today` | `myTasks` | `assigned` |
+`notInList` | `public`), `public`, `memberCount`, `featured`, `listCount`, `listName`, `canAdd`
+(default true). Out: `{ messageKey, listName?, art, showAddPrompt }`. Keys `empty.*` replace web's
+`emptyState.*`, iOS's `EmptyStateMessage.decide` words and the Mac's `mac.empty.*`.
+
+- **Order**: featured, then a system list's own line, then (a project) no lists / project, then
+  (a list) public, shared (more than one member), personal, and a list of unknown kind says
+  `empty.default` with its name or `empty.default_no_name`.
+- **A project is never silent**: `empty.project` with lists, `empty.no_lists` without (and then
+  nowhere to add, so no prompt). Web's dashed box and bare list are retired by adopting this.
+- **`art` is `astrid`** (the character beside a speech bubble) on every surface today.
+- **`showAddPrompt`** is `canAdd`, not featured, and not a project with no lists.
+
+**Tokens**: `layout.<density>.header-control-size` and `header-control-gap`, and for a picker
+`picker-row-min-height`, `picker-row-gap` and `picker-sheet-radius`. These are **not verified
+against iOS**: no iOS checkout was available when they were added. They follow the existing row
+and hit-target tokens (44 comfortable; the Mac's compact density smaller), and the first client
+task to adopt them confirms or corrects them against `astrid-ios`.

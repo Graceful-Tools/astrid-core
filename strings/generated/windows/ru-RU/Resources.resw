@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Напоминания по эл. почте</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>Задач пока нет! Проверьте позже или создайте задачи для команды.</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>Давайте заполним "{0}"! Добавьте первую задачу, чтобы начать.</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>Пора организоваться! Добавьте первую задачу, чтобы начать.</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>Этот список пока пуст! Скопируйте его и начните добавлять задачи.</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>Все сделано! Нет назначенных задач. Время отдохнуть!</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>Списков пока нет. Создайте первый список, чтобы начать!</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>Нет задач без списка! Все ваши задачи организованы.</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>Готовы записать мысли? Нажмите добавить задачу, чтобы создать первую!</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>В этом проекте пока ничего нет! Добавьте задачу, чтобы начать.</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>Поделитесь идеями с миром! Добавьте задачи - этот список видят все.</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>Начните сотрудничать! Добавьте задачу, чтобы запустить этот общий список.</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>На сегодня ничего нет! Наслаждайтесь свободным временем или добавьте что-то новое.</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Давайте заполним "{0}"! Добавьте свою первую задачу.</value>
   </data>

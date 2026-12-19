@@ -37,6 +37,7 @@ fn app() -> App {
             platform: Default::default(),
             url_scheme: astrid_core::app::DEFAULT_URL_SCHEME.into(),
             handoff_client_id: None,
+            app_version: None,
         },
         Arc::new(MemorySecureStore::new()),
         Arc::new(StubTransport::new()),

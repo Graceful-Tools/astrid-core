@@ -8682,7 +8682,7 @@
       "type": "object"
     },
     {
-      "description": "Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it\nwas added in, else the one list the saved filter names (`list:<id>`), else the person's\ndefault list. Answers `{ listId }`.",
+      "description": "Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it\nwas added in, else the one list the saved filter names (`list:<id>`), else the person's\ndefault list. With `pickedListId` (the quick-add List row, ADEV-930) that list wins while it\nis one of the project's. Answers `{ listId, choices, offersPicker }`, as `projectViewNewTask`.",
       "properties": {
         "groupListId": {
           "default": null,
@@ -8694,6 +8694,13 @@
         "kind": {
           "const": "projectViewNewTaskList",
           "type": "string"
+        },
+        "pickedListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "projectId": {
           "type": "string"

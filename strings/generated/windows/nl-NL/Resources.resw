@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>E-mailherinneringen</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>Nog geen taken toegewezen! Kom later terug of maak taken voor je team.</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>Laten we "{0}" vullen! Voeg je eerste taak toe om te beginnen.</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>Tijd om georganiseerd te worden! Voeg je eerste taak toe om te beginnen.</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>Deze lijst is momenteel leeg! Kopieer hem om hem je eigen te maken en begin met taken toevoegen.</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>Je bent helemaal bij! Geen taken aan jou toegewezen. Tijd om te ontspannen!</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>Nog geen lijsten. Maak je eerste lijst om te beginnen!</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>Geen wezen taken! Al je taken zijn georganiseerd in lijsten.</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>Klaar om je gedachten vast te leggen? Tik op taak toevoegen om je eerste taak te maken!</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>Nog niets in dit project! Voeg een taak toe om te beginnen.</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>Deel je ideeën met de wereld! Voeg taken toe - iedereen kan deze openbare lijst zien.</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>Begin met samenwerken! Voeg een taak toe om deze gedeelde lijst te starten.</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>Niets gepland voor vandaag! Geniet van de vrije tijd of voeg iets nieuws toe.</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Laten we "{0}" vullen! Voeg je eerste taak toe om te beginnen.</value>
   </data>

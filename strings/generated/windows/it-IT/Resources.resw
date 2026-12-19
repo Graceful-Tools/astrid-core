@@ -1201,6 +1201,42 @@
   <data name="email_toggle.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Promemoria via email</value>
   </data>
+  <data name="empty_assigned" xml:space="preserve">
+    <value>Nessuna attività assegnata ancora! Controlla più tardi o crea attività per il tuo team.</value>
+  </data>
+  <data name="empty_default" xml:space="preserve">
+    <value>Riempiamo "{0}"! Aggiungi la tua prima attività per iniziare.</value>
+  </data>
+  <data name="empty_default_no_name" xml:space="preserve">
+    <value>È ora di organizzarsi! Aggiungi la tua prima attività per iniziare.</value>
+  </data>
+  <data name="empty_featured" xml:space="preserve">
+    <value>Questa lista è vuota al momento! Copiala per farla tua e inizia ad aggiungere attività.</value>
+  </data>
+  <data name="empty_my_tasks" xml:space="preserve">
+    <value>Sei in pari! Nessuna attività assegnata al momento. È ora di rilassarsi!</value>
+  </data>
+  <data name="empty_no_lists" xml:space="preserve">
+    <value>Ancora nessuna lista. Crea la tua prima lista per iniziare!</value>
+  </data>
+  <data name="empty_not_in_list" xml:space="preserve">
+    <value>Nessuna attività orfana! Tutte le tue attività sono organizzate in liste.</value>
+  </data>
+  <data name="empty_personal" xml:space="preserve">
+    <value>Pronto a catturare i tuoi pensieri? Tocca aggiungi attività per creare la tua prima attività!</value>
+  </data>
+  <data name="empty_project" xml:space="preserve">
+    <value>Ancora niente in questo progetto! Aggiungi un'attività per avviarlo.</value>
+  </data>
+  <data name="empty_public" xml:space="preserve">
+    <value>Condividi le tue idee con il mondo! Aggiungi attività - chiunque può vedere questa lista pubblica.</value>
+  </data>
+  <data name="empty_shared" xml:space="preserve">
+    <value>Inizia a collaborare! Aggiungi un'attività per far partire questa lista condivisa.</value>
+  </data>
+  <data name="empty_today" xml:space="preserve">
+    <value>Niente in programma per oggi! Goditi il tempo libero o aggiungi qualcosa di nuovo.</value>
+  </data>
   <data name="empty_state_list_with_name" xml:space="preserve">
     <value>Riempiamo "{0}"! Aggiungi il tuo primo compito.</value>
   </data>
