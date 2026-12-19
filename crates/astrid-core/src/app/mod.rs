@@ -72,6 +72,9 @@ pub struct Config {
     /// [`crate::api::Platform::handoff_client`]. A partner server that registers its app under a
     /// different id names it here.
     pub handoff_client_id: Option<String>,
+    /// The build that identifies this release, stated on every request (`x-app-version`,
+    /// `appVersion`). Left out of requests when absent or blank — ADEV-938.
+    pub app_version: Option<String>,
 }
 
 /// The start config as the shell writes it: every key but `cachePath` and `baseUrl` may be left out
@@ -89,6 +92,8 @@ struct StartConfig {
     url_scheme: Option<String>,
     #[serde(default)]
     handoff_client_id: Option<String>,
+    #[serde(default)]
+    app_version: Option<String>,
 }
 
 impl TryFrom<StartConfig> for Config {
@@ -106,6 +111,7 @@ impl TryFrom<StartConfig> for Config {
                 .url_scheme
                 .unwrap_or_else(|| DEFAULT_URL_SCHEME.to_string()),
             handoff_client_id: raw.handoff_client_id,
+            app_version: raw.app_version,
         })
     }
 }
@@ -203,7 +209,8 @@ impl App {
         });
         let client = Arc::new(
             ApiClient::new(&config.base_url, transport, secure_store)
-                .with_platform(config.platform),
+                .with_platform(config.platform)
+                .with_app_version(config.app_version.as_deref()),
         );
         let runner = Arc::new(Runner::new(client.clone(), store.clone(), clock.clone()));
         let sync = Arc::new(SyncManager::new(
@@ -352,6 +359,7 @@ mod tests {
                 platform: Default::default(),
                 url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
                 handoff_client_id: None,
+                app_version: None,
             },
             Arc::new(MemorySecureStore::new()),
             Arc::new(transport),

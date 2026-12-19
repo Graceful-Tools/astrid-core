@@ -48,6 +48,10 @@ pub const API_PREFIX: &str = "/api/v1/";
 /// sync (AITD-574).
 pub const CLIENT_ID_HEADER: &str = "x-astrid-client-id";
 
+/// The build the app states on every request, for the server's analytics (ADEV-938). Sent only
+/// when the shell gave one; see docs/CONTRACTS.md for the format.
+pub const APP_VERSION_HEADER: &str = "x-app-version";
+
 /// The paths outside `/api/v1/` this client is allowed to reach.
 ///
 /// None has a v1 equivalent. An allow-list rather than a loosened rule: a new legacy path has to
@@ -216,6 +220,8 @@ pub struct ApiClient {
     session_cookie: std::sync::RwLock<CachedCookie>,
     /// What this build states in `x-platform` — see [`platform_header`].
     platform: platform_header::Platform,
+    /// The build this app states in [`APP_VERSION_HEADER`]; `None` sends no header.
+    app_version: Option<String>,
     /// Which running client this is — see [`CLIENT_ID_HEADER`]. New for every client, never
     /// persisted: two app instances that shared one would each miss the other's edits.
     client_id: String,
@@ -233,6 +239,7 @@ impl ApiClient {
             secure_store,
             session_cookie: std::sync::RwLock::new(CachedCookie::Unknown),
             platform: platform_header::Platform::default(),
+            app_version: None,
             client_id: format!("core_{}", uuid::Uuid::new_v4().simple()),
         }
     }
@@ -245,6 +252,16 @@ impl ApiClient {
     /// State a different platform on every request — the Apple apps' shells set theirs.
     pub fn with_platform(mut self, platform: platform_header::Platform) -> Self {
         self.platform = platform;
+        self
+    }
+
+    /// State the app's build on every request (`x-app-version`). A blank version states nothing:
+    /// the header is left out rather than sent empty.
+    pub fn with_app_version(mut self, app_version: Option<&str>) -> Self {
+        self.app_version = app_version
+            .map(str::trim)
+            .filter(|version| !version.is_empty())
+            .map(str::to_string);
         self
     }
 
@@ -577,6 +594,9 @@ impl ApiClient {
             ),
             (CLIENT_ID_HEADER.to_string(), self.client_id.clone()),
         ];
+        if let Some(app_version) = &self.app_version {
+            headers.push((APP_VERSION_HEADER.to_string(), app_version.clone()));
+        }
         if let Some(cookie) = self.session_cookie().await {
             headers.push(("cookie".to_string(), cookie));
         }
@@ -639,6 +659,29 @@ mod tests {
         assert_eq!(sent.header("x-platform"), Some("windows-app"));
         assert_eq!(sent.header("cookie"), Some("next-auth.session-token=abc"));
         assert_eq!(sent.header("accept"), Some("application/json"));
+    }
+
+    /// ADEV-938: Android and Windows sent no build, so the server could not say which release an
+    /// event came from. A shell that names its version has it on every request; one that names
+    /// none, or a blank one, sends no header at all rather than an empty value.
+    #[tokio::test]
+    async fn adev_938_every_request_states_the_app_version_when_set() {
+        let (client, transport) = client_with(
+            StubTransport::new()
+                .push_json("/api/v1/tasks", 200, serde_json::json!([]))
+                .push_json("/api/v1/tasks", 200, serde_json::json!([]))
+                .push_json("/api/v1/tasks", 200, serde_json::json!([])),
+        );
+        client.send(client.get("/api/v1/tasks")).await.unwrap();
+        let client = client.with_app_version(Some(" 142 "));
+        client.send(client.get("/api/v1/tasks")).await.unwrap();
+        let client = client.with_app_version(Some("  "));
+        client.send(client.get("/api/v1/tasks")).await.unwrap();
+
+        let sent = transport.requests();
+        assert_eq!(sent[0].header("x-app-version"), None);
+        assert_eq!(sent[1].header("x-app-version"), Some("142"));
+        assert_eq!(sent[2].header("x-app-version"), None);
     }
 
     /// AITD-574: a task edited on the iPhone reached the open Mac list only on the 60-second sync.

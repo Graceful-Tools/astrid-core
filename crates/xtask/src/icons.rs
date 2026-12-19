@@ -356,7 +356,8 @@ pub fn outputs(
     let source = std::fs::read_to_string(&path).map_err(|error| problem(field, icon, error))?;
 
     let options = resvg::usvg::Options::default();
-    let tree = resvg::usvg::Tree::from_str(&source, &options).map_err(|error| {
+    let resolvers = resvg::usvg::Resolvers::default();
+    let tree = resvg::usvg::Tree::from_str(&source, &options, &resolvers).map_err(|error| {
         // The decision this task records is that the source is an SVG, so say that rather than
         // letting a PNG hand-over fail as an unreadable file.
         problem(

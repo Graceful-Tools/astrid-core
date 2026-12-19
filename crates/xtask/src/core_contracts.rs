@@ -39,6 +39,9 @@ pub const CORE_OWNED: &[&str] = &[
     "questions.json",
     "hand-back.json",
     "comment-attach-menu.json",
+    "composer.json",
+    "empty-state.json",
+    "surface-header.json",
     "agents-connections.json",
     "search.json",
     "permissions.json",
@@ -2362,6 +2365,13 @@ fn project_view_cases() -> Vec<Case> {
             "groupListId": group, "filterInLists": filter, "defaultListId": default,
         })
     };
+    let picked = |group: Value, picked: &str| {
+        json!({
+            "kind": "projectViewNewTask", "projectId": "p1", "lists": lists(),
+            "groupListId": group, "pickedListId": picked, "filterInLists": "list:web",
+            "defaultListId": "web",
+        })
+    };
     let drop_req = |group: Value, column: &str| {
         json!({
             "kind": "projectViewDrop", "projectId": "p1", "column": column, "index": 0,
@@ -2456,6 +2466,24 @@ fn project_view_cases() -> Vec<Case> {
             "projectViewNewTask",
             new_task(Value::Null, Value::Null, json!("gone")),
             ok(json!({ "listId": "web" })),
+        ),
+        case(
+            "new-task/a-quick-add-pick-wins-over-the-filter-and-the-default",
+            "projectViewNewTask",
+            picked(Value::Null, "ios"),
+            ok(json!({ "listId": "ios", "choices": ["web", "ios"], "offersPicker": true })),
+        ),
+        case(
+            "new-task/a-quick-add-pick-never-beats-the-group",
+            "projectViewNewTask",
+            picked(json!("web"), "ios"),
+            ok(json!({ "listId": "web", "choices": ["web", "ios"], "offersPicker": false })),
+        ),
+        case(
+            "new-task/a-pick-no-longer-among-the-lists-falls-back",
+            "projectViewNewTask",
+            picked(Value::Null, "home"),
+            ok(json!({ "listId": "web", "choices": ["web", "ios"], "offersPicker": true })),
         ),
         case(
             "drop/in-a-group-writes-that-lists-manual-order",
@@ -3663,6 +3691,256 @@ fn comment_attach_menu_cases() -> Vec<Case> {
     ]
 }
 
+/// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
+/// surface — the gate, the prompt, the sheet's rows and what follows a create.
+fn composer_cases() -> Vec<Case> {
+    let mine = |id: &str, name: &str| json!({ "id": id, "name": name, "ownerId": "me", "color": "#ef4444" });
+    let viewer = json!({ "userId": "me" });
+    let prompt = |key: &str, name: Value| json!({ "key": key, "listName": name });
+    let pick = |id: &str, name: &str| json!({ "id": id, "name": name, "color": "#ef4444" });
+    let defaults =
+        |list_id: Value, follows: bool| json!({ "listId": list_id, "followsPickedList": follows });
+    let sheet = |rows: &[&str]| {
+        rows.iter()
+            .map(|id| json!({ "id": id }))
+            .collect::<Vec<_>>()
+    };
+    let answer = |can_add: bool,
+                  copy_only: bool,
+                  placement: &str,
+                  layout: &str,
+                  placeholder: Value,
+                  defaults: Value,
+                  rows: Vec<Value>,
+                  after: &str| {
+        ok(json!({
+            "canAdd": can_add, "copyOnly": copy_only, "placement": placement, "layout": layout,
+            "placeholder": placeholder, "defaults": defaults, "rows": rows, "afterCreate": after,
+        }))
+    };
+    let public_list =
+        json!({ "id": "p", "name": "Recipes", "ownerId": "someone-else", "privacy": "PUBLIC" });
+    let both = vec![pick("a", "Work"), pick("b", "Home")];
+    let with_list_row = |choices: Vec<Value>, rest: &[&str]| {
+        let mut rows = vec![json!({ "id": "list", "choices": choices })];
+        rows.extend(sheet(rest));
+        rows
+    };
+    vec![
+        case(
+            "list/the-owner-adds-and-the-new-task-opens",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/wide-names-the-list-in-the-prompt",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "wide" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "threeColumn",
+                prompt("tasks.addTaskToList", json!("Work")),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/compact-is-fixed-to-the-bottom",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"),
+                    "viewer": viewer, "widthClass": "compact" }),
+            answer(
+                true,
+                false,
+                "fixedBottom",
+                "oneColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/my-tasks-needs-only-a-signed-in-viewer",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/a-read-only-public-list-is-copy-only",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": public_list,
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                false,
+                true,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("p"), false),
+                vec![],
+                "openTask",
+            ),
+        ),
+        case(
+            "list/nobody-signed-in-can-neither-add-nor-copy",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": mine("a", "Work"), "widthClass": "regular" }),
+            answer(
+                false,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                vec![],
+                "openTask",
+            ),
+        ),
+        case(
+            "boardColumn/is-inline-carries-its-status-and-stays",
+            "composer",
+            json!({ "kind": "composer", "surface": "boardColumn", "list": mine("a", "Work"),
+                    "statusRole": "doing", "viewer": viewer, "widthClass": "compact" }),
+            ok(json!({
+                "canAdd": true, "copyOnly": false, "placement": "inline", "layout": "oneColumn",
+                "placeholder": prompt("tasks.addNewTask", Value::Null),
+                "defaults": { "listId": "a", "statusRole": "doing", "followsPickedList": false },
+                "rows": sheet(&["who", "priority", "due"]), "afterCreate": "stay",
+            })),
+        ),
+        case(
+            "project/several-lists-offer-the-list-row-and-stay",
+            "composer",
+            json!({ "kind": "composer", "surface": "project", "lists": [mine("a", "Work"), mine("b", "Home")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, true),
+                with_list_row(both.clone(), &["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "project/one-list-has-nothing-to-choose",
+            "composer",
+            json!({ "kind": "composer", "surface": "project", "lists": [mine("a", "Work")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "project/lists-the-viewer-cannot-add-to-are-not-offered",
+            "composer",
+            json!({ "kind": "composer", "surface": "project",
+                    "lists": [mine("a", "Work"), public_list],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "projectBoardColumn/offers-the-list-row-inside-the-column",
+            "composer",
+            json!({ "kind": "composer", "surface": "projectBoardColumn", "statusRole": "todo",
+                    "lists": [mine("a", "Work"), mine("b", "Home")], "viewer": viewer, "widthClass": "wide" }),
+            ok(json!({
+                "canAdd": true, "copyOnly": false, "placement": "inline", "layout": "threeColumn",
+                "placeholder": prompt("tasks.addTaskToCurrentList", Value::Null),
+                "defaults": { "listId": null, "statusRole": "todo", "followsPickedList": true },
+                "rows": with_list_row(both.clone(), &["who", "priority", "due"]),
+                "afterCreate": "stay",
+            })),
+        ),
+        case(
+            "share/chooses-a-list-and-has-no-who-row",
+            "composer",
+            json!({ "kind": "composer", "surface": "share", "lists": [mine("a", "Work")],
+                    "viewer": viewer, "widthClass": "compact" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "oneColumn",
+                prompt("tasks.addNewTask", Value::Null),
+                defaults(json!("a"), true),
+                with_list_row(vec![pick("a", "Work")], &["priority", "due"]),
+                "stay",
+            ),
+        ),
+        case(
+            "globalEntry/offers-the-list-row-and-opens-the-task",
+            "composer",
+            json!({ "kind": "composer", "surface": "globalEntry", "lists": [mine("a", "Work"), mine("b", "Home")],
+                    "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "inline",
+                "twoColumn",
+                prompt("tasks.addTaskShort", Value::Null),
+                defaults(Value::Null, true),
+                with_list_row(both, &["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+    ]
+}
+
+/// The text of `composer.json` (ADEV-943).
+pub fn composer_fixture() -> Result<String, String> {
+    render(
+        composer_cases(),
+        "crates/astrid-rules/src/composer.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/composer.rs — core-first (ADEV-943). What the add-task input shows and does on one surface: the gate (canAdd / copyOnly), placement, layout, placeholder, defaults, the options sheet's rows in order, and what follows a create. Surfaces: list, boardColumn, project, projectBoardColumn, share, globalEntry. docs/CONTRACTS.md, the ADEV-943 section.",
+        }),
+    )
+}
+
 /// The text of `comment-attach-menu.json` (ADEV-755).
 pub fn comment_attach_menu_fixture() -> Result<String, String> {
     render(
@@ -3670,6 +3948,282 @@ pub fn comment_attach_menu_fixture() -> Result<String, String> {
         "crates/astrid-rules/src/comment_attach_menu.rs",
         json!({
             "canonicalSource": "astrid-core crates/astrid-rules/src/comment_attach_menu.rs — core-first (ADEV-755). The entries under the comment bar's paperclip and their order; astrid-ios and astrid-web render the menu from it. Ids: decision, camera, documents, photos, file. docs/CONTRACTS.md, the ADEV-755 section.",
+        }),
+    )
+}
+
+/// The cases `empty-state.json` records (ADEV-945): what an empty list or project says, and
+/// whether the add-task prompt stays.
+fn empty_state_cases() -> Vec<Case> {
+    let answer = |key: &str, prompt: bool| {
+        ok(json!({ "messageKey": key, "art": "astrid", "showAddPrompt": prompt }))
+    };
+    vec![
+        case(
+            "personal/a-list-of-one-says-capture-your-thoughts",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "memberCount": 1 }),
+            answer("empty.personal", true),
+        ),
+        case(
+            "shared/more-than-one-member-says-collaborate",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "memberCount": 3 }),
+            answer("empty.shared", true),
+        ),
+        case(
+            "public/a-public-list-says-so-whoever-is-on-it",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "public": true, "memberCount": 3 }),
+            answer("empty.public", true),
+        ),
+        case(
+            "public/a-public-list-the-viewer-cannot-add-to-has-no-prompt",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "public": true, "memberCount": 1, "canAdd": false }),
+            answer("empty.public", false),
+        ),
+        case(
+            "featured/browsing-a-list-to-copy-it-has-no-prompt",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "public": true, "featured": true, "memberCount": 1 }),
+            answer("empty.featured", false),
+        ),
+        case(
+            "system/today",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "today" }),
+            answer("empty.today", true),
+        ),
+        case(
+            "system/my-tasks",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "myTasks" }),
+            answer("empty.my_tasks", true),
+        ),
+        case(
+            "system/assigned",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "assigned" }),
+            answer("empty.assigned", true),
+        ),
+        case(
+            "system/not-in-a-list",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "notInList" }),
+            answer("empty.not_in_list", true),
+        ),
+        case(
+            "default/an-unknown-list-names-itself",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "listName": "Groceries" }),
+            ok(
+                json!({ "messageKey": "empty.default", "listName": "Groceries", "art": "astrid", "showAddPrompt": true }),
+            ),
+        ),
+        case(
+            "default/an-unknown-list-with-no-name-says-the-short-line",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list" }),
+            answer("empty.default_no_name", true),
+        ),
+        case(
+            "project/with-lists-and-no-tasks-says-so",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 2 }),
+            answer("empty.project", true),
+        ),
+        case(
+            "project/one-list-says-the-same",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 1 }),
+            answer("empty.project", true),
+        ),
+        case(
+            "project/with-no-lists-asks-for-the-first-and-has-nowhere-to-add",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 0 }),
+            answer("empty.no_lists", false),
+        ),
+    ]
+}
+
+/// The text of `empty-state.json` (ADEV-945).
+pub fn empty_state_fixture() -> Result<String, String> {
+    render(
+        empty_state_cases(),
+        "crates/astrid-rules/src/empty_state.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/empty_state.rs — core-first (ADEV-945). What an empty list or project says and whether the add-task prompt stays, per surface; web's emptyState.* and iOS's EmptyStateMessage.decide were the two decisions. docs/CONTRACTS.md, the ADEV-945 section.",
+        }),
+    )
+}
+
+/// The cases `surface-header.json` records (ADEV-945): the controls of each surface's header, in
+/// order, and what each opens.
+fn surface_header_cases() -> Vec<Case> {
+    let controls = |entries: &[(&str, Option<&str>)]| {
+        ok(Value::Array(
+            entries
+                .iter()
+                .map(|(id, opens)| match opens {
+                    Some(opens) => json!({ "id": id, "opens": opens }),
+                    None => json!({ "id": id }),
+                })
+                .collect(),
+        ))
+    };
+    let title = ("title", None);
+    let funnel = ("funnel", Some("sortAndFilters"));
+    let list_gear = ("gear", Some("listSettings"));
+    let share = ("share", Some("share"));
+    let request = |fields: Value| {
+        let mut request = json!({ "kind": "surfaceHeader" });
+        for (key, value) in fields.as_object().expect("fields are an object") {
+            request[key] = value.clone();
+        }
+        request
+    };
+    vec![
+        case(
+            "list/the-owner-gets-title-funnel-gear-share",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": true })),
+            controls(&[title, funnel, list_gear, share]),
+        ),
+        case(
+            "list/a-member-has-the-gear-but-cannot-share",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": false })),
+            controls(&[title, funnel, list_gear]),
+        ),
+        case(
+            "list/with-a-board-gets-the-view-switch",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": true, "hasBoard": true })),
+            controls(&[
+                title,
+                ("viewSwitch", Some("view")),
+                funnel,
+                list_gear,
+                share,
+            ]),
+        ),
+        case(
+            "list/board-with-messages-hidden-offers-them-back",
+            "surfaceHeader",
+            request(json!({
+                "surface": "list", "canManage": true, "hasBoard": true,
+                "view": "board", "chatPaneHidden": true,
+            })),
+            controls(&[
+                title,
+                ("viewSwitch", Some("view")),
+                funnel,
+                list_gear,
+                share,
+                ("chatToggle", Some("chatPane")),
+            ]),
+        ),
+        case(
+            "list/collapsed-sidebar-leads-with-its-toggle",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": true, "sidebarCollapsed": true })),
+            controls(&[
+                ("sidebarToggle", Some("sidebar")),
+                title,
+                funnel,
+                list_gear,
+                share,
+            ]),
+        ),
+        case(
+            "list/narrow-screen-always-has-the-toggle",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": true, "width": "compact" })),
+            controls(&[
+                ("sidebarToggle", Some("sidebar")),
+                title,
+                funnel,
+                list_gear,
+                share,
+            ]),
+        ),
+        case(
+            "public-list/a-passer-by-gets-the-title-only",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "public": true, "canManage": false })),
+            controls(&[title]),
+        ),
+        case(
+            "public-list/its-owner-keeps-every-control",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "public": true, "canManage": true })),
+            controls(&[title, funnel, list_gear, share]),
+        ),
+        case(
+            "featured/browsing-to-copy-is-read-only",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "featured": true, "canManage": true })),
+            controls(&[title]),
+        ),
+        case(
+            "system-list/the-funnel-opens-sort-and-filters-not-settings",
+            "surfaceHeader",
+            request(json!({ "surface": "systemList" })),
+            controls(&[title, funnel]),
+        ),
+        case(
+            "saved-view/has-the-funnel-and-no-list-to-configure",
+            "surfaceHeader",
+            request(json!({ "surface": "savedView" })),
+            controls(&[title, funnel]),
+        ),
+        case(
+            "project/is-the-lists-header-with-its-own-settings",
+            "surfaceHeader",
+            request(json!({ "surface": "project", "canManage": true })),
+            controls(&[
+                title,
+                ("viewSwitch", Some("view")),
+                funnel,
+                ("gear", Some("projectSettings")),
+                share,
+            ]),
+        ),
+        case(
+            "project/board-is-the-same-header",
+            "surfaceHeader",
+            request(json!({ "surface": "project", "canManage": true, "view": "board" })),
+            controls(&[
+                title,
+                ("viewSwitch", Some("view")),
+                funnel,
+                ("gear", Some("projectSettings")),
+                share,
+            ]),
+        ),
+        case(
+            "project/a-member-has-no-share",
+            "surfaceHeader",
+            request(json!({ "surface": "project", "canManage": false })),
+            controls(&[
+                title,
+                ("viewSwitch", Some("view")),
+                funnel,
+                ("gear", Some("projectSettings")),
+            ]),
+        ),
+    ]
+}
+
+/// The text of `surface-header.json` (ADEV-945).
+pub fn surface_header_fixture() -> Result<String, String> {
+    render(
+        surface_header_cases(),
+        "crates/astrid-rules/src/surface_header.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/surface_header.rs — core-first (ADEV-945). The controls of a list's, system list's, saved view's, project's and board's header, in order, and what each opens. docs/CONTRACTS.md, the ADEV-945 section.",
         }),
     )
 }
@@ -4501,6 +5055,9 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
         ("comment-attach-menu.json", comment_attach_menu_fixture()?),
+        ("composer.json", composer_fixture()?),
+        ("empty-state.json", empty_state_fixture()?),
+        ("surface-header.json", surface_header_fixture()?),
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
         ("permissions.json", permissions_fixture()?),

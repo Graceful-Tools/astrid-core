@@ -1309,6 +1309,160 @@
       },
       "type": "object"
     },
+    "Input": {
+      "description": "One composer question.",
+      "properties": {
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The list the surface is on. Absent for My Tasks and the other synthesised views, and for\nthe surfaces that have none."
+        },
+        "lists": {
+          "default": [],
+          "description": "The destinations on offer: a project's lists, or every list a share can file into.",
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "statusRole": {
+          "default": null,
+          "description": "The column's status role, on a board column.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface2"
+        },
+        "viewer": {
+          "$ref": "#/$defs/Viewer"
+        },
+        "widthClass": {
+          "$ref": "#/$defs/WidthClass"
+        }
+      },
+      "required": [
+        "surface"
+      ],
+      "type": "object"
+    },
+    "Input2": {
+      "description": "What the rule needs to know about the surface.",
+      "properties": {
+        "canAdd": {
+          "default": true,
+          "description": "The viewer may add a task here. Defaults to true.",
+          "type": "boolean"
+        },
+        "featured": {
+          "default": false,
+          "description": "Browsing a featured list read-only, to copy it.",
+          "type": "boolean"
+        },
+        "listCount": {
+          "default": 0,
+          "description": "How many lists a project holds. Ignored for a list.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "listName": {
+          "default": null,
+          "description": "The list's name, if it has one to say.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "memberCount": {
+          "default": 0,
+          "description": "People on the list, the owner included. More than one makes it shared.",
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "public": {
+          "default": false,
+          "description": "The list is public.",
+          "type": "boolean"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface3"
+        },
+        "system": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SystemList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Which system list this is, when it is one."
+        }
+      },
+      "required": [
+        "surface"
+      ],
+      "type": "object"
+    },
+    "Input3": {
+      "description": "What the header needs to know.",
+      "properties": {
+        "canManage": {
+          "default": false,
+          "description": "The viewer owns or administers the list (or the project).",
+          "type": "boolean"
+        },
+        "chatPaneHidden": {
+          "default": false,
+          "description": "The list's messages pane is hidden.",
+          "type": "boolean"
+        },
+        "featured": {
+          "default": false,
+          "description": "Browsing someone else's featured list, read-only.",
+          "type": "boolean"
+        },
+        "hasBoard": {
+          "default": false,
+          "description": "The list can be drawn as a board (a list with a project board). A project always can.",
+          "type": "boolean"
+        },
+        "public": {
+          "default": false,
+          "description": "The list is public.",
+          "type": "boolean"
+        },
+        "sidebarCollapsed": {
+          "default": false,
+          "description": "The sidebar is collapsed (a wide screen).",
+          "type": "boolean"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface4"
+        },
+        "view": {
+          "$ref": "#/$defs/View"
+        },
+        "width": {
+          "$ref": "#/$defs/Width"
+        }
+      },
+      "required": [
+        "surface"
+      ],
+      "type": "object"
+    },
     "Label": {
       "description": "What an estimate earns. Ordered most to least permissive, so the stricter of two is the\ngreater, and the order is the first element of the sort key.",
       "oneOf": [
@@ -2720,6 +2874,92 @@
         }
       ]
     },
+    "Surface2": {
+      "description": "Where the composer is.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "One list's task list (or My Tasks, which has no `list`).",
+          "type": "string"
+        },
+        {
+          "const": "boardColumn",
+          "description": "A column of a list's status board.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "A project's task list: the destinations are the project's lists.",
+          "type": "string"
+        },
+        {
+          "const": "projectBoardColumn",
+          "description": "A column of a project's status board.",
+          "type": "string"
+        },
+        {
+          "const": "share",
+          "description": "The share sheet / extension.",
+          "type": "string"
+        },
+        {
+          "const": "globalEntry",
+          "description": "The global quick-entry (a hotkey, a widget, the \"+\" with no list behind it).",
+          "type": "string"
+        }
+      ]
+    },
+    "Surface3": {
+      "description": "What is empty.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "A list, a system list included.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "A project: its lists' tasks together.",
+          "type": "string"
+        }
+      ]
+    },
+    "Surface4": {
+      "description": "What the header sits on.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "A list the viewer can name: private, shared or public.",
+          "type": "string"
+        },
+        {
+          "const": "systemList",
+          "description": "Today, My Tasks, Assigned, Not in a list, Public.",
+          "type": "string"
+        },
+        {
+          "const": "savedView",
+          "description": "A saved view.",
+          "type": "string"
+        },
+        {
+          "const": "project",
+          "description": "A project.",
+          "type": "string"
+        }
+      ]
+    },
+    "SystemList": {
+      "description": "The system lists that have a line of their own.",
+      "enum": [
+        "today",
+        "myTasks",
+        "assigned",
+        "notInList",
+        "public"
+      ],
+      "type": "string"
+    },
     "Target": {
       "description": "What the shell knows about one selected task.",
       "properties": {
@@ -3790,6 +4030,60 @@
       ],
       "type": "string"
     },
+    "View": {
+      "description": "Which way the surface is drawn.",
+      "oneOf": [
+        {
+          "enum": [
+            "list"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "board",
+          "description": "The board, of a list or of a project.",
+          "type": "string"
+        }
+      ]
+    },
+    "Viewer": {
+      "description": "Who is asking.",
+      "properties": {
+        "userId": {
+          "default": null,
+          "description": "Absent before anybody is signed in.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Width": {
+      "description": "How much room there is.",
+      "oneOf": [
+        {
+          "const": "compact",
+          "description": "One column: the sidebar is a drawer.",
+          "type": "string"
+        },
+        {
+          "const": "regular",
+          "description": "Two columns or more.",
+          "type": "string"
+        }
+      ]
+    },
+    "WidthClass": {
+      "description": "How much room the surface has.",
+      "enum": [
+        "compact",
+        "regular",
+        "wide"
+      ],
+      "type": "string"
+    },
     "Working": {
       "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
       "properties": {
@@ -4473,7 +4767,7 @@
       "type": "object"
     },
     {
-      "description": "Where a new task goes in the project view (spec rule 7): the group it was added in, else the\none list the view is filtered to, else the person's default list. Answers `{ \"listId\" }`.",
+      "description": "Where a new task goes in the project view (spec rule 7): the group it was added in, else the\nlist picked in the quick-add List row (ADEV-930), else the one list the view is filtered to,\nelse the person's default list. Answers `{ listId, choices, offersPicker }`\n(`project_view::NewTask`).",
       "properties": {
         "defaultListId": {
           "default": null,
@@ -4506,6 +4800,13 @@
             "$ref": "#/$defs/TaskList"
           },
           "type": "array"
+        },
+        "pickedListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "projectId": {
           "type": "string"
@@ -4912,6 +5213,48 @@
       "required": [
         "kind",
         "surface"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input",
+      "description": "What the add-task input shows and does on one surface — [`crate::composer::composer`]\n(ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,\nafterCreate }`. In every build: the browser's composer asks it.",
+      "properties": {
+        "kind": {
+          "const": "composer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input2",
+      "description": "What an empty list or project says, and whether the add-task prompt stays under it —\n[`crate::empty_state::decide`] (ADEV-945). Answers `{ messageKey, listName?, art,\nshowAddPrompt }`. In every build: every surface draws its empty state client-side.",
+      "properties": {
+        "kind": {
+          "const": "emptyState",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input3",
+      "description": "The controls of a list's, project's or board's header, in order, and what each opens —\n[`crate::surface_header::controls`] (ADEV-945). Answers `[{ id, opens? }]`. In every\nbuild: the browser draws its header client-side.",
+      "properties": {
+        "kind": {
+          "const": "surfaceHeader",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },

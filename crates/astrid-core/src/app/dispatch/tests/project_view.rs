@@ -280,14 +280,15 @@ async fn project_view_new_task_list_answers_every_fixture_case_adev_782() {
         let answer = call(
             &app,
             json!({ "kind": "projectViewNewTaskList", "projectId": "p1",
-                    "groupListId": request["groupListId"] }),
+                    "groupListId": request["groupListId"],
+                    "pickedListId": request["pickedListId"] }),
         )
         .await;
         assert_eq!(answer["ok"], true, "{}: {answer}", case["name"]);
         assert_eq!(answer["value"], case["answer"]["value"], "{}", case["name"]);
         replayed += 1;
     }
-    assert_eq!(replayed, 4, "the fixture lost its new-task cases");
+    assert_eq!(replayed, 7, "the fixture lost its new-task cases");
 }
 
 fn drop_fixture(app: &App) -> serde_json::Value {

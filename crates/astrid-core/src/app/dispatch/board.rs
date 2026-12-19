@@ -190,7 +190,13 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         Command::ProjectViewNewTaskList {
             project_id,
             group_list_id,
-        } => project_view_new_task_list(app, &project_id, group_list_id.as_deref()),
+            picked_list_id,
+        } => project_view_new_task_list(
+            app,
+            &project_id,
+            group_list_id.as_deref(),
+            picked_list_id.as_deref(),
+        ),
         Command::MoveProjectViewCard {
             project_id,
             task_id,
@@ -1196,6 +1202,7 @@ fn project_view_new_task_list(
     app: &App,
     project_id: &str,
     group_list_id: Option<&str>,
+    picked_list_id: Option<&str>,
 ) -> Response {
     let saved = match saved_project_view(app, project_id) {
         Ok(saved) => saved,
@@ -1203,13 +1210,13 @@ fn project_view_new_task_list(
     };
     let lists = app.store.lists().unwrap_or_default();
     let rows = crate::board_rows::resolve(saved.saved_list_ids.as_deref(), project_id, &lists);
-    let list_id = astrid_rules::project_view::new_task_list_id(
+    Response::ok(astrid_rules::project_view::new_task(
         group_list_id,
+        picked_list_id,
         saved.text("filterInLists"),
         &rows,
         saved.text("defaultListId"),
-    );
-    Response::ok(serde_json::json!({ "listId": list_id }))
+    ))
 }
 
 async fn move_project_view_card(

@@ -1989,11 +1989,14 @@ pub enum Command {
     },
     /// Which list a task added in the project view goes to (ADEV-782, spec rule 7): the group it
     /// was added in, else the one list the saved filter names (`list:<id>`), else the person's
-    /// default list. Answers `{ listId }`.
+    /// default list. With `pickedListId` (the quick-add List row, ADEV-930) that list wins while it
+    /// is one of the project's. Answers `{ listId, choices, offersPicker }`, as `projectViewNewTask`.
     ProjectViewNewTaskList {
         project_id: String,
         #[serde(default)]
         group_list_id: Option<String>,
+        #[serde(default)]
+        picked_list_id: Option<String>,
     },
     /// Drop a card in the project view (ADEV-782, spec rule 6). With `groupListId` it is that list's
     /// reorder: the card's status and the list's manual order (the list's sort becomes manual);

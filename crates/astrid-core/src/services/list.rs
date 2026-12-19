@@ -511,6 +511,9 @@ impl ListService {
         list.color = color.clone();
         list.privacy = privacy;
         list.project_id = project_id.clone();
+        // Yours from the moment you make it, so its creator can add to it before the server
+        // answers (ADEV-881). Only in the cache: the body below names no owner, the server decides.
+        list.owner_id = crate::services::account::current_user_id_in(&self.context.store);
         list.created_at = Some(now);
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;
@@ -527,6 +530,23 @@ impl ListService {
         journal::enqueue(&self.context.store, &entry)?;
 
         Ok(list)
+    }
+
+    /// Give `user_id` the lists this device made that still have no owner and no answer from the
+    /// server (ADEV-903). A list made before [`Self::create_in`] stamped its maker (ADEV-881) was
+    /// cached ownerless, and signed out its create never lands, so its maker could not add to it.
+    /// Only the cache changes: nothing is sent, and the server still decides when the create lands.
+    /// Returns how many lists were adopted.
+    pub fn adopt_unanswered(&self, user_id: &str) -> Result<usize> {
+        let mut adopted = 0;
+        for mut list in self.context.store.lists()? {
+            if list.owner_id.is_none() && crate::model::is_temp_id(&list.id) {
+                list.owner_id = Some(user_id.to_string());
+                self.context.store.upsert_list(&list)?;
+                adopted += 1;
+            }
+        }
+        Ok(adopted)
     }
 
     pub fn update(&self, id: &str, changes: &ListChanges) -> Result<TaskList> {
@@ -1240,6 +1260,92 @@ mod tests {
         let entries = journal::all(&fixture.store).expect("reads");
         assert_eq!(entries[0].kind, kind::CREATE_LIST);
         assert_eq!(entries[0].payload["body"]["name"], "Home");
+    }
+
+    /// ADEV-881: a list you just made is yours before the server answers. It was stored with no
+    /// owner and no members, so its own creator could not add to it: the Apple apps hid quick-add
+    /// and list settings on every list made offline or with no account. The server still decides
+    /// ownership: the create's body names no owner.
+    #[test]
+    fn adev_881_a_created_list_belongs_to_its_creator() {
+        let fixture = fixture();
+        fixture
+            .store
+            .set_metadata(
+                crate::services::account::CURRENT_USER_KEY,
+                r#"{"id":"local_me","name":"Me"}"#,
+            )
+            .expect("remembers");
+
+        let created = fixture.service.create("Home", None).expect("creates");
+
+        assert_eq!(created.owner_id.as_deref(), Some("local_me"));
+        let stored = fixture
+            .store
+            .list(&created.id)
+            .expect("reads")
+            .expect("stored");
+        assert!(fixture.service.can_edit_tasks("local_me", &stored));
+        assert!(fixture.service.can_manage("local_me", &stored));
+        let entries = journal::all(&fixture.store).expect("reads");
+        assert!(entries[0].payload["body"].get("ownerId").is_none());
+    }
+
+    /// ADEV-903: a list made on this device before ADEV-881 was cached with no owner, and signed
+    /// out its create never lands. Recording the person on this device makes it theirs, as the
+    /// server would. A list the server has answered for, or one with an owner, is left alone.
+    #[test]
+    fn adev_903_adopting_gives_ownerless_unanswered_lists_to_the_person_here() {
+        let fixture = fixture();
+        fixture
+            .store
+            .upsert_list(&TaskList::new("temp_old", "Groceries"))
+            .expect("writes");
+        fixture
+            .store
+            .upsert_list(&TaskList::new("l-real", "Synced"))
+            .expect("writes");
+        let mut theirs = TaskList::new("temp_theirs", "Theirs");
+        theirs.owner_id = Some("someone".into());
+        fixture.store.upsert_list(&theirs).expect("writes");
+
+        assert_eq!(
+            fixture
+                .service
+                .adopt_unanswered("local_me")
+                .expect("adopts"),
+            1
+        );
+
+        let owner = |id: &str| {
+            fixture
+                .store
+                .list(id)
+                .expect("reads")
+                .expect("stored")
+                .owner_id
+        };
+        assert_eq!(owner("temp_old").as_deref(), Some("local_me"));
+        assert_eq!(owner("l-real"), None);
+        assert_eq!(owner("temp_theirs").as_deref(), Some("someone"));
+        let stored = fixture
+            .store
+            .list("temp_old")
+            .expect("reads")
+            .expect("stored");
+        assert!(fixture.service.can_edit_tasks("local_me", &stored));
+        assert!(
+            journal::all(&fixture.store).expect("reads").is_empty(),
+            "nothing is sent"
+        );
+    }
+
+    /// ADEV-881: with nobody recorded, a created list stays ownerless rather than guessing.
+    #[test]
+    fn adev_881_a_list_made_with_nobody_recorded_names_no_owner() {
+        let fixture = fixture();
+        let created = fixture.service.create("Home", None).expect("creates");
+        assert_eq!(created.owner_id, None);
     }
 
     #[test]
