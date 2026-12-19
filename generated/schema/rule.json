@@ -1463,6 +1463,44 @@
       ],
       "type": "object"
     },
+    "Input4": {
+      "description": "What the rule reads.",
+      "properties": {
+        "lists": {
+          "default": [],
+          "description": "The lists the client holds; a list's `projectId` puts it on a board.",
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "projects": {
+          "default": [],
+          "description": "The projects the client holds, for their `customStates`.",
+          "items": {
+            "$ref": "#/$defs/Project"
+          },
+          "type": "array"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/View2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "type": "object"
+    },
     "Label": {
       "description": "What an estimate earns. Ordered most to least permissive, so the stricter of two is the\ngreater, and the order is the first element of the sort key.",
       "oneOf": [
@@ -4046,6 +4084,31 @@
         }
       ]
     },
+    "View2": {
+      "description": "Where the row is drawn.",
+      "properties": {
+        "listIds": {
+          "default": null,
+          "description": "The real lists the row is shown in.",
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "projectId": {
+          "default": null,
+          "description": "The project whose view the row is in.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "Viewer": {
       "description": "Who is asking.",
       "properties": {
@@ -5250,6 +5313,37 @@
       "properties": {
         "kind": {
           "const": "surfaceHeader",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Why a card is in front of a person — [`crate::attention::task_attention`] (ADEV-955).\nAnswers `{ reason, at }` (`at` an instant or `null`), or `null` when the card carries none.\nIn every build: a card asks it while it draws.",
+      "properties": {
+        "kind": {
+          "const": "taskAttention",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        }
+      },
+      "required": [
+        "kind",
+        "task"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Input4",
+      "description": "The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).\nAnswers `{ kind, name? }`, or `null` when the row draws none. In every build: a row asks it\nwhile it draws.",
+      "properties": {
+        "kind": {
+          "const": "boardStatus",
           "type": "string"
         }
       },

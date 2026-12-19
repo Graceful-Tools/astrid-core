@@ -19,6 +19,7 @@ pub mod attention;
 pub mod board;
 pub mod board_cards;
 pub mod board_rows;
+pub mod board_status;
 pub mod brand_colors;
 pub mod capabilities;
 pub mod comment_attach_menu;
