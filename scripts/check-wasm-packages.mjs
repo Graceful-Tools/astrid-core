@@ -75,6 +75,8 @@ const browserKinds = [
   'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
   'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',
   'replyHandBack', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
+  // ADEV-955: a card's attention and a row's board status pill, asked while they draw.
+  'taskAttention', 'boardStatus',
   // ADEV-944: the shell rules web used to re-decide in TypeScript (`rules-browser-shell`).
   'copyOnly', 'detailLayout', 'leadingPicker', 'listChips', 'listDefaultPicks', 'nesting',
   'quickAddDefaults', 'shortcut', 'sidebar',

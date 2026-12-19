@@ -421,6 +421,14 @@ pub enum Rule {
     /// [`crate::surface_header::controls`] (ADEV-945). Answers `[{ id, opens? }]`. In every
     /// build: the browser draws its header client-side.
     SurfaceHeader(Box<crate::surface_header::Input>),
+    /// Why a card is in front of a person — [`crate::attention::task_attention`] (ADEV-955).
+    /// Answers `{ reason, at }` (`at` an instant or `null`), or `null` when the card carries none.
+    /// In every build: a card asks it while it draws.
+    TaskAttention { task: Box<Task> },
+    /// The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).
+    /// Answers `{ kind, name? }`, or `null` when the row draws none. In every build: a row asks it
+    /// while it draws.
+    BoardStatus(Box<crate::board_status::Input>),
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
     /// [`crate::agent_connections::section`]. Answers `{section, rowKey?}`.
@@ -1543,6 +1551,15 @@ pub fn run(rule: Rule) -> Response {
         Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
         Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),
+        Rule::TaskAttention { task } => {
+            Response::ok(crate::attention::task_attention(&task).map(|attention| {
+                serde_json::json!({
+                    "reason": attention.reason,
+                    "at": attention.at.map(|at| at.to_string()),
+                })
+            }))
+        }
+        Rule::BoardStatus(input) => Response::ok(crate::board_status::in_view(&input)),
         Rule::AgentSection {
             connection_kind,
             acts_as,
@@ -2409,6 +2426,47 @@ mod tests {
 
     fn answer(request: Value) -> Value {
         serde_json::from_str(&run_json(&request.to_string())).expect("the door answers JSON")
+    }
+
+    #[test]
+    fn adev955_task_attention_answers_through_the_door() {
+        let reply = answer(json!({
+            "kind": "taskAttention",
+            "task": { "id": "t", "statusRole": "ready", "attentionReason": "agent_question",
+                      "attentionAt": "2026-12-07T00:00:00Z" }
+        }));
+        assert_eq!(
+            reply,
+            json!({ "ok": true, "value": {
+                "reason": "agent_question", "at": "2026-12-07T00:00:00Z" } })
+        );
+        let none = answer(json!({
+            "kind": "taskAttention",
+            "task": { "id": "t", "statusRole": "doing", "attentionReason": "agent_stalled" }
+        }));
+        assert_eq!(none, json!({ "ok": true, "value": null }));
+    }
+
+    #[test]
+    fn adev955_board_status_answers_through_the_door() {
+        let reply = answer(json!({
+            "kind": "boardStatus",
+            "task": { "id": "t", "listIds": ["ios"], "statusRole": "custom-testing" },
+            "lists": [{ "id": "ios", "name": "iOS", "projectId": "p1" }],
+            "projects": [{ "id": "p1", "name": "Dev",
+                           "customStates": [{ "role": "custom-testing", "name": "Testing" }] }],
+            "view": { "listIds": ["ios"] }
+        }));
+        assert_eq!(
+            reply,
+            json!({ "ok": true, "value": { "kind": "custom", "name": "Testing" } })
+        );
+        let plain = answer(json!({
+            "kind": "boardStatus",
+            "task": { "id": "t", "listIds": ["home"] },
+            "lists": [{ "id": "home", "name": "Home" }]
+        }));
+        assert_eq!(plain, json!({ "ok": true, "value": null }));
     }
 
     #[test]
