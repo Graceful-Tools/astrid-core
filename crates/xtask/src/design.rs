@@ -3121,6 +3121,39 @@ mod tests {
         );
     }
 
+    /// ADEV-1004: the composer's field at the compact (Mac) density, at the numbers the Mac's add
+    /// bar (`MacQuickAddBar`, list style) draws today, beside DS44's comfortable ones (ADEV-943).
+    #[test]
+    fn the_compact_composer_tokens_hold_the_mac_s_values_adev_1004() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let raw = &tokens.raw;
+        for (density, key, value) in [
+            ("comfortable", "composer-field-padding-x", 13.0),
+            ("comfortable", "composer-field-padding-y", 12.0),
+            ("comfortable", "composer-field-radius", 8.0),
+            ("comfortable", "composer-field-border-width", 1.0),
+            ("comfortable", "composer-assignee-scale", 1.0),
+            ("compact", "composer-field-padding-x", 12.0),
+            ("compact", "composer-field-padding-y", 9.0),
+            ("compact", "composer-field-radius", 8.0),
+            ("compact", "composer-field-border-width", 0.5),
+            ("compact", "composer-assignee-scale", 1.0),
+        ] {
+            assert_eq!(
+                raw["layout"][density][key].as_f64(),
+                Some(value),
+                "layout.{density}.{key}"
+            );
+        }
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-layout-compact-composer-field-border-width: 0.5px;"),
+            "{css}"
+        );
+    }
+
     /// ADEV-153: a pill naming a meaning with no ink, or a label the wash would swallow, is refused.
     #[test]
     fn a_pill_with_an_unreadable_label_or_an_unknown_meaning_is_refused() {
