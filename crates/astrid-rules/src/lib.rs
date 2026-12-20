@@ -23,6 +23,7 @@ pub mod board_status;
 pub mod brand_colors;
 pub mod capabilities;
 pub mod comment_attach_menu;
+pub mod comment_permissions;
 pub mod composer;
 pub mod copy;
 pub mod decisions;

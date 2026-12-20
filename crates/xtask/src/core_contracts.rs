@@ -39,6 +39,7 @@ pub const CORE_OWNED: &[&str] = &[
     "questions.json",
     "hand-back.json",
     "comment-attach-menu.json",
+    "comment-access.json",
     "composer.json",
     "empty-state.json",
     "surface-header.json",
@@ -3835,6 +3836,89 @@ fn comment_attach_menu_cases() -> Vec<Case> {
     ]
 }
 
+/// The cases `comment-access.json` records (ADEV-1022): who may edit and delete a comment.
+fn comment_access_cases() -> Vec<Case> {
+    let request = |user: &str, author: Option<&str>| {
+        json!({
+            "kind": "commentAccess", "userId": user, "commentAuthorId": author,
+            "task": {
+                "creatorId": "creator", "assigneeId": "assignee",
+                "lists": [{
+                    "ownerId": "owner",
+                    "listMembers": [
+                        { "userId": "boss", "role": "admin" },
+                        { "userId": "pal", "role": "member" },
+                    ],
+                }],
+            },
+        })
+    };
+    let answer = |can_edit: bool, can_delete: bool| {
+        ok(json!({ "canEdit": can_edit, "canDelete": can_delete }))
+    };
+    vec![
+        case(
+            "author/edits-and-deletes",
+            "commentAccess",
+            request("author", Some("author")),
+            answer(true, true),
+        ),
+        case(
+            "task-creator/deletes-but-does-not-edit",
+            "commentAccess",
+            request("creator", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "task-assignee/deletes-but-does-not-edit",
+            "commentAccess",
+            request("assignee", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-owner/deletes-but-does-not-edit",
+            "commentAccess",
+            request("owner", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-admin/deletes-but-does-not-edit",
+            "commentAccess",
+            request("boss", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-member/neither",
+            "commentAccess",
+            request("pal", Some("author")),
+            answer(false, false),
+        ),
+        case(
+            "stranger/neither",
+            "commentAccess",
+            request("stranger", Some("author")),
+            answer(false, false),
+        ),
+        case(
+            "system-comment/has-no-editor-but-a-manager-deletes-it",
+            "commentAccess",
+            request("boss", None),
+            answer(false, true),
+        ),
+    ]
+}
+
+/// The text of `comment-access.json` (ADEV-1022).
+pub fn comment_access_fixture() -> Result<String, String> {
+    render(
+        comment_access_cases(),
+        "crates/astrid-rules/src/comment_permissions.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/comment_permissions.rs — core-first (ADEV-1022). Who may edit (the author alone) and delete (the author, the task's creator and assignee, and anyone who manages a list the task is on) a comment; astrid-web's lib/comment-permissions.ts asks it instead of keeping a copy. docs/CONTRACTS.md, the ADEV-1022 section.",
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -5214,6 +5298,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
         ("comment-attach-menu.json", comment_attach_menu_fixture()?),
+        ("comment-access.json", comment_access_fixture()?),
         ("composer.json", composer_fixture()?),
         ("empty-state.json", empty_state_fixture()?),
         ("surface-header.json", surface_header_fixture()?),
