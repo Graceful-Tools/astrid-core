@@ -409,6 +409,16 @@ pub enum Rule {
         #[serde(default)]
         capabilities: crate::comment_attach_menu::Capabilities,
     },
+    /// What one person may do with one comment — [`crate::comment_permissions::access`]
+    /// (ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system
+    /// comment. In every build: the browser's comment menu asks it.
+    CommentAccess {
+        user_id: String,
+        #[serde(default)]
+        comment_author_id: Option<String>,
+        #[serde(default)]
+        task: crate::comment_permissions::CommentTask,
+    },
     /// What the add-task input shows and does on one surface — [`crate::composer::composer`]
     /// (ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,
     /// afterCreate }`. In every build: the browser's composer asks it.
@@ -1548,6 +1558,15 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        Rule::CommentAccess {
+            user_id,
+            comment_author_id,
+            task,
+        } => Response::ok(crate::comment_permissions::access(
+            &user_id,
+            comment_author_id.as_deref(),
+            &task,
+        )),
         Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
         Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),

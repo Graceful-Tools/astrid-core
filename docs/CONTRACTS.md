@@ -2197,6 +2197,19 @@ default false). Answer: `[{ id, labelKey }]`.
   Never both. `camera` only where the device has one.
 - **Left to the shell**: the action and icon behind each id, and the words (the catalog).
 
+### Who may edit or delete a comment (ADEV-1022)
+
+`comment_permissions`; rule `commentAccess`; fixture `contracts/fixtures/comment-access.json`
+(generated here). Web's comment menu showed Delete to the author only, while the server also
+allows the task's creator, its assignee and anyone who manages a list the task is on (ADEV-1016,
+row W7). Input: `userId`, `commentAuthorId` (absent for a system comment) and `task`
+(`creatorId`, `assigneeId`, `lists` in the `listAccess` wire shape). Answer: `{ canEdit,
+canDelete }`.
+
+- **Edit is the author's alone**; a system comment has no editor.
+- **Delete** is the author, the creator, the assignee or a list owner or admin; a system comment
+  falls through to the last three.
+
 ### The composer (ADEV-943)
 
 What the add-task input shows and does on one surface is the core's (`composer`; rule `composer`;
