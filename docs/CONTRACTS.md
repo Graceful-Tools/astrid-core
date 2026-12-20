@@ -2259,24 +2259,33 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 
 **`surfaceHeader`** — in: `surface` (`list` | `systemList` | `savedView` | `project`), `view`
 (`list` | `board`, a board of a list or of a project), `width` (`compact` | `regular`), `canManage`,
-`public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`. Out: `[{ id, opens? }]`, the
-controls in order. Ids: `sidebarToggle` (opens `sidebar`), `title`, `viewSwitch` (`view`), `funnel`
-(`sortAndFilters`), `gear` (`listSettings` or `projectSettings`), `share` (`share`), `chatToggle`
-(`chatPane`).
+`member`, `public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`,
+`projectModeOffered` (default true). Out: `[{ id, opens? }]`, the controls in order. Ids:
+`sidebarToggle` (opens `sidebar`), `title`, `copy` (`copyList`), `viewSwitch` (`view`), `fullScreen`
+(`fullScreen`), `funnel` (`sortAndFilters`), `gear` (`listSettings` or `projectSettings`).
 
-- **The funnel is sort and filters on every surface.** A system list's funnel used to open settings;
-  sort and filters are the viewer's own, so a system list and a saved view have them, and neither
-  has a gear (no list to configure).
-- **A project's header is a list's**, with `projectSettings` behind the gear and the view switch
-  always present.
-- **Read-only browsing** (a featured list; a public list the viewer does not manage) keeps the title
-  alone: web's `canUseListControls`.
-- **`share` follows `canManage`; the gear does not** (a member may open settings, which limit
-  themselves).
-- **`sidebarToggle`**: always on a compact width (the sidebar is a drawer), only while collapsed
-  otherwise. **`chatToggle`**: a list's board with its messages pane hidden.
+**iOS's header since ADEV-997** (iOS wins a divergence; web and the Mac follow):
+
+- **A named list has one control for filters and settings: the gear.** It turns into a filled
+  funnel while filters hide tasks and opens List Settings › Filters, so a list has no `funnel`.
+  System lists, saved views and projects keep the `funnel` (sort and filters are the viewer's own),
+  and a board keeps whatever its surface has.
+- **No `share` in the header**: sharing is in settings.
+- **No `chatToggle`**: on a list `viewSwitch` is the rotator list → messages → board, offered when
+  the list has a board or its messages are not pinned beside it (`chatPaneHidden`). A system list
+  whose messages are not beside it has it too (My Tasks' messages are the viewer's own channel).
+- **`copy`** straight after the title on a featured list, which is otherwise read-only.
+- **`fullScreen`** after `viewSwitch`, on a board on a regular width: a project's, or a list's while
+  its messages are beside it (full screen drops that pane).
+- **Read-only** is a featured list, or a public list the viewer has no role on (neither `canManage`
+  nor `member`): no gear, but the rotator still turns to its messages. A member keeps the gear
+  (`ListPermissions.canOpenSettings`).
+- **A project's gear needs Project Mode** (`projectModeOffered`).
+- **`sidebarToggle`** is unchanged: always on a compact width (the sidebar is a drawer), only while
+  collapsed otherwise. iOS's own menu button is the header's frame, not one of these controls.
 - **Left to the shell**: the icons, the labels (existing catalog keys) and the tokens
-  (`layout.<density>.header-control-size`, `header-control-gap`).
+  (`layout.<density>.header-control-size`, `header-control-gap`: 16 comfortable, iOS's spacing;
+  8 compact, the Mac title bar's).
 
 **`emptyState`** — in: `surface` (`list` | `project`), `system` (`today` | `myTasks` | `assigned` |
 `notInList` | `public`), `public`, `memberCount`, `featured`, `listCount`, `listName`, `canAdd`

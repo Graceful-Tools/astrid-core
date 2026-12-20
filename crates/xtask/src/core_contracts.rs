@@ -4220,7 +4220,9 @@ fn surface_header_cases() -> Vec<Case> {
     let title = ("title", None);
     let funnel = ("funnel", Some("sortAndFilters"));
     let list_gear = ("gear", Some("listSettings"));
-    let share = ("share", Some("share"));
+    let project_gear = ("gear", Some("projectSettings"));
+    let view_switch = ("viewSwitch", Some("view"));
+    let full_screen = ("fullScreen", Some("fullScreen"));
     let request = |fields: Value| {
         let mut request = json!({ "kind": "surfaceHeader" });
         for (key, value) in fields.as_object().expect("fields are an object") {
@@ -4230,86 +4232,102 @@ fn surface_header_cases() -> Vec<Case> {
     };
     vec![
         case(
-            "list/the-owner-gets-title-funnel-gear-share",
+            "list/the-owner-gets-title-and-one-gear-no-share",
             "surfaceHeader",
             request(json!({ "surface": "list", "canManage": true })),
-            controls(&[title, funnel, list_gear, share]),
+            controls(&[title, list_gear]),
         ),
         case(
-            "list/a-member-has-the-gear-but-cannot-share",
+            "list/a-member-has-the-gear",
             "surfaceHeader",
             request(json!({ "surface": "list", "canManage": false })),
-            controls(&[title, funnel, list_gear]),
+            controls(&[title, list_gear]),
         ),
         case(
-            "list/with-a-board-gets-the-view-switch",
+            "list/with-a-board-gets-the-rotator",
             "surfaceHeader",
             request(json!({ "surface": "list", "canManage": true, "hasBoard": true })),
-            controls(&[
-                title,
-                ("viewSwitch", Some("view")),
-                funnel,
-                list_gear,
-                share,
-            ]),
+            controls(&[title, view_switch, list_gear]),
         ),
         case(
-            "list/board-with-messages-hidden-offers-them-back",
+            "list/messages-not-beside-get-the-rotator-without-a-board",
+            "surfaceHeader",
+            request(json!({ "surface": "list", "canManage": true, "chatPaneHidden": true })),
+            controls(&[title, view_switch, list_gear]),
+        ),
+        case(
+            "list/board-with-messages-hidden-turns-to-them-with-the-rotator",
             "surfaceHeader",
             request(json!({
                 "surface": "list", "canManage": true, "hasBoard": true,
                 "view": "board", "chatPaneHidden": true,
             })),
+            controls(&[title, view_switch, list_gear]),
+        ),
+        case(
+            "list/wide-board-beside-its-messages-has-full-screen",
+            "surfaceHeader",
+            request(json!({
+                "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
+            })),
+            controls(&[title, view_switch, full_screen, list_gear]),
+        ),
+        case(
+            "list/narrow-board-has-no-full-screen",
+            "surfaceHeader",
+            request(json!({
+                "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
+                "width": "compact", "chatPaneHidden": true,
+            })),
             controls(&[
+                ("sidebarToggle", Some("sidebar")),
                 title,
-                ("viewSwitch", Some("view")),
-                funnel,
+                view_switch,
                 list_gear,
-                share,
-                ("chatToggle", Some("chatPane")),
             ]),
         ),
         case(
             "list/collapsed-sidebar-leads-with-its-toggle",
             "surfaceHeader",
             request(json!({ "surface": "list", "canManage": true, "sidebarCollapsed": true })),
-            controls(&[
-                ("sidebarToggle", Some("sidebar")),
-                title,
-                funnel,
-                list_gear,
-                share,
-            ]),
+            controls(&[("sidebarToggle", Some("sidebar")), title, list_gear]),
         ),
         case(
             "list/narrow-screen-always-has-the-toggle",
             "surfaceHeader",
             request(json!({ "surface": "list", "canManage": true, "width": "compact" })),
-            controls(&[
-                ("sidebarToggle", Some("sidebar")),
-                title,
-                funnel,
-                list_gear,
-                share,
-            ]),
+            controls(&[("sidebarToggle", Some("sidebar")), title, list_gear]),
         ),
         case(
-            "public-list/a-passer-by-gets-the-title-only",
+            "public-list/a-passer-by-gets-the-title-and-the-rotator",
             "surfaceHeader",
-            request(json!({ "surface": "list", "public": true, "canManage": false })),
-            controls(&[title]),
+            request(json!({
+                "surface": "list", "public": true, "canManage": false, "chatPaneHidden": true,
+            })),
+            controls(&[title, view_switch]),
+        ),
+        case(
+            "public-list/a-member-keeps-settings-and-the-rotator",
+            "surfaceHeader",
+            request(json!({
+                "surface": "list", "public": true, "canManage": false, "member": true,
+                "chatPaneHidden": true,
+            })),
+            controls(&[title, view_switch, list_gear]),
         ),
         case(
             "public-list/its-owner-keeps-every-control",
             "surfaceHeader",
             request(json!({ "surface": "list", "public": true, "canManage": true })),
-            controls(&[title, funnel, list_gear, share]),
+            controls(&[title, list_gear]),
         ),
         case(
-            "featured/browsing-to-copy-is-read-only",
+            "featured/browsing-to-copy-offers-copy",
             "surfaceHeader",
-            request(json!({ "surface": "list", "featured": true, "canManage": true })),
-            controls(&[title]),
+            request(json!({
+                "surface": "list", "featured": true, "canManage": true, "chatPaneHidden": true,
+            })),
+            controls(&[title, ("copy", Some("copyList"))]),
         ),
         case(
             "system-list/the-funnel-opens-sort-and-filters-not-settings",
@@ -4318,45 +4336,42 @@ fn surface_header_cases() -> Vec<Case> {
             controls(&[title, funnel]),
         ),
         case(
+            "system-list/messages-not-beside-get-the-rotator",
+            "surfaceHeader",
+            request(json!({ "surface": "systemList", "chatPaneHidden": true })),
+            controls(&[title, view_switch, funnel]),
+        ),
+        case(
             "saved-view/has-the-funnel-and-no-list-to-configure",
             "surfaceHeader",
             request(json!({ "surface": "savedView" })),
             controls(&[title, funnel]),
         ),
         case(
-            "project/is-the-lists-header-with-its-own-settings",
+            "project/has-its-sort-and-its-own-settings",
             "surfaceHeader",
             request(json!({ "surface": "project", "canManage": true })),
-            controls(&[
-                title,
-                ("viewSwitch", Some("view")),
-                funnel,
-                ("gear", Some("projectSettings")),
-                share,
-            ]),
+            controls(&[title, view_switch, funnel, project_gear]),
         ),
         case(
-            "project/board-is-the-same-header",
+            "project/a-wide-board-adds-full-screen-and-keeps-its-funnel",
             "surfaceHeader",
             request(json!({ "surface": "project", "canManage": true, "view": "board" })),
-            controls(&[
-                title,
-                ("viewSwitch", Some("view")),
-                funnel,
-                ("gear", Some("projectSettings")),
-                share,
-            ]),
+            controls(&[title, view_switch, full_screen, funnel, project_gear]),
         ),
         case(
-            "project/a-member-has-no-share",
+            "project/a-member-has-the-same-header",
             "surfaceHeader",
             request(json!({ "surface": "project", "canManage": false })),
-            controls(&[
-                title,
-                ("viewSwitch", Some("view")),
-                funnel,
-                ("gear", Some("projectSettings")),
-            ]),
+            controls(&[title, view_switch, funnel, project_gear]),
+        ),
+        case(
+            "project/the-gear-needs-project-mode",
+            "surfaceHeader",
+            request(
+                json!({ "surface": "project", "canManage": true, "projectModeOffered": false }),
+            ),
+            controls(&[title, view_switch, funnel]),
         ),
     ]
 }

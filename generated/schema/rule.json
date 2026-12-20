@@ -1425,7 +1425,7 @@
         },
         "chatPaneHidden": {
           "default": false,
-          "description": "The list's messages pane is hidden.",
+          "description": "The list's messages are not pinned in their own pane beside it.",
           "type": "boolean"
         },
         "featured": {
@@ -1436,6 +1436,16 @@
         "hasBoard": {
           "default": false,
           "description": "The list can be drawn as a board (a list with a project board). A project always can.",
+          "type": "boolean"
+        },
+        "member": {
+          "default": false,
+          "description": "The viewer has a role on the list without administering it (a member). Only a public list\nasks: a private or shared list the viewer can see is one they have a role on.",
+          "type": "boolean"
+        },
+        "projectModeOffered": {
+          "default": true,
+          "description": "A project's settings are offered (Project Mode is on). Default true.",
           "type": "boolean"
         },
         "public": {
