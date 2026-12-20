@@ -1399,3 +1399,75 @@ async fn adev_694_my_tasks_has_no_default_view() {
         assert_eq!(answer["ok"], false, "{kind}: {answer}");
     }
 }
+
+/// ADEV-993: the board-state filter (`filterHiddenStatuses`, web ADEV-397) is a list setting like
+/// any other: `updateList` keeps it in the cache, `rowsForList` and the list's `isFiltered` follow
+/// it at once, and the Outbox carries it to the list's own PUT, so web and the other devices see it.
+#[tokio::test]
+async fn adev_993_update_list_carries_the_board_state_filter() {
+    let (app, transport) = moving_app(StubTransport::new().push_json(
+        "/lists/loose",
+        200,
+        json!({ "list": { "id": "loose", "name": "Groceries", "ownerId": "me",
+                          "filterHiddenStatuses": "waiting,__done__" } }),
+    ));
+    for task in [
+        json!({ "id": "idea", "title": "Idea", "listIds": ["loose"] }),
+        json!({ "id": "doing", "title": "Doing", "listIds": ["loose"], "statusRole": "doing" }),
+        json!({ "id": "waiting", "title": "Waiting", "listIds": ["loose"], "statusRole": "waiting" }),
+    ] {
+        app.store
+            .upsert_task(&serde_json::from_value(task).expect("a task"))
+            .expect("stores");
+    }
+    let rows = |answer: &serde_json::Value| -> Vec<String> {
+        answer["value"]["rows"]
+            .as_array()
+            .expect("rows")
+            .iter()
+            .map(|row| row["id"].as_str().expect("an id").to_string())
+            .collect()
+    };
+    let before = call(&app, json!({ "kind": "rowsForList", "listId": "loose" })).await;
+    assert_eq!(rows(&before).len(), 3, "{before}");
+
+    let set = call(
+        &app,
+        json!({ "kind": "updateList", "listId": "loose",
+                "changes": { "filterHiddenStatuses": "waiting,__done__" } }),
+    )
+    .await;
+    assert_eq!(set["ok"], true, "{set}");
+    assert_eq!(
+        set["value"]["filterHiddenStatuses"], "waiting,__done__",
+        "{set}"
+    );
+
+    let after = call(&app, json!({ "kind": "rowsForList", "listId": "loose" })).await;
+    let mut shown = rows(&after);
+    shown.sort();
+    assert_eq!(shown, ["doing", "idea"], "{after}");
+    let sheet = call(&app, json!({ "kind": "filterOptions", "listId": "loose" })).await;
+    assert_eq!(sheet["value"]["isFiltered"], true, "{sheet}");
+
+    call(&app, json!({ "kind": "drain" })).await;
+    let bodies = put_bodies(&transport, "/api/v1/lists/loose");
+    assert_eq!(bodies.len(), 1, "{bodies:?}");
+    assert_eq!(bodies[0]["filterHiddenStatuses"], "waiting,__done__");
+
+    // Clearing it is `null`, which shows every state again.
+    let cleared = call(
+        &app,
+        json!({ "kind": "updateList", "listId": "loose",
+                "changes": { "filterHiddenStatuses": null } }),
+    )
+    .await;
+    assert!(
+        cleared["value"]
+            .get("filterHiddenStatuses")
+            .is_none_or(|v| v.is_null()),
+        "{cleared}"
+    );
+    let again = call(&app, json!({ "kind": "rowsForList", "listId": "loose" })).await;
+    assert_eq!(rows(&again).len(), 3, "{again}");
+}

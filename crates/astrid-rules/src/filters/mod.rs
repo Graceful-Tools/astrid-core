@@ -70,8 +70,8 @@ pub fn keeps(
     keeps_except_completion(task, list, current_user_id, now, offset)
 }
 
-/// [`keeps`] without the completion filter: priority, due date, assignee, repeating, assigned-by
-/// and in-lists. The board reads exactly these from the list it was opened from and decides
+/// [`keeps`] without the completion filter: priority, due date, assignee, repeating, assigned-by,
+/// in-lists and board state. The board reads exactly these from the list it was opened from and decides
 /// completion itself, through its Done column and window (ADEV-695).
 pub fn keeps_except_completion(
     task: &Task,
@@ -86,6 +86,45 @@ pub fn keeps_except_completion(
         && matches_repeating(task, list.filter_repeating.as_deref())
         && matches_assigned_by(task, list.filter_assigned_by.as_deref(), current_user_id)
         && matches_in_lists(task, list.filter_in_lists.as_deref())
+        && matches_hidden_statuses(task, list.filter_hidden_statuses.as_deref())
+}
+
+/// The board-state column of a task with no state — "Ideas/Inbox" (web `INBOX_COLUMN_ID`).
+pub const INBOX_COLUMN_ID: &str = "__inbox__";
+/// The board-state column of a completed task (web `DONE_COLUMN_ID`).
+pub const DONE_COLUMN_ID: &str = "__done__";
+
+/// Which board-state column `task` sits in for `filterHiddenStatuses` (ADEV-993; web
+/// `taskColumnId`): Done when completed, whatever its role; otherwise its role, and Inbox when it
+/// has none.
+pub fn column_id(task: &Task) -> &str {
+    if task.completed {
+        return DONE_COLUMN_ID;
+    }
+    match task.status_role.as_deref() {
+        Some(role) if !role.is_empty() => role,
+        _ => INBOX_COLUMN_ID,
+    }
+}
+
+/// The column ids a stored `filterHiddenStatuses` hides, in order, once each (web
+/// `parseHiddenStatuses`). Tolerant: anything unreadable hides nothing.
+pub fn hidden_statuses(value: Option<&str>) -> Vec<&str> {
+    let mut hidden: Vec<&str> = Vec::new();
+    for id in value.unwrap_or_default().split(',').map(str::trim) {
+        if !id.is_empty() && !hidden.contains(&id) {
+            hidden.push(id);
+        }
+    }
+    hidden
+}
+
+/// Whether `task`'s board state is not one `filter` hides (web `matchesStatusFilter`, ADEV-397).
+/// Nothing hidden keeps everything. It only narrows: a completed task the completion filter
+/// already dropped is not brought back by keeping Done.
+pub fn matches_hidden_statuses(task: &Task, filter: Option<&str>) -> bool {
+    let hidden = hidden_statuses(filter);
+    hidden.is_empty() || !hidden.contains(&column_id(task))
 }
 
 /// Whether `list`'s completion filter — with its recently-completed window — keeps `task`.
@@ -527,6 +566,87 @@ mod tests {
         assert!(kept
             .iter()
             .all(|task| mine.iter().any(|own| own.id == task.id)));
+    }
+
+    // ── Board state (ADEV-993) ───────────────────────────────────────────────────────────────
+
+    fn in_state(id: &str, role: Option<&str>, completed: bool) -> Task {
+        let mut task = task(id);
+        task.status_role = role.map(str::to_string);
+        task.completed = completed;
+        task.completed_at = completed.then(now);
+        task
+    }
+
+    /// web `lib/status-filter.ts` (ADEV-397), as its own tests state it: completed is Done
+    /// whatever its role, no state (or an empty one) is Inbox, otherwise the state; nothing hidden
+    /// shows all.
+    #[test]
+    fn adev_993_the_board_state_filter_hides_the_columns_it_names() {
+        let tasks = [
+            in_state("inbox", None, false),
+            in_state("blank", Some(""), false),
+            in_state("doing", Some("doing"), false),
+            in_state("waiting", Some("waiting"), false),
+            in_state("review", Some("in-review"), false),
+            in_state("done-waiting", Some("waiting"), true),
+        ];
+        let shown = |hidden: serde_json::Value| -> Vec<String> {
+            let list = list(serde_json::json!({
+                "filterCompletion": "all", "filterHiddenStatuses": hidden,
+            }));
+            filter_refs(&tasks, &list, None, now(), utc())
+                .into_iter()
+                .map(|task| task.id.clone())
+                .collect()
+        };
+        let all = [
+            "inbox",
+            "blank",
+            "doing",
+            "waiting",
+            "review",
+            "done-waiting",
+        ];
+        assert_eq!(shown(serde_json::Value::Null), all);
+        assert_eq!(shown(serde_json::json!("")), all);
+        assert_eq!(shown(serde_json::json!(" ,, ")), all, "junk hides nothing");
+        assert_eq!(
+            shown(serde_json::json!("waiting, __done__,,")),
+            ["inbox", "blank", "doing", "review"]
+        );
+        assert_eq!(
+            shown(serde_json::json!("__inbox__")),
+            ["doing", "waiting", "review", "done-waiting"]
+        );
+        assert_eq!(
+            shown(serde_json::json!("in-review")),
+            ["inbox", "blank", "doing", "waiting", "done-waiting"]
+        );
+        // A completed task is Done, whatever role it still carries.
+        assert_eq!(
+            shown(serde_json::json!("waiting")),
+            ["inbox", "blank", "doing", "review", "done-waiting"]
+        );
+        assert_eq!(
+            hidden_statuses(Some("waiting, __done__,,waiting")),
+            ["waiting", "__done__"]
+        );
+        assert_eq!(column_id(&tasks[1]), INBOX_COLUMN_ID);
+        assert_eq!(column_id(&tasks[5]), DONE_COLUMN_ID);
+    }
+
+    /// It narrows what the completion filter lets through and never widens it.
+    #[test]
+    fn adev_993_keeping_only_done_still_obeys_task_completion() {
+        let tasks = [
+            in_state("open", None, false),
+            in_state("finished", None, true),
+        ];
+        let list = list(serde_json::json!({
+            "filterCompletion": "incomplete", "filterHiddenStatuses": "__inbox__",
+        }));
+        assert!(filter_refs(&tasks, &list, None, now(), utc()).is_empty());
     }
 
     // ── Completion ───────────────────────────────────────────────────────────────────────────

@@ -593,6 +593,9 @@ pub(super) fn list_changes_from_json(
                 changes.filter_assigned_by = Some(value.as_str().map(str::to_string))
             }
             "filterInLists" => changes.filter_in_lists = Some(value.as_str().map(str::to_string)),
+            "filterHiddenStatuses" => {
+                changes.filter_hidden_statuses = Some(value.as_str().map(str::to_string))
+            }
             "filterCompletion" => {
                 changes.filter_completion = Some(value.as_str().map(str::to_string))
             }
