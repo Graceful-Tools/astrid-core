@@ -2344,13 +2344,27 @@ yet measured in the running app is marked **(to measure)**, and astrid-ios' foll
 it. Until then a client uses its platform's own native transition for those rows, which this file
 already allows.
 
+**How the UIKit numbers were measured** (ADEV-1027, 2026-12-20, iPhone 17 simulator, iOS 27.2
+build 24B8117; astrid-ios `Astrid AppUITests/UIKitMotionMeasurementUITests.swift`). An XCUITest
+action returns only once the app's animations are idle, so a transition cannot be watched frame by
+frame. A duration is the action's own time less a tap on the status bar that starts nothing, the
+median of three to five runs, good to a few tens of milliseconds and rounded to 10. A threshold is
+found by stepping: a drag held still before release at a series of fractions, a press of a series
+of lengths. A dim is read from screenshot pixels. The same limit means a curve is not observable,
+so none is recorded. These are UIKit's values on that release, not Astrid's choice: a later iOS may
+move them, and the test re-measures.
+
 ### Navigation
 
 - **compact: a task opens by a push**, a list row and a board card alike (DS30). Nothing zooms out
   of the row: `DetailPanelChrome.zoomsFromRow` answers `false` (`Core/Layout/DetailPanelChrome.swift`).
   The push is the `NavigationStack`'s own (`Views/Tasks/TaskListView.swift`, `navigationDestination`).
-  Back is the back button or UIKit's interactive swipe from the leading edge. The push's duration and
-  curve are UIKit's **(to measure)**.
+  Back is the back button or UIKit's interactive swipe from the leading edge. The push takes
+  `timing.nav-push-ms` (400) and the back button's pop `timing.nav-pop-ms` (290). The interactive
+  pop, released without a throw, commits past `gesture.nav-pop-commit-fraction` (0.5) of the width
+  and otherwise springs back. The curve is UIKit's own and could not be observed (below), so a
+  client uses its platform's native ease for it. *Measured on the iPhone 17 simulator, iOS 27.2
+  (24B8117), ADEV-1027.*
 - **What stays in place:** nothing slides over the list's header, because the header belongs to the
   list screen and goes with it (`SurfaceHeader`, `Views/Components/FloatingHeaderChrome.swift`; the
   navigation bar is hidden there). The details screen has its own inline bar, and its comment bar
@@ -2400,8 +2414,11 @@ already allows.
 | The sign-in prompt | a fixed 380, drag indicator shown | `SignInPromptView` |
 
 - **Drag to dismiss** is UIKit's on every sheet. The only sheet that turns it off is the image picker
-  while it crops (`interactiveDismissDisabled`). The threshold and the backdrop's dim are UIKit's
-  **(to measure)**.
+  while it crops (`interactiveDismissDisabled`). A sheet rises over `timing.sheet-present-ms` (350).
+  Released without a throw, a drag down closes it past `gesture.sheet-dismiss-fraction` (0.5) of
+  its height and otherwise springs back. Behind it the screen darkens by `state.sheet-backdrop-dim`
+  (0.2: black at 20%, so white reads 0.8). *Measured on the iPhone 17 simulator, iOS 27.2,
+  ADEV-1027, on the composer's options sheet at its 0.75 detent.*
 - **Keyboard and sheets:** the composer closes the keyboard before it opens its options sheet, so the
   sheet never opens over the keys (`QuickAddTaskView.swift`, 42013da7).
 
@@ -2410,9 +2427,10 @@ already allows.
 - **Tap.** compact pushes the details. regular and wide open the panel, as above. While touch
   selection is on (ADEV-750), a tap adds the row to the selection or takes it out.
 - **Long press opens the context menu** (`Views/Tasks/TaskRowView.swift`, `.contextMenu`): Select
-  and the selection's actions, then *Copy task id* when the task has one. The menu's own press
-  duration is UIKit's **(to measure)**. A long press Astrid times itself is `gesture.long-press-ms`
-  (500): a sidebar list row (`Views/Lists/ListRowView.swift`), with a medium haptic.
+  and the selection's actions, then *Copy task id* when the task has one. The menu opens on a press
+  of `gesture.context-menu-press-ms` (400); a shorter one is a tap (iPhone 17 simulator, iOS 27.2,
+  ADEV-1027: 390 ms opened nothing, 400 ms the menu). A long press Astrid times itself is
+  `gesture.long-press-ms` (500): a sidebar list row (`Views/Lists/ListRowView.swift`), with a medium haptic.
 - **Swipe** (D80 below). A task row has **one** swipe: trailing **Delete**, in the system's
   destructive red. A full swipe performs it. There is no leading swipe action, because a rightward
   swipe on a list belongs to the drawer. iOS asks for no confirmation and offers no undo
