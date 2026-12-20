@@ -57,6 +57,9 @@ pub struct ListChanges {
     pub filter_repeating: Option<Option<String>>,
     pub filter_assigned_by: Option<Option<String>>,
     pub filter_in_lists: Option<Option<String>>,
+    /// The board states the list view hides, comma-separated (web ADEV-397, ADEV-993); `Some(None)`
+    /// shows them all. The person's own: the server keeps it on their view of the list only.
+    pub filter_hidden_statuses: Option<Option<String>>,
     pub recently_completed_window: Option<Option<crate::model::RecentlyCompletedWindow>>,
     /// Whether a task made here is private unless said otherwise; `Some(None)` is the account's.
     pub default_is_private: Option<Option<bool>>,
@@ -90,6 +93,7 @@ impl ListChanges {
             || self.filter_repeating.is_some()
             || self.filter_assigned_by.is_some()
             || self.filter_in_lists.is_some()
+            || self.filter_hidden_statuses.is_some()
     }
 
     pub fn apply(&self, list: &mut TaskList) {
@@ -171,6 +175,9 @@ impl ListChanges {
         }
         if let Some(value) = &self.filter_in_lists {
             list.filter_in_lists = value.clone();
+        }
+        if let Some(value) = &self.filter_hidden_statuses {
+            list.filter_hidden_statuses = value.clone();
         }
         if let Some(value) = &self.filter_completion {
             list.filter_completion = value.clone();
@@ -270,6 +277,9 @@ impl ListChanges {
         }
         if let Some(value) = &self.filter_in_lists {
             set("filterInLists", json!(value));
+        }
+        if let Some(value) = &self.filter_hidden_statuses {
+            set("filterHiddenStatuses", json!(value));
         }
         if let Some(value) = &self.filter_completion {
             set("filterCompletion", json!(value));

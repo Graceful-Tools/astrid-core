@@ -329,6 +329,7 @@ pub fn is_filtered(list: &TaskList) -> bool {
         || set(list.filter_repeating.as_deref(), "all")
         || set(list.filter_assigned_by.as_deref(), "all")
         || set(list.filter_in_lists.as_deref(), "dont_filter")
+        || !crate::filters::hidden_statuses(list.filter_hidden_statuses.as_deref()).is_empty()
 }
 
 #[cfg(test)]
@@ -515,6 +516,13 @@ mod tests {
         plain.filter_priority = Some("all".into());
         plain.filter_in_lists = Some("dont_filter".into());
         assert!(!is_filtered(&plain));
+
+        // Hiding a board state narrows it (ADEV-993); a value that names nothing does not.
+        let mut states = list();
+        states.filter_hidden_statuses = Some("waiting".into());
+        assert!(is_filtered(&states));
+        states.filter_hidden_statuses = Some(" , ".into());
+        assert!(!is_filtered(&states));
 
         // Sorting is not filtering: a list sorted by priority still shows everything.
         let mut sorted = list();

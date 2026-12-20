@@ -47,6 +47,7 @@ pub const CORE_OWNED: &[&str] = &[
     "permissions.json",
     "list-settings.json",
     "selection.json",
+    "status-filter.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -2331,6 +2332,149 @@ pub fn board_view_fixture() -> Result<String, String> {
         "crates/astrid-rules/src/board_cards.rs (BoardView, column_cards) and filters::keeps_except_completion",
         json!({
             "canonicalSource": "astrid-core board_cards::column_cards, core-first (ADEV-695): the board shows the cards the list view would show, in its order, keeping Done's window and the float of cards that need a person. Web replaces lib/board-live-filters.ts and the row sort with this. `filterInLists` takes `list:<id>` besides in_list, not_in_list and public_lists.",
+        }),
+    )
+}
+
+/// The tasks every list-view case of `status-filter.json` filters: one per kind of column.
+fn status_filter_tasks() -> Value {
+    json!([
+        { "id": "a-idea", "title": "Idea" },
+        { "id": "b-empty-role", "title": "Empty role", "statusRole": "" },
+        { "id": "c-doing", "title": "Doing", "statusRole": "doing" },
+        { "id": "d-waiting", "title": "Waiting", "statusRole": "waiting" },
+        { "id": "e-review", "title": "In review", "statusRole": "in-review" },
+        { "id": "f-done-waiting", "title": "Done, still Waiting", "statusRole": "waiting",
+          "completed": true, "completedAt": NOW, "updatedAt": NOW },
+    ])
+}
+
+/// `rows` over [`status_filter_tasks`] for a list whose `filterHiddenStatuses` is `hidden`.
+fn status_rows(hidden: Value, completion: &str) -> Value {
+    json!({
+        "kind": "rows", "now": NOW, "idsOnly": true,
+        "list": { "id": "l", "filterCompletion": completion, "filterHiddenStatuses": hidden },
+        "tasks": status_filter_tasks(),
+    })
+}
+
+fn shown_ids(ids: Value) -> Value {
+    json!({ "ok": true, "value": { "ids": ids } })
+}
+
+/// The board-state filter (web `lib/status-filter.ts`, ADEV-397; astrid-ios ADEV-993). Core-first
+/// because web's rule is a TypeScript function no exporter driver runs yet; every `expect` is one
+/// of web's own assertions (`tests/lib/status-filter-adev-397.test.ts`) written out over the list
+/// view and the board.
+fn status_filter_cases() -> Vec<Case> {
+    let rule = "statusFilter";
+    let every = json!([
+        "a-idea",
+        "b-empty-role",
+        "c-doing",
+        "d-waiting",
+        "e-review",
+        "f-done-waiting"
+    ]);
+    vec![
+        case(
+            "rows/nothing-hidden-shows-every-state",
+            rule,
+            status_rows(Value::Null, "all"),
+            shown_ids(every.clone()),
+        ),
+        case(
+            "rows/hides-waiting-and-done-keeps-the-rest",
+            rule,
+            status_rows(json!("waiting,__done__"), "all"),
+            shown_ids(json!(["a-idea", "b-empty-role", "c-doing", "e-review"])),
+        ),
+        case(
+            "rows/no-state-is-inbox",
+            rule,
+            status_rows(json!("__inbox__"), "all"),
+            shown_ids(json!([
+                "c-doing",
+                "d-waiting",
+                "e-review",
+                "f-done-waiting"
+            ])),
+        ),
+        case(
+            "rows/a-custom-state-by-its-role",
+            rule,
+            status_rows(json!("in-review"), "all"),
+            shown_ids(json!([
+                "a-idea",
+                "b-empty-role",
+                "c-doing",
+                "d-waiting",
+                "f-done-waiting"
+            ])),
+        ),
+        case(
+            "rows/a-completed-task-is-done-whatever-its-role",
+            rule,
+            status_rows(json!("waiting"), "all"),
+            shown_ids(json!([
+                "a-idea",
+                "b-empty-role",
+                "c-doing",
+                "e-review",
+                "f-done-waiting"
+            ])),
+        ),
+        case(
+            "rows/the-stored-value-is-read-tolerantly",
+            rule,
+            status_rows(json!(" waiting, __done__,,waiting"), "all"),
+            shown_ids(json!(["a-idea", "b-empty-role", "c-doing", "e-review"])),
+        ),
+        case(
+            "rows/junk-hides-nothing",
+            rule,
+            status_rows(json!(" , ,"), "all"),
+            shown_ids(every),
+        ),
+        case(
+            "rows/it-narrows-task-completion-and-never-widens-it",
+            rule,
+            status_rows(json!("__inbox__,doing,waiting,in-review"), "incomplete"),
+            shown_ids(json!([])),
+        ),
+        case(
+            "board/hides-the-same-states-on-the-board",
+            rule,
+            view_board(
+                json!({ "filterHiddenStatuses": "waiting,__done__" }),
+                json!([
+                    { "id": "idea" },
+                    { "id": "doing", "statusRole": "doing" },
+                    { "id": "waiting", "statusRole": "waiting" },
+                    { "id": "finished", "completed": true, "completedAt": "2026-11-12T10:00:00.000Z",
+                      "updatedAt": "2026-11-12T10:00:00.000Z" },
+                ]),
+            ),
+            ok(json!([
+                cell("waiting", json!([])),
+                cell("__virtual_inbox__", json!(["idea"])),
+                cell("ready", json!([])),
+                cell("doing", json!(["doing"])),
+                cell("__virtual_done__", json!([])),
+            ])),
+        ),
+    ]
+}
+
+/// The text of `status-filter.json` (ADEV-993).
+pub fn status_filter_fixture() -> Result<String, String> {
+    render(
+        status_filter_cases(),
+        "crates/astrid-rules/src/filters/mod.rs (matches_hidden_statuses, column_id, hidden_statuses), through filters::keeps and keeps_except_completion",
+        json!({
+            "canonicalSource": "astrid-web lib/status-filter.ts (parseHiddenStatuses, matchesStatusFilter) and lib/task-status.ts (taskColumnId), ADEV-397. A list's `filterHiddenStatuses` names the hidden board columns, comma-separated: a state role, `__inbox__` for no state, `__done__` for a completed task whatever its role. Generated here, core-first (astrid-ios ADEV-993): the expectations are web's own test cases.",
+            "inboxColumnId": "__inbox__",
+            "doneColumnId": "__done__",
         }),
     )
 }
@@ -5063,6 +5207,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("permissions.json", permissions_fixture()?),
         ("list-settings.json", list_settings_fixture()?),
         ("selection.json", selection_fixture()?),
+        ("status-filter.json", status_filter_fixture()?),
     ])
 }
 

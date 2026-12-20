@@ -437,6 +437,13 @@ pub struct TaskList {
     pub filter_priority: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filter_in_lists: Option<String>,
+    /// The board states the list view hides (web ADEV-397, astrid-ios ADEV-993): the hidden
+    /// column ids, comma-separated — a state role, `__inbox__` for a task with no state and
+    /// `__done__` for a completed one. **`None` shows every state**, so a state added to a board
+    /// later shows by default. Per person only on the server: it has no column on the list itself,
+    /// so a list's default view never carries it. Read through [`crate::filters::hidden_statuses`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filter_hidden_statuses: Option<String>,
 
     /// Project status board. A project holds both `listType: "regular"` (domain) lists and
     /// `listType: "status"` (board column) lists. Inbox and Done are virtual columns derived from

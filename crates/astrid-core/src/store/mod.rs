@@ -128,6 +128,8 @@ impl TaskSummary {
         task.parent_task_id = self.parent_task_id.clone();
         task.assignee_id = self.assignee_id.clone();
         task.creator_id = self.creator_id.clone();
+        // The board-state filter reads it (ADEV-993).
+        task.status_role = self.status_role.clone();
         task.created_at = self.created_at;
         task.updated_at = self.updated_at;
         if filed {
