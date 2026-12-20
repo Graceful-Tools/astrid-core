@@ -9,3 +9,6 @@ Thumbs.db
 
 # Local overrides
 .env.local
+
+# EnterWorktree creates worktrees inside the checkout (ADEV-1032)
+.claude/worktrees/
