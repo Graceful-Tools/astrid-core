@@ -7,6 +7,7 @@
     "accent-text": "#FFFFFF"
   },
   "gesture": {
+    "context-menu-press-ms": 400,
     "drawer-close-distance": 100,
     "drawer-close-predicted": 200,
     "drawer-drag-min-distance": 10,
@@ -14,6 +15,8 @@
     "edge-zone": 20,
     "keyboard-dismiss-drag": 10,
     "long-press-ms": 500,
+    "nav-pop-commit-fraction": 0.5,
+    "sheet-dismiss-fraction": 0.5,
     "swipe-commit-distance": 80,
     "swipe-commit-predicted": 200,
     "swipe-min-distance": 20
@@ -280,6 +283,7 @@
     "press-scale": 0.98,
     "quick-add-sheet-detent": 0.75,
     "selection-outline-opacity": 0.55,
+    "sheet-backdrop-dim": 0.2,
     "subtask-max-depth": 4
   },
   "themeOrder": [
@@ -547,6 +551,9 @@
   "timing": {
     "banner-dismiss-ms": 5000,
     "comment-bar-settle-ms": 150,
+    "nav-pop-ms": 290,
+    "nav-push-ms": 400,
+    "sheet-present-ms": 350,
     "typing-dot-stagger-ms": 150
   },
   "type": {

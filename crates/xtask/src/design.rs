@@ -2751,6 +2751,45 @@ mod tests {
         );
     }
 
+    /// ADEV-1027: the UIKit timings CONTRACTS.md marked "to measure" were measured in the running
+    /// iPhone app (iOS 27.2 simulator, astrid-ios `UIKitMotionMeasurementUITests`) and are tokens,
+    /// so a client without UIKit copies the iPhone's numbers instead of guessing them. Each value
+    /// is checked against the range the measurement allows, not only for presence.
+    #[test]
+    fn adev_1027_uikit_motion_measured_on_ios_is_tokens() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let value = |section: &str, name: &str| {
+            tokens.raw[section][name]
+                .as_f64()
+                .unwrap_or_else(|| panic!("{section}.{name} is not a token"))
+        };
+        let within = |section: &str, name: &str, low: f64, high: f64| {
+            let v = value(section, name);
+            assert!(
+                (low..=high).contains(&v),
+                "{section}.{name} = {v}, outside {low}..={high}"
+            );
+        };
+        within("timing", "nav-push-ms", 300.0, 500.0);
+        within("timing", "nav-pop-ms", 200.0, 400.0);
+        within("timing", "sheet-present-ms", 250.0, 500.0);
+        within("gesture", "nav-pop-commit-fraction", 0.4, 0.6);
+        within("gesture", "sheet-dismiss-fraction", 0.1, 0.9);
+        within("gesture", "context-menu-press-ms", 250.0, 600.0);
+        within("state", "sheet-backdrop-dim", 0.05, 0.5);
+        // A UIKit long press opens the menu sooner than Astrid's own timed long press.
+        assert!(value("gesture", "context-menu-press-ms") < value("gesture", "long-press-ms"));
+
+        let swift = apple_swift(&tokens);
+        assert!(swift.contains("static let navPushMs: Double = "), "{swift}");
+        assert!(
+            swift.contains("static let sheetBackdropDim: Double = "),
+            "{swift}"
+        );
+    }
+
     /// Material's slots are filled from Astrid's names, so a standard Compose component needs no
     /// second palette; a slot whose token a theme does not define is left at Material's own.
     #[test]
