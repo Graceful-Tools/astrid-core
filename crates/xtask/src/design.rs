@@ -858,8 +858,13 @@ fn web_css(tokens: &Tokens) -> String {
         }
     }
     css.push_str(&web_pill(tokens));
-    for (name, value) in object(&tokens.raw, "state") {
-        css.push_str(&format!("  --astrid-state-{name}: {};\n", number(&value)));
+    for section in ["state", "gesture", "timing"] {
+        for (name, value) in object(&tokens.raw, section) {
+            css.push_str(&format!(
+                "  --astrid-{section}-{name}: {};\n",
+                number(&value)
+            ));
+        }
     }
     css.push_str("}\n");
 
@@ -1091,15 +1096,22 @@ fn apple_swift(tokens: &Tokens) -> String {
             .join(", ")
     ));
     }
-    swift.push_str("\n    enum State {\n");
-    for (name, value) in object(&tokens.raw, "state") {
-        swift.push_str(&format!(
-            "        static let {}: Double = {}\n",
-            camel(&name),
-            number(&value)
-        ));
+    for section in ["state", "gesture", "timing"] {
+        let values = object(&tokens.raw, section);
+        if section != "state" && values.is_empty() {
+            continue;
+        }
+        swift.push_str(&format!("\n    enum {} {{\n", capitalised(section)));
+        for (name, value) in values {
+            swift.push_str(&format!(
+                "        static let {}: Double = {}\n",
+                camel(&name),
+                number(&value)
+            ));
+        }
+        swift.push_str("    }\n");
     }
-    swift.push_str("    }\n}\n");
+    swift.push_str("}\n");
     swift
 }
 
@@ -1333,15 +1345,22 @@ fn compose_kotlin(tokens: &Tokens) -> String {
             .join(", ")
     ));
     }
-    kt.push_str("\n    object State {\n");
-    for (name, value) in object(&tokens.raw, "state") {
-        kt.push_str(&format!(
-            "        val {}: Float = {}f\n",
-            camel(&name),
-            number(&value)
-        ));
+    for section in ["state", "gesture", "timing"] {
+        let values = object(&tokens.raw, section);
+        if section != "state" && values.is_empty() {
+            continue;
+        }
+        kt.push_str(&format!("\n    object {} {{\n", capitalised(section)));
+        for (name, value) in values {
+            kt.push_str(&format!(
+                "        val {}: Float = {}f\n",
+                camel(&name),
+                number(&value)
+            ));
+        }
+        kt.push_str("    }\n");
     }
-    kt.push_str("    }\n}\n");
+    kt.push_str("}\n");
     kt
 }
 
@@ -1565,6 +1584,13 @@ fn windows_xaml(tokens: &Tokens) -> String {
     }
     for (name, value) in object(&tokens.raw, "state") {
         xaml.push_str(&xaml_size(&name, &value));
+    }
+    // `gesture.*` and `timing.*` carry their section in the key (`AstridGestureSwipeCommitDistance`),
+    // since a bare `AstridSwipeCommitDistance` could collide with a layout length (ADEV-1015).
+    for section in ["gesture", "timing"] {
+        for (name, value) in object(&tokens.raw, section) {
+            xaml.push_str(&xaml_size(&format!("{section}-{name}"), &value));
+        }
     }
     xaml.push_str("</ResourceDictionary>\n");
     xaml
@@ -2661,6 +2687,68 @@ mod tests {
             "{kt}"
         );
         assert!(kt.contains("        val pressScale: Float = 0.98f"), "{kt}");
+    }
+
+    /// ADEV-1015: how a touch moves and how long things wait are tokens too. `gesture.*` (lengths
+    /// in points, speeds in points a second, fractions) and `timing.*` (milliseconds) reach every
+    /// platform under their own names, as `state.*` does, so web, Android and Windows read the
+    /// iPhone's thresholds instead of inventing their own.
+    #[test]
+    fn adev_1015_gesture_and_timing_reach_every_platform() {
+        let with_sections = source("", "#6B7280").replace(
+            r#""state": { "press-scale": 0.98 }"#,
+            r#""state": { "press-scale": 0.98 },
+  "gesture": { "swipe-commit-distance": 80 },
+  "timing": { "banner-dismiss-ms": 5000 }"#,
+        );
+        assert!(
+            with_sections.contains("\"gesture\""),
+            "the fixture took the sections"
+        );
+        let tokens = parse(&with_sections, THEMES).expect("valid");
+
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-gesture-swipe-commit-distance: 80;"),
+            "{css}"
+        );
+        assert!(
+            css.contains("  --astrid-timing-banner-dismiss-ms: 5000;"),
+            "{css}"
+        );
+
+        let swift = apple_swift(&tokens);
+        assert!(
+            swift.contains(
+                "    enum Gesture {\n        static let swipeCommitDistance: Double = 80\n"
+            ),
+            "{swift}"
+        );
+        assert!(
+            swift
+                .contains("    enum Timing {\n        static let bannerDismissMs: Double = 5000\n"),
+            "{swift}"
+        );
+
+        let kt = compose_kotlin(&tokens);
+        assert!(
+            kt.contains("    object Gesture {\n        val swipeCommitDistance: Float = 80f\n"),
+            "{kt}"
+        );
+        assert!(
+            kt.contains("    object Timing {\n        val bannerDismissMs: Float = 5000f\n"),
+            "{kt}"
+        );
+
+        let xaml = windows_xaml(&tokens);
+        assert!(
+            xaml.contains("<x:Double x:Key=\"AstridGestureSwipeCommitDistance\">80</x:Double>"),
+            "{xaml}"
+        );
+        assert!(
+            xaml.contains("<x:Double x:Key=\"AstridTimingBannerDismissMs\">5000</x:Double>"),
+            "{xaml}"
+        );
     }
 
     /// Material's slots are filled from Astrid's names, so a standard Compose component needs no
