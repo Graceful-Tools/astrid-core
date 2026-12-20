@@ -106,6 +106,11 @@ change is one a client must take, file the bump on that client's board.
 strategy comment, RED-GREEN-refactor with a task-id-linked regression test, run the gate, post a
 completion report, then mark the task complete.
 
+**One fix, every client** (ADEV-1014): behaviour lives here, each device family copies one
+reference client (iPhone, iPad, Mac), and a client that differs on purpose has an entry in
+`design/EXCEPTIONS.md`. Triage a bug for every client, fix core causes here with a fixture. See
+the note at the top of `docs/CONTRACTS.md`.
+
 ---
 
 ## Approvals
