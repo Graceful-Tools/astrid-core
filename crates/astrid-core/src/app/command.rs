@@ -1652,6 +1652,8 @@ pub enum Command {
     /// office light are different questions. See [`crate::theme`].
     /// This user's feature flags, from the cache: `projectMode`, `googleTasks`, `taskCost`,
     /// each `true`, `false`, or null when the server has never been asked (web task AWTD-566).
+    /// `publicLists` (web ADEV-884) is null also when the server sent no `public_lists` key,
+    /// which the server reads as on.
     Features,
     /// The server's whole flag answer, `{ version, features }` — every flag, rollouts included,
     /// and the version a `featureFlagsUpdated` frame is compared against (AWTD-1610). Asked

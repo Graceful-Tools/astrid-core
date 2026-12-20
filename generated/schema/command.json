@@ -7592,7 +7592,7 @@
       "type": "object"
     },
     {
-      "description": "Which look the app wears, and the ones it could.\n\nPer installation rather than per account — a laptop in the evening and a desktop under an\noffice light are different questions. See [`crate::theme`].\nThis user's feature flags, from the cache: `projectMode`, `googleTasks`, `taskCost`,\neach `true`, `false`, or null when the server has never been asked (web task AWTD-566).",
+      "description": "Which look the app wears, and the ones it could.\n\nPer installation rather than per account — a laptop in the evening and a desktop under an\noffice light are different questions. See [`crate::theme`].\nThis user's feature flags, from the cache: `projectMode`, `googleTasks`, `taskCost`,\neach `true`, `false`, or null when the server has never been asked (web task AWTD-566).\n`publicLists` (web ADEV-884) is null also when the server sent no `public_lists` key,\nwhich the server reads as on.",
       "properties": {
         "kind": {
           "const": "features",

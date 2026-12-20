@@ -620,6 +620,13 @@ pub(super) fn features(app: &App) -> Response {
         "projectMode": flag("project_mode"),
         "googleTasks": flag("google_tasks"),
         "taskCost": flag("task_cost"),
+        // Web ADEV-884. Not `flag`: that reads a missing key as off, and the server reads a
+        // missing `public_lists` row as ON, so an older server must leave this null ("show").
+        "publicLists": account
+            .features()
+            .ok()
+            .flatten()
+            .and_then(|features| features.get("public_lists").and_then(serde_json::Value::as_bool)),
     }))
 }
 
