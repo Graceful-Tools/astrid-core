@@ -1882,6 +1882,33 @@ The rules door's `sidebar` answers all of it; the App door's `sidebar` command d
 public lists yet (the cache holds none), so Apple adopts them when it does. Locked by
 `contracts/fixtures/sidebar-projects.json`. Client halves wait on ADEV-1042.
 
+### D81 — the Sort & Filters sheet is iOS's: choices, order and keys (ADEV-1053)
+
+**Resolved toward iOS** (on disagreement follow iOS). `rows::filter_picks` answered its own sheet,
+which the Apple apps could not draw from: it lacked two sorts both iOS and web offer, offered a
+choice neither does, came in another order, and asked for keys no Apple string carried, some of
+which said other words ("Any" where iOS says "All"). Now:
+
+1. **Sort**: auto, manual, when, priority, createdAt, **completedAt** (Recently completed, which
+   `filters::sort_by_setting` already sorted by), then **policy** last, offered only when a
+   trade-off policy is stated or it is already the saved sort. A project view keeps List second.
+2. **In lists**: `public_lists` is offered only while it is the saved value (D61's value stays
+   matched; a list already set to it still shows why it is narrowed).
+3. **Groups in iOS's order**: completion, assignee, due, priority, assigned by, repeating, in
+   lists, then sort.
+4. **iOS's keys** for every group title and pick (`lists.sort_by`, `lists.all`, `lists.me`,
+   `tasks.priority`…), harvested with iOS's words in all twelve languages. The repeat cadences keep
+   the picker's `repeating.*` (D49, D60), which iOS says identically, and "Also in {list}" keeps
+   `filter.lists.also_in` (D77). The old `filter.*` / `sort.*` keys a pinned Windows build ships
+   moved to the Windows section under their resw names, so its generated resw is unchanged until it
+   bumps and draws the new keys.
+5. **A pure synchronous rule**: `listFilterOptions { list, lists?, policyStated? }` on the rules
+   door answers `{ isFiltered, groups }`, the same groups the `filterOptions` command answers. The
+   command offers Policy only when saved (it does not read the policy).
+
+Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
+`filter-options.tsx` offers the same values under its own words until it moves onto the rule.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core

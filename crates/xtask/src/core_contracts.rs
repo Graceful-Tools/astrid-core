@@ -25,6 +25,7 @@ pub const CORE_OWNED: &[&str] = &[
     "list-default-picks.json",
     "recently-completed-picks.json",
     "view-options.json",
+    "list-filter-options.json",
     "mention-candidates.json",
     "board-rows.json",
     "task-attention.json",
@@ -1817,6 +1818,212 @@ pub fn view_options_fixture() -> Result<String, String> {
             "canonicalSource": "astrid-web lib/board-done-since.ts (DONE_SINCE_PRESETS, doneSinceCutoff) and astrid-ios Core/Board/DoneSince.swift, written out by hand: core-first (ADEV-1043). The sort and filter option sets are filterOptions, in iOS's order.",
         }),
     )
+}
+
+/// The text of `list-filter-options.json` (ADEV-1053).
+pub fn list_filter_options_fixture() -> Result<String, String> {
+    render(
+        list_filter_options_cases(),
+        "crates/astrid-rules/src/rows/filter_picks.rs",
+        json!({
+            "canonicalSource": "astrid-ios Astrid App/Views/Lists/ListSortFiltersTab.swift and its Mac twin Astrid Mac/Views/MacListFilter.swift, written out by hand: core-first, on disagreement follow iOS (ADEV-1053). Web's components/list-settings/filter-options.tsx offers the same values; its words are its own until it moves onto this rule.",
+        }),
+    )
+}
+
+/// iOS's Sort & Filters sheet (ADEV-1053): its groups, choices, order and keys, with the saved
+/// choice ticked, Policy offered only where stated or saved, and "In a public list" only while
+/// saved.
+///
+/// Written out row by row so the fixture cannot agree with the rule by sharing its table.
+fn list_filter_options_cases() -> Vec<Case> {
+    let rule = "rows::filter_picks::options";
+    type Rows = &'static [(&'static str, &'static str)];
+    let group = |field: &str, title: &str, rows: Rows, selected: &str, extra: Vec<Value>| {
+        let mut picks: Vec<Value> = rows
+            .iter()
+            .map(|(value, key)| {
+                json!({ "field": field, "value": value, "titleKey": key, "isSelected": *value == selected })
+            })
+            .collect();
+        picks.extend(extra);
+        json!({ "field": field, "titleKey": title, "picks": picks })
+    };
+    const COMPLETION: Rows = &[
+        ("default", "lists.incomplete_completed_recently"),
+        ("all", "lists.all"),
+        ("completed", "tasks.completed"),
+        ("incomplete", "tasks.incomplete"),
+    ];
+    const ASSIGNEE: Rows = &[
+        ("all", "lists.all"),
+        ("current_user", "lists.me"),
+        ("not_current_user", "lists.not_me"),
+        ("unassigned", "assignee.unassigned"),
+    ];
+    const DUE: Rows = &[
+        ("all", "lists.all"),
+        ("overdue", "lists.overdue"),
+        ("today", "time.today"),
+        ("this_week", "lists.this_week"),
+        ("this_month", "lists.this_month"),
+        ("no_date", "lists.no_date"),
+    ];
+    const PRIORITY: Rows = &[
+        ("all", "lists.all_priorities"),
+        ("3", "lists.highest_priority"),
+        ("2", "lists.high_priority"),
+        ("1", "lists.medium_priority"),
+        ("0", "lists.low_priority"),
+    ];
+    const ASSIGNED_BY: Rows = &[
+        ("all", "lists.all"),
+        ("current_user", "lists.me"),
+        ("not_current_user", "lists.not_me"),
+    ];
+    const REPEATING: Rows = &[
+        ("all", "lists.all"),
+        ("not_repeating", "lists.not_repeating"),
+        ("daily", "repeating.daily"),
+        ("weekly", "repeating.weekly"),
+        ("monthly", "repeating.monthly"),
+        ("yearly", "repeating.yearly"),
+        ("custom", "repeating.custom"),
+    ];
+    const IN_LISTS: Rows = &[
+        ("dont_filter", "lists.all_tasks"),
+        ("in_list", "lists.in_any_list"),
+        ("not_in_list", "lists.not_in_any_list"),
+    ];
+    const SORT: Rows = &[
+        ("auto", "lists.auto"),
+        ("manual", "lists.manual"),
+        ("when", "lists.due_date"),
+        ("priority", "tasks.priority"),
+        ("createdAt", "lists.created_date"),
+        ("completedAt", "lists.recently_completed"),
+    ];
+    let policy = |selected: bool| json!({ "field": "sortBy", "value": "policy", "titleKey": "lists.sort_policy", "isSelected": selected });
+    // The sheet with each group's selection, the extra picks for "in lists" and the sort.
+    struct Sheet {
+        filtered: bool,
+        completion: &'static str,
+        priority: &'static str,
+        in_lists: &'static str,
+        in_lists_extra: Vec<Value>,
+        sort: &'static str,
+        sort_extra: Vec<Value>,
+    }
+    let sheet = |s: Sheet| {
+        ok(json!({
+            "isFiltered": s.filtered,
+            "groups": [
+                group("filterCompletion", "lists.task_completion", COMPLETION, s.completion, vec![]),
+                group("filterAssignee", "tasks.assignee", ASSIGNEE, "all", vec![]),
+                group("filterDueDate", "tasks.due_date", DUE, "all", vec![]),
+                group("filterPriority", "tasks.priority", PRIORITY, s.priority, vec![]),
+                group("filterAssignedBy", "lists.assigned_by", ASSIGNED_BY, "all", vec![]),
+                group("filterRepeating", "lists.repeating", REPEATING, "all", vec![]),
+                group("filterInLists", "lists.list_membership", IN_LISTS, s.in_lists, s.in_lists_extra),
+                group("sortBy", "lists.sort_by", SORT, s.sort, s.sort_extra),
+            ],
+        }))
+    };
+    let plain = || Sheet {
+        filtered: false,
+        completion: "default",
+        priority: "all",
+        in_lists: "dont_filter",
+        in_lists_extra: vec![],
+        sort: "auto",
+        sort_extra: vec![],
+    };
+    let ask = |list: Value| json!({ "kind": "listFilterOptions", "list": list });
+    vec![
+        case(
+            "unset/every-group-ticks-its-default",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work" })),
+            sheet(plain()),
+        ),
+        case(
+            "saved/recently-completed-sort-and-a-priority",
+            rule,
+            ask(
+                json!({ "id": "l1", "name": "Work", "sortBy": "completedAt", "filterPriority": "3", "filterCompletion": "all" }),
+            ),
+            sheet(Sheet {
+                filtered: true,
+                completion: "all",
+                priority: "3",
+                sort: "completedAt",
+                ..plain()
+            }),
+        ),
+        case(
+            "policy/stated-offers-the-policy-sort-last",
+            rule,
+            json!({ "kind": "listFilterOptions", "list": { "id": "l1", "name": "Work" }, "policyStated": true }),
+            sheet(Sheet {
+                sort_extra: vec![policy(false)],
+                ..plain()
+            }),
+        ),
+        case(
+            "policy/saved-without-a-policy-is-still-offered-and-ticked",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "sortBy": "policy" })),
+            sheet(Sheet {
+                sort: "policy",
+                sort_extra: vec![policy(true)],
+                ..plain()
+            }),
+        ),
+        case(
+            "in-lists/public-lists-only-while-saved",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "filterInLists": "public_lists" })),
+            sheet(Sheet {
+                filtered: true,
+                in_lists: "public_lists",
+                in_lists_extra: vec![
+                    json!({ "field": "filterInLists", "value": "public_lists", "titleKey": "filter.lists.public", "isSelected": true }),
+                ],
+                ..plain()
+            }),
+        ),
+        case(
+            "in-lists/also-in-each-other-list-by-name",
+            rule,
+            json!({
+                "kind": "listFilterOptions",
+                "list": { "id": "l1", "name": "Work", "filterInLists": "list:l2" },
+                "lists": [
+                    { "id": "l1", "name": "Work" },
+                    { "id": "l2", "name": "home" },
+                    { "id": "l3", "name": "Alpha" },
+                ],
+            }),
+            sheet(Sheet {
+                filtered: true,
+                in_lists: "list:l2",
+                in_lists_extra: vec![
+                    json!({ "field": "filterInLists", "value": "list:l3", "titleKey": "filter.lists.also_in", "title": "Alpha", "isSelected": false }),
+                    json!({ "field": "filterInLists", "value": "list:l2", "titleKey": "filter.lists.also_in", "title": "home", "isSelected": true }),
+                ],
+                ..plain()
+            }),
+        ),
+        case(
+            "unrecognised/a-value-no-pick-offers-ticks-nothing",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "sortBy": "next_quarter" })),
+            sheet(Sheet {
+                sort: "next_quarter",
+                ..plain()
+            }),
+        ),
+    ]
 }
 
 /// The text of `mention-candidates.json` (ADEV-1041).
@@ -5683,6 +5890,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
             recently_completed_picks_fixture()?,
         ),
         ("view-options.json", view_options_fixture()?),
+        ("list-filter-options.json", list_filter_options_fixture()?),
         ("mention-candidates.json", mention_candidates_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),

@@ -6011,7 +6011,35 @@
       "type": "object"
     },
     {
-      "description": "The board's Done-since periods, the week they count in and, given the person's local\n`today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and\nfilter option sets are `filterOptions`.",
+      "description": "A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in\niOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).\n`lists` are the other lists \"Also in\" may offer; `policyStated` offers the Policy sort.\nWhat the `filterOptions` command answers, asked synchronously of the list the shell holds.",
+      "properties": {
+        "kind": {
+          "const": "listFilterOptions",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/TaskList"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "policyStated": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The board's Done-since periods, the week they count in and, given the person's local\n`today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and\nfilter option sets are `listFilterOptions`.",
       "properties": {
         "doneSince": {
           "default": null,

@@ -1312,6 +1312,15 @@
   <data name="feedback_title" xml:space="preserve">
     <value>問題を報告</value>
   </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>{0} にも含まれる</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>表示できないリストにも含まれる</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>公開リスト内</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>すべて</value>
   </data>
@@ -1335,6 +1344,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>ほかの人</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>フィルター</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>フィルター適用中</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>完了したタスク</value>
@@ -1372,20 +1390,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>リスト</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>{0} にも含まれる</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>表示できないリストにも含まれる</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>リスト内</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>リストに含まれない</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>公開リスト内</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>優先度</value>
@@ -1395,15 +1404,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>繰り返さない</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>フィルター</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>フィルター</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>フィルター適用中</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>すべて</value>
@@ -2200,6 +2200,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>すべてのリスト</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>すべての優先度</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>すべてのタスク</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>割り当て者</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>自動</value>
   </data>
@@ -2208,6 +2217,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>すべてのフィルターをクリア</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>作成日</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>カスタム</value>
@@ -2221,6 +2233,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>リストを削除</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>期限日</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>リストを編集</value>
   </data>
@@ -2232,6 +2247,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>最高</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>リストに含まれる</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>やること + 最近完了</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>リストから退出</value>
@@ -2247,6 +2268,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>リスト画像</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>リストメンバーシップ</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>リスト名</value>
@@ -2275,6 +2299,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>手動</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>自分</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>中</value>
   </data>
@@ -2299,11 +2326,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>来週</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>日付なし</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>メンバーはまだいません</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>なし</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>リストに含まれない</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>自分以外（他のユーザー）</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>繰り返しなし</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>期限切れ</value>
@@ -2338,6 +2377,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>エージェントを削除</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>繰り返し</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>保存済みフィルター</value>
   </data>
@@ -2347,8 +2389,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>並び替えとフィルター</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>並び替え</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>ポリシー</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>タスク完了</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>タスク作成者</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>今月</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>今週</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>明日</value>
@@ -4249,14 +4306,14 @@
   <data name="sort" xml:space="preserve">
     <value>並べ替え</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>リストごとにグループ化</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>自動</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>追加した日時</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>リストごとにグループ化</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>自分で並べた順</value>
