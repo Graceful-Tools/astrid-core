@@ -84,6 +84,8 @@ const browserKinds = [
   'composer',
   // ADEV-1043: which Done-since periods a picker offers, the week start and the period starts.
   'viewOptions',
+  // ADEV-1053: the list Sort & Filters sheet.
+  'listFilterOptions',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]
