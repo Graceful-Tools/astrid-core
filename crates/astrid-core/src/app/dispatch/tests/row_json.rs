@@ -655,4 +655,21 @@ async fn sidebar_answers_the_public_sections_and_lists_rule_adev_1076() {
 
     let anonymous = call(&app, json!({ "kind": "sidebar" })).await;
     assert_eq!(anonymous["value"]["publicLists"], serde_json::Value::Null);
+
+    // ADEV-1077: with a cached `account.current-user`, a bare sidebar means that reader.
+    app.store
+        .set_metadata("account.current-user", r#"{"id":"me","name":"Jon"}"#)
+        .expect("stores");
+    let bare = call(&app, json!({ "kind": "sidebar" })).await;
+    assert_eq!(
+        ids(&bare["value"]["publicSharedLists"]["lists"]),
+        ["c1"],
+        "{bare}"
+    );
+    assert_eq!(
+        ids(&bare["value"]["publicLists"]["lists"]),
+        ["s1"],
+        "{bare}"
+    );
+    assert_eq!(ids(&bare["value"]["lists"]), ["home", "mine"], "{bare}");
 }
