@@ -1150,6 +1150,27 @@
   <data name="done" xml:space="preserve">
     <value>Klaar</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>Altijd</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>Klaar tonen sinds</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>Kies een datum…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>Deze maand</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>Deze week</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>Dit jaar</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>Vandaag</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Vervaldatum</value>
   </data>

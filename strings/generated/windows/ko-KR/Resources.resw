@@ -1150,6 +1150,27 @@
   <data name="done" xml:space="preserve">
     <value>완료</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>전체 기간</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>완료 표시 기간</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>날짜 선택…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>이번 달</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>이번 주</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>올해</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>마감일</value>
   </data>

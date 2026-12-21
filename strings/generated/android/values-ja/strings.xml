@@ -81,6 +81,13 @@
     <string name="defaults_all_day">終日</string>
     <string name="delete">削除</string>
     <string name="done">完了</string>
+    <string name="done_since_all_time">すべての期間</string>
+    <string name="done_since_menu_title">完了の表示期間</string>
+    <string name="done_since_pick_date">日付を選択…</string>
+    <string name="done_since_this_month">今月</string>
+    <string name="done_since_this_week">今週</string>
+    <string name="done_since_this_year">今年</string>
+    <string name="done_since_today">今日</string>
     <string name="empty_assigned">まだ割り当てられたタスクはありません！後で確認するか、チームのタスクを作成してください。</string>
     <string name="empty_default">「%1$s」を埋めましょう！最初のタスクを追加して始めましょう。</string>
     <string name="empty_default_no_name">整理整頓の時間です！最初のタスクを追加して始めましょう。</string>

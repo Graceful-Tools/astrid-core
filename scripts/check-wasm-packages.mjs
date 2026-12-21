@@ -82,6 +82,8 @@ const browserKinds = [
   'quickAddDefaults', 'shortcut', 'sidebar',
   // ADEV-943: what the add-task input shows and does on each surface.
   'composer',
+  // ADEV-1043: which Done-since periods a picker offers, the week start and the period starts.
+  'viewOptions',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]

@@ -81,6 +81,13 @@
     <string name="defaults_all_day">All day</string>
     <string name="delete">Delete</string>
     <string name="done">Done</string>
+    <string name="done_since_all_time">All time</string>
+    <string name="done_since_menu_title">Show Done since</string>
+    <string name="done_since_pick_date">Pick a date…</string>
+    <string name="done_since_this_month">This month</string>
+    <string name="done_since_this_week">This week</string>
+    <string name="done_since_this_year">This year</string>
+    <string name="done_since_today">Today</string>
     <string name="empty_assigned">No tasks assigned yet! Check back later or create tasks for your team.</string>
     <string name="empty_default">Let\'s fill up \"%1$s\"! Add your first task to get started.</string>
     <string name="empty_default_no_name">Time to get organized! Add your first task to get started.</string>

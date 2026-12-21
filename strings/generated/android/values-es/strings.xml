@@ -81,6 +81,13 @@
     <string name="defaults_all_day">Todo el día</string>
     <string name="delete">Eliminar</string>
     <string name="done">Hecho</string>
+    <string name="done_since_all_time">Todo el tiempo</string>
+    <string name="done_since_menu_title">Mostrar Hecho desde</string>
+    <string name="done_since_pick_date">Elegir una fecha…</string>
+    <string name="done_since_this_month">Este mes</string>
+    <string name="done_since_this_week">Esta semana</string>
+    <string name="done_since_this_year">Este año</string>
+    <string name="done_since_today">Hoy</string>
     <string name="empty_assigned">¡No hay tareas asignadas aún! Vuelve más tarde o crea tareas para tu equipo.</string>
     <string name="empty_default">¡Llenemos \"%1$s\"! Agrega tu primera tarea para comenzar.</string>
     <string name="empty_default_no_name">¡Hora de organizarse! Agrega tu primera tarea para comenzar.</string>
