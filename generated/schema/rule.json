@@ -6212,6 +6212,66 @@
       "type": "object"
     },
     {
+      "description": "Who and what the popup offers for what was typed after the sigil, in order and within the\nlimits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16\nand AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,\nten at most; `!` is the open list's tasks first, unfinished before finished, newest edit\nfirst, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.\n\n`task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.\nAn empty array back is no rows, not a failure.",
+      "properties": {
+        "kind": {
+          "const": "mentionCandidates",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "me": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": "string"
+        },
+        "selectedListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "tasks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        },
+        "triggerKind": {
+          "$ref": "#/$defs/TriggerKind"
+        },
+        "users": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/User"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "triggerKind",
+        "query",
+        "task"
+      ],
+      "type": "object"
+    },
+    {
       "description": "What picking a row from that popup writes into the box —\n[`crate::parse::mentions::insert`]. The server resolves `@[Name](id)` and nothing else, so\nthe shell asks for the text rather than assembling the reference itself.\n\nWith no trigger at the caret the text comes back untouched.",
       "properties": {
         "caret": {

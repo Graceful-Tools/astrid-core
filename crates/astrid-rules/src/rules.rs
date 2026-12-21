@@ -674,6 +674,30 @@ pub enum Rule {
     /// both count in. `null` back means no popup — the usual answer, not a failure.
     #[cfg(feature = "rules-shell")]
     MentionTrigger { text: String, caret: usize },
+    /// Who and what the popup offers for what was typed after the sigil, in order and within the
+    /// limits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16
+    /// and AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,
+    /// ten at most; `!` is the open list's tasks first, unfinished before finished, newest edit
+    /// first, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.
+    ///
+    /// `task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.
+    /// An empty array back is no rows, not a failure.
+    #[cfg(feature = "rules-shell")]
+    MentionCandidates {
+        trigger_kind: crate::parse::mentions::TriggerKind,
+        query: String,
+        task: Box<Task>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        tasks: Vec<Task>,
+        #[serde(default)]
+        users: Vec<crate::model::User>,
+        #[serde(default)]
+        me: Option<String>,
+        #[serde(default)]
+        selected_list_id: Option<String>,
+    },
     /// What picking a row from that popup writes into the box —
     /// [`crate::parse::mentions::insert`]. The server resolves `@[Name](id)` and nothing else, so
     /// the shell asks for the text rather than assembling the reference itself.
@@ -1774,6 +1798,28 @@ pub fn run(rule: Rule) -> Response {
         Rule::MentionTrigger { text, caret } => {
             Response::ok(crate::parse::mentions::find_trigger(&text, caret))
         }
+        #[cfg(feature = "rules-shell")]
+        Rule::MentionCandidates {
+            trigger_kind,
+            query,
+            task,
+            lists,
+            tasks,
+            users,
+            me,
+            selected_list_id,
+        } => Response::ok(crate::parse::mentions::suggestions(
+            trigger_kind,
+            &query,
+            &crate::parse::mentions::Sources {
+                task: &task,
+                lists: &lists,
+                tasks: &tasks,
+                users: &users,
+                me: me.as_deref(),
+                selected_list_id: selected_list_id.as_deref(),
+            },
+        )),
         #[cfg(feature = "rules-shell")]
         Rule::MentionInsert {
             text,
