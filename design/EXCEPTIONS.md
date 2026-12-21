@@ -16,7 +16,7 @@ astrid-ios `main` `f70d18ef`, 2026-12-20 (ADEV-1023).
 | astrid-web | **Audited in full** (groups W1–W25 below), every row with `file:line`. |
 | astrid-ios (iPhone, iPad, Mac) | **Audited** (groups AP1–AP14 below; ADEV-1023, astrid-ios `main` `f70d18ef`). The web rows' iOS cells are filled from the same read. |
 | astrid-android | Not read. The Mac run that audited iOS could not read the Android checkout; follow-up task filed. |
-| astrid-windows | Not read. Same follow-up task as Android. |
+| astrid-windows | **Emitter side only** (rows WN1–WN5, ADEV-1064, core `ae37d71`). Windows' own source is not read. |
 
 A client audit adds its rows under *Rows by client* with the same columns and a verdict. Rows
 already settled elsewhere are cited by id (`A7`, `L12`, `DS39`) and not restated:
@@ -43,6 +43,8 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X7 | VS Code | Editor colours in third-party VS Code | DS10 | Jon, 2026-11-21 |
 | X8 | Mac | List composer at the top of the list, not a footer (AP6) | Desktop pointer layout; the wide family's reference (AITD-300) | agent, 2026-12-20 |
 | X9 | Mac | Scrolling closes the task pop-out (AP7) | A pointer and scroll wheel, no touch pan to conflict with | agent, 2026-12-20; Jon can override |
+| X10 | Windows | No `ocean` theme dictionary: Ocean is one surface painted behind the chrome, not a third theme (WN1) | WinUI resolves only `Default`, `Light`, `Dark` and `HighContrast`; it has no third theme to select | agent, 2026-12-21 (ADEV-1064); Jon can override |
+| X11 | Windows | `AccentFillColorDefaultBrush` and the other WinUI accent-button keys are set to `accent`, `accent-hover` and `accent-text`, and left out of `HighContrast` (WN2) | WinUI derives a pale accent from `SystemAccentColor` unless the key is named; DS26 wants one accent fill in every theme. In `HighContrast` the system-colour brushes must win | agent, 2026-12-21 (ADEV-1064) |
 
 ## Rows by client — astrid-web
 
@@ -101,11 +103,26 @@ tokens (A14). "Web" names the matching web row.
 | AP13 | English in behaviour paths | `CommentSectionViewEnhanced.swift:358,371,462,507,1293,1445`; `AutocompleteSupport.swift:324-326`; `PublicListBrowserView.swift:143`; `Views/Board/ProjectStatusBoardView.swift:126-127`; `InlineTextEditor.swift:113`; `Views/Chat/ChatInputView.swift:28` | Copy | W4 hint | **BUG** ADEV-1039 → `Localizable.strings` |
 | AP14 | Virtual list ids | `TaskListView.swift:868` (`my-tasks`, `search`, `shared`, `favorites`); Mac `MacRootView.swift:445` (`__mytasks__`) | Which selections are virtual, under two spellings | — | **MOVE** core virtual-list ids |
 
-## Rows by client — astrid-android, astrid-windows
+## Rows by client — astrid-windows
 
-Not yet audited (ADEV-1044: the Mac run that did iOS could not read those checkouts). Start from
-the Windows `Astrid.App` 32-wide leading control (DS39) and the open rows of the DS register for
-Android and Windows. Add rows here in the same columns.
+ADEV-1064 (split from Windows task e629ea50, the ADEV-1044 audit), written against astrid-core
+`main` `ae37d71`, the revision Windows pins. This pass read core's emitter and `design/README.md`
+and did not have an astrid-windows checkout, so each row cites core's side. Windows' own file
+and line for each is still to be added by a run that can read that repo. The rows are the
+divergences the ADEV-1044 audit found; the emitter facts were re-read here. "Web" names the
+matching web row where there is one.
+
+| # | Group | Where (core) | What the client decides | Web | Verdict → core name |
+|---|---|---|---|---|---|
+| WN1 | No Ocean theme dictionary | `crates/xtask/src/design.rs:1445-1466` (dictionaries: `Default`, `Light`, `Dark`, `HighContrast`); `design/README.md` (`windows/AstridTokens.xaml`: "No `ocean`: WinUI has no third theme", AWTD-1699, ADEV-1); `crates/astrid-rules/src/theme.rs:79` (Ocean is a *light* appearance with a different surface behind it) | Windows paints Ocean as one surface behind the chrome (astrid-windows `design/README.md`), over the Light brushes, instead of selecting a theme dictionary | Web, iOS and Mac select an `ocean` token set | **EXC** X10. Ocean's page colours still come from core's tokens; only the mechanism differs. Ocean's cyan inks on the page (not held, `design/README.md` status table) apply to this surface too |
+| WN2 | WinUI accent-button key names | `crates/xtask/src/design.rs:1395-1403` (`XAML_WINUI_KEYS`: `AccentFillColorDefaultBrush` etc.); `design/README.md` (DS26 paragraph) | The values are tokens (`accent`, `accent-hover`, `accent-text`), so the colours match. What differs is that the *names* are WinUI's, and `HighContrast` omits them so the system colours win | Web names `--astrid-accent*` | **EXC** X11. Not a colour divergence: DS26 holds on Windows. A partner accent must reach these keys too, or WinUI's pale derived fill returns under it |
+| WN3 | `Default` theme dictionary | `crates/xtask/src/design.rs:1445-1466`; test at `:3004-3014` (`Default` equals `Light`, ADEV-1) | WinUI resolves `Default`, not `Light`, when the system states no preference, and the shell's `ThemeBrushes.Resolve` asks for `"Default"` by name | none: no other client has a no-preference dictionary | **Closed**: the emitter has written `Default` since `99dc92c` (ADEV-1), and a test holds it equal to `Light`. Listed because the ADEV-1044 audit counted it missing when Windows was behind that revision. A Windows pin older than `99dc92c` still lacks it: **BUG** if a re-vendor finds none |
+| WN4 | Shell names that are not tokens | `design/README.md` (`AstridSurface`, `AstridSurfaceHover`; "a few more names that are not tokens"); `design/AstridTokens.xaml` aliases (DS9) | Windows' shell reads aliases, not token names | n/a | **EXC**-adjacent, no new row: core emits and hash-checks them, so they cannot drift. Recorded so the next audit does not rediscover them |
+| WN5 | Leading control width | the DS39 row (`design/README.md`) | `Astrid.App`'s 32-wide leading control against the 34 (comfortable) / 17 (compact) the text-column rule measures | iOS conformed in ADEV-454 | Not read here (needs the Windows checkout). Open: check against DS39, **BUG** if it differs for no platform reason |
+
+**Not yet audited:** astrid-android. Start from the open rows of the DS register for it. Add rows
+here in the same columns. Windows rows WN1–WN5 are the emitter-side half: a full read of
+astrid-windows' own behaviour (the way the web and iOS audits above were done) is still open.
 
 ## Method
 
