@@ -14,6 +14,13 @@
     "comment_attach.file": {},
     "comment_attach.photos": {},
     "defaults.all_day": {},
+    "done_since.all_time": {},
+    "done_since.menu_title": {},
+    "done_since.pick_date": {},
+    "done_since.this_month": {},
+    "done_since.this_week": {},
+    "done_since.this_year": {},
+    "done_since.today": {},
     "empty.assigned": {},
     "empty.default": {
       "args": [

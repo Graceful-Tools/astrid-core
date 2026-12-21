@@ -81,6 +81,13 @@
     <string name="defaults_all_day">Dia inteiro</string>
     <string name="delete">Excluir</string>
     <string name="done">Concluído</string>
+    <string name="done_since_all_time">Todo o período</string>
+    <string name="done_since_menu_title">Mostrar Concluído desde</string>
+    <string name="done_since_pick_date">Escolher uma data…</string>
+    <string name="done_since_this_month">Este mês</string>
+    <string name="done_since_this_week">Esta semana</string>
+    <string name="done_since_this_year">Este ano</string>
+    <string name="done_since_today">Hoje</string>
     <string name="empty_assigned">Nenhuma tarefa atribuída ainda! Volte mais tarde ou crie tarefas para sua equipe.</string>
     <string name="empty_default">Vamos preencher \"%1$s\"! Adicione sua primeira tarefa para começar.</string>
     <string name="empty_default_no_name">Hora de se organizar! Adicione sua primeira tarefa para começar.</string>

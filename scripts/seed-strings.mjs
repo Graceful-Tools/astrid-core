@@ -136,6 +136,15 @@ const AUTHORED = {
   'comment_attach.camera': 'From Camera',
   'comment_attach.documents': 'From Documents',
   'comment_attach.photos': 'From Photos',
+  // The board's Done-since menu (ADEV-1043). Web's `board.doneSince.*` and `*.today`/`thisWeek`/
+  // `thisMonth` words, so the twelve languages are harvested from web.
+  'done_since.menu_title': 'Show Done since',
+  'done_since.today': 'Today',
+  'done_since.this_week': 'This week',
+  'done_since.this_month': 'This month',
+  'done_since.this_year': 'This year',
+  'done_since.pick_date': 'Pick a date…',
+  'done_since.all_time': 'All time',
   'repeat.daily': 'Daily',
   'repeat.weekly': 'Weekly',
   'repeat.monthly': 'Monthly',

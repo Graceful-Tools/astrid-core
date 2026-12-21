@@ -1312,6 +1312,34 @@
       ],
       "type": "string"
     },
+    "DoneSincePick": {
+      "description": "One row of the Done-since menu.",
+      "properties": {
+        "isSelected": {
+          "type": "boolean"
+        },
+        "kind": {
+          "description": "What the shell saves: `today`, `this_week`, `this_month`, `this_year`, `date` or `all_time`.",
+          "type": "string"
+        },
+        "start": {
+          "description": "The local day the period reaches back to, `YYYY-MM-DD`, when `today` was given and the\nperiod is a preset. Absent for `date` (the person's own day) and `all_time` (no start).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "titleKey",
+        "isSelected"
+      ],
+      "type": "object"
+    },
     "DurationUnit": {
       "enum": [
         "hour",
@@ -5076,6 +5104,30 @@
       ],
       "type": "object"
     },
+    "ViewOptions": {
+      "description": "What the view-options rule answers.",
+      "properties": {
+        "doneSince": {
+          "items": {
+            "$ref": "#/$defs/DoneSincePick"
+          },
+          "type": "array"
+        },
+        "menuTitleKey": {
+          "type": "string"
+        },
+        "weekStart": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "weekStart",
+        "menuTitleKey",
+        "doneSince"
+      ],
+      "type": "object"
+    },
     "ViewState": {
       "description": "The part of a list window's and a board's answer that says whether the view narrows the list\n(ADEV-738): `isFiltered` beside `sortBy`, the same test as `filterOptions`' own. The answers are\nassembled by hand, so this type is what puts the name in the wire schema a shell's bindings gate\nreads.",
       "properties": {
@@ -5195,6 +5247,9 @@
     "credentialRow": {
       "$ref": "#/$defs/CredentialRow"
     },
+    "doneSincePick": {
+      "$ref": "#/$defs/DoneSincePick"
+    },
     "failure": {
       "$ref": "#/$defs/Failure"
     },
@@ -5291,6 +5346,9 @@
     "user": {
       "$ref": "#/$defs/User"
     },
+    "viewOptions": {
+      "$ref": "#/$defs/ViewOptions"
+    },
     "viewState": {
       "$ref": "#/$defs/ViewState"
     }
@@ -5321,6 +5379,8 @@
     "listToggles",
     "listDefaultPicks",
     "recentlyCompletedPick",
+    "viewOptions",
+    "doneSincePick",
     "listSettingsLayout",
     "settingsTab",
     "settingsSection",

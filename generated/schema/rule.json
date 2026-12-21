@@ -5989,6 +5989,35 @@
       "type": "object"
     },
     {
+      "description": "The board's Done-since periods, the week they count in and, given the person's local\n`today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and\nfilter option sets are `filterOptions`.",
+      "properties": {
+        "doneSince": {
+          "default": null,
+          "description": "The saved period kind; absent is the default, `this_week`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "viewOptions",
+          "type": "string"
+        },
+        "today": {
+          "default": null,
+          "description": "The person's local day, `YYYY-MM-DD`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
       "properties": {
         "canEditSettings": {

@@ -1150,6 +1150,27 @@
   <data name="done" xml:space="preserve">
     <value>Concluído</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>Todo o período</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>Mostrar Concluído desde</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>Escolher uma data…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>Este mês</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>Esta semana</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>Este ano</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>Hoje</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Data de vencimento</value>
   </data>

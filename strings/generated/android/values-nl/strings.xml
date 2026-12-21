@@ -81,6 +81,13 @@
     <string name="defaults_all_day">Hele dag</string>
     <string name="delete">Verwijderen</string>
     <string name="done">Klaar</string>
+    <string name="done_since_all_time">Altijd</string>
+    <string name="done_since_menu_title">Klaar tonen sinds</string>
+    <string name="done_since_pick_date">Kies een datum…</string>
+    <string name="done_since_this_month">Deze maand</string>
+    <string name="done_since_this_week">Deze week</string>
+    <string name="done_since_this_year">Dit jaar</string>
+    <string name="done_since_today">Vandaag</string>
     <string name="empty_assigned">Nog geen taken toegewezen! Kom later terug of maak taken voor je team.</string>
     <string name="empty_default">Laten we \"%1$s\" vullen! Voeg je eerste taak toe om te beginnen.</string>
     <string name="empty_default_no_name">Tijd om georganiseerd te worden! Voeg je eerste taak toe om te beginnen.</string>
