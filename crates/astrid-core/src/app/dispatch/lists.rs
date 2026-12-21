@@ -392,6 +392,10 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
         "color": list.display_color(),
         "colorChoices": rows::list_picks::LIST_COLOR_PALETTE,
         "privacy": list.privacy,
+        // What a viewer of a public list may do (ADEV-1074): `permissions::access_of` treats a
+        // public list with no type as copy-only, so a shell building a list for `composer` or
+        // `listAccess` from this answer needs it to offer a collaborative list's box.
+        "publicListType": list.public_list_type,
         // The list's picture as stored (task 3a913e52); where to draw it from is `listImage`.
         "imageUrl": list.image_url,
         "isFavorite": list.is_favorite.unwrap_or(false),
