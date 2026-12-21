@@ -16,7 +16,7 @@ astrid-ios `main` `f70d18ef`, 2026-12-20 (ADEV-1023).
 | astrid-web | **Audited in full** (groups W1–W25 below), every row with `file:line`. |
 | astrid-ios (iPhone, iPad, Mac) | **Audited** (groups AP1–AP14 below; ADEV-1023, astrid-ios `main` `f70d18ef`). The web rows' iOS cells are filled from the same read. |
 | astrid-android | Not read. The Mac run that audited iOS could not read the Android checkout; follow-up task filed. |
-| astrid-windows | **Emitter side only** (rows WN1–WN5, ADEV-1064, core `ae37d71`). Windows' own source is not read. |
+| astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`). The rest of Windows' own source is not read. |
 
 A client audit adds its rows under *Rows by client* with the same columns and a verdict. Rows
 already settled elsewhere are cited by id (`A7`, `L12`, `DS39`) and not restated:
@@ -45,6 +45,9 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X9 | Mac | Scrolling closes the task pop-out (AP7) | A pointer and scroll wheel, no touch pan to conflict with | agent, 2026-12-20; Jon can override |
 | X10 | Windows | No `ocean` theme dictionary: Ocean is one surface painted behind the chrome, not a third theme (WN1) | WinUI resolves only `Default`, `Light`, `Dark` and `HighContrast`; it has no third theme to select | agent, 2026-12-21 (ADEV-1064); Jon can override |
 | X11 | Windows | `AccentFillColorDefaultBrush` and the other WinUI accent-button keys are set to `accent`, `accent-hover` and `accent-text`, and left out of `HighContrast` (WN2) | WinUI derives a pale accent from `SystemAccentColor` unless the key is named; DS26 wants one accent fill in every theme. In `HighContrast` the system-colour brushes must win | agent, 2026-12-21 (ADEV-1064) |
+| X12 | Windows | A board card starts dragging after 4 px, the system drag rectangle (WN7) | SM_CXDRAG/SM_CYDRAG is the OS's own distance for a pointer. The `gesture.*` distances are touch numbers | agent, 2026-12-21 (ADEV-1078); Jon can override |
+| X13 | Windows | One layout: the shell always asks the core for the wide layout and has no width breakpoint (WN8) | A pointer desktop window keeps one layout, the way a narrowed web desktop tab should not become the phone layout (W1) | agent, 2026-12-21 (ADEV-1078); Jon can override. If he does, the fix is a Windows task that passes the window's size class |
+| X14 | Windows | The board-state symbols animate over their own periods, gear 8000 ms and sand 1500 ms (WN9) | The period belongs to the DS40/DS41 asset's motion, not to a UI transition; no client times them from a token | agent, 2026-12-21 (ADEV-1078); Jon can override |
 
 ## Rows by client — astrid-web
 
@@ -120,9 +123,29 @@ matching web row where there is one.
 | WN4 | Shell names that are not tokens | `design/README.md` (`AstridSurface`, `AstridSurfaceHover`; "a few more names that are not tokens"); `design/AstridTokens.xaml` aliases (DS9) | Windows' shell reads aliases, not token names | n/a | **EXC**-adjacent, no new row: core emits and hash-checks them, so they cannot drift. Recorded so the next audit does not rediscover them |
 | WN5 | Leading control width | the DS39 row (`design/README.md`) | `Astrid.App`'s 32-wide leading control against the 34 (comfortable) / 17 (compact) the text-column rule measures | iOS conformed in ADEV-454 | Not read here (needs the Windows checkout). Open: check against DS39, **BUG** if it differs for no platform reason |
 
+### Windows' own behaviour: motion, gesture, timing and size class (WN6–WN9)
+
+ADEV-1078, from Windows task beacf107 (ADEV-1015/1021/1027), read against astrid-windows `main`
+`61dacef` and core `ae37d71`. The shell already draws every animation from the tokens
+(`AstridPanelMs`, the `AstridSpring*` pair and `AstridCompletePopScale`, which `DesignTokenTests`
+checks), and the design budget counts exactly one literal duration (`motion.durations` = 1). These
+are the rows left. Paths below are astrid-windows'.
+
+| # | Group | Where (Windows) | What the client decides | Web | Verdict → core name |
+|---|---|---|---|---|---|
+| WN6 | Notice dwell | `app/Astrid.App/Views/TaskRowsView.xaml.cs:251` (`NoticeShown`); `BoardView.xaml.cs:143` | The quick-add "added" notice and the selection notice stay for 2.5 s. No token answers this: `timing.banner-dismiss-ms` is 5000, and web's toasts range from 2000 to 5000 ms (W14) | Toasts at 2000–5000 ms, no shared number | **MOVE** `timing.notice-dismiss-ms`, and every client moves to it. A transient confirmation is not a banner, so pointing it at `banner-dismiss-ms` would be a **BUG**. The token is not added yet: a core task, then a pin bump and a one-line change on the Windows board |
+| WN7 | Drag start distance | `app/Astrid.App/Views/BoardCard.cs:35` (`DragThreshold`) | A board card starts dragging after 4 px: Windows' system drag rectangle (SM_CXDRAG/SM_CYDRAG). The `gesture.*` distances (swipe-min 20, drawer-drag-min 10) are touch numbers. Windows has no swipe, drawer, edge-pop or long-press of its own: RightTapped and Holding are the OS's | W5 (`gesture.*` tokens) | **EXC** X12 |
+| WN8 | No size class | `app/Astrid.App.ViewModels/ProjectBoardViewModel.cs:137,542` (`wide: true`); no width breakpoint anywhere in the shell | A Windows window can be narrowed below `size-class-wide-min-width` (1100) and still gets the wide project view | W1 | **EXC** X13 for now. Jon can override, and then it is a **BUG** with a Windows fix that passes the window's size class |
+| WN9 | Board-state symbol motion | `app/Astrid.App/Views/BoardColumnSymbolView.cs:45-46` | Gear 8000 ms and sand 1500 ms periods, from the DS40/DS41 assets' own motion. No token | none | **EXC** X14. If the SVGs stop carrying their own timing, **MOVE** the periods into `motion.*` beside the assets |
+
+None of these needs a Windows code change today, since nothing in the shell has a token to take.
+When WN6's token lands, the Windows adoption is a pin bump plus a one-line change, filed back on
+the Windows board.
+
 **Not yet audited:** astrid-android. Start from the open rows of the DS register for it. Add rows
-here in the same columns. Windows rows WN1–WN5 are the emitter-side half: a full read of
-astrid-windows' own behaviour (the way the web and iOS audits above were done) is still open.
+here in the same columns. Windows rows WN1–WN5 are the emitter-side half; WN6–WN9 are the first
+read of astrid-windows' own behaviour. The rest of that read (the way the web and iOS audits above
+were done) is still open.
 
 ## Method
 
