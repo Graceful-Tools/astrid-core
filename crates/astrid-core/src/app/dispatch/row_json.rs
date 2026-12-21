@@ -476,6 +476,9 @@ fn badge_map(
 /// ordering are [`astrid_rules::rows::sidebar::sections`]' and nobody else's. With the
 /// `project_mode` flag it adds the Projects section over the cached projects (AWTD-1681).
 fn sidebar(app: &App, current_user_id: Option<String>) -> Response {
+    // Absent means the signed-in reader (ADEV-1077), as the other commands read the session.
+    let current_user_id =
+        current_user_id.or_else(|| app.context.account().current_user_id().ok().flatten());
     let lists = match app.context.lists().all() {
         Ok(lists) => lists,
         Err(error) => return Response::failed(error.into()),
