@@ -1312,6 +1312,15 @@
   <data name="feedback_title" xml:space="preserve">
     <value>Problem melden</value>
   </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>Auch in {0}</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>Auch in einer Liste, die du nicht sehen kannst</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>In einer öffentlichen Liste</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Alle</value>
   </data>
@@ -1335,6 +1344,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>Jemand anderen</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>Filtern</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>Gefiltert</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>Erledigte Aufgaben</value>
@@ -1372,20 +1390,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>Listen</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>Auch in {0}</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>Auch in einer Liste, die du nicht sehen kannst</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>In einer Liste</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>Ohne Liste</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>In einer öffentlichen Liste</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>Priorität</value>
@@ -1395,15 +1404,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Wiederholt sich nicht</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>Filtern</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Filter</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>Gefiltert</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>Alle</value>
@@ -2200,6 +2200,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>Alle Listen</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>Alle Prioritäten</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>Alle Aufgaben</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>Zugewiesen von</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>Automatisch</value>
   </data>
@@ -2208,6 +2217,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>Alle Filter löschen</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>Erstellungsdatum</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>Benutzerdefiniert</value>
@@ -2221,6 +2233,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>Liste löschen</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>Fälligkeitsdatum</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>Liste bearbeiten</value>
   </data>
@@ -2232,6 +2247,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>Höchste</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>In einer Liste</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>Zu erledigen + Kürzlich erledigt</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>Liste verlassen</value>
@@ -2247,6 +2268,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>Listenbild</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>Listenmitgliedschaft</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>Listenname</value>
@@ -2275,6 +2299,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>Manuell</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>Ich</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>Mittel</value>
   </data>
@@ -2299,11 +2326,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>Nächste Woche</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>Kein Datum</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>Noch keine Mitglieder</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>Keine</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>In keiner Liste</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>Nicht ich (Andere)</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>Nicht wiederholend</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>Überfällig</value>
@@ -2338,6 +2377,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>Agent entfernen</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>Wiederholend</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>Gespeicherter Filter</value>
   </data>
@@ -2347,8 +2389,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>Sortieren &amp; Filtern</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>Sortieren nach</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>Richtlinie</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>Aufgabenabschluss</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>Aufgabenersteller</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>Dieser Monat</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>Diese Woche</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>Morgen</value>
@@ -4249,14 +4306,14 @@
   <data name="sort" xml:space="preserve">
     <value>Sortieren nach</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>Nach Liste gruppiert</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>Automatisch</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>Hinzugefügt am</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>Nach Liste gruppiert</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>Meine Reihenfolge</value>

@@ -237,6 +237,14 @@ the one-line PR; that is the safety net, not the procedure.
   (`kind`, `titleKey`, `isSelected`, and `start` — the local day a preset reaches back to), the
   `weekStart` (`1`, Monday) and `menuTitleKey`; `ViewOptions` and `DoneSincePick` are in `wire.json`.
   The strings are `done_since.*` in all twelve languages (web's own words). The sort and filter
-  option sets are the existing `filterOptions`. Web (`lib/board-done-since.ts`,
+  option sets are `listFilterOptions` (below). Web (`lib/board-done-since.ts`,
   `filter-options.tsx`) and iOS (`DoneSince.swift`, `ListSortFiltersTab.swift`) re-pin and call it
   in their own tasks. Fixture: `contracts/fixtures/view-options.json`.
+- **List Sort & Filters (ADEV-1053, CONTRACTS D81).** The rules door answers
+  `{"kind":"listFilterOptions","list":…,"lists":[…],"policyStated":…}` with `{ isFiltered, groups }`:
+  iOS's sort and filter choices in iOS's order, under iOS's keys (`lists.*`, `tasks.*`), Recently
+  completed and a conditional Policy sort included; `FilterOptions` is in `wire.json`. The
+  `filterOptions` command answers the same groups. **The keys changed**: the old `filter.*` and
+  `sort.*` keys are now in the Windows section only, under their resw names, so astrid-windows keeps
+  its words until it re-pins; Android and web draw the new keys when they re-pin. Fixture:
+  `contracts/fixtures/list-filter-options.json`.

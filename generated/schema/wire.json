@@ -1737,6 +1737,25 @@
       ],
       "type": "object"
     },
+    "FilterOptions": {
+      "description": "What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the\nsaved choice ticked — the `listFilterOptions` rule (ADEV-1053), and what `filterOptions` answers\nbeside the list's default-view flags.",
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/FilterGroup"
+          },
+          "type": "array"
+        },
+        "isFiltered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isFiltered",
+        "groups"
+      ],
+      "type": "object"
+    },
     "FilterPick": {
       "description": "One choice, and whether the list is set to it.",
       "properties": {
@@ -5316,6 +5335,9 @@
     "filterGroup": {
       "$ref": "#/$defs/FilterGroup"
     },
+    "filterOptions": {
+      "$ref": "#/$defs/FilterOptions"
+    },
     "githubApp": {
       "$ref": "#/$defs/GithubApp"
     },
@@ -5432,6 +5454,7 @@
     "assigneeOption",
     "filterGroup",
     "viewState",
+    "filterOptions",
     "listPicks",
     "listToggles",
     "listDefaultPicks",

@@ -608,9 +608,20 @@ pub enum Rule {
         #[serde(default)]
         window: Option<crate::model::RecentlyCompletedWindow>,
     },
+    /// A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in
+    /// iOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).
+    /// `lists` are the other lists "Also in" may offer; `policyStated` offers the Policy sort.
+    /// What the `filterOptions` command answers, asked synchronously of the list the shell holds.
+    ListFilterOptions {
+        list: Box<crate::model::TaskList>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        policy_stated: bool,
+    },
     /// The board's Done-since periods, the week they count in and, given the person's local
     /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
-    /// filter option sets are `filterOptions`.
+    /// filter option sets are `listFilterOptions`.
     ViewOptions {
         /// The saved period kind; absent is the default, `this_week`.
         #[serde(default)]
@@ -1754,6 +1765,15 @@ pub fn run(rule: Rule) -> Response {
         Rule::RecentlyCompletedPicks { window } => Response::ok(
             crate::rows::recently_completed_picks::picks(window.as_ref()),
         ),
+        Rule::ListFilterOptions {
+            list,
+            lists,
+            policy_stated,
+        } => Response::ok(crate::rows::filter_picks::options(
+            &list,
+            &lists,
+            policy_stated,
+        )),
         Rule::ViewOptions { done_since, today } => Response::ok(
             crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),

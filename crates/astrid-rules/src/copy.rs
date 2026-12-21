@@ -37,7 +37,6 @@ use std::collections::BTreeSet;
 
 use crate::board::EMPTY_MESSAGE_KEYS;
 use crate::decisions::{RATING_KEY_PREFIX, RATING_LABEL_KEYS};
-use crate::model::TaskList;
 use crate::parse::quick_add::PLACEHOLDER_KEYS;
 use crate::plurals;
 use crate::rows::{due_picks, filter_picks, list_default_picks, reminder_picks, repeat};
@@ -54,18 +53,9 @@ use crate::smart_tasks;
 pub fn keys() -> Vec<String> {
     let mut keys: BTreeSet<String> = BTreeSet::new();
 
-    // The filter sheet. `groups` takes the list only to mark the current choice, so any list
-    // yields every key; a synthetic one keeps this free of a second table of what is offered.
-    for group in filter_picks::groups(&TaskList::new("", "")) {
-        keys.insert(group.title_key.to_string());
-        keys.extend(group.picks.iter().map(|pick| pick.title_key.to_string()));
-    }
-
-    // The "Also in {list}" picks are built per list, so the table above never holds their keys.
-    keys.insert(filter_picks::ALSO_IN_KEY.to_string());
-    keys.insert(filter_picks::ALSO_IN_UNAVAILABLE_KEY.to_string());
-    // The project view's List sort (ADEV-786) is offered only by `project_view_groups`.
-    keys.insert(filter_picks::PROJECT_SORT_LIST_KEY.to_string());
+    // The filter sheet, its conditional picks included: Policy, public lists, "Also in {list}"
+    // and the project view's List sort (ADEV-1053, ADEV-736, ADEV-786).
+    keys.extend(filter_picks::keys().into_iter().map(str::to_string));
 
     // The due picker's quick dates and times.
     keys.extend(
@@ -213,14 +203,14 @@ mod tests {
             );
         }
 
-        // Every key is dotted but one. The sort group's title is the bare `sort` while its picks
-        // are `sort.auto`, `sort.priority` and the rest, where every other group's title matches
-        // its picks' prefix (`filter.due` over `filter.due.today`). That is the shape that makes
-        // a nested catalog format impossible — see `strings/README.md` — and it is pinned here
-        // rather than tidied, because astrid-windows' shipped `Strings.cs` looks it up under that
-        // name and a pinned client cannot be fixed by editing this repository.
+        // Every key is dotted. The sort group's title was the bare `sort` until the filter sheet
+        // took iOS's keys (ADEV-1053, `lists.sort_by`); a pinned Windows build keeps its own
+        // `Strings.cs` entry for it, and takes the new key with its next pin bump.
         let dotless: Vec<&String> = keys.iter().filter(|key| !key.contains('.')).collect();
-        assert_eq!(dotless, vec!["sort"], "a new dotless key needs a reason");
+        assert!(
+            dotless.is_empty(),
+            "a dotless key needs a reason: {dotless:?}"
+        );
     }
 
     /// The keys the clients already hand-copy are in here, by name. These are the ones a client
@@ -232,11 +222,12 @@ mod tests {
         for expected in [
             "repeating.one_time_only",
             "repeating.custom",
-            "filter.completion.recent",
-            "filter.any",
+            "lists.incomplete_completed_recently",
+            "lists.all",
             "lists.highest_priority",
-            "sort",
-            "sort.manual",
+            "lists.sort_by",
+            "lists.manual",
+            "lists.sort_policy",
             "picker.no_due_date",
             "picker.night",
             "reminder.none",

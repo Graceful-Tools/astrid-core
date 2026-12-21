@@ -4,7 +4,7 @@
 //! Web (`lib/board-done-since.ts`) and iOS (`Core/Board/DoneSince.swift`) each wrote down which
 //! periods the Done header offers and where the week starts, and a client may not hold a table of
 //! its own (CLAUDE.md rules 7 and 8). The sort and filter choice sets are the other half of W17;
-//! they are already [`super::filter_picks`] (`filterOptions`), in iOS's order.
+//! they are [`super::filter_picks`] (`listFilterOptions`), in iOS's order.
 //!
 //! - **What is offered.** Today, This week, This month, This year, Pick a date… and All time, in
 //!   that order. Pick a date carries the kind `date`: the shell collects the day itself.
