@@ -133,7 +133,7 @@ Left out, and why that seems safe (each one is a question for web, not a fact):
 - **`waitingWrite`, `waitingWake`, `waitingSettle`, `handBack`**: server-side writes.
 - **Shell presentation rules**: `shortcut`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
   `listChips`, `dayOffset`, `quickAddDefaults`, `reminderTriage`, `mentionTrigger`,
-  `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,
+  `mentionCandidates`, `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,
   `nesting`, `pluralCategory`, `customAgentName`, `brandColors`. These exist for the native
   shells. Web has its own components for each, and any one can join the set later at its
   marginal cost.
