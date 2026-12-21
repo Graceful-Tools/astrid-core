@@ -1878,9 +1878,13 @@ projection already decided Projects (D70), Favorites and Lists. It now also answ
 5. **My Tasks takes its badge like any entry**: the number in `badges` under its id, else what it
    arrived with. Unchanged; stated here so no shell counts it itself.
 
-The rules door's `sidebar` answers all of it; the App door's `sidebar` command does not take the
-public lists yet (the cache holds none), so Apple adopts them when it does. Locked by
-`contracts/fixtures/sidebar-projects.json`. Client halves wait on ADEV-1042.
+The rules door's `sidebar` answers all of it. **The App door's `sidebar` command now answers it too**
+(ADEV-1076): the viewer is `currentUserId`, and the candidates are the last `publicLists` answer,
+which the core keeps and splits by `publicListType` (`collaborative` is shared, the rest suggested).
+Before a catalogue has been fetched, or with no `currentUserId`, it answers as it did: both sections
+`null` and Lists drops nothing. A shell therefore calls `publicLists` once (and on refresh) and
+reads the sections from `sidebar`. Locked by `contracts/fixtures/sidebar-projects.json`. Client
+halves wait on ADEV-1042.
 
 ### D81 — the Sort & Filters sheet is iOS's: choices, order and keys (ADEV-1053)
 
