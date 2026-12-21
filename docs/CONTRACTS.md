@@ -2335,8 +2335,26 @@ a second, durations in `-ms`) and **`timing.*`** (milliseconds). Web reads
 **Width classes**, as the composer uses them: `compact` is the phone's one pane, `regular` the
 split layout (every iPad, and a phone regular in both size classes, such as an unfolded foldable:
 `Core/Layout/iPadPaneLayout.swift` `usesSplitLayout`), and `wide` the split layout with the list
-picker pinned as a third pane. A row below that does not name a class holds in all three. The pixel
-thresholds that decide the class on web are ADEV-1021's.
+picker pinned as a third pane. A row below that does not name a class holds in all three.
+
+**The one size-class definition** (ADEV-1021). iOS decides the class by device, not by width:
+every iPad splits (`usesSplitLayout`), and an iPad shows the third pane in landscape (window wider
+than tall, the keyboard ignored) when the person's setting allows it
+(`Views/Tasks/iPadTaskManagerView.swift`, `Core/Layout/iPadPaneLayout.swift`). A client that only
+knows its width reproduces that with two thresholds, each the width of the window, in points or CSS
+pixels:
+
+| Class | Width | Why this number |
+|---|---|---|
+| `compact` | below `layout.size-class-regular-min-width` (744) | 744 is the narrowest iPad (iPad mini, portrait). Every iPhone in portrait is narrower |
+| `regular` | from 744, below `layout.size-class-wide-min-width` (1100) | every iPad in portrait is 744 to 1032 wide |
+| `wide` | from 1100 | every iPad in landscape is 1133 or wider. Equal to `layout.three-column-breakpoint`, which stays as its alias for the Mac |
+
+The class picks the layout **and nothing else**. A narrowed desktop window is `compact` and gets
+the phone's layout, but it keeps the pointer's input model. A client decides touch gestures (row
+swipes, pull-to-refresh, the edge drawer) by whether the pointer is coarse, never by user agent and
+never by the class. An iPhone in landscape is wider than 744 and still `compact` on iOS, because it
+is not an iPad. A width-only client draws it `regular`, and that is accepted.
 
 **A system default is not a value.** Where iOS hands a behaviour to UIKit without setting a number
 (a navigation push, a sheet's drag-to-dismiss), this section says what UIKit does. Any number not
@@ -2513,6 +2531,35 @@ DS43's `layout.toast-*`). It enters on `motion.banner-spring` (a critically damp
 `motion.panel`'s 300) and leaves after `timing.banner-dismiss-ms` (5000), and a new banner restarts
 the clock (`Core/Platform/AppActions.swift`). **iOS has no undo toast**, for delete or anything else,
 so a client adds none.
+
+### Waits, debounces and press slop (ADEV-1021)
+
+These values were read from astrid-ios at `origin/main` `f70d18ef`, with paths under `Astrid App/`.
+
+| Token | Value | What waits | iOS source |
+|---|---|---|---|
+| `timing.search-debounce-ms` | 300 | a search that asks the server: people to add to a list, a user picker | `Views/Lists/AddMemberSheet.swift` |
+| `timing.mention-filter-debounce-ms` | 100 | narrowing the `@` mention list as the person types | `Views/Tasks/CommentSectionViewEnhanced.swift` |
+| `timing.autosave-debounce-ms` | 300 | saving a setting after the last change: user settings, My Tasks filters | `Models/UserSettingsService.swift`, `Models/MyTasksPreferences.swift` |
+| `timing.copy-feedback-ms` | 2000 | how long "Copied" shows after a copy control | `Core/Platform/AgentHubRows.swift`, `Core/Platform/ConnectionsScreen.swift`, `Views/Components/ShareTargetView.swift` |
+| `timing.saved-feedback-ms` | 1000 | how long an inline "Saved" shows | `Views/Lists/ListDefaultsView.swift` |
+| `gesture.long-press-slop` | 10 | how far a finger may move during `gesture.long-press-ms` before the press is a scroll instead | SwiftUI's `onLongPressGesture` default `maximumDistance`, which `Views/Lists/ListRowView.swift` leaves unset |
+
+- **Search over tasks the client already holds has no debounce.** iOS filters on every keystroke
+  (`Views/Tasks/TaskListView.swift`, `.task(id:)`), so a local task search adds none. One debounce
+  applies to the same search on every surface: web's 200 and 300 for one search is a bug.
+- **Text is saved when the field is left, not on a timer.** The title saves when it loses focus,
+  and the title and description save again when the details close
+  (`Views/Tasks/TaskDetailViewNew.swift`). `autosave-debounce-ms` is for toggles and pickers only.
+  iOS's custom list colour waits 400 (`Views/Components/ListColorSwatches.swift`), an outlier
+  that should follow the token.
+- **iOS's copy feedback has one outlier.** The task identifier in the detail header shows "Copied" for
+  1.5 s (`Views/Tasks/TaskDetailHeaderBar.swift`) and should follow the token.
+- **Pull-to-refresh is the platform's own** (`.refreshable`, `Views/Components/ConditionalRefreshable.swift`).
+  iOS sets no distance, so there is no token. A client without a native control uses its
+  platform's own, offers it only to a coarse pointer, and never chooses it by user agent.
+- **There is no parallax.** iOS scrolls nothing at a different rate from its content. A client's
+  parallax is a divergence to remove, not a `motion.parallax` token.
 
 ### Motion tokens and reduced motion
 
