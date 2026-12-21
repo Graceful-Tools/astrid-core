@@ -3330,6 +3330,33 @@
       ],
       "type": "object"
     },
+    "PublicSection": {
+      "description": "One public section: at most [`PUBLIC_SECTION_CAP`] rows, and whether a \"See all\" link follows.",
+      "properties": {
+        "lists": {
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "seeAll": {
+          "description": "`total` is more than the rows shown.",
+          "type": "boolean"
+        },
+        "total": {
+          "description": "How many the reader could see in all, so \"See all\" can say so.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lists",
+        "total",
+        "seeAll"
+      ],
+      "type": "object"
+    },
     "RecentlyCompletedPick": {
       "description": "One row of the picker.",
       "properties": {
@@ -3699,6 +3726,13 @@
           ],
           "description": "My Tasks: what you are holding, wherever it lives. Above the favourites, because it is the\nview the app opens on rather than one of the lists. `None` when the caller did not ask for\nit — it is synthesised and has no row on the server, so only the caller can say."
         },
+        "order": {
+          "description": "[`SECTION_ORDER`], on the wire so a shell does not restate it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "projects": {
           "description": "Projects, each with its lists (AWTD-1681). `None` when no section is drawn — Project Mode\nis off for this reader, or they can see no project (web draws no heading then either).\nNever an empty array.",
           "items": {
@@ -3708,9 +3742,32 @@
             "array",
             "null"
           ]
+        },
+        "publicLists": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicSection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Suggested public lists, copy-only, that the reader does not manage. As above."
+        },
+        "publicSharedLists": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicSection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Public lists anyone may add to that the reader does not manage (ADEV-1042). `None` when the\ncaller passed no [`PublicLists`] or none are left to show."
         }
       },
       "required": [
+        "order",
         "favorites",
         "lists"
       ],

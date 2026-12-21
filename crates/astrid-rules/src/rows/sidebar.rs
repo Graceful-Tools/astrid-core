@@ -19,13 +19,31 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::model::{Project, TaskList};
+use crate::model::{Privacy, Project, TaskList};
+use crate::permissions::{access_of, can_manage_list};
+
+/// The sidebar's sections top to bottom (ADEV-1042, docs/CONTRACTS.md D80). Each name is the
+/// field of [`Sections`] that holds the section, so a shell walks this and reads the field rather
+/// than carrying its own order. A section with nothing to draw is skipped by the shell.
+pub const SECTION_ORDER: [&str; 6] = [
+    "myTasks",
+    "favorites",
+    "projects",
+    "lists",
+    "publicSharedLists",
+    "publicLists",
+];
+
+/// The most rows either public section shows; the rest are behind its "See all" link.
+pub const PUBLIC_SECTION_CAP: usize = 2;
 
 /// The sidebar's sections, in the order they are drawn down the side.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Sections {
+    /// [`SECTION_ORDER`], on the wire so a shell does not restate it.
+    pub order: Vec<&'static str>,
     /// My Tasks: what you are holding, wherever it lives. Above the favourites, because it is the
     /// view the app opens on rather than one of the lists. `None` when the caller did not ask for
     /// it — it is synthesised and has no row on the server, so only the caller can say.
@@ -39,6 +57,33 @@ pub struct Sections {
     /// is off for this reader, or they can see no project (web draws no heading then either).
     /// Never an empty array.
     pub projects: Option<Vec<SidebarProject>>,
+    /// Public lists anyone may add to that the reader does not manage (ADEV-1042). `None` when the
+    /// caller passed no [`PublicLists`] or none are left to show.
+    pub public_shared_lists: Option<PublicSection>,
+    /// Suggested public lists, copy-only, that the reader does not manage. As above.
+    pub public_lists: Option<PublicSection>,
+}
+
+/// One public section: at most [`PUBLIC_SECTION_CAP`] rows, and whether a "See all" link follows.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct PublicSection {
+    pub lists: Vec<TaskList>,
+    /// How many the reader could see in all, so "See all" can say so.
+    pub total: usize,
+    /// `total` is more than the rows shown.
+    pub see_all: bool,
+}
+
+/// The public lists a caller holds, and who is reading them (ADEV-1042). `viewer_id` is needed
+/// because a public list the reader owns or administers is already in Lists, and one they do not
+/// manage is not (web's `isListAdminOrOwner`).
+#[derive(Debug, Clone, Copy)]
+pub struct PublicLists<'a> {
+    pub viewer_id: &'a str,
+    pub shared: &'a [TaskList],
+    pub suggested: &'a [TaskList],
 }
 
 /// One project in the sidebar's Projects section (AWTD-1681): tapping it opens the project's
@@ -78,6 +123,21 @@ pub fn sections(
     badges: &HashMap<String, i64>,
     projects: Option<&[Project]>,
 ) -> Sections {
+    sections_with_public(lists, my_tasks, badges, projects, None)
+}
+
+/// [`sections`] plus the two public sections and the viewer's Lists rule (ADEV-1042, D80).
+///
+/// With `public`, Lists drops a public list the reader does not own or administer, as web does:
+/// those belong to the public sections, not to the reader's own places. Without it nothing is
+/// dropped, since there is no reader to judge by.
+pub fn sections_with_public(
+    lists: &[TaskList],
+    my_tasks: Option<TaskList>,
+    badges: &HashMap<String, i64>,
+    projects: Option<&[Project]>,
+    public: Option<PublicLists<'_>>,
+) -> Sections {
     let badged = |list: &TaskList| {
         let mut entry = list.clone();
         if let Some(count) = badges.get(&entry.id) {
@@ -109,15 +169,47 @@ pub fn sections(
     let mut rest: Vec<TaskList> = places
         .into_iter()
         .filter(|list| !list.is_favorite.unwrap_or(false))
+        .filter(|list| public.is_none_or(|p| !is_foreign_public(p.viewer_id, list)))
         .collect();
     rest.sort_by_key(|list| list.name.to_lowercase());
 
     Sections {
+        order: SECTION_ORDER.to_vec(),
         my_tasks: my_tasks.map(|entry| badged(&entry)),
         projects,
         favorites,
         lists: rest,
+        public_shared_lists: public.and_then(|p| public_section(p.viewer_id, p.shared)),
+        public_lists: public.and_then(|p| public_section(p.viewer_id, p.suggested)),
     }
+}
+
+/// A public list the reader does not own or administer.
+fn is_foreign_public(viewer_id: &str, list: &TaskList) -> bool {
+    list.privacy == Some(Privacy::Public) && !can_manage_list(viewer_id, &access_of(list))
+}
+
+/// A public section: the lists the reader does not manage, repeats collapsed to the first, in the
+/// order they arrived (the server ranks them), the first [`PUBLIC_SECTION_CAP`] shown.
+fn public_section(viewer_id: &str, candidates: &[TaskList]) -> Option<PublicSection> {
+    let mut seen = HashSet::new();
+    let offered: Vec<&TaskList> = candidates
+        .iter()
+        .filter(|list| !can_manage_list(viewer_id, &access_of(list)))
+        .filter(|list| seen.insert(list.id.as_str()))
+        .collect();
+    if offered.is_empty() {
+        return None;
+    }
+    Some(PublicSection {
+        total: offered.len(),
+        see_all: offered.len() > PUBLIC_SECTION_CAP,
+        lists: offered
+            .into_iter()
+            .take(PUBLIC_SECTION_CAP)
+            .cloned()
+            .collect(),
+    })
 }
 
 /// The Projects section (AWTD-1681, docs/CONTRACTS.md D70), over the places [`sections`] already
@@ -429,6 +521,69 @@ mod tests {
             Some(4)
         );
         assert_eq!(names(&sidebar.lists), ["Elsewhere", "Web"]);
+    }
+
+    fn public(id: &str, name: &str, owner: &str) -> TaskList {
+        let mut entry = list(id, name);
+        entry.privacy = Some(Privacy::Public);
+        entry.owner_id = Some(owner.into());
+        entry
+    }
+
+    fn held<'a>(shared: &'a [TaskList], suggested: &'a [TaskList]) -> PublicLists<'a> {
+        PublicLists {
+            viewer_id: "me",
+            shared,
+            suggested,
+        }
+    }
+
+    /// ADEV-1042: each public section shows two rows and says there are more; a list the reader
+    /// manages is in Lists, not here; repeats collapse.
+    #[test]
+    fn a_public_section_caps_at_two_and_skips_what_the_reader_manages_adev_1042() {
+        let shared = vec![
+            public("a", "A", "other"),
+            public("mine", "Mine", "me"),
+            public("a", "A", "other"),
+            public("b", "B", "other"),
+            public("c", "C", "other"),
+        ];
+
+        let sidebar =
+            sections_with_public(&[], None, &HashMap::new(), None, Some(held(&shared, &[])));
+
+        let section = sidebar.public_shared_lists.expect("a section");
+        assert_eq!(names(&section.lists), ["A", "B"]);
+        assert_eq!(section.total, 3);
+        assert!(section.see_all);
+        assert_eq!(sidebar.public_lists, None, "nothing suggested, no section");
+    }
+
+    /// ADEV-1042: exactly two is not "see all"; the Lists section keeps a public list the reader
+    /// owns and drops one they do not, only when the reader is known.
+    #[test]
+    fn lists_keep_only_public_lists_the_reader_manages_adev_1042() {
+        let lists = vec![
+            public("mine", "Mine", "me"),
+            public("theirs", "Theirs", "other"),
+            list("plain", "Plain"),
+        ];
+        let suggested = vec![public("s1", "S1", "other"), public("s2", "S2", "other")];
+
+        let known = sections_with_public(
+            &lists,
+            None,
+            &HashMap::new(),
+            None,
+            Some(held(&[], &suggested)),
+        );
+        let anonymous = sections(&lists, None, &HashMap::new(), None);
+
+        assert_eq!(names(&known.lists), ["Mine", "Plain"]);
+        assert_eq!(names(&anonymous.lists), ["Mine", "Plain", "Theirs"]);
+        assert!(!known.public_lists.expect("a section").see_all);
+        assert_eq!(known.order, SECTION_ORDER);
     }
 
     #[test]
