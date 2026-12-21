@@ -1605,6 +1605,44 @@ fn sidebar_projects_cases() -> Vec<Case> {
                 json!({ "projects": [{ "id": "astrid", "lists": [{ "id": "web", "taskCount": 4 }] }] }),
             ),
         ),
+        case(
+            "order/the-sections-top-to-bottom-are-named-on-the-wire",
+            rule,
+            sidebar(sidebar_lists(), Value::Null),
+            ok(json!({ "order": [
+                "myTasks", "favorites", "projects", "lists", "publicSharedLists", "publicLists",
+            ] })),
+        ),
+        case(
+            "public/each-public-section-shows-two-and-says-there-are-more-adev-1042",
+            rule,
+            json!({ "kind": "sidebar", "viewerId": "me", "lists": [],
+                    "publicSharedLists": [
+                        { "id": "a", "name": "A", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "mine", "name": "Mine", "privacy": "PUBLIC", "ownerId": "me" },
+                        { "id": "b", "name": "B", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "c", "name": "C", "privacy": "PUBLIC", "ownerId": "other" },
+                    ],
+                    "publicLists": [
+                        { "id": "s1", "name": "S1", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "s2", "name": "S2", "privacy": "PUBLIC", "ownerId": "other" },
+                    ] }),
+            ok(json!({
+                "publicSharedLists": { "lists": [{ "id": "a" }, { "id": "b" }], "total": 3, "seeAll": true },
+                "publicLists": { "lists": [{ "id": "s1" }, { "id": "s2" }], "total": 2, "seeAll": false },
+            })),
+        ),
+        case(
+            "public/lists-keep-a-public-list-only-when-the-reader-manages-it-adev-1042",
+            rule,
+            json!({ "kind": "sidebar", "viewerId": "me", "lists": [
+                        { "id": "mine", "name": "Mine", "privacy": "PUBLIC", "ownerId": "me" },
+                        { "id": "theirs", "name": "Theirs", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "plain", "name": "Plain" },
+                    ] }),
+            ok(json!({ "lists": [{ "id": "mine" }, { "id": "plain" }],
+                       "publicSharedLists": null, "publicLists": null })),
+        ),
     ]
 }
 

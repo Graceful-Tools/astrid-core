@@ -4730,6 +4730,28 @@
             "array",
             "null"
           ]
+        },
+        "publicLists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "publicSharedLists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "viewerId": {
+          "default": null,
+          "description": "The reader (ADEV-1042). With it, Lists drops public lists they do not manage and the\ntwo public sections below are answered; without it they are `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [

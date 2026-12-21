@@ -203,6 +203,14 @@ pub enum Rule {
         badges: std::collections::BTreeMap<String, i64>,
         #[serde(default)]
         projects: Option<Vec<crate::model::project::Project>>,
+        /// The reader (ADEV-1042). With it, Lists drops public lists they do not manage and the
+        /// two public sections below are answered; without it they are `null`.
+        #[serde(default)]
+        viewer_id: Option<String>,
+        #[serde(default)]
+        public_shared_lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        public_lists: Vec<crate::model::TaskList>,
     },
     /// One row of the multi-list board: `row_list_id`'s cards under the project's columns, in
     /// [`Rule::Board`]'s shape — see [`crate::board_rows::row_columns`] (AWTD-1676, D67).
@@ -1329,11 +1337,21 @@ pub fn run(rule: Rule) -> Response {
             my_tasks,
             badges,
             projects,
-        } => Response::ok(crate::rows::sidebar::sections(
+            viewer_id,
+            public_shared_lists,
+            public_lists,
+        } => Response::ok(crate::rows::sidebar::sections_with_public(
             &lists,
             my_tasks.map(|list| *list),
             &badges.into_iter().collect(),
             projects.as_deref(),
+            viewer_id
+                .as_deref()
+                .map(|viewer_id| crate::rows::sidebar::PublicLists {
+                    viewer_id,
+                    shared: &public_shared_lists,
+                    suggested: &public_lists,
+                }),
         )),
         Rule::BoardRow {
             row_list_id,

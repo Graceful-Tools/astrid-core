@@ -1859,6 +1859,29 @@ Projects get the same behaviour. This is a client-side presentation rule: nothin
 Clients implement this in their own tasks, each waiting on ADEV-885. Locked by this prose and not a
 fixture, since it is state a shell keeps and the core never sees.
 
+### D80 — the sidebar's section order, public caps and My Tasks badge (ADEV-1042)
+
+**Core-first, web's content with iOS's order** (design/EXCEPTIONS.md W9 and AP4). The `sidebar`
+projection already decided Projects (D70), Favorites and Lists. It now also answers:
+
+1. **Section order**, `order`: `myTasks`, `favorites`, `projects`, `lists`, `publicSharedLists`,
+   `publicLists` — each the name of the field holding the section. A shell walks it and draws what
+   is present; it keeps no order of its own.
+2. **Lists A–Z** (iOS wins the divergence): by name, case folded. Already the rule.
+3. **Public sections**: `publicSharedLists` (collaborative) and `publicLists` (suggested) each
+   `{ lists, total, seeAll }`: the lists the reader does **not** own or administer, repeats collapsed,
+   in the order the server ranked them, **at most 2** shown (`PUBLIC_SECTION_CAP`); `seeAll` is
+   `total > 2`. `null` when nothing is left. They are answered only when the caller says who the
+   reader is (`viewerId`) and passes the candidates (`publicSharedLists`, `publicLists`).
+4. **Lists drops a public list the reader does not manage**, as web does, again only when `viewerId`
+   is given.
+5. **My Tasks takes its badge like any entry**: the number in `badges` under its id, else what it
+   arrived with. Unchanged; stated here so no shell counts it itself.
+
+The rules door's `sidebar` answers all of it; the App door's `sidebar` command does not take the
+public lists yet (the cache holds none), so Apple adopts them when it does. Locked by
+`contracts/fixtures/sidebar-projects.json`. Client halves wait on ADEV-1042.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core
