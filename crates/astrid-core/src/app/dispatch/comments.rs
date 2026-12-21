@@ -82,8 +82,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                     // projection is shared: a refreshed comment must not draw differently from
                     // the screen it lands in.
                     let lists = app.store.lists().unwrap_or_default();
-                    let identifiers = match app.store.task(&task_id).ok().flatten() {
-                        Some(task) => identifier_context(app, &task, &lists),
+                    let task = app.store.task(&task_id).ok().flatten();
+                    let identifiers = match &task {
+                        Some(task) => identifier_context(app, task, &lists),
                         // No board to read keys from, but links still open on this server.
                         None => crate::identifier::LinkContext {
                             origin: app.context.client.base_url().to_string(),
@@ -92,6 +93,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                     };
                     let mut rows = rows::comment::rows(&comments, me.as_deref(), &identifiers);
                     fill_local_paths(app, &task_id, &mut rows);
+                    if let Some(task) = &task {
+                        fill_access(app, task, &lists, &mut rows);
+                    }
                     Response::ok(rows)
                 }
                 Err(error) => Response::failed(error.into()),
@@ -175,6 +179,29 @@ pub(super) fn identifier_context(
         crate::rows::detail::project_id_for_task(task, lists).as_deref(),
         app.context.client.base_url(),
     )
+}
+
+/// Fill each row's `canEdit` / `canDelete` from the `commentAccess` rule (ADEV-1075), so a shell
+/// never has to know the task's creator or the list's members. Both sites that project comments
+/// call this, so a refreshed comment cannot be allowed differently from the detail it lands in.
+pub(super) fn fill_access(
+    app: &App,
+    task: &crate::model::Task,
+    lists: &[crate::model::TaskList],
+    rows: &mut [rows::comment::CommentRow],
+) {
+    let me = app.context.account().current_user_id().ok().flatten();
+    let task = astrid_rules::comment_permissions::CommentTask {
+        creator_id: task.creator_id.clone(),
+        assignee_id: task.assignee_id.clone(),
+        lists: task
+            .effective_list_ids()
+            .iter()
+            .filter_map(|id| lists.iter().find(|list| &list.id == id))
+            .map(crate::permissions::access_of)
+            .collect(),
+    };
+    rows::comment::with_access(rows, me.as_deref(), &task);
 }
 
 pub(super) fn fill_local_paths(app: &App, task_id: &str, rows: &mut [rows::comment::CommentRow]) {

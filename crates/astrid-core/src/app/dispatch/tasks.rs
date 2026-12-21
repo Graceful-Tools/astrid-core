@@ -846,6 +846,7 @@ pub(super) fn task_detail(app: &App, task_id: &str) -> Response {
         &identifier_context(app, &task, &lists),
     );
     fill_local_paths(app, task_id, &mut comments);
+    fill_access(app, &task, &lists, &mut comments);
 
     // Subtasks are the children of this task, in the order they were added — the order somebody
     // breaking a task down expects to read them back in.

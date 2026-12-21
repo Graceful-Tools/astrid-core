@@ -845,6 +845,14 @@
           },
           "type": "array"
         },
+        "canDelete": {
+          "description": "Whether the reader may delete it: the author, the task's creator and assignee, and anyone\nwho manages a list the task is on. False from [`rows`] until filled in.",
+          "type": "boolean"
+        },
+        "canEdit": {
+          "description": "Whether the reader may edit it: the `commentAccess` answer (ADEV-1075). False from\n[`rows`], which is pure; filled in afterwards, as [`with_local_paths`] fills the paths.",
+          "type": "boolean"
+        },
         "content": {
           "type": "string"
         },
@@ -905,6 +913,8 @@
         "files",
         "isMine",
         "isSystem",
+        "canEdit",
+        "canDelete",
         "isReply",
         "indentRight",
         "blocks"

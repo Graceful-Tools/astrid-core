@@ -51,6 +51,12 @@ pub struct CommentRow {
     pub is_mine: bool,
     /// Nobody wrote it — the server did. Drawn as a centred note rather than as either voice.
     pub is_system: bool,
+    /// Whether the reader may edit it: the `commentAccess` answer (ADEV-1075). False from
+    /// [`rows`], which is pure; filled in afterwards, as [`with_local_paths`] fills the paths.
+    pub can_edit: bool,
+    /// Whether the reader may delete it: the author, the task's creator and assignee, and anyone
+    /// who manages a list the task is on. False from [`rows`] until filled in.
+    pub can_delete: bool,
     /// The comment this one answers, when it answers one (task 97c817dd).
     pub parent_id: Option<String>,
     /// Drawn nested under its parent. False for a reply whose parent is not in the thread, which
@@ -268,6 +274,8 @@ fn row(
         // system comment on the reader's own side.
         is_mine: me.is_some() && comment.author_id.as_deref() == me,
         is_system: comment.is_system(),
+        can_edit: false,
+        can_delete: false,
         parent_id: under.map(|(parent, _)| parent.clone()),
         is_reply: under.is_some(),
         indent_right: under
@@ -303,6 +311,24 @@ fn remote_name(comment: &Comment) -> Option<String> {
         .remote_author_login
         .as_deref()
         .map(|login| format!("@{login}"))
+}
+
+/// Say what `me` may do with each comment (ADEV-1075), from the rule in
+/// [`crate::comment_permissions`]. Signed out (`None`), nothing is allowed.
+///
+/// Split from [`rows`] for the same reason as [`with_local_paths`]: the projection stays a pure
+/// function of the comments, and the browser build, which lacks `markdown`, never sees it.
+pub fn with_access(
+    rows: &mut [CommentRow],
+    me: Option<&str>,
+    task: &crate::comment_permissions::CommentTask,
+) {
+    for row in rows.iter_mut() {
+        let access =
+            me.map(|me| crate::comment_permissions::access(me, row.author_id.as_deref(), task));
+        row.can_edit = access.is_some_and(|access| access.can_edit);
+        row.can_delete = access.is_some_and(|access| access.can_delete);
+    }
 }
 
 /// Say where each file's bytes already are, for the ones that are here.
