@@ -24,6 +24,7 @@ pub const CORE_OWNED: &[&str] = &[
     "results.json",
     "list-default-picks.json",
     "recently-completed-picks.json",
+    "mention-candidates.json",
     "board-rows.json",
     "task-attention.json",
     "board-view.json",
@@ -1802,6 +1803,244 @@ fn recently_completed_picks_cases() -> Vec<Case> {
             rule,
             ask(json!({ "kind": "since-day-of-month", "day": 15 })),
             ok(rows(None)),
+        ),
+    ]
+}
+
+/// The text of `mention-candidates.json` (ADEV-1041).
+pub fn mention_candidates_fixture() -> Result<String, String> {
+    render(
+        mention_candidates_cases(),
+        "crates/astrid-rules/src/parse/mentions.rs",
+        json!({
+            "canonicalSource": "astrid-web hooks/use-chat-mentions.ts and components/task-detail/CommentInputBar.tsx (mentionableUsers) — core-first (ADEV-1041, design/EXCEPTIONS.md W16 and AP3). Where the clients disagreed (the Mac's six of each, members only, completed tasks dropped) the core takes iOS: lists ten, tasks fifteen, completed tasks last rather than dropped.",
+        }),
+    )
+}
+
+/// Who and what `@`, `#` and `!` offer (ADEV-1041): the people, the order and the limits, which
+/// web, iOS and the Mac each decided for themselves.
+///
+/// The rows are spelled out rather than computed, so the fixture cannot agree with the rule by
+/// sharing its code.
+fn mention_candidates_cases() -> Vec<Case> {
+    let rule = "parse::mentions::suggestions";
+    let person = |id: &str, name: &str, agent: bool| json!({ "id": id, "name": name, "email": format!("{id}@x.io"), "isAIAgent": agent });
+    let ask = |trigger_kind: &str, query: &str, extra: Value| {
+        let mut request = json!({
+            "kind": "mentionCandidates",
+            "triggerKind": trigger_kind,
+            "query": query,
+            "task": { "id": "t1", "title": "Plan" },
+        });
+        if let (Value::Object(request), Value::Object(extra)) = (&mut request, extra) {
+            request.extend(extra);
+        }
+        request
+    };
+    let row = |kind: &str, id: &str, label: &str, secondary: Value, agent: bool, done: bool| {
+        json!({
+            "kind": kind, "id": id, "label": label, "secondary": secondary,
+            "isAgent": agent, "completed": done,
+        })
+    };
+
+    // The task is Carol's, assigned to the reader; list `l1` is Owen's with Dana a member and
+    // Carol an admin; Astrid is the account's agent.
+    let people = json!({
+        "task": {
+            "id": "t1", "title": "Plan", "listIds": ["l1"],
+            "creator": person("carol", "Carol", false),
+            "assignee": person("me", "Me", false),
+        },
+        "lists": [{
+            "id": "l1", "name": "Work",
+            "owner": person("owen", "Owen", false),
+            "listMembers": [{ "userId": "dana", "role": "member", "user": person("dana", "Dana", false) }],
+            "admins": [person("carol", "Carol", false)],
+        }],
+        "users": [person("ai-agent-astrid", "Astrid", true), person("me", "Me", false)],
+        "me": "me",
+    });
+    let astrid = row(
+        "mention",
+        "ai-agent-astrid",
+        "Astrid",
+        json!("ai-agent-astrid@x.io"),
+        true,
+        false,
+    );
+    let carol = row(
+        "mention",
+        "carol",
+        "Carol",
+        json!("carol@x.io"),
+        false,
+        false,
+    );
+    let owen = row("mention", "owen", "Owen", json!("owen@x.io"), false, false);
+    let dana = row("mention", "dana", "Dana", json!("dana@x.io"), false, false);
+
+    // Twelve real lists, a virtual one and a status column.
+    let mut many_lists: Vec<Value> = (0..12)
+        .map(|i| json!({ "id": format!("l{i}"), "name": format!("List {i}") }))
+        .collect();
+    many_lists.push(json!({ "id": "today", "name": "Today", "isVirtual": true }));
+    many_lists.push(json!({ "id": "ready", "name": "Ready", "listType": "status" }));
+    let list_row = |i: usize, secondary: Value| {
+        row(
+            "list",
+            &format!("l{i}"),
+            &format!("List {i}"),
+            secondary,
+            false,
+            false,
+        )
+    };
+
+    // Twenty unfinished tasks in `l1`, edited a minute apart, and one older one elsewhere.
+    let mut crowd: Vec<Value> = (0..20)
+        .map(|i| {
+            json!({
+                "id": format!("c{i:02}"), "title": format!("Chore {i}"), "listIds": ["l1"],
+                "updatedAt": format!("2026-09-01T00:{i:02}:00Z"),
+            })
+        })
+        .collect();
+    crowd.push(json!({
+        "id": "far", "title": "Chore far", "listIds": ["other"], "updatedAt": "2026-09-09T00:00:00Z",
+    }));
+    let crowd_rows: Vec<Value> = (5..20)
+        .rev()
+        .map(|i| {
+            row(
+                "task",
+                &format!("c{i:02}"),
+                &format!("Chore {i}"),
+                json!("Groceries"),
+                false,
+                false,
+            )
+        })
+        .collect();
+
+    vec![
+        case(
+            "mention/the-agent-then-the-creator-then-each-list-s-people-never-the-reader",
+            rule,
+            ask("mention", "", people.clone()),
+            ok(json!([astrid, carol, owen, dana])),
+        ),
+        case(
+            "mention/what-was-typed-matches-a-name-in-any-case",
+            rule,
+            ask("mention", "DA", people.clone()),
+            ok(json!([dana])),
+        ),
+        case(
+            "mention/what-was-typed-matches-an-email-too",
+            rule,
+            ask("mention", "owen@", people.clone()),
+            ok(json!([owen])),
+        ),
+        case(
+            "mention/the-reader-is-never-offered-even-when-typed",
+            rule,
+            ask("mention", "me", people),
+            ok(json!([])),
+        ),
+        case(
+            "list/real-lists-only-ten-at-most",
+            rule,
+            ask("list", "", json!({ "lists": many_lists })),
+            ok(Value::Array(
+                (0..10).map(|i| list_row(i, Value::Null)).collect(),
+            )),
+        ),
+        case(
+            "list/the-query-narrows-before-the-limit",
+            rule,
+            ask("list", "list 1", json!({ "lists": many_lists })),
+            ok(json!([
+                list_row(1, Value::Null),
+                list_row(10, Value::Null),
+                list_row(11, Value::Null)
+            ])),
+        ),
+        case(
+            "list/sharing-is-the-secondary-line",
+            rule,
+            ask(
+                "list",
+                "",
+                json!({ "lists": [
+                { "id": "a", "name": "Alone", "privacy": "PRIVATE" },
+                { "id": "s", "name": "Team", "privacy": "SHARED" },
+                { "id": "p", "name": "Open", "privacy": "PUBLIC" },
+            ] }),
+            ),
+            ok(json!([
+                row("list", "a", "Alone", Value::Null, false, false),
+                row("list", "s", "Team", json!("Shared"), false, false),
+                row("list", "p", "Open", json!("Public"), false, false),
+            ])),
+        ),
+        case(
+            "task/the-open-list-first-unfinished-before-finished-newest-edit-first",
+            rule,
+            ask(
+                "task",
+                "buy",
+                json!({
+                    "selectedListId": "l1",
+                    "lists": [{ "id": "l1", "name": "Groceries" }, { "id": "other", "name": "Elsewhere" }],
+                    "tasks": [
+                        { "id": "a", "title": "Buy apples", "listIds": ["other"], "updatedAt": "2026-09-01T00:00:00Z" },
+                        { "id": "b", "title": "Buy bread", "listIds": ["l1"], "completed": true, "updatedAt": "2026-09-05T00:00:00Z" },
+                        { "id": "c", "title": "Buy cheese", "listIds": ["l1"], "updatedAt": "2026-09-02T00:00:00Z" },
+                        { "id": "d", "title": "Buy dates", "listIds": ["l1"], "updatedAt": "2026-09-04T00:00:00Z" },
+                        { "id": "e", "title": "Sell eggs", "listIds": ["l1"], "updatedAt": "2026-09-06T00:00:00Z" },
+                    ],
+                }),
+            ),
+            ok(json!([
+                row("task", "d", "Buy dates", json!("Groceries"), false, false),
+                row("task", "c", "Buy cheese", json!("Groceries"), false, false),
+                row("task", "b", "Buy bread", json!("Groceries"), false, true),
+                row("task", "a", "Buy apples", json!("Elsewhere"), false, false),
+            ])),
+        ),
+        case(
+            "task/fifteen-at-most-and-the-open-list-fills-them-before-another-list-s-newer-task",
+            rule,
+            ask(
+                "task",
+                "chore",
+                json!({
+                    "selectedListId": "l1",
+                    "lists": [{ "id": "l1", "name": "Groceries" }, { "id": "other", "name": "Elsewhere" }],
+                    "tasks": crowd,
+                }),
+            ),
+            ok(Value::Array(crowd_rows)),
+        ),
+        case(
+            "task/no-open-list-orders-everything-by-state-then-edit",
+            rule,
+            ask(
+                "task",
+                "",
+                json!({ "tasks": [
+                { "id": "old", "title": "Old", "updatedAt": "2026-09-01T00:00:00Z" },
+                { "id": "done", "title": "Done", "completed": true, "updatedAt": "2026-09-09T00:00:00Z" },
+                { "id": "new", "title": "New", "updatedAt": "2026-09-02T00:00:00Z" },
+            ] }),
+            ),
+            ok(json!([
+                row("task", "new", "New", Value::Null, false, false),
+                row("task", "old", "Old", Value::Null, false, false),
+                row("task", "done", "Done", Value::Null, false, true),
+            ])),
         ),
     ]
 }
@@ -5322,6 +5561,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
             "recently-completed-picks.json",
             recently_completed_picks_fixture()?,
         ),
+        ("mention-candidates.json", mention_candidates_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
