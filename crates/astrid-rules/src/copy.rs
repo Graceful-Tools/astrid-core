@@ -161,6 +161,13 @@ pub fn keys() -> Vec<String> {
             .map(str::to_string),
     );
 
+    // The board's Done-since menu (ADEV-1043).
+    keys.extend(
+        crate::rows::view_options::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // Connected / Not connected on an agent row (ADEV-441).
     keys.extend(
         crate::agent_connections::STATUS_KEYS

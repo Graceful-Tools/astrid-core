@@ -232,3 +232,11 @@ the one-line PR; that is the safety net, not the procedure.
   `{"kind":"since-date","date":…}`. Fixture: `contracts/fixtures/recently-completed-picks.json`.
   astrid-windows picks these up on its next pin bump; its Recently completed child task is
   unblocked by that bump.
+- **View options (ADEV-1043, W17/AP5).** On `main` the rules door answers
+  `{"kind":"viewOptions","doneSince":…,"today":"YYYY-MM-DD"}` with the board's Done-since menu
+  (`kind`, `titleKey`, `isSelected`, and `start` — the local day a preset reaches back to), the
+  `weekStart` (`1`, Monday) and `menuTitleKey`; `ViewOptions` and `DoneSincePick` are in `wire.json`.
+  The strings are `done_since.*` in all twelve languages (web's own words). The sort and filter
+  option sets are the existing `filterOptions`. Web (`lib/board-done-since.ts`,
+  `filter-options.tsx`) and iOS (`DoneSince.swift`, `ListSortFiltersTab.swift`) re-pin and call it
+  in their own tasks. Fixture: `contracts/fixtures/view-options.json`.

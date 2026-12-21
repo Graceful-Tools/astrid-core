@@ -81,6 +81,13 @@
     <string name="defaults_all_day">Весь день</string>
     <string name="delete">Удалить</string>
     <string name="done">Готово</string>
+    <string name="done_since_all_time">За всё время</string>
+    <string name="done_since_menu_title">Показывать готовое с</string>
+    <string name="done_since_pick_date">Выбрать дату…</string>
+    <string name="done_since_this_month">В этом месяце</string>
+    <string name="done_since_this_week">На этой неделе</string>
+    <string name="done_since_this_year">В этом году</string>
+    <string name="done_since_today">Сегодня</string>
     <string name="empty_assigned">Задач пока нет! Проверьте позже или создайте задачи для команды.</string>
     <string name="empty_default">Давайте заполним \"%1$s\"! Добавьте первую задачу, чтобы начать.</string>
     <string name="empty_default_no_name">Пора организоваться! Добавьте первую задачу, чтобы начать.</string>

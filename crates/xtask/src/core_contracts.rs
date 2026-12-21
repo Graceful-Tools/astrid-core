@@ -24,6 +24,7 @@ pub const CORE_OWNED: &[&str] = &[
     "results.json",
     "list-default-picks.json",
     "recently-completed-picks.json",
+    "view-options.json",
     "mention-candidates.json",
     "board-rows.json",
     "task-attention.json",
@@ -1807,6 +1808,17 @@ fn recently_completed_picks_cases() -> Vec<Case> {
     ]
 }
 
+/// The text of `view-options.json` (ADEV-1043).
+pub fn view_options_fixture() -> Result<String, String> {
+    render(
+        view_options_cases(),
+        "crates/astrid-rules/src/rows/view_options.rs",
+        json!({
+            "canonicalSource": "astrid-web lib/board-done-since.ts (DONE_SINCE_PRESETS, doneSinceCutoff) and astrid-ios Core/Board/DoneSince.swift, written out by hand: core-first (ADEV-1043). The sort and filter option sets are filterOptions, in iOS's order.",
+        }),
+    )
+}
+
 /// The text of `mention-candidates.json` (ADEV-1041).
 pub fn mention_candidates_fixture() -> Result<String, String> {
     render(
@@ -1816,6 +1828,115 @@ pub fn mention_candidates_fixture() -> Result<String, String> {
             "canonicalSource": "astrid-web hooks/use-chat-mentions.ts and components/task-detail/CommentInputBar.tsx (mentionableUsers) — core-first (ADEV-1041, design/EXCEPTIONS.md W16 and AP3). Where the clients disagreed (the Mac's six of each, members only, completed tasks dropped) the core takes iOS: lists ten, tasks fifteen, completed tasks last rather than dropped.",
         }),
     )
+}
+
+/// The Done-since menu and where each period starts (ADEV-1043).
+///
+/// Written out row by row so the fixture cannot agree with the rule by sharing its table.
+/// 2026-12-21 is a Monday.
+fn view_options_cases() -> Vec<Case> {
+    let rule = "rows::view_options";
+    let rows = |selected: &str, starts: [Option<&str>; 4]| {
+        let table = [
+            ("today", "done_since.today", starts[0]),
+            ("this_week", "done_since.this_week", starts[1]),
+            ("this_month", "done_since.this_month", starts[2]),
+            ("this_year", "done_since.this_year", starts[3]),
+            ("date", "done_since.pick_date", None),
+            ("all_time", "done_since.all_time", None),
+        ];
+        let picks: Vec<Value> = table
+            .into_iter()
+            .map(|(kind, key, start)| {
+                let mut pick =
+                    json!({ "kind": kind, "titleKey": key, "isSelected": kind == selected });
+                if let Some(start) = start {
+                    pick["start"] = json!(start);
+                }
+                pick
+            })
+            .collect();
+        ok(json!({
+            "weekStart": 1,
+            "menuTitleKey": "done_since.menu_title",
+            "doneSince": picks,
+        }))
+    };
+    let none = [None; 4];
+    vec![
+        case(
+            "unset/this-week-is-ticked-and-nothing-has-a-start",
+            rule,
+            json!({ "kind": "viewOptions" }),
+            rows("this_week", none),
+        ),
+        case(
+            "saved/all-time",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "all_time" }),
+            rows("all_time", none),
+        ),
+        case(
+            "saved/a-picked-date",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "date" }),
+            rows("date", none),
+        ),
+        case(
+            "unrecognised/a-kind-no-row-offers-ticks-nothing",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "last_decade" }),
+            rows("", none),
+        ),
+        case(
+            "starts/on-a-monday-the-week-starts-today",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2026-12-21" }),
+            rows(
+                "this_week",
+                [
+                    Some("2026-12-21"),
+                    Some("2026-12-21"),
+                    Some("2026-12-01"),
+                    Some("2026-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/on-a-sunday-the-week-started-six-days-ago",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2026-12-20" }),
+            rows(
+                "this_week",
+                [
+                    Some("2026-12-20"),
+                    Some("2026-12-14"),
+                    Some("2026-12-01"),
+                    Some("2026-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/a-week-can-begin-in-the-previous-year",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2027-01-01" }),
+            rows(
+                "this_week",
+                [
+                    Some("2027-01-01"),
+                    Some("2026-12-28"),
+                    Some("2027-01-01"),
+                    Some("2027-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/an-unreadable-day-gives-none",
+            rule,
+            json!({ "kind": "viewOptions", "today": "yesterday" }),
+            rows("this_week", none),
+        ),
+    ]
 }
 
 /// Who and what `@`, `#` and `!` offer (ADEV-1041): the people, the order and the limits, which
@@ -5561,6 +5682,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
             "recently-completed-picks.json",
             recently_completed_picks_fixture()?,
         ),
+        ("view-options.json", view_options_fixture()?),
         ("mention-candidates.json", mention_candidates_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),

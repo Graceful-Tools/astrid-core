@@ -608,6 +608,17 @@ pub enum Rule {
         #[serde(default)]
         window: Option<crate::model::RecentlyCompletedWindow>,
     },
+    /// The board's Done-since periods, the week they count in and, given the person's local
+    /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
+    /// filter option sets are `filterOptions`.
+    ViewOptions {
+        /// The saved period kind; absent is the default, `this_week`.
+        #[serde(default)]
+        done_since: Option<String>,
+        /// The person's local day, `YYYY-MM-DD`.
+        #[serde(default)]
+        today: Option<String>,
+    },
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
     /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web
     /// draws the same layout client-side (ADEV-535).
@@ -1742,6 +1753,9 @@ pub fn run(rule: Rule) -> Response {
         #[cfg(feature = "rules-shell")]
         Rule::RecentlyCompletedPicks { window } => Response::ok(
             crate::rows::recently_completed_picks::picks(window.as_ref()),
+        ),
+        Rule::ViewOptions { done_since, today } => Response::ok(
+            crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),
         Rule::ListSettings {
             list_kind,

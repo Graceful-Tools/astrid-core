@@ -267,6 +267,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "searchParse",
         "smartParse",
         "theme",
+        // ADEV-1043: the Done-since menu and the week start.
+        "viewOptions",
     ];
     // ADEV-944: the shell rules web re-decided in TypeScript. `astrid-rules-wasm` turns the
     // feature on for the browser; a build of this crate without it refuses all nine by name.
