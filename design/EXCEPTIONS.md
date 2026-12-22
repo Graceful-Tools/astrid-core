@@ -16,7 +16,7 @@ astrid-ios `main` `f70d18ef`, 2026-12-20 (ADEV-1023).
 | astrid-web | **Audited in full** (groups W1–W25 below), every row with `file:line`. |
 | astrid-ios (iPhone, iPad, Mac) | **Audited** (groups AP1–AP14 below; ADEV-1023, astrid-ios `main` `f70d18ef`). The web rows' iOS cells are filled from the same read. |
 | astrid-android | **Audited** (groups AN1–AN12 below; ADEV-1044, astrid-android `main` `add85c9`, core pin `f8a0225`). |
-| astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`). The rest of Windows' own source: **audited** (WN5 closed, WN10–WN17; ADEV-1044, astrid-windows `main` `d5fc5f5`, core pin `ae37d71`). |
+| astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`) and **`surfaceHeader`** (WN18–WN22, ADEV-1098). The rest of Windows' own source: **audited** (WN5 closed, WN10–WN17; ADEV-1044, astrid-windows `main` `d5fc5f5`, core pin `ae37d71`). |
 
 A client audit adds its rows under *Rows by client* with the same columns and a verdict. Rows
 already settled elsewhere are cited by id (`A7`, `L12`, `DS39`) and not restated:
@@ -49,6 +49,10 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X13 | Windows | One layout: the shell always asks the core for the wide layout and has no width breakpoint (WN8) | A pointer desktop window keeps one layout, the way a narrowed web desktop tab should not become the phone layout (W1) | agent, 2026-12-21 (ADEV-1078); Jon can override. If he does, the fix is a Windows task that passes the window's size class |
 | X14 | Windows | The board-state symbols animate over their own periods, gear 8000 ms and sand 1500 ms (WN9) | The period belongs to the DS40/DS41 asset's motion, not to a UI transition; no client times them from a token | agent, 2026-12-21 (ADEV-1078); Jon can override |
 | X15 | Android | Permission, exact-alarm and per-app language steps by OS version (AN11) | Android grants notifications (33+) and exact alarms (31+) at run time, and has a per-app language setting only from 33 | agent, 2026-12-22 (ADEV-1044) |
+| X16 | Windows | A named list keeps its `funnel` beside the `gear` (WN18) | The rule puts a list's filters in List Settings > Filters. Windows' list settings have no Filters section, so without the funnel there is no way to filter a list | agent, 2026-12-22 (ADEV-1098); Jon can override. Closes when Windows adds the section |
+| X17 | Windows | A project has no `gear` (WN19) | Windows has no project settings screen. The gear used to open the settings of whichever list was open before | agent, 2026-12-22 (ADEV-1098); Jon can override. Closes when Windows adds the screen |
+| X18 | Windows | `viewSwitch` is up to three buttons (messages, board, project board), not one rotator (WN20) | Each is a toggle with its own state, and a pointer window has the room | agent, 2026-12-22 (ADEV-1098); Jon can override |
+| X19 | Windows | `sidebarToggle` is the sidebar's own rail at the window's edge, not in the header (WN21) | The rail stands where the sidebar was | agent, 2026-12-22 (ADEV-1098); Jon can override |
 
 ## Rows by client — astrid-web
 
@@ -142,6 +146,20 @@ are the rows left. Paths below are astrid-windows'.
 None of these needs a Windows code change today, since nothing in the shell has a token to take.
 When WN6's token lands, the Windows adoption is a pin bump plus a one-line change, filed back on
 the Windows board.
+
+### Windows' `surfaceHeader` (WN18–WN22)
+
+ADEV-1098, from Windows task 4bb4201f (ADEV-1071), which adopted the core's `surfaceHeader` rule.
+Read against the astrid-windows branch `agent/claude-code/ADEV-1071-surface-header`. Code:
+`ShellViewModel.HeaderControls` and the properties under it.
+
+| # | Group | Where (Windows) | What the client decides | Web | Verdict → core name |
+|---|---|---|---|---|---|
+| WN18 | Funnel on a named list | `ShellViewModel.HeaderControls` | A named list keeps its `funnel` beside the `gear`. The rule puts a list's filters in List Settings > Filters, and Windows' list settings have no Filters section | W2 | **EXC** X16. When Windows adds the Filters section, drop the funnel and the row closes |
+| WN19 | No project `gear` | `ShellViewModel.HeaderControls` | A project has no `gear`: Windows has no project settings screen. The gear used to open the settings of whichever list was open before | W2 | **EXC** X17. When the screen exists, show the gear |
+| WN20 | `viewSwitch` as toggles | `ShellViewModel.HeaderControls` | Up to three buttons (messages, board, project board), each a toggle with its own state, not one rotator | W2 | **EXC** X18 |
+| WN21 | `sidebarToggle` position | `ShellViewModel.HeaderControls` | The sidebar's own rail at the window's edge, not a header control | W2 | **EXC** X19 |
+| WN22 | No `fullScreen` control | `ShellViewModel.HeaderControls` | Windows has no full-screen board yet | W2 | **GAP**, not an exception. It has its own Windows task and closes when that ships; no X entry |
 
 ### The rest of Windows' own source (WN10–WN17)
 
