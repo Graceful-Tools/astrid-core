@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>V</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Un problème est survenu lors de l'enregistrement sur cet appareil.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Cet élément est introuvable.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Vous êtes hors ligne. Cela sera envoyé dès que vous serez de nouveau connecté.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>La requête a expiré. Réessayez.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Votre session a expiré. Connectez-vous à nouveau.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>La réponse du serveur est illisible. Réessayez.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favoris</value>
   </data>

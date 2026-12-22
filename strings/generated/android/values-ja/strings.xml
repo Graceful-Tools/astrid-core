@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">アイデアを世界と共有しましょう！タスクを追加してください。誰でもこのリストを見ることができます。</string>
     <string name="empty_state_shared_list">コラボレーションを始めましょう！タスクを追加して共有リストを開始しましょう。</string>
     <string name="empty_state_today">今日の予定はありません！自由な時間を楽しむか、新しい予定を追加しましょう。</string>
+    <string name="failure_cache">このデバイスへの保存中に問題が発生しました。</string>
+    <string name="failure_not_found">項目が見つかりませんでした。</string>
+    <string name="failure_offline">オフラインです。再接続すると送信されます。</string>
+    <string name="failure_timeout">リクエストがタイムアウトしました。もう一度お試しください。</string>
+    <string name="failure_unauthorized">セッションの有効期限が切れました。もう一度サインインしてください。</string>
+    <string name="failure_unreadable">サーバーの応答を読み取れませんでした。もう一度お試しください。</string>
     <string name="filter_lists_also_in">%1$s にも含まれる</string>
     <string name="filter_lists_also_in_unavailable">表示できないリストにも含まれる</string>
     <string name="filter_lists_public">公開リスト内</string>

@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>在此裝置上儲存時發生錯誤。</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>找不到該項目。</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>你已離線。重新連線後將自動完成。</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>要求逾時。請再試一次。</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>你的工作階段已過期。請重新登入。</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>無法讀取伺服器的回應。請再試一次。</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>我的最愛</value>
   </data>

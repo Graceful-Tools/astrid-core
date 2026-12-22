@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">Teile deine Ideen! Füge Aufgaben hinzu – jeder kann diese Liste sehen.</string>
     <string name="empty_state_shared_list">Leg los mit der Zusammenarbeit! Füge eine Aufgabe hinzu.</string>
     <string name="empty_state_today">Nichts für heute geplant! Genieß die freie Zeit.</string>
+    <string name="failure_cache">Beim Speichern auf diesem Gerät ist etwas schiefgelaufen.</string>
+    <string name="failure_not_found">Dieses Element wurde nicht gefunden.</string>
+    <string name="failure_offline">Du bist offline. Das wird gesendet, sobald du wieder verbunden bist.</string>
+    <string name="failure_timeout">Die Anfrage hat zu lange gedauert. Versuche es erneut.</string>
+    <string name="failure_unauthorized">Deine Sitzung ist abgelaufen. Melde dich erneut an.</string>
+    <string name="failure_unreadable">Die Antwort des Servers konnte nicht gelesen werden. Versuche es erneut.</string>
     <string name="filter_lists_also_in">Auch in %1$s</string>
     <string name="filter_lists_also_in_unavailable">Auch in einer Liste, die du nicht sehen kannst</string>
     <string name="filter_lists_public">In einer öffentlichen Liste</string>

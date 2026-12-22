@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>V</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Er ging iets mis bij het opslaan op dit apparaat.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Dit item is niet gevonden.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Je bent offline. Dit wordt verstuurd zodra je weer verbinding hebt.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>Het verzoek is verlopen. Probeer het opnieuw.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Je sessie is verlopen. Log opnieuw in.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Het antwoord van de server kon niet worden gelezen. Probeer het opnieuw.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favorieten</value>
   </data>

@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Algo salió mal al guardar en este dispositivo.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>No se encontró ese elemento.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Estás sin conexión. Se enviará cuando vuelvas a conectarte.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>La solicitud agotó el tiempo de espera. Inténtalo de nuevo.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Tu sesión ha caducado. Inicia sesión de nuevo.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>No se pudo leer la respuesta del servidor. Inténtalo de nuevo.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favoritos</value>
   </data>

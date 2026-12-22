@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">Делитесь своими идеями! Добавляйте задачи — этот список виден всем.</string>
     <string name="empty_state_shared_list">Начните совместную работу! Добавьте задачу в этот общий список.</string>
     <string name="empty_state_today">На сегодня ничего не запланировано! Наслаждайтесь свободным временем.</string>
+    <string name="failure_cache">Не удалось сохранить данные на этом устройстве.</string>
+    <string name="failure_not_found">Этот элемент не найден.</string>
+    <string name="failure_offline">Вы не в сети. Это будет отправлено, когда соединение восстановится.</string>
+    <string name="failure_timeout">Время ожидания запроса истекло. Попробуйте ещё раз.</string>
+    <string name="failure_unauthorized">Сеанс истёк. Войдите снова.</string>
+    <string name="failure_unreadable">Не удалось прочитать ответ сервера. Попробуйте ещё раз.</string>
     <string name="filter_lists_also_in">Также в %1$s</string>
     <string name="filter_lists_also_in_unavailable">Также в списке, который вам недоступен</string>
     <string name="filter_lists_public">В общедоступном списке</string>

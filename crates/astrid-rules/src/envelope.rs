@@ -6,6 +6,53 @@
 
 use serde::Serialize;
 
+/// The catalog keys of the failures this core words itself (ADEV-1106, rule 10).
+///
+/// A failure the core words itself carries one in [`Failure::copy_key`], so a shell says it in the
+/// person's language instead of drawing `message`. A sentence the server wrote has none.
+///
+/// An enum rather than a `&'static str`, so a `Failure` stays small enough to travel in a `Result`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+pub enum CopyKey {
+    #[serde(rename = "failure.unauthorized")]
+    Unauthorized,
+    #[serde(rename = "failure.offline")]
+    Offline,
+    #[serde(rename = "failure.timeout")]
+    Timeout,
+    #[serde(rename = "failure.not_found")]
+    NotFound,
+    #[serde(rename = "failure.cache")]
+    Cache,
+    #[serde(rename = "failure.unreadable")]
+    Unreadable,
+}
+
+impl CopyKey {
+    /// Every key (`copy::keys`).
+    pub const ALL: [CopyKey; 6] = [
+        CopyKey::Unauthorized,
+        CopyKey::Offline,
+        CopyKey::Timeout,
+        CopyKey::NotFound,
+        CopyKey::Cache,
+        CopyKey::Unreadable,
+    ];
+
+    /// The catalog key, as it is on the wire.
+    pub fn key(self) -> &'static str {
+        match self {
+            CopyKey::Unauthorized => "failure.unauthorized",
+            CopyKey::Offline => "failure.offline",
+            CopyKey::Timeout => "failure.timeout",
+            CopyKey::NotFound => "failure.not_found",
+            CopyKey::Cache => "failure.cache",
+            CopyKey::Unreadable => "failure.unreadable",
+        }
+    }
+}
+
 /// What kind of failure it was. The part the shell branches on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -50,6 +97,12 @@ pub struct Failure {
     /// treats the failure by its kind.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub code: Option<String>,
+    /// The catalog key of a sentence the shell says in the person's language, when this core
+    /// worded the failure itself (`unauthorized`, `offline`, a timeout and so on). Absent when the
+    /// server wrote the words, or for a malformed request, which a person is not shown. `message`
+    /// stays, in English, for older clients and for a log (ADEV-1106).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub copy_key: Option<CopyKey>,
 }
 
 impl Failure {
@@ -60,6 +113,15 @@ impl Failure {
             status: None,
             id: None,
             code: None,
+            copy_key: None,
+        }
+    }
+
+    /// The same failure, with the catalog key a shell says instead of `message`.
+    pub fn with_copy_key(self, key: CopyKey) -> Self {
+        Failure {
+            copy_key: Some(key),
+            ..self
         }
     }
 
@@ -69,6 +131,7 @@ impl Failure {
 
     pub fn unauthorized() -> Self {
         Self::of(FailureKind::Unauthorized, "the session is not valid")
+            .with_copy_key(CopyKey::Unauthorized)
     }
 
     pub fn refused(status: u16, message: impl Into<String>) -> Self {
@@ -87,6 +150,7 @@ impl Failure {
         Failure {
             id: Some(id.clone()),
             ..Self::of(FailureKind::NotFound, format!("no {what} with id {id}"))
+                .with_copy_key(CopyKey::NotFound)
         }
     }
 
@@ -154,7 +218,7 @@ impl Failure {
     }
 
     pub fn cache(message: impl Into<String>) -> Self {
-        Self::of(FailureKind::Cache, message)
+        Self::of(FailureKind::Cache, message).with_copy_key(CopyKey::Cache)
     }
 
     /// Whether this means "sign in again".

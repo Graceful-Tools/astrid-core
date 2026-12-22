@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Не удалось сохранить данные на этом устройстве.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Этот элемент не найден.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Вы не в сети. Это будет отправлено, когда соединение восстановится.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>Время ожидания запроса истекло. Попробуйте ещё раз.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Сеанс истёк. Войдите снова.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Не удалось прочитать ответ сервера. Попробуйте ещё раз.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Избранное</value>
   </data>

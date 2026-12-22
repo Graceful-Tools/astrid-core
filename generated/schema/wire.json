@@ -1126,6 +1126,18 @@
       },
       "type": "object"
     },
+    "CopyKey": {
+      "description": "The catalog keys of the failures this core words itself (ADEV-1106, rule 10).\n\nA failure the core words itself carries one in [`Failure::copy_key`], so a shell says it in the\nperson's language instead of drawing `message`. A sentence the server wrote has none.\n\nAn enum rather than a `&'static str`, so a `Failure` stays small enough to travel in a `Result`.",
+      "enum": [
+        "failure.unauthorized",
+        "failure.offline",
+        "failure.timeout",
+        "failure.not_found",
+        "failure.cache",
+        "failure.unreadable"
+      ],
+      "type": "string"
+    },
     "CountForm": {
       "description": "What a number in a message is counting — and so which of CLDR's two sets of rules applies.\n\nThey are genuinely different rules, not two uses of one: English's *cardinal* 3 is `other`\n(\"3 weeks\") while its *ordinal* 3 is `few` (\"3rd\"). Nothing can pick the right form without\nbeing told which question is being asked, and the arm that chose the key already knows.",
       "oneOf": [
@@ -1619,6 +1631,17 @@
             "string",
             "null"
           ]
+        },
+        "copyKey": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CopyKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The catalog key of a sentence the shell says in the person's language, when this core\nworded the failure itself (`unauthorized`, `offline`, a timeout and so on). Absent when the\nserver wrote the words, or for a malformed request, which a person is not shown. `message`\nstays, in English, for older clients and for a log (ADEV-1106)."
         },
         "id": {
           "description": "What was not found.",

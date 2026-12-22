@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>S</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Algo deu errado ao salvar neste dispositivo.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Não foi possível encontrar este item.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Você está offline. Será enviado quando você se reconectar.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>A solicitação expirou. Tente novamente.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Sua sessão expirou. Entre novamente.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Não foi possível ler a resposta do servidor. Tente novamente.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favoritos</value>
   </data>

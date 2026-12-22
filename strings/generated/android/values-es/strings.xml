@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">¡Comparte tus ideas con el mundo! Agrega tareas - todos pueden ver esta lista pública.</string>
     <string name="empty_state_shared_list">¡Comienza a colaborar! Agrega una tarea para iniciar esta lista compartida.</string>
     <string name="empty_state_today">¡Nada programado para hoy! Disfruta el tiempo libre o agrega algo nuevo.</string>
+    <string name="failure_cache">Algo salió mal al guardar en este dispositivo.</string>
+    <string name="failure_not_found">No se encontró ese elemento.</string>
+    <string name="failure_offline">Estás sin conexión. Se enviará cuando vuelvas a conectarte.</string>
+    <string name="failure_timeout">La solicitud agotó el tiempo de espera. Inténtalo de nuevo.</string>
+    <string name="failure_unauthorized">Tu sesión ha caducado. Inicia sesión de nuevo.</string>
+    <string name="failure_unreadable">No se pudo leer la respuesta del servidor. Inténtalo de nuevo.</string>
     <string name="filter_lists_also_in">También en %1$s</string>
     <string name="filter_lists_also_in_unavailable">También en una lista que no puedes ver</string>
     <string name="filter_lists_public">En una lista pública</string>
