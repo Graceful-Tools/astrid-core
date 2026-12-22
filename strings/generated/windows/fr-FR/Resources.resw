@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Moyenne</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Couleur {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Une connexion est nécessaire. Personne n'a encore été invité.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Impossible de charger vos listes liées.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Impossible de lire cette liste.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Une connexion est nécessaire. Réessayez une fois en ligne.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Cet appareil ne peut pas encore ajouter de clé d'accès. Configurez d'abord Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Ce serveur n'a pas proposé de défi de clé d'accès.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Impossible de lancer l'ajout d'une clé d'accès.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Impossible de charger vos clés d'accès.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Impossible de démarrer la connexion.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Le test n'a pas été envoyé.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Test envoyé.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Copié</value>
   </data>

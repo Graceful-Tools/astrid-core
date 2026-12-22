@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>보통</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>색상 {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>연결이 필요해요. 아직 아무도 초대되지 않았어요.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>연결된 목록을 불러오지 못했어요.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>그 목록을 읽지 못했어요.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>연결이 필요해요. 온라인 상태일 때 다시 시도하세요.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>이 기기에서는 아직 패스키를 추가할 수 없어요. 먼저 Windows Hello를 설정하세요.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>이 서버가 패스키 챌린지를 제공하지 않았어요.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>패스키 추가를 시작하지 못했어요.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>패스키를 불러오지 못했어요.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>로그인을 시작하지 못했어요.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>테스트를 보내지 못했어요.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>테스트를 보냈어요.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>복사됨</value>
   </data>

@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Media</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Colore {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Serve una connessione. Nessuno è stato ancora invitato.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Impossibile caricare le tue liste collegate.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Impossibile leggere questa lista.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Serve una connessione. Riprova quando sei online.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Questo dispositivo non può ancora aggiungere una passkey. Configura prima Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Questo server non ha proposto una verifica per la passkey.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Impossibile avviare l'aggiunta di una passkey.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Impossibile caricare le tue passkey.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Impossibile avviare l'accesso.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Il test non è stato inviato.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Test inviato.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Copiato</value>
   </data>

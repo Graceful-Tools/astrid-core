@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Средний</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Цвет {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Нужно подключение. Пока никто не приглашён.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Не удалось загрузить связанные списки.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Не удалось прочитать этот список.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Нужно подключение. Повторите попытку, когда будете в сети.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Это устройство пока не может добавить ключ доступа. Сначала настройте Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Этот сервер не предложил запрос для ключа доступа.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Не удалось начать добавление ключа доступа.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Не удалось загрузить ваши ключи доступа.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Не удалось начать вход.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Тест не отправлен.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Тест отправлен.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Скопировано</value>
   </data>

@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Media</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Color {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Esto necesita conexión. Todavía no se ha invitado a nadie.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>No se pudieron cargar tus listas vinculadas.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>No se pudo leer esa lista.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Esto necesita conexión. Inténtalo de nuevo cuando estés en línea.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Este dispositivo aún no puede añadir una clave de acceso. Configura primero Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Este servidor no ofreció un desafío de clave de acceso.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>No se pudo iniciar la creación de la clave de acceso.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>No se pudieron cargar tus claves de acceso.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>No se pudo iniciar el inicio de sesión.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>La prueba no se envió.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Prueba enviada.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Copiado</value>
   </data>

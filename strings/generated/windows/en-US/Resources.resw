@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Medium</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Colour {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>This needs a connection. Nobody has been invited yet.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Your linked lists could not be loaded.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>That list could not be read.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>This needs a connection. Try again when you're online.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>This device cannot add a passkey yet. Set up Windows Hello first.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>This server did not offer a passkey challenge.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>A passkey could not be started.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Your passkeys could not be loaded.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Sign-in could not be started.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>The test was not sent.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Test sent.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Copied</value>
   </data>

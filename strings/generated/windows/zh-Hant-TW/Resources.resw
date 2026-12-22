@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>中</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>顏色 {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>此操作需要網路連線。尚未邀請任何人。</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>無法載入你的連結清單。</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>無法讀取該清單。</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>此操作需要網路連線。請連線後再試一次。</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>此裝置還不能新增密碼金鑰。請先設定 Windows Hello。</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>此伺服器未提供密碼金鑰挑戰。</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>無法開始新增密碼金鑰。</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>無法載入你的密碼金鑰。</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>無法開始登入。</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>測試未傳送。</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>測試已傳送。</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>已複製</value>
   </data>
