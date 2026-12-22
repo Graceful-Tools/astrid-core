@@ -103,6 +103,24 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>Wachten op verificatie: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>{0} voltooien</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>{0} kopiëren</value>
+  </data>
+  <data name="action_name_delete" xml:space="preserve">
+    <value>{0} verwijderen</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>{0} weghalen</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>Uit {0} verwijderen</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>Naam van {0} wijzigen</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>Toevoegen</value>
   </data>

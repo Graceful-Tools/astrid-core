@@ -103,6 +103,24 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>等待驗證：</value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>完成 {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>複製 {0}</value>
+  </data>
+  <data name="action_name_delete" xml:space="preserve">
+    <value>刪除 {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>移除 {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>從 {0} 中移除</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>重新命名 {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>添加</value>
   </data>
