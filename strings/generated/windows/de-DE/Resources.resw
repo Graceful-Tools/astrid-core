@@ -2617,6 +2617,42 @@
   <data name="medium" xml:space="preserve">
     <value>Mittel</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Farbe {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Dafür ist eine Verbindung nötig. Es wurde noch niemand eingeladen.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Deine verknüpften Listen konnten nicht geladen werden.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Diese Liste konnte nicht gelesen werden.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Dafür ist eine Verbindung nötig. Versuche es erneut, wenn du online bist.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Dieses Gerät kann noch keinen Passkey hinzufügen. Richte zuerst Windows Hello ein.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Dieser Server hat keine Passkey-Abfrage angeboten.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Das Hinzufügen eines Passkeys konnte nicht gestartet werden.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Deine Passkeys konnten nicht geladen werden.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Die Anmeldung konnte nicht gestartet werden.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Der Test wurde nicht gesendet.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Test gesendet.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Kopiert</value>
   </data>
