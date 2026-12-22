@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>En attente de vérification : </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>Terminer {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>Copier {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>Retirer {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>Retirer de {0}</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>Renommer {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>Ajouter</value>
   </data>

@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>確認待ち: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>{0} を完了</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>{0} をコピー</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>{0} を取り除く</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>{0} から取り除く</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>{0} の名前を変更</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>追加</value>
   </data>

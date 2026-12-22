@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>인증 대기 중: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>{0} 완료</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>{0} 복사</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>{0} 제거</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>{0}에서 제거</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>{0} 이름 변경</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>추가</value>
   </data>

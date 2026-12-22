@@ -29,6 +29,31 @@
     "account_verified": {},
     "account_verified_via_provider": {},
     "account_waiting_for": {},
+    "action_name_complete": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_copy": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_remove": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_remove_from": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_rename": {
+      "args": [
+        "arg0"
+      ]
+    },
     "acts_as.Text": {},
     "add.Content": {},
     "add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},

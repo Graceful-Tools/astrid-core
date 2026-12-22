@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>Ожидается подтверждение: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>Завершить: {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>Копировать: {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>Убрать: {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>Убрать из списка: {0}</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>Переименовать: {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>Добавить</value>
   </data>

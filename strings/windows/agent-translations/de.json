@@ -1,4 +1,9 @@
 {
+  "action_name_complete": "{arg0} abschließen",
+  "action_name_copy": "{arg0} kopieren",
+  "action_name_remove": "{arg0} entfernen",
+  "action_name_remove_from": "Aus {arg0} entfernen",
+  "action_name_rename": "{arg0} umbenennen",
   "list_default_view_return.Content": "Auf den Standard der Liste zurücksetzen",
   "list_default_view_return.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip": "Eigene Sortierung und Filter verwerfen und die Standardansicht der Liste sehen",
   "list_default_view_set.Content": "Als Standard für alle festlegen",
