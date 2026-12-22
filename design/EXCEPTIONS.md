@@ -15,8 +15,8 @@ astrid-ios `main` `f70d18ef`, 2026-12-20 (ADEV-1023).
 |---|---|
 | astrid-web | **Audited in full** (groups W1–W25 below), every row with `file:line`. |
 | astrid-ios (iPhone, iPad, Mac) | **Audited** (groups AP1–AP14 below; ADEV-1023, astrid-ios `main` `f70d18ef`). The web rows' iOS cells are filled from the same read. |
-| astrid-android | Not read. The Mac run that audited iOS could not read the Android checkout; follow-up task filed. |
-| astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`). The rest of Windows' own source is not read. |
+| astrid-android | **Audited** (groups AN1–AN12 below; ADEV-1044, astrid-android `main` `add85c9`, core pin `f8a0225`). |
+| astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`). The rest of Windows' own source: **audited** (WN5 closed, WN10–WN17; ADEV-1044, astrid-windows `main` `d5fc5f5`, core pin `ae37d71`). |
 
 A client audit adds its rows under *Rows by client* with the same columns and a verdict. Rows
 already settled elsewhere are cited by id (`A7`, `L12`, `DS39`) and not restated:
@@ -48,6 +48,7 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X12 | Windows | A board card starts dragging after 4 px, the system drag rectangle (WN7) | SM_CXDRAG/SM_CYDRAG is the OS's own distance for a pointer. The `gesture.*` distances are touch numbers | agent, 2026-12-21 (ADEV-1078); Jon can override |
 | X13 | Windows | One layout: the shell always asks the core for the wide layout and has no width breakpoint (WN8) | A pointer desktop window keeps one layout, the way a narrowed web desktop tab should not become the phone layout (W1) | agent, 2026-12-21 (ADEV-1078); Jon can override. If he does, the fix is a Windows task that passes the window's size class |
 | X14 | Windows | The board-state symbols animate over their own periods, gear 8000 ms and sand 1500 ms (WN9) | The period belongs to the DS40/DS41 asset's motion, not to a UI transition; no client times them from a token | agent, 2026-12-21 (ADEV-1078); Jon can override |
+| X15 | Android | Permission, exact-alarm and per-app language steps by OS version (AN11) | Android grants notifications (33+) and exact alarms (31+) at run time, and has a per-app language setting only from 33 | agent, 2026-12-22 (ADEV-1044) |
 
 ## Rows by client — astrid-web
 
@@ -121,7 +122,7 @@ matching web row where there is one.
 | WN2 | WinUI accent-button key names | `crates/xtask/src/design.rs:1395-1403` (`XAML_WINUI_KEYS`: `AccentFillColorDefaultBrush` etc.); `design/README.md` (DS26 paragraph) | The values are tokens (`accent`, `accent-hover`, `accent-text`), so the colours match. What differs is that the *names* are WinUI's, and `HighContrast` omits them so the system colours win | Web names `--astrid-accent*` | **EXC** X11. Not a colour divergence: DS26 holds on Windows. A partner accent must reach these keys too, or WinUI's pale derived fill returns under it |
 | WN3 | `Default` theme dictionary | `crates/xtask/src/design.rs:1445-1466`; test at `:3004-3014` (`Default` equals `Light`, ADEV-1) | WinUI resolves `Default`, not `Light`, when the system states no preference, and the shell's `ThemeBrushes.Resolve` asks for `"Default"` by name | none: no other client has a no-preference dictionary | **Closed**: the emitter has written `Default` since `99dc92c` (ADEV-1), and a test holds it equal to `Light`. Listed because the ADEV-1044 audit counted it missing when Windows was behind that revision. A Windows pin older than `99dc92c` still lacks it: **BUG** if a re-vendor finds none |
 | WN4 | Shell names that are not tokens | `design/README.md` (`AstridSurface`, `AstridSurfaceHover`; "a few more names that are not tokens"); `design/AstridTokens.xaml` aliases (DS9) | Windows' shell reads aliases, not token names | n/a | **EXC**-adjacent, no new row: core emits and hash-checks them, so they cannot drift. Recorded so the next audit does not rediscover them |
-| WN5 | Leading control width | the DS39 row (`design/README.md`) | `Astrid.App`'s 32-wide leading control against the 34 (comfortable) / 17 (compact) the text-column rule measures | iOS conformed in ADEV-454 | Not read here (needs the Windows checkout). Open: check against DS39, **BUG** if it differs for no platform reason |
+| WN5 | Leading control width | `app/Astrid.App/Views/ShellResources.xaml:243` (`RowLeadingColumn` = 32), used by `TaskRowsView.xaml:398` and `ListHeaderView.xaml:64,78`; the task detail repeats it as `DetailFieldIconColumn` (`:224`) | Rows and list header share one 32-wide column, so the text lines up inside Windows. But 32 is neither step of the token: `leading-control` is 34 (comfortable) and 17 (compact) | iOS conformed in ADEV-454 | **BUG**: read `leading-control` from the emitted tokens instead of a typed 32. No platform reason found (read in ADEV-1044) |
 
 ### Windows' own behaviour: motion, gesture, timing and size class (WN6–WN9)
 
@@ -142,10 +143,51 @@ None of these needs a Windows code change today, since nothing in the shell has 
 When WN6's token lands, the Windows adoption is a pin bump plus a one-line change, filed back on
 the Windows board.
 
-**Not yet audited:** astrid-android. Start from the open rows of the DS register for it. Add rows
-here in the same columns. Windows rows WN1–WN5 are the emitter-side half; WN6–WN9 are the first
-read of astrid-windows' own behaviour. The rest of that read (the way the web and iOS audits above
-were done) is still open.
+### The rest of Windows' own source (WN10–WN17)
+
+ADEV-1044, astrid-windows `main` `d5fc5f5`. Windows asks the core for most answers already: rows,
+`sidebar`, comment suggestions, filter and view options, list-default picks, the Recently completed
+picks, permissions on list settings, and initials. These are the places it still decides. Where a
+Windows task already covers a row, it is named and nothing new is filed.
+
+| # | Group | Where (Windows) | What the client decides | Web | Verdict → core name |
+|---|---|---|---|---|---|
+| WN10 | English in view models | 32 lines under `app/Astrid.App.ViewModels/`, e.g. `PublicListsViewModel.cs:65,94`, `PublicListViewModel.cs:127,134,152`, `Settings/AccountSettingsViewModel.cs:208,338,410`, `Settings/ConnectionsViewModel.cs:195,256`, `Settings/AgentSettingsViewModel.cs:243,371` | Offline and failure messages ("… needs a connection.") are typed in English, though the shell ships twelve languages of `Resources.resw` | W4, AP13 | **BUG** → the strings table |
+| WN11 | Comment Edit/Delete | `TaskDetailViewModel.cs:2434` (`CanEdit => IsBubble && IsMine`), drawn for both Edit and Delete at `Views/TaskDetailPane.xaml:1525,1532` | Author only, in C# | W7, AP2 | **MOVE** `commentAccess`: ADEV-1061 |
+| WN12 | Empty state | `Views/TaskRowsView.xaml.cs:41` (`rows.empty`) | One sentence for every kind of list | W24 | **MOVE** `emptyState`: ADEV-1059 |
+| WN13 | Public lists | `Views/SidebarView.xaml:348-370`; `PublicListsViewModel.cs:61-75` | One flat list in a flyout. Web, iOS and Android draw two sections in the sidebar, two rows each | W9, AP4, AP11 | **MOVE** the core `sidebar`'s public sections: ADEV-1062 |
+| WN14 | Search delay | `Views/ListHeaderView.xaml.cs:67-74`; `CommandPaletteOverlay.xaml.cs:48-51`; `TaskDetailPane.xaml.cs:741-747,983-989` | No delay on any search or on comment suggestions: the code's stated reason is that search is a cache read. `timing.search-debounce-ms` is 300 and `timing.mention-filter-debounce-ms` is 100 | W14, AP9 | **MOVE** onto the two tokens. The reason holds for every client that searches the core's cache, so if it is right the *token* should change for all, not Windows alone |
+| WN15 | What a click opens | `ShellViewModel.cs:1428-1436` (`OpenOrCloseTaskAsync`) | A second click on the open task closes the pane; another row opens that one | W11, AP7: the same as iPad and Android | **MOVE** `openTask` outcome, with AP7. No divergence today |
+| WN16 | Board twins | `Views/BoardView.xaml.cs:69-90` and `Views/ProjectBoardView.xaml.cs:107-128` (`StartAtTheInbox`) | "Start at the inbox when the columns do not fit" is written twice | W19, W21 | **BUG** by duplication, no visible difference today. **MOVE** the start column with W19 |
+| WN17 | File size wording | `TaskDetailViewModel.cs:2493-2498` (`SizeLabel`) | "B", "KB", "MB" and whole-number rounding in C# | not compared | **MOVE** a shared size label, low priority |
+
+## Rows by client — astrid-android
+
+ADEV-1044, astrid-android `main` `add85c9`. Paths are under
+`app/src/main/java/com/gracefultools/astrid/`. Android pins core `f8a0225`, from before
+`emptyState`, `surfaceHeader`, `viewOptions`, the composer rule and the `gesture.*`, `timing.*` and
+`layout.size-class-*` tokens. So most rows below are answers it could not yet ask for, and
+ADEV-1055 (the pin bump) is where they are adopted.
+
+Already the core's on Android, and not a finding: sidebar sections, order and counts; filter
+options; comment suggestions; list-settings permissions; read-only task details (`isCopyOnly`);
+assignee, due-date and repeat options in the task detail. No hardcoded English was found in its
+screens.
+
+| # | Group (biggest first) | Where (Android) | What the client decides | Web / iOS | Verdict → core name |
+|---|---|---|---|---|---|
+| AN1 | Size class | `ui/PaneLayout.kt:22-23` (600 and 840 dp), read at `ui/AppRoot.kt:184-186` | Two panes from 600, permanent sidebar and pinned messages from 840. The tokens say 744 and 1100, so the same width gets a different layout on Android than on iPad | W1, AP12 | **MOVE** `layout.size-class-*-min-width`. Android's own window classes are a convention, not a limit, so this is not an exception. It changes what 600–743 dp tablets and unfolded phones show: Jon can override |
+| AN2 | Empty state | `ui/AppRoot.kt:85-93` (`emptyMessage`) | Which sentence an empty list says, by kind of list, in Kotlin | W24, WN12 | **MOVE** `emptyState` (ADEV-945) |
+| AN3 | Comment Edit/Delete | `ui/detail/DetailComments.kt:216-221` | Author only (`isMine`) | W7, AP2, WN11 | **MOVE** `commentAccess` (`canEdit` / `canDelete` on the comment row, ADEV-1075) |
+| AN4 | Search delays | `ui/search/SearchViewModel.kt:34` (150 ms); `ui/common/WaitingConditionPrompt.kt:202` (200); `ui/detail/TaskDetailViewModel.kt:671` (300); `ui/lists/ListSettingsViewModel.kt:465` (300) | Three delays for a search | W14, AP9, WN14 | **BUG** → `timing.search-debounce-ms` (300) |
+| AN5 | Other timings | `ui/theme/Timings.kt:21` (error banner 6000 ms; its comment says iOS uses 5 s); `:24` (copied 2000); `:12` (typing stagger 150); `ui/lists/ListSettingsViewModel.kt:463-464` (autosave 500 and 400) | How long things stay or wait | W14, AP9 | Banner **BUG** → `timing.banner-dismiss-ms` (5000). Autosave **BUG** → `timing.autosave-debounce-ms` (300). Copied and stagger already match: **MOVE** onto the tokens |
+| AN6 | Gesture numbers | `ui/tasks/TaskListScreen.kt:409-428` (Material's default swipe threshold); `ui/board/BoardScreen.kt:495-496` (fling at a raw ±400 px/s, so it depends on screen density); `ui/reminders/ReminderViewModel.kt:134` (100); `ui/sidebar/SidebarDrawer.kt:127` (0.85 typed, the token exists); `ui/tasks/TaskRowView.kt:105` (indent cap 4) | Commit distances, drawer width, nesting cap | W5, AP8 | Swipe → `gesture.swipe-commit-*`; drawer → `state.drawer-width-fraction`; cap → `state.subtask-max-depth`: **MOVE**. Pixel fling: **BUG**. Triage distance equals iOS's and has no token yet |
+| AN7 | Quick-add assignee order | `ui/tasks/TaskListScreen.kt:549-550` | Quick add re-sorts the core's people (agents, you, then A–Z). The task detail's picker (`ui/detail/DetailPickers.kt:144`) draws the core's order, so Android's two pickers disagree | A3 | **BUG**: draw the core's order in both |
+| AN8 | Option tables | `ui/lists/ListAdminTab.kt:65-75` (default due dates, times, repeats); `ui/lists/RecentlyCompletedPresets.kt:17-26` | Which defaults a list offers | W17, AP5. Windows asks the core (`ListDefaultPicks`, `RecentlyCompletedPicks`) | **MOVE** the core's picks, as Windows does |
+| AN9 | Public lists | `ui/publiclists/PublicLists.kt:68-77` | "Collaborative" and the two-row limit, in Kotlin | W9, AP4, AP11 | **MOVE** the core `sidebar`'s public sections (ADEV-1076) |
+| AN10 | Row content | `ui/tasks/TaskRowView.kt:262-263` (two chips, then +N); `:267` ("waiting to send" on each unsent row) | Chip limit matches the other clients. The unsent line is Android's own | W10 | Limit **MOVE** `listChips`. Unsent line: nothing about Android forces it, so it is not an exception. **Jon decides**: every client or none |
+| AN11 | OS version branches | `platform/NotificationPermissionUi.kt:49-132`; `platform/ReminderAlarm.kt:65`; `ui/settings/SettingsPages.kt:374-406` | Asks for notifications and exact alarms, offers an app language | n/a | **EXC** X15 |
+| AN12 | Initials and membership | `ui/common/Faces.kt:78-84` (`initialsOf`), called from the sidebar, rows, list members, insights and task detail; `ui/lists/ListSettingsViewModel.kt:97-98` (`isMember`) | A face's letters, and whether someone is already on a list, in Kotlin | W24; Windows draws the core's initials | **MOVE** the core's `initials` (the row already carries `leading.initial`) and `listMembers` |
 
 ## Method
 
@@ -159,3 +201,8 @@ iOS and Mac (ADEV-1023): the same four kinds, read in `Astrid App/` and `Astrid 
 twins in `scripts/twin-views.json` and the files the source contracts name. The two bugs that lead
 the list (AP1, AP3) were re-read by hand before filing. The share extension, `TaskDetailViewNew`,
 `TaskSearchModel` and the drawer constants were not read; a later pass should.
+
+Android and the rest of Windows (ADEV-1044): the same four kinds, searched across both trees and
+then read at each line cited. Neither app was run, so a row says what the code decides, not what was
+seen on a device. Windows' settings dialogs and Android's agent and connection screens were searched
+for copy and timing only.
