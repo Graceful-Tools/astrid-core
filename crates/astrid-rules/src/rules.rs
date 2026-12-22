@@ -937,6 +937,14 @@ pub enum Rule {
         #[serde(default)]
         targets: Vec<crate::selection::Target>,
     },
+    /// A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers
+    /// `{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;
+    /// on a board, nothing. In every build: the browser's phone and tablet rows ask it.
+    RowSwipe {
+        row: crate::selection::Target,
+        #[serde(default)]
+        surface: crate::row_swipe::Surface,
+    },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
@@ -2101,6 +2109,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::SelectionPlan { action, targets } => {
             Response::ok(crate::selection::plan(&action, &targets))
         }
+        Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }

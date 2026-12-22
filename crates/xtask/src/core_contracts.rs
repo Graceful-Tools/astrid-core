@@ -51,6 +51,7 @@ pub const CORE_OWNED: &[&str] = &[
     "permissions.json",
     "list-settings.json",
     "selection.json",
+    "row-swipe.json",
     "status-filter.json",
 ];
 
@@ -4524,6 +4525,82 @@ pub fn comment_access_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `row-swipe.json` records (ADEV-1100, D80): a task row's swipe actions, gated by
+/// `selection::plan(Delete, [row])`.
+fn row_swipe_cases() -> Vec<Case> {
+    let request = |row: Value, surface: Option<&str>| {
+        let mut request = json!({ "kind": "rowSwipe", "row": row });
+        if let Some(surface) = surface {
+            request["surface"] = json!(surface);
+        }
+        request
+    };
+    let delete = || {
+        ok(json!({
+            "leading": [],
+            "trailing": [{
+                "action": "delete", "tone": "destructive",
+                "fullSwipePerforms": true, "labelKey": "actions.delete",
+            }],
+        }))
+    };
+    let nothing = || ok(json!({ "leading": [], "trailing": [] }));
+    vec![
+        case(
+            "owner/list-row-offers-one-trailing-delete",
+            "rowSwipe",
+            request(json!({ "id": "mine", "canEdit": true }), Some("list")),
+            delete(),
+        ),
+        case(
+            "surface-absent/is-a-list",
+            "rowSwipe",
+            request(json!({ "id": "mine" }), None),
+            delete(),
+        ),
+        case(
+            "completed-row/still-offers-delete-as-on-ios",
+            "rowSwipe",
+            request(json!({ "id": "done", "canEdit": true }), Some("list")),
+            delete(),
+        ),
+        case(
+            "viewer-who-cannot-edit/offers-nothing",
+            "rowSwipe",
+            request(json!({ "id": "theirs", "canEdit": false }), Some("list")),
+            nothing(),
+        ),
+        case(
+            "row-not-in-cache/offers-nothing",
+            "rowSwipe",
+            request(json!({ "id": "gone", "found": false }), Some("list")),
+            nothing(),
+        ),
+        case(
+            "board-card/has-no-swipe",
+            "rowSwipe",
+            request(json!({ "id": "mine", "canEdit": true }), Some("board")),
+            nothing(),
+        ),
+    ]
+}
+
+/// The text of `row-swipe.json` (ADEV-1100).
+pub fn row_swipe_fixture() -> Result<String, String> {
+    render(
+        row_swipe_cases(),
+        "crates/astrid-rules/src/row_swipe.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/row_swipe.rs — core-first (ADEV-1100). A task row has one swipe: trailing Delete, destructive, performed by a full swipe, with no leading action (a rightward swipe on a list is the drawer's), no confirmation and no undo (iOS TaskListView.swift, .onDelete). Offered only where selection::plan(Delete, [row]) applies it; a board card has no swipe. Empty `leading` and `trailing` mean nothing is offered: the row does not move. docs/CONTRACTS.md D80 and the ADEV-1100 section.",
+            "thresholds": {
+                "minDistance": "gesture.swipe-min-distance",
+                "commitDistance": "gesture.swipe-commit-distance",
+                "commitPredicted": "gesture.swipe-commit-predicted",
+            },
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -5915,6 +5992,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("permissions.json", permissions_fixture()?),
         ("list-settings.json", list_settings_fixture()?),
         ("selection.json", selection_fixture()?),
+        ("row-swipe.json", row_swipe_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
     ])
 }

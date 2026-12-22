@@ -52,6 +52,7 @@ pub mod reminders;
 pub mod repeating;
 pub mod reply_hand_back;
 pub mod results;
+pub mod row_swipe;
 pub mod rows;
 pub mod rules;
 pub mod selection;

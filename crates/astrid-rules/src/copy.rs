@@ -141,6 +141,9 @@ pub fn keys() -> Vec<String> {
             .map(str::to_string),
     );
 
+    // A task row's swipe actions (ADEV-1100).
+    keys.extend(crate::row_swipe::keys().into_iter().map(str::to_string));
+
     // What an empty list or project says (ADEV-945).
     keys.extend(crate::empty_state::keys().into_iter().map(str::to_string));
 

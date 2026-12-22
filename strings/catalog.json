@@ -1,5 +1,6 @@
 {
   "keys": {
+    "actions.delete": {},
     "agents.status.connected": {},
     "agents.status.not_connected": {},
     "assignee.unassigned": {},

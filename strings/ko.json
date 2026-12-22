@@ -1,4 +1,5 @@
 {
+  "actions.delete": "삭제",
   "agents.status.connected": "연결됨",
   "agents.status.not_connected": "연결 안 됨",
   "assignee.unassigned": "미할당",

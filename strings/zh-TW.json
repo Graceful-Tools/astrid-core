@@ -1,4 +1,5 @@
 {
+  "actions.delete": "刪除",
   "agents.status.connected": "已連接",
   "agents.status.not_connected": "未連接",
   "assignee.unassigned": "未分配",

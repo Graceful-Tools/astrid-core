@@ -1,4 +1,5 @@
 {
+  "actions.delete": "Excluir",
   "agents.status.connected": "Conectado",
   "agents.status.not_connected": "Não conectado",
   "assignee.unassigned": "Não atribuído",
