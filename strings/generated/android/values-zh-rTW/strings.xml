@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">與世界分享您的想法！添加任務 - 任何人都可以看到此公開清單。</string>
     <string name="empty_state_shared_list">開始協作！添加任務以啟動此共享清單。</string>
     <string name="empty_state_today">今天沒有安排！享受空閒時間，或添加新任務。</string>
+    <string name="failure_cache">在此裝置上儲存時發生錯誤。</string>
+    <string name="failure_not_found">找不到該項目。</string>
+    <string name="failure_offline">你已離線。重新連線後將自動完成。</string>
+    <string name="failure_timeout">要求逾時。請再試一次。</string>
+    <string name="failure_unauthorized">你的工作階段已過期。請重新登入。</string>
+    <string name="failure_unreadable">無法讀取伺服器的回應。請再試一次。</string>
     <string name="filter_lists_also_in">同時在%1$s中</string>
     <string name="filter_lists_also_in_unavailable">同時在你無法查看的清單中</string>
     <string name="filter_lists_public">在公開清單中</string>

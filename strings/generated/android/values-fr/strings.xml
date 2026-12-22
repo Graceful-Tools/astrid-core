@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">Partagez vos idées avec le monde ! Ajoutez des tâches - tout le monde peut voir cette liste publique.</string>
     <string name="empty_state_shared_list">Commencez à collaborer ! Ajoutez une tâche pour lancer cette liste partagée.</string>
     <string name="empty_state_today">Rien de prévu aujourd\'hui ! Profitez du temps libre ou ajoutez quelque chose de nouveau.</string>
+    <string name="failure_cache">Un problème est survenu lors de l\'enregistrement sur cet appareil.</string>
+    <string name="failure_not_found">Cet élément est introuvable.</string>
+    <string name="failure_offline">Vous êtes hors ligne. Cela sera envoyé dès que vous serez de nouveau connecté.</string>
+    <string name="failure_timeout">La requête a expiré. Réessayez.</string>
+    <string name="failure_unauthorized">Votre session a expiré. Connectez-vous à nouveau.</string>
+    <string name="failure_unreadable">La réponse du serveur est illisible. Réessayez.</string>
     <string name="filter_lists_also_in">Aussi dans %1$s</string>
     <string name="filter_lists_also_in_unavailable">Aussi dans une liste que vous ne pouvez pas voir</string>
     <string name="filter_lists_public">Dans une liste publique</string>

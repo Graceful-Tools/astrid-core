@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Beim Speichern auf diesem Gerät ist etwas schiefgelaufen.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Dieses Element wurde nicht gefunden.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Du bist offline. Das wird gesendet, sobald du wieder verbunden bist.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>Die Anfrage hat zu lange gedauert. Versuche es erneut.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Deine Sitzung ist abgelaufen. Melde dich erneut an.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Die Antwort des Servers konnte nicht gelesen werden. Versuche es erneut.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favoriten</value>
   </data>

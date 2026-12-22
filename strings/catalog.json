@@ -39,7 +39,13 @@
     "empty.public": {},
     "empty.shared": {},
     "empty.today": {},
-    "filter.lists.also_in": {
+    "failure.cache": {},
+    "failure.not_found": {},
+    "failure.offline": {},
+    "failure.timeout": {},
+    "failure.unauthorized": {},
+    "failure.unreadable": {},
+    "filter.lists.also_in":{
       "args": [
         "list"
       ]

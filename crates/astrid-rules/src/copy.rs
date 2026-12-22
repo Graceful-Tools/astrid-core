@@ -168,6 +168,13 @@ pub fn keys() -> Vec<String> {
             .map(|key| (*key).to_string()),
     );
 
+    // The failures this core words itself (ADEV-1106).
+    keys.extend(
+        crate::envelope::CopyKey::ALL
+            .iter()
+            .map(|key| key.key().to_string()),
+    );
+
     // What an empty board column says (ADEV-221).
     keys.extend(EMPTY_MESSAGE_KEYS.iter().map(|key| (*key).to_string()));
 

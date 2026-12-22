@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">Deel je ideeën! Voeg taken toe - iedereen kan deze openbare lijst zien.</string>
     <string name="empty_state_shared_list">Begin met samenwerken! Voeg een taak toe aan deze gedeelde lijst.</string>
     <string name="empty_state_today">Niets gepland voor vandaag! Geniet van je vrije tijd.</string>
+    <string name="failure_cache">Er ging iets mis bij het opslaan op dit apparaat.</string>
+    <string name="failure_not_found">Dit item is niet gevonden.</string>
+    <string name="failure_offline">Je bent offline. Dit wordt verstuurd zodra je weer verbinding hebt.</string>
+    <string name="failure_timeout">Het verzoek is verlopen. Probeer het opnieuw.</string>
+    <string name="failure_unauthorized">Je sessie is verlopen. Log opnieuw in.</string>
+    <string name="failure_unreadable">Het antwoord van de server kon niet worden gelezen. Probeer het opnieuw.</string>
     <string name="filter_lists_also_in">Ook in %1$s</string>
     <string name="filter_lists_also_in_unavailable">Ook in een lijst die je niet kunt zien</string>
     <string name="filter_lists_public">In een openbare lijst</string>

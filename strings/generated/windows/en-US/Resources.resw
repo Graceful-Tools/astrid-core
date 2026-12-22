@@ -1318,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Something went wrong saving on this device.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>That item couldn't be found.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>You're offline. This will go through when you reconnect.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>The request timed out. Try again.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Your session has expired. Sign in again.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>The server's answer couldn't be read. Try again.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Favourites</value>
   </data>

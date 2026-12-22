@@ -106,6 +106,12 @@
     <string name="empty_state_public_list">Compartilhe suas ideias! Adicione tarefas - qualquer pessoa pode ver esta lista pública.</string>
     <string name="empty_state_shared_list">Comece a colaborar! Adicione uma tarefa para iniciar esta lista compartilhada.</string>
     <string name="empty_state_today">Nada agendado para hoje! Aproveite o tempo livre.</string>
+    <string name="failure_cache">Algo deu errado ao salvar neste dispositivo.</string>
+    <string name="failure_not_found">Não foi possível encontrar este item.</string>
+    <string name="failure_offline">Você está offline. Será enviado quando você se reconectar.</string>
+    <string name="failure_timeout">A solicitação expirou. Tente novamente.</string>
+    <string name="failure_unauthorized">Sua sessão expirou. Entre novamente.</string>
+    <string name="failure_unreadable">Não foi possível ler a resposta do servidor. Tente novamente.</string>
     <string name="filter_lists_also_in">Também em %1$s</string>
     <string name="filter_lists_also_in_unavailable">Também numa lista que não pode ver</string>
     <string name="filter_lists_public">Numa lista pública</string>
