@@ -412,3 +412,75 @@ async fn adev140_done_since_overrides_the_window() {
     .await;
     assert_eq!(refused["ok"], false, "{refused}");
 }
+
+/// ADEV-1097: a project shown as one flat board takes `doneSince` as the list board and the lane
+/// board do. A period overrides the Done window, and leaving it out changes nothing. One list in
+/// the project, so the view is flat. The clock is 2026-09-07T12:00Z.
+#[tokio::test]
+async fn adev1097_project_view_done_since_overrides_the_window_on_a_flat_board() {
+    let finished = json!([
+        card(
+            "today",
+            json!({ "completed": true, "completedAt": "2026-09-07T10:00:00Z",
+                    "updatedAt": "2026-09-07T10:00:00Z" })
+        ),
+        card(
+            "this-week",
+            json!({ "completed": true, "completedAt": "2026-09-03T10:00:00Z",
+                    "updatedAt": "2026-09-03T10:00:00Z" })
+        ),
+        card(
+            "last-month",
+            json!({ "completed": true, "completedAt": "2026-08-01T10:00:00Z",
+                    "updatedAt": "2026-08-01T10:00:00Z" })
+        ),
+        card("open", json!({ "completed": false })),
+    ]);
+    let app = board_with(json!({}), finished, json!([])).await;
+    app.store
+        .set_metadata(
+            "project-board-view.p1",
+            &json!({ "filterCompletion": "hide" }).to_string(),
+        )
+        .expect("keeps");
+
+    async fn done(app: &super::App, extra: Value) -> Vec<String> {
+        let mut command = json!({ "kind": "projectView", "projectId": "p1", "wide": true,
+                                  "viewMode": "board" });
+        for (key, value) in extra.as_object().expect("an object") {
+            command[key] = value.clone();
+        }
+        let answer = call(app, command).await;
+        assert_eq!(answer["ok"], true, "{answer}");
+        assert_eq!(answer["value"]["grouped"], false, "{answer}");
+        answer["value"]["groups"][0]["columns"]
+            .as_array()
+            .expect("columns")
+            .iter()
+            .find(|column| column["id"] == "__virtual_done__")
+            .expect("a Done column")["taskIds"]
+            .as_array()
+            .expect("ids")
+            .iter()
+            .map(|id| id.as_str().expect("an id").to_string())
+            .collect()
+    }
+
+    let without = done(&app, json!({})).await;
+    let with_all = done(&app, json!({ "doneSince": "all" })).await;
+    let with_week = done(&app, json!({ "doneSince": "2026-09-01T00:00:00Z" })).await;
+    assert_eq!(with_week, ["today", "this-week"]);
+    assert_eq!(with_all, ["today", "this-week", "last-month"]);
+    assert_eq!(
+        without,
+        ["today"],
+        "without doneSince the default window still decides"
+    );
+
+    let refused = call(
+        &app,
+        json!({ "kind": "projectView", "projectId": "p1", "doneSince": "last tuesday" }),
+    )
+    .await;
+    assert_eq!(refused["ok"], false, "{refused}");
+}
