@@ -1468,6 +1468,7 @@ pub fn run(rule: Rule) -> Response {
                 columns: &columns,
                 current_user_id: current_user_id.as_deref(),
                 wide,
+                done_since: None,
                 now,
                 offset,
             }))

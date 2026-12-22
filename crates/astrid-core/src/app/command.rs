@@ -1975,6 +1975,10 @@ pub enum Command {
         view_mode: Option<String>,
         #[serde(default)]
         limit: Option<usize>,
+        /// The period the Done header names (ADEV-1097), as [`Command::ProjectBoardRow`]'s: `"all"`
+        /// or an RFC 3339 instant. Absent leaves each list's own Done window.
+        #[serde(default)]
+        done_since: Option<String>,
     },
     /// The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape
     /// [`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's
