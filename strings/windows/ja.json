@@ -29,7 +29,6 @@
   "account_waiting_for": "確認待ち: ",
   "action_name_complete": "{arg0} を完了",
   "action_name_copy": "{arg0} をコピー",
-  "action_name_delete": "{arg0} を削除",
   "action_name_remove": "{arg0} を取り除く",
   "action_name_remove_from": "{arg0} から取り除く",
   "action_name_rename": "{arg0} の名前を変更",

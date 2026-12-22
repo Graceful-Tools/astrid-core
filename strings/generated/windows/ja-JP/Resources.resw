@@ -109,9 +109,6 @@
   <data name="action_name_copy" xml:space="preserve">
     <value>{0} をコピー</value>
   </data>
-  <data name="action_name_delete" xml:space="preserve">
-    <value>{0} を削除</value>
-  </data>
   <data name="action_name_remove" xml:space="preserve">
     <value>{0} を取り除く</value>
   </data>

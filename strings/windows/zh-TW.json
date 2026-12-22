@@ -29,7 +29,6 @@
   "account_waiting_for": "等待驗證：",
   "action_name_complete": "完成 {arg0}",
   "action_name_copy": "複製 {arg0}",
-  "action_name_delete": "刪除 {arg0}",
   "action_name_remove": "移除 {arg0}",
   "action_name_remove_from": "從 {arg0} 中移除",
   "action_name_rename": "重新命名 {arg0}",

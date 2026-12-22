@@ -1,7 +1,6 @@
 {
   "action_name_complete": "{arg0} abschließen",
   "action_name_copy": "{arg0} kopieren",
-  "action_name_delete": "{arg0} löschen",
   "action_name_remove": "{arg0} entfernen",
   "action_name_remove_from": "Aus {arg0} entfernen",
   "action_name_rename": "{arg0} umbenennen",

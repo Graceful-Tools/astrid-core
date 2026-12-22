@@ -109,9 +109,6 @@
   <data name="action_name_copy" xml:space="preserve">
     <value>Copiar {0}</value>
   </data>
-  <data name="action_name_delete" xml:space="preserve">
-    <value>Eliminar {0}</value>
-  </data>
   <data name="action_name_remove" xml:space="preserve">
     <value>Quitar {0}</value>
   </data>

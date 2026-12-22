@@ -29,7 +29,6 @@
   "account_waiting_for": "En attente de vérification : ",
   "action_name_complete": "Terminer {arg0}",
   "action_name_copy": "Copier {arg0}",
-  "action_name_delete": "Supprimer {arg0}",
   "action_name_remove": "Retirer {arg0}",
   "action_name_remove_from": "Retirer de {arg0}",
   "action_name_rename": "Renommer {arg0}",

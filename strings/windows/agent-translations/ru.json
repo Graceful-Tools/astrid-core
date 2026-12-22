@@ -12,7 +12,6 @@
   "account_waiting_for": "Ожидается подтверждение: ",
   "action_name_complete": "Завершить: {arg0}",
   "action_name_copy": "Копировать: {arg0}",
-  "action_name_delete": "Удалить: {arg0}",
   "action_name_remove": "Убрать: {arg0}",
   "action_name_remove_from": "Убрать из списка: {arg0}",
   "action_name_rename": "Переименовать: {arg0}",

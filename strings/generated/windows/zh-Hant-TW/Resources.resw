@@ -109,9 +109,6 @@
   <data name="action_name_copy" xml:space="preserve">
     <value>複製 {0}</value>
   </data>
-  <data name="action_name_delete" xml:space="preserve">
-    <value>刪除 {0}</value>
-  </data>
   <data name="action_name_remove" xml:space="preserve">
     <value>移除 {0}</value>
   </data>
