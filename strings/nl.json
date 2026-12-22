@@ -1,4 +1,5 @@
 {
+  "actions.delete": "Verwijderen",
   "agents.status.connected": "Verbonden",
   "agents.status.not_connected": "Niet verbonden",
   "assignee.unassigned": "Niet toegewezen",

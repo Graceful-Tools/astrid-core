@@ -2525,7 +2525,29 @@ the server refuses it. The core already decides who may delete a selection: `sel
 a target the person may not edit (`SkipReason::CannotEdit`, fixture `contracts/fixtures/selection.json`).
 A row's swipe is a selection of one, so **a client offers the swipe's Delete only where
 `plan(Delete, [row])` applies it**. Web and Android adopt the swipe with that gate. iOS gains the
-gate at its next pin bump. No new rule is needed.
+gate at its next pin bump. The rule `rowSwipe` answers it as data, so no client re-derives it
+(ADEV-1100, below).
+
+### A task row's swipe actions (ADEV-1100)
+
+`row_swipe`; rule `rowSwipe`; fixture `contracts/fixtures/row-swipe.json` (generated here; in the
+browser build too). D80 as data, for clients that draw their own swipe (web's phone and tablet
+rows, ADEV-1089; Android). Input: `row` in the `selectionPlan` target shape (`id`, `canEdit`,
+`found`; absent is yes) and `surface` (`list`, the default, or `board`). Answer: `{ leading,
+trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nearest the edge first.
+
+- **A list row**: `trailing` is one `delete`, tone `destructive`, `fullSwipePerforms: true`,
+  label `actions.delete`, where `plan(Delete, [row])` applies it. `leading` is always empty: a
+  rightward swipe on a list is the drawer's. No confirmation and no undo, as on iOS.
+- **Skipped by plan** (`canEdit: false`, `found: false`): both lists empty. A completed row is
+  offered the Delete, as iOS's `.onDelete` is on every row.
+- **A board card has no swipe** (`surface: board`, both empty): iOS attaches `.onDelete` to the
+  list only (`TaskListView.swift`); the board's carousel owns horizontal pans (recorded choice,
+  ADEV-1100).
+- **Empty means nothing is offered**: the row does not move under a horizontal drag.
+- **The distances are tokens, not part of the answer**: `gesture.swipe-min-distance` (20) before
+  the row moves, `gesture.swipe-commit-distance` (80) or a predicted end past
+  `gesture.swipe-commit-predicted` (200) to commit. The fixture's `thresholds` names them.
 
 ### Headers
 

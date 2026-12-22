@@ -3024,6 +3024,21 @@
         }
       ]
     },
+    "Surface5": {
+      "description": "Where the row is drawn.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "A list's rows (a list, a project list, a saved view, My Tasks).",
+          "type": "string"
+        },
+        {
+          "const": "board",
+          "description": "A board's cards.",
+          "type": "string"
+        }
+      ]
+    },
     "SystemList": {
       "description": "The system lists that have a line of their own.",
       "enum": [
@@ -6818,6 +6833,26 @@
       "required": [
         "kind",
         "action"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;\non a board, nothing. In every build: the browser's phone and tablet rows ask it.",
+      "properties": {
+        "kind": {
+          "const": "rowSwipe",
+          "type": "string"
+        },
+        "row": {
+          "$ref": "#/$defs/Target"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface5"
+        }
+      },
+      "required": [
+        "kind",
+        "row"
       ],
       "type": "object"
     },

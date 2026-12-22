@@ -89,13 +89,6 @@
         "actions.create"
       ]
     },
-    "actions.delete": {
-      "ios": "actions.delete",
-      "web": [
-        "actions.delete",
-        "common.delete"
-      ]
-    },
     "actions.done": {
       "ios": "actions.done",
       "web": [

@@ -1,4 +1,5 @@
 {
+  "actions.delete": "Удалить",
   "agents.status.connected": "Подключён",
   "agents.status.not_connected": "Не подключён",
   "assignee.unassigned": "Не назначено",
