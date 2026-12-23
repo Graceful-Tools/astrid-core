@@ -2339,8 +2339,8 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 (`list` | `board`, a board of a list or of a project), `width` (`compact` | `regular`), `canManage`,
 `member`, `public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`,
 `projectModeOffered` (default true). Out: `[{ id, opens? }]`, the controls in order. Ids:
-`sidebarToggle` (opens `sidebar`), `title`, `copy` (`copyList`), `viewSwitch` (`view`), `fullScreen`
-(`fullScreen`), `funnel` (`sortAndFilters`), `gear` (`listSettings` or `projectSettings`).
+`sidebarToggle` (opens `sidebar`), `title`, `copy` (`copyList`), `viewSwitch` (`view`), `funnel`
+(`sortAndFilters`), `gear` (`listSettings` or `projectSettings`).
 
 **iOS's header since ADEV-997** (iOS wins a divergence; web and the Mac follow):
 
@@ -2353,8 +2353,9 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
   the list has a board or its messages are not pinned beside it (`chatPaneHidden`). A system list
   whose messages are not beside it has it too (My Tasks' messages are the viewer's own channel).
 - **`copy`** straight after the title on a featured list, which is otherwise read-only.
-- **`fullScreen`** after `viewSwitch`, on a board on a regular width: a project's, or a list's while
-  its messages are beside it (full screen drops that pane).
+- **No board `fullScreen`** since ADEV-1159: it hid the sidebar and the messages pane, and each has
+  its own button. A board's header is its list's or project's. A client that kept the state in
+  storage ignores it, so nobody is left in a full screen with no way out.
 - **Read-only** is a featured list, or a public list the viewer has no role on (neither `canManage`
   nor `member`): no gear, but the rotator still turns to its messages. A member keeps the gear
   (`ListPermissions.canOpenSettings`).
@@ -2569,7 +2570,6 @@ trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nea
   (`FloatingHeaderChrome`). The controls are `surfaceHeader`'s (ADEV-945, ADEV-997).
 - **Details and settings screens** use an inline title (`.navigationBarTitleDisplayMode(.inline)`).
   The public-list browser is the one large title (`Views/Lists/PublicListBrowserView.swift`).
-- **regular, board full screen** toggles over `motion.medium` (`BoardFullScreenButton`).
 
 ### Keyboard
 

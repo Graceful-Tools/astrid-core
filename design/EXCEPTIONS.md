@@ -167,7 +167,7 @@ Read against the astrid-windows branch `agent/claude-code/ADEV-1071-surface-head
 | WN19 | No project `gear` | `ShellViewModel.HeaderControls` | A project has no `gear`: Windows has no project settings screen. The gear used to open the settings of whichever list was open before | W2 | **EXC** X17. When the screen exists, show the gear |
 | WN20 | `viewSwitch` as toggles | `ShellViewModel.HeaderControls` | Up to three buttons (messages, board, project board), each a toggle with its own state, not one rotator | W2 | **EXC** X18 |
 | WN21 | `sidebarToggle` position | `ShellViewModel.HeaderControls` | The sidebar's own rail at the window's edge, not a header control | W2 | **EXC** X19 |
-| WN22 | No `fullScreen` control | `ShellViewModel.HeaderControls` | Windows has no full-screen board yet | W2 | **GAP**, not an exception. It has its own Windows task and closes when that ships; no X entry |
+| WN22 | No `fullScreen` control | `ShellViewModel.HeaderControls` | Windows has no full-screen board | W2 | **CLOSED** by ADEV-1159: the rule no longer has the control, so there is nothing to build |
 
 ### The rest of Windows' own source (WN10–WN17)
 
