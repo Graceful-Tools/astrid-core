@@ -2286,9 +2286,15 @@ followsPickedList }`, `rows`, `afterCreate`.
 - **The gate**: `canAdd` is "may edit tasks" on the list (on a surface with several destinations, on
   any one). A viewer by the public fallback (a public list that is not collaborative) cannot add
   but `copyOnly`. Nobody signed in is neither. My Tasks needs only a signed-in viewer.
-- **Placement**: fixed to the bottom only on a `compact` list, project or global entry. A board
-  column and the share sheet are always inline. Layout follows the width class; the placeholder is
-  `quick_add::placeholder`'s answer for both.
+- **Placement**: `fixedBottom` on a `compact` list, project or global entry (a bar floating over
+  the whole one-column screen); `columnFooter` on a `regular` list or project (ADEV-1156: the iPad
+  app's bar sits at the foot of the list's own column, beside the message panel, above the keyboard).
+  `fixedBottom` cannot say that, because it means full screen width, so the two-pane layout has its
+  own value. `wide` stays `inline` (X8: the Mac's list composer is on top); a board column and the
+  share sheet are always inline, and so is the global entry above `compact`. Layout follows the
+  width class; the placeholder is `quick_add::placeholder`'s answer, and both bottom placements
+  answer "Add a task" (`tasks.addTaskPlaceholder`). A client that draws `columnFooter` opens the
+  `#list` suggestions and the options sheet upward.
 - **Rows**, in order, ids `list`, `who`, `priority`, `due`. `list` (with `choices`, the
   destinations the viewer may add to) only where there is something to choose: more than one
   destination, or the share sheet; never on `list`. A project with one list has no row and takes
