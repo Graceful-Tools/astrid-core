@@ -2256,3 +2256,31 @@ async fn task_5375ed43_the_account_settings_carry_the_users_initials() {
         "{settings}"
     );
 }
+
+/// Web ADEV-884's `public_lists` flag, passed through as `publicLists` (Windows ADEV-892, task
+/// 01666956). Unlike the other named flags a missing key is NOT off: the server reads a missing row
+/// as on, so an older server's answer must leave the clients showing public lists.
+#[tokio::test]
+async fn public_lists_is_passed_through_and_a_missing_key_is_null_adev_892() {
+    for (served, expected) in [
+        (json!({ "public_lists": false }), json!(false)),
+        (json!({ "public_lists": true }), json!(true)),
+        (json!({ "project_mode": true }), serde_json::Value::Null),
+    ] {
+        let (app, _transport) = app_and_transport(StubTransport::new().push(
+            "/api/v1/features",
+            Ok(json_response(
+                200,
+                json!({ "version": 1, "features": served.clone() }),
+            )),
+        ));
+        let fetched = call(&app, json!({ "kind": "featureFlags" })).await;
+        assert_eq!(fetched["ok"], true, "{fetched}");
+
+        let named = call(&app, json!({ "kind": "features" })).await;
+        assert_eq!(
+            named["value"]["publicLists"], expected,
+            "served {served}: {named}"
+        );
+    }
+}
