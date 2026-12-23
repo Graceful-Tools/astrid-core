@@ -14,7 +14,11 @@ use crate::model::TaskList;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Placement {
     Inline,
+    /// A bar fixed to the bottom of a one-column screen, over its full width (the phone).
     FixedBottom,
+    /// A bar at the foot of the list's own column, beside the message panel (the tablet's two-pane
+    /// layout, ADEV-1156). It is the list's, not the screen's.
+    ColumnFooter,
 }
 
 /// How many columns the window is showing. Decides which prompt the control uses.
@@ -139,7 +143,7 @@ pub fn placeholder(
     layout: Option<Layout>,
     list_name: Option<&str>,
 ) -> Placeholder {
-    if placement == Placement::FixedBottom {
+    if matches!(placement, Placement::FixedBottom | Placement::ColumnFooter) {
         return Placeholder {
             key: "tasks.addTaskPlaceholder",
             list_name: None,
@@ -230,7 +234,11 @@ mod tests {
     #[test]
     fn every_placeholder_is_named_1bdf84d7() {
         let mut emitted: Vec<&str> = Vec::new();
-        for placement in [Placement::Inline, Placement::FixedBottom] {
+        for placement in [
+            Placement::Inline,
+            Placement::FixedBottom,
+            Placement::ColumnFooter,
+        ] {
             for layout in [
                 None,
                 Some(Layout::OneColumn),
@@ -288,6 +296,7 @@ mod tests {
         assert!(!shows_add_label(Placement::Inline, Some(419.0)));
         assert!(shows_add_label(Placement::Inline, Some(420.0)));
         assert!(!shows_add_label(Placement::FixedBottom, Some(1200.0)));
+        assert!(!shows_add_label(Placement::ColumnFooter, Some(1200.0)));
     }
 
     /// A finished tag earlier in the title must not re-open the dropdown on every later keystroke.

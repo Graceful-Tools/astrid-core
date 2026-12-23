@@ -15,6 +15,8 @@
 //! - **Placement, layout and placeholder** are [`crate::parse::quick_add`]'s answers for the width
 //!   class. A board column, and the share sheet, are always inline — a bar fixed to the bottom of
 //!   the screen has no column to belong to.
+//!   On a `regular` list or project the bar is `columnFooter`: the foot of the list's own column,
+//!   beside the message panel (ADEV-1156). `wide` stays `inline` (the Mac's list composer is on top).
 //! - **The rows** the options sheet shows, in order: `list`, `who`, `priority`, `due`.
 //!   - `list` only where there is somewhere to choose: more than one destination, or the share
 //!     sheet, whose whole job is choosing one. The list surface never has it — the list is where
@@ -215,10 +217,15 @@ pub fn composer(input: &Input) -> Composer {
         surface,
         Surface::BoardColumn | Surface::ProjectBoardColumn | Surface::Share
     );
-    let placement = if inline_only || input.width_class != WidthClass::Compact {
-        Placement::Inline
-    } else {
-        Placement::FixedBottom
+    // The phone's bar floats over the whole screen; the tablet's belongs to the list column (the iPad
+    // app, design/EXCEPTIONS.md W3); the desktop's sits on top of the list (X8, the Mac).
+    let placement = match input.width_class {
+        _ if inline_only => Placement::Inline,
+        WidthClass::Compact => Placement::FixedBottom,
+        WidthClass::Regular if matches!(surface, Surface::List | Surface::Project) => {
+            Placement::ColumnFooter
+        }
+        _ => Placement::Inline,
     };
     let layout = match input.width_class {
         WidthClass::Compact => Layout::OneColumn,
@@ -274,6 +281,7 @@ pub fn composer(input: &Input) -> Composer {
         placement: match placement {
             Placement::Inline => "inline",
             Placement::FixedBottom => "fixedBottom",
+            Placement::ColumnFooter => "columnFooter",
         },
         layout: match layout {
             Layout::OneColumn => "oneColumn",
@@ -415,6 +423,24 @@ mod tests {
         assert!(composer.can_add, "My Tasks needs only a signed-in viewer");
         assert_eq!(composer.placement, "fixedBottom");
         assert_eq!(composer.placeholder.key, "tasks.addTaskPlaceholder");
+    }
+
+    #[test]
+    fn a_regular_list_or_project_has_its_bar_at_the_foot_of_the_column_adev_1156() {
+        let list = ask(Surface::List, Some(owned("a", "Work")), vec![]);
+        assert_eq!(list.placement, "columnFooter");
+        assert_eq!(list.layout, "twoColumn");
+        assert_eq!(list.placeholder.key, "tasks.addTaskPlaceholder");
+        let project = ask(Surface::Project, None, vec![owned("a", "Work")]);
+        assert_eq!(project.placement, "columnFooter");
+        for surface in [
+            Surface::BoardColumn,
+            Surface::ProjectBoardColumn,
+            Surface::GlobalEntry,
+        ] {
+            let other = ask(surface, Some(owned("a", "Work")), vec![owned("a", "Work")]);
+            assert_eq!(other.placement, "inline", "{surface:?}");
+        }
     }
 
     #[test]
