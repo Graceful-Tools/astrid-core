@@ -7,8 +7,8 @@
 //! has three header implementations. The order and the visibility are decided here, once. A
 //! client draws the control each id names and opens what `opens` says.
 //!
-//! The order is **sidebarToggle, title, copy, viewSwitch, fullScreen, funnel, gear**. Ids and what
-//! they open:
+//! The order is **sidebarToggle, title, copy, viewSwitch, funnel, gear**. Ids and what they
+//! open:
 //!
 //! | id | shown | opens |
 //! |---|---|---|
@@ -16,12 +16,13 @@
 //! | `title` | always | nothing |
 //! | `copy` | a featured list, browsed to copy it | `copyList` |
 //! | `viewSwitch` | a project; a list (not featured) with a board, or whose messages are not pinned beside it; a system list whose messages are not beside it. On a list it is the rotator list → messages → board, so it is also the way back to a hidden messages pane | `view` |
-//! | `fullScreen` | a board on a wide screen: a project's, or a list's while its messages are beside it | `fullScreen` |
 //! | `funnel` | the viewer's own sort and filters: system lists, saved views and projects. A named list has none: its gear is the funnel (it turns into one while filters hide tasks, and opens List Settings › Filters) | `sortAndFilters` |
 //! | `gear` | a list the viewer has a role on; a project with Project Mode on. Never a system list or a saved view, which have no list to configure | `listSettings` / `projectSettings` |
 //!
 //! **No share in the header**: sharing is in a list's or a project's settings. **No chat toggle**:
-//! the list's rotator (`viewSwitch`) brings the messages back.
+//! the list's rotator (`viewSwitch`) brings the messages back. **No board full screen** (ADEV-1159):
+//! hiding the sidebar and the messages pane is each pane's own button, so a board has the header
+//! its list or project has.
 //!
 //! **Read-only browsing** is a featured list (browsed to copy it: title and copy) and a public list
 //! the viewer has no role on (a passer-by: no gear, but the rotator still turns to its messages).
@@ -133,7 +134,6 @@ pub fn controls(input: &Input) -> Vec<Control> {
     // A public list the viewer has no role on: they may look, not configure.
     let passer_by = input.public && !input.can_manage && !input.member;
     let read_only = input.featured || passer_by;
-    let board = input.view == View::Board;
     let mut out = Vec::new();
     if input.width == Width::Compact || input.sidebar_collapsed {
         out.push(control("sidebarToggle", "sidebar"));
@@ -154,12 +154,6 @@ pub fn controls(input: &Input) -> Vec<Control> {
         || (system && input.chat_pane_hidden);
     if switches {
         out.push(control("viewSwitch", "view"));
-    }
-    // Full screen drops the messages pane and the picker, so on a list it needs them beside it.
-    let full_screen_board =
-        project || (list && !input.featured && input.has_board && !input.chat_pane_hidden);
-    if board && input.width == Width::Regular && full_screen_board {
-        out.push(control("fullScreen", "fullScreen"));
     }
     // Sort and filters are the viewer's own. A named list's are behind its gear.
     if !list && !(project && read_only) {
@@ -271,32 +265,25 @@ mod tests {
     }
 
     #[test]
-    fn a_wide_board_has_full_screen_after_the_switch_adev_997() {
-        let board = Input {
-            view: View::Board,
+    fn a_wide_board_has_the_lists_header_and_no_full_screen_adev_1159() {
+        let list = Input {
             has_board: true,
             ..input(Surface::List)
         };
-        assert_eq!(ids(&board), ["title", "viewSwitch", "fullScreen", "gear"]);
-        let narrow = Input {
-            width: Width::Compact,
-            ..board.clone()
+        let board = Input {
+            view: View::Board,
+            ..list.clone()
         };
-        assert!(!ids(&narrow).contains(&"fullScreen"));
-        let messages_hidden = Input {
-            chat_pane_hidden: true,
-            ..board
-        };
-        assert!(!ids(&messages_hidden).contains(&"fullScreen"));
+        assert_eq!(ids(&board), ["title", "viewSwitch", "gear"]);
+        assert_eq!(controls(&board), controls(&list));
         let project_board = Input {
             view: View::Board,
             ..input(Surface::Project)
         };
         assert_eq!(
             ids(&project_board),
-            ["title", "viewSwitch", "fullScreen", "funnel", "gear"]
+            ["title", "viewSwitch", "funnel", "gear"]
         );
-        assert!(!ids(&input(Surface::List)).contains(&"fullScreen"));
     }
 
     #[test]

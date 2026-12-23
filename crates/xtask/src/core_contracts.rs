@@ -4988,7 +4988,6 @@ fn surface_header_cases() -> Vec<Case> {
     let list_gear = ("gear", Some("listSettings"));
     let project_gear = ("gear", Some("projectSettings"));
     let view_switch = ("viewSwitch", Some("view"));
-    let full_screen = ("fullScreen", Some("fullScreen"));
     let request = |fields: Value| {
         let mut request = json!({ "kind": "surfaceHeader" });
         for (key, value) in fields.as_object().expect("fields are an object") {
@@ -5031,15 +5030,15 @@ fn surface_header_cases() -> Vec<Case> {
             controls(&[title, view_switch, list_gear]),
         ),
         case(
-            "list/wide-board-beside-its-messages-has-full-screen",
+            "list/wide-board-has-the-lists-header-no-full-screen",
             "surfaceHeader",
             request(json!({
                 "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
             })),
-            controls(&[title, view_switch, full_screen, list_gear]),
+            controls(&[title, view_switch, list_gear]),
         ),
         case(
-            "list/narrow-board-has-no-full-screen",
+            "list/narrow-board-has-the-toggle-and-the-rotator",
             "surfaceHeader",
             request(json!({
                 "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
@@ -5120,10 +5119,10 @@ fn surface_header_cases() -> Vec<Case> {
             controls(&[title, view_switch, funnel, project_gear]),
         ),
         case(
-            "project/a-wide-board-adds-full-screen-and-keeps-its-funnel",
+            "project/a-wide-board-has-the-projects-header-no-full-screen",
             "surfaceHeader",
             request(json!({ "surface": "project", "canManage": true, "view": "board" })),
-            controls(&[title, view_switch, full_screen, funnel, project_gear]),
+            controls(&[title, view_switch, funnel, project_gear]),
         ),
         case(
             "project/a-member-has-the-same-header",
