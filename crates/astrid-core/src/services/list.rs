@@ -357,6 +357,31 @@ pub struct PublicListSummary {
     pub public_list_type: Option<String>,
 }
 
+/// Where the last public catalogue is kept (ADEV-1076).
+const PUBLIC_CATALOGUE_KEY: &str = "public_lists.catalogue";
+
+impl PublicListSummary {
+    /// This summary as the public list the sidebar's rule reads: `PUBLIC`, owned by its owner,
+    /// with no members, so nobody but the owner manages it.
+    pub fn to_list(&self) -> TaskList {
+        let mut list = TaskList::new(self.id.clone(), self.name.clone());
+        list.description = self.description.clone();
+        list.color = self.color.clone();
+        list.image_url = self.image_url.clone();
+        list.task_count = Some(self.task_count);
+        list.privacy = Some(Privacy::Public);
+        list.public_list_type = self.public_list_type.clone();
+        list.owner_id = self.owner.as_ref().map(|owner| owner.id.clone());
+        list.owner = self.owner.as_ref().and_then(|owner| {
+            serde_json::from_value(json!({
+                "id": owner.id, "name": owner.name, "email": owner.email,
+            }))
+            .ok()
+        });
+        list
+    }
+}
+
 /// Who a public list belongs to.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -699,11 +724,27 @@ impl ListService {
             .get("lists")
             .cloned()
             .unwrap_or_else(|| serde_json::Value::Array(Vec::new()));
-        serde_json::from_value(lists).map_err(|error| {
+        let lists: Vec<PublicListSummary> = serde_json::from_value(lists).map_err(|error| {
             ServiceError::Api(crate::api::ApiError::Decode(format!(
                 "the public lists could not be read: {error}"
             )))
-        })
+        })?;
+        // Kept for the sidebar (ADEV-1076): it reads the last catalogue instead of asking again.
+        // Best effort, since a failed write must not fail a browse that worked.
+        if let Ok(whole) = serde_json::to_string(&lists) {
+            let _ = self
+                .context
+                .store
+                .set_metadata(PUBLIC_CATALOGUE_KEY, &whole);
+        }
+        Ok(lists)
+    }
+
+    /// The last [`Self::public_lists`] answer, or `None` when none has been fetched yet
+    /// (ADEV-1076). Never a network call.
+    pub fn cached_public_lists(&self) -> Option<Vec<PublicListSummary>> {
+        let whole = self.context.store.metadata(PUBLIC_CATALOGUE_KEY).ok()??;
+        serde_json::from_str(&whole).ok()
     }
 
     /// One public list, by its id, for somebody who is not a member of it (task c5f7d870).

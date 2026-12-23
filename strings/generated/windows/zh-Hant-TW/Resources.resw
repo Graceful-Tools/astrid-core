@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>等待驗證：</value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>完成 {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>複製 {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>移除 {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>從 {0} 中移除</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>重新命名 {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>添加</value>
   </data>
@@ -1150,6 +1165,27 @@
   <data name="done" xml:space="preserve">
     <value>完成</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>全部時間</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>顯示已完成自</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>選擇日期…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>本週</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>今年</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>今天</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>截止日期</value>
   </data>
@@ -1282,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>在此裝置上儲存時發生錯誤。</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>找不到該項目。</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>你已離線。重新連線後將自動完成。</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>要求逾時。請再試一次。</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>你的工作階段已過期。請重新登入。</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>無法讀取伺服器的回應。請再試一次。</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>我的最愛</value>
   </data>
@@ -1290,6 +1344,15 @@
   </data>
   <data name="feedback_title" xml:space="preserve">
     <value>回報問題</value>
+  </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>同時在{0}中</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>同時在你無法查看的清單中</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>在公開清單中</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>任意</value>
@@ -1314,6 +1377,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>其他人</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>篩選</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>已篩選</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>已完成的任務</value>
@@ -1351,20 +1423,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>列表</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>同時在{0}中</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>同時在你無法查看的清單中</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>在清單中</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>不在任何列表中</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>在公開清單中</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>優先順序</value>
@@ -1374,15 +1437,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>不重複</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>篩選</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>篩選</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>已篩選</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>全部</value>
@@ -2179,6 +2233,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>所有清單</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>所有優先順序</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>所有任務</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>指派者</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>自動</value>
   </data>
@@ -2187,6 +2250,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>清除所有篩選器</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>建立日期</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>自訂</value>
@@ -2200,6 +2266,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>刪除清單</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>截止日期</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>編輯清單</value>
   </data>
@@ -2211,6 +2280,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>最高</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>在任何列表中</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>待辦 + 最近完成</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>離開列表</value>
@@ -2226,6 +2301,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>列表圖片</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>列表成員資格</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>清單名稱</value>
@@ -2254,6 +2332,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>手動</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>我</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>中</value>
   </data>
@@ -2278,11 +2359,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>下週</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>無日期</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>還沒有成員</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>無</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>不在任何列表中</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>非我（其他人）</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>不重複</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>已逾期</value>
@@ -2317,6 +2410,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>移除代理</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>重複</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>已儲存的篩選器</value>
   </data>
@@ -2326,8 +2422,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>排序與篩選</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>排序依據</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>政策</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>任務完成</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>任務建立者</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>本月</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>本週</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>明天</value>
@@ -2538,6 +2649,42 @@
   </data>
   <data name="medium" xml:space="preserve">
     <value>中</value>
+  </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>顏色 {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>此操作需要網路連線。尚未邀請任何人。</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>無法載入你的連結清單。</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>無法讀取該清單。</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>此操作需要網路連線。請連線後再試一次。</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>此裝置還不能新增密碼金鑰。請先設定 Windows Hello。</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>此伺服器未提供密碼金鑰挑戰。</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>無法開始新增密碼金鑰。</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>無法載入你的密碼金鑰。</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>無法開始登入。</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>測試未傳送。</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>測試已傳送。</value>
   </data>
   <data name="messages_copied" xml:space="preserve">
     <value>已複製</value>
@@ -4228,14 +4375,14 @@
   <data name="sort" xml:space="preserve">
     <value>排序方式</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>依清單分組</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>自動</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>加入時間</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>依清單分組</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>我排列的順序</value>

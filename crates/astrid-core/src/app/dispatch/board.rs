@@ -183,7 +183,18 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             wide,
             view_mode,
             limit,
-        } => project_view(app, &project_id, wide, view_mode.as_deref(), limit),
+            done_since,
+        } => match parse_done_since(done_since.as_deref()) {
+            Ok(done_since) => project_view(
+                app,
+                &project_id,
+                wide,
+                view_mode.as_deref(),
+                limit,
+                done_since,
+            ),
+            Err(failure) => Response::failed(failure),
+        },
         Command::ProjectViewFilterOptions { project_id, wide } => {
             project_view_filter_options(app, &project_id, wide)
         }
@@ -1096,6 +1107,7 @@ fn project_view(
     wide: bool,
     view_mode: Option<&str>,
     limit: Option<usize>,
+    done_since: Option<crate::board_cards::DoneSince>,
 ) -> Response {
     let saved = match saved_project_view(app, project_id) {
         Ok(saved) => saved,
@@ -1124,6 +1136,7 @@ fn project_view(
         columns: &columns,
         current_user_id: me.as_deref(),
         wide,
+        done_since,
         now,
         offset,
     });

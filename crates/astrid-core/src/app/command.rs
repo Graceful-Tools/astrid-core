@@ -1977,6 +1977,10 @@ pub enum Command {
         view_mode: Option<String>,
         #[serde(default)]
         limit: Option<usize>,
+        /// The period the Done header names (ADEV-1097), as [`Command::ProjectBoardRow`]'s: `"all"`
+        /// or an RFC 3339 instant. Absent leaves each list's own Done window.
+        #[serde(default)]
+        done_since: Option<String>,
     },
     /// The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape
     /// [`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's
@@ -2109,8 +2113,9 @@ impl OAuthClientDraftFields {
 
 impl From<crate::services::ServiceError> for Failure {
     fn from(error: crate::services::ServiceError) -> Self {
-        use crate::api::ApiError;
+        use crate::api::{ApiError, TransportError};
         use crate::services::ServiceError;
+        use astrid_rules::envelope::CopyKey;
         match error {
             ServiceError::Api(ApiError::Unauthorized) => Failure::unauthorized(),
             ServiceError::Api(ApiError::Http { status, message }) => {
@@ -2126,9 +2131,19 @@ impl From<crate::services::ServiceError> for Failure {
                     None => failure,
                 }
             }
-            ServiceError::Api(ApiError::Transport(error)) => Failure::offline(error.to_string()),
+            ServiceError::Api(ApiError::Transport(error)) => {
+                let key = match error {
+                    TransportError::Timeout => CopyKey::Timeout,
+                    _ => CopyKey::Offline,
+                };
+                Failure::offline(error.to_string()).with_copy_key(key)
+            }
             // A decode failure or a refused path: the server was reached, or would have been, and
             // trying again unchanged will not help — which is what `refused` means to the shell.
+            // An unreadable answer has words; a path this build refused is a bug, not for a person.
+            ServiceError::Api(error @ ApiError::Decode(_)) => {
+                Failure::bad_request(error.to_string()).with_copy_key(CopyKey::Unreadable)
+            }
             ServiceError::Api(error) => Failure::bad_request(error.to_string()),
             ServiceError::Store(error) => Failure::cache(error.to_string()),
             // A file on this machine: the same shape of problem as the cache, and the same thing
@@ -2347,6 +2362,61 @@ mod tests {
     }
 
     /// What was not found is named, so the shell can say which thing rather than "something".
+    /// ADEV-1106: a failure this core words itself says which catalog key a shell draws, so the
+    /// sentence is not English in every language; the server's own words carry none.
+    #[test]
+    fn adev_1106_the_failures_the_core_words_carry_a_copy_key() {
+        use crate::api::{ApiError, TransportError};
+        use crate::services::ServiceError;
+
+        let key = |error: ServiceError| Failure::from(error).copy_key.map(|key| key.key());
+        assert_eq!(
+            key(ServiceError::Api(ApiError::Unauthorized)),
+            Some("failure.unauthorized")
+        );
+        assert_eq!(
+            key(ServiceError::Api(ApiError::Transport(
+                TransportError::Unreachable("dns".into())
+            ))),
+            Some("failure.offline")
+        );
+        assert_eq!(
+            key(ServiceError::Api(ApiError::Transport(
+                TransportError::Timeout
+            ))),
+            Some("failure.timeout")
+        );
+        assert_eq!(
+            key(ServiceError::Api(ApiError::Decode("x".into()))),
+            Some("failure.unreadable")
+        );
+        assert_eq!(
+            key(ServiceError::NotFound {
+                kind: "task",
+                id: "t1".into()
+            }),
+            Some("failure.not_found")
+        );
+        assert_eq!(
+            key(ServiceError::LocalFile("disk".into())),
+            Some("failure.cache")
+        );
+        // The server wrote this sentence, so there is no key and `message` is what is shown.
+        assert_eq!(
+            key(ServiceError::Api(ApiError::Http {
+                status: 403,
+                message: "Only an owner can".into()
+            })),
+            None
+        );
+        let json = Response::failed(Failure::unauthorized()).to_json();
+        assert!(
+            json.contains(r#""copyKey":"failure.unauthorized""#),
+            "{json}"
+        );
+        assert!(json.contains(r#""message":"the session is not valid""#));
+    }
+
     #[test]
     fn a_not_found_failure_names_the_thing() {
         let failure = Failure::not_found("list", "l9");

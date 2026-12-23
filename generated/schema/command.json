@@ -8633,6 +8633,14 @@
     {
       "description": "The project view (ADEV-782; [`astrid_rules::project_view`], ADEV-709): a project opened like\na list whose tasks are the tasks of its lists, built from the store — the lists, the tasks\nof the rows, the cached saved rows and view ([`Command::ProjectBoardRows`] keeps them), the\ncurrent user, now and the offset. Never touches the network.\n\nThe saved view's `sortBy` and `filter*` shape the view as they shape a list; `viewMode`, when\ngiven, wins over the saved one so the switch can flip before its save returns; `wide` says\nwhich screen's defaults apply. Answers the rule's shape — `viewMode`, `sortBy`, `grouped`,\n`groups[{ listId, taskIds, columns[{…, taskIds}], chips }]`, `defaultListId` — plus `rows`,\neach drawn task's row once, in [`Command::RowsForList`]'s shape on the board-card surface\nfor the board and the list-row surface for the list (a group's `chips` name the lists to\ndraw), and `isFiltered`. `limit` windows `rows` only; every group names every task.",
       "properties": {
+        "doneSince": {
+          "default": null,
+          "description": "The period the Done header names (ADEV-1097), as [`Command::ProjectBoardRow`]'s: `\"all\"`\nor an RFC 3339 instant. Absent leaves each list's own Done window.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "kind": {
           "const": "projectView",
           "type": "string"

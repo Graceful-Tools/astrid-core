@@ -44,6 +44,9 @@ pub struct Request<'a> {
     pub current_user_id: Option<&'a str>,
     /// A wide screen (web, Mac) or a phone: the defaults differ.
     pub wide: bool,
+    /// The period the board's Done header names (ADEV-1097); it decides Done in place of the
+    /// window. `None` leaves each list's own window.
+    pub done_since: Option<board_cards::DoneSince>,
     pub now: Timestamp,
     pub offset: Offset,
 }
@@ -278,8 +281,9 @@ pub fn build(request: &Request<'_>) -> ProjectView {
                     .filter(|task| task.effective_list_ids().contains(&row.id))
                     .collect();
                 // The row list's manual order arranges its cards, as the lane board does today.
-                let arrangement =
-                    BoardList::of(Some(row)).with_view(Some(request.view), request.current_user_id);
+                let arrangement = BoardList::of(Some(row))
+                    .with_view(Some(request.view), request.current_user_id)
+                    .with_done_since(request.done_since);
                 let task_ids = section_ids(&cards, row, request);
                 Group {
                     list_id: Some(row.id.clone()),
@@ -305,8 +309,9 @@ pub fn build(request: &Request<'_>) -> ProjectView {
             })
             .collect()
     } else {
-        let arrangement =
-            BoardList::of(None).with_view(Some(request.view), request.current_user_id);
+        let arrangement = BoardList::of(None)
+            .with_view(Some(request.view), request.current_user_id)
+            .with_done_since(request.done_since);
         let mut kept: Vec<&Task> = cards
             .iter()
             .copied()
@@ -454,6 +459,7 @@ mod tests {
             columns,
             current_user_id: None,
             wide,
+            done_since: None,
             now: "2026-12-09T12:00:00Z".parse().unwrap(),
             offset: Offset::UTC,
         }

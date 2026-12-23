@@ -39,6 +39,7 @@ pub mod reminder_picks;
 pub mod repeat;
 pub mod sidebar;
 pub mod triage;
+pub mod view_options;
 
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::Offset;

@@ -89,13 +89,6 @@
         "actions.create"
       ]
     },
-    "actions.delete": {
-      "ios": "actions.delete",
-      "web": [
-        "actions.delete",
-        "common.delete"
-      ]
-    },
     "actions.done": {
       "ios": "actions.done",
       "web": [
@@ -216,12 +209,6 @@
       "ios": "assignee.clear",
       "web": [
         "assignee.clear"
-      ]
-    },
-    "assignee.unassigned": {
-      "ios": "assignee.unassigned",
-      "web": [
-        "tasks.unassigned"
       ]
     },
     "assignee.you": {
@@ -831,22 +818,10 @@
         "lists.membershipPanel.aiCodingAgents"
       ]
     },
-    "lists.all": {
-      "ios": "lists.all",
-      "web": [
-        "common.all"
-      ]
-    },
     "lists.all_lists": {
       "ios": "lists.all_lists",
       "web": [
         "lists.publicBrowser.allLists"
-      ]
-    },
-    "lists.auto": {
-      "ios": "lists.auto",
-      "web": [
-        "listSettings.sort.auto"
       ]
     },
     "lists.available_agents": {
@@ -973,12 +948,6 @@
         "lists.membershipPanel.makePublic"
       ]
     },
-    "lists.manual": {
-      "ios": "lists.manual",
-      "web": [
-        "listSettings.sort.manual"
-      ]
-    },
     "lists.member_role": {
       "ios": "lists.member_role",
       "web": [
@@ -1037,14 +1006,6 @@
         "tasks.projectFields.clear"
       ]
     },
-    "lists.overdue": {
-      "ios": "lists.overdue",
-      "web": [
-        "listSettings.due.overdue",
-        "reminders.ui.overdue",
-        "tasks.overdue"
-      ]
-    },
     "lists.owner": {
       "ios": "lists.owner",
       "web": [
@@ -1086,12 +1047,6 @@
       "ios": "lists.public_type",
       "web": [
         "lists.membershipPanel.publicListType"
-      ]
-    },
-    "lists.recently_completed": {
-      "ios": "lists.recently_completed",
-      "web": [
-        "listSettings.sort.recentlyCompleted"
       ]
     },
     "lists.remove": {
@@ -3020,20 +2975,6 @@
         "tasks.addTask"
       ]
     },
-    "tasks.assignee": {
-      "ios": "tasks.assignee",
-      "web": [
-        "listSettings.sort.who"
-      ]
-    },
-    "tasks.completed": {
-      "ios": "tasks.completed",
-      "web": [
-        "listInsights.completed",
-        "listSettings.sort.completed",
-        "tasks.completed"
-      ]
-    },
     "tasks.copy_task": {
       "ios": "tasks.copy_task",
       "web": [
@@ -3054,23 +2995,10 @@
         "tasks.taskDescription"
       ]
     },
-    "tasks.due_date": {
-      "ios": "tasks.due_date",
-      "web": [
-        "listSettings.sort.date"
-      ]
-    },
     "tasks.edit_task": {
       "ios": "tasks.edit_task",
       "web": [
         "tasks.editTask"
-      ]
-    },
-    "tasks.incomplete": {
-      "ios": "tasks.incomplete",
-      "web": [
-        "listSettings.sort.incomplete",
-        "tasks.incomplete"
       ]
     },
     "tasks.new_task": {
@@ -3123,14 +3051,6 @@
       "ios": "tasks.placeholder.task_name",
       "web": [
         "tasks.placeholder.taskName"
-      ]
-    },
-    "tasks.priority": {
-      "ios": "tasks.priority",
-      "web": [
-        "keyboardShortcuts.groups.priority",
-        "listSettings.sort.priority",
-        "tasks.priority"
       ]
     },
     "tasks.project_fields.clear": {
@@ -3381,16 +3301,6 @@
       "ios": "time.this_week",
       "web": [
         "time.thisWeek"
-      ]
-    },
-    "time.today": {
-      "ios": "time.today",
-      "web": [
-        "listHeaders.today",
-        "listSettings.due.today",
-        "navigation.today",
-        "notifications.dates.today",
-        "time.today"
       ]
     },
     "time.tomorrow": {

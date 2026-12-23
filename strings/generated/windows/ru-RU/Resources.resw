@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>Ожидается подтверждение: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>Завершить: {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>Копировать: {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>Убрать: {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>Убрать из списка: {0}</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>Переименовать: {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>Добавить</value>
   </data>
@@ -1150,6 +1165,27 @@
   <data name="done" xml:space="preserve">
     <value>Готово</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>За всё время</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>Показывать готовое с</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>Выбрать дату…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>В этом месяце</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>На этой неделе</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>В этом году</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>Сегодня</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Срок выполнения</value>
   </data>
@@ -1282,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Не удалось сохранить данные на этом устройстве.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Этот элемент не найден.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Вы не в сети. Это будет отправлено, когда соединение восстановится.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>Время ожидания запроса истекло. Попробуйте ещё раз.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>Сеанс истёк. Войдите снова.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Не удалось прочитать ответ сервера. Попробуйте ещё раз.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Избранное</value>
   </data>
@@ -1290,6 +1344,15 @@
   </data>
   <data name="feedback_title" xml:space="preserve">
     <value>Сообщить о проблеме</value>
+  </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>Также в {0}</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>Также в списке, который вам недоступен</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>В общедоступном списке</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>Любой</value>
@@ -1314,6 +1377,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>Кто-то другой</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>Фильтр</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Фильтры</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>Фильтр включён</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>Завершённые задачи</value>
@@ -1351,20 +1423,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>Списки</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>Также в {0}</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>Также в списке, который вам недоступен</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>В списке</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>Не в списке</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>В общедоступном списке</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>Приоритет</value>
@@ -1374,15 +1437,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Не повторяется</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>Фильтр</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Фильтры</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>Фильтр включён</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>Все</value>
@@ -2179,6 +2233,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>Все списки</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>Все приоритеты</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>Все задачи</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>Назначено</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>Автоматически</value>
   </data>
@@ -2187,6 +2250,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>Очистить все фильтры</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>Дата создания</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>Пользовательский</value>
@@ -2200,6 +2266,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>Удалить список</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>Срок выполнения</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>Изменить список</value>
   </data>
@@ -2211,6 +2280,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>Наивысший</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>В любом списке</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>К выполнению + Недавно сделанные</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>Покинуть список</value>
@@ -2226,6 +2301,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>Изображение списка</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>Членство в списке</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>Название списка</value>
@@ -2254,6 +2332,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>Вручную</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>Я</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>Средний</value>
   </data>
@@ -2278,11 +2359,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>На следующей неделе</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>Без даты</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>Участников пока нет</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>Нет</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>Не в списке</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>Не я (Другие)</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>Не повторяющаяся</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>Просроченные</value>
@@ -2317,6 +2410,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>Убрать агента</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>Повторяющаяся</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>Сохранённый фильтр</value>
   </data>
@@ -2326,8 +2422,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>Сортировка и фильтры</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>Сортировать по</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>Политика</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>Завершение задачи</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>Создатель задачи</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>В этом месяце</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>На этой неделе</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>Завтра</value>
@@ -2538,6 +2649,42 @@
   </data>
   <data name="medium" xml:space="preserve">
     <value>Средний</value>
+  </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Цвет {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Нужно подключение. Пока никто не приглашён.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Не удалось загрузить связанные списки.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Не удалось прочитать этот список.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Нужно подключение. Повторите попытку, когда будете в сети.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Это устройство пока не может добавить ключ доступа. Сначала настройте Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Этот сервер не предложил запрос для ключа доступа.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Не удалось начать добавление ключа доступа.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Не удалось загрузить ваши ключи доступа.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Не удалось начать вход.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Тест не отправлен.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Тест отправлен.</value>
   </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Скопировано</value>
@@ -4228,14 +4375,14 @@
   <data name="sort" xml:space="preserve">
     <value>Сортировать по</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>По спискам</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>Автоматически</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>По дате добавления</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>По спискам</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>Мой порядок</value>

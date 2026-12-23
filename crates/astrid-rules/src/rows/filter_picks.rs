@@ -49,16 +49,23 @@ pub struct FilterGroup {
 
 type Choices = &'static [(&'static str, &'static str)];
 
+// Every group and pick below asks for iOS's key and comes in iOS's order (`ListSortFiltersTab`
+// and its Mac twin `MacListFilter`; ADEV-1053, on disagreement follow iOS). The core used to
+// ask for keys of its own (`filter.any`, `sort.auto`…), which no Apple string carried and some of
+// which said other words — "Any" where iOS says "All" — so the Apple sheets could not draw from
+// here. The repeat cadences are the exception: they keep the repeat picker's keys (D49, D60),
+// whose words iOS says identically.
+
 /// iOS's choices, in iOS's order (`ListSortFiltersTab`, `MyTasksFilterSheet`; D22).
 const COMPLETION: Choices = &[
-    ("default", "filter.completion.recent"),
-    ("all", "filter.completion.all"),
-    ("completed", "filter.completion.completed"),
-    ("incomplete", "filter.completion.incomplete"),
+    ("default", "lists.incomplete_completed_recently"),
+    ("all", "lists.all"),
+    ("completed", "tasks.completed"),
+    ("incomplete", "tasks.incomplete"),
 ];
 
 const PRIORITY: Choices = &[
-    ("all", "filter.any"),
+    ("all", "lists.all_priorities"),
     // iOS's words and keys (`Localizable.strings`): Highest / High / Medium / Low (D27).
     ("3", "lists.highest_priority"),
     ("2", "lists.high_priority"),
@@ -67,30 +74,30 @@ const PRIORITY: Choices = &[
 ];
 
 const DUE_DATE: Choices = &[
-    ("all", "filter.any"),
-    ("overdue", "filter.due.overdue"),
-    ("today", "filter.due.today"),
-    ("this_week", "filter.due.this_week"),
-    ("this_month", "filter.due.this_month"),
-    ("no_date", "filter.due.none"),
+    ("all", "lists.all"),
+    ("overdue", "lists.overdue"),
+    ("today", "time.today"),
+    ("this_week", "lists.this_week"),
+    ("this_month", "lists.this_month"),
+    ("no_date", "lists.no_date"),
 ];
 
 const ASSIGNEE: Choices = &[
-    ("all", "filter.any"),
-    ("current_user", "filter.assignee.me"),
-    ("not_current_user", "filter.assignee.someone_else"),
-    ("unassigned", "filter.assignee.nobody"),
+    ("all", "lists.all"),
+    ("current_user", "lists.me"),
+    ("not_current_user", "lists.not_me"),
+    ("unassigned", "assignee.unassigned"),
 ];
 
 /// The four cadences and "custom" carry the repeat *picker*'s keys (D49), so the same word is
 /// asked for under one spelling whichever sheet is open — this group asked for `repeat.daily`
 /// against the picker's `repeating.daily` until D60 was resolved (task `b0b5f3cc`).
 ///
-/// `filter.repeat.never` stays its own key: "Not repeating" is a filter's word for the absence of
+/// `lists.not_repeating` stays its own key: "Not repeating" is a filter's word for the absence of
 /// a repeat, not the picker's "One time only" preset.
 const REPEATING: Choices = &[
-    ("all", "filter.any"),
-    ("not_repeating", "filter.repeat.never"),
+    ("all", "lists.all"),
+    ("not_repeating", "lists.not_repeating"),
     ("daily", "repeating.daily"),
     ("weekly", "repeating.weekly"),
     ("monthly", "repeating.monthly"),
@@ -99,17 +106,22 @@ const REPEATING: Choices = &[
 ];
 
 const ASSIGNED_BY: Choices = &[
-    ("all", "filter.any"),
-    ("current_user", "filter.assigned_by.me"),
-    ("not_current_user", "filter.assigned_by.someone_else"),
+    ("all", "lists.all"),
+    ("current_user", "lists.me"),
+    ("not_current_user", "lists.not_me"),
 ];
 
 const IN_LISTS: Choices = &[
-    ("dont_filter", "filter.any"),
-    ("in_list", "filter.lists.in_a_list"),
-    ("not_in_list", "filter.lists.not_in_a_list"),
-    ("public_lists", "filter.lists.public"),
+    ("dont_filter", "lists.all_tasks"),
+    ("in_list", "lists.in_any_list"),
+    ("not_in_list", "lists.not_in_any_list"),
 ];
+
+/// "In a public list": a value [`crate::filters`] still matches (D61), which neither iOS nor web
+/// offers (ADEV-1053). It is offered only while it is the saved value, so a list already set to it
+/// shows why it is narrowed rather than a sheet with nothing ticked.
+pub const PUBLIC_LISTS: &str = "public_lists";
+pub const PUBLIC_LISTS_KEY: &str = "filter.lists.public";
 
 /// The prefix of the value an "Also in <list>" pick writes: `list:<id>` (D76, ADEV-695).
 pub const ALSO_IN_PREFIX: &str = "list:";
@@ -120,27 +132,36 @@ pub const ALSO_IN_KEY: &str = "filter.lists.also_in";
 /// still hides tasks (ADEV-736, D77).
 pub const ALSO_IN_UNAVAILABLE_KEY: &str = "filter.lists.also_in_unavailable";
 
+/// iOS's sort choices in iOS's order, Recently completed (`completedAt`, which
+/// `filters::sort_by_setting` already sorts by) included (ADEV-1053).
 const SORT_BY: Choices = &[
-    ("auto", "sort.auto"),
-    ("priority", "sort.priority"),
-    ("when", "sort.when"),
-    ("createdAt", "sort.created"),
-    ("manual", "sort.manual"),
+    ("auto", "lists.auto"),
+    ("manual", "lists.manual"),
+    ("when", "lists.due_date"),
+    ("priority", "tasks.priority"),
+    ("createdAt", "lists.created_date"),
+    ("completedAt", "lists.recently_completed"),
 ];
 
-/// A project view's sort choices: a list's, with **List** added (ADEV-786, spec `PROJECT_VIEW.md`
+/// A project view's sort choices: a list's, with **List** second (ADEV-786, spec `PROJECT_VIEW.md`
 /// rule 5). Its value is [`crate::project_view::LIST_SORT`].
 const PROJECT_SORT_BY: Choices = &[
-    ("auto", "sort.auto"),
+    ("auto", "lists.auto"),
     (crate::project_view::LIST_SORT, PROJECT_SORT_LIST_KEY),
-    ("priority", "sort.priority"),
-    ("when", "sort.when"),
-    ("createdAt", "sort.created"),
-    ("manual", "sort.manual"),
+    ("manual", "lists.manual"),
+    ("when", "lists.due_date"),
+    ("priority", "tasks.priority"),
+    ("createdAt", "lists.created_date"),
+    ("completedAt", "lists.recently_completed"),
 ];
 
 /// The word for the List sort, offered only in a project view.
 pub const PROJECT_SORT_LIST_KEY: &str = "sort.list";
+
+/// The trade-off policy's order (ADEV-273, ADEV-321): offered last, and only where a policy is
+/// stated or it is already the saved sort — what iOS does (ADEV-1053).
+pub const POLICY_SORT: &str = "policy";
+pub const POLICY_SORT_KEY: &str = "lists.sort_policy";
 
 fn group(
     field: &'static str,
@@ -179,12 +200,21 @@ fn group(
 fn in_lists_group(list: &TaskList, others: &[TaskList]) -> FilterGroup {
     let mut group = group(
         "filterInLists",
-        "filter.lists",
+        "lists.list_membership",
         IN_LISTS,
         list.filter_in_lists.as_deref(),
         "dont_filter",
     );
     let current = list.filter_in_lists.as_deref().unwrap_or("");
+    if current == PUBLIC_LISTS {
+        group.picks.push(FilterPick {
+            field: "filterInLists",
+            value: PUBLIC_LISTS.to_string(),
+            title_key: PUBLIC_LISTS_KEY,
+            title: None,
+            is_selected: true,
+        });
+    }
     let mut offered: Vec<&TaskList> = others
         .iter()
         .filter(|other| other.id != list.id && super::list_picks::is_destination(other))
@@ -219,52 +249,122 @@ pub fn groups(list: &TaskList) -> Vec<FilterGroup> {
 
 /// [`groups`], with the "in lists" group offering the other lists in `others`.
 pub fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
+    groups_offering(list, others, false)
+}
+
+/// The sort group, with the Policy sort last when `policy_stated` or already saved.
+fn sort_group(
+    choices: Choices,
+    current: Option<&str>,
+    fallback: &'static str,
+    policy_stated: bool,
+) -> FilterGroup {
+    let mut sort = group("sortBy", "lists.sort_by", choices, current, fallback);
+    let saved = current
+        .filter(|value| !value.is_empty())
+        .unwrap_or(fallback);
+    if policy_stated || saved == POLICY_SORT {
+        sort.picks.push(FilterPick {
+            field: "sortBy",
+            value: POLICY_SORT.to_string(),
+            title_key: POLICY_SORT_KEY,
+            title: None,
+            is_selected: saved == POLICY_SORT,
+        });
+    }
+    sort
+}
+
+/// Every group, in iOS's order (ADEV-1053): the filters as `ListSortFiltersTab` draws them, then
+/// the sort. `policy_stated` is whether a trade-off policy applies to the list, which offers the
+/// Policy sort.
+pub fn groups_offering(
+    list: &TaskList,
+    others: &[TaskList],
+    policy_stated: bool,
+) -> Vec<FilterGroup> {
     vec![
         group(
             "filterCompletion",
-            "filter.completion",
+            "lists.task_completion",
             COMPLETION,
             list.filter_completion.as_deref(),
             "default",
         ),
         group(
-            "filterPriority",
-            "filter.priority",
-            PRIORITY,
-            list.filter_priority.as_deref(),
-            "all",
-        ),
-        group(
-            "filterDueDate",
-            "filter.due",
-            DUE_DATE,
-            list.filter_due_date.as_deref(),
-            "all",
-        ),
-        group(
             "filterAssignee",
-            "filter.assignee",
+            "tasks.assignee",
             ASSIGNEE,
             list.filter_assignee.as_deref(),
             "all",
         ),
         group(
-            "filterRepeating",
-            "filter.repeat",
-            REPEATING,
-            list.filter_repeating.as_deref(),
+            "filterDueDate",
+            "tasks.due_date",
+            DUE_DATE,
+            list.filter_due_date.as_deref(),
+            "all",
+        ),
+        group(
+            "filterPriority",
+            "tasks.priority",
+            PRIORITY,
+            list.filter_priority.as_deref(),
             "all",
         ),
         group(
             "filterAssignedBy",
-            "filter.assigned_by",
+            "lists.assigned_by",
             ASSIGNED_BY,
             list.filter_assigned_by.as_deref(),
             "all",
         ),
+        group(
+            "filterRepeating",
+            "lists.repeating",
+            REPEATING,
+            list.filter_repeating.as_deref(),
+            "all",
+        ),
         in_lists_group(list, others),
-        group("sortBy", "sort", SORT_BY, list.sort_by.as_deref(), "auto"),
+        sort_group(SORT_BY, list.sort_by.as_deref(), "auto", policy_stated),
     ]
+}
+
+/// What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the
+/// saved choice ticked — the `listFilterOptions` rule (ADEV-1053), and what `filterOptions` answers
+/// beside the list's default-view flags.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct FilterOptions {
+    pub is_filtered: bool,
+    pub groups: Vec<FilterGroup>,
+}
+
+/// [`FilterOptions`] for `list`, offering "Also in" each of `others` and, when `policy_stated`,
+/// the Policy sort. Pure and synchronous: the shell hands in the list it holds.
+pub fn options(list: &TaskList, others: &[TaskList], policy_stated: bool) -> FilterOptions {
+    FilterOptions {
+        is_filtered: is_filtered(list),
+        groups: groups_offering(list, others, policy_stated),
+    }
+}
+
+/// Every key the sheet can ask for, the conditional picks' included.
+pub fn keys() -> Vec<&'static str> {
+    let mut keys: Vec<&'static str> = Vec::new();
+    for group in groups_offering(&TaskList::new("", ""), &[], true) {
+        keys.push(group.title_key);
+        keys.extend(group.picks.iter().map(|pick| pick.title_key));
+    }
+    keys.extend([
+        PUBLIC_LISTS_KEY,
+        ALSO_IN_KEY,
+        ALSO_IN_UNAVAILABLE_KEY,
+        PROJECT_SORT_LIST_KEY,
+    ]);
+    keys
 }
 
 /// A project view's Sort & Filters (ADEV-786), filled from the person's saved view (`view`, in the
@@ -282,13 +382,7 @@ pub fn project_view_groups(view: &TaskList, rows: &[TaskList], wide: bool) -> Ve
         } else {
             "auto"
         };
-        *sort = group(
-            "sortBy",
-            "sort",
-            PROJECT_SORT_BY,
-            view.sort_by.as_deref(),
-            fallback,
-        );
+        *sort = sort_group(PROJECT_SORT_BY, view.sort_by.as_deref(), fallback, false);
     }
     groups
 }
@@ -455,8 +549,167 @@ mod tests {
         );
         assert_eq!(
             values("filterInLists"),
-            vec!["dont_filter", "in_list", "not_in_list", "public_lists"]
+            vec!["dont_filter", "in_list", "not_in_list"]
         );
+    }
+
+    fn picks_of(groups: &[FilterGroup], field: &str) -> Vec<(String, &'static str)> {
+        groups
+            .iter()
+            .find(|group| group.field == field)
+            .expect("a group")
+            .picks
+            .iter()
+            .map(|pick| (pick.value.clone(), pick.title_key))
+            .collect()
+    }
+
+    fn owned(rows: &[(&str, &'static str)]) -> Vec<(String, &'static str)> {
+        rows.iter()
+            .map(|(value, key)| ((*value).to_string(), *key))
+            .collect()
+    }
+
+    /// ADEV-1053: the sort offers what iOS's sheet offers, in its order, under its keys —
+    /// Recently completed included, and Policy last, only where a trade-off policy is stated.
+    #[test]
+    fn adev_1053_sort_is_ios_choices_in_ios_order() {
+        let ios = [
+            ("auto", "lists.auto"),
+            ("manual", "lists.manual"),
+            ("when", "lists.due_date"),
+            ("priority", "tasks.priority"),
+            ("createdAt", "lists.created_date"),
+            ("completedAt", "lists.recently_completed"),
+        ];
+        assert_eq!(picks_of(&groups(&list()), "sortBy"), owned(&ios));
+
+        let mut stated = owned(&ios);
+        stated.push(("policy".into(), "lists.sort_policy"));
+        assert_eq!(
+            picks_of(&groups_offering(&list(), &[], true), "sortBy"),
+            stated
+        );
+
+        // Saved without a policy (it was withdrawn): still offered, and ticked.
+        let mut saved = list();
+        saved.sort_by = Some("policy".into());
+        let sheet = groups(&saved);
+        assert_eq!(picks_of(&sheet, "sortBy"), stated);
+        assert_eq!(picked(&sheet, "sortBy"), "policy");
+
+        let mut done = list();
+        done.sort_by = Some("completedAt".into());
+        assert_eq!(picked(&groups(&done), "sortBy"), "completedAt");
+    }
+
+    /// ADEV-1053: "In a public list" is no client's choice; it shows only while it is saved.
+    #[test]
+    fn adev_1053_public_lists_is_offered_only_while_saved() {
+        let plain = picks_of(&groups(&list()), "filterInLists");
+        assert!(!plain.iter().any(|(value, _)| value == "public_lists"));
+
+        let mut saved = list();
+        saved.filter_in_lists = Some("public_lists".into());
+        let sheet = groups(&saved);
+        assert_eq!(picked(&sheet, "filterInLists"), "public_lists");
+        assert!(picks_of(&sheet, "filterInLists")
+            .contains(&("public_lists".into(), "filter.lists.public")));
+    }
+
+    /// ADEV-1053: the groups come in iOS's order, each titled and worded with iOS's keys.
+    #[test]
+    fn adev_1053_groups_are_ios_order_and_keys() {
+        let groups = groups(&list());
+        let titles: Vec<(&str, &str)> = groups
+            .iter()
+            .map(|group| (group.field, group.title_key))
+            .collect();
+        assert_eq!(
+            titles,
+            vec![
+                ("filterCompletion", "lists.task_completion"),
+                ("filterAssignee", "tasks.assignee"),
+                ("filterDueDate", "tasks.due_date"),
+                ("filterPriority", "tasks.priority"),
+                ("filterAssignedBy", "lists.assigned_by"),
+                ("filterRepeating", "lists.repeating"),
+                ("filterInLists", "lists.list_membership"),
+                ("sortBy", "lists.sort_by"),
+            ]
+        );
+        assert_eq!(
+            picks_of(&groups, "filterCompletion"),
+            owned(&[
+                ("default", "lists.incomplete_completed_recently"),
+                ("all", "lists.all"),
+                ("completed", "tasks.completed"),
+                ("incomplete", "tasks.incomplete"),
+            ])
+        );
+        assert_eq!(
+            picks_of(&groups, "filterAssignee"),
+            owned(&[
+                ("all", "lists.all"),
+                ("current_user", "lists.me"),
+                ("not_current_user", "lists.not_me"),
+                ("unassigned", "assignee.unassigned"),
+            ])
+        );
+        assert_eq!(
+            picks_of(&groups, "filterDueDate"),
+            owned(&[
+                ("all", "lists.all"),
+                ("overdue", "lists.overdue"),
+                ("today", "time.today"),
+                ("this_week", "lists.this_week"),
+                ("this_month", "lists.this_month"),
+                ("no_date", "lists.no_date"),
+            ])
+        );
+        assert_eq!(
+            picks_of(&groups, "filterAssignedBy"),
+            owned(&[
+                ("all", "lists.all"),
+                ("current_user", "lists.me"),
+                ("not_current_user", "lists.not_me"),
+            ])
+        );
+        assert_eq!(
+            picks_of(&groups, "filterInLists"),
+            owned(&[
+                ("dont_filter", "lists.all_tasks"),
+                ("in_list", "lists.in_any_list"),
+                ("not_in_list", "lists.not_in_any_list"),
+            ])
+        );
+        let repeating = picks_of(&groups, "filterRepeating");
+        assert_eq!(repeating[0], ("all".into(), "lists.all"));
+        assert_eq!(
+            repeating[1],
+            ("not_repeating".into(), "lists.not_repeating")
+        );
+    }
+
+    /// ADEV-1053: the rule answers what the command does, and every key it can ask for is named.
+    #[test]
+    fn adev_1053_options_carry_is_filtered_and_every_key_is_listed() {
+        let mut narrowed = list();
+        narrowed.filter_priority = Some("3".into());
+        let answer = options(&narrowed, &lists(), true);
+        assert!(answer.is_filtered);
+        assert_eq!(answer.groups, groups_offering(&narrowed, &lists(), true));
+
+        let keys = keys();
+        for key in [
+            "lists.sort_policy",
+            "lists.recently_completed",
+            "filter.lists.public",
+            "filter.lists.also_in",
+            "sort.list",
+        ] {
+            assert!(keys.contains(&key), "{key}");
+        }
     }
 
     /// D22, resolved toward iOS: the completion picker offers what iOS's list and My Tasks
@@ -493,7 +746,7 @@ mod tests {
         assert_eq!(
             picks,
             vec![
-                ("all", "filter.any"),
+                ("all", "lists.all_priorities"),
                 ("3", "lists.highest_priority"),
                 ("2", "lists.high_priority"),
                 ("1", "lists.medium_priority"),
@@ -554,7 +807,7 @@ mod tests {
         let offered: Vec<(&str, Option<&str>)> = group
             .picks
             .iter()
-            .skip(4)
+            .skip(3)
             .map(|pick| (pick.value.as_str(), pick.title.as_deref()))
             .collect();
         // Not itself; ordered by name, ignoring case.
@@ -565,7 +818,7 @@ mod tests {
         assert!(group
             .picks
             .iter()
-            .skip(4)
+            .skip(3)
             .all(|pick| pick.title_key == ALSO_IN_KEY));
         assert_eq!(picked(&groups, "filterInLists"), "dont_filter");
     }
@@ -608,7 +861,15 @@ mod tests {
             .collect();
         assert_eq!(
             values,
-            vec!["auto", "list", "priority", "when", "createdAt", "manual"]
+            vec![
+                "auto",
+                "list",
+                "manual",
+                "when",
+                "priority",
+                "createdAt",
+                "completedAt"
+            ]
         );
         assert_eq!(picked(&wide, "sortBy"), "list");
         assert_eq!(
@@ -637,7 +898,7 @@ mod tests {
         let offered: Vec<&str> = group
             .picks
             .iter()
-            .skip(4)
+            .skip(3)
             .map(|p| p.value.as_str())
             .collect();
         assert_eq!(offered, vec!["list:l2", "list:l1"]);
@@ -649,6 +910,6 @@ mod tests {
         let mut today = TaskList::new("v1", "Today");
         today.is_virtual = Some(true);
         let group = in_lists(groups_among(&list(), &[today]));
-        assert_eq!(group.picks.len(), 4);
+        assert_eq!(group.picks.len(), 3);
     }
 }

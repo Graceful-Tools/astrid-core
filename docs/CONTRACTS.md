@@ -1859,6 +1859,60 @@ Projects get the same behaviour. This is a client-side presentation rule: nothin
 Clients implement this in their own tasks, each waiting on ADEV-885. Locked by this prose and not a
 fixture, since it is state a shell keeps and the core never sees.
 
+### D80 — the sidebar's section order, public caps and My Tasks badge (ADEV-1042)
+
+**Core-first, web's content with iOS's order** (design/EXCEPTIONS.md W9 and AP4). The `sidebar`
+projection already decided Projects (D70), Favorites and Lists. It now also answers:
+
+1. **Section order**, `order`: `myTasks`, `favorites`, `projects`, `lists`, `publicSharedLists`,
+   `publicLists` — each the name of the field holding the section. A shell walks it and draws what
+   is present; it keeps no order of its own.
+2. **Lists A–Z** (iOS wins the divergence): by name, case folded. Already the rule.
+3. **Public sections**: `publicSharedLists` (collaborative) and `publicLists` (suggested) each
+   `{ lists, total, seeAll }`: the lists the reader does **not** own or administer, repeats collapsed,
+   in the order the server ranked them, **at most 2** shown (`PUBLIC_SECTION_CAP`); `seeAll` is
+   `total > 2`. `null` when nothing is left. They are answered only when the caller says who the
+   reader is (`viewerId`) and passes the candidates (`publicSharedLists`, `publicLists`).
+4. **Lists drops a public list the reader does not manage**, as web does, again only when `viewerId`
+   is given.
+5. **My Tasks takes its badge like any entry**: the number in `badges` under its id, else what it
+   arrived with. Unchanged; stated here so no shell counts it itself.
+
+The rules door's `sidebar` answers all of it. **The App door's `sidebar` command now answers it too**
+(ADEV-1076): the viewer is `currentUserId`, and the candidates are the last `publicLists` answer,
+which the core keeps and splits by `publicListType` (`collaborative` is shared, the rest suggested).
+Before a catalogue has been fetched, or with no `currentUserId`, it answers as it did: both sections
+`null` and Lists drops nothing. A shell therefore calls `publicLists` once (and on refresh) and
+reads the sections from `sidebar`. Locked by `contracts/fixtures/sidebar-projects.json`. Client
+halves wait on ADEV-1042.
+
+### D81 — the Sort & Filters sheet is iOS's: choices, order and keys (ADEV-1053)
+
+**Resolved toward iOS** (on disagreement follow iOS). `rows::filter_picks` answered its own sheet,
+which the Apple apps could not draw from: it lacked two sorts both iOS and web offer, offered a
+choice neither does, came in another order, and asked for keys no Apple string carried, some of
+which said other words ("Any" where iOS says "All"). Now:
+
+1. **Sort**: auto, manual, when, priority, createdAt, **completedAt** (Recently completed, which
+   `filters::sort_by_setting` already sorted by), then **policy** last, offered only when a
+   trade-off policy is stated or it is already the saved sort. A project view keeps List second.
+2. **In lists**: `public_lists` is offered only while it is the saved value (D61's value stays
+   matched; a list already set to it still shows why it is narrowed).
+3. **Groups in iOS's order**: completion, assignee, due, priority, assigned by, repeating, in
+   lists, then sort.
+4. **iOS's keys** for every group title and pick (`lists.sort_by`, `lists.all`, `lists.me`,
+   `tasks.priority`…), harvested with iOS's words in all twelve languages. The repeat cadences keep
+   the picker's `repeating.*` (D49, D60), which iOS says identically, and "Also in {list}" keeps
+   `filter.lists.also_in` (D77). The old `filter.*` / `sort.*` keys a pinned Windows build ships
+   moved to the Windows section under their resw names, so its generated resw is unchanged until it
+   bumps and draws the new keys.
+5. **A pure synchronous rule**: `listFilterOptions { list, lists?, policyStated? }` on the rules
+   door answers `{ isFiltered, groups }`, the same groups the `filterOptions` command answers. The
+   command offers Policy only when saved (it does not read the policy).
+
+Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
+`filter-options.tsx` offers the same values under its own words until it moves onto the rule.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core
@@ -2335,8 +2389,26 @@ a second, durations in `-ms`) and **`timing.*`** (milliseconds). Web reads
 **Width classes**, as the composer uses them: `compact` is the phone's one pane, `regular` the
 split layout (every iPad, and a phone regular in both size classes, such as an unfolded foldable:
 `Core/Layout/iPadPaneLayout.swift` `usesSplitLayout`), and `wide` the split layout with the list
-picker pinned as a third pane. A row below that does not name a class holds in all three. The pixel
-thresholds that decide the class on web are ADEV-1021's.
+picker pinned as a third pane. A row below that does not name a class holds in all three.
+
+**The one size-class definition** (ADEV-1021). iOS decides the class by device, not by width:
+every iPad splits (`usesSplitLayout`), and an iPad shows the third pane in landscape (window wider
+than tall, the keyboard ignored) when the person's setting allows it
+(`Views/Tasks/iPadTaskManagerView.swift`, `Core/Layout/iPadPaneLayout.swift`). A client that only
+knows its width reproduces that with two thresholds, each the width of the window, in points or CSS
+pixels:
+
+| Class | Width | Why this number |
+|---|---|---|
+| `compact` | below `layout.size-class-regular-min-width` (744) | 744 is the narrowest iPad (iPad mini, portrait). Every iPhone in portrait is narrower |
+| `regular` | from 744, below `layout.size-class-wide-min-width` (1100) | every iPad in portrait is 744 to 1032 wide |
+| `wide` | from 1100 | every iPad in landscape is 1133 or wider. Equal to `layout.three-column-breakpoint`, which stays as its alias for the Mac |
+
+The class picks the layout **and nothing else**. A narrowed desktop window is `compact` and gets
+the phone's layout, but it keeps the pointer's input model. A client decides touch gestures (row
+swipes, pull-to-refresh, the edge drawer) by whether the pointer is coarse, never by user agent and
+never by the class. An iPhone in landscape is wider than 744 and still `compact` on iOS, because it
+is not an iPad. A width-only client draws it `regular`, and that is accepted.
 
 **A system default is not a value.** Where iOS hands a behaviour to UIKit without setting a number
 (a navigation push, a sheet's drag-to-dismiss), this section says what UIKit does. Any number not
@@ -2453,7 +2525,29 @@ the server refuses it. The core already decides who may delete a selection: `sel
 a target the person may not edit (`SkipReason::CannotEdit`, fixture `contracts/fixtures/selection.json`).
 A row's swipe is a selection of one, so **a client offers the swipe's Delete only where
 `plan(Delete, [row])` applies it**. Web and Android adopt the swipe with that gate. iOS gains the
-gate at its next pin bump. No new rule is needed.
+gate at its next pin bump. The rule `rowSwipe` answers it as data, so no client re-derives it
+(ADEV-1100, below).
+
+### A task row's swipe actions (ADEV-1100)
+
+`row_swipe`; rule `rowSwipe`; fixture `contracts/fixtures/row-swipe.json` (generated here; in the
+browser build too). D80 as data, for clients that draw their own swipe (web's phone and tablet
+rows, ADEV-1089; Android). Input: `row` in the `selectionPlan` target shape (`id`, `canEdit`,
+`found`; absent is yes) and `surface` (`list`, the default, or `board`). Answer: `{ leading,
+trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nearest the edge first.
+
+- **A list row**: `trailing` is one `delete`, tone `destructive`, `fullSwipePerforms: true`,
+  label `actions.delete`, where `plan(Delete, [row])` applies it. `leading` is always empty: a
+  rightward swipe on a list is the drawer's. No confirmation and no undo, as on iOS.
+- **Skipped by plan** (`canEdit: false`, `found: false`): both lists empty. A completed row is
+  offered the Delete, as iOS's `.onDelete` is on every row.
+- **A board card has no swipe** (`surface: board`, both empty): iOS attaches `.onDelete` to the
+  list only (`TaskListView.swift`); the board's carousel owns horizontal pans (recorded choice,
+  ADEV-1100).
+- **Empty means nothing is offered**: the row does not move under a horizontal drag.
+- **The distances are tokens, not part of the answer**: `gesture.swipe-min-distance` (20) before
+  the row moves, `gesture.swipe-commit-distance` (80) or a predicted end past
+  `gesture.swipe-commit-predicted` (200) to commit. The fixture's `thresholds` names them.
 
 ### Headers
 
@@ -2513,6 +2607,35 @@ DS43's `layout.toast-*`). It enters on `motion.banner-spring` (a critically damp
 `motion.panel`'s 300) and leaves after `timing.banner-dismiss-ms` (5000), and a new banner restarts
 the clock (`Core/Platform/AppActions.swift`). **iOS has no undo toast**, for delete or anything else,
 so a client adds none.
+
+### Waits, debounces and press slop (ADEV-1021)
+
+These values were read from astrid-ios at `origin/main` `f70d18ef`, with paths under `Astrid App/`.
+
+| Token | Value | What waits | iOS source |
+|---|---|---|---|
+| `timing.search-debounce-ms` | 300 | a search that asks the server: people to add to a list, a user picker | `Views/Lists/AddMemberSheet.swift` |
+| `timing.mention-filter-debounce-ms` | 100 | narrowing the `@` mention list as the person types | `Views/Tasks/CommentSectionViewEnhanced.swift` |
+| `timing.autosave-debounce-ms` | 300 | saving a setting after the last change: user settings, My Tasks filters | `Models/UserSettingsService.swift`, `Models/MyTasksPreferences.swift` |
+| `timing.copy-feedback-ms` | 2000 | how long "Copied" shows after a copy control | `Core/Platform/AgentHubRows.swift`, `Core/Platform/ConnectionsScreen.swift`, `Views/Components/ShareTargetView.swift` |
+| `timing.saved-feedback-ms` | 1000 | how long an inline "Saved" shows | `Views/Lists/ListDefaultsView.swift` |
+| `gesture.long-press-slop` | 10 | how far a finger may move during `gesture.long-press-ms` before the press is a scroll instead | SwiftUI's `onLongPressGesture` default `maximumDistance`, which `Views/Lists/ListRowView.swift` leaves unset |
+
+- **Search over tasks the client already holds has no debounce.** iOS filters on every keystroke
+  (`Views/Tasks/TaskListView.swift`, `.task(id:)`), so a local task search adds none. One debounce
+  applies to the same search on every surface: web's 200 and 300 for one search is a bug.
+- **Text is saved when the field is left, not on a timer.** The title saves when it loses focus,
+  and the title and description save again when the details close
+  (`Views/Tasks/TaskDetailViewNew.swift`). `autosave-debounce-ms` is for toggles and pickers only.
+  iOS's custom list colour waits 400 (`Views/Components/ListColorSwatches.swift`), an outlier
+  that should follow the token.
+- **iOS's copy feedback has one outlier.** The task identifier in the detail header shows "Copied" for
+  1.5 s (`Views/Tasks/TaskDetailHeaderBar.swift`) and should follow the token.
+- **Pull-to-refresh is the platform's own** (`.refreshable`, `Views/Components/ConditionalRefreshable.swift`).
+  iOS sets no distance, so there is no token. A client without a native control uses its
+  platform's own, offers it only to a coarse pointer, and never chooses it by user agent.
+- **There is no parallax.** iOS scrolls nothing at a different rate from its content. A client's
+  parallax is a divergence to remove, not a `motion.parallax` token.
 
 ### Motion tokens and reduced motion
 

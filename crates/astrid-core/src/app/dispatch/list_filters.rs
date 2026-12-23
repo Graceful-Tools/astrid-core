@@ -12,7 +12,7 @@ use super::*;
 /// would look in for it.
 pub(super) async fn run(app: &App, command: Command) -> Response {
     match command {
-        Command::FilterOptions { list_id } => filter_options(app, &list_id),
+        Command::FilterOptions { list_id } => filter_options(app, &list_id).await,
         Command::SetFilter {
             list_id,
             field,
@@ -29,7 +29,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
 /// The rules are `crate::filters`; this is the sheet. Every value here is one those rules match on
 /// — they are saved on the list and read by every client, so a value spelled differently would be
 /// a filter the others keep and this one silently ignores.
-pub(super) fn filter_options(app: &App, list_id: &str) -> Response {
+pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
     let list = if list_id == crate::filters::my_tasks::VIRTUAL_ID {
         // The same groups, filled in from the account's preferences: one filter sheet, whichever
         // of the two it is looking at.
@@ -67,13 +67,32 @@ pub(super) fn filter_options(app: &App, list_id: &str) -> Response {
     } else {
         Vec::new()
     };
+    // The Policy sort (ADEV-1065): offered when a trade-off policy applies to the list, the same
+    // `effective.tradeoff` the policy sort reads (ADEV-273/321). My Tasks has no list policy.
+    let policy_stated = is_list && policy_stated(app, list_id).await;
     Response::ok(serde_json::json!({
         "listId": list_id,
         "isFiltered": rows::filter_picks::is_filtered(&list),
-        "groups": rows::filter_picks::groups_among(&list, &others),
+        "groups": rows::filter_picks::groups_offering(&list, &others, policy_stated),
         "canSetDefaultView": can_set_default_view,
         "followsDefaultView": is_list && list.follows_default_view(),
     }))
+}
+
+/// Whether a trade-off policy is stated for the list: the cached policy answers, and with nothing
+/// cached it is read once. A list whose policy cannot be read offers no Policy sort (unless it is
+/// already the saved sort) rather than failing the sheet.
+async fn policy_stated(app: &App, list_id: &str) -> bool {
+    let service = app.context.orchestration_policy();
+    let policy = match service.cached_list(list_id) {
+        Some(policy) => Some(policy),
+        None => service
+            .refresh_list(list_id)
+            .await
+            .ok()
+            .map(|answer| answer.policy),
+    };
+    policy.is_some_and(|policy| policy.effective.tradeoff.is_some())
 }
 
 /// My Tasks' preferences in the shape a list's filters have.

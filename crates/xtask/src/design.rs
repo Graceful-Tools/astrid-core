@@ -2790,6 +2790,51 @@ mod tests {
         );
     }
 
+    /// ADEV-1021: one size-class definition and the remaining waits, read from the iPhone and
+    /// iPad apps, so web's seven phone/tablet definitions and its disagreeing timers have one
+    /// source. iOS splits the window on every iPad (the narrowest is the iPad mini, 744 pt wide
+    /// in portrait) and shows three columns in landscape (iPad landscape starts at 1133 pt,
+    /// portrait ends at 1032), so the widths that reproduce it are 744 and the existing 1100.
+    #[test]
+    fn adev_1021_size_class_and_timing_tokens_follow_ios() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let value = |section: &str, name: &str| {
+            tokens.raw[section][name]
+                .as_f64()
+                .unwrap_or_else(|| panic!("{section}.{name} is not a token"))
+        };
+        assert_eq!(value("layout", "size-class-regular-min-width"), 744.0);
+        assert_eq!(value("layout", "size-class-wide-min-width"), 1100.0);
+        assert_eq!(
+            value("layout", "size-class-wide-min-width"),
+            value("layout", "three-column-breakpoint"),
+            "one wide threshold, not two"
+        );
+        assert_eq!(value("gesture", "long-press-slop"), 10.0);
+        assert_eq!(value("timing", "search-debounce-ms"), 300.0);
+        assert_eq!(value("timing", "mention-filter-debounce-ms"), 100.0);
+        assert_eq!(value("timing", "autosave-debounce-ms"), 300.0);
+        assert_eq!(value("timing", "copy-feedback-ms"), 2000.0);
+        assert_eq!(value("timing", "saved-feedback-ms"), 1000.0);
+
+        let swift = apple_swift(&tokens);
+        assert!(
+            swift.contains("static let sizeClassRegularMinWidth: CGFloat = 744"),
+            "{swift}"
+        );
+        assert!(
+            swift.contains("static let copyFeedbackMs: Double = 2000"),
+            "{swift}"
+        );
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-timing-search-debounce-ms: 300;"),
+            "{css}"
+        );
+    }
+
     /// Material's slots are filled from Astrid's names, so a standard Compose component needs no
     /// second palette; a slot whose token a theme does not define is left at Material's own.
     #[test]

@@ -2,6 +2,126 @@
 
 use super::*;
 
+/// One person's view of a comment on a shared task: the task's creator is `creator`, its assignee
+/// `assignee`, and the list is `owner`'s with `boss` an admin and `pal` a plain member.
+/// `author` wrote one comment; the system wrote the other.
+fn comment_access_app(viewer: Option<&str>, transport: StubTransport) -> App {
+    let app = app_with(transport);
+    if let Some(viewer) = viewer {
+        app.store
+            .set_metadata(
+                "account.current-user",
+                &json!({ "id": viewer, "name": viewer }).to_string(),
+            )
+            .expect("stores");
+    }
+    let lists: Vec<crate::model::TaskList> = serde_json::from_value(json!([{
+        "id": "l1", "name": "Shared", "ownerId": "owner",
+        "listMembers": [
+            { "userId": "boss", "role": "admin" },
+            { "userId": "pal", "role": "member" }
+        ]
+    }]))
+    .expect("lists");
+    app.store.upsert_lists(&lists).expect("stores");
+    let tasks: Vec<crate::model::Task> = serde_json::from_value(json!([{
+        "id": "t1", "title": "Plan", "listIds": ["l1"],
+        "creatorId": "creator", "assigneeId": "assignee"
+    }]))
+    .expect("tasks");
+    app.store.upsert_tasks(&tasks).expect("stores");
+    app.store
+        .upsert_comments(&comment_access_comments())
+        .expect("stores");
+    app
+}
+
+fn comment_access_comments() -> Vec<crate::model::Comment> {
+    serde_json::from_value(json!([
+        { "id": "said", "content": "hello", "type": "TEXT", "taskId": "t1", "authorId": "author" },
+        { "id": "note", "content": "moved it", "type": "TEXT", "taskId": "t1" }
+    ]))
+    .expect("comments")
+}
+
+/// `(canEdit, canDelete)` for the comment named `id` in a list of rows.
+fn access_of_row(rows: &serde_json::Value, id: &str) -> (bool, bool) {
+    let row = rows
+        .as_array()
+        .expect("rows")
+        .iter()
+        .find(|row| row["id"] == id)
+        .expect("the comment is drawn");
+    (
+        row["canEdit"].as_bool().expect("canEdit"),
+        row["canDelete"].as_bool().expect("canDelete"),
+    )
+}
+
+/// Who gets what, for the comment `author` wrote: Delete for the author, the creator, the
+/// assignee and anyone who manages the list; Edit for the author alone.
+const ACCESS_FOR_AUTHORS_COMMENT: [(&str, bool, bool); 7] = [
+    ("author", true, true),
+    ("creator", false, true),
+    ("assignee", false, true),
+    ("owner", false, true),
+    ("boss", false, true),
+    ("pal", false, false),
+    ("stranger", false, false),
+];
+
+/// ADEV-1075: the detail's comment rows carry `commentAccess`, so a shell never needs the task's
+/// creator or the list's members to decide what the menu offers.
+#[tokio::test]
+async fn adev_1075_task_detail_rows_carry_can_edit_and_can_delete() {
+    for (viewer, can_edit, can_delete) in ACCESS_FOR_AUTHORS_COMMENT {
+        let app = comment_access_app(Some(viewer), StubTransport::new());
+        let detail = call(&app, json!({ "kind": "taskDetail", "taskId": "t1" })).await;
+        let rows = &detail["value"]["comments"];
+        assert_eq!(
+            access_of_row(rows, "said"),
+            (can_edit, can_delete),
+            "{viewer}: {rows}"
+        );
+        // A system comment has no editor, and managers may delete it.
+        let manages = ["creator", "assignee", "owner", "boss"].contains(&viewer);
+        assert_eq!(access_of_row(rows, "note"), (false, manages), "{viewer}");
+    }
+}
+
+/// ADEV-1075: `refreshComments` answers the same as the detail, for the same people.
+#[tokio::test]
+async fn adev_1075_refresh_comments_rows_carry_can_edit_and_can_delete() {
+    for (viewer, can_edit, can_delete) in ACCESS_FOR_AUTHORS_COMMENT {
+        let transport = StubTransport::new().push_json(
+            "/tasks/t1/comments",
+            200,
+            json!({ "comments": comment_access_comments() }),
+        );
+        let app = comment_access_app(Some(viewer), transport);
+        let refreshed = call(&app, json!({ "kind": "refreshComments", "taskId": "t1" })).await;
+        assert_eq!(refreshed["ok"], true, "{refreshed}");
+        let rows = &refreshed["value"];
+        assert_eq!(
+            access_of_row(rows, "said"),
+            (can_edit, can_delete),
+            "{viewer}: {rows}"
+        );
+        let manages = ["creator", "assignee", "owner", "boss"].contains(&viewer);
+        assert_eq!(access_of_row(rows, "note"), (false, manages), "{viewer}");
+    }
+}
+
+/// ADEV-1075: signed out, nothing is allowed.
+#[tokio::test]
+async fn adev_1075_signed_out_rows_allow_nothing() {
+    let app = comment_access_app(None, StubTransport::new());
+    let detail = call(&app, json!({ "kind": "taskDetail", "taskId": "t1" })).await;
+    let rows = &detail["value"]["comments"];
+    assert_eq!(access_of_row(rows, "said"), (false, false));
+    assert_eq!(access_of_row(rows, "note"), (false, false));
+}
+
 /// `@` in the comment box offers the task's people and the agent, and choosing one puts the
 /// reference the server resolves into the text (task 3271a0c5).
 #[tokio::test]
