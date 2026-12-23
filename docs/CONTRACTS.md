@@ -1183,6 +1183,11 @@ Five differences from iOS's `AssigneeOptions.build`, all **resolved toward iOS**
    found), `agents` and `currentUser`, and needs no `taskId` — a task not created yet can be asked
    about. Each option carries the person's `user` record for a shell that draws its own avatar.
 
+An agent with no connection (`isConnected: false`, which `/users/search` sends for agents only) is
+offered in its usual place with `isAssignable: false` (ADEV-1123), the web's `isAssignable`: a shell
+draws the row and does not let it be picked. When two records of one agent meet, the one that
+carries `isConnected` is not hidden by the one that does not.
+
 The unassigned row stays first: both Apple pickers draw one there. Tests: `rows::assignee`'s
 `aitd461_*`, `aitd461_assignee_options_take_the_editors_inputs`. The Mac's own builder offered
 unhydrated members and the current assignee; it follows iOS now.
