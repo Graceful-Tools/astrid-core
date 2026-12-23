@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "產生雲端代理權杖",
   "mirrored_to.Text": "鏡像至",
   "months.Content": "月",
+  "navigation_hide_section": "隱藏{arg0}",
+  "navigation_show_section": "顯示{arg0}",
   "never_ends.Content": "永不結束",
   "new_agent_name_box.PlaceholderText": "名稱，小寫",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "新代理名稱",

@@ -1,5 +1,5 @@
 {
-  "$comment": "The names of astrid-windows' Strings/en-US/Resources.resw, 936 of them: what every generated Windows language has to carry (check-strings).",
+  "$comment": "The names of astrid-windows' Strings/en-US/Resources.resw, 938 of them: what every generated Windows language has to carry (check-strings).",
   "keys": [
     "account.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "account_2.Text",
@@ -515,6 +515,8 @@
     "mint_copilot_token.Content",
     "mirrored_to.Text",
     "months.Content",
+    "navigation_hide_section",
+    "navigation_show_section",
     "never_ends.Content",
     "new_agent_name_box.PlaceholderText",
     "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",

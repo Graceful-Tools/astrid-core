@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "生成云智能体令牌",
   "mirrored_to.Text": "镜像到",
   "months.Content": "月",
+  "navigation_hide_section": "隐藏{arg0}",
+  "navigation_show_section": "显示{arg0}",
   "never_ends.Content": "永不结束",
   "new_agent_name_box.PlaceholderText": "名称，小写",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "新智能体名称",

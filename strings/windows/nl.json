@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Cloudagent-token aanmaken",
   "mirrored_to.Text": "Gespiegeld naar",
   "months.Content": "Maanden",
+  "navigation_hide_section": "{arg0} verbergen",
+  "navigation_show_section": "{arg0} tonen",
   "never_ends.Content": "eindigt nooit",
   "new_agent_name_box.PlaceholderText": "een naam, kleine letters",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Naam van nieuwe agent",

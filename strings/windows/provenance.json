@@ -646,6 +646,8 @@
     "mark_all_read.Content",
     "mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "months.Content",
+    "navigation_hide_section",
+    "navigation_show_section",
     "new_list.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
     "new_list.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip",
     "new_list_box.PlaceholderText",

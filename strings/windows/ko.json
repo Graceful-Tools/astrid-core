@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "클라우드 에이전트 토큰 발급",
   "mirrored_to.Text": "미러링 대상",
   "months.Content": "월",
+  "navigation_hide_section": "{arg0} 숨기기",
+  "navigation_show_section": "{arg0} 표시",
   "never_ends.Content": "종료 안 함",
   "new_agent_name_box.PlaceholderText": "이름, 소문자",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "새 에이전트 이름",

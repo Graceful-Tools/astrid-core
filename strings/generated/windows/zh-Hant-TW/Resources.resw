@@ -2770,6 +2770,12 @@
   <data name="navigation_today" xml:space="preserve">
     <value>今天</value>
   </data>
+  <data name="navigation_hide_section" xml:space="preserve">
+    <value>隱藏{0}</value>
+  </data>
+  <data name="navigation_show_section" xml:space="preserve">
+    <value>顯示{0}</value>
+  </data>
   <data name="never" xml:space="preserve">
     <value>從不</value>
   </data>

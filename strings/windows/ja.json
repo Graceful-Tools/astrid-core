@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "クラウドエージェントのトークンを発行",
   "mirrored_to.Text": "ミラー先",
   "months.Content": "月",
+  "navigation_hide_section": "{arg0}を隠す",
+  "navigation_show_section": "{arg0}を表示",
   "never_ends.Content": "終了しない",
   "new_agent_name_box.PlaceholderText": "名前（小文字）",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "新しいエージェント名",

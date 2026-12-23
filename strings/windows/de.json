@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Cloud-Agent-Token erstellen",
   "mirrored_to.Text": "Gespiegelt nach",
   "months.Content": "Monate",
+  "navigation_hide_section": "{arg0} ausblenden",
+  "navigation_show_section": "{arg0} anzeigen",
   "never_ends.Content": "endet nie",
   "new_agent_name_box.PlaceholderText": "ein Name, in Kleinbuchstaben",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Name des neuen Agenten",

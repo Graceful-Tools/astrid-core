@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Mint cloud-agent token",
   "mirrored_to.Text": "Mirrored to",
   "months.Content": "months",
+  "navigation_hide_section": "Hide {arg0}",
+  "navigation_show_section": "Show {arg0}",
   "never_ends.Content": "never ends",
   "new_agent_name_box.PlaceholderText": "a name, lowercase",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "New agent name",
