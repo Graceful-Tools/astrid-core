@@ -53,6 +53,9 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X17 | Windows | A project has no `gear` (WN19) | Windows has no project settings screen. The gear used to open the settings of whichever list was open before | agent, 2026-12-22 (ADEV-1098); Jon can override. Closes when Windows adds the screen |
 | X18 | Windows | `viewSwitch` is up to three buttons (messages, board, project board), not one rotator (WN20) | Each is a toggle with its own state, and a pointer window has the room | agent, 2026-12-22 (ADEV-1098); Jon can override |
 | X19 | Windows | `sidebarToggle` is the sidebar's own rail at the window's edge, not in the header (WN21) | The rail stands where the sidebar was | agent, 2026-12-22 (ADEV-1098); Jon can override |
+| X20 | web | A bottom sheet drags from its handle only, never from the body (W26) | Pointer events on a body that scrolls would capture the scroll; a browser has no native sheet that arbitrates the two | agent, 2026-12-23 (ADEV-1120); Jon can override |
+| X21 | web | From the `sm` breakpoint up a bottom sheet is a card, `max-w-md`, centred and 1rem off the bottom edge, desktop included (W27) | A full-width sheet is wrong on a pointer window; a browser has no sheet presentation that sizes itself. Sort & Filters used to be a centred dialog on desktop and now follows this | agent, 2026-12-23 (ADEV-1120); Jon can override |
+| X22 | web | Four surfaces and the Radix dialogs stay centred modals, not bottom sheets (W28) | Each is a blocking confirm, a picker or a browse screen, not the sheet content core's detent and dim describe | agent, 2026-12-23 (ADEV-1120); Jon can override |
 
 ## Rows by client — astrid-web
 
@@ -86,6 +89,9 @@ Verdicts: **MOVE** (becomes a core model, token or fixture), **EXC** (recorded e
 | W23 | iPad UA special cases | `MainContent.tsx:524-527`; `secure-attachment-viewer.tsx:209-211`; `lib/layout-detection.ts:65-68` | Spacing and modal size by UA | split by idiom + size class; the iPad panel skips the list-permission check (AP1) | Margin **BUG** (inline regex bypasses `isIPadDevice`); modal size via W1 |
 | W24 | Core fallbacks kept in TS | `lib/empty-state-rule.ts:49-67`; `lib/composer-core.ts`; `lib/initials.ts:8-23`; `lib/list-permissions.ts:431-444` | Words, art, initials when core cannot be asked | DS38: initials | **MOVE** (DS38, A11, S13); retire per `CORE_RULES_FALLBACK_RETIREMENT.md` |
 | W25 | PWA install and standalone checks | `components/pwa-install-prompt.tsx:25`; `push-notification-settings.tsx:115`; `reminder-settings.tsx:235` | Offer install; label a push subscription | n/a | **EXC** X4 |
+| W26 | Bottom sheet drag starts on the handle only | `components/ui/bottom-sheet.tsx:71-82,118-123` (`onHandleDown/Move/Up`, `touch-none` on the handle), as of astrid-web PR #1450 (ADEV-1088, `ca1718de`) | The body is never a drag target, so a scrolling body is not captured. Detent, dim, present time and drag-to-dismiss fraction still come from core | native sheets arbitrate body scroll and drag themselves | **EXC** X20 |
+| W27 | Bottom sheet is a card from `sm` up | `components/ui/bottom-sheet.tsx:114` (`max-w-md`, `mx-auto`, `sm:bottom-4`, `sm:rounded-[…]`) | Centred card of `max-w-md`, 1rem off the bottom edge, on desktop too. Sort & Filters used to be a centred dialog there | Mac has its own sheet (AP11); phones and iPad use the system sheet | **EXC** X21. Width and offset are literals: **MOVE** if core adds a sheet width token |
+| W28 | Surfaces that stay modal | `components/public-lists-browser.tsx:272`; `components/completion-confirmation.tsx:56`; `components/image-picker.tsx`; `components/ui/dialog.tsx`, `components/ui/confirm-dialog.tsx` (Radix) | Centred modals over a dim, not bottom sheets | unknown | **EXC** X22. `public-lists-browser` is also W22 (phone fork): its fold into W1 can change this |
 
 ## Rows by client — astrid-ios (iPhone, iPad, Mac)
 
