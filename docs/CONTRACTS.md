@@ -7,6 +7,21 @@ divergences** — the things a generated fixture cannot tell you.
 A divergence listed here is not a Windows bug to fix locally. Fixing one means changing every
 client together, and the entry says which behaviour this crate currently follows and why.
 
+> **One fix, every client** (Jon, 2026-12-20, astrid-web ADEV-1014). Behaviour lives here: what a
+> surface shows, in what order, what a tap or gesture does, which choices a picker offers, motion
+> and timing is a core model, token or fixture, and a client only draws it. Client code that decides
+> any of this is a copy, and a copy is moved here, not fixed in place. Each device family has one
+> reference client, and the others in it copy it: phone (`compact`) the **iPhone app** (phone web,
+> Android phone); tablet (`regular`) the **iPad app** (tablet web, Android tablet); desktop (`wide`)
+> the **Mac app** (desktop web, Windows). VS Code stays the exception (editor colours). A bug found
+> on any client is triaged for all of them: core or a client's copy is fixed here with a fixture
+> that reproduces it, and each client re-pins in its own task; only a platform-only cause is fixed
+> in one repo. A client that differs on purpose has an entry in
+> [`design/EXCEPTIONS.md`](../design/EXCEPTIONS.md): "easier on web" is not a reason, and review
+> holds a PR that adds client-only behaviour without one. The full procedure is astrid-web
+> [`docs/FIXALL_WORKFLOW.md`](https://github.com/Graceful-Tools/astrid-web/blob/main/docs/FIXALL_WORKFLOW.md)
+> → *One fix, every client*.
+
 > **On disagreement, follow iOS** (Jon, 2026-10-03). Where this crate's behaviour differs from the
 > iOS app's, the crate changes to iOS's behaviour, and the web adopts it as it moves onto the core.
 > This overrides "web is canonical" for *disputed* behaviour only: a rule the clients agree on
