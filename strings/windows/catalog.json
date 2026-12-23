@@ -732,6 +732,16 @@
     "mint_copilot_token.Content": {},
     "mirrored_to.Text": {},
     "months.Content": {},
+    "navigation_hide_section": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "navigation_show_section": {
+      "args": [
+        "arg0"
+      ]
+    },
     "never_ends.Content": {},
     "new_agent_name_box.PlaceholderText": {},
     "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},

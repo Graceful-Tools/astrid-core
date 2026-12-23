@@ -2770,6 +2770,12 @@
   <data name="navigation_today" xml:space="preserve">
     <value>Today</value>
   </data>
+  <data name="navigation_hide_section" xml:space="preserve">
+    <value>Hide {0}</value>
+  </data>
+  <data name="navigation_show_section" xml:space="preserve">
+    <value>Show {0}</value>
+  </data>
   <data name="never" xml:space="preserve">
     <value>Never</value>
   </data>

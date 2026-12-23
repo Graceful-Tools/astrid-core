@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Créer un jeton d'agent cloud",
   "mirrored_to.Text": "Mis en miroir vers",
   "months.Content": "Mois",
+  "navigation_hide_section": "Masquer {arg0}",
+  "navigation_show_section": "Afficher {arg0}",
   "never_ends.Content": "ne se termine jamais",
   "new_agent_name_box.PlaceholderText": "un nom, en minuscules",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Nom du nouvel agent",

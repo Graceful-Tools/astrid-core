@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Criar token do agente na nuvem",
   "mirrored_to.Text": "Espelhado para",
   "months.Content": "Meses",
+  "navigation_hide_section": "Ocultar {arg0}",
+  "navigation_show_section": "Mostrar {arg0}",
   "never_ends.Content": "nunca termina",
   "new_agent_name_box.PlaceholderText": "um nome, em minúsculas",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Nome do novo agente",

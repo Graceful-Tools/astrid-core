@@ -493,6 +493,8 @@
   "mint_copilot_token.Content": "Создать токен облачного агента",
   "mirrored_to.Text": "Зеркалируется в",
   "months.Content": "Месяцев",
+  "navigation_hide_section": "Скрыть {arg0}",
+  "navigation_show_section": "Показать {arg0}",
   "never_ends.Content": "не заканчивается",
   "new_agent_name_box.PlaceholderText": "имя, строчными буквами",
   "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Имя нового агента",

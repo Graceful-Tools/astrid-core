@@ -2770,6 +2770,12 @@
   <data name="navigation_today" xml:space="preserve">
     <value>오늘</value>
   </data>
+  <data name="navigation_hide_section" xml:space="preserve">
+    <value>{0} 숨기기</value>
+  </data>
+  <data name="navigation_show_section" xml:space="preserve">
+    <value>{0} 표시</value>
+  </data>
   <data name="never" xml:space="preserve">
     <value>없음</value>
   </data>
