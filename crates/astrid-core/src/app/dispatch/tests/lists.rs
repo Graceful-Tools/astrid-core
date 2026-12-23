@@ -501,6 +501,36 @@ async fn list_settings_carry_colour_privacy_and_favourite_task_53780e75() {
     );
 }
 
+/// ADEV-1074: a shell asks `composer` about a public list from `listMembers`, so the answer must
+/// carry `publicListType`; without it a viewer of a public collaborative list is told `canAdd:
+/// false`. Absent stays null rather than a guess.
+#[tokio::test]
+async fn list_members_answers_public_list_type_adev_1074() {
+    let app = app_with(StubTransport::new());
+    for (id, extra) in [
+        (
+            "pub",
+            json!({ "privacy": "PUBLIC", "publicListType": "collaborative" }),
+        ),
+        ("thin", json!({})),
+    ] {
+        let mut list = json!({ "id": id, "name": id, "ownerId": "them" });
+        list.as_object_mut()
+            .expect("an object")
+            .extend(extra.as_object().expect("an object").clone());
+        app.store
+            .upsert_list(&serde_json::from_value(list).expect("a list"))
+            .expect("stores");
+    }
+    let public = call(&app, json!({ "kind": "listMembers", "listId": "pub" })).await;
+    assert_eq!(
+        public["value"]["publicListType"], "collaborative",
+        "{public}"
+    );
+    let thin = call(&app, json!({ "kind": "listMembers", "listId": "thin" })).await;
+    assert!(thin["value"]["publicListType"].is_null(), "{thin}");
+}
+
 #[tokio::test]
 async fn members_of_a_list_that_is_not_there_are_a_not_found() {
     let app = app_with(StubTransport::new());

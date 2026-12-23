@@ -1198,6 +1198,11 @@ Five differences from iOS's `AssigneeOptions.build`, all **resolved toward iOS**
    found), `agents` and `currentUser`, and needs no `taskId` — a task not created yet can be asked
    about. Each option carries the person's `user` record for a shell that draws its own avatar.
 
+An agent with no connection (`isConnected: false`, which `/users/search` sends for agents only) is
+offered in its usual place with `isAssignable: false` (ADEV-1123), the web's `isAssignable`: a shell
+draws the row and does not let it be picked. When two records of one agent meet, the one that
+carries `isConnected` is not hidden by the one that does not.
+
 The unassigned row stays first: both Apple pickers draw one there. Tests: `rows::assignee`'s
 `aitd461_*`, `aitd461_assignee_options_take_the_editors_inputs`. The Mac's own builder offered
 unhydrated members and the current assignee; it follows iOS now.
@@ -1874,6 +1879,60 @@ Projects get the same behaviour. This is a client-side presentation rule: nothin
 Clients implement this in their own tasks, each waiting on ADEV-885. Locked by this prose and not a
 fixture, since it is state a shell keeps and the core never sees.
 
+### D80 — the sidebar's section order, public caps and My Tasks badge (ADEV-1042)
+
+**Core-first, web's content with iOS's order** (design/EXCEPTIONS.md W9 and AP4). The `sidebar`
+projection already decided Projects (D70), Favorites and Lists. It now also answers:
+
+1. **Section order**, `order`: `myTasks`, `favorites`, `projects`, `lists`, `publicSharedLists`,
+   `publicLists` — each the name of the field holding the section. A shell walks it and draws what
+   is present; it keeps no order of its own.
+2. **Lists A–Z** (iOS wins the divergence): by name, case folded. Already the rule.
+3. **Public sections**: `publicSharedLists` (collaborative) and `publicLists` (suggested) each
+   `{ lists, total, seeAll }`: the lists the reader does **not** own or administer, repeats collapsed,
+   in the order the server ranked them, **at most 2** shown (`PUBLIC_SECTION_CAP`); `seeAll` is
+   `total > 2`. `null` when nothing is left. They are answered only when the caller says who the
+   reader is (`viewerId`) and passes the candidates (`publicSharedLists`, `publicLists`).
+4. **Lists drops a public list the reader does not manage**, as web does, again only when `viewerId`
+   is given.
+5. **My Tasks takes its badge like any entry**: the number in `badges` under its id, else what it
+   arrived with. Unchanged; stated here so no shell counts it itself.
+
+The rules door's `sidebar` answers all of it. **The App door's `sidebar` command now answers it too**
+(ADEV-1076): the viewer is `currentUserId`, and the candidates are the last `publicLists` answer,
+which the core keeps and splits by `publicListType` (`collaborative` is shared, the rest suggested).
+Before a catalogue has been fetched, or with no `currentUserId`, it answers as it did: both sections
+`null` and Lists drops nothing. A shell therefore calls `publicLists` once (and on refresh) and
+reads the sections from `sidebar`. Locked by `contracts/fixtures/sidebar-projects.json`. Client
+halves wait on ADEV-1042.
+
+### D81 — the Sort & Filters sheet is iOS's: choices, order and keys (ADEV-1053)
+
+**Resolved toward iOS** (on disagreement follow iOS). `rows::filter_picks` answered its own sheet,
+which the Apple apps could not draw from: it lacked two sorts both iOS and web offer, offered a
+choice neither does, came in another order, and asked for keys no Apple string carried, some of
+which said other words ("Any" where iOS says "All"). Now:
+
+1. **Sort**: auto, manual, when, priority, createdAt, **completedAt** (Recently completed, which
+   `filters::sort_by_setting` already sorted by), then **policy** last, offered only when a
+   trade-off policy is stated or it is already the saved sort. A project view keeps List second.
+2. **In lists**: `public_lists` is offered only while it is the saved value (D61's value stays
+   matched; a list already set to it still shows why it is narrowed).
+3. **Groups in iOS's order**: completion, assignee, due, priority, assigned by, repeating, in
+   lists, then sort.
+4. **iOS's keys** for every group title and pick (`lists.sort_by`, `lists.all`, `lists.me`,
+   `tasks.priority`…), harvested with iOS's words in all twelve languages. The repeat cadences keep
+   the picker's `repeating.*` (D49, D60), which iOS says identically, and "Also in {list}" keeps
+   `filter.lists.also_in` (D77). The old `filter.*` / `sort.*` keys a pinned Windows build ships
+   moved to the Windows section under their resw names, so its generated resw is unchanged until it
+   bumps and draws the new keys.
+5. **A pure synchronous rule**: `listFilterOptions { list, lists?, policyStated? }` on the rules
+   door answers `{ isFiltered, groups }`, the same groups the `filterOptions` command answers. The
+   command offers Policy only when saved (it does not read the policy).
+
+Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
+`filter-options.tsx` offers the same values under its own words until it moves onto the rule.
+
 ## The orchestration policy (AWTD-1685, 2026-11-15)
 
 ### D71 — one orchestration policy per project, overridable per list, answered by the core
@@ -2212,6 +2271,19 @@ default false). Answer: `[{ id, labelKey }]`.
   Never both. `camera` only where the device has one.
 - **Left to the shell**: the action and icon behind each id, and the words (the catalog).
 
+### Who may edit or delete a comment (ADEV-1022)
+
+`comment_permissions`; rule `commentAccess`; fixture `contracts/fixtures/comment-access.json`
+(generated here). Web's comment menu showed Delete to the author only, while the server also
+allows the task's creator, its assignee and anyone who manages a list the task is on (ADEV-1016,
+row W7). Input: `userId`, `commentAuthorId` (absent for a system comment) and `task`
+(`creatorId`, `assigneeId`, `lists` in the `listAccess` wire shape). Answer: `{ canEdit,
+canDelete }`.
+
+- **Edit is the author's alone**; a system comment has no editor.
+- **Delete** is the author, the creator, the assignee or a list owner or admin; a system comment
+  falls through to the last three.
+
 ### The composer (ADEV-943)
 
 What the add-task input shows and does on one surface is the core's (`composer`; rule `composer`;
@@ -2229,9 +2301,15 @@ followsPickedList }`, `rows`, `afterCreate`.
 - **The gate**: `canAdd` is "may edit tasks" on the list (on a surface with several destinations, on
   any one). A viewer by the public fallback (a public list that is not collaborative) cannot add
   but `copyOnly`. Nobody signed in is neither. My Tasks needs only a signed-in viewer.
-- **Placement**: fixed to the bottom only on a `compact` list, project or global entry. A board
-  column and the share sheet are always inline. Layout follows the width class; the placeholder is
-  `quick_add::placeholder`'s answer for both.
+- **Placement**: `fixedBottom` on a `compact` list, project or global entry (a bar floating over
+  the whole one-column screen); `columnFooter` on a `regular` list or project (ADEV-1156: the iPad
+  app's bar sits at the foot of the list's own column, beside the message panel, above the keyboard).
+  `fixedBottom` cannot say that, because it means full screen width, so the two-pane layout has its
+  own value. `wide` stays `inline` (X8: the Mac's list composer is on top); a board column and the
+  share sheet are always inline, and so is the global entry above `compact`. Layout follows the
+  width class; the placeholder is `quick_add::placeholder`'s answer, and both bottom placements
+  answer "Add a task" (`tasks.addTaskPlaceholder`). A client that draws `columnFooter` opens the
+  `#list` suggestions and the options sheet upward.
 - **Rows**, in order, ids `list`, `who`, `priority`, `due`. `list` (with `choices`, the
   destinations the viewer may add to) only where there is something to choose: more than one
   destination, or the share sheet; never on `list`. A project with one list has no row and takes
@@ -2246,9 +2324,9 @@ followsPickedList }`, `rows`, `afterCreate`.
 - **Appearance** (`design/tokens.json`, `layout.comfortable.composer-*`, from the 2026-12 audit's
   L13, L15, B1): the field is `input-bg` with a 1 px `input-border`, `radius.md`, padding 13 × 12;
   the assignee face fills its square (scale 1.0); a board column draws no header, outline or
-  add-field divider (`board-column-divider-width` 0). **Not recorded here**: the sheet's row
-  metrics and the send button's size, which were not readable without the iOS source (the audit
-  says only `plus.circle.fill` in the accent); an iOS-side task should add them.
+  add-field divider (`board-column-divider-width` 0). The options sheet's detent, the return key and
+  the **+** button are in *Interaction and motion* below (ADEV-1015). The sheet's row metrics are
+  still not recorded.
 
 ### The project view's Sort & Filters (ADEV-786)
 
@@ -2276,8 +2354,8 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 (`list` | `board`, a board of a list or of a project), `width` (`compact` | `regular`), `canManage`,
 `member`, `public`, `featured`, `sidebarCollapsed`, `chatPaneHidden`, `hasBoard`,
 `projectModeOffered` (default true). Out: `[{ id, opens? }]`, the controls in order. Ids:
-`sidebarToggle` (opens `sidebar`), `title`, `copy` (`copyList`), `viewSwitch` (`view`), `fullScreen`
-(`fullScreen`), `funnel` (`sortAndFilters`), `gear` (`listSettings` or `projectSettings`).
+`sidebarToggle` (opens `sidebar`), `title`, `copy` (`copyList`), `viewSwitch` (`view`), `funnel`
+(`sortAndFilters`), `gear` (`listSettings` or `projectSettings`).
 
 **iOS's header since ADEV-997** (iOS wins a divergence; web and the Mac follow):
 
@@ -2290,8 +2368,9 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
   the list has a board or its messages are not pinned beside it (`chatPaneHidden`). A system list
   whose messages are not beside it has it too (My Tasks' messages are the viewer's own channel).
 - **`copy`** straight after the title on a featured list, which is otherwise read-only.
-- **`fullScreen`** after `viewSwitch`, on a board on a regular width: a project's, or a list's while
-  its messages are beside it (full screen drops that pane).
+- **No board `fullScreen`** since ADEV-1159: it hid the sidebar and the messages pane, and each has
+  its own button. A board's header is its list's or project's. A client that kept the state in
+  storage ignores it, so nobody is left in a full screen with no way out.
 - **Read-only** is a featured list, or a public list the viewer has no role on (neither `canManage`
   nor `member`): no gear, but the rotator still turns to its messages. A member keeps the gear
   (`ListPermissions.canOpenSettings`).
@@ -2320,3 +2399,283 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 against iOS**: no iOS checkout was available when they were added. They follow the existing row
 and hit-target tokens (44 comfortable; the Mac's compact density smaller), and the first client
 task to adopt them confirms or corrects them against `astrid-ios`.
+
+## Interaction and motion, read from the iPhone and iPad apps (ADEV-1015, 2026-12-20)
+
+Colours, sizes and layout were tokens already. How Astrid **moves and responds** was not, so each
+client made its own (Jon, 2026-12-20: mobile web should work almost exactly like the iPhone app,
+tablet web like the iPad app). This section is that behaviour. Every value was read from the
+astrid-ios source at `origin/main` `dba1710c`, and each one cites its file (paths are under
+`Astrid App/`). The numbers are tokens in `design/tokens.json`, generated for every client:
+`motion.*`, `state.*`, and two new sections, **`gesture.*`** (lengths in points, speeds in points
+a second, durations in `-ms`) and **`timing.*`** (milliseconds). Web reads
+`--astrid-gesture-*` / `--astrid-timing-*` (unitless) or `tokens.resolved.json`. Apple reads
+`AstridTokens.Gesture` / `.Timing`, Android `AstridTokens.Gesture` / `.Timing`, and Windows
+`AstridGesture*` / `AstridTiming*`.
+
+**Width classes**, as the composer uses them: `compact` is the phone's one pane, `regular` the
+split layout (every iPad, and a phone regular in both size classes, such as an unfolded foldable:
+`Core/Layout/iPadPaneLayout.swift` `usesSplitLayout`), and `wide` the split layout with the list
+picker pinned as a third pane. A row below that does not name a class holds in all three.
+
+**The one size-class definition** (ADEV-1021). iOS decides the class by device, not by width:
+every iPad splits (`usesSplitLayout`), and an iPad shows the third pane in landscape (window wider
+than tall, the keyboard ignored) when the person's setting allows it
+(`Views/Tasks/iPadTaskManagerView.swift`, `Core/Layout/iPadPaneLayout.swift`). A client that only
+knows its width reproduces that with two thresholds, each the width of the window, in points or CSS
+pixels:
+
+| Class | Width | Why this number |
+|---|---|---|
+| `compact` | below `layout.size-class-regular-min-width` (744) | 744 is the narrowest iPad (iPad mini, portrait). Every iPhone in portrait is narrower |
+| `regular` | from 744, below `layout.size-class-wide-min-width` (1100) | every iPad in portrait is 744 to 1032 wide |
+| `wide` | from 1100 | every iPad in landscape is 1133 or wider. Equal to `layout.three-column-breakpoint`, which stays as its alias for the Mac |
+
+The class picks the layout **and nothing else**. A narrowed desktop window is `compact` and gets
+the phone's layout, but it keeps the pointer's input model. A client decides touch gestures (row
+swipes, pull-to-refresh, the edge drawer) by whether the pointer is coarse, never by user agent and
+never by the class. An iPhone in landscape is wider than 744 and still `compact` on iOS, because it
+is not an iPad. A width-only client draws it `regular`, and that is accepted.
+
+**A system default is not a value.** Where iOS hands a behaviour to UIKit without setting a number
+(a navigation push, a sheet's drag-to-dismiss), this section says what UIKit does. Any number not
+yet measured in the running app is marked **(to measure)**, and astrid-ios' follow-up task records
+it. Until then a client uses its platform's own native transition for those rows, which this file
+already allows.
+
+**How the UIKit numbers were measured** (ADEV-1027, 2026-12-20, iPhone 17 simulator, iOS 27.2
+build 24B8117; astrid-ios `Astrid AppUITests/UIKitMotionMeasurementUITests.swift`). An XCUITest
+action returns only once the app's animations are idle, so a transition cannot be watched frame by
+frame. A duration is the action's own time less a tap on the status bar that starts nothing, the
+median of three to five runs, good to a few tens of milliseconds and rounded to 10. A threshold is
+found by stepping: a drag held still before release at a series of fractions, a press of a series
+of lengths. A dim is read from screenshot pixels. The same limit means a curve is not observable,
+so none is recorded. These are UIKit's values on that release, not Astrid's choice: a later iOS may
+move them, and the test re-measures.
+
+### Navigation
+
+- **compact: a task opens by a push**, a list row and a board card alike (DS30). Nothing zooms out
+  of the row: `DetailPanelChrome.zoomsFromRow` answers `false` (`Core/Layout/DetailPanelChrome.swift`).
+  The push is the `NavigationStack`'s own (`Views/Tasks/TaskListView.swift`, `navigationDestination`).
+  Back is the back button or UIKit's interactive swipe from the leading edge. The push takes
+  `timing.nav-push-ms` (400) and the back button's pop `timing.nav-pop-ms` (290). The interactive
+  pop, released without a throw, commits past `gesture.nav-pop-commit-fraction` (0.5) of the width
+  and otherwise springs back. The curve is UIKit's own and could not be observed (below), so a
+  client uses its platform's native ease for it. *Measured on the iPhone 17 simulator, iOS 27.2
+  (24B8117), ADEV-1027.*
+- **What stays in place:** nothing slides over the list's header, because the header belongs to the
+  list screen and goes with it (`SurfaceHeader`, `Views/Components/FloatingHeaderChrome.swift`; the
+  navigation bar is hidden there). The details screen has its own inline bar, and its comment bar
+  sits at the bottom of that screen.
+- **regular and wide: a task opens in the panel beside the list** (DS7, DS32). The panel opens
+  over `motion.panel` with an ease-out and **no slide**, only a fade where it belongs
+  (`panelOpenSlide` is 0, ADEV-862). Its arrow follows the row over `motion.fast`. Tapping the open
+  row or card closes it (`DetailPanelTap`). On regular and wide a list row's selected state changes
+  at once, with no animation (`TaskListView.swift`, `.animation(nil, value: selectedTaskForPanel?.id)`).
+- **The sidebar on compact is a drawer under the content** (`Views/MainTabView.swift`, `iPhoneLayout`):
+  - **Open.** The content slides right by `state.drawer-width-fraction` (0.85) of the screen. Under
+    it the sidebar grows from `state.drawer-sidebar-scale` (0.95) to 1, rises `state.drawer-sidebar-rise`
+    (20) to 0, and fades in from `state.drawer-sidebar-opacity` (0.8), all with the drag's progress.
+  - **The content while open:** opacity falls by `state.drawer-content-dim` (0.3), saturation by
+    `state.drawer-content-desaturate` (0.5), and a black shadow at `state.drawer-content-shadow-opacity`
+    (0.3) (radius 10, x −5) grows with progress. It stops taking taps once progress passes
+    `state.drawer-content-inert-progress` (0.95).
+  - **Opening and closing** run on `motion.drawer-spring`. Opening dismisses the keyboard first. A
+    light haptic lands once the spring settles, after the spring's own 250 ms
+    (`Views/Board/SidebarDrawer.swift`, `settleDelay`).
+  - **Gestures.** A swipe opens it: rightward, more horizontal than vertical, starting after
+    `gesture.swipe-min-distance` (20). It commits past `gesture.swipe-commit-distance` (80), or a
+    predicted end past `gesture.swipe-commit-predicted` (200) (`Core/Layout/MobileListSwipeGate.swift`,
+    `isRightwardSwipeGesture`). From the leading edge it commits past 80 or above
+    `gesture.edge-commit-velocity` (300) (`shouldTriggerLeadingEdgeSwipe`). To close, drag the exposed
+    15% strip leftward after `gesture.drawer-drag-min-distance` (10). It closes past
+    `gesture.drawer-close-distance` (100) or a predicted `gesture.drawer-close-predicted` (200), and
+    otherwise springs back on `motion.spring`. A tap on the strip also closes it.
+  - **Who owns a horizontal swipe** is `shouldListSwipeOpenSidebar` / `shouldBoardSwipeOpenSidebar`:
+    a list view's swipe opens the sidebar, and a board's carousel owns horizontal pans except at its
+    first column.
+- **regular: the details panel closes on the same rightward swipe** (`shouldSwipeCloseTaskPanel`).
+  A swipe that starts on sideways-scrolling content (a decision grid) scrolls that content instead,
+  unless it starts within `gesture.edge-zone` (20) of the screen's leading edge.
+- **Board paging:** compact pages one column per screen, and regular snaps to each column's leading
+  edge. A light haptic marks each snap (`Views/Board/PagedBoard.swift`). Scrolling the board to an
+  opened task's column runs on `motion.spring`.
+
+### Sheets
+
+| Surface | Detents | Source |
+|---|---|---|
+| The composer's options (list, who, priority, due) | `state.quick-add-sheet-detent` (0.75), then large; drag indicator shown | `Views/Tasks/QuickAddTaskView.swift` (ADEV-927) |
+| Project settings, edit project, assignee picker, waiting condition | medium, large | `ProjectSettingsSheet`, `EditProjectSheet`, `InlineAssigneePicker`, `WaitingConditionPrompt` |
+| A comment's sheet, a new project, sign-in options | medium | `CommentSectionViewEnhanced`, `ListProjectViews`, `LoginView` |
+| Date, time and repeat pickers, list editing | large | `InlineDatePicker`, `InlineTimePicker`, `InlineRepeatPicker`, `ListEditView` |
+| The sign-in prompt | a fixed 380, drag indicator shown | `SignInPromptView` |
+
+- **Drag to dismiss** is UIKit's on every sheet. The only sheet that turns it off is the image picker
+  while it crops (`interactiveDismissDisabled`). A sheet rises over `timing.sheet-present-ms` (350).
+  Released without a throw, a drag down closes it past `gesture.sheet-dismiss-fraction` (0.5) of
+  its height and otherwise springs back. Behind it the screen darkens by `state.sheet-backdrop-dim`
+  (0.2: black at 20%, so white reads 0.8). *Measured on the iPhone 17 simulator, iOS 27.2,
+  ADEV-1027, on the composer's options sheet at its 0.75 detent.*
+- **Keyboard and sheets:** the composer closes the keyboard before it opens its options sheet, so the
+  sheet never opens over the keys (`QuickAddTaskView.swift`, 42013da7).
+
+### Rows
+
+- **Tap.** compact pushes the details. regular and wide open the panel, as above. While touch
+  selection is on (ADEV-750), a tap adds the row to the selection or takes it out.
+- **Long press opens the context menu** (`Views/Tasks/TaskRowView.swift`, `.contextMenu`): Select
+  and the selection's actions, then *Copy task id* when the task has one. The menu opens on a press
+  of `gesture.context-menu-press-ms` (400); a shorter one is a tap (iPhone 17 simulator, iOS 27.2,
+  ADEV-1027: 390 ms opened nothing, 400 ms the menu). A long press Astrid times itself is
+  `gesture.long-press-ms` (500): a sidebar list row (`Views/Lists/ListRowView.swift`), with a medium haptic.
+- **Swipe** (D80 below). A task row has **one** swipe: trailing **Delete**, in the system's
+  destructive red. A full swipe performs it. There is no leading swipe action, because a rightward
+  swipe on a list belongs to the drawer. iOS asks for no confirmation and offers no undo
+  (`TaskListView.swift`, `.onDelete`).
+- **Reorder:** in a list, press, hold and drag, which is the list's own move (`.onMove`). Dropping on
+  a row nests the task under it (`TaskRowNestingDrop`). On a board, a card drags across columns, and
+  one drop target per column takes the release point against the cards' frames
+  (`Views/Board/BoardColumnView.swift`).
+- **Completing:** the checkbox pops to `state.complete-pop-scale` (1.28) and back after `motion.fast`
+  (DS16). Completing gives a success haptic, and reopening a light one (`TaskRowView.swift`,
+  `handleLeadingTap`). A tap that opens the quick changer instead (somebody else's task, D62) gives
+  no haptic.
+- **Pressed state:** a sidebar row fills with `bg-active` and scales to `state.press-scale` (0.98)
+  over `motion.press` (`ListRowView.swift`, `ListRowButtonStyle`).
+
+### D80 — the swipe's Delete is offered on every row on iOS; the core offers it where Delete applies
+
+iOS attaches `.onDelete` to every row, so a viewer who may not edit the task still sees Delete and
+the server refuses it. The core already decides who may delete a selection: `selection::plan` skips
+a target the person may not edit (`SkipReason::CannotEdit`, fixture `contracts/fixtures/selection.json`).
+A row's swipe is a selection of one, so **a client offers the swipe's Delete only where
+`plan(Delete, [row])` applies it**. Web and Android adopt the swipe with that gate. iOS gains the
+gate at its next pin bump. The rule `rowSwipe` answers it as data, so no client re-derives it
+(ADEV-1100, below).
+
+### A task row's swipe actions (ADEV-1100)
+
+`row_swipe`; rule `rowSwipe`; fixture `contracts/fixtures/row-swipe.json` (generated here; in the
+browser build too). D80 as data, for clients that draw their own swipe (web's phone and tablet
+rows, ADEV-1089; Android). Input: `row` in the `selectionPlan` target shape (`id`, `canEdit`,
+`found`; absent is yes) and `surface` (`list`, the default, or `board`). Answer: `{ leading,
+trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nearest the edge first.
+
+- **A list row**: `trailing` is one `delete`, tone `destructive`, `fullSwipePerforms: true`,
+  label `actions.delete`, where `plan(Delete, [row])` applies it. `leading` is always empty: a
+  rightward swipe on a list is the drawer's. No confirmation and no undo, as on iOS.
+- **Skipped by plan** (`canEdit: false`, `found: false`): both lists empty. A completed row is
+  offered the Delete, as iOS's `.onDelete` is on every row.
+- **A board card has no swipe** (`surface: board`, both empty): iOS attaches `.onDelete` to the
+  list only (`TaskListView.swift`); the board's carousel owns horizontal pans (recorded choice,
+  ADEV-1100).
+- **Empty means nothing is offered**: the row does not move under a horizontal drag.
+- **The distances are tokens, not part of the answer**: `gesture.swipe-min-distance` (20) before
+  the row moves, `gesture.swipe-commit-distance` (80) or a predicted end past
+  `gesture.swipe-commit-predicted` (200) to commit. The fixture's `thresholds` names them.
+
+### Headers
+
+- **No large title collapses on scroll.** The list's header is the floating `SurfaceHeader` card,
+  pinned above the rows in the same stack (`TaskListView.swift`, `floatingHeader`), with the system
+  navigation bar hidden. It stays put, and the rows scroll in the space below it. Its
+  chrome is the header surface with a black 8% shadow (radius 4, y 2), inset 8 to the rows' margin
+  (`FloatingHeaderChrome`). The controls are `surfaceHeader`'s (ADEV-945, ADEV-997).
+- **Details and settings screens** use an inline title (`.navigationBarTitleDisplayMode(.inline)`).
+  The public-list browser is the one large title (`Views/Lists/PublicListBrowserView.swift`).
+
+### Keyboard
+
+- **The focused field stays above the keys, and the page is never shoved.** The composer and the
+  task's comment bar sit in the screen's bottom inset (`safeAreaInset(edge: .bottom)`,
+  `TaskDetailViewNew.swift`). They ride up with the keyboard, and the content above shrinks to the
+  room that is left rather than moving. On iPad a floating keyboard takes no room at all, and a docked one's room is measured by
+  the app and moves with the keyboard's own animation duration (`Core/Layout/QuickAddInputHeight.swift`,
+  `ignoresFloatingKeyboard`, ADEV-963).
+- **The composer grows** up to the room between the top safe area and the keyboard
+  (`quickAddMaxInputHeight`), never past it.
+- **Return, per field:**
+  - The composer: return adds the task and keeps the keyboard up for the next one. Return on an empty
+    field closes the keyboard. The **+** button adds the task and follows the composer's
+    `afterCreate`: on a list it closes the keyboard and opens the new task (`QuickAddTaskView.swift`).
+    The button is `plus.circle.fill` at `title2` in the accent, muted while the field is empty. It
+    shares one slot with the microphone, which shows while the field is empty (ADEV-808).
+  - A subtask field: return adds the subtask (`SubtasksSectionView`).
+  - A project field: **Done**, which commits (`TaskDetailProjectFieldsRows`).
+  - The server address: **Go** (`ServerPickerSheet`).
+- **Dismissing the keyboard:**
+  - Task details and chat close the keyboard interactively as they scroll (`scrollDismissesKeyboard(.interactively)`).
+  - A downward drag on the composer or the comment bar of more than `gesture.keyboard-dismiss-drag`
+    (10) unfocuses it.
+  - Opening the drawer closes it.
+- **The comment bar gives way to another field.** In task details, while another field owns the
+  keyboard (the description, a subtask), the comment bar collapses but keeps its draft. It decides
+  `timing.comment-bar-settle-ms` (150) after focus moves, then animates over `motion.medium`.
+  Focusing the comment box scrolls the details to the bottom over `motion.panel`
+  (`TaskDetailViewNew.swift`).
+
+### Feedback
+
+| Haptic on iOS | When | Source |
+|---|---|---|
+| Success | completing a task; adding a task; sending a comment or message; completing a reminder in triage | `TaskRowView`, `QuickAddTaskView`, `RichTextInput`, `ReminderTriageView` |
+| Light | reopening a task; the drawer settling open or closed; a board column snapping; picking a priority, assignee or time; tapping a sidebar row; opening the composer's options | `TaskRowView`, `SidebarDrawer`, `PagedBoard`, `PriorityButtonPicker`, `InlineAssigneePicker`, `InlineTimePicker`, `ListRowView`, `QuickAddTaskView` |
+| Medium | a long press on a sidebar row; copying a task from a public list | `ListRowView`, `TaskRowView` |
+
+**A device with no haptic adds nothing in its place.** The visual the action already has carries it:
+the pop, the press state, the column settling. Web has no haptic. Android maps success, light and
+medium to its own confirm, tick and long-press feedback. Windows has none.
+
+**Toasts and undo.** iOS has one transient surface, the error banner (`Core/Platform/AppErrorBanner.swift`,
+DS43's `layout.toast-*`). It enters on `motion.banner-spring` (a critically damped spring over
+`motion.panel`'s 300) and leaves after `timing.banner-dismiss-ms` (5000), and a new banner restarts
+the clock (`Core/Platform/AppActions.swift`). **iOS has no undo toast**, for delete or anything else,
+so a client adds none.
+
+### Waits, debounces and press slop (ADEV-1021)
+
+These values were read from astrid-ios at `origin/main` `f70d18ef`, with paths under `Astrid App/`.
+
+| Token | Value | What waits | iOS source |
+|---|---|---|---|
+| `timing.search-debounce-ms` | 300 | a search that asks the server: people to add to a list, a user picker | `Views/Lists/AddMemberSheet.swift` |
+| `timing.mention-filter-debounce-ms` | 100 | narrowing the `@` mention list as the person types | `Views/Tasks/CommentSectionViewEnhanced.swift` |
+| `timing.autosave-debounce-ms` | 300 | saving a setting after the last change: user settings, My Tasks filters | `Models/UserSettingsService.swift`, `Models/MyTasksPreferences.swift` |
+| `timing.copy-feedback-ms` | 2000 | how long "Copied" shows after a copy control | `Core/Platform/AgentHubRows.swift`, `Core/Platform/ConnectionsScreen.swift`, `Views/Components/ShareTargetView.swift` |
+| `timing.saved-feedback-ms` | 1000 | how long an inline "Saved" shows | `Views/Lists/ListDefaultsView.swift` |
+| `gesture.long-press-slop` | 10 | how far a finger may move during `gesture.long-press-ms` before the press is a scroll instead | SwiftUI's `onLongPressGesture` default `maximumDistance`, which `Views/Lists/ListRowView.swift` leaves unset |
+
+- **Search over tasks the client already holds has no debounce.** iOS filters on every keystroke
+  (`Views/Tasks/TaskListView.swift`, `.task(id:)`), so a local task search adds none. One debounce
+  applies to the same search on every surface: web's 200 and 300 for one search is a bug.
+- **Text is saved when the field is left, not on a timer.** The title saves when it loses focus,
+  and the title and description save again when the details close
+  (`Views/Tasks/TaskDetailViewNew.swift`). `autosave-debounce-ms` is for toggles and pickers only.
+  iOS's custom list colour waits 400 (`Views/Components/ListColorSwatches.swift`), an outlier
+  that should follow the token.
+- **iOS's copy feedback has one outlier.** The task identifier in the detail header shows "Copied" for
+  1.5 s (`Views/Tasks/TaskDetailHeaderBar.swift`) and should follow the token.
+- **Pull-to-refresh is the platform's own** (`.refreshable`, `Views/Components/ConditionalRefreshable.swift`).
+  iOS sets no distance, so there is no token. A client without a native control uses its
+  platform's own, offers it only to a coarse pointer, and never chooses it by user agent.
+- **There is no parallax.** iOS scrolls nothing at a different rate from its content. A client's
+  parallax is a divergence to remove, not a `motion.parallax` token.
+
+### Motion tokens and reduced motion
+
+- `motion.spring` is the ordinary state change: expand, collapse, select, snap back, scroll to a
+  column. `motion.panel-spring` is a panel opening beside the list, `motion.drawer-spring` the
+  drawer, and `motion.banner-spring` the error banner. A spring's `ms` is SwiftUI's `response` and
+  its `damping` the damping fraction (`Core/Platform/ReducedMotion.swift`).
+- The eases: `motion.medium` for mode switches, collapsing the comment bar and expanding a section;
+  `motion.panel` for scrolling to the top or bottom of the details; `motion.press` for a row's press;
+  `motion.hover`; `motion.fast` for the arrow following its row and the checkbox pop's hold.
+- `motion.typing-dot` is the agent's typing dots: three dots pulsing ease-in-out, auto-reversing, each
+  `timing.typing-dot-stagger-ms` (150) after the last (`Views/Chat/AgentTypingIndicator.swift`).
+- **Reduced motion** (DS17): every spring and every pop resolves to no animation, so the change lands
+  at once. Short eases (hovers, cross-fades, the press state, the typing dots) still play, since they
+  are not motion in the sense the setting means. `check:contracts` in astrid-ios
+  (`springs-honour-reduce-motion`) refuses a spring outside `ReducedMotion`. A client honours the same
+  split: springs and pops off, short eases on.

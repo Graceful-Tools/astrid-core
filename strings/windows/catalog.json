@@ -29,6 +29,31 @@
     "account_verified": {},
     "account_verified_via_provider": {},
     "account_waiting_for": {},
+    "action_name_complete": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_copy": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_remove": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_remove_from": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "action_name_rename": {
+      "args": [
+        "arg0"
+      ]
+    },
     "acts_as.Text": {},
     "add.Content": {},
     "add.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
@@ -434,9 +459,34 @@
     "favourites.Text": {},
     "feedback_nav_label.Text": {},
     "feedback_title": {},
+    "filter_any": {},
+    "filter_assigned_by": {},
+    "filter_assigned_by_me": {},
+    "filter_assigned_by_someone_else": {},
+    "filter_assignee": {},
+    "filter_assignee_me": {},
+    "filter_assignee_nobody": {},
+    "filter_assignee_someone_else": {},
     "filter_button": {},
     "filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "filter_button_active": {},
+    "filter_completion": {},
+    "filter_completion_all": {},
+    "filter_completion_completed": {},
+    "filter_completion_incomplete": {},
+    "filter_completion_recent": {},
+    "filter_due": {},
+    "filter_due_none": {},
+    "filter_due_overdue": {},
+    "filter_due_this_month": {},
+    "filter_due_this_week": {},
+    "filter_due_today": {},
+    "filter_lists": {},
+    "filter_lists_in_a_list": {},
+    "filter_lists_not_in_a_list": {},
+    "filter_priority": {},
+    "filter_repeat": {},
+    "filter_repeat_never": {},
     "flows_add_connect": {
       "args": [
         "arg0"
@@ -663,9 +713,35 @@
     "m.Content": {},
     "mark_all_read.Content": {},
     "mark_all_read.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "message_colour_swatch": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "message_invite_needs_connection": {},
+    "message_linked_lists_load_failed": {},
+    "message_list_unreadable": {},
+    "message_needs_connection": {},
+    "message_passkey_needs_hello": {},
+    "message_passkey_no_challenge": {},
+    "message_passkey_start_failed": {},
+    "message_passkeys_load_failed": {},
+    "message_sign_in_start_failed": {},
+    "message_webhook_not_sent": {},
+    "message_webhook_sent": {},
     "mint_copilot_token.Content": {},
     "mirrored_to.Text": {},
     "months.Content": {},
+    "navigation_hide_section": {
+      "args": [
+        "arg0"
+      ]
+    },
+    "navigation_show_section": {
+      "args": [
+        "arg0"
+      ]
+    },
     "never_ends.Content": {},
     "new_agent_name_box.PlaceholderText": {},
     "new_agent_name_box.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
@@ -991,6 +1067,12 @@
     "smart_subtasks": {},
     "smart_subtasks_hint": {},
     "smart_title": {},
+    "sort": {},
+    "sort_auto": {},
+    "sort_created": {},
+    "sort_manual": {},
+    "sort_priority": {},
+    "sort_when": {},
     "stats_completed": {
       "args": [
         "arg0"

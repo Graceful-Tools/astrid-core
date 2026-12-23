@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>In attesa di verifica: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>Completa {0}</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>Copia {0}</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>Rimuovi {0}</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>Rimuovi da {0}</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>Rinomina {0}</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>Aggiungi</value>
   </data>
@@ -1150,6 +1165,27 @@
   <data name="done" xml:space="preserve">
     <value>Fatto</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>Sempre</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>Mostra Fatto da</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>Scegli una data…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>Questo mese</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>Questa settimana</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>Quest’anno</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>Oggi</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Data di scadenza</value>
   </data>
@@ -1282,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>V</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>Qualcosa è andato storto durante il salvataggio su questo dispositivo.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>Impossibile trovare questo elemento.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>Sei offline. Verrà inviato quando ti riconnetti.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>La richiesta è scaduta. Riprova.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>La tua sessione è scaduta. Accedi di nuovo.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>Impossibile leggere la risposta del server. Riprova.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>Preferiti</value>
   </data>
@@ -1290,6 +1344,15 @@
   </data>
   <data name="feedback_title" xml:space="preserve">
     <value>Segnala un problema</value>
+  </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>Anche in {0}</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>Anche in una lista che non puoi vedere</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>In un elenco pubblico</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>Qualsiasi</value>
@@ -1314,6 +1377,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>Qualcun altro</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>Filtra</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filtri</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>Filtrato</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>Attività completate</value>
@@ -1351,20 +1423,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>Liste</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>Anche in {0}</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>Anche in una lista che non puoi vedere</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>In un elenco</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>In nessuna lista</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>In un elenco pubblico</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>Priorità</value>
@@ -1374,15 +1437,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Non si ripete</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>Filtra</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>Filtri</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>Filtrato</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>Tutti</value>
@@ -2179,6 +2233,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>Tutte le liste</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>Tutte le priorità</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>Tutte le attività</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>Assegnato da</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>Automatico</value>
   </data>
@@ -2187,6 +2250,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>Cancella tutti i filtri</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>Data di creazione</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>Personalizzato</value>
@@ -2200,6 +2266,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>Elimina lista</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>Data di scadenza</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>Modifica lista</value>
   </data>
@@ -2211,6 +2280,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>Massima</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>In qualsiasi lista</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>Da fare + Fatte di recente</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>Lascia lista</value>
@@ -2226,6 +2301,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>Immagine lista</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>Appartenenza alla lista</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>Nome lista</value>
@@ -2254,6 +2332,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>Manuale</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>Io</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>Media</value>
   </data>
@@ -2278,11 +2359,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>Prossima settimana</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>Nessuna data</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>Ancora nessun membro</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>Nessuno</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>In nessuna lista</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>Non io (Altri)</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>Non ricorrente</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>In ritardo</value>
@@ -2317,6 +2410,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>Rimuovi agente</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>Ricorrente</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>Filtro salvato</value>
   </data>
@@ -2326,8 +2422,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>Ordina e filtra</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>Ordina per</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>Policy</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>Completamento attività</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>Creatore attività</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>Questo mese</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>Questa settimana</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>Domani</value>
@@ -2539,6 +2650,42 @@
   <data name="medium" xml:space="preserve">
     <value>Media</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>Colore {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>Serve una connessione. Nessuno è stato ancora invitato.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>Impossibile caricare le tue liste collegate.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>Impossibile leggere questa lista.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>Serve una connessione. Riprova quando sei online.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>Questo dispositivo non può ancora aggiungere una passkey. Configura prima Windows Hello.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>Questo server non ha proposto una verifica per la passkey.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>Impossibile avviare l'aggiunta di una passkey.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>Impossibile caricare le tue passkey.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>Impossibile avviare l'accesso.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>Il test non è stato inviato.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>Test inviato.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>Copiato</value>
   </data>
@@ -2622,6 +2769,12 @@
   </data>
   <data name="navigation_today" xml:space="preserve">
     <value>Oggi</value>
+  </data>
+  <data name="navigation_hide_section" xml:space="preserve">
+    <value>Nascondi {0}</value>
+  </data>
+  <data name="navigation_show_section" xml:space="preserve">
+    <value>Mostra {0}</value>
   </data>
   <data name="never" xml:space="preserve">
     <value>Mai</value>
@@ -4228,14 +4381,14 @@
   <data name="sort" xml:space="preserve">
     <value>Ordina per</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>Raggruppato per elenco</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>Automatico</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>Data di aggiunta</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>Raggruppato per elenco</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>L'ordine che ho scelto</value>

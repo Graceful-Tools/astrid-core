@@ -125,7 +125,7 @@ nothing.
 ## The web binding's size is a budget
 
 The browser has to **load** `astrid-rules-wasm`, so its compressed size is a product requirement.
-CI's `wasm` job holds it to **280,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
+CI's `wasm` job holds it to **290,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
 pre-`wasm-bindgen` `wasm`-profile artifact, which is what that job already builds. **The budget
 ratchets down after each saving.** Raising it is allowed; doing either without saying what it
 bought is not.
@@ -134,6 +134,8 @@ Measured on that artifact (task `4d05306d`):
 
 | | raw | gzip | brotli | |
 |---|---:|---:|---:|---|
+| **View options** | 1,587,472 | 394,915 | **285,810** | ADEV-1043 (core#281): the `viewOptions` rule (Done-since periods, week start, period starts) in the browser build, so web and iOS stop hardcoding which options a picker offers. Measured locally on the branch merged with main (sidebar sections and mention candidates), 810 over the 285,000 budget. Budget **285,000 → 290,000**: about 4,200 spare, the same headroom as the row below. The ratchet still applies |
+| **Sidebar sections** | 1,562,547 | 387,201 | **280,761** | ADEV-1042 (core#282): `sidebar` also answers the section order, the two public sections (cap 2, total, seeAll) and drops foreign public lists from Lists, so web, iOS and Mac stop deciding them. CI measured 280,761 on the branch, 761 over the 280,000 budget. Budget **280,000 → 285,000**: about 4,200 spare, so the next door rule does not turn every core PR red. The ratchet still applies |
 | **Composer** | not measured | not measured | **~280,000 (to confirm on CI)** | ADEV-943 (core#265): the `composer` rule in the browser build, so every client asks one rule what the add-task input shows and does on a surface. Alone it added about 3,000 brotli bytes (252,258 against 249,735 before). On top of the shell-rules row below, budget **275,000 → 280,000**, because 270,936 + ~3,000 leaves too little spare. The ratchet still applies |
 | **Browser shell rules** | 1,487,456 | not measured | **270,936** | ADEV-944: `quickAddDefaults`, `detailLayout`, `listChips`, `leadingPicker`, `nesting`, `listDefaultPicks`, `shortcut`, `sidebar` and `copyOnly` in the browser build (feature `rules-browser-shell`, which `rules-shell` implies), so web asks the core for what it re-decides in TypeScript. Measured here on the same artifact: 249,735 before, 270,936 after (+21,201 brotli, +149,919 raw). None was too heavy to keep on its own; they share the `Task`/`TaskList` decoders the browser already carries. Budget **252,000 → 275,000**: about 4,000 spare. The ratchet still applies |
 | **Project view** | 1,325,140 | 341,386 | **247,953** | ADEV-709 (core#229): `projectView`, `projectViewNewTask` and `projectViewDrop` in the browser build, so every client opens a project as one list of its lists' tasks (flat, or grouped by list) through one rule instead of its own. CI measured 247,953 on the merge, 16,953 over the 231,000 budget. Budget **231,000 → 252,000**: about 4,000 spare on CI, so the next door rule does not turn every core PR red. The ratchet still applies |

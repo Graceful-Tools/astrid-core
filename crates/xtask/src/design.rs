@@ -858,8 +858,13 @@ fn web_css(tokens: &Tokens) -> String {
         }
     }
     css.push_str(&web_pill(tokens));
-    for (name, value) in object(&tokens.raw, "state") {
-        css.push_str(&format!("  --astrid-state-{name}: {};\n", number(&value)));
+    for section in ["state", "gesture", "timing"] {
+        for (name, value) in object(&tokens.raw, section) {
+            css.push_str(&format!(
+                "  --astrid-{section}-{name}: {};\n",
+                number(&value)
+            ));
+        }
     }
     css.push_str("}\n");
 
@@ -1091,15 +1096,22 @@ fn apple_swift(tokens: &Tokens) -> String {
             .join(", ")
     ));
     }
-    swift.push_str("\n    enum State {\n");
-    for (name, value) in object(&tokens.raw, "state") {
-        swift.push_str(&format!(
-            "        static let {}: Double = {}\n",
-            camel(&name),
-            number(&value)
-        ));
+    for section in ["state", "gesture", "timing"] {
+        let values = object(&tokens.raw, section);
+        if section != "state" && values.is_empty() {
+            continue;
+        }
+        swift.push_str(&format!("\n    enum {} {{\n", capitalised(section)));
+        for (name, value) in values {
+            swift.push_str(&format!(
+                "        static let {}: Double = {}\n",
+                camel(&name),
+                number(&value)
+            ));
+        }
+        swift.push_str("    }\n");
     }
-    swift.push_str("    }\n}\n");
+    swift.push_str("}\n");
     swift
 }
 
@@ -1333,15 +1345,22 @@ fn compose_kotlin(tokens: &Tokens) -> String {
             .join(", ")
     ));
     }
-    kt.push_str("\n    object State {\n");
-    for (name, value) in object(&tokens.raw, "state") {
-        kt.push_str(&format!(
-            "        val {}: Float = {}f\n",
-            camel(&name),
-            number(&value)
-        ));
+    for section in ["state", "gesture", "timing"] {
+        let values = object(&tokens.raw, section);
+        if section != "state" && values.is_empty() {
+            continue;
+        }
+        kt.push_str(&format!("\n    object {} {{\n", capitalised(section)));
+        for (name, value) in values {
+            kt.push_str(&format!(
+                "        val {}: Float = {}f\n",
+                camel(&name),
+                number(&value)
+            ));
+        }
+        kt.push_str("    }\n");
     }
-    kt.push_str("    }\n}\n");
+    kt.push_str("}\n");
     kt
 }
 
@@ -1565,6 +1584,13 @@ fn windows_xaml(tokens: &Tokens) -> String {
     }
     for (name, value) in object(&tokens.raw, "state") {
         xaml.push_str(&xaml_size(&name, &value));
+    }
+    // `gesture.*` and `timing.*` carry their section in the key (`AstridGestureSwipeCommitDistance`),
+    // since a bare `AstridSwipeCommitDistance` could collide with a layout length (ADEV-1015).
+    for section in ["gesture", "timing"] {
+        for (name, value) in object(&tokens.raw, section) {
+            xaml.push_str(&xaml_size(&format!("{section}-{name}"), &value));
+        }
     }
     xaml.push_str("</ResourceDictionary>\n");
     xaml
@@ -2663,6 +2689,152 @@ mod tests {
         assert!(kt.contains("        val pressScale: Float = 0.98f"), "{kt}");
     }
 
+    /// ADEV-1015: how a touch moves and how long things wait are tokens too. `gesture.*` (lengths
+    /// in points, speeds in points a second, fractions) and `timing.*` (milliseconds) reach every
+    /// platform under their own names, as `state.*` does, so web, Android and Windows read the
+    /// iPhone's thresholds instead of inventing their own.
+    #[test]
+    fn adev_1015_gesture_and_timing_reach_every_platform() {
+        let with_sections = source("", "#6B7280").replace(
+            r#""state": { "press-scale": 0.98 }"#,
+            r#""state": { "press-scale": 0.98 },
+  "gesture": { "swipe-commit-distance": 80 },
+  "timing": { "banner-dismiss-ms": 5000 }"#,
+        );
+        assert!(
+            with_sections.contains("\"gesture\""),
+            "the fixture took the sections"
+        );
+        let tokens = parse(&with_sections, THEMES).expect("valid");
+
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-gesture-swipe-commit-distance: 80;"),
+            "{css}"
+        );
+        assert!(
+            css.contains("  --astrid-timing-banner-dismiss-ms: 5000;"),
+            "{css}"
+        );
+
+        let swift = apple_swift(&tokens);
+        assert!(
+            swift.contains(
+                "    enum Gesture {\n        static let swipeCommitDistance: Double = 80\n"
+            ),
+            "{swift}"
+        );
+        assert!(
+            swift
+                .contains("    enum Timing {\n        static let bannerDismissMs: Double = 5000\n"),
+            "{swift}"
+        );
+
+        let kt = compose_kotlin(&tokens);
+        assert!(
+            kt.contains("    object Gesture {\n        val swipeCommitDistance: Float = 80f\n"),
+            "{kt}"
+        );
+        assert!(
+            kt.contains("    object Timing {\n        val bannerDismissMs: Float = 5000f\n"),
+            "{kt}"
+        );
+
+        let xaml = windows_xaml(&tokens);
+        assert!(
+            xaml.contains("<x:Double x:Key=\"AstridGestureSwipeCommitDistance\">80</x:Double>"),
+            "{xaml}"
+        );
+        assert!(
+            xaml.contains("<x:Double x:Key=\"AstridTimingBannerDismissMs\">5000</x:Double>"),
+            "{xaml}"
+        );
+    }
+
+    /// ADEV-1027: the UIKit timings CONTRACTS.md marked "to measure" were measured in the running
+    /// iPhone app (iOS 27.2 simulator, astrid-ios `UIKitMotionMeasurementUITests`) and are tokens,
+    /// so a client without UIKit copies the iPhone's numbers instead of guessing them. Each value
+    /// is checked against the range the measurement allows, not only for presence.
+    #[test]
+    fn adev_1027_uikit_motion_measured_on_ios_is_tokens() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let value = |section: &str, name: &str| {
+            tokens.raw[section][name]
+                .as_f64()
+                .unwrap_or_else(|| panic!("{section}.{name} is not a token"))
+        };
+        let within = |section: &str, name: &str, low: f64, high: f64| {
+            let v = value(section, name);
+            assert!(
+                (low..=high).contains(&v),
+                "{section}.{name} = {v}, outside {low}..={high}"
+            );
+        };
+        within("timing", "nav-push-ms", 300.0, 500.0);
+        within("timing", "nav-pop-ms", 200.0, 400.0);
+        within("timing", "sheet-present-ms", 250.0, 500.0);
+        within("gesture", "nav-pop-commit-fraction", 0.4, 0.6);
+        within("gesture", "sheet-dismiss-fraction", 0.1, 0.9);
+        within("gesture", "context-menu-press-ms", 250.0, 600.0);
+        within("state", "sheet-backdrop-dim", 0.05, 0.5);
+        // A UIKit long press opens the menu sooner than Astrid's own timed long press.
+        assert!(value("gesture", "context-menu-press-ms") < value("gesture", "long-press-ms"));
+
+        let swift = apple_swift(&tokens);
+        assert!(swift.contains("static let navPushMs: Double = "), "{swift}");
+        assert!(
+            swift.contains("static let sheetBackdropDim: Double = "),
+            "{swift}"
+        );
+    }
+
+    /// ADEV-1021: one size-class definition and the remaining waits, read from the iPhone and
+    /// iPad apps, so web's seven phone/tablet definitions and its disagreeing timers have one
+    /// source. iOS splits the window on every iPad (the narrowest is the iPad mini, 744 pt wide
+    /// in portrait) and shows three columns in landscape (iPad landscape starts at 1133 pt,
+    /// portrait ends at 1032), so the widths that reproduce it are 744 and the existing 1100.
+    #[test]
+    fn adev_1021_size_class_and_timing_tokens_follow_ios() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let value = |section: &str, name: &str| {
+            tokens.raw[section][name]
+                .as_f64()
+                .unwrap_or_else(|| panic!("{section}.{name} is not a token"))
+        };
+        assert_eq!(value("layout", "size-class-regular-min-width"), 744.0);
+        assert_eq!(value("layout", "size-class-wide-min-width"), 1100.0);
+        assert_eq!(
+            value("layout", "size-class-wide-min-width"),
+            value("layout", "three-column-breakpoint"),
+            "one wide threshold, not two"
+        );
+        assert_eq!(value("gesture", "long-press-slop"), 10.0);
+        assert_eq!(value("timing", "search-debounce-ms"), 300.0);
+        assert_eq!(value("timing", "mention-filter-debounce-ms"), 100.0);
+        assert_eq!(value("timing", "autosave-debounce-ms"), 300.0);
+        assert_eq!(value("timing", "copy-feedback-ms"), 2000.0);
+        assert_eq!(value("timing", "saved-feedback-ms"), 1000.0);
+
+        let swift = apple_swift(&tokens);
+        assert!(
+            swift.contains("static let sizeClassRegularMinWidth: CGFloat = 744"),
+            "{swift}"
+        );
+        assert!(
+            swift.contains("static let copyFeedbackMs: Double = 2000"),
+            "{swift}"
+        );
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-timing-search-debounce-ms: 300;"),
+            "{css}"
+        );
+    }
+
     /// Material's slots are filled from Astrid's names, so a standard Compose component needs no
     /// second palette; a slot whose token a theme does not define is left at Material's own.
     #[test]
@@ -3118,6 +3290,39 @@ mod tests {
         assert_eq!(
             high_contrast_colour("bubble-other"),
             "SystemColorWindowColor"
+        );
+    }
+
+    /// ADEV-1004: the composer's field at the compact (Mac) density, at the numbers the Mac's add
+    /// bar (`MacQuickAddBar`, list style) draws today, beside DS44's comfortable ones (ADEV-943).
+    #[test]
+    fn the_compact_composer_tokens_hold_the_mac_s_values_adev_1004() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let raw = &tokens.raw;
+        for (density, key, value) in [
+            ("comfortable", "composer-field-padding-x", 13.0),
+            ("comfortable", "composer-field-padding-y", 12.0),
+            ("comfortable", "composer-field-radius", 8.0),
+            ("comfortable", "composer-field-border-width", 1.0),
+            ("comfortable", "composer-assignee-scale", 1.0),
+            ("compact", "composer-field-padding-x", 12.0),
+            ("compact", "composer-field-padding-y", 9.0),
+            ("compact", "composer-field-radius", 8.0),
+            ("compact", "composer-field-border-width", 0.5),
+            ("compact", "composer-assignee-scale", 1.0),
+        ] {
+            assert_eq!(
+                raw["layout"][density][key].as_f64(),
+                Some(value),
+                "layout.{density}.{key}"
+            );
+        }
+        let css = web_css(&tokens);
+        assert!(
+            css.contains("  --astrid-layout-compact-composer-field-border-width: 0.5px;"),
+            "{css}"
         );
     }
 

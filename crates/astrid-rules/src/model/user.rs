@@ -64,6 +64,11 @@ pub struct User {
         skip_serializing_if = "Option::is_none"
     )]
     pub ai_agent_type: Option<String>,
+    /// Whether an agent has a connection, as `/users/search` answers it (web ADEV-414, ADEV-1123).
+    /// `Some(false)` is an agent that cannot be given a task yet. Absent for people, and from a
+    /// server or a record that does not say.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_connected: Option<bool>,
 }
 
 impl User {
@@ -89,6 +94,7 @@ impl User {
             is_pending: None,
             is_ai_agent: None,
             ai_agent_type: None,
+            is_connected: None,
         }
     }
 
@@ -219,5 +225,17 @@ mod tests {
                 .expect("decodes");
         assert!(decoded.is_agent());
         assert_eq!(decoded.ai_agent_type.as_deref(), Some("claude"));
+    }
+
+    /// ADEV-1123: `isConnected` was dropped on decoding, so no picker could tell an agent with no
+    /// connection from one that has it. Absent stays absent on the way out.
+    #[test]
+    fn adev_1123_is_connected_survives_the_wire() {
+        let wire = r#"{"id":"a","isAIAgent":true,"isConnected":false}"#;
+        let decoded: User = serde_json::from_str(wire).expect("decodes");
+        assert_eq!(decoded.is_connected, Some(false));
+        assert_eq!(serde_json::to_string(&decoded).expect("encodes"), wire);
+        let person = serde_json::to_string(&User::new("u")).expect("encodes");
+        assert!(!person.contains("isConnected"));
     }
 }

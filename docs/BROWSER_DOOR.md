@@ -17,7 +17,8 @@ headers ask it client-side), `boardMove`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
 list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
-`selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `smartParse` and
+`selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `rowSwipe` (ADEV-1100:
+a phone or tablet row asks its swipe actions), `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.
@@ -133,7 +134,7 @@ Left out, and why that seems safe (each one is a question for web, not a fact):
 - **`waitingWrite`, `waitingWake`, `waitingSettle`, `handBack`**: server-side writes.
 - **Shell presentation rules**: `shortcut`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
   `listChips`, `dayOffset`, `quickAddDefaults`, `reminderTriage`, `mentionTrigger`,
-  `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,
+  `mentionCandidates`, `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,
   `nesting`, `pluralCategory`, `customAgentName`, `brandColors`. These exist for the native
   shells. Web has its own components for each, and any one can join the set later at its
   marginal cost.

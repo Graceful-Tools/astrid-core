@@ -103,6 +103,21 @@
   <data name="account_waiting_for" xml:space="preserve">
     <value>인증 대기 중: </value>
   </data>
+  <data name="action_name_complete" xml:space="preserve">
+    <value>{0} 완료</value>
+  </data>
+  <data name="action_name_copy" xml:space="preserve">
+    <value>{0} 복사</value>
+  </data>
+  <data name="action_name_remove" xml:space="preserve">
+    <value>{0} 제거</value>
+  </data>
+  <data name="action_name_remove_from" xml:space="preserve">
+    <value>{0}에서 제거</value>
+  </data>
+  <data name="action_name_rename" xml:space="preserve">
+    <value>{0} 이름 변경</value>
+  </data>
   <data name="actions_add" xml:space="preserve">
     <value>추가</value>
   </data>
@@ -1150,6 +1165,27 @@
   <data name="done" xml:space="preserve">
     <value>완료</value>
   </data>
+  <data name="done_since_all_time" xml:space="preserve">
+    <value>전체 기간</value>
+  </data>
+  <data name="done_since_menu_title" xml:space="preserve">
+    <value>완료 표시 기간</value>
+  </data>
+  <data name="done_since_pick_date" xml:space="preserve">
+    <value>날짜 선택…</value>
+  </data>
+  <data name="done_since_this_month" xml:space="preserve">
+    <value>이번 달</value>
+  </data>
+  <data name="done_since_this_week" xml:space="preserve">
+    <value>이번 주</value>
+  </data>
+  <data name="done_since_this_year" xml:space="preserve">
+    <value>올해</value>
+  </data>
+  <data name="done_since_today" xml:space="preserve">
+    <value>오늘</value>
+  </data>
   <data name="due_date.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>마감일</value>
   </data>
@@ -1282,6 +1318,24 @@
   <data name="f.Content" xml:space="preserve">
     <value>F</value>
   </data>
+  <data name="failure_cache" xml:space="preserve">
+    <value>이 기기에 저장하는 중 문제가 발생했습니다.</value>
+  </data>
+  <data name="failure_not_found" xml:space="preserve">
+    <value>해당 항목을 찾을 수 없습니다.</value>
+  </data>
+  <data name="failure_offline" xml:space="preserve">
+    <value>오프라인 상태입니다. 다시 연결되면 전송됩니다.</value>
+  </data>
+  <data name="failure_timeout" xml:space="preserve">
+    <value>요청 시간이 초과되었습니다. 다시 시도해 주세요.</value>
+  </data>
+  <data name="failure_unauthorized" xml:space="preserve">
+    <value>세션이 만료되었습니다. 다시 로그인해 주세요.</value>
+  </data>
+  <data name="failure_unreadable" xml:space="preserve">
+    <value>서버의 응답을 읽을 수 없습니다. 다시 시도해 주세요.</value>
+  </data>
   <data name="favourites.Text" xml:space="preserve">
     <value>즐겨찾기</value>
   </data>
@@ -1290,6 +1344,15 @@
   </data>
   <data name="feedback_title" xml:space="preserve">
     <value>문제 신고</value>
+  </data>
+  <data name="filter_lists_also_in" xml:space="preserve">
+    <value>{0}에도 포함</value>
+  </data>
+  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
+    <value>볼 수 없는 목록에도 포함</value>
+  </data>
+  <data name="filter_lists_public" xml:space="preserve">
+    <value>공개 목록에 있음</value>
   </data>
   <data name="filter_any" xml:space="preserve">
     <value>모두</value>
@@ -1314,6 +1377,15 @@
   </data>
   <data name="filter_assignee_someone_else" xml:space="preserve">
     <value>다른 사람</value>
+  </data>
+  <data name="filter_button" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>필터</value>
+  </data>
+  <data name="filter_button_active" xml:space="preserve">
+    <value>필터 적용됨</value>
   </data>
   <data name="filter_completion" xml:space="preserve">
     <value>완료된 작업</value>
@@ -1351,20 +1423,11 @@
   <data name="filter_lists" xml:space="preserve">
     <value>목록</value>
   </data>
-  <data name="filter_lists_also_in" xml:space="preserve">
-    <value>{0}에도 포함</value>
-  </data>
-  <data name="filter_lists_also_in_unavailable" xml:space="preserve">
-    <value>볼 수 없는 목록에도 포함</value>
-  </data>
   <data name="filter_lists_in_a_list" xml:space="preserve">
     <value>목록에 있음</value>
   </data>
   <data name="filter_lists_not_in_a_list" xml:space="preserve">
     <value>목록에 없음</value>
-  </data>
-  <data name="filter_lists_public" xml:space="preserve">
-    <value>공개 목록에 있음</value>
   </data>
   <data name="filter_priority" xml:space="preserve">
     <value>우선순위</value>
@@ -1374,15 +1437,6 @@
   </data>
   <data name="filter_repeat_never" xml:space="preserve">
     <value>반복 안 함</value>
-  </data>
-  <data name="filter_button" xml:space="preserve">
-    <value>필터</value>
-  </data>
-  <data name="filter_button_2.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
-    <value>필터</value>
-  </data>
-  <data name="filter_button_active" xml:space="preserve">
-    <value>필터 적용됨</value>
   </data>
   <data name="filters_all" xml:space="preserve">
     <value>전체</value>
@@ -2179,6 +2233,15 @@
   <data name="lists_all_lists" xml:space="preserve">
     <value>모든 목록</value>
   </data>
+  <data name="lists_all_priorities" xml:space="preserve">
+    <value>모든 우선순위</value>
+  </data>
+  <data name="lists_all_tasks" xml:space="preserve">
+    <value>모든 작업</value>
+  </data>
+  <data name="lists_assigned_by" xml:space="preserve">
+    <value>할당자</value>
+  </data>
   <data name="lists_auto" xml:space="preserve">
     <value>자동</value>
   </data>
@@ -2187,6 +2250,9 @@
   </data>
   <data name="lists_clear_all_filters" xml:space="preserve">
     <value>모든 필터 지우기</value>
+  </data>
+  <data name="lists_created_date" xml:space="preserve">
+    <value>생성일</value>
   </data>
   <data name="lists_custom" xml:space="preserve">
     <value>사용자 지정</value>
@@ -2200,6 +2266,9 @@
   <data name="lists_delete_list" xml:space="preserve">
     <value>목록 삭제</value>
   </data>
+  <data name="lists_due_date" xml:space="preserve">
+    <value>마감일</value>
+  </data>
   <data name="lists_edit_list" xml:space="preserve">
     <value>목록 편집</value>
   </data>
@@ -2211,6 +2280,12 @@
   </data>
   <data name="lists_highest_priority" xml:space="preserve">
     <value>최고</value>
+  </data>
+  <data name="lists_in_any_list" xml:space="preserve">
+    <value>목록에 포함</value>
+  </data>
+  <data name="lists_incomplete_completed_recently" xml:space="preserve">
+    <value>할 일 + 최근 완료</value>
   </data>
   <data name="lists_leave_list" xml:space="preserve">
     <value>목록 나가기</value>
@@ -2226,6 +2301,9 @@
   </data>
   <data name="lists_list_image" xml:space="preserve">
     <value>목록 이미지</value>
+  </data>
+  <data name="lists_list_membership" xml:space="preserve">
+    <value>목록 멤버십</value>
   </data>
   <data name="lists_list_name" xml:space="preserve">
     <value>목록 이름</value>
@@ -2254,6 +2332,9 @@
   <data name="lists_manual" xml:space="preserve">
     <value>수동</value>
   </data>
+  <data name="lists_me" xml:space="preserve">
+    <value>나</value>
+  </data>
   <data name="lists_medium_priority" xml:space="preserve">
     <value>보통</value>
   </data>
@@ -2278,11 +2359,23 @@
   <data name="lists_next_week" xml:space="preserve">
     <value>다음 주</value>
   </data>
+  <data name="lists_no_date" xml:space="preserve">
+    <value>날짜 없음</value>
+  </data>
   <data name="lists_no_members_yet" xml:space="preserve">
     <value>아직 멤버가 없습니다</value>
   </data>
   <data name="lists_none" xml:space="preserve">
     <value>없음</value>
+  </data>
+  <data name="lists_not_in_any_list" xml:space="preserve">
+    <value>목록에 없음</value>
+  </data>
+  <data name="lists_not_me" xml:space="preserve">
+    <value>나 외 (다른 사람)</value>
+  </data>
+  <data name="lists_not_repeating" xml:space="preserve">
+    <value>반복 안 함</value>
   </data>
   <data name="lists_overdue" xml:space="preserve">
     <value>기한 초과</value>
@@ -2317,6 +2410,9 @@
   <data name="lists_remove_ai_agent" xml:space="preserve">
     <value>에이전트 제거</value>
   </data>
+  <data name="lists_repeating" xml:space="preserve">
+    <value>반복</value>
+  </data>
   <data name="lists_saved_filter" xml:space="preserve">
     <value>저장된 필터</value>
   </data>
@@ -2326,8 +2422,23 @@
   <data name="lists_sort_and_filters" xml:space="preserve">
     <value>정렬 및 필터</value>
   </data>
+  <data name="lists_sort_by" xml:space="preserve">
+    <value>정렬 기준</value>
+  </data>
+  <data name="lists_sort_policy" xml:space="preserve">
+    <value>정책</value>
+  </data>
+  <data name="lists_task_completion" xml:space="preserve">
+    <value>작업 완료</value>
+  </data>
   <data name="lists_task_creator" xml:space="preserve">
     <value>작업 생성자</value>
+  </data>
+  <data name="lists_this_month" xml:space="preserve">
+    <value>이번 달</value>
+  </data>
+  <data name="lists_this_week" xml:space="preserve">
+    <value>이번 주</value>
   </data>
   <data name="lists_tomorrow" xml:space="preserve">
     <value>내일</value>
@@ -2539,6 +2650,42 @@
   <data name="medium" xml:space="preserve">
     <value>보통</value>
   </data>
+  <data name="message_colour_swatch" xml:space="preserve">
+    <value>색상 {0}</value>
+  </data>
+  <data name="message_invite_needs_connection" xml:space="preserve">
+    <value>연결이 필요해요. 아직 아무도 초대되지 않았어요.</value>
+  </data>
+  <data name="message_linked_lists_load_failed" xml:space="preserve">
+    <value>연결된 목록을 불러오지 못했어요.</value>
+  </data>
+  <data name="message_list_unreadable" xml:space="preserve">
+    <value>그 목록을 읽지 못했어요.</value>
+  </data>
+  <data name="message_needs_connection" xml:space="preserve">
+    <value>연결이 필요해요. 온라인 상태일 때 다시 시도하세요.</value>
+  </data>
+  <data name="message_passkey_needs_hello" xml:space="preserve">
+    <value>이 기기에서는 아직 패스키를 추가할 수 없어요. 먼저 Windows Hello를 설정하세요.</value>
+  </data>
+  <data name="message_passkey_no_challenge" xml:space="preserve">
+    <value>이 서버가 패스키 챌린지를 제공하지 않았어요.</value>
+  </data>
+  <data name="message_passkey_start_failed" xml:space="preserve">
+    <value>패스키 추가를 시작하지 못했어요.</value>
+  </data>
+  <data name="message_passkeys_load_failed" xml:space="preserve">
+    <value>패스키를 불러오지 못했어요.</value>
+  </data>
+  <data name="message_sign_in_start_failed" xml:space="preserve">
+    <value>로그인을 시작하지 못했어요.</value>
+  </data>
+  <data name="message_webhook_not_sent" xml:space="preserve">
+    <value>테스트를 보내지 못했어요.</value>
+  </data>
+  <data name="message_webhook_sent" xml:space="preserve">
+    <value>테스트를 보냈어요.</value>
+  </data>
   <data name="messages_copied" xml:space="preserve">
     <value>복사됨</value>
   </data>
@@ -2622,6 +2769,12 @@
   </data>
   <data name="navigation_today" xml:space="preserve">
     <value>오늘</value>
+  </data>
+  <data name="navigation_hide_section" xml:space="preserve">
+    <value>{0} 숨기기</value>
+  </data>
+  <data name="navigation_show_section" xml:space="preserve">
+    <value>{0} 표시</value>
   </data>
   <data name="never" xml:space="preserve">
     <value>없음</value>
@@ -4228,14 +4381,14 @@
   <data name="sort" xml:space="preserve">
     <value>정렬 기준</value>
   </data>
+  <data name="sort_list" xml:space="preserve">
+    <value>목록별로 그룹화</value>
+  </data>
   <data name="sort_auto" xml:space="preserve">
     <value>자동</value>
   </data>
   <data name="sort_created" xml:space="preserve">
     <value>추가된 시점</value>
-  </data>
-  <data name="sort_list" xml:space="preserve">
-    <value>목록별로 그룹화</value>
   </data>
   <data name="sort_manual" xml:space="preserve">
     <value>내가 정한 순서</value>

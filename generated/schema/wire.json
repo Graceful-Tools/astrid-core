@@ -84,6 +84,10 @@
         "isAgent": {
           "type": "boolean"
         },
+        "isAssignable": {
+          "description": "Whether the row can be picked. False only for an agent with no connection (ADEV-1123): it is\ndrawn, so the reader learns it exists, but a task cannot be given to it.",
+          "type": "boolean"
+        },
         "isCurrentUser": {
           "type": "boolean"
         },
@@ -115,7 +119,8 @@
       "required": [
         "initials",
         "isCurrentUser",
-        "isAgent"
+        "isAgent",
+        "isAssignable"
       ],
       "type": "object"
     },
@@ -845,6 +850,14 @@
           },
           "type": "array"
         },
+        "canDelete": {
+          "description": "Whether the reader may delete it: the author, the task's creator and assignee, and anyone\nwho manages a list the task is on. False from [`rows`] until filled in.",
+          "type": "boolean"
+        },
+        "canEdit": {
+          "description": "Whether the reader may edit it: the `commentAccess` answer (ADEV-1075). False from\n[`rows`], which is pure; filled in afterwards, as [`with_local_paths`] fills the paths.",
+          "type": "boolean"
+        },
         "content": {
           "type": "string"
         },
@@ -905,6 +918,8 @@
         "files",
         "isMine",
         "isSystem",
+        "canEdit",
+        "canDelete",
         "isReply",
         "indentRight",
         "blocks"
@@ -1116,6 +1131,18 @@
       },
       "type": "object"
     },
+    "CopyKey": {
+      "description": "The catalog keys of the failures this core words itself (ADEV-1106, rule 10).\n\nA failure the core words itself carries one in [`Failure::copy_key`], so a shell says it in the\nperson's language instead of drawing `message`. A sentence the server wrote has none.\n\nAn enum rather than a `&'static str`, so a `Failure` stays small enough to travel in a `Result`.",
+      "enum": [
+        "failure.unauthorized",
+        "failure.offline",
+        "failure.timeout",
+        "failure.not_found",
+        "failure.cache",
+        "failure.unreadable"
+      ],
+      "type": "string"
+    },
     "CountForm": {
       "description": "What a number in a message is counting — and so which of CLDR's two sets of rules applies.\n\nThey are genuinely different rules, not two uses of one: English's *cardinal* 3 is `other`\n(\"3 weeks\") while its *ordinal* 3 is `few` (\"3rd\"). Nothing can pick the right form without\nbeing told which question is being asked, and the arm that chose the key already knows.",
       "oneOf": [
@@ -1311,6 +1338,34 @@
         "delete"
       ],
       "type": "string"
+    },
+    "DoneSincePick": {
+      "description": "One row of the Done-since menu.",
+      "properties": {
+        "isSelected": {
+          "type": "boolean"
+        },
+        "kind": {
+          "description": "What the shell saves: `today`, `this_week`, `this_month`, `this_year`, `date` or `all_time`.",
+          "type": "string"
+        },
+        "start": {
+          "description": "The local day the period reaches back to, `YYYY-MM-DD`, when `today` was given and the\nperiod is a preset. Absent for `date` (the person's own day) and `all_time` (no start).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "titleKey",
+        "isSelected"
+      ],
+      "type": "object"
     },
     "DurationUnit": {
       "enum": [
@@ -1582,6 +1637,17 @@
             "null"
           ]
         },
+        "copyKey": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CopyKey"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The catalog key of a sentence the shell says in the person's language, when this core\nworded the failure itself (`unauthorized`, `offline`, a timeout and so on). Absent when the\nserver wrote the words, or for a malformed request, which a person is not shown. `message`\nstays, in English, for older clients and for a log (ADEV-1106)."
+        },
         "id": {
           "description": "What was not found.",
           "type": [
@@ -1706,6 +1772,25 @@
         "field",
         "titleKey",
         "picks"
+      ],
+      "type": "object"
+    },
+    "FilterOptions": {
+      "description": "What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the\nsaved choice ticked — the `listFilterOptions` rule (ADEV-1053), and what `filterOptions` answers\nbeside the list's default-view flags.",
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/$defs/FilterGroup"
+          },
+          "type": "array"
+        },
+        "isFiltered": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "isFiltered",
+        "groups"
       ],
       "type": "object"
     },
@@ -3330,6 +3415,33 @@
       ],
       "type": "object"
     },
+    "PublicSection": {
+      "description": "One public section: at most [`PUBLIC_SECTION_CAP`] rows, and whether a \"See all\" link follows.",
+      "properties": {
+        "lists": {
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "seeAll": {
+          "description": "`total` is more than the rows shown.",
+          "type": "boolean"
+        },
+        "total": {
+          "description": "How many the reader could see in all, so \"See all\" can say so.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "lists",
+        "total",
+        "seeAll"
+      ],
+      "type": "object"
+    },
     "RecentlyCompletedPick": {
       "description": "One row of the picker.",
       "properties": {
@@ -3699,6 +3811,13 @@
           ],
           "description": "My Tasks: what you are holding, wherever it lives. Above the favourites, because it is the\nview the app opens on rather than one of the lists. `None` when the caller did not ask for\nit — it is synthesised and has no row on the server, so only the caller can say."
         },
+        "order": {
+          "description": "[`SECTION_ORDER`], on the wire so a shell does not restate it.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
         "projects": {
           "description": "Projects, each with its lists (AWTD-1681). `None` when no section is drawn — Project Mode\nis off for this reader, or they can see no project (web draws no heading then either).\nNever an empty array.",
           "items": {
@@ -3708,9 +3827,32 @@
             "array",
             "null"
           ]
+        },
+        "publicLists": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicSection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Suggested public lists, copy-only, that the reader does not manage. As above."
+        },
+        "publicSharedLists": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PublicSection"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Public lists anyone may add to that the reader does not manage (ADEV-1042). `None` when the\ncaller passed no [`PublicLists`] or none are left to show."
         }
       },
       "required": [
+        "order",
         "favorites",
         "lists"
       ],
@@ -5032,6 +5174,13 @@
             "null"
           ]
         },
+        "isConnected": {
+          "description": "Whether an agent has a connection, as `/users/search` answers it (web ADEV-414, ADEV-1123).\n`Some(false)` is an agent that cannot be given a task yet. Absent for people, and from a\nserver or a record that does not say.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "isPending": {
           "type": [
             "boolean",
@@ -5073,6 +5222,30 @@
       },
       "required": [
         "id"
+      ],
+      "type": "object"
+    },
+    "ViewOptions": {
+      "description": "What the view-options rule answers.",
+      "properties": {
+        "doneSince": {
+          "items": {
+            "$ref": "#/$defs/DoneSincePick"
+          },
+          "type": "array"
+        },
+        "menuTitleKey": {
+          "type": "string"
+        },
+        "weekStart": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "weekStart",
+        "menuTitleKey",
+        "doneSince"
       ],
       "type": "object"
     },
@@ -5195,6 +5368,9 @@
     "credentialRow": {
       "$ref": "#/$defs/CredentialRow"
     },
+    "doneSincePick": {
+      "$ref": "#/$defs/DoneSincePick"
+    },
     "failure": {
       "$ref": "#/$defs/Failure"
     },
@@ -5203,6 +5379,9 @@
     },
     "filterGroup": {
       "$ref": "#/$defs/FilterGroup"
+    },
+    "filterOptions": {
+      "$ref": "#/$defs/FilterOptions"
     },
     "githubApp": {
       "$ref": "#/$defs/GithubApp"
@@ -5291,6 +5470,9 @@
     "user": {
       "$ref": "#/$defs/User"
     },
+    "viewOptions": {
+      "$ref": "#/$defs/ViewOptions"
+    },
     "viewState": {
       "$ref": "#/$defs/ViewState"
     }
@@ -5317,10 +5499,13 @@
     "assigneeOption",
     "filterGroup",
     "viewState",
+    "filterOptions",
     "listPicks",
     "listToggles",
     "listDefaultPicks",
     "recentlyCompletedPick",
+    "viewOptions",
+    "doneSincePick",
     "listSettingsLayout",
     "settingsTab",
     "settingsSection",

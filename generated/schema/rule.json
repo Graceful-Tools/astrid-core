@@ -591,6 +591,33 @@
       ],
       "type": "object"
     },
+    "CommentTask": {
+      "description": "The task the comment is on, as far as the decision reads it.",
+      "properties": {
+        "assigneeId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creatorId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lists": {
+          "description": "Every list the task is on, in the wire shape [`ListAccess`] reads.",
+          "items": {
+            "$ref": "#/$defs/ListAccess"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
     "CommentType": {
       "enum": [
         "TEXT",
@@ -2997,6 +3024,21 @@
         }
       ]
     },
+    "Surface5": {
+      "description": "Where the row is drawn.",
+      "oneOf": [
+        {
+          "const": "list",
+          "description": "A list's rows (a list, a project list, a saved view, My Tasks).",
+          "type": "string"
+        },
+        {
+          "const": "board",
+          "description": "A board's cards.",
+          "type": "string"
+        }
+      ]
+    },
     "SystemList": {
       "description": "The system lists that have a line of their own.",
       "enum": [
@@ -4021,6 +4063,13 @@
             "null"
           ]
         },
+        "isConnected": {
+          "description": "Whether an agent has a connection, as `/users/search` answers it (web ADEV-414, ADEV-1123).\n`Some(false)` is an agent that cannot be given a task yet. Absent for people, and from a\nserver or a record that does not say.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "isPending": {
           "type": [
             "boolean",
@@ -4703,6 +4752,28 @@
             "array",
             "null"
           ]
+        },
+        "publicLists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "publicSharedLists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "viewerId": {
+          "default": null,
+          "description": "The reader (ADEV-1042). With it, Lists drops public lists they do not manage and the\ntwo public sections below are answered; without it they are `null`.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
@@ -5293,6 +5364,33 @@
       "required": [
         "kind",
         "surface"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What one person may do with one comment — [`crate::comment_permissions::access`]\n(ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system\ncomment. In every build: the browser's comment menu asks it.",
+      "properties": {
+        "commentAuthorId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "commentAccess",
+          "type": "string"
+        },
+        "task": {
+          "$ref": "#/$defs/CommentTask"
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "userId"
       ],
       "type": "object"
     },
@@ -5935,6 +6033,63 @@
       "type": "object"
     },
     {
+      "description": "A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in\niOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).\n`lists` are the other lists \"Also in\" may offer; `policyStated` offers the Policy sort.\nWhat the `filterOptions` command answers, asked synchronously of the list the shell holds.",
+      "properties": {
+        "kind": {
+          "const": "listFilterOptions",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/TaskList"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "policyStated": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The board's Done-since periods, the week they count in and, given the person's local\n`today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and\nfilter option sets are `listFilterOptions`.",
+      "properties": {
+        "doneSince": {
+          "default": null,
+          "description": "The saved period kind; absent is the default, `this_week`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "viewOptions",
+          "type": "string"
+        },
+        "today": {
+          "default": null,
+          "description": "The person's local day, `YYYY-MM-DD`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
       "properties": {
         "canEditSettings": {
@@ -6125,6 +6280,66 @@
         "kind",
         "text",
         "caret"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Who and what the popup offers for what was typed after the sigil, in order and within the\nlimits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16\nand AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,\nten at most; `!` is the open list's tasks first, unfinished before finished, newest edit\nfirst, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.\n\n`task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.\nAn empty array back is no rows, not a failure.",
+      "properties": {
+        "kind": {
+          "const": "mentionCandidates",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "me": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "query": {
+          "type": "string"
+        },
+        "selectedListId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "task": {
+          "$ref": "#/$defs/Task"
+        },
+        "tasks": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        },
+        "triggerKind": {
+          "$ref": "#/$defs/TriggerKind"
+        },
+        "users": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/User"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "triggerKind",
+        "query",
+        "task"
       ],
       "type": "object"
     },
@@ -6625,6 +6840,26 @@
       "required": [
         "kind",
         "action"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;\non a board, nothing. In every build: the browser's phone and tablet rows ask it.",
+      "properties": {
+        "kind": {
+          "const": "rowSwipe",
+          "type": "string"
+        },
+        "row": {
+          "$ref": "#/$defs/Target"
+        },
+        "surface": {
+          "$ref": "#/$defs/Surface5"
+        }
+      },
+      "required": [
+        "kind",
+        "row"
       ],
       "type": "object"
     },

@@ -24,6 +24,9 @@ pub const CORE_OWNED: &[&str] = &[
     "results.json",
     "list-default-picks.json",
     "recently-completed-picks.json",
+    "view-options.json",
+    "list-filter-options.json",
+    "mention-candidates.json",
     "board-rows.json",
     "task-attention.json",
     "board-view.json",
@@ -39,6 +42,7 @@ pub const CORE_OWNED: &[&str] = &[
     "questions.json",
     "hand-back.json",
     "comment-attach-menu.json",
+    "comment-access.json",
     "composer.json",
     "empty-state.json",
     "surface-header.json",
@@ -47,6 +51,7 @@ pub const CORE_OWNED: &[&str] = &[
     "permissions.json",
     "list-settings.json",
     "selection.json",
+    "row-swipe.json",
     "status-filter.json",
 ];
 
@@ -1604,6 +1609,44 @@ fn sidebar_projects_cases() -> Vec<Case> {
                 json!({ "projects": [{ "id": "astrid", "lists": [{ "id": "web", "taskCount": 4 }] }] }),
             ),
         ),
+        case(
+            "order/the-sections-top-to-bottom-are-named-on-the-wire",
+            rule,
+            sidebar(sidebar_lists(), Value::Null),
+            ok(json!({ "order": [
+                "myTasks", "favorites", "projects", "lists", "publicSharedLists", "publicLists",
+            ] })),
+        ),
+        case(
+            "public/each-public-section-shows-two-and-says-there-are-more-adev-1042",
+            rule,
+            json!({ "kind": "sidebar", "viewerId": "me", "lists": [],
+                    "publicSharedLists": [
+                        { "id": "a", "name": "A", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "mine", "name": "Mine", "privacy": "PUBLIC", "ownerId": "me" },
+                        { "id": "b", "name": "B", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "c", "name": "C", "privacy": "PUBLIC", "ownerId": "other" },
+                    ],
+                    "publicLists": [
+                        { "id": "s1", "name": "S1", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "s2", "name": "S2", "privacy": "PUBLIC", "ownerId": "other" },
+                    ] }),
+            ok(json!({
+                "publicSharedLists": { "lists": [{ "id": "a" }, { "id": "b" }], "total": 3, "seeAll": true },
+                "publicLists": { "lists": [{ "id": "s1" }, { "id": "s2" }], "total": 2, "seeAll": false },
+            })),
+        ),
+        case(
+            "public/lists-keep-a-public-list-only-when-the-reader-manages-it-adev-1042",
+            rule,
+            json!({ "kind": "sidebar", "viewerId": "me", "lists": [
+                        { "id": "mine", "name": "Mine", "privacy": "PUBLIC", "ownerId": "me" },
+                        { "id": "theirs", "name": "Theirs", "privacy": "PUBLIC", "ownerId": "other" },
+                        { "id": "plain", "name": "Plain" },
+                    ] }),
+            ok(json!({ "lists": [{ "id": "mine" }, { "id": "plain" }],
+                       "publicSharedLists": null, "publicLists": null })),
+        ),
     ]
 }
 
@@ -1763,6 +1806,570 @@ fn recently_completed_picks_cases() -> Vec<Case> {
             rule,
             ask(json!({ "kind": "since-day-of-month", "day": 15 })),
             ok(rows(None)),
+        ),
+    ]
+}
+
+/// The text of `view-options.json` (ADEV-1043).
+pub fn view_options_fixture() -> Result<String, String> {
+    render(
+        view_options_cases(),
+        "crates/astrid-rules/src/rows/view_options.rs",
+        json!({
+            "canonicalSource": "astrid-web lib/board-done-since.ts (DONE_SINCE_PRESETS, doneSinceCutoff) and astrid-ios Core/Board/DoneSince.swift, written out by hand: core-first (ADEV-1043). The sort and filter option sets are filterOptions, in iOS's order.",
+        }),
+    )
+}
+
+/// The text of `list-filter-options.json` (ADEV-1053).
+pub fn list_filter_options_fixture() -> Result<String, String> {
+    render(
+        list_filter_options_cases(),
+        "crates/astrid-rules/src/rows/filter_picks.rs",
+        json!({
+            "canonicalSource": "astrid-ios Astrid App/Views/Lists/ListSortFiltersTab.swift and its Mac twin Astrid Mac/Views/MacListFilter.swift, written out by hand: core-first, on disagreement follow iOS (ADEV-1053). Web's components/list-settings/filter-options.tsx offers the same values; its words are its own until it moves onto this rule.",
+        }),
+    )
+}
+
+/// iOS's Sort & Filters sheet (ADEV-1053): its groups, choices, order and keys, with the saved
+/// choice ticked, Policy offered only where stated or saved, and "In a public list" only while
+/// saved.
+///
+/// Written out row by row so the fixture cannot agree with the rule by sharing its table.
+fn list_filter_options_cases() -> Vec<Case> {
+    let rule = "rows::filter_picks::options";
+    type Rows = &'static [(&'static str, &'static str)];
+    let group = |field: &str, title: &str, rows: Rows, selected: &str, extra: Vec<Value>| {
+        let mut picks: Vec<Value> = rows
+            .iter()
+            .map(|(value, key)| {
+                json!({ "field": field, "value": value, "titleKey": key, "isSelected": *value == selected })
+            })
+            .collect();
+        picks.extend(extra);
+        json!({ "field": field, "titleKey": title, "picks": picks })
+    };
+    const COMPLETION: Rows = &[
+        ("default", "lists.incomplete_completed_recently"),
+        ("all", "lists.all"),
+        ("completed", "tasks.completed"),
+        ("incomplete", "tasks.incomplete"),
+    ];
+    const ASSIGNEE: Rows = &[
+        ("all", "lists.all"),
+        ("current_user", "lists.me"),
+        ("not_current_user", "lists.not_me"),
+        ("unassigned", "assignee.unassigned"),
+    ];
+    const DUE: Rows = &[
+        ("all", "lists.all"),
+        ("overdue", "lists.overdue"),
+        ("today", "time.today"),
+        ("this_week", "lists.this_week"),
+        ("this_month", "lists.this_month"),
+        ("no_date", "lists.no_date"),
+    ];
+    const PRIORITY: Rows = &[
+        ("all", "lists.all_priorities"),
+        ("3", "lists.highest_priority"),
+        ("2", "lists.high_priority"),
+        ("1", "lists.medium_priority"),
+        ("0", "lists.low_priority"),
+    ];
+    const ASSIGNED_BY: Rows = &[
+        ("all", "lists.all"),
+        ("current_user", "lists.me"),
+        ("not_current_user", "lists.not_me"),
+    ];
+    const REPEATING: Rows = &[
+        ("all", "lists.all"),
+        ("not_repeating", "lists.not_repeating"),
+        ("daily", "repeating.daily"),
+        ("weekly", "repeating.weekly"),
+        ("monthly", "repeating.monthly"),
+        ("yearly", "repeating.yearly"),
+        ("custom", "repeating.custom"),
+    ];
+    const IN_LISTS: Rows = &[
+        ("dont_filter", "lists.all_tasks"),
+        ("in_list", "lists.in_any_list"),
+        ("not_in_list", "lists.not_in_any_list"),
+    ];
+    const SORT: Rows = &[
+        ("auto", "lists.auto"),
+        ("manual", "lists.manual"),
+        ("when", "lists.due_date"),
+        ("priority", "tasks.priority"),
+        ("createdAt", "lists.created_date"),
+        ("completedAt", "lists.recently_completed"),
+    ];
+    let policy = |selected: bool| json!({ "field": "sortBy", "value": "policy", "titleKey": "lists.sort_policy", "isSelected": selected });
+    // The sheet with each group's selection, the extra picks for "in lists" and the sort.
+    struct Sheet {
+        filtered: bool,
+        completion: &'static str,
+        priority: &'static str,
+        in_lists: &'static str,
+        in_lists_extra: Vec<Value>,
+        sort: &'static str,
+        sort_extra: Vec<Value>,
+    }
+    let sheet = |s: Sheet| {
+        ok(json!({
+            "isFiltered": s.filtered,
+            "groups": [
+                group("filterCompletion", "lists.task_completion", COMPLETION, s.completion, vec![]),
+                group("filterAssignee", "tasks.assignee", ASSIGNEE, "all", vec![]),
+                group("filterDueDate", "tasks.due_date", DUE, "all", vec![]),
+                group("filterPriority", "tasks.priority", PRIORITY, s.priority, vec![]),
+                group("filterAssignedBy", "lists.assigned_by", ASSIGNED_BY, "all", vec![]),
+                group("filterRepeating", "lists.repeating", REPEATING, "all", vec![]),
+                group("filterInLists", "lists.list_membership", IN_LISTS, s.in_lists, s.in_lists_extra),
+                group("sortBy", "lists.sort_by", SORT, s.sort, s.sort_extra),
+            ],
+        }))
+    };
+    let plain = || Sheet {
+        filtered: false,
+        completion: "default",
+        priority: "all",
+        in_lists: "dont_filter",
+        in_lists_extra: vec![],
+        sort: "auto",
+        sort_extra: vec![],
+    };
+    let ask = |list: Value| json!({ "kind": "listFilterOptions", "list": list });
+    vec![
+        case(
+            "unset/every-group-ticks-its-default",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work" })),
+            sheet(plain()),
+        ),
+        case(
+            "saved/recently-completed-sort-and-a-priority",
+            rule,
+            ask(
+                json!({ "id": "l1", "name": "Work", "sortBy": "completedAt", "filterPriority": "3", "filterCompletion": "all" }),
+            ),
+            sheet(Sheet {
+                filtered: true,
+                completion: "all",
+                priority: "3",
+                sort: "completedAt",
+                ..plain()
+            }),
+        ),
+        case(
+            "policy/stated-offers-the-policy-sort-last",
+            rule,
+            json!({ "kind": "listFilterOptions", "list": { "id": "l1", "name": "Work" }, "policyStated": true }),
+            sheet(Sheet {
+                sort_extra: vec![policy(false)],
+                ..plain()
+            }),
+        ),
+        case(
+            "policy/saved-without-a-policy-is-still-offered-and-ticked",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "sortBy": "policy" })),
+            sheet(Sheet {
+                sort: "policy",
+                sort_extra: vec![policy(true)],
+                ..plain()
+            }),
+        ),
+        case(
+            "in-lists/public-lists-only-while-saved",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "filterInLists": "public_lists" })),
+            sheet(Sheet {
+                filtered: true,
+                in_lists: "public_lists",
+                in_lists_extra: vec![
+                    json!({ "field": "filterInLists", "value": "public_lists", "titleKey": "filter.lists.public", "isSelected": true }),
+                ],
+                ..plain()
+            }),
+        ),
+        case(
+            "in-lists/also-in-each-other-list-by-name",
+            rule,
+            json!({
+                "kind": "listFilterOptions",
+                "list": { "id": "l1", "name": "Work", "filterInLists": "list:l2" },
+                "lists": [
+                    { "id": "l1", "name": "Work" },
+                    { "id": "l2", "name": "home" },
+                    { "id": "l3", "name": "Alpha" },
+                ],
+            }),
+            sheet(Sheet {
+                filtered: true,
+                in_lists: "list:l2",
+                in_lists_extra: vec![
+                    json!({ "field": "filterInLists", "value": "list:l3", "titleKey": "filter.lists.also_in", "title": "Alpha", "isSelected": false }),
+                    json!({ "field": "filterInLists", "value": "list:l2", "titleKey": "filter.lists.also_in", "title": "home", "isSelected": true }),
+                ],
+                ..plain()
+            }),
+        ),
+        case(
+            "unrecognised/a-value-no-pick-offers-ticks-nothing",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "sortBy": "next_quarter" })),
+            sheet(Sheet {
+                sort: "next_quarter",
+                ..plain()
+            }),
+        ),
+    ]
+}
+
+/// The text of `mention-candidates.json` (ADEV-1041).
+pub fn mention_candidates_fixture() -> Result<String, String> {
+    render(
+        mention_candidates_cases(),
+        "crates/astrid-rules/src/parse/mentions.rs",
+        json!({
+            "canonicalSource": "astrid-web hooks/use-chat-mentions.ts and components/task-detail/CommentInputBar.tsx (mentionableUsers) — core-first (ADEV-1041, design/EXCEPTIONS.md W16 and AP3). Where the clients disagreed (the Mac's six of each, members only, completed tasks dropped) the core takes iOS: lists ten, tasks fifteen, completed tasks last rather than dropped.",
+        }),
+    )
+}
+
+/// The Done-since menu and where each period starts (ADEV-1043).
+///
+/// Written out row by row so the fixture cannot agree with the rule by sharing its table.
+/// 2026-12-21 is a Monday.
+fn view_options_cases() -> Vec<Case> {
+    let rule = "rows::view_options";
+    let rows = |selected: &str, starts: [Option<&str>; 4]| {
+        let table = [
+            ("today", "done_since.today", starts[0]),
+            ("this_week", "done_since.this_week", starts[1]),
+            ("this_month", "done_since.this_month", starts[2]),
+            ("this_year", "done_since.this_year", starts[3]),
+            ("date", "done_since.pick_date", None),
+            ("all_time", "done_since.all_time", None),
+        ];
+        let picks: Vec<Value> = table
+            .into_iter()
+            .map(|(kind, key, start)| {
+                let mut pick =
+                    json!({ "kind": kind, "titleKey": key, "isSelected": kind == selected });
+                if let Some(start) = start {
+                    pick["start"] = json!(start);
+                }
+                pick
+            })
+            .collect();
+        ok(json!({
+            "weekStart": 1,
+            "menuTitleKey": "done_since.menu_title",
+            "doneSince": picks,
+        }))
+    };
+    let none = [None; 4];
+    vec![
+        case(
+            "unset/this-week-is-ticked-and-nothing-has-a-start",
+            rule,
+            json!({ "kind": "viewOptions" }),
+            rows("this_week", none),
+        ),
+        case(
+            "saved/all-time",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "all_time" }),
+            rows("all_time", none),
+        ),
+        case(
+            "saved/a-picked-date",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "date" }),
+            rows("date", none),
+        ),
+        case(
+            "unrecognised/a-kind-no-row-offers-ticks-nothing",
+            rule,
+            json!({ "kind": "viewOptions", "doneSince": "last_decade" }),
+            rows("", none),
+        ),
+        case(
+            "starts/on-a-monday-the-week-starts-today",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2026-12-21" }),
+            rows(
+                "this_week",
+                [
+                    Some("2026-12-21"),
+                    Some("2026-12-21"),
+                    Some("2026-12-01"),
+                    Some("2026-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/on-a-sunday-the-week-started-six-days-ago",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2026-12-20" }),
+            rows(
+                "this_week",
+                [
+                    Some("2026-12-20"),
+                    Some("2026-12-14"),
+                    Some("2026-12-01"),
+                    Some("2026-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/a-week-can-begin-in-the-previous-year",
+            rule,
+            json!({ "kind": "viewOptions", "today": "2027-01-01" }),
+            rows(
+                "this_week",
+                [
+                    Some("2027-01-01"),
+                    Some("2026-12-28"),
+                    Some("2027-01-01"),
+                    Some("2027-01-01"),
+                ],
+            ),
+        ),
+        case(
+            "starts/an-unreadable-day-gives-none",
+            rule,
+            json!({ "kind": "viewOptions", "today": "yesterday" }),
+            rows("this_week", none),
+        ),
+    ]
+}
+
+/// Who and what `@`, `#` and `!` offer (ADEV-1041): the people, the order and the limits, which
+/// web, iOS and the Mac each decided for themselves.
+///
+/// The rows are spelled out rather than computed, so the fixture cannot agree with the rule by
+/// sharing its code.
+fn mention_candidates_cases() -> Vec<Case> {
+    let rule = "parse::mentions::suggestions";
+    let person = |id: &str, name: &str, agent: bool| json!({ "id": id, "name": name, "email": format!("{id}@x.io"), "isAIAgent": agent });
+    let ask = |trigger_kind: &str, query: &str, extra: Value| {
+        let mut request = json!({
+            "kind": "mentionCandidates",
+            "triggerKind": trigger_kind,
+            "query": query,
+            "task": { "id": "t1", "title": "Plan" },
+        });
+        if let (Value::Object(request), Value::Object(extra)) = (&mut request, extra) {
+            request.extend(extra);
+        }
+        request
+    };
+    let row = |kind: &str, id: &str, label: &str, secondary: Value, agent: bool, done: bool| {
+        json!({
+            "kind": kind, "id": id, "label": label, "secondary": secondary,
+            "isAgent": agent, "completed": done,
+        })
+    };
+
+    // The task is Carol's, assigned to the reader; list `l1` is Owen's with Dana a member and
+    // Carol an admin; Astrid is the account's agent.
+    let people = json!({
+        "task": {
+            "id": "t1", "title": "Plan", "listIds": ["l1"],
+            "creator": person("carol", "Carol", false),
+            "assignee": person("me", "Me", false),
+        },
+        "lists": [{
+            "id": "l1", "name": "Work",
+            "owner": person("owen", "Owen", false),
+            "listMembers": [{ "userId": "dana", "role": "member", "user": person("dana", "Dana", false) }],
+            "admins": [person("carol", "Carol", false)],
+        }],
+        "users": [person("ai-agent-astrid", "Astrid", true), person("me", "Me", false)],
+        "me": "me",
+    });
+    let astrid = row(
+        "mention",
+        "ai-agent-astrid",
+        "Astrid",
+        json!("ai-agent-astrid@x.io"),
+        true,
+        false,
+    );
+    let carol = row(
+        "mention",
+        "carol",
+        "Carol",
+        json!("carol@x.io"),
+        false,
+        false,
+    );
+    let owen = row("mention", "owen", "Owen", json!("owen@x.io"), false, false);
+    let dana = row("mention", "dana", "Dana", json!("dana@x.io"), false, false);
+
+    // Twelve real lists, a virtual one and a status column.
+    let mut many_lists: Vec<Value> = (0..12)
+        .map(|i| json!({ "id": format!("l{i}"), "name": format!("List {i}") }))
+        .collect();
+    many_lists.push(json!({ "id": "today", "name": "Today", "isVirtual": true }));
+    many_lists.push(json!({ "id": "ready", "name": "Ready", "listType": "status" }));
+    let list_row = |i: usize, secondary: Value| {
+        row(
+            "list",
+            &format!("l{i}"),
+            &format!("List {i}"),
+            secondary,
+            false,
+            false,
+        )
+    };
+
+    // Twenty unfinished tasks in `l1`, edited a minute apart, and one older one elsewhere.
+    let mut crowd: Vec<Value> = (0..20)
+        .map(|i| {
+            json!({
+                "id": format!("c{i:02}"), "title": format!("Chore {i}"), "listIds": ["l1"],
+                "updatedAt": format!("2026-09-01T00:{i:02}:00Z"),
+            })
+        })
+        .collect();
+    crowd.push(json!({
+        "id": "far", "title": "Chore far", "listIds": ["other"], "updatedAt": "2026-09-09T00:00:00Z",
+    }));
+    let crowd_rows: Vec<Value> = (5..20)
+        .rev()
+        .map(|i| {
+            row(
+                "task",
+                &format!("c{i:02}"),
+                &format!("Chore {i}"),
+                json!("Groceries"),
+                false,
+                false,
+            )
+        })
+        .collect();
+
+    vec![
+        case(
+            "mention/the-agent-then-the-creator-then-each-list-s-people-never-the-reader",
+            rule,
+            ask("mention", "", people.clone()),
+            ok(json!([astrid, carol, owen, dana])),
+        ),
+        case(
+            "mention/what-was-typed-matches-a-name-in-any-case",
+            rule,
+            ask("mention", "DA", people.clone()),
+            ok(json!([dana])),
+        ),
+        case(
+            "mention/what-was-typed-matches-an-email-too",
+            rule,
+            ask("mention", "owen@", people.clone()),
+            ok(json!([owen])),
+        ),
+        case(
+            "mention/the-reader-is-never-offered-even-when-typed",
+            rule,
+            ask("mention", "me", people),
+            ok(json!([])),
+        ),
+        case(
+            "list/real-lists-only-ten-at-most",
+            rule,
+            ask("list", "", json!({ "lists": many_lists })),
+            ok(Value::Array(
+                (0..10).map(|i| list_row(i, Value::Null)).collect(),
+            )),
+        ),
+        case(
+            "list/the-query-narrows-before-the-limit",
+            rule,
+            ask("list", "list 1", json!({ "lists": many_lists })),
+            ok(json!([
+                list_row(1, Value::Null),
+                list_row(10, Value::Null),
+                list_row(11, Value::Null)
+            ])),
+        ),
+        case(
+            "list/sharing-is-the-secondary-line",
+            rule,
+            ask(
+                "list",
+                "",
+                json!({ "lists": [
+                { "id": "a", "name": "Alone", "privacy": "PRIVATE" },
+                { "id": "s", "name": "Team", "privacy": "SHARED" },
+                { "id": "p", "name": "Open", "privacy": "PUBLIC" },
+            ] }),
+            ),
+            ok(json!([
+                row("list", "a", "Alone", Value::Null, false, false),
+                row("list", "s", "Team", json!("Shared"), false, false),
+                row("list", "p", "Open", json!("Public"), false, false),
+            ])),
+        ),
+        case(
+            "task/the-open-list-first-unfinished-before-finished-newest-edit-first",
+            rule,
+            ask(
+                "task",
+                "buy",
+                json!({
+                    "selectedListId": "l1",
+                    "lists": [{ "id": "l1", "name": "Groceries" }, { "id": "other", "name": "Elsewhere" }],
+                    "tasks": [
+                        { "id": "a", "title": "Buy apples", "listIds": ["other"], "updatedAt": "2026-09-01T00:00:00Z" },
+                        { "id": "b", "title": "Buy bread", "listIds": ["l1"], "completed": true, "updatedAt": "2026-09-05T00:00:00Z" },
+                        { "id": "c", "title": "Buy cheese", "listIds": ["l1"], "updatedAt": "2026-09-02T00:00:00Z" },
+                        { "id": "d", "title": "Buy dates", "listIds": ["l1"], "updatedAt": "2026-09-04T00:00:00Z" },
+                        { "id": "e", "title": "Sell eggs", "listIds": ["l1"], "updatedAt": "2026-09-06T00:00:00Z" },
+                    ],
+                }),
+            ),
+            ok(json!([
+                row("task", "d", "Buy dates", json!("Groceries"), false, false),
+                row("task", "c", "Buy cheese", json!("Groceries"), false, false),
+                row("task", "b", "Buy bread", json!("Groceries"), false, true),
+                row("task", "a", "Buy apples", json!("Elsewhere"), false, false),
+            ])),
+        ),
+        case(
+            "task/fifteen-at-most-and-the-open-list-fills-them-before-another-list-s-newer-task",
+            rule,
+            ask(
+                "task",
+                "chore",
+                json!({
+                    "selectedListId": "l1",
+                    "lists": [{ "id": "l1", "name": "Groceries" }, { "id": "other", "name": "Elsewhere" }],
+                    "tasks": crowd,
+                }),
+            ),
+            ok(Value::Array(crowd_rows)),
+        ),
+        case(
+            "task/no-open-list-orders-everything-by-state-then-edit",
+            rule,
+            ask(
+                "task",
+                "",
+                json!({ "tasks": [
+                { "id": "old", "title": "Old", "updatedAt": "2026-09-01T00:00:00Z" },
+                { "id": "done", "title": "Done", "completed": true, "updatedAt": "2026-09-09T00:00:00Z" },
+                { "id": "new", "title": "New", "updatedAt": "2026-09-02T00:00:00Z" },
+            ] }),
+            ),
+            ok(json!([
+                row("task", "new", "New", Value::Null, false, false),
+                row("task", "old", "Old", Value::Null, false, false),
+                row("task", "done", "Done", Value::Null, false, true),
+            ])),
         ),
     ]
 }
@@ -3835,6 +4442,165 @@ fn comment_attach_menu_cases() -> Vec<Case> {
     ]
 }
 
+/// The cases `comment-access.json` records (ADEV-1022): who may edit and delete a comment.
+fn comment_access_cases() -> Vec<Case> {
+    let request = |user: &str, author: Option<&str>| {
+        json!({
+            "kind": "commentAccess", "userId": user, "commentAuthorId": author,
+            "task": {
+                "creatorId": "creator", "assigneeId": "assignee",
+                "lists": [{
+                    "ownerId": "owner",
+                    "listMembers": [
+                        { "userId": "boss", "role": "admin" },
+                        { "userId": "pal", "role": "member" },
+                    ],
+                }],
+            },
+        })
+    };
+    let answer = |can_edit: bool, can_delete: bool| {
+        ok(json!({ "canEdit": can_edit, "canDelete": can_delete }))
+    };
+    vec![
+        case(
+            "author/edits-and-deletes",
+            "commentAccess",
+            request("author", Some("author")),
+            answer(true, true),
+        ),
+        case(
+            "task-creator/deletes-but-does-not-edit",
+            "commentAccess",
+            request("creator", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "task-assignee/deletes-but-does-not-edit",
+            "commentAccess",
+            request("assignee", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-owner/deletes-but-does-not-edit",
+            "commentAccess",
+            request("owner", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-admin/deletes-but-does-not-edit",
+            "commentAccess",
+            request("boss", Some("author")),
+            answer(false, true),
+        ),
+        case(
+            "list-member/neither",
+            "commentAccess",
+            request("pal", Some("author")),
+            answer(false, false),
+        ),
+        case(
+            "stranger/neither",
+            "commentAccess",
+            request("stranger", Some("author")),
+            answer(false, false),
+        ),
+        case(
+            "system-comment/has-no-editor-but-a-manager-deletes-it",
+            "commentAccess",
+            request("boss", None),
+            answer(false, true),
+        ),
+    ]
+}
+
+/// The text of `comment-access.json` (ADEV-1022).
+pub fn comment_access_fixture() -> Result<String, String> {
+    render(
+        comment_access_cases(),
+        "crates/astrid-rules/src/comment_permissions.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/comment_permissions.rs — core-first (ADEV-1022). Who may edit (the author alone) and delete (the author, the task's creator and assignee, and anyone who manages a list the task is on) a comment; astrid-web's lib/comment-permissions.ts asks it instead of keeping a copy. docs/CONTRACTS.md, the ADEV-1022 section.",
+        }),
+    )
+}
+
+/// The cases `row-swipe.json` records (ADEV-1100, D80): a task row's swipe actions, gated by
+/// `selection::plan(Delete, [row])`.
+fn row_swipe_cases() -> Vec<Case> {
+    let request = |row: Value, surface: Option<&str>| {
+        let mut request = json!({ "kind": "rowSwipe", "row": row });
+        if let Some(surface) = surface {
+            request["surface"] = json!(surface);
+        }
+        request
+    };
+    let delete = || {
+        ok(json!({
+            "leading": [],
+            "trailing": [{
+                "action": "delete", "tone": "destructive",
+                "fullSwipePerforms": true, "labelKey": "actions.delete",
+            }],
+        }))
+    };
+    let nothing = || ok(json!({ "leading": [], "trailing": [] }));
+    vec![
+        case(
+            "owner/list-row-offers-one-trailing-delete",
+            "rowSwipe",
+            request(json!({ "id": "mine", "canEdit": true }), Some("list")),
+            delete(),
+        ),
+        case(
+            "surface-absent/is-a-list",
+            "rowSwipe",
+            request(json!({ "id": "mine" }), None),
+            delete(),
+        ),
+        case(
+            "completed-row/still-offers-delete-as-on-ios",
+            "rowSwipe",
+            request(json!({ "id": "done", "canEdit": true }), Some("list")),
+            delete(),
+        ),
+        case(
+            "viewer-who-cannot-edit/offers-nothing",
+            "rowSwipe",
+            request(json!({ "id": "theirs", "canEdit": false }), Some("list")),
+            nothing(),
+        ),
+        case(
+            "row-not-in-cache/offers-nothing",
+            "rowSwipe",
+            request(json!({ "id": "gone", "found": false }), Some("list")),
+            nothing(),
+        ),
+        case(
+            "board-card/has-no-swipe",
+            "rowSwipe",
+            request(json!({ "id": "mine", "canEdit": true }), Some("board")),
+            nothing(),
+        ),
+    ]
+}
+
+/// The text of `row-swipe.json` (ADEV-1100).
+pub fn row_swipe_fixture() -> Result<String, String> {
+    render(
+        row_swipe_cases(),
+        "crates/astrid-rules/src/row_swipe.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/row_swipe.rs — core-first (ADEV-1100). A task row has one swipe: trailing Delete, destructive, performed by a full swipe, with no leading action (a rightward swipe on a list is the drawer's), no confirmation and no undo (iOS TaskListView.swift, .onDelete). Offered only where selection::plan(Delete, [row]) applies it; a board card has no swipe. Empty `leading` and `trailing` mean nothing is offered: the row does not move. docs/CONTRACTS.md D80 and the ADEV-1100 section.",
+            "thresholds": {
+                "minDistance": "gesture.swipe-min-distance",
+                "commitDistance": "gesture.swipe-commit-distance",
+                "commitPredicted": "gesture.swipe-commit-predicted",
+            },
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -3879,9 +4645,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 true,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(json!("a"), false),
                 sheet(&["who", "priority", "due"]),
                 "openTask",
@@ -3926,9 +4692,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 true,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(Value::Null, false),
                 sheet(&["who", "priority", "due"]),
                 "openTask",
@@ -3942,9 +4708,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 false,
                 true,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(json!("p"), false),
                 vec![],
                 "openTask",
@@ -3957,9 +4723,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 false,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(json!("a"), false),
                 vec![],
                 "openTask",
@@ -3985,9 +4751,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 true,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(Value::Null, true),
                 with_list_row(both.clone(), &["who", "priority", "due"]),
                 "stay",
@@ -4001,9 +4767,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 true,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(json!("a"), false),
                 sheet(&["who", "priority", "due"]),
                 "stay",
@@ -4018,9 +4784,9 @@ fn composer_cases() -> Vec<Case> {
             answer(
                 true,
                 false,
-                "inline",
+                "columnFooter",
                 "twoColumn",
-                prompt("tasks.addTaskShort", Value::Null),
+                prompt("tasks.addTaskPlaceholder", Value::Null),
                 defaults(json!("a"), false),
                 sheet(&["who", "priority", "due"]),
                 "stay",
@@ -4222,7 +4988,6 @@ fn surface_header_cases() -> Vec<Case> {
     let list_gear = ("gear", Some("listSettings"));
     let project_gear = ("gear", Some("projectSettings"));
     let view_switch = ("viewSwitch", Some("view"));
-    let full_screen = ("fullScreen", Some("fullScreen"));
     let request = |fields: Value| {
         let mut request = json!({ "kind": "surfaceHeader" });
         for (key, value) in fields.as_object().expect("fields are an object") {
@@ -4265,15 +5030,15 @@ fn surface_header_cases() -> Vec<Case> {
             controls(&[title, view_switch, list_gear]),
         ),
         case(
-            "list/wide-board-beside-its-messages-has-full-screen",
+            "list/wide-board-has-the-lists-header-no-full-screen",
             "surfaceHeader",
             request(json!({
                 "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
             })),
-            controls(&[title, view_switch, full_screen, list_gear]),
+            controls(&[title, view_switch, list_gear]),
         ),
         case(
-            "list/narrow-board-has-no-full-screen",
+            "list/narrow-board-has-the-toggle-and-the-rotator",
             "surfaceHeader",
             request(json!({
                 "surface": "list", "canManage": true, "hasBoard": true, "view": "board",
@@ -4354,10 +5119,10 @@ fn surface_header_cases() -> Vec<Case> {
             controls(&[title, view_switch, funnel, project_gear]),
         ),
         case(
-            "project/a-wide-board-adds-full-screen-and-keeps-its-funnel",
+            "project/a-wide-board-has-the-projects-header-no-full-screen",
             "surfaceHeader",
             request(json!({ "surface": "project", "canManage": true, "view": "board" })),
-            controls(&[title, view_switch, full_screen, funnel, project_gear]),
+            controls(&[title, view_switch, funnel, project_gear]),
         ),
         case(
             "project/a-member-has-the-same-header",
@@ -5200,6 +5965,9 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
             "recently-completed-picks.json",
             recently_completed_picks_fixture()?,
         ),
+        ("view-options.json", view_options_fixture()?),
+        ("list-filter-options.json", list_filter_options_fixture()?),
+        ("mention-candidates.json", mention_candidates_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
@@ -5214,6 +5982,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("questions.json", questions_fixture()?),
         ("hand-back.json", hand_back_fixture()?),
         ("comment-attach-menu.json", comment_attach_menu_fixture()?),
+        ("comment-access.json", comment_access_fixture()?),
         ("composer.json", composer_fixture()?),
         ("empty-state.json", empty_state_fixture()?),
         ("surface-header.json", surface_header_fixture()?),
@@ -5222,6 +5991,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("permissions.json", permissions_fixture()?),
         ("list-settings.json", list_settings_fixture()?),
         ("selection.json", selection_fixture()?),
+        ("row-swipe.json", row_swipe_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
     ])
 }

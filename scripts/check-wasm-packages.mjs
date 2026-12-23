@@ -70,11 +70,11 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 // server answers all of them.
 const browserKinds = [
   'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
-  'commentAttachMenu', 'emptyState', 'surfaceHeader', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
+  'commentAccess', 'commentAttachMenu', 'emptyState', 'surfaceHeader', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
   'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
   'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
   'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',
-  'replyHandBack', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
+  'replyHandBack', 'rowSwipe', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
   // ADEV-955: a card's attention and a row's board status pill, asked while they draw.
   'taskAttention', 'boardStatus',
   // ADEV-944: the shell rules web used to re-decide in TypeScript (`rules-browser-shell`).
@@ -82,6 +82,10 @@ const browserKinds = [
   'quickAddDefaults', 'shortcut', 'sidebar',
   // ADEV-943: what the add-task input shows and does on each surface.
   'composer',
+  // ADEV-1043: which Done-since periods a picker offers, the week start and the period starts.
+  'viewOptions',
+  // ADEV-1053: the list Sort & Filters sheet.
+  'listFilterOptions',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]

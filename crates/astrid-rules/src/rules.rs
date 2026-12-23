@@ -203,6 +203,14 @@ pub enum Rule {
         badges: std::collections::BTreeMap<String, i64>,
         #[serde(default)]
         projects: Option<Vec<crate::model::project::Project>>,
+        /// The reader (ADEV-1042). With it, Lists drops public lists they do not manage and the
+        /// two public sections below are answered; without it they are `null`.
+        #[serde(default)]
+        viewer_id: Option<String>,
+        #[serde(default)]
+        public_shared_lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        public_lists: Vec<crate::model::TaskList>,
     },
     /// One row of the multi-list board: `row_list_id`'s cards under the project's columns, in
     /// [`Rule::Board`]'s shape — see [`crate::board_rows::row_columns`] (AWTD-1676, D67).
@@ -409,6 +417,16 @@ pub enum Rule {
         #[serde(default)]
         capabilities: crate::comment_attach_menu::Capabilities,
     },
+    /// What one person may do with one comment — [`crate::comment_permissions::access`]
+    /// (ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system
+    /// comment. In every build: the browser's comment menu asks it.
+    CommentAccess {
+        user_id: String,
+        #[serde(default)]
+        comment_author_id: Option<String>,
+        #[serde(default)]
+        task: crate::comment_permissions::CommentTask,
+    },
     /// What the add-task input shows and does on one surface — [`crate::composer::composer`]
     /// (ADEV-943). Answers `{ canAdd, copyOnly, placement, layout, placeholder, defaults, rows,
     /// afterCreate }`. In every build: the browser's composer asks it.
@@ -590,6 +608,28 @@ pub enum Rule {
         #[serde(default)]
         window: Option<crate::model::RecentlyCompletedWindow>,
     },
+    /// A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in
+    /// iOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).
+    /// `lists` are the other lists "Also in" may offer; `policyStated` offers the Policy sort.
+    /// What the `filterOptions` command answers, asked synchronously of the list the shell holds.
+    ListFilterOptions {
+        list: Box<crate::model::TaskList>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        policy_stated: bool,
+    },
+    /// The board's Done-since periods, the week they count in and, given the person's local
+    /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
+    /// filter option sets are `listFilterOptions`.
+    ViewOptions {
+        /// The saved period kind; absent is the default, `this_week`.
+        #[serde(default)]
+        done_since: Option<String>,
+        /// The person's local day, `YYYY-MM-DD`.
+        #[serde(default)]
+        today: Option<String>,
+    },
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
     /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web
     /// draws the same layout client-side (ADEV-535).
@@ -653,6 +693,30 @@ pub enum Rule {
     /// both count in. `null` back means no popup — the usual answer, not a failure.
     #[cfg(feature = "rules-shell")]
     MentionTrigger { text: String, caret: usize },
+    /// Who and what the popup offers for what was typed after the sigil, in order and within the
+    /// limits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16
+    /// and AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,
+    /// ten at most; `!` is the open list's tasks first, unfinished before finished, newest edit
+    /// first, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.
+    ///
+    /// `task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.
+    /// An empty array back is no rows, not a failure.
+    #[cfg(feature = "rules-shell")]
+    MentionCandidates {
+        trigger_kind: crate::parse::mentions::TriggerKind,
+        query: String,
+        task: Box<Task>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        tasks: Vec<Task>,
+        #[serde(default)]
+        users: Vec<crate::model::User>,
+        #[serde(default)]
+        me: Option<String>,
+        #[serde(default)]
+        selected_list_id: Option<String>,
+    },
     /// What picking a row from that popup writes into the box —
     /// [`crate::parse::mentions::insert`]. The server resolves `@[Name](id)` and nothing else, so
     /// the shell asks for the text rather than assembling the reference itself.
@@ -872,6 +936,14 @@ pub enum Rule {
         action: crate::selection::Action,
         #[serde(default)]
         targets: Vec<crate::selection::Target>,
+    },
+    /// A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers
+    /// `{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;
+    /// on a board, nothing. In every build: the browser's phone and tablet rows ask it.
+    RowSwipe {
+        row: crate::selection::Target,
+        #[serde(default)]
+        surface: crate::row_swipe::Surface,
     },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
@@ -1319,11 +1391,21 @@ pub fn run(rule: Rule) -> Response {
             my_tasks,
             badges,
             projects,
-        } => Response::ok(crate::rows::sidebar::sections(
+            viewer_id,
+            public_shared_lists,
+            public_lists,
+        } => Response::ok(crate::rows::sidebar::sections_with_public(
             &lists,
             my_tasks.map(|list| *list),
             &badges.into_iter().collect(),
             projects.as_deref(),
+            viewer_id
+                .as_deref()
+                .map(|viewer_id| crate::rows::sidebar::PublicLists {
+                    viewer_id,
+                    shared: &public_shared_lists,
+                    suggested: &public_lists,
+                }),
         )),
         Rule::BoardRow {
             row_list_id,
@@ -1386,6 +1468,7 @@ pub fn run(rule: Rule) -> Response {
                 columns: &columns,
                 current_user_id: current_user_id.as_deref(),
                 wide,
+                done_since: None,
                 now,
                 offset,
             }))
@@ -1548,6 +1631,15 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        Rule::CommentAccess {
+            user_id,
+            comment_author_id,
+            task,
+        } => Response::ok(crate::comment_permissions::access(
+            &user_id,
+            comment_author_id.as_deref(),
+            &task,
+        )),
         Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
         Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),
@@ -1682,6 +1774,18 @@ pub fn run(rule: Rule) -> Response {
         Rule::RecentlyCompletedPicks { window } => Response::ok(
             crate::rows::recently_completed_picks::picks(window.as_ref()),
         ),
+        Rule::ListFilterOptions {
+            list,
+            lists,
+            policy_stated,
+        } => Response::ok(crate::rows::filter_picks::options(
+            &list,
+            &lists,
+            policy_stated,
+        )),
+        Rule::ViewOptions { done_since, today } => Response::ok(
+            crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
+        ),
         Rule::ListSettings {
             list_kind,
             in_project,
@@ -1741,6 +1845,28 @@ pub fn run(rule: Rule) -> Response {
         Rule::MentionTrigger { text, caret } => {
             Response::ok(crate::parse::mentions::find_trigger(&text, caret))
         }
+        #[cfg(feature = "rules-shell")]
+        Rule::MentionCandidates {
+            trigger_kind,
+            query,
+            task,
+            lists,
+            tasks,
+            users,
+            me,
+            selected_list_id,
+        } => Response::ok(crate::parse::mentions::suggestions(
+            trigger_kind,
+            &query,
+            &crate::parse::mentions::Sources {
+                task: &task,
+                lists: &lists,
+                tasks: &tasks,
+                users: &users,
+                me: me.as_deref(),
+                selected_list_id: selected_list_id.as_deref(),
+            },
+        )),
         #[cfg(feature = "rules-shell")]
         Rule::MentionInsert {
             text,
@@ -1984,6 +2110,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::SelectionPlan { action, targets } => {
             Response::ok(crate::selection::plan(&action, &targets))
         }
+        Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }

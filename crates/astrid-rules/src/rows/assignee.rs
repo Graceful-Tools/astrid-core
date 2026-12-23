@@ -44,6 +44,9 @@ pub struct AssigneeOption {
     pub image: Option<String>,
     pub is_current_user: bool,
     pub is_agent: bool,
+    /// Whether the row can be picked. False only for an agent with no connection (ADEV-1123): it is
+    /// drawn, so the reader learns it exists, but a task cannot be given to it.
+    pub is_assignable: bool,
     /// The person's record as the pools hold it, for a shell that draws its own avatar from a
     /// user (the Apple apps). `None` for the unassigned row.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -60,6 +63,7 @@ impl AssigneeOption {
             image: None,
             is_current_user: false,
             is_agent: false,
+            is_assignable: true,
             user: None,
         }
     }
@@ -74,6 +78,8 @@ impl AssigneeOption {
             image: user.image.clone(),
             is_current_user: current_user_id == Some(user.id.as_str()),
             is_agent: user.is_agent(),
+            // The web's `isAssignable`: only agents are ever sent the flag.
+            is_assignable: user.is_connected != Some(false),
             user: Some(user.clone()),
         }
     }
@@ -109,9 +115,16 @@ pub struct AssigneeSources<'a> {
 pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
     let mut people: Vec<User> = Vec::new();
     let mut note = |user: &User| match people.iter_mut().find(|held| held.id == user.id) {
-        // The richest record wins: a hydrated member beats the bare id a board card carries.
-        Some(held) if held.name.is_none() && user.name.is_some() => *held = user.clone(),
-        Some(_) => {}
+        Some(held) => {
+            // Only the search says whether an agent is connected; a list's record of the same
+            // agent does not, and must not hide the answer (ADEV-1123).
+            let is_connected = held.is_connected.or(user.is_connected);
+            // The richest record wins: a hydrated member beats the bare id a board card carries.
+            if held.name.is_none() && user.name.is_some() {
+                *held = user.clone();
+            }
+            held.is_connected = is_connected;
+        }
         None => people.push(user.clone()),
     };
 
@@ -503,6 +516,72 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(found[1].name.as_deref(), Some("Dana"));
+    }
+
+    /// ADEV-1123: an agent with no connection is offered, in its usual place, but cannot be picked.
+    /// Everyone else can: people, connected agents, and agents nobody has said anything about.
+    #[test]
+    fn adev_1123_an_agent_that_is_not_connected_cannot_be_picked() {
+        let me = user("me", "Jon");
+        let agents = vec![
+            User {
+                is_connected: Some(true),
+                ..agent("neo", "neo")
+            },
+            User {
+                is_connected: Some(false),
+                ..agent("claude", "Claude")
+            },
+            agent("astrid", "Astrid"),
+        ];
+        let found = options(&AssigneeSources {
+            agents: &agents,
+            current_user: Some(&me),
+            ..Default::default()
+        });
+        assert_eq!(ids(&found), vec!["astrid", "claude", "neo", "me"]);
+        let refused: Vec<_> = found
+            .iter()
+            .filter(|option| !option.is_assignable)
+            .map(|option| option.user_id.as_deref())
+            .collect();
+        assert_eq!(refused, vec![Some("claude")]);
+    }
+
+    /// ADEV-1123: a list's member record of an agent does not say whether it is connected. It must
+    /// not hide what the search said, whichever arrives first and whichever has the name.
+    #[test]
+    fn adev_1123_a_merged_record_keeps_is_connected() {
+        let on_the_list = agent("claude", "Claude");
+        let searched = User {
+            is_connected: Some(false),
+            ..agent("claude", "Claude")
+        };
+        let nameless = User {
+            name: None,
+            ..searched.clone()
+        };
+        let list_ids = vec!["l".to_string()];
+        for (member, discovered, agents) in [
+            (&on_the_list, None, &searched),
+            (&searched, None, &on_the_list),
+            (&nameless, None, &on_the_list),
+            (&on_the_list, Some(&on_the_list), &nameless),
+        ] {
+            let lists = vec![list("l", None, std::slice::from_ref(member))];
+            let found = options(&AssigneeSources {
+                lists: &lists,
+                task_list_ids: &list_ids,
+                discovered: discovered.map(std::slice::from_ref).unwrap_or_default(),
+                agents: std::slice::from_ref(agents),
+                ..Default::default()
+            });
+            assert_eq!(ids(&found), vec!["claude"]);
+            assert_eq!(found[1].name.as_deref(), Some("Claude"));
+            assert!(!found[1].is_assignable);
+            let record = found[1].user.as_ref().expect("a record");
+            assert_eq!(record.is_connected, Some(false));
+        }
     }
 
     /// THE BUG (42013da7): an id no pool holds must still resolve to that person, or the view

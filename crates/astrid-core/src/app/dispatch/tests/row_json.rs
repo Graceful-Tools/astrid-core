@@ -584,3 +584,92 @@ async fn the_sidebar_draws_projects_only_with_project_mode_awtd_1681() {
         "{with}"
     );
 }
+
+/// ADEV-1076: the App door's `sidebar` answers the two public sections and the viewer's Lists rule
+/// (D80) from the last `publicLists` answer, split by type, and falls back to none before one.
+#[tokio::test]
+async fn sidebar_answers_the_public_sections_and_lists_rule_adev_1076() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/public/lists",
+        200,
+        json!({ "lists": [
+            { "id": "c1", "name": "Open", "publicListType": "collaborative",
+              "owner": { "id": "them" } },
+            { "id": "s1", "name": "Copy me", "publicListType": "copy_only",
+              "owner": { "id": "them" } },
+            { "id": "mine", "name": "Mine", "publicListType": "collaborative",
+              "owner": { "id": "me" } },
+        ] }),
+    );
+    let (app, _) = app_and_transport(transport);
+    let seeded = call(
+        &app,
+        json!({
+            "kind": "seedCache",
+            "lists": [
+                { "id": "c1", "name": "Open", "privacy": "PUBLIC", "ownerId": "them" },
+                { "id": "mine", "name": "Mine", "privacy": "PUBLIC", "ownerId": "me" },
+                { "id": "home", "name": "Home" },
+            ],
+            "tasks": [],
+        }),
+    )
+    .await;
+    assert_eq!(seeded["value"]["seeded"], true, "{seeded}");
+    let ids = |value: &serde_json::Value| -> Vec<String> {
+        value
+            .as_array()
+            .expect("lists")
+            .iter()
+            .map(|list| list["id"].as_str().expect("an id").to_string())
+            .collect()
+    };
+
+    let before = call(&app, json!({ "kind": "sidebar", "currentUserId": "me" })).await;
+    assert_eq!(
+        before["value"]["publicSharedLists"],
+        serde_json::Value::Null
+    );
+    assert_eq!(before["value"]["publicLists"], serde_json::Value::Null);
+    assert_eq!(ids(&before["value"]["lists"]), ["home", "mine", "c1"]);
+
+    let fetched = call(&app, json!({ "kind": "publicLists" })).await;
+    assert_eq!(fetched["ok"], true, "{fetched}");
+
+    let after = call(&app, json!({ "kind": "sidebar", "currentUserId": "me" })).await;
+    assert_eq!(
+        ids(&after["value"]["publicSharedLists"]["lists"]),
+        ["c1"],
+        "{after}"
+    );
+    assert_eq!(
+        ids(&after["value"]["publicLists"]["lists"]),
+        ["s1"],
+        "{after}"
+    );
+    assert_eq!(
+        ids(&after["value"]["lists"]),
+        ["home", "mine"],
+        "a foreign public list is not in Lists: {after}"
+    );
+
+    let anonymous = call(&app, json!({ "kind": "sidebar" })).await;
+    assert_eq!(anonymous["value"]["publicLists"], serde_json::Value::Null);
+
+    // ADEV-1077: with a cached `account.current-user`, a bare sidebar means that reader.
+    app.store
+        .set_metadata("account.current-user", r#"{"id":"me","name":"Jon"}"#)
+        .expect("stores");
+    let bare = call(&app, json!({ "kind": "sidebar" })).await;
+    assert_eq!(
+        ids(&bare["value"]["publicSharedLists"]["lists"]),
+        ["c1"],
+        "{bare}"
+    );
+    assert_eq!(
+        ids(&bare["value"]["publicLists"]["lists"]),
+        ["s1"],
+        "{bare}"
+    );
+    assert_eq!(ids(&bare["value"]["lists"]), ["home", "mine"], "{bare}");
+}

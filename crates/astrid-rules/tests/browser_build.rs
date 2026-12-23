@@ -249,6 +249,7 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "projectGoalDirection",
         // ADEV-755: the comment bar's attach menu entries and their order.
         "commentAttachMenu",
+        "commentAccess",
         // ADEV-943: what the add-task input shows and does on one surface.
         "composer",
         // ADEV-945: what an empty list says, and the controls of each surface's header.
@@ -262,10 +263,16 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         // ADEV-696: bulk edit by extending the selection, stepped client-side on every click.
         "selection",
         "selectionPlan",
+        // ADEV-1100: a task row's swipe actions, asked as the row draws.
+        "rowSwipe",
         "rows",
         "searchParse",
         "smartParse",
         "theme",
+        // ADEV-1043: the Done-since menu and the week start.
+        "viewOptions",
+        // ADEV-1053: the Sort & Filters sheet, drawn client-side as viewOptions is.
+        "listFilterOptions",
     ];
     // ADEV-944: the shell rules web re-decided in TypeScript. `astrid-rules-wasm` turns the
     // feature on for the browser; a build of this crate without it refuses all nine by name.

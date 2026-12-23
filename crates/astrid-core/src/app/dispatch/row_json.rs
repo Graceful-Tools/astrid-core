@@ -476,12 +476,20 @@ fn badge_map(
 /// ordering are [`astrid_rules::rows::sidebar::sections`]' and nobody else's. With the
 /// `project_mode` flag it adds the Projects section over the cached projects (AWTD-1681).
 fn sidebar(app: &App, current_user_id: Option<String>) -> Response {
+    // Absent means the signed-in reader (ADEV-1077), as the other commands read the session.
+    let current_user_id =
+        current_user_id.or_else(|| app.context.account().current_user_id().ok().flatten());
     let lists = match app.context.lists().all() {
         Ok(lists) => lists,
         Err(error) => return Response::failed(error.into()),
     };
     let my_tasks = app.context.lists().my_tasks();
-    let badges = match badge_map(app, &lists, Some(my_tasks.id.clone()), current_user_id) {
+    let badges = match badge_map(
+        app,
+        &lists,
+        Some(my_tasks.id.clone()),
+        current_user_id.clone(),
+    ) {
         Ok(badges) => badges,
         Err(failed) => return failed,
     };
@@ -506,11 +514,29 @@ fn sidebar(app: &App, current_user_id: Option<String>) -> Response {
     } else {
         None
     };
-    Response::ok(crate::rows::sidebar::sections(
+    // The public sections and the Lists rule (ADEV-1076, D80) read the last catalogue `publicLists`
+    // fetched, split by type as web does. Nothing fetched yet, or no signed-in account, answers as
+    // before: no sections, and Lists drops nothing.
+    let catalogue = app.context.lists().cached_public_lists();
+    let (shared, suggested): (Vec<_>, Vec<_>) = catalogue
+        .iter()
+        .flatten()
+        .map(|summary| summary.to_list())
+        .partition(|list| list.public_list_type.as_deref() == Some("collaborative"));
+    let public = current_user_id
+        .as_deref()
+        .filter(|_| catalogue.is_some())
+        .map(|viewer_id| crate::rows::sidebar::PublicLists {
+            viewer_id,
+            shared: &shared,
+            suggested: &suggested,
+        });
+    Response::ok(crate::rows::sidebar::sections_with_public(
         &lists,
         Some(my_tasks),
         &badges,
         projects.as_deref(),
+        public,
     ))
 }
 

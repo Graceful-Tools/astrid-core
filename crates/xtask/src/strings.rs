@@ -1804,9 +1804,9 @@ mod tests {
     /// section it would escape the check that the core's own keys are catalogued.
     #[test]
     fn a_shared_key_the_core_emits_belongs_in_the_core_section_aitd662() {
-        let catalog = catalog_of(&[("filter.any", shared(&[]), "Any")]);
+        let catalog = catalog_of(&[("lists.all", shared(&[]), "All")]);
         let problems = problems(&catalog);
-        let found = about(&problems, "filter.any");
+        let found = about(&problems, "lists.all");
         assert!(
             found
                 .iter()

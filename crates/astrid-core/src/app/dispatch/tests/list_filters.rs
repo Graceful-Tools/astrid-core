@@ -163,6 +163,71 @@ async fn adev_736_filter_options_offer_also_in_the_other_lists() {
     assert_eq!(selected, vec![json!(format!("list:{home}"))]);
 }
 
+/// ADEV-1065: `filterOptions` offers the Policy sort last in `sortBy` when a trade-off policy is
+/// stated for the list, and not otherwise.
+#[tokio::test]
+async fn adev_1065_filter_options_offer_the_policy_sort_when_a_policy_is_stated() {
+    let policy = |tradeoff: Option<serde_json::Value>| {
+        let mut effective = json!({
+            "routing": { "assignTo": null, "agents": null },
+            "autonomy": {
+                "merge": "ask", "deploy": "ask",
+                "migrate": { "additive": "ask", "destructive": "never" },
+                "release": "never", "spend": "never", "promoteIdea": "never",
+                "experimentStart": "never", "experimentStop": "never"
+            },
+            "escalation": { "to": "listOwner" }
+        });
+        if let Some(tradeoff) = tradeoff {
+            effective["tradeoff"] = tradeoff;
+        }
+        json!({
+            "listId": "x", "projectId": null, "list": null, "project": null,
+            "effective": effective, "engine": "core",
+            "canEdit": { "list": true, "project": true },
+        })
+    };
+    let sort_values = |sheet: &serde_json::Value| -> Vec<String> {
+        sheet["value"]["groups"]
+            .as_array()
+            .expect("groups")
+            .iter()
+            .find(|group| group["field"] == "sortBy")
+            .expect("a sort group")["picks"]
+            .as_array()
+            .expect("picks")
+            .iter()
+            .map(|pick| pick["value"].as_str().expect("a value").to_string())
+            .collect()
+    };
+
+    for (stated, tradeoff) in [
+        (
+            true,
+            Some(
+                serde_json::to_value(astrid_rules::tradeoff::TradeoffPolicy::default())
+                    .expect("a policy"),
+            ),
+        ),
+        (false, None),
+    ] {
+        let transport =
+            StubTransport::new().push_json("/orchestration-policy", 200, policy(tradeoff));
+        let app = app_with(transport);
+        let made = call(&app, json!({ "kind": "createList", "name": "Work" })).await;
+        let id = made["value"]["id"].as_str().expect("an id").to_string();
+
+        let sheet = call(&app, json!({ "kind": "filterOptions", "listId": id })).await;
+
+        assert_eq!(sheet["ok"], true, "{sheet}");
+        let values = sort_values(&sheet);
+        assert_eq!(values.iter().any(|value| value == "policy"), stated);
+        if stated {
+            assert_eq!(values.last().map(String::as_str), Some("policy"));
+        }
+    }
+}
+
 /// Task 5f9deee8 (ADEV-738): the list window and the board say whether the view narrows the list,
 /// so a shell draws the Filters button as soon as the list opens rather than when the sheet does.
 /// Each case is held to `filterOptions`, the answer that said it before.
