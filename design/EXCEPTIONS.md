@@ -56,6 +56,7 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X20 | web | A bottom sheet drags from its handle only, never from the body (W26) | Pointer events on a body that scrolls would capture the scroll; a browser has no native sheet that arbitrates the two | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X21 | web | From the `sm` breakpoint up a bottom sheet is a card, `max-w-md`, centred and 1rem off the bottom edge, desktop included (W27) | A full-width sheet is wrong on a pointer window; a browser has no sheet presentation that sizes itself. Sort & Filters used to be a centred dialog on desktop and now follows this | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X22 | web | Four surfaces and the Radix dialogs stay centred modals, not bottom sheets (W28) | Each is a blocking confirm, a picker or a browse screen, not the sheet content core's detent and dim describe | agent, 2026-12-23 (ADEV-1120); Jon can override |
+| X23 | web | A notifications bell sits beside search in the sidebar; the apps have none (ADEV-1116) | The bell opens web's notifications list, and nothing else on web does. The apps have no such list and rely on system notifications, which a browser tab only gets when push is allowed or the site is installed | agent, 2026-12-22 (ADEV-1116); Jon can override |
 
 ## Rows by client — astrid-web
 
