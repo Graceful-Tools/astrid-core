@@ -84,6 +84,10 @@
         "isAgent": {
           "type": "boolean"
         },
+        "isAssignable": {
+          "description": "Whether the row can be picked. False only for an agent with no connection (ADEV-1123): it is\ndrawn, so the reader learns it exists, but a task cannot be given to it.",
+          "type": "boolean"
+        },
         "isCurrentUser": {
           "type": "boolean"
         },
@@ -115,7 +119,8 @@
       "required": [
         "initials",
         "isCurrentUser",
-        "isAgent"
+        "isAgent",
+        "isAssignable"
       ],
       "type": "object"
     },
@@ -5164,6 +5169,13 @@
           ]
         },
         "isAIAgent": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "isConnected": {
+          "description": "Whether an agent has a connection, as `/users/search` answers it (web ADEV-414, ADEV-1123).\n`Some(false)` is an agent that cannot be given a task yet. Absent for people, and from a\nserver or a record that does not say.",
           "type": [
             "boolean",
             "null"

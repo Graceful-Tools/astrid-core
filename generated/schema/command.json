@@ -2872,6 +2872,13 @@
             "null"
           ]
         },
+        "isConnected": {
+          "description": "Whether an agent has a connection, as `/users/search` answers it (web ADEV-414, ADEV-1123).\n`Some(false)` is an agent that cannot be given a task yet. Absent for people, and from a\nserver or a record that does not say.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
         "isPending": {
           "type": [
             "boolean",
