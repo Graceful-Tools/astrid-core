@@ -16,7 +16,7 @@
 //! | `title` | always | nothing |
 //! | `copy` | a featured list, browsed to copy it | `copyList` |
 //! | `viewSwitch` | a project; a list (not featured) with a board, or whose messages are not pinned beside it; a system list whose messages are not beside it. On a list it is the rotator list → messages → board, so it is also the way back to a hidden messages pane | `view` |
-//! | `funnel` | the viewer's own sort and filters: system lists, saved views and projects. A named list has none: its gear is the funnel (it turns into one while filters hide tasks, and opens List Settings › Filters) | `sortAndFilters` |
+//! | `funnel` | the viewer's own sort and filters: system lists, saved views and projects. A named list has none: its filters are a section of List Settings, behind its gear, which never changes with the filters | `sortAndFilters` |
 //! | `gear` | a list the viewer has a role on; a project with Project Mode on. Never a system list or a saved view, which have no list to configure | `listSettings` / `projectSettings` |
 //!
 //! **No share in the header**: sharing is in a list's or a project's settings. **No chat toggle**:

@@ -2359,8 +2359,10 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 
 **iOS's header since ADEV-997** (iOS wins a divergence; web and the Mac follow):
 
-- **A named list has one control for filters and settings: the gear.** It turns into a filled
-  funnel while filters hide tasks and opens List Settings › Filters, so a list has no `funnel`.
+- **A named list has one control for filters and settings: the gear.** It always opens List
+  Settings (Filters is a section there), for anyone with a role on the list, and never changes with
+  the current filters: admin access (Members, Admin) has nothing to do with them (ADEV-1185,
+  ADEV-1191). A list has no `funnel`.
   System lists, saved views and projects keep the `funnel` (sort and filters are the viewer's own),
   and a board keeps whatever its surface has.
 - **No `share` in the header**: sharing is in settings.
