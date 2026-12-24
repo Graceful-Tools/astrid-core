@@ -6090,6 +6090,123 @@
       "type": "object"
     },
     {
+      "description": "What the date and time pickers offer for one due date — [`crate::rows::due_picks::options`]\n(ADEV-1189). The App door's `dueDateOptions`, asked of the date the editor holds. Answers\n`{ isAllDay, dueDateTime, dates, times }`, each pick carrying what choosing it writes.\n\nThe hours resolve at `utcOffsetMinutes` (the person's offset now), because the browser\nbuild carries no zone table: a time on a day across a daylight-saving change is the one\nanswer this door gives that a native client's zone-aware `dueDateOptions` does not.",
+      "properties": {
+        "dueDateTime": {
+          "default": null,
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isAllDay": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "dueDateOptions",
+          "type": "string"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "utcOffsetMinutes": {
+          "default": 0,
+          "description": "The person's offset from UTC now, in minutes.",
+          "format": "int32",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "kind",
+        "now"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What the repeat picker offers for one repeat — [`crate::rows::repeat::options`] (ADEV-1189).\nThe App door's `repeatOptions`, asked of the three fields the editor holds. Answers\n`{ repeating, repeatFrom, pattern, presets, summary }`.",
+      "properties": {
+        "kind": {
+          "const": "repeatOptions",
+          "type": "string"
+        },
+        "repeatFrom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RepeatFromMode"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "repeating": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repeating"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "repeatingData": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CustomRepeatingPattern"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What a task's list picker shows — [`crate::rows::list_picks`] (ADEV-1189). The App door's\n`listPicks`, asked of the lists the shell holds. `list_ids` is the task's lists. With\n`asToggles` it is the checklist the Apple pickers and web's editor draw\n([`crate::rows::list_picks::toggles`]: `{ selected, options }`, each row ticked or not);\nwithout, the chips and suggestions with a name to create\n([`crate::rows::list_picks::picks`]: `{ selected, options, createName }`).",
+      "properties": {
+        "asToggles": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "listPicks",
+          "type": "string"
+        },
+        "listIds": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "query": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
       "properties": {
         "canEditSettings": {

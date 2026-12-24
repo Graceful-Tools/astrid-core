@@ -141,6 +141,33 @@ pub fn presets(selected: Option<Repeating>) -> Vec<RepeatPreset> {
         .collect()
 }
 
+/// What the repeat picker shows for one repeat: the App door's `repeatOptions` answer, computed
+/// from the repeat's three fields alone (ADEV-1189).
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RepeatOptions {
+    pub repeating: Option<Repeating>,
+    pub repeat_from: Option<RepeatFromMode>,
+    pub pattern: Option<CustomRepeatingPattern>,
+    pub presets: Vec<RepeatPreset>,
+    pub summary: Vec<SummaryPart>,
+}
+
+/// The presets with this repeat ticked, and the repeat described.
+pub fn options(
+    repeating: Option<Repeating>,
+    pattern: Option<CustomRepeatingPattern>,
+    repeat_from: Option<RepeatFromMode>,
+) -> RepeatOptions {
+    RepeatOptions {
+        repeating,
+        repeat_from,
+        presets: presets(repeating),
+        summary: summary(repeating, pattern.as_ref(), repeat_from),
+        pattern,
+    }
+}
+
 fn wire_value(repeating: Repeating) -> &'static str {
     match repeating {
         Repeating::Never => "never",

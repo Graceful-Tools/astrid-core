@@ -630,6 +630,53 @@ pub enum Rule {
         #[serde(default)]
         today: Option<String>,
     },
+    /// What the date and time pickers offer for one due date — [`crate::rows::due_picks::options`]
+    /// (ADEV-1189). The App door's `dueDateOptions`, asked of the date the editor holds. Answers
+    /// `{ isAllDay, dueDateTime, dates, times }`, each pick carrying what choosing it writes.
+    ///
+    /// The hours resolve at `utcOffsetMinutes` (the person's offset now), because the browser
+    /// build carries no zone table: a time on a day across a daylight-saving change is the one
+    /// answer this door gives that a native client's zone-aware `dueDateOptions` does not.
+    DueDateOptions {
+        #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+        #[serde(default, with = "date::optional")]
+        due_date_time: Option<Timestamp>,
+        #[serde(default)]
+        is_all_day: bool,
+        #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
+        #[serde(with = "date::required")]
+        now: Timestamp,
+        /// The person's offset from UTC now, in minutes.
+        #[serde(default)]
+        utc_offset_minutes: i32,
+    },
+    /// What the repeat picker offers for one repeat — [`crate::rows::repeat::options`] (ADEV-1189).
+    /// The App door's `repeatOptions`, asked of the three fields the editor holds. Answers
+    /// `{ repeating, repeatFrom, pattern, presets, summary }`.
+    RepeatOptions {
+        #[serde(default)]
+        repeating: Option<crate::model::Repeating>,
+        #[serde(default)]
+        repeating_data: Option<crate::model::CustomRepeatingPattern>,
+        #[serde(default)]
+        repeat_from: Option<crate::model::RepeatFromMode>,
+    },
+    /// What a task's list picker shows — [`crate::rows::list_picks`] (ADEV-1189). The App door's
+    /// `listPicks`, asked of the lists the shell holds. `list_ids` is the task's lists. With
+    /// `asToggles` it is the checklist the Apple pickers and web's editor draw
+    /// ([`crate::rows::list_picks::toggles`]: `{ selected, options }`, each row ticked or not);
+    /// without, the chips and suggestions with a name to create
+    /// ([`crate::rows::list_picks::picks`]: `{ selected, options, createName }`).
+    ListPicks {
+        #[serde(default)]
+        list_ids: Vec<String>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        query: String,
+        #[serde(default)]
+        as_toggles: bool,
+    },
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
     /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web
     /// draws the same layout client-side (ADEV-535).
@@ -1786,6 +1833,42 @@ pub fn run(rule: Rule) -> Response {
         Rule::ViewOptions { done_since, today } => Response::ok(
             crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),
+        Rule::DueDateOptions {
+            due_date_time,
+            is_all_day,
+            now,
+            utc_offset_minutes,
+        } => match utc_offset(utc_offset_minutes) {
+            Ok(offset) => Response::ok(crate::rows::due_picks::options(
+                due_date_time,
+                is_all_day,
+                now,
+                &jiff::tz::TimeZone::fixed(offset),
+                offset,
+            )),
+            Err(failure) => Response::failed(failure),
+        },
+        Rule::RepeatOptions {
+            repeating,
+            repeating_data,
+            repeat_from,
+        } => Response::ok(crate::rows::repeat::options(
+            repeating,
+            repeating_data,
+            repeat_from,
+        )),
+        Rule::ListPicks {
+            list_ids,
+            lists,
+            query,
+            as_toggles,
+        } => {
+            if as_toggles {
+                Response::ok(crate::rows::list_picks::toggles(&list_ids, &lists, &query))
+            } else {
+                Response::ok(crate::rows::list_picks::picks(&list_ids, &lists, &query))
+            }
+        }
         Rule::ListSettings {
             list_kind,
             in_project,

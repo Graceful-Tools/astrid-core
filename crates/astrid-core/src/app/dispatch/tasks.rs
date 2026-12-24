@@ -1232,47 +1232,10 @@ pub(super) fn due_date_options(
     // for `day_offset`, which shares its reading with the rows.
     let zone = app.clock.time_zone();
 
-    let dates: Vec<serde_json::Value> = rows::due_picks::DATE_OPTIONS
-        .iter()
-        .map(|option| {
-            let days = option.days_from_today;
-            serde_json::json!({
-                "titleKey": option.title_key,
-                "daysFromToday": days,
-                "dueDateTime": date::format(rows::due_picks::all_day_pick(days, now, &zone)),
-                "isAllDay": true,
-                "isSelected": due.is_some_and(|due| {
-                    rows::day_offset(due, is_all_day, now, offset) == days
-                }),
-            })
-        })
-        .collect();
-
-    // The hour goes on the task's own day.
-    let day_anchor = rows::due_picks::time_anchor(due, is_all_day, now, &zone);
-    let times: Vec<serde_json::Value> = rows::due_picks::TIME_OPTIONS
-        .iter()
-        .map(|option| {
-            let picked = rows::due_picks::with_hour(option.hour, day_anchor, &zone);
-            serde_json::json!({
-                "titleKey": option.title_key,
-                "hour": option.hour,
-                "dueDateTime": date::format(picked),
-                // An all-day task has no time, so nothing is selected until one is chosen.
-                "isSelected": !is_all_day
-                    && due.is_some_and(|due| {
-                        i64::from(zone.to_datetime(due).hour()) == i64::from(option.hour)
-                    }),
-            })
-        })
-        .collect();
-
-    Response::ok(serde_json::json!({
-        "isAllDay": is_all_day,
-        "dueDateTime": due.map(date::format),
-        "dates": dates,
-        "times": times,
-    }))
+    // The rule is `rows::due_picks::options`, which the rules door (`runJson`) answers too.
+    Response::ok(rows::due_picks::options(
+        due, is_all_day, now, &zone, offset,
+    ))
 }
 
 /// Search the cache, and answer with rows rather than tasks.
@@ -1463,17 +1426,12 @@ pub(super) fn repeat_options(app: &App, task_id: &str) -> Response {
         Err(error) => return Response::failed(error.into()),
     };
 
-    Response::ok(serde_json::json!({
-        "repeating": task.repeating,
-        "repeatFrom": task.repeat_from,
-        "pattern": task.repeating_data,
-        "presets": rows::repeat::presets(task.repeating),
-        "summary": rows::repeat::summary(
-            task.repeating,
-            task.repeating_data.as_ref(),
-            task.repeat_from,
-        ),
-    }))
+    // The rule is `rows::repeat::options`, which the rules door (`runJson`) answers too.
+    Response::ok(rows::repeat::options(
+        task.repeating,
+        task.repeating_data,
+        task.repeat_from,
+    ))
 }
 
 /// What the detail's list editor shows for a task (task d3f3b111). The rules are
