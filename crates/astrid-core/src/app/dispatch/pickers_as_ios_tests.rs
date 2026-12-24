@@ -45,6 +45,7 @@ async fn aitd461_assignee_options_take_the_editors_inputs() {
               "listMembers": [
                   { "userId": "zoe", "role": "member", "user": { "id": "zoe", "name": "Zoe" } },
                   { "userId": "ghost", "role": "member" },
+                  { "userId": "agent-claude", "role": "member" },
               ] },
             { "id": "l2", "name": "Empty" },
         ],
@@ -57,7 +58,11 @@ async fn aitd461_assignee_options_take_the_editors_inputs() {
             "kind": "assigneeOptions",
             "listIds": ["l1"],
             "discovered": [{ "id": "amy", "name": "amy" }],
-            "agents": [{ "id": "agent-claude", "name": "Claude", "isAIAgent": true }],
+            "agents": [
+                { "id": "agent-claude", "name": "Claude", "isAIAgent": true, "isConnected": true },
+                // Connected, but nobody put it on the list (ADEV-1190).
+                { "id": "agent-codex", "name": "Codex", "isAIAgent": true, "isConnected": true },
+            ],
         }),
     )
     .await;
