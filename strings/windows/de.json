@@ -791,6 +791,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Aufgabenaktionen",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Aufgaben-ID",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Aufgaben",
+  "tasks_agent_connect_to_use": "Zum Verwenden verbinden",
   "tasks_confirmCompleteAssigned": "Zugewiesen an {arg0}",
   "tasks_confirmCompleteUnassigned": "Niemandem zugewiesen",
   "tasks_markAsDone": "Als erledigt markieren",

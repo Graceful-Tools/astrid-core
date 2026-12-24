@@ -4648,6 +4648,9 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>Wird nicht erledigt</value>
   </data>
+  <data name="tasks_agent_connect_to_use" xml:space="preserve">
+    <value>Zum Verwenden verbinden</value>
+  </data>
   <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
     <value>Zugewiesen an {0}</value>
   </data>

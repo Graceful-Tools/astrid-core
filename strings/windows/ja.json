@@ -787,6 +787,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "タスクのアクション",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "タスクID",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "タスク",
+  "tasks_agent_connect_to_use": "接続して使う",
   "tasks_confirmCompleteAssigned": "{arg0} さんに割り当て済み",
   "tasks_confirmCompleteUnassigned": "担当: なし",
   "tasks_markAsDone": "完了にする",

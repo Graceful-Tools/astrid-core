@@ -799,6 +799,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Действия с задачей",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "ID задачи",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Задачи",
+  "tasks_agent_connect_to_use": "Подключите, чтобы использовать",
   "tasks_confirmCompleteAssigned": "Назначено: {arg0}",
   "tasks_confirmCompleteUnassigned": "Никому не назначено",
   "tasks_markAsDone": "Отметить сделанной",

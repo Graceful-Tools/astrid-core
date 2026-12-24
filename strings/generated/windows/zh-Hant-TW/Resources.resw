@@ -4648,6 +4648,9 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>不做</value>
   </data>
+  <data name="tasks_agent_connect_to_use" xml:space="preserve">
+    <value>連接後使用</value>
+  </data>
   <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
     <value>已指派給 {0}</value>
   </data>

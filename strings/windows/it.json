@@ -795,6 +795,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Azioni attività",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "ID attività",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Attività",
+  "tasks_agent_connect_to_use": "Collega per usare",
   "tasks_confirmCompleteAssigned": "Assegnata a {arg0}",
   "tasks_confirmCompleteUnassigned": "Non assegnata a nessuno",
   "tasks_markAsDone": "Segna come fatta",

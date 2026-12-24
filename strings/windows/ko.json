@@ -787,6 +787,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "작업 동작",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "작업 ID",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "작업",
+  "tasks_agent_connect_to_use": "연결해서 사용",
   "tasks_confirmCompleteAssigned": "{arg0}에게 할당됨",
   "tasks_confirmCompleteUnassigned": "담당: 없음",
   "tasks_markAsDone": "완료로 표시",
