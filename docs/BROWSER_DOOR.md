@@ -133,7 +133,9 @@ Left out, and why that seems safe (each one is a question for web, not a fact):
   server. Leaving these out also takes the zone table out (§2).
 - **`waitingWrite`, `waitingWake`, `waitingSettle`, `handBack`**: server-side writes.
 - **Shell presentation rules**: `shortcut`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
-  `listChips`, `dayOffset`, `quickAddDefaults`, `reminderTriage`, `mentionTrigger`,
+  `listChips`, `dayOffset`, `dueDateOptions` (needs `rules-repeating` for the zone), `repeatOptions`,
+  `listToggles` (the pickers' rows, ADEV-1189, so web's time, repeat and list pickers read the
+  Apple apps' choices), `quickAddDefaults`, `reminderTriage`, `mentionTrigger`,
   `mentionCandidates`, `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,
   `nesting`, `pluralCategory`, `customAgentName`, `brandColors`. These exist for the native
   shells. Web has its own components for each, and any one can join the set later at its
