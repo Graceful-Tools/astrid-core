@@ -86,6 +86,8 @@ const browserKinds = [
   'viewOptions',
   // ADEV-1053: the list Sort & Filters sheet.
   'listFilterOptions',
+  // ADEV-1189: the time, repeat and list pickers' rows.
+  'dueDateOptions', 'repeatOptions', 'listPicks',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
 const webKinds = [...webPkg.kinds()]

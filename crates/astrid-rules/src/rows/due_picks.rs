@@ -22,6 +22,7 @@
 use jiff::civil::{Date, DateTime, Time};
 use jiff::tz::{Offset, TimeZone};
 use jiff::Timestamp;
+use serde::Serialize;
 
 /// `day` moved by whole calendar days, held at the edge of the calendar rather than failing.
 fn plus_days(day: Date, days: i64) -> Date {
@@ -83,6 +84,96 @@ pub const TIME_OPTIONS: [TimeOption; 4] = [
         hour: 21,
     },
 ];
+
+/// One quick date row as a picker draws it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct DatePick {
+    pub title_key: &'static str,
+    pub days_from_today: i64,
+    /// What picking it writes: the reader's day, as an all-day date at UTC midnight.
+    pub due_date_time: String,
+    pub is_all_day: bool,
+    pub is_selected: bool,
+}
+
+/// One quick time row as a picker draws it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct TimePick {
+    pub title_key: &'static str,
+    pub hour: u32,
+    /// What picking it writes: that hour on the task's own day.
+    pub due_date_time: String,
+    pub is_selected: bool,
+}
+
+/// What the time and date pickers offer for one due date: the App door's `dueDateOptions` answer,
+/// computed from the date alone (ADEV-1189).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct DueOptions {
+    pub is_all_day: bool,
+    pub due_date_time: Option<String>,
+    pub dates: Vec<DatePick>,
+    pub times: Vec<TimePick>,
+}
+
+/// The quick date and time picks for a due date held by an editor (or a task).
+///
+/// A date pick is iOS's (D48): the reader's calendar day, `n` days on, as an all-day date at UTC
+/// midnight. A time pick is that hour on the date's own day — an all-day date's calendar day (never
+/// the local reading of its UTC midnight), a timed date's local day, or today when there is none.
+/// An all-day date has no time, so no time is ticked until one is chosen.
+///
+/// `zone` resolves each hour with its day's offset (AITD-561); `offset` is the reader's offset now,
+/// for the day count the dates are ticked by.
+pub fn options(
+    due: Option<Timestamp>,
+    is_all_day: bool,
+    now: Timestamp,
+    zone: &TimeZone,
+    offset: Offset,
+) -> DueOptions {
+    let dates = DATE_OPTIONS
+        .iter()
+        .map(|option| {
+            let days = option.days_from_today;
+            DatePick {
+                title_key: option.title_key,
+                days_from_today: days,
+                due_date_time: crate::model::date::format(all_day_pick(days, now, zone)),
+                is_all_day: true,
+                is_selected: due
+                    .is_some_and(|due| super::day_offset(due, is_all_day, now, offset) == days),
+            }
+        })
+        .collect();
+
+    let day_anchor = time_anchor(due, is_all_day, now, zone);
+    let times = TIME_OPTIONS
+        .iter()
+        .map(|option| TimePick {
+            title_key: option.title_key,
+            hour: option.hour,
+            due_date_time: crate::model::date::format(with_hour(option.hour, day_anchor, zone)),
+            is_selected: !is_all_day
+                && due.is_some_and(|due| {
+                    i64::from(zone.to_datetime(due).hour()) == i64::from(option.hour)
+                }),
+        })
+        .collect();
+
+    DueOptions {
+        is_all_day,
+        due_date_time: due.map(crate::model::date::format),
+        dates,
+        times,
+    }
+}
 
 /// The instant a quick date pick means, for an **all-day** task.
 ///

@@ -1240,6 +1240,23 @@ answers `ListToggles`; without it, the editor shape Windows draws is unchanged. 
 lists travel as `listIds`. iOS matched with the locale's case folding; this crate lower-cases. Test:
 `aitd461_list_picks_as_toggles`.
 
+### The three pickers through the rules door (ADEV-1189, 2026-12-24)
+
+`dueDateOptions`, `repeatOptions` and `listPicks` were App commands, which web cannot call: they
+need an `App` to find the task and the lists. The answers are pure, so the same three kinds are
+rules now (`rules::run_json` / the browser's `runJson`), each computed from the request alone and
+shaped exactly as the command answers — the command and the rule call one function
+(`rows::due_picks::options`, `rows::repeat::options`, `rows::list_picks::{picks, toggles}`).
+
+- `dueDateOptions` takes `dueDateTime`, `isAllDay`, `now` and `utcOffsetMinutes`. **A known
+  divergence:** the browser build carries no zone table, so the hours resolve at the person's offset
+  *now*. A time picked for a day across a daylight-saving change can be an hour off what the App
+  door (which holds the zone) answers; picking "Morning" on today's date is unaffected.
+- `repeatOptions` takes `repeating`, `repeatingData` and `repeatFrom`.
+- `listPicks` takes `listIds`, `lists`, `query` and `asToggles`; D50 is unchanged.
+
+Test: `crates/astrid-rules/tests/picker_rows_adev_1189.rs`.
+
 ### D51 — a board whose series spawns completes the occurrence
 
 The web's `list.supports.repeatMode` is `spawn` on a GitHub board (astrid-web AWTD-1118, spec §10):
