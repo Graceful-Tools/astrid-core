@@ -85,7 +85,7 @@
           "type": "boolean"
         },
         "isAssignable": {
-          "description": "Whether the row can be picked. False only for an agent with no connection (ADEV-1123): it is\ndrawn, so the reader learns it exists, but a task cannot be given to it.",
+          "description": "Whether the row can be picked. False only for a list's agent with no connection (ADEV-1123):\nit is drawn, because it is a member, but a task cannot be given to it.",
           "type": "boolean"
         },
         "isCurrentUser": {
