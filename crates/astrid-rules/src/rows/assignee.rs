@@ -19,10 +19,11 @@
 //!
 //! ## AI agents are not list members
 //!
-//! They come from the account, not from the task's lists, so a connected one is always offered —
-//! including when the task's lists are not loaded at all, which is the board's case: its cards
-//! carry a project list plus a status list, and neither is guaranteed to be present. One with no
-//! connection is offered only where a list has it as a member (ADEV-1190).
+//! The account's agents come from the account, not from the task's lists. On a list, only the
+//! agents somebody added to it are offered, connected or not (ADEV-1190). The account's connected
+//! ones are offered where no list says otherwise: a task on no list, or one whose lists' members
+//! are not known yet, which is the board's case: its cards carry a project list plus a status list,
+//! and neither is guaranteed to be present.
 //!
 //! Nothing here returns English. Unassigned is [`AssigneeOption::user_id`] being `None`, and the
 //! shell names it from its `.resw` resources.
@@ -113,7 +114,8 @@ pub struct AssigneeSources<'a> {
 /// - names sort as written (`name`, else email), capitals before lower case, the id breaking ties;
 /// - who holds the task now is offered only when a caller passes [`AssigneeSources::current_assignee`]
 ///   — the task pickers do not, as iOS's do not;
-/// - an agent with no connection is offered only when it is on one of the task's lists (ADEV-1190).
+/// - an agent is offered only when it is on one of the task's lists (ADEV-1190). Where no list's
+///   members are known, the account's connected agents are.
 pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
     let mut people: Vec<User> = Vec::new();
     let mut note = |user: &User| match people.iter_mut().find(|held| held.id == user.id) {
@@ -169,24 +171,40 @@ pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
         note(assignee);
     }
 
-    // An agent that cannot be picked is worth a row only where somebody put it on the list
+    // An agent is worth a row only where somebody put it on the list, connected or not
     // (ADEV-1190). By the member's id, not its record: an unhydrated member is still a member.
-    let on_the_lists = |id: &str| {
+    let task_lists = || {
         sources
             .lists
             .iter()
             .filter(|list| sources.task_list_ids.contains(&list.id))
-            .any(|list| {
-                list.owner.as_ref().is_some_and(|owner| owner.id == id)
-                    || list
-                        .list_members
-                        .iter()
-                        .flatten()
-                        .any(|member| member.user_id == id)
-            })
     };
+    let on_the_lists = |id: &str| {
+        task_lists().any(|list| {
+            list.owner.as_ref().is_some_and(|owner| owner.id == id)
+                || list
+                    .list_members
+                    .iter()
+                    .flatten()
+                    .any(|member| member.user_id == id)
+        })
+    };
+    // A list cached without its members, or with nobody at all (AITD-413), says nothing about
+    // which agents are on it. Neither does a saved filter, which no task is filed in.
+    let members_known = task_lists().any(|list| {
+        !list.is_virtual.unwrap_or(false)
+            && list
+                .list_members
+                .as_ref()
+                .is_some_and(|members| !members.is_empty() || list.owner.is_some())
+    });
     people.retain(|user| {
-        user.is_connected != Some(false)
+        let offered_anyway = if user.is_agent() {
+            !members_known && user.is_connected != Some(false)
+        } else {
+            true
+        };
+        offered_anyway
             || on_the_lists(&user.id)
             || sources
                 .current_assignee
@@ -390,7 +408,12 @@ mod tests {
         let lists = vec![list(
             "l",
             Some(&me),
-            &[user("zoe", "Zoe"), user("amy", "Amy")],
+            &[
+                user("zoe", "Zoe"),
+                user("amy", "Amy"),
+                agent("agent-b", "Beta"),
+                agent("agent-a", "Alpha"),
+            ],
         )];
         let list_ids = vec!["l".to_string()];
         let agents = vec![agent("agent-b", "Beta"), agent("agent-a", "Alpha")];
@@ -545,7 +568,7 @@ mod tests {
     }
 
     /// ADEV-1190: an agent with no connection that none of the task's lists has as a member is not
-    /// offered, whichever pool named it. A connected one is, member or not.
+    /// offered, whichever pool named it.
     #[test]
     fn adev_1190_an_unconnected_agent_off_the_list_is_not_offered() {
         let me = user("me", "Jon");
@@ -575,7 +598,7 @@ mod tests {
             current_user: Some(&me),
             ..Default::default()
         });
-        assert_eq!(ids(&found), vec!["claude", "gemini", "neo", "me"]);
+        assert_eq!(ids(&found), vec!["claude", "gemini", "me"]);
 
         // No list at all: only what is connected.
         let found = options(&AssigneeSources {
@@ -594,13 +617,72 @@ mod tests {
         assert_eq!(ids(&found), vec!["codex", "neo"]);
     }
 
+    /// ADEV-1190, Jon's second report: Codex and Custom Agent are connected but nobody put them on
+    /// the list, and its pickers offered them. On a list, only its own agents are offered.
+    #[test]
+    fn adev_1190_a_connected_agent_off_the_list_is_not_offered() {
+        let me = user("me", "Jon");
+        let with = |id: &str, connected| User {
+            is_connected: Some(connected),
+            ..agent(id, id)
+        };
+        let agents = vec![
+            with("claude", true),
+            with("codex", true),
+            with("custom", true),
+            with("muse", false),
+        ];
+        let mut ios = list("ios", Some(&me), &[agent("claude", "claude")]);
+        ios.list_members
+            .get_or_insert_default()
+            .push(member("ios", "muse", None));
+        let web = list("web", Some(&me), &[agent("codex", "codex")]);
+        let bare = |id: &str| TaskList {
+            list_members: None,
+            ..list(id, Some(&me), &[])
+        };
+        let filter = TaskList {
+            is_virtual: Some(true),
+            ..list("filter", Some(&me), &[])
+        };
+        let mine = list("mine", Some(&me), &[]);
+        let lists = vec![ios, web, mine, bare("bare"), filter];
+        let offered = |on: &[&str]| {
+            let list_ids: Vec<String> = on.iter().map(|id| id.to_string()).collect();
+            ids(&options(&AssigneeSources {
+                lists: &lists,
+                task_list_ids: &list_ids,
+                // The search that names them does not put them on the list either.
+                discovered: &agents[1..2],
+                agents: &agents,
+                current_user: Some(&me),
+                ..Default::default()
+            }))
+            .into_iter()
+            .map(str::to_string)
+            .collect::<Vec<_>>()
+        };
+        assert_eq!(offered(&["ios"]), ["claude", "muse", "me"]);
+        assert_eq!(offered(&["ios", "web"]), ["claude", "codex", "muse", "me"]);
+        assert_eq!(offered(&["mine"]), ["me"], "a list with no agents on it");
+        // No list, a saved filter, or lists whose members are not known yet: the connected ones.
+        for unknown in [&[][..], &["not-loaded"], &["bare"], &["filter"]] {
+            assert_eq!(offered(unknown), ["claude", "codex", "custom", "me"]);
+        }
+    }
+
     /// ADEV-1123: a list's agent with no connection is offered, in its usual place, but cannot be
     /// picked. Everyone else can: people, connected agents, and agents nobody has said anything
     /// about.
     #[test]
     fn adev_1123_an_agent_that_is_not_connected_cannot_be_picked() {
         let me = user("me", "Jon");
-        let lists = vec![list("l", Some(&me), &[agent("claude", "Claude")])];
+        let on_it = [
+            agent("claude", "Claude"),
+            agent("neo", "neo"),
+            agent("astrid", "Astrid"),
+        ];
+        let lists = vec![list("l", Some(&me), &on_it)];
         let list_ids = vec!["l".to_string()];
         let agents = vec![
             User {

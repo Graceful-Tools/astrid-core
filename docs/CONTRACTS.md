@@ -1198,9 +1198,11 @@ Five differences from iOS's `AssigneeOptions.build`, all **resolved toward iOS**
    found), `agents` and `currentUser`, and needs no `taskId` — a task not created yet can be asked
    about. Each option carries the person's `user` record for a shell that draws its own avatar.
 
-An agent with no connection (`isConnected: false`, which `/users/search` sends for agents only) is
-offered only when it is a member of one of the task's lists (ADEV-1190): a picker shows list members
-and connected agents, nobody else. Such a member is drawn in its usual place with
+An agent is offered only when it is a member of one of the task's lists, connected or not
+(ADEV-1190): on a list, a picker shows the people and agents added in its settings, nobody else. The
+account's connected agents are offered where no list says otherwise: a task on no list, or one whose
+lists' members are not known yet. A member with no connection (`isConnected: false`, which
+`/users/search` sends for agents only) is drawn in its usual place with
 `isAssignable: false` (ADEV-1123), the web's `isAssignable`: a shell draws the row and does not let
 it be picked. When two records of one agent meet, the one that
 carries `isConnected` is not hidden by the one that does not.
