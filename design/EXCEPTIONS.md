@@ -58,6 +58,7 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X22 | web | Four surfaces and the Radix dialogs stay centred modals, not bottom sheets (W28) | Each is a blocking confirm, a picker or a browse screen, not the sheet content core's detent and dim describe | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X23 | web | A notifications bell sits beside search in the sidebar; the apps have none (ADEV-1116) | The bell opens web's notifications list, and nothing else on web does. The apps have no such list and rely on system notifications, which a browser tab only gets when push is allowed or the site is installed | agent, 2026-12-22 (ADEV-1116); Jon can override |
 | X24 | Windows | The leading control is 32 wide, not the compact `leading-control` 17 (WN5) | 32 is the pointer's click target, around a mark of about 20 to 24. At 17 the target would be smaller than the mark, or every mark would have to shrink | Jon, 2026-12-23 (ADEV-1086) |
+| X25 | Windows | The add-task box stays at the top of the list when the task pane is closed, though `composer` answers `columnFooter` for `regular` (WN24) | Desktop pointer layout, the way the Mac does it (X8). Windows takes the answer's words ("Add a task...") and not its place | agent, 2026-12-24 (ADEV-1211, from ADEV-1206); Jon can override |
 
 ## Rows by client — astrid-web
 
@@ -187,6 +188,7 @@ Windows task already covers a row, it is named and nothing new is filed.
 | WN16 | Board twins | `Views/BoardView.xaml.cs:69-90` and `Views/ProjectBoardView.xaml.cs:107-128` (`StartAtTheInbox`) | "Start at the inbox when the columns do not fit" is written twice | W19, W21 | **BUG** by duplication, no visible difference today. **MOVE** the start column with W19 |
 | WN17 | File size wording | `TaskDetailViewModel.cs:2493-2498` (`SizeLabel`) | "B", "KB", "MB" and whole-number rounding in C# | not compared | **MOVE** a shared size label, low priority |
 | WN23 | Unsent text on a task row | `Views/TaskRowsView.xaml:623-627` ("Not synced yet" when `IsPending`); `Models.cs:237` (`HasSecondLine`) | A row that has not synced says so in a second line. The WN10–WN17 audit missed it | AN10: Jon decided on ADEV-1095 (2026-12-22) that no client marks an unsent change on a task row; iOS and Mac have none | **BUG**: remove the text and stop `HasSecondLine` counting `IsPending`. Windows task: "Task rows: remove \"Not synced yet\"" |
+| WN24 | Add-task box placement | `app/Astrid.App/Views/TaskRowsView.xaml` | Since ADEV-1156 `composer.placement` answers `columnFooter` for a `regular` list, the iPad's bar. Windows asks as `regular` when its task pane is closed, and draws the box at the top of the list | AP6 (Mac on top: X8) | **EXC** X25. Windows takes the answer's text and not its placement. If Jon overrides, it is a **BUG** with a Windows fix that draws the footer |
 
 ## Rows by client — astrid-android
 
