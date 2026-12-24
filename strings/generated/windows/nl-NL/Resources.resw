@@ -4648,6 +4648,9 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>Doen we niet</value>
   </data>
+  <data name="tasks_agent_connect_to_use" xml:space="preserve">
+    <value>Verbind om te gebruiken</value>
+  </data>
   <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
     <value>Toegewezen aan {0}</value>
   </data>

@@ -791,6 +791,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Taakacties",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Taak-ID",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Taken",
+  "tasks_agent_connect_to_use": "Verbind om te gebruiken",
   "tasks_confirmCompleteAssigned": "Toegewezen aan {arg0}",
   "tasks_confirmCompleteUnassigned": "Aan niemand toegewezen",
   "tasks_markAsDone": "Markeer als klaar",

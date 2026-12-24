@@ -4648,6 +4648,9 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>Ne sera pas fait</value>
   </data>
+  <data name="tasks_agent_connect_to_use" xml:space="preserve">
+    <value>Connecter pour utiliser</value>
+  </data>
   <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
     <value>Assignée à {0}</value>
   </data>

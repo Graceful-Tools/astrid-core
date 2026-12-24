@@ -795,6 +795,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Actions de la tâche",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "ID de tâche",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Tâches",
+  "tasks_agent_connect_to_use": "Connecter pour utiliser",
   "tasks_confirmCompleteAssigned": "Assignée à {arg0}",
   "tasks_confirmCompleteUnassigned": "N'est assignée à personne",
   "tasks_markAsDone": "Marquer comme faite",

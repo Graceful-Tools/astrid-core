@@ -1099,6 +1099,7 @@
     "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
     "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
+    "tasks_agent_connect_to_use": {},
     "tasks_confirmCompleteAssigned": {
       "args": [
         "arg0"

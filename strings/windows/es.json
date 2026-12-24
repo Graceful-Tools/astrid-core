@@ -795,6 +795,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Acciones de la tarea",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "ID de tarea",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "Tareas",
+  "tasks_agent_connect_to_use": "Conéctalo para usarlo",
   "tasks_confirmCompleteAssigned": "Asignada a {arg0}",
   "tasks_confirmCompleteUnassigned": "No está asignada a nadie",
   "tasks_markAsDone": "Marcar como hecha",

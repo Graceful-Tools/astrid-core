@@ -4648,6 +4648,9 @@
   <data name="tasks_wont_do_chip" xml:space="preserve">
     <value>하지 않음</value>
   </data>
+  <data name="tasks_agent_connect_to_use" xml:space="preserve">
+    <value>연결해서 사용</value>
+  </data>
   <data name="tasks_confirmCompleteAssigned" xml:space="preserve">
     <value>{0}에게 할당됨</value>
   </data>

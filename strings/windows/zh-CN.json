@@ -787,6 +787,7 @@
   "task_actions_button.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "任务操作",
   "task_id_row.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "任务 ID",
   "tasks.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": "任务",
+  "tasks_agent_connect_to_use": "连接后使用",
   "tasks_confirmCompleteAssigned": "已分配给 {arg0}",
   "tasks_confirmCompleteUnassigned": "未指派给任何人",
   "tasks_markAsDone": "标记为已完成",
