@@ -86,8 +86,11 @@ const browserKinds = [
   'viewOptions',
   // ADEV-1053: the list Sort & Filters sheet.
   'listFilterOptions',
+  // ADEV-1189: the repeat and list pickers' rows. `dueDateOptions` stays server-side: it needs the
+  // zone table that the browser build leaves out.
+  'repeatOptions', 'listToggles',
 ]
-const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision']
+const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
 const webKinds = [...webPkg.kinds()]
 expect(JSON.stringify(webKinds) === JSON.stringify([...browserKinds].sort()),
   `web/ must list exactly the browser's rules: ${JSON.stringify(webKinds)}`)

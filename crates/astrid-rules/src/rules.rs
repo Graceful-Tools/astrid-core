@@ -1065,6 +1065,45 @@ pub enum Rule {
         #[serde(default)]
         utc_offset_minutes: i32,
     },
+    /// The quick date and time picks for a due date (ADEV-1189; the app command
+    /// `dueDateOptions`, from [`crate::rows::due_picks`]): the four dates (Today, Tomorrow, In 3
+    /// days, Next week) and the four times (Morning 9, Afternoon 14, Evening 18, Night 21), each
+    /// with the instant picking it writes and whether it is the current choice.
+    ///
+    /// `due_date_time` and `is_all_day` are the task's, or the editor's draft. A date pick is the
+    /// reader's day, `n` days on, as an all-day date; a time pick is that hour on the task's own
+    /// day. `time_zone` is an IANA name, because each pick resolves with its own day's offset.
+    #[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+    DueDateOptions {
+        #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
+        #[serde(default, with = "date::optional")]
+        due_date_time: Option<Timestamp>,
+        #[serde(default)]
+        is_all_day: bool,
+        #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
+        #[serde(with = "date::required")]
+        now: Timestamp,
+        time_zone: String,
+    },
+    /// The repeat picker's rows - [`crate::rows::repeat::presets`] (ADEV-1189; the app command
+    /// `repeatOptions`): never, daily, weekly, monthly, yearly, custom, with `selected` marked.
+    #[cfg(feature = "rules-browser-shell")]
+    RepeatOptions {
+        #[serde(default)]
+        selected: Option<crate::model::Repeating>,
+    },
+    /// The list picker's rows as toggles - [`crate::rows::list_picks::toggles`] (ADEV-1189; the
+    /// app command `listPicks` with `asToggles`): every list a task can be filed in that matches
+    /// `query`, the task's own marked selected, and the selected ones again as chips.
+    #[cfg(feature = "rules-browser-shell")]
+    ListToggles {
+        #[serde(default)]
+        task_list_ids: Vec<String>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        query: String,
+    },
     /// Which look the app wears, from what was stored - [`crate::theme::Theme::parse`].
     ///
     /// A read normalises: anything a newer build wrote reads as the default rather than as an
@@ -2047,6 +2086,71 @@ pub fn run(rule: Rule) -> Response {
             }),
             Err(failure) => Response::failed(failure),
         },
+        #[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+        Rule::DueDateOptions {
+            due_date_time,
+            is_all_day,
+            now,
+            time_zone,
+        } => {
+            use crate::rows::{day_offset, due_picks};
+            let zone = match zone(&time_zone) {
+                Ok(zone) => zone,
+                Err(failure) => return Response::failed(failure),
+            };
+            // `day_offset` takes one offset for today; the picks themselves resolve each day with
+            // its own offset from the zone (AITD-561).
+            let offset = zone.to_offset(now);
+            let dates: Vec<DatePick> = due_picks::DATE_OPTIONS
+                .iter()
+                .map(|option| DatePick {
+                    title_key: option.title_key,
+                    days_from_today: option.days_from_today,
+                    due_date_time: date::format(due_picks::all_day_pick(
+                        option.days_from_today,
+                        now,
+                        &zone,
+                    )),
+                    is_all_day: true,
+                    is_selected: due_date_time.is_some_and(|due| {
+                        day_offset(due, is_all_day, now, offset) == option.days_from_today
+                    }),
+                })
+                .collect();
+            // The hour goes on the task's own day.
+            let anchor = due_picks::time_anchor(due_date_time, is_all_day, now, &zone);
+            let times: Vec<TimePick> = due_picks::TIME_OPTIONS
+                .iter()
+                .map(|option| TimePick {
+                    title_key: option.title_key,
+                    hour: option.hour,
+                    due_date_time: date::format(due_picks::with_hour(option.hour, anchor, &zone)),
+                    // An all-day task has no time, so nothing is selected until one is chosen.
+                    is_selected: !is_all_day
+                        && due_date_time.is_some_and(|due| {
+                            i64::from(zone.to_datetime(due).hour()) == i64::from(option.hour)
+                        }),
+                })
+                .collect();
+            Response::ok(DueDateOptionsAnswer {
+                is_all_day,
+                due_date_time: due_date_time.map(date::format),
+                dates,
+                times,
+            })
+        }
+        #[cfg(feature = "rules-browser-shell")]
+        Rule::RepeatOptions { selected } => Response::ok(crate::rows::repeat::presets(selected)),
+        #[cfg(feature = "rules-browser-shell")]
+        Rule::ListToggles {
+            task_list_ids,
+            lists,
+            query,
+        } => Response::ok(crate::rows::list_picks::toggles(
+            &task_list_ids,
+            &lists,
+            &query,
+        )),
         Rule::Rows {
             list,
             my_tasks,
@@ -2244,6 +2348,40 @@ struct LeadingPickerAnswer {
 #[cfg(feature = "rules-shell")]
 struct DayOffsetAnswer {
     days: i64,
+}
+
+/// One quick date in [`Rule::DueDateOptions`]' answer.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+struct DatePick {
+    title_key: &'static str,
+    days_from_today: i64,
+    due_date_time: String,
+    is_all_day: bool,
+    is_selected: bool,
+}
+
+/// One quick time in [`Rule::DueDateOptions`]' answer.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+struct TimePick {
+    title_key: &'static str,
+    hour: u32,
+    due_date_time: String,
+    is_selected: bool,
+}
+
+/// [`Rule::DueDateOptions`]' answer: the shape the app command `dueDateOptions` has.
+#[derive(Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+#[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+struct DueDateOptionsAnswer {
+    is_all_day: bool,
+    due_date_time: Option<String>,
+    dates: Vec<DatePick>,
+    times: Vec<TimePick>,
 }
 
 /// [`Rule::WaitingWake`]'s answer.
@@ -3702,5 +3840,127 @@ mod tests {
             "now": "2026-10-17T00:00:00.000Z", "utcOffsetMinutes": 99999999,
         }));
         assert_ne!(bad["ok"], json!(true), "{bad}");
+    }
+
+    /// ADEV-1189: web reads the due-date quick picks through the door, with the same answer the
+    /// app command `dueDateOptions` gives.
+    #[test]
+    #[cfg(all(feature = "rules-browser-shell", feature = "rules-repeating"))]
+    fn adev_1189_due_date_options_are_the_quick_picks_in_the_readers_zone() {
+        // 2026-10-17 20:00 in Los Angeles (PDT, UTC-7) is 03:00Z on the 18th.
+        let options = answer(json!({
+            "kind": "dueDateOptions",
+            "dueDateTime": "2026-10-18T03:00:00.000Z", "isAllDay": false,
+            "now": "2026-10-18T03:00:00.000Z", "timeZone": "America/Los_Angeles",
+        }));
+        let value = &options["value"];
+        let dates = value["dates"].as_array().expect("dates");
+        let keys: Vec<&str> = dates
+            .iter()
+            .map(|d| d["titleKey"].as_str().unwrap())
+            .collect();
+        assert_eq!(
+            keys,
+            [
+                "picker.today",
+                "picker.tomorrow",
+                "picker.in_3_days",
+                "picker.next_week"
+            ]
+        );
+        // Today in Los Angeles is the 17th, as an all-day date at UTC midnight.
+        assert_eq!(dates[0]["dueDateTime"], "2026-10-17T00:00:00Z");
+        assert_eq!(dates[0]["isAllDay"], json!(true));
+        assert_eq!(dates[0]["isSelected"], json!(true));
+        assert_eq!(dates[1]["isSelected"], json!(false));
+        let times = value["times"].as_array().expect("times");
+        let hours: Vec<i64> = times.iter().map(|t| t["hour"].as_i64().unwrap()).collect();
+        assert_eq!(hours, [9, 14, 18, 21]);
+        // 09:00 PDT on the task's own local day, the 17th.
+        assert_eq!(times[0]["dueDateTime"], "2026-10-17T16:00:00Z");
+        assert!(
+            times.iter().all(|t| t["isSelected"] == json!(false)),
+            "{times:?}"
+        );
+
+        // An all-day task selects no time, and a date with none has no selection at all.
+        let all_day = answer(json!({
+            "kind": "dueDateOptions",
+            "dueDateTime": "2026-10-18T00:00:00.000Z", "isAllDay": true,
+            "now": "2026-10-18T03:00:00.000Z", "timeZone": "UTC",
+        }));
+        assert!(all_day["value"]["times"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|t| t["isSelected"] == json!(false)));
+        let none = answer(json!({
+            "kind": "dueDateOptions", "now": "2026-10-18T03:00:00.000Z", "timeZone": "UTC",
+        }));
+        assert_eq!(none["value"]["dueDateTime"], json!(null));
+        assert_eq!(
+            none["value"]["times"][0]["dueDateTime"],
+            "2026-10-18T09:00:00Z"
+        );
+
+        let bad = answer(json!({
+            "kind": "dueDateOptions", "now": "2026-10-18T03:00:00.000Z", "timeZone": "Nowhere/Land",
+        }));
+        assert_ne!(bad["ok"], json!(true), "{bad}");
+    }
+
+    /// ADEV-1189: the repeat picker's rows, with the current preset marked.
+    #[test]
+    #[cfg(feature = "rules-browser-shell")]
+    fn adev_1189_repeat_options_mark_the_selected_preset() {
+        let options = answer(json!({"kind": "repeatOptions", "selected": "weekly"}));
+        let rows = options["value"].as_array().expect("rows");
+        let values: Vec<&str> = rows.iter().map(|r| r["value"].as_str().unwrap()).collect();
+        assert_eq!(
+            values,
+            ["never", "daily", "weekly", "monthly", "yearly", "custom"]
+        );
+        assert_eq!(rows[0]["titleKey"], "repeating.one_time_only");
+        let selected: Vec<&str> = rows
+            .iter()
+            .filter(|r| r["isSelected"] == json!(true))
+            .map(|r| r["value"].as_str().unwrap())
+            .collect();
+        assert_eq!(selected, ["weekly"]);
+        // No repeat reads as never.
+        let none = answer(json!({"kind": "repeatOptions"}));
+        assert_eq!(none["value"][0]["isSelected"], json!(true));
+    }
+
+    /// ADEV-1189: the list picker as a checklist, favourites first, the task's lists selected.
+    #[test]
+    #[cfg(feature = "rules-browser-shell")]
+    fn adev_1189_list_toggles_are_a_checklist_with_the_task_s_lists_selected() {
+        let toggles = answer(json!({
+            "kind": "listToggles",
+            "taskListIds": ["work"],
+            "lists": [
+                {"id": "home", "name": "Home"},
+                {"id": "work", "name": "Work"},
+                {"id": "fav", "name": "Zeta", "isFavorite": true},
+                {"id": "today", "name": "Today", "isVirtual": true},
+            ],
+            "query": "",
+        }));
+        let value = &toggles["value"];
+        let ids: Vec<&str> = value["options"]
+            .as_array()
+            .expect("options")
+            .iter()
+            .map(|o| o["id"].as_str().unwrap())
+            .collect();
+        assert_eq!(ids, ["fav", "home", "work"], "{value}");
+        assert_eq!(value["selected"][0]["id"], "work");
+        assert_eq!(value["selected"][0]["isSelected"], json!(true));
+        let searched = answer(json!({
+            "kind": "listToggles", "taskListIds": [], "lists": [{"id": "home", "name": "Home"}],
+            "query": "OM",
+        }));
+        assert_eq!(searched["value"]["options"][0]["id"], "home");
     }
 }

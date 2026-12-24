@@ -7125,6 +7125,95 @@
       "type": "object"
     },
     {
+      "description": "The quick date and time picks for a due date (ADEV-1189; the app command\n`dueDateOptions`, from [`crate::rows::due_picks`]): the four dates (Today, Tomorrow, In 3\ndays, Next week) and the four times (Morning 9, Afternoon 14, Evening 18, Night 21), each\nwith the instant picking it writes and whether it is the current choice.\n\n`due_date_time` and `is_all_day` are the task's, or the editor's draft. A date pick is the\nreader's day, `n` days on, as an all-day date; a time pick is that hour on the task's own\nday. `time_zone` is an IANA name, because each pick resolves with its own day's offset.",
+      "properties": {
+        "dueDateTime": {
+          "default": null,
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isAllDay": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "dueDateOptions",
+          "type": "string"
+        },
+        "now": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "timeZone": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "now",
+        "timeZone"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The repeat picker's rows - [`crate::rows::repeat::presets`] (ADEV-1189; the app command\n`repeatOptions`): never, daily, weekly, monthly, yearly, custom, with `selected` marked.",
+      "properties": {
+        "kind": {
+          "const": "repeatOptions",
+          "type": "string"
+        },
+        "selected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Repeating"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The list picker's rows as toggles - [`crate::rows::list_picks::toggles`] (ADEV-1189; the\napp command `listPicks` with `asToggles`): every list a task can be filed in that matches\n`query`, the task's own marked selected, and the selected ones again as chips.",
+      "properties": {
+        "kind": {
+          "const": "listToggles",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "query": {
+          "default": "",
+          "type": "string"
+        },
+        "taskListIds": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Which look the app wears, from what was stored - [`crate::theme::Theme::parse`].\n\nA read normalises: anything a newer build wrote reads as the default rather than as an\nerror, because a value this build has not heard of must not leave somebody with an app\nthat will not draw.",
       "properties": {
         "kind": {
