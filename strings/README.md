@@ -112,7 +112,9 @@ rewrites the core section's files from scratch.
 First run (2026-11-14, astrid-ios `main` and astrid-web `main`): **564 keys**, 39 of them with
 arguments. Left out: 18 already core keys, 6 iOS keys that are English sentences rather than
 dotted names ("New Task"), and 2 that flatten onto a key already hoisted. Run it again as the
-clients converge; it rewrites `shared/` whole.
+clients converge; it rewrites `shared/` whole. To move one screen's words and nothing else, pass
+`--only <key prefix>[,<key prefix>]` (ADEV-1222 did, with `settings.agents`): keys under a prefix
+are refreshed, or dropped when the clients no longer share them, and the rest stay as they are.
 
 A shared argument reaches Apple as `%n$@` like every other, so an iOS lookup that passed an `Int`
 for a `%d` passes a string once it switches over.

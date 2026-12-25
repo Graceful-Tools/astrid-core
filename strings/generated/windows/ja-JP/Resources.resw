@@ -3880,6 +3880,9 @@
   <data name="settings_account_unknown" xml:space="preserve">
     <value>不明</value>
   </data>
+  <data name="settings_agents_api_description" xml:space="preserve">
+    <value>{0}がクラウドで作業します。</value>
+  </data>
   <data name="settings_agents_copied" xml:space="preserve">
     <value>コピーしました</value>
   </data>
@@ -3887,7 +3890,7 @@
     <value>MCP設定</value>
   </data>
   <data name="settings_agents_custom_subtitle" xml:space="preserve">
-    <value>OAuth + REST + SSEで自分で運用するエージェント</value>
+    <value>自分で作成して実行するエージェント。</value>
   </data>
   <data name="settings_agents_custom_title" xml:space="preserve">
     <value>カスタムエージェント</value>
@@ -3916,8 +3919,14 @@
   <data name="settings_agents_mode_webhook" xml:space="preserve">
     <value>Webhook サーバー</value>
   </data>
+  <data name="settings_agents_model_description" xml:space="preserve">
+    <value>マイタスクと非公開リストで{0}を動かすモデルを選びます。</value>
+  </data>
   <data name="settings_agents_needs_setup" xml:space="preserve">
     <value>設定が必要</value>
+  </data>
+  <data name="settings_agents_off_description" xml:space="preserve">
+    <value>リストから削除され、タスクの割り当て時に表示されません。</value>
   </data>
   <data name="settings_agents_ownership_astrid" xml:space="preserve">
     <value>{0}が実行</value>
@@ -3928,17 +3937,14 @@
   <data name="settings_agents_ownership_user" xml:space="preserve">
     <value>自分で実行</value>
   </data>
+  <data name="settings_agents_polling_description" xml:space="preserve">
+    <value>自分の{0}アプリが、{1}にしたタスクを処理します。</value>
+  </data>
   <data name="settings_agents_test_key" xml:space="preserve">
     <value>テスト</value>
   </data>
   <data name="settings_agents_title" xml:space="preserve">
     <value>AIエージェント</value>
-  </data>
-  <data name="settings_agents_transport_polling" xml:space="preserve">
-    <value>ネイティブのコーディングハーネス</value>
-  </data>
-  <data name="settings_agents_transport_sse" xml:space="preserve">
-    <value>カスタムエージェント（SSE）</value>
   </data>
   <data name="settings_agents_transport_webhook" xml:space="preserve">
     <value>Webhook サーバー</value>
@@ -3964,8 +3970,86 @@
   <data name="settings_agents_webhook_url" xml:space="preserve">
     <value>Webhook URL</value>
   </data>
-  <data name="settings_agents_your_agents" xml:space="preserve">
-    <value>あなたのエージェント</value>
+  <data name="settings_agents_webhook_description" xml:space="preserve">
+    <value>このエージェントは、自分で運用するWebhookサーバーで作業を受け取ります。</value>
+  </data>
+  <data name="settings_agents_connections_add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="settings_agents_connections_add_title_inbound" xml:space="preserve">
+    <value>{0}にアクセスできるツールを追加</value>
+  </data>
+  <data name="settings_agents_connections_add_title_outbound" xml:space="preserve">
+    <value>{0}がアクセスできるサービスを追加</value>
+  </data>
+  <data name="settings_agents_connections_agents" xml:space="preserve">
+    <value>エージェント</value>
+  </data>
+  <data name="settings_agents_connections_api" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="settings_agents_connections_api_description" xml:space="preserve">
+    <value>自分のスクリプトやアプリ用。</value>
+  </data>
+  <data name="settings_agents_connections_app_can_access" xml:space="preserve">
+    <value>{0}がアクセスできる</value>
+  </data>
+  <data name="settings_agents_connections_can_access_app" xml:space="preserve">
+    <value>{0}にアクセスできる</value>
+  </data>
+  <data name="settings_agents_connections_connect" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="settings_agents_connections_connect_title" xml:space="preserve">
+    <value>{0}を接続</value>
+  </data>
+  <data name="settings_agents_connections_done" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="settings_agents_connections_manage" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="settings_agents_connections_no_steps" xml:space="preserve">
+    <value>ここには{0}のセットアップ手順がありません。</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app" xml:space="preserve">
+    <value>独自のアプリ（OAuthアプリ）</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app_description" xml:space="preserve">
+    <value>独自のリダイレクトアドレスと権限を持つOAuthアプリを手動で作成します。</value>
+  </data>
+  <data name="settings_agents_connections_paste_this" xml:space="preserve">
+    <value>これを貼り付け</value>
+  </data>
+  <data name="settings_agents_connections_search" xml:space="preserve">
+    <value>ツールを検索</value>
+  </data>
+  <data name="settings_agents_connections_something_else" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="settings_agents_connections_something_else_description" xml:space="preserve">
+    <value>スクリプト、サーバー、カスタムエージェント、または独自のアプリ。</value>
+  </data>
+  <data name="settings_agents_connections_test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="settings_agents_connections_title" xml:space="preserve">
+    <value>エージェントと接続</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent" xml:space="preserve">
+    <value>{0}として動作</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent_description" xml:space="preserve">
+    <value>その操作はこのエージェントとして表示され、接続はエージェントに登録されます。</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me" xml:space="preserve">
+    <value>自分として動作</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me_description" xml:space="preserve">
+    <value>あなたができることを実行でき、その操作はあなたのものとして表示されます。</value>
+  </data>
+  <data name="settings_agents_connections_works_as_title" xml:space="preserve">
+    <value>{0}はあなたとして動作しますか、それともエージェントとしてですか？</value>
   </data>
   <data name="settings_appearance_email_to_task" xml:space="preserve">
     <value>メールからタスク作成</value>
@@ -4128,9 +4212,6 @@
   </data>
   <data name="settings_openclaw_status_idle" xml:space="preserve">
     <value>アイドル</value>
-  </data>
-  <data name="settings_openclaw_subtitle" xml:space="preserve">
-    <value>独自のAIエージェントを接続</value>
   </data>
   <data name="settings_openclaw_title" xml:space="preserve">
     <value>カスタムエージェント</value>

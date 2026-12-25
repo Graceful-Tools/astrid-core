@@ -3880,6 +3880,9 @@
   <data name="settings_account_unknown" xml:space="preserve">
     <value>Sconosciuto</value>
   </data>
+  <data name="settings_agents_api_description" xml:space="preserve">
+    <value>{0} fa il lavoro nel cloud.</value>
+  </data>
   <data name="settings_agents_copied" xml:space="preserve">
     <value>Copiato</value>
   </data>
@@ -3887,7 +3890,7 @@
     <value>Configurazione MCP</value>
   </data>
   <data name="settings_agents_custom_subtitle" xml:space="preserve">
-    <value>Agenti gestiti da te tramite OAuth + REST + SSE</value>
+    <value>Agenti che crei ed esegui tu.</value>
   </data>
   <data name="settings_agents_custom_title" xml:space="preserve">
     <value>Agenti personalizzati</value>
@@ -3916,8 +3919,14 @@
   <data name="settings_agents_mode_webhook" xml:space="preserve">
     <value>Server webhook</value>
   </data>
+  <data name="settings_agents_model_description" xml:space="preserve">
+    <value>Scegli il modello che alimenta {0} per Le Mie Attività e le tue liste private.</value>
+  </data>
   <data name="settings_agents_needs_setup" xml:space="preserve">
     <value>Da configurare</value>
+  </data>
+  <data name="settings_agents_off_description" xml:space="preserve">
+    <value>Rimosso dalle tue liste e nascosto quando assegni attività.</value>
   </data>
   <data name="settings_agents_ownership_astrid" xml:space="preserve">
     <value>Lo esegue {0}</value>
@@ -3928,23 +3937,20 @@
   <data name="settings_agents_ownership_user" xml:space="preserve">
     <value>Lo eseguo io</value>
   </data>
+  <data name="settings_agents_polling_description" xml:space="preserve">
+    <value>La tua app {0} prende in carico le attività che contrassegni come {1}.</value>
+  </data>
   <data name="settings_agents_test_key" xml:space="preserve">
-    <value>Testa</value>
+    <value>Prova</value>
   </data>
   <data name="settings_agents_title" xml:space="preserve">
     <value>Agenti IA</value>
-  </data>
-  <data name="settings_agents_transport_polling" xml:space="preserve">
-    <value>Harness di programmazione nativo</value>
-  </data>
-  <data name="settings_agents_transport_sse" xml:space="preserve">
-    <value>Custom Agent (SSE)</value>
   </data>
   <data name="settings_agents_transport_webhook" xml:space="preserve">
     <value>Server webhook</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>Attivo</value>
+    <value>Attiva</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>Disattivato</value>
@@ -3964,8 +3970,86 @@
   <data name="settings_agents_webhook_url" xml:space="preserve">
     <value>URL webhook</value>
   </data>
-  <data name="settings_agents_your_agents" xml:space="preserve">
-    <value>I tuoi agenti</value>
+  <data name="settings_agents_webhook_description" xml:space="preserve">
+    <value>Questo agente riceve il lavoro su un server webhook gestito da te.</value>
+  </data>
+  <data name="settings_agents_connections_add" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="settings_agents_connections_add_title_inbound" xml:space="preserve">
+    <value>Aggiungi uno strumento che può accedere a {0}</value>
+  </data>
+  <data name="settings_agents_connections_add_title_outbound" xml:space="preserve">
+    <value>Aggiungi un servizio a cui {0} può accedere</value>
+  </data>
+  <data name="settings_agents_connections_agents" xml:space="preserve">
+    <value>Agenti</value>
+  </data>
+  <data name="settings_agents_connections_api" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="settings_agents_connections_api_description" xml:space="preserve">
+    <value>Per i tuoi script e le tue app.</value>
+  </data>
+  <data name="settings_agents_connections_app_can_access" xml:space="preserve">
+    <value>{0} può accedere a</value>
+  </data>
+  <data name="settings_agents_connections_can_access_app" xml:space="preserve">
+    <value>Può accedere a {0}</value>
+  </data>
+  <data name="settings_agents_connections_connect" xml:space="preserve">
+    <value>Collega</value>
+  </data>
+  <data name="settings_agents_connections_connect_title" xml:space="preserve">
+    <value>Collega {0}</value>
+  </data>
+  <data name="settings_agents_connections_done" xml:space="preserve">
+    <value>Fine</value>
+  </data>
+  <data name="settings_agents_connections_manage" xml:space="preserve">
+    <value>Gestisci</value>
+  </data>
+  <data name="settings_agents_connections_no_steps" xml:space="preserve">
+    <value>Non ci sono passaggi di configurazione per {0} qui.</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app" xml:space="preserve">
+    <value>La tua app (app OAuth)</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app_description" xml:space="preserve">
+    <value>Crea un’app OAuth a mano con i suoi indirizzi di reindirizzamento e permessi.</value>
+  </data>
+  <data name="settings_agents_connections_paste_this" xml:space="preserve">
+    <value>Incolla questo</value>
+  </data>
+  <data name="settings_agents_connections_search" xml:space="preserve">
+    <value>Cerca strumenti</value>
+  </data>
+  <data name="settings_agents_connections_something_else" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="settings_agents_connections_something_else_description" xml:space="preserve">
+    <value>Uno script, un server, un agente personalizzato o la tua app.</value>
+  </data>
+  <data name="settings_agents_connections_test" xml:space="preserve">
+    <value>Prova</value>
+  </data>
+  <data name="settings_agents_connections_title" xml:space="preserve">
+    <value>Agenti e connessioni</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent" xml:space="preserve">
+    <value>Lavora come {0}</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent_description" xml:space="preserve">
+    <value>Le sue azioni appaiono come questo agente e il collegamento è archiviato sull’agente.</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me" xml:space="preserve">
+    <value>Lavora come me</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me_description" xml:space="preserve">
+    <value>Può fare ciò che puoi fare tu e le sue azioni appaiono come tue.</value>
+  </data>
+  <data name="settings_agents_connections_works_as_title" xml:space="preserve">
+    <value>{0} lavora come te o come un agente?</value>
   </data>
   <data name="settings_appearance_email_to_task" xml:space="preserve">
     <value>Email-a-Compito</value>
@@ -4128,9 +4212,6 @@
   </data>
   <data name="settings_openclaw_status_idle" xml:space="preserve">
     <value>Inattivo</value>
-  </data>
-  <data name="settings_openclaw_subtitle" xml:space="preserve">
-    <value>Connetti i tuoi agenti IA</value>
   </data>
   <data name="settings_openclaw_title" xml:space="preserve">
     <value>Agenti personalizzati</value>

@@ -2212,6 +2212,12 @@
         "settingsPages.emailVerification.unknownEmail"
       ]
     },
+    "settings.agents.api_description": {
+      "ios": "settings.agents.api_description",
+      "web": [
+        "settingsPages.aiAgents.hub.apiModeDescription"
+      ]
+    },
     "settings.agents.copied": {
       "ios": "settings.agents.copied",
       "web": [
@@ -2284,10 +2290,22 @@
         "settingsPages.connections.categories.webhook"
       ]
     },
+    "settings.agents.model.description": {
+      "ios": "settings.agents.model.description",
+      "web": [
+        "settingsPages.aiAgents.astrid.chooseModelHint"
+      ]
+    },
     "settings.agents.needs_setup": {
       "ios": "settings.agents.needs_setup",
       "web": [
         "settingsPages.aiAgents.hub.needsSetup"
+      ]
+    },
+    "settings.agents.off_description": {
+      "ios": "settings.agents.off_description",
+      "web": [
+        "settingsPages.aiAgents.hub.offModeDescription"
       ]
     },
     "settings.agents.ownership.astrid": {
@@ -2308,9 +2326,17 @@
         "settingsPages.aiAgents.yourAgents.selfRuns"
       ]
     },
+    "settings.agents.polling_description": {
+      "ios": "settings.agents.polling_description",
+      "web": [
+        "settingsPages.aiAgents.hub.pollingModeDescription"
+      ]
+    },
     "settings.agents.test_key": {
       "ios": "settings.agents.test_key",
       "web": [
+        "projectMode.connections.test",
+        "settingsPages.agentsConnections.flows.test",
         "settingsPages.aiAgents.hub.testKey",
         "settingsPages.aiAgents.runtime.stepTest",
         "settingsPages.apiAccess.apps.test"
@@ -2323,18 +2349,6 @@
         "settingsPages.aiAgents.title"
       ]
     },
-    "settings.agents.transport.polling": {
-      "ios": "settings.agents.transport.polling",
-      "web": [
-        "settingsPages.aiAgents.hub.transportNative"
-      ]
-    },
-    "settings.agents.transport.sse": {
-      "ios": "settings.agents.transport.sse",
-      "web": [
-        "settingsPages.aiAgents.hub.transportSse"
-      ]
-    },
     "settings.agents.transport.webhook": {
       "ios": "settings.agents.transport.webhook",
       "web": [
@@ -2344,6 +2358,7 @@
     "settings.agents.webhook.active": {
       "ios": "settings.agents.webhook.active",
       "web": [
+        "admin.runtimeBindings.states.active",
         "settingsPages.connections.status.active",
         "settingsPages.customAgents.status.active"
       ]
@@ -2385,10 +2400,186 @@
         "settingsPages.aiAgents.webhook.urlLabel"
       ]
     },
-    "settings.agents.your_agents": {
-      "ios": "settings.agents.your_agents",
+    "settings.agents.webhook_description": {
+      "ios": "settings.agents.webhook_description",
       "web": [
-        "settingsPages.aiAgents.yourAgents.title"
+        "settingsPages.agentsConnections.flows.webhookManage"
+      ]
+    },
+    "settings.agents_connections.add": {
+      "ios": "settings.agents_connections.add",
+      "web": [
+        "actions.add",
+        "common.add",
+        "projectMode.experiment.add",
+        "settingsPages.agentsConnections.flows.add.button",
+        "tasks.decisionComposer.add"
+      ]
+    },
+    "settings.agents_connections.add_title_inbound": {
+      "ios": "settings.agents_connections.add_title_inbound",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.titleInbound"
+      ]
+    },
+    "settings.agents_connections.add_title_outbound": {
+      "ios": "settings.agents_connections.add_title_outbound",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.titleOutbound"
+      ]
+    },
+    "settings.agents_connections.agents": {
+      "ios": "settings.agents_connections.agents",
+      "web": [
+        "admin.runtimeBindings.agents",
+        "settingsPages.agentsConnections.sections.agents.title"
+      ]
+    },
+    "settings.agents_connections.api": {
+      "ios": "settings.agents_connections.api",
+      "web": [
+        "settingsPages.agentsConnections.api.title"
+      ]
+    },
+    "settings.agents_connections.api_description": {
+      "ios": "settings.agents_connections.api_description",
+      "web": [
+        "settingsPages.agentsConnections.api.description"
+      ]
+    },
+    "settings.agents_connections.app_can_access": {
+      "ios": "settings.agents_connections.app_can_access",
+      "web": [
+        "settingsPages.agentsConnections.sections.appCanAccess.title"
+      ]
+    },
+    "settings.agents_connections.can_access_app": {
+      "ios": "settings.agents_connections.can_access_app",
+      "web": [
+        "settingsPages.agentsConnections.sections.canAccessApp.title"
+      ]
+    },
+    "settings.agents_connections.connect": {
+      "ios": "settings.agents_connections.connect",
+      "web": [
+        "listSettings.admin.connect",
+        "projectMode.goals.sourceConnect",
+        "settingsPages.agentsConnections.flows.connect",
+        "settingsPages.agentsConnections.syncServices.connect",
+        "settingsPages.aiAgents.runtime.stepConnect"
+      ]
+    },
+    "settings.agents_connections.connect_title": {
+      "ios": "settings.agents_connections.connect_title",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.connect"
+      ]
+    },
+    "settings.agents_connections.done": {
+      "ios": "settings.agents_connections.done",
+      "web": [
+        "actions.done",
+        "board.status.done",
+        "richTextInput.taskDone",
+        "settingsPages.agentsConnections.flows.done",
+        "settingsPages.connections.rotate.done",
+        "settingsPages.customAgents.credentials.done",
+        "tasks.completed"
+      ]
+    },
+    "settings.agents_connections.manage": {
+      "ios": "settings.agents_connections.manage",
+      "web": [
+        "settingsPages.agentsConnections.flows.manage",
+        "settingsPages.agentsConnections.providerKeys.manage"
+      ]
+    },
+    "settings.agents_connections.no_steps": {
+      "ios": "settings.agents_connections.no_steps",
+      "web": [
+        "settingsPages.agentsConnections.flows.connectAgent.noSteps"
+      ]
+    },
+    "settings.agents_connections.oauth_app": {
+      "ios": "settings.agents_connections.oauth_app",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.oauthApp.title"
+      ]
+    },
+    "settings.agents_connections.oauth_app_description": {
+      "ios": "settings.agents_connections.oauth_app_description",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.oauthApp.description"
+      ]
+    },
+    "settings.agents_connections.paste_this": {
+      "ios": "settings.agents_connections.paste_this",
+      "web": [
+        "settingsPages.agentsConnections.flows.snippet"
+      ]
+    },
+    "settings.agents_connections.search": {
+      "ios": "settings.agents_connections.search",
+      "web": [
+        "settingsPages.agentsConnections.flows.add.searchPlaceholder"
+      ]
+    },
+    "settings.agents_connections.something_else": {
+      "ios": "settings.agents_connections.something_else",
+      "web": [
+        "settingsPages.agentsConnections.somethingElse.title"
+      ]
+    },
+    "settings.agents_connections.something_else_description": {
+      "ios": "settings.agents_connections.something_else_description",
+      "web": [
+        "settingsPages.agentsConnections.somethingElse.description"
+      ]
+    },
+    "settings.agents_connections.test": {
+      "ios": "settings.agents_connections.test",
+      "web": [
+        "projectMode.connections.test",
+        "settingsPages.agentsConnections.flows.test",
+        "settingsPages.aiAgents.hub.testKey",
+        "settingsPages.aiAgents.runtime.stepTest",
+        "settingsPages.apiAccess.apps.test"
+      ]
+    },
+    "settings.agents_connections.title": {
+      "ios": "settings.agents_connections.title",
+      "web": [
+        "settingsPages.agentsConnections.title"
+      ]
+    },
+    "settings.agents_connections.works_as_agent": {
+      "ios": "settings.agents_connections.works_as_agent",
+      "web": [
+        "settingsPages.agentsConnections.flows.worksAs.agent"
+      ]
+    },
+    "settings.agents_connections.works_as_agent_description": {
+      "ios": "settings.agents_connections.works_as_agent_description",
+      "web": [
+        "settingsPages.agentsConnections.flows.worksAs.agentDescription"
+      ]
+    },
+    "settings.agents_connections.works_as_me": {
+      "ios": "settings.agents_connections.works_as_me",
+      "web": [
+        "settingsPages.agentsConnections.flows.worksAs.me"
+      ]
+    },
+    "settings.agents_connections.works_as_me_description": {
+      "ios": "settings.agents_connections.works_as_me_description",
+      "web": [
+        "settingsPages.agentsConnections.flows.worksAs.meDescription"
+      ]
+    },
+    "settings.agents_connections.works_as_title": {
+      "ios": "settings.agents_connections.works_as_title",
+      "web": [
+        "settingsPages.agentsConnections.flows.worksAs.title"
       ]
     },
     "settings.appearance.email_to_task": {
@@ -2729,12 +2920,6 @@
       "ios": "settings.openclaw.status.idle",
       "web": [
         "settingsPages.customAgents.status.idle"
-      ]
-    },
-    "settings.openclaw.subtitle": {
-      "ios": "settings.openclaw.subtitle",
-      "web": [
-        "settingsPages.aiAgents.hub.customAgentsDescription"
       ]
     },
     "settings.openclaw.title": {

@@ -3880,6 +3880,9 @@
   <data name="settings_account_unknown" xml:space="preserve">
     <value>未知</value>
   </data>
+  <data name="settings_agents_api_description" xml:space="preserve">
+    <value>{0} 在云端完成工作。</value>
+  </data>
   <data name="settings_agents_copied" xml:space="preserve">
     <value>已复制</value>
   </data>
@@ -3887,7 +3890,7 @@
     <value>MCP 配置</value>
   </data>
   <data name="settings_agents_custom_subtitle" xml:space="preserve">
-    <value>你通过 OAuth + REST + SSE 运营的智能体</value>
+    <value>你自己创建和运行的智能体。</value>
   </data>
   <data name="settings_agents_custom_title" xml:space="preserve">
     <value>自定义智能体</value>
@@ -3916,8 +3919,14 @@
   <data name="settings_agents_mode_webhook" xml:space="preserve">
     <value>Webhook 服务器</value>
   </data>
+  <data name="settings_agents_model_description" xml:space="preserve">
+    <value>选择在“我的任务”和你的私人列表中为 {0} 提供支持的模型。</value>
+  </data>
   <data name="settings_agents_needs_setup" xml:space="preserve">
     <value>需要设置</value>
+  </data>
+  <data name="settings_agents_off_description" xml:space="preserve">
+    <value>从你的列表中移除，并在分配任务时隐藏。</value>
   </data>
   <data name="settings_agents_ownership_astrid" xml:space="preserve">
     <value>由 {0} 运行</value>
@@ -3928,23 +3937,20 @@
   <data name="settings_agents_ownership_user" xml:space="preserve">
     <value>由我运行</value>
   </data>
+  <data name="settings_agents_polling_description" xml:space="preserve">
+    <value>你自己的 {0} 应用会处理你标记为 {1} 的任务。</value>
+  </data>
   <data name="settings_agents_test_key" xml:space="preserve">
     <value>测试</value>
   </data>
   <data name="settings_agents_title" xml:space="preserve">
     <value>AI 智能体</value>
   </data>
-  <data name="settings_agents_transport_polling" xml:space="preserve">
-    <value>原生编程 harness</value>
-  </data>
-  <data name="settings_agents_transport_sse" xml:space="preserve">
-    <value>自定义智能体 (SSE)</value>
-  </data>
   <data name="settings_agents_transport_webhook" xml:space="preserve">
     <value>Webhook 服务器</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>活跃</value>
+    <value>活动</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>已禁用</value>
@@ -3964,8 +3970,86 @@
   <data name="settings_agents_webhook_url" xml:space="preserve">
     <value>Webhook URL</value>
   </data>
-  <data name="settings_agents_your_agents" xml:space="preserve">
-    <value>你的智能体</value>
+  <data name="settings_agents_webhook_description" xml:space="preserve">
+    <value>此智能体通过你托管的 webhook 服务器接收工作。</value>
+  </data>
+  <data name="settings_agents_connections_add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="settings_agents_connections_add_title_inbound" xml:space="preserve">
+    <value>添加可访问 {0} 的工具</value>
+  </data>
+  <data name="settings_agents_connections_add_title_outbound" xml:space="preserve">
+    <value>添加 {0} 可访问的服务</value>
+  </data>
+  <data name="settings_agents_connections_agents" xml:space="preserve">
+    <value>智能体</value>
+  </data>
+  <data name="settings_agents_connections_api" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="settings_agents_connections_api_description" xml:space="preserve">
+    <value>用于你自己的脚本和应用。</value>
+  </data>
+  <data name="settings_agents_connections_app_can_access" xml:space="preserve">
+    <value>{0} 可访问</value>
+  </data>
+  <data name="settings_agents_connections_can_access_app" xml:space="preserve">
+    <value>可访问 {0}</value>
+  </data>
+  <data name="settings_agents_connections_connect" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="settings_agents_connections_connect_title" xml:space="preserve">
+    <value>连接 {0}</value>
+  </data>
+  <data name="settings_agents_connections_done" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="settings_agents_connections_manage" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="settings_agents_connections_no_steps" xml:space="preserve">
+    <value>此处没有 {0} 的设置步骤。</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app" xml:space="preserve">
+    <value>你自己的应用（OAuth 应用）</value>
+  </data>
+  <data name="settings_agents_connections_oauth_app_description" xml:space="preserve">
+    <value>手动创建具有自己的重定向地址和权限的 OAuth 应用。</value>
+  </data>
+  <data name="settings_agents_connections_paste_this" xml:space="preserve">
+    <value>粘贴此内容</value>
+  </data>
+  <data name="settings_agents_connections_search" xml:space="preserve">
+    <value>搜索工具</value>
+  </data>
+  <data name="settings_agents_connections_something_else" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="settings_agents_connections_something_else_description" xml:space="preserve">
+    <value>脚本、服务器、自定义代理或你自己的应用。</value>
+  </data>
+  <data name="settings_agents_connections_test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="settings_agents_connections_title" xml:space="preserve">
+    <value>代理与连接</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent" xml:space="preserve">
+    <value>以 {0} 的身份工作</value>
+  </data>
+  <data name="settings_agents_connections_works_as_agent_description" xml:space="preserve">
+    <value>其操作显示为此代理，连接归档在该代理下。</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me" xml:space="preserve">
+    <value>以我的身份工作</value>
+  </data>
+  <data name="settings_agents_connections_works_as_me_description" xml:space="preserve">
+    <value>它可以做你能做的事，其操作显示为你的操作。</value>
+  </data>
+  <data name="settings_agents_connections_works_as_title" xml:space="preserve">
+    <value>{0} 以你的身份工作，还是以代理身份工作？</value>
   </data>
   <data name="settings_appearance_email_to_task" xml:space="preserve">
     <value>邮件转任务</value>
@@ -4128,9 +4212,6 @@
   </data>
   <data name="settings_openclaw_status_idle" xml:space="preserve">
     <value>空闲</value>
-  </data>
-  <data name="settings_openclaw_subtitle" xml:space="preserve">
-    <value>连接您自己的 AI 代理</value>
   </data>
   <data name="settings_openclaw_title" xml:space="preserve">
     <value>自定义智能体</value>
