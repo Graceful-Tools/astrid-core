@@ -4738,7 +4738,7 @@ fn composer_cases() -> Vec<Case> {
                     "statusRole": "doing", "viewer": viewer, "widthClass": "compact" }),
             ok(json!({
                 "canAdd": true, "copyOnly": false, "placement": "inline", "layout": "oneColumn",
-                "placeholder": prompt("tasks.addNewTask", Value::Null),
+                "placeholder": prompt("tasks.addTaskPlaceholder", Value::Null),
                 "defaults": { "listId": "a", "statusRole": "doing", "followsPickedList": false },
                 "rows": sheet(&["who", "priority", "due"]), "afterCreate": "stay",
             })),

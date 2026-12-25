@@ -2312,7 +2312,8 @@ followsPickedList }`, `rows`, `afterCreate`.
   own value. `wide` stays `inline` (X8: the Mac's list composer is on top); a board column and the
   share sheet are always inline, and so is the global entry above `compact`. Layout follows the
   width class; the placeholder is `quick_add::placeholder`'s answer, and both bottom placements
-  answer "Add a task" (`tasks.addTaskPlaceholder`). A client that draws `columnFooter` opens the
+  answer "Add a task" (`tasks.addTaskPlaceholder`), and so does a `compact` board column (the
+  iPhone's, ADEV-1239). A client that draws `columnFooter` opens the
   `#list` suggestions and the options sheet upward.
 - **Rows**, in order, ids `list`, `who`, `priority`, `due`. `list` (with `choices`, the
   destinations the viewer may add to) only where there is something to choose: more than one

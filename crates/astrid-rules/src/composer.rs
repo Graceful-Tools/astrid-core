@@ -236,7 +236,13 @@ pub fn composer(input: &Input) -> Composer {
         Surface::List | Surface::BoardColumn => input.list.as_deref().map(|l| l.name.as_str()),
         _ => None,
     };
-    let prompt = placeholder(placement, Some(layout), list_name);
+    // ADEV-1239: the iPhone's board column says "Add a task", as its list bar does.
+    let board_column = matches!(surface, Surface::BoardColumn | Surface::ProjectBoardColumn);
+    let prompt = if board_column && input.width_class == WidthClass::Compact {
+        placeholder(Placement::FixedBottom, Some(layout), None)
+    } else {
+        placeholder(placement, Some(layout), list_name)
+    };
 
     let shows_list_row = can_add
         && match surface {
@@ -406,6 +412,27 @@ mod tests {
         assert_eq!(composer.placement, "inline");
         assert_eq!(composer.defaults.status_role.as_deref(), Some("doing"));
         assert_eq!(composer.after_create, AfterCreate::Stay);
+    }
+
+    /// ADEV-1239: the iPhone's column add bar says "Add a task", not "Add a new task".
+    #[test]
+    fn a_compact_board_column_says_add_a_task_adev_1239() {
+        for surface in [Surface::BoardColumn, Surface::ProjectBoardColumn] {
+            let composer = composer(&Input {
+                surface,
+                list: Some(Box::new(owned("a", "Work"))),
+                lists: vec![owned("a", "Work")],
+                status_role: Some("doing".to_string()),
+                viewer: Viewer {
+                    user_id: Some("me".to_string()),
+                },
+                width_class: WidthClass::Compact,
+            });
+            assert_eq!(
+                composer.placeholder.key, "tasks.addTaskPlaceholder",
+                "{surface:?}"
+            );
+        }
     }
 
     #[test]
