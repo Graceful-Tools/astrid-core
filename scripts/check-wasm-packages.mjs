@@ -89,6 +89,8 @@ const browserKinds = [
   // ADEV-1189: the repeat and list pickers' rows. `dueDateOptions` stays server-side: it needs the
   // zone table that the browser build leaves out.
   'repeatOptions', 'listToggles',
+  // ADEV-1240: which view a chosen list opens in.
+  'listOpening',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
 const webKinds = [...webPkg.kinds()]

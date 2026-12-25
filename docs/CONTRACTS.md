@@ -2582,6 +2582,23 @@ trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nea
   the row moves, `gesture.swipe-commit-distance` (80) or a predicted end past
   `gesture.swipe-commit-predicted` (200) to commit. The fixture's `thresholds` names them.
 
+### Which view a chosen list opens in (ADEV-1240)
+
+`list_opening`; rule `listOpening`; fixture `contracts/fixtures/list-opening.json` (generated here;
+in the browser build too). Input: `hasBoard`, `wide` (the wide size class), `touch` (the primary
+pointer is a finger) and `namesTask`; absent is no. Answer: `{ view }`, one of `board`, `list` and
+`keep` (leave the view as it is).
+
+- **A phone or tablet opens a project's list on its board**, every time it is chosen, upright or on
+  its side: iOS checks neither the size class nor the orientation (`TaskListView.swift`,
+  `.onChange(of: selectedListId)`).
+- **A wide window with a mouse keeps the view last used**, as the Mac app does (`MacRootView.swift`,
+  `contentMode`). The finger tells it from a tablet on its side, which is as wide.
+- **A narrow window with a mouse** has the phone's layout, so it opens the board as a phone does.
+- **A list with no board** opens as rows, and **a link that names a task** opens that task's
+  details and leaves the view alone.
+- It answers only the moment of choosing. Within the list the person switches freely.
+
 ### Headers
 
 - **No large title collapses on scroll.** The list's header is the floating `SurfaceHeader` card,

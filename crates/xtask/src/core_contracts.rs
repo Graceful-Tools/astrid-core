@@ -52,6 +52,7 @@ pub const CORE_OWNED: &[&str] = &[
     "list-settings.json",
     "selection.json",
     "row-swipe.json",
+    "list-opening.json",
     "status-filter.json",
 ];
 
@@ -4601,6 +4602,78 @@ pub fn row_swipe_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `list-opening.json` records (ADEV-1240): which view a chosen list opens in.
+fn list_opening_cases() -> Vec<Case> {
+    let request = |has_board: bool, wide: bool, touch: bool, names_task: bool| {
+        json!({
+            "kind": "listOpening", "hasBoard": has_board, "wide": wide, "touch": touch,
+            "namesTask": names_task,
+        })
+    };
+    let opens = |view: &str| ok(json!({ "view": view }));
+    vec![
+        case(
+            "phone-or-upright-tablet/opens-the-board",
+            "listOpening",
+            request(true, false, true, false),
+            opens("board"),
+        ),
+        case(
+            "tablet-on-its-side/opens-the-board-too",
+            "listOpening",
+            request(true, true, true, false),
+            opens("board"),
+        ),
+        case(
+            "wide-window-with-a-mouse/keeps-the-view-last-used",
+            "listOpening",
+            request(true, true, false, false),
+            opens("keep"),
+        ),
+        case(
+            "narrow-window-with-a-mouse/opens-the-board-as-a-phone-does",
+            "listOpening",
+            request(true, false, false, false),
+            opens("board"),
+        ),
+        case(
+            "no-board/opens-as-rows",
+            "listOpening",
+            request(false, false, true, false),
+            opens("list"),
+        ),
+        case(
+            "no-board-on-a-wide-window/opens-as-rows",
+            "listOpening",
+            request(false, true, false, false),
+            opens("list"),
+        ),
+        case(
+            "link-names-a-task/leaves-the-view-alone",
+            "listOpening",
+            request(true, false, true, true),
+            opens("keep"),
+        ),
+        case(
+            "only-has-board-given/opens-the-board",
+            "listOpening",
+            json!({ "kind": "listOpening", "hasBoard": true }),
+            opens("board"),
+        ),
+    ]
+}
+
+/// The text of `list-opening.json` (ADEV-1240).
+pub fn list_opening_fixture() -> Result<String, String> {
+    render(
+        list_opening_cases(),
+        "crates/astrid-rules/src/list_opening.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/list_opening.rs — core-first (ADEV-1240). On a phone or tablet a list with a board opens on its board each time it is chosen, upright or on its side (iOS TaskListView.swift, .onChange(of: selectedListId)); a wide window with a mouse keeps the view last used (the Mac app's contentMode). docs/CONTRACTS.md, the ADEV-1240 section.",
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -5992,6 +6065,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("list-settings.json", list_settings_fixture()?),
         ("selection.json", selection_fixture()?),
         ("row-swipe.json", row_swipe_fixture()?),
+        ("list-opening.json", list_opening_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
     ])
 }

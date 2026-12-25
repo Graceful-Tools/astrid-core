@@ -265,6 +265,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "selectionPlan",
         // ADEV-1100: a task row's swipe actions, asked as the row draws.
         "rowSwipe",
+        // ADEV-1240: which view a chosen list opens in.
+        "listOpening",
         "rows",
         "searchParse",
         "smartParse",
