@@ -3950,7 +3950,7 @@
     <value>Webhook 服务器</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>活动</value>
+    <value>活跃</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>已禁用</value>

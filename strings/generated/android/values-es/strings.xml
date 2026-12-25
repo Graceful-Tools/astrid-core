@@ -598,7 +598,7 @@
     <string name="settings_agents_test_key">Probar</string>
     <string name="settings_agents_title">Agentes de IA</string>
     <string name="settings_agents_transport_webhook">Servidor webhook</string>
-    <string name="settings_agents_webhook_active">Activa</string>
+    <string name="settings_agents_webhook_active">Activo</string>
     <string name="settings_agents_webhook_disabled">Desactivado</string>
     <string name="settings_agents_webhook_enabled">Activado</string>
     <string name="settings_agents_webhook_failures">Fallos: %1$s</string>

@@ -585,7 +585,7 @@
   "settings_agents_test_key": "測試",
   "settings_agents_title": "AI 代理",
   "settings_agents_transport_webhook": "Webhook 伺服器",
-  "settings_agents_webhook_active": "啟用中",
+  "settings_agents_webhook_active": "使用中",
   "settings_agents_webhook_disabled": "已停用",
   "settings_agents_webhook_enabled": "已啟用",
   "settings_agents_webhook_failures": "{count} 次失敗",

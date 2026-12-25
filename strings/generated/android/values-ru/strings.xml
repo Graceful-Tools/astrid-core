@@ -594,7 +594,7 @@
     <string name="settings_agents_test_key">Проверить</string>
     <string name="settings_agents_title">ИИ-агенты</string>
     <string name="settings_agents_transport_webhook">Сервер вебхуков</string>
-    <string name="settings_agents_webhook_active">Активна</string>
+    <string name="settings_agents_webhook_active">Активно</string>
     <string name="settings_agents_webhook_disabled">Отключено</string>
     <string name="settings_agents_webhook_enabled">Включено</string>
     <string name="settings_agents_webhook_failures">Сбоев: %1$s</string>

@@ -594,7 +594,7 @@
     <string name="settings_agents_test_key">測試</string>
     <string name="settings_agents_title">AI 代理</string>
     <string name="settings_agents_transport_webhook">Webhook 伺服器</string>
-    <string name="settings_agents_webhook_active">啟用中</string>
+    <string name="settings_agents_webhook_active">使用中</string>
     <string name="settings_agents_webhook_disabled">已停用</string>
     <string name="settings_agents_webhook_enabled">已啟用</string>
     <string name="settings_agents_webhook_failures">%1$s 次失敗</string>

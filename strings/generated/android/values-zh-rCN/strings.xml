@@ -594,7 +594,7 @@
     <string name="settings_agents_test_key">测试</string>
     <string name="settings_agents_title">AI 智能体</string>
     <string name="settings_agents_transport_webhook">Webhook 服务器</string>
-    <string name="settings_agents_webhook_active">活动</string>
+    <string name="settings_agents_webhook_active">活跃</string>
     <string name="settings_agents_webhook_disabled">已禁用</string>
     <string name="settings_agents_webhook_enabled">已启用</string>
     <string name="settings_agents_webhook_failures">%1$s 次失败</string>

@@ -585,7 +585,7 @@
   "settings_agents_test_key": "测试",
   "settings_agents_title": "AI 智能体",
   "settings_agents_transport_webhook": "Webhook 服务器",
-  "settings_agents_webhook_active": "活动",
+  "settings_agents_webhook_active": "活跃",
   "settings_agents_webhook_disabled": "已禁用",
   "settings_agents_webhook_enabled": "已启用",
   "settings_agents_webhook_failures": "{count} 次失败",

@@ -595,10 +595,10 @@
     <string name="settings_agents_ownership_off">Disattivato</string>
     <string name="settings_agents_ownership_user">Lo eseguo io</string>
     <string name="settings_agents_polling_description">La tua app %1$s prende in carico le attività che contrassegni come %2$s.</string>
-    <string name="settings_agents_test_key">Prova</string>
+    <string name="settings_agents_test_key">Testa</string>
     <string name="settings_agents_title">Agenti IA</string>
     <string name="settings_agents_transport_webhook">Server webhook</string>
-    <string name="settings_agents_webhook_active">Attiva</string>
+    <string name="settings_agents_webhook_active">Attivo</string>
     <string name="settings_agents_webhook_disabled">Disattivato</string>
     <string name="settings_agents_webhook_enabled">Attivato</string>
     <string name="settings_agents_webhook_failures">Errori: %1$s</string>

@@ -371,7 +371,7 @@
   "settings.agents.test_key": "Probar",
   "settings.agents.title": "Agentes de IA",
   "settings.agents.transport.webhook": "Servidor webhook",
-  "settings.agents.webhook.active": "Activa",
+  "settings.agents.webhook.active": "Activo",
   "settings.agents.webhook.disabled": "Desactivado",
   "settings.agents.webhook.enabled": "Activado",
   "settings.agents.webhook.failures": "Fallos: {count}",

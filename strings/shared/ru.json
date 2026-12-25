@@ -371,7 +371,7 @@
   "settings.agents.test_key": "Проверить",
   "settings.agents.title": "ИИ-агенты",
   "settings.agents.transport.webhook": "Сервер вебхуков",
-  "settings.agents.webhook.active": "Активна",
+  "settings.agents.webhook.active": "Активно",
   "settings.agents.webhook.disabled": "Отключено",
   "settings.agents.webhook.enabled": "Включено",
   "settings.agents.webhook.failures": "Сбоев: {count}",

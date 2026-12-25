@@ -115,6 +115,7 @@ dotted names ("New Task"), and 2 that flatten onto a key already hoisted. Run it
 clients converge; it rewrites `shared/` whole. To move one screen's words and nothing else, pass
 `--only <key prefix>[,<key prefix>]` (ADEV-1222 did, with `settings.agents`): keys under a prefix
 are refreshed, or dropped when the clients no longer share them, and the rest stay as they are.
+A refreshed key whose English has not changed keeps the translations it already has here.
 
 A shared argument reaches Apple as `%n$@` like every other, so an iOS lookup that passed an `Int`
 for a `%d` passes a string once it switches over.

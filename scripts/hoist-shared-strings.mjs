@@ -327,10 +327,20 @@ writeFileSync(
     englishOnly: provenance('englishOnly', written.filter((key) => englishOnly.includes(key))),
   }),
 )
+// A refresh does not reopen a translation this catalog has settled: while the English is the same,
+// a key keeps the words it has, unless those are still English.
+const settled = only
+  ? Object.fromEntries(LOCALES.map(({ tag }) => [tag, JSON.parse(readFileSync(join(out, `${tag}.json`), 'utf8'))]))
+  : {}
+const word = (tag, key) => {
+  const { values } = hoisted.get(key)
+  const now = settled[tag]?.[key]
+  return now !== undefined && settled.en[key] === values.en && now !== values.en ? now : values[tag]
+}
 for (const locale of LOCALES) {
   writeFileSync(
     join(out, `${locale.tag}.json`),
-    json(merged(`${locale.tag}.json`, null, (key) => hoisted.get(key).values[locale.tag])),
+    json(merged(`${locale.tag}.json`, null, (key) => word(locale.tag, key))),
   )
 }
 console.log(`\nwrote ${written.length} keys in ${LOCALES.length} locales to strings/shared/`)

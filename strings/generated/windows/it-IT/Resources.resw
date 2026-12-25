@@ -3941,7 +3941,7 @@
     <value>La tua app {0} prende in carico le attività che contrassegni come {1}.</value>
   </data>
   <data name="settings_agents_test_key" xml:space="preserve">
-    <value>Prova</value>
+    <value>Testa</value>
   </data>
   <data name="settings_agents_title" xml:space="preserve">
     <value>Agenti IA</value>
@@ -3950,7 +3950,7 @@
     <value>Server webhook</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>Attiva</value>
+    <value>Attivo</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>Disattivato</value>

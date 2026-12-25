@@ -3950,7 +3950,7 @@
     <value>Webhook 伺服器</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>啟用中</value>
+    <value>使用中</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>已停用</value>

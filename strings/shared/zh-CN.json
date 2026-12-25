@@ -371,7 +371,7 @@
   "settings.agents.test_key": "测试",
   "settings.agents.title": "AI 智能体",
   "settings.agents.transport.webhook": "Webhook 服务器",
-  "settings.agents.webhook.active": "活动",
+  "settings.agents.webhook.active": "活跃",
   "settings.agents.webhook.disabled": "已禁用",
   "settings.agents.webhook.enabled": "已启用",
   "settings.agents.webhook.failures": "{count} 次失败",

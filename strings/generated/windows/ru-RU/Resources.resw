@@ -3950,7 +3950,7 @@
     <value>Сервер вебхуков</value>
   </data>
   <data name="settings_agents_webhook_active" xml:space="preserve">
-    <value>Активна</value>
+    <value>Активно</value>
   </data>
   <data name="settings_agents_webhook_disabled" xml:space="preserve">
     <value>Отключено</value>
