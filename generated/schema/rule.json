@@ -458,6 +458,34 @@
       },
       "type": "object"
     },
+    "Choice": {
+      "description": "What the shell knows when a list is chosen.",
+      "properties": {
+        "hasBoard": {
+          "description": "The list is in a project, so it has a board.",
+          "type": "boolean"
+        },
+        "namesTask": {
+          "default": false,
+          "description": "The choice came from a link that names a task: its details open, not the board.",
+          "type": "boolean"
+        },
+        "touch": {
+          "default": false,
+          "description": "The primary pointer is a finger.",
+          "type": "boolean"
+        },
+        "wide": {
+          "default": false,
+          "description": "The window is in the wide size class (`layout.size-class`).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hasBoard"
+      ],
+      "type": "object"
+    },
     "ColumnKind": {
       "enum": [
         "inbox",
@@ -6860,6 +6888,20 @@
       "required": [
         "kind",
         "row"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Choice",
+      "description": "Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers\n`{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.",
+      "properties": {
+        "kind": {
+          "const": "listOpening",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },

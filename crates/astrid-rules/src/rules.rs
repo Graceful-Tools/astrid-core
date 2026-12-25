@@ -945,6 +945,9 @@ pub enum Rule {
         #[serde(default)]
         surface: crate::row_swipe::Surface,
     },
+    /// Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers
+    /// `{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.
+    ListOpening(crate::list_opening::Choice),
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
@@ -2215,6 +2218,7 @@ pub fn run(rule: Rule) -> Response {
             Response::ok(crate::selection::plan(&action, &targets))
         }
         Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
+        Rule::ListOpening(choice) => Response::ok(crate::list_opening::opening(choice)),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }
