@@ -446,6 +446,11 @@
     "settings.account.save_changes": {},
     "settings.account.synced": {},
     "settings.account.unknown": {},
+    "settings.agents.api_description": {
+      "args": [
+        "appName"
+      ]
+    },
     "settings.agents.copied": {},
     "settings.agents.copilot_cloud.config": {},
     "settings.agents.custom.subtitle": {},
@@ -466,7 +471,13 @@
       ]
     },
     "settings.agents.mode.webhook": {},
+    "settings.agents.model.description": {
+      "args": [
+        "appName"
+      ]
+    },
     "settings.agents.needs_setup": {},
+    "settings.agents.off_description": {},
     "settings.agents.ownership.astrid": {
       "args": [
         "appName"
@@ -474,10 +485,14 @@
     },
     "settings.agents.ownership.off": {},
     "settings.agents.ownership.user": {},
+    "settings.agents.polling_description": {
+      "args": [
+        "agent",
+        "ready"
+      ]
+    },
     "settings.agents.test_key": {},
     "settings.agents.title": {},
-    "settings.agents.transport.polling": {},
-    "settings.agents.transport.sse": {},
     "settings.agents.transport.webhook": {},
     "settings.agents.webhook.active": {},
     "settings.agents.webhook.disabled": {},
@@ -490,7 +505,65 @@
     "settings.agents.webhook.no_failures": {},
     "settings.agents.webhook.status": {},
     "settings.agents.webhook.url": {},
-    "settings.agents.your_agents": {},
+    "settings.agents.webhook_description": {},
+    "settings.agents_connections.add": {},
+    "settings.agents_connections.add_title_inbound": {
+      "args": [
+        "appName"
+      ]
+    },
+    "settings.agents_connections.add_title_outbound": {
+      "args": [
+        "appName"
+      ]
+    },
+    "settings.agents_connections.agents": {},
+    "settings.agents_connections.api": {},
+    "settings.agents_connections.api_description": {},
+    "settings.agents_connections.app_can_access": {
+      "args": [
+        "appName"
+      ]
+    },
+    "settings.agents_connections.can_access_app": {
+      "args": [
+        "appName"
+      ]
+    },
+    "settings.agents_connections.connect": {},
+    "settings.agents_connections.connect_title": {
+      "args": [
+        "name"
+      ]
+    },
+    "settings.agents_connections.done": {},
+    "settings.agents_connections.manage": {},
+    "settings.agents_connections.no_steps": {
+      "args": [
+        "agent"
+      ]
+    },
+    "settings.agents_connections.oauth_app": {},
+    "settings.agents_connections.oauth_app_description": {},
+    "settings.agents_connections.paste_this": {},
+    "settings.agents_connections.search": {},
+    "settings.agents_connections.something_else": {},
+    "settings.agents_connections.something_else_description": {},
+    "settings.agents_connections.test": {},
+    "settings.agents_connections.title": {},
+    "settings.agents_connections.works_as_agent": {
+      "args": [
+        "address"
+      ]
+    },
+    "settings.agents_connections.works_as_agent_description": {},
+    "settings.agents_connections.works_as_me": {},
+    "settings.agents_connections.works_as_me_description": {},
+    "settings.agents_connections.works_as_title": {
+      "args": [
+        "name"
+      ]
+    },
     "settings.appearance.email_to_task": {},
     "settings.appearance.email_to_task_footer": {
       "args": [
@@ -573,7 +646,6 @@
     "settings.openclaw.section": {},
     "settings.openclaw.status.active": {},
     "settings.openclaw.status.idle": {},
-    "settings.openclaw.subtitle": {},
     "settings.openclaw.title": {},
     "settings.reminders.daily_digest": {},
     "settings.reminders.default_time": {},
