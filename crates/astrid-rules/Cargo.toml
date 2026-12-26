@@ -106,6 +106,6 @@ jiff = { workspace = true, features = ["tzdb-bundle-always"] }
 # wasm build. Run heavy with `cargo xtask verify-rules`.
 proptest = { version = "1", default-features = false, features = ["std"] }
 
-# `cfg(kani)` is set only by `cargo kani`; it marks the bounded proofs in `src/proofs.rs`.
+# `cfg(kani)` is set only by `cargo kani`; it marks the bounded proofs in `mod proofs` in `src/permissions/mod.rs`.
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }

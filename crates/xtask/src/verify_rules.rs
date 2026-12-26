@@ -1,7 +1,7 @@
 //! `cargo xtask verify-rules`: the weekly rule verification (ADEV-1252).
 //!
 //! Runs astrid-rules' property tests (`crates/astrid-rules/tests/properties.rs`) at a high case count
-//! and its Kani bounded proofs (`crates/astrid-rules/src/proofs.rs`), then prints each property with
+//! and its Kani bounded proofs (`mod proofs` in `crates/astrid-rules/src/permissions/mod.rs`), then prints each property with
 //! its case count and the seed that replays it.
 //!
 //! Exit codes, so a scheduler can tell three things apart:

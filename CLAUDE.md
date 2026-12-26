@@ -57,7 +57,8 @@ cargo xtask verify-rules                                 # WEEKLY, not per push:
 ```
 
 `cargo xtask verify-rules [--cases N] [--seed N] [--skip-kani]` runs `crates/astrid-rules/tests/properties.rs`
-(repeats, permissions, Waiting) at 10,000 cases and the Kani proofs in `src/proofs.rs` (permissions).
+(repeats, permissions, Waiting) at 10,000 cases and the Kani proofs in `src/permissions/mod.rs` (`mod proofs`: the role ladder; `role_in_list` itself
+is too string-heavy for CBMC and is property-tested only).
 It prints each property with its case count and seed, and exits `1` on a failure, `2` when a tool
 could not run (Kani missing is "could not run", never a pass). A failing property is a finding: save
 its case as a regression test and file the fix; never loosen the property. `cargo test` runs the same

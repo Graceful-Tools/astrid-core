@@ -48,8 +48,6 @@ pub mod parse;
 pub mod permissions;
 pub mod plurals;
 pub mod project_view;
-#[cfg(kani)]
-mod proofs;
 pub mod questions;
 pub mod reminders;
 pub mod repeating;
