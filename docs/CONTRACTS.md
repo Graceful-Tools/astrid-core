@@ -256,6 +256,12 @@ bare JWT when it renews a session. The renewed value is swapped **inside** the s
   interchangeable. The exchange response therefore states `sessionCookieName`, and
   `replacing_token_named` uses it. Assuming the production name against a dev server — or the
   reverse — signs in successfully and then reads as signed out on the very next request.
+- **A cache belongs to one person** (ADEV-1260). An expired session keeps the cache and journal, so
+  the same person signing back in loses nothing. When somebody else is recorded, both are wiped
+  first. A `local_…` person signing in to an account keeps their work. A pass that finds a session
+  the core has not seen asks `/users/me` whose it is before it sends anything. A shell that signs in
+  without `completeSignIn` names the person with `seedCache { currentUser }` before it syncs, and
+  drops its own per-person state when the answer says `replaced`.
 
 ---
 

@@ -102,6 +102,197 @@ async fn signing_out_waits_for_a_pass_in_flight_and_takes_every_file_with_it() {
     );
 }
 
+/// The shell keeps the session beside this crate and swaps it on its own, as the Apple apps do.
+async fn swap_session(app: &App, cookie: &str) {
+    app.client()
+        .secure_store()
+        .set(crate::platform::SESSION_COOKIE_KEY, cookie)
+        .await
+        .expect("stores");
+}
+
+/// Ada signed in with an unsent task and a download, on a transport that answers for `next`.
+/// Every request is unauthorised except the ones `next`'s session can make.
+async fn ada_left_work_behind(
+    ada: &str,
+    next: &str,
+) -> (App, std::sync::Arc<StubTransport>, std::path::PathBuf) {
+    let (app, transport) = app_and_transport(
+        StubTransport::new()
+            .push_json("/api/v1/users/me", 200, json!({ "user": { "id": next } }))
+            .push_json(
+                "/api/v1/tasks",
+                200,
+                json!({ "task": { "id": "t-real", "title": "Ada's" } }),
+            )
+            .fallback(Err(crate::api::TransportError::Unreachable("done".into()))),
+    );
+    if !ada.starts_with("local_") {
+        swap_session(&app, "session=ada").await;
+    }
+    call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": ada, "name": "Ada" } }),
+    )
+    .await;
+    call(&app, json!({ "kind": "createTask", "title": "Ada's" })).await;
+    std::fs::create_dir_all(app.attachment_cache()).expect("makes the cache");
+    let download = app.attachment_cache().join("cm3file.png");
+    std::fs::write(&download, b"a picture").expect("writes");
+    (app, transport, download)
+}
+
+fn unsent(app: &App) -> usize {
+    crate::outbox::journal::all(&app.store)
+        .expect("reads")
+        .into_iter()
+        .filter(|entry| entry.status == crate::outbox::Status::Pending)
+        .count()
+}
+
+fn task_writes(transport: &StubTransport) -> usize {
+    transport
+        .requests()
+        .iter()
+        .filter(|request| {
+            request.method == crate::api::Method::Post && request.url.ends_with("/api/v1/tasks")
+        })
+        .count()
+}
+
+/// ADEV-1260. A session that expires leaves the journal for the person coming back. Somebody else
+/// signing in must find none of it: not the rows, not the writes, not the files.
+#[tokio::test]
+async fn adev_1260_a_different_person_signing_in_finds_nothing_and_sends_nothing() {
+    let (app, transport, download) = ada_left_work_behind("u-ada", "u-bob").await;
+
+    swap_session(&app, "session=bob").await;
+    let named = call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "u-bob", "name": "Bob" } }),
+    )
+    .await;
+    assert_eq!(named["value"]["replaced"], true, "{named}");
+    assert!(app.store.tasks().expect("reads").is_empty());
+    assert_eq!(unsent(&app), 0);
+    assert!(!download.exists(), "the files are Ada's too");
+
+    call(&app, json!({ "kind": "drain" })).await;
+    assert_eq!(task_writes(&transport), 0, "nothing of Ada's goes as Bob");
+    assert_eq!(
+        call(&app, json!({ "kind": "currentUser" })).await["value"]["id"],
+        "u-bob"
+    );
+}
+
+/// ADEV-1260. The same person signing back in loses nothing, and what waited is sent.
+#[tokio::test]
+async fn adev_1260_the_same_person_signing_back_in_sends_what_waited() {
+    let (app, transport, download) = ada_left_work_behind("u-ada", "u-ada").await;
+
+    swap_session(&app, "session=ada-again").await;
+    let named = call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "u-ada", "name": "Ada" } }),
+    )
+    .await;
+    assert_eq!(named["value"]["replaced"], false, "{named}");
+    assert_eq!(unsent(&app), 1);
+    assert!(download.exists());
+
+    call(&app, json!({ "kind": "drain" })).await;
+    assert_eq!(task_writes(&transport), 1);
+    assert_eq!(unsent(&app), 0);
+}
+
+/// ADEV-1260. What was made with no account belongs to whoever signs in to one.
+#[tokio::test]
+async fn adev_1260_a_no_account_user_signing_in_keeps_their_work() {
+    let (app, transport, _) = ada_left_work_behind("local_1", "u-ada").await;
+
+    swap_session(&app, "session=ada").await;
+    let named = call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "u-ada", "name": "Ada" } }),
+    )
+    .await;
+    assert_eq!(named["value"]["replaced"], false, "{named}");
+
+    call(&app, json!({ "kind": "drain" })).await;
+    assert_eq!(task_writes(&transport), 1);
+}
+
+/// ADEV-1260. The new session is stored before the shell can say whose it is, and the delivery
+/// loop may wake in between. A drain that finds a session it does not know asks whose it is first,
+/// and the shell still hears that the person changed when it names them.
+#[tokio::test]
+async fn adev_1260_a_drain_before_anybody_is_named_asks_whose_session_it_is() {
+    let (app, transport, _) = ada_left_work_behind("u-ada", "u-bob").await;
+
+    swap_session(&app, "session=bob").await;
+    app.client().forget_session_cookie();
+    call(&app, json!({ "kind": "drain" })).await;
+
+    assert_eq!(task_writes(&transport), 0);
+    assert_eq!(unsent(&app), 0);
+    assert_eq!(
+        call(&app, json!({ "kind": "currentUser" })).await["value"]["id"],
+        "u-bob"
+    );
+    let name_bob = json!({ "kind": "seedCache", "currentUser": { "id": "u-bob" } });
+    assert_eq!(
+        call(&app, name_bob.clone()).await["value"]["replaced"],
+        true
+    );
+    assert_eq!(call(&app, name_bob).await["value"]["replaced"], false);
+}
+
+/// ADEV-1260. When the server cannot say whose session it is, nothing is sent and nothing is lost.
+#[tokio::test]
+async fn adev_1260_a_session_nobody_can_vouch_for_sends_nothing() {
+    let (app, transport) = app_and_transport(StubTransport::new().fallback(Err(
+        crate::api::TransportError::Unreachable("no network".into()),
+    )));
+    swap_session(&app, "session=ada").await;
+    call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "u-ada" } }),
+    )
+    .await;
+    call(&app, json!({ "kind": "createTask", "title": "Ada's" })).await;
+
+    swap_session(&app, "session=unknown").await;
+    app.client().forget_session_cookie();
+    call(&app, json!({ "kind": "drain" })).await;
+    let report = call(&app, json!({ "kind": "sync" })).await;
+
+    assert_eq!(report["value"]["fetched"], false, "{report}");
+    assert_eq!(task_writes(&transport), 0);
+    assert_eq!(unsent(&app), 1);
+}
+
+/// ADEV-1260. A 401 makes the client read the stored session again. In the middle of a pass that
+/// would hand the rest of the old person's writes to the new one, so a pass keeps the session it
+/// started with.
+#[tokio::test]
+async fn adev_1260_a_pass_keeps_the_session_it_started_with() {
+    let app = app_with(StubTransport::new());
+    swap_session(&app, "session=ada").await;
+    let seen = app
+        .as_account(async {
+            swap_session(&app, "session=bob").await;
+            app.client().forget_session_cookie();
+            app.client().session_cookie().await
+        })
+        .await;
+    assert_eq!(seen, Some(Some("session=ada".into())));
+    app.client().forget_session_cookie();
+    assert_eq!(
+        app.client().session_cookie().await.as_deref(),
+        Some("session=bob")
+    );
+}
+
 /// The credentials route takes PUT (it has no POST) and reads a delete's service from the body.
 #[tokio::test]
 async fn an_ai_key_is_saved_with_put_and_deleted_by_body() {

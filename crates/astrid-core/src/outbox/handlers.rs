@@ -848,13 +848,8 @@ async fn send_body(client: &ApiClient, request: crate::api::Request, entry: &Ent
     }
 }
 
-/// Attach the idempotency key to a create body.
-///
-/// Set here rather than by the caller so no create can be enqueued without one. A create that
-/// times out and is retried without a key is the duplicate-task bug, and it is invisible until
-/// someone's network is bad.
 /// The id the Apple apps give the person using them before they have an account.
-const PLACEHOLDER_USER_PREFIX: &str = "local_";
+pub(crate) const PLACEHOLDER_USER_PREFIX: &str = "local_";
 
 /// A task made before signing in names that placeholder as its assignee, and the server knows no
 /// such user: sent as-is, every one of those writes was refused and dead-lettered the moment the
@@ -873,6 +868,11 @@ fn without_placeholder_assignee(mut body: serde_json::Value) -> serde_json::Valu
     body
 }
 
+/// Attach the idempotency key to a create body.
+///
+/// Set here rather than by the caller so no create can be enqueued without one. A create that
+/// times out and is retried without a key is the duplicate-task bug, and it is invisible until
+/// someone's network is bad.
 fn with_client_request_id(
     mut body: serde_json::Value,
     client_request_id: &str,

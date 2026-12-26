@@ -86,10 +86,16 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             // Who is here is recorded whatever the cache holds: the Apple apps name the
             // no-account user with a seed that carries only `currentUser`, on restoring that mode
             // too, when the cache is already full (ADEV-881).
+            //
+            // It is also how those apps say who signed in, before anything is sent as them. If
+            // that is somebody new, the last person's cache and journal are gone by the time this
+            // answers, and `replaced` tells the shell to drop what it holds too (ADEV-1260).
+            let mut replaced = false;
             if let Some(user) = &current_user {
-                if let Err(error) = app.context.account().set_current_user(user).await {
-                    return Response::failed(error.into());
-                }
+                replaced = match app.context.account().name_current_user(user).await {
+                    Ok(replaced) => replaced,
+                    Err(error) => return Response::failed(error.into()),
+                };
                 // A list made here before the core stamped its maker is still ownerless and, with
                 // no account, unanswered: it is this person's (ADEV-903).
                 if let Err(error) = app.context.lists().adopt_unanswered(&user.id) {
@@ -102,7 +108,11 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             // decoding the account to call `.is_empty()` on it (task 71ddacb8).
             match store.has_any_tasks() {
                 Ok(false) => {}
-                Ok(true) => return Response::ok(serde_json::json!({ "seeded": false })),
+                Ok(true) => {
+                    return Response::ok(
+                        serde_json::json!({ "seeded": false, "replaced": replaced }),
+                    )
+                }
                 Err(error) => return Response::failed(Failure::from(error)),
             }
             let written = store
@@ -116,6 +126,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             match written {
                 Ok(()) => Response::ok(serde_json::json!({
                     "seeded": true,
+                    "replaced": replaced,
                     "tasks": tasks.len(),
                     "lists": lists.len(),
                 })),
@@ -145,7 +156,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Err(error) => Response::failed(error.into()),
         },
         Command::Sync => {
-            let mut report = app.sync.sync().await;
+            let mut report = app.as_account(app.sync.sync()).await.unwrap_or_default();
             // What its push step delivered is announced like any delivery; what it pulled in the
             // caller reads from the answer, as it always has.
             if let Some(delivered) = report.delivered.take() {
@@ -207,7 +218,11 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 Err(error) => Response::failed(error.into()),
             }
         }
-        Command::Drain => match app.runner.drain().await {
+        Command::Drain => match app
+            .as_account(app.runner.drain())
+            .await
+            .unwrap_or_else(|| Ok(Default::default()))
+        {
             Ok(report) => Response::ok(serde_json::json!({
                 "completed": report.completed,
                 "retried": report.retried,

@@ -19,7 +19,11 @@ pub struct SessionGate {
     busy: AtomicUsize,
     idle: tokio::sync::Notify,
     epoch: AtomicU64,
+    naming: tokio::sync::Mutex<()>,
 }
+
+/// How long closing waits for a sync pass or drain already in flight to finish.
+pub(crate) const CLOSE_WAIT: Duration = Duration::from_secs(10);
 
 /// Held while a pass writes the account's data. Dropping it leaves the session.
 pub struct Pass<'a> {
@@ -70,6 +74,12 @@ impl SessionGate {
     /// new pass finds nobody signed in rather than the departing account.
     pub fn reopen(&self) {
         self.closing.store(false, Ordering::SeqCst);
+    }
+
+    /// Held while the signed-in person is compared and recorded, so a pass cannot start between
+    /// the two (ADEV-1260). Never held across a request.
+    pub(crate) async fn naming(&self) -> tokio::sync::MutexGuard<'_, ()> {
+        self.naming.lock().await
     }
 
     /// Which session this is. A stream frame read under one epoch is not applied under another.

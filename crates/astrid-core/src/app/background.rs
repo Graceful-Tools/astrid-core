@@ -36,6 +36,10 @@ use crate::sync::policy;
 /// that a signed-out app is not spinning.
 const SIGNED_OUT_RETRY: Duration = Duration::from_secs(2);
 
+/// How long delivery waits when the server could not say whose session this is (ADEV-1260). A
+/// sign-in or the network coming back rings the bell sooner.
+const UNCONFIRMED_RETRY: Duration = Duration::from_secs(30);
+
 /// The background sync pass.
 ///
 /// Never runs while signed out: every request would 401, and an app sitting on a sign-in screen
@@ -73,8 +77,12 @@ pub async fn sync_loop(
         ) {
             continue;
         }
-        last_pass = Some((stream.connections, tokio::time::Instant::now()));
-        let mut report = app.sync.sync_in_background().await;
+        // A pass that did not run leaves `last_pass` alone, so the next tick tries again.
+        let started = tokio::time::Instant::now();
+        let Some(mut report) = app.as_account(app.sync.sync_in_background()).await else {
+            continue;
+        };
+        last_pass = Some((stream.connections, started));
         tracing::debug!(
             fetched = report.fetched,
             skipped = report.skipped,
@@ -141,7 +149,15 @@ pub async fn outbox_loop(
         if !app.auth.is_signed_in().await {
             continue;
         }
-        match app.runner.drain().await {
+        let Some(drained) = app.as_account(app.runner.drain()).await else {
+            // The entries are still due, so without a wait of its own this would ask again at once.
+            tokio::select! {
+                _ = nudge.notified() => nudge.notify_one(),
+                _ = tokio::time::sleep(UNCONFIRMED_RETRY) => {}
+            }
+            continue;
+        };
+        match drained {
             Ok(report) => {
                 tracing::debug!(
                     completed = report.completed,
@@ -268,53 +284,59 @@ pub async fn external_loop(
         if !app.auth.is_signed_in().await {
             continue;
         }
-        let external = app.context.external();
-        // Whether anything on this machine is different afterwards. The passes report counts,
-        // not ids, so what is announced is "something moved" and the shell refreshes what it
-        // has on screen.
-        let mut cache_moved = false;
-        // Before the passes: a list made on either side since the last round gets its counterpart
-        // and is then synced in the same round. A no-op in manual mode, which is the default.
-        let auto_linked = external.auto_link_google().await;
-        match &auto_linked {
-            Ok(report) if report.linked > 0 || report.lists_created > 0 => {
-                cache_moved = true;
-                tracing::debug!(linked = report.linked, "auto-linked")
+        app.as_account(external_round(&app)).await;
+    }
+}
+
+/// One round of [`external_loop`].
+#[cfg(feature = "sync-google")]
+async fn external_round(app: &App) {
+    let external = app.context.external();
+    // Whether anything on this machine is different afterwards. The passes report counts,
+    // not ids, so what is announced is "something moved" and the shell refreshes what it
+    // has on screen.
+    let mut cache_moved = false;
+    // Before the passes: a list made on either side since the last round gets its counterpart
+    // and is then synced in the same round. A no-op in manual mode, which is the default.
+    let auto_linked = external.auto_link_google().await;
+    match &auto_linked {
+        Ok(report) if report.linked > 0 || report.lists_created > 0 => {
+            cache_moved = true;
+            tracing::debug!(linked = report.linked, "auto-linked")
+        }
+        Ok(_) => {}
+        Err(error) => tracing::debug!(%error, "auto-link failed"),
+    }
+    // My Tasks against Google's default list, when the mode asks for it.
+    if let Ok(Some(container)) = auto_linked.map(|report| report.my_tasks_container) {
+        match external.sync_my_tasks(&container).await {
+            Ok(report) => cache_moved |= report.applied > 0 || report.deleted_locally > 0,
+            Err(error) => tracing::debug!(%error, "My Tasks pass failed"),
+        }
+    }
+    let Ok(links) = external.links(crate::services::Provider::GoogleTasks).await else {
+        return;
+    };
+    for link in &links {
+        match external.sync_google_link(link).await {
+            Ok(report) => {
+                cache_moved |= report.applied > 0 || report.deleted_locally > 0;
+                tracing::debug!(
+                    link = %link.id,
+                    applied = report.applied,
+                    pushed = report.pushed,
+                    "external pass"
+                )
             }
-            Ok(_) => {}
-            Err(error) => tracing::debug!(%error, "auto-link failed"),
+            // One list failing is not the others failing.
+            Err(error) => tracing::debug!(link = %link.id, %error, "external pass failed"),
         }
-        // My Tasks against Google's default list, when the mode asks for it.
-        if let Ok(Some(container)) = auto_linked.map(|report| report.my_tasks_container) {
-            match external.sync_my_tasks(&container).await {
-                Ok(report) => cache_moved |= report.applied > 0 || report.deleted_locally > 0,
-                Err(error) => tracing::debug!(%error, "My Tasks pass failed"),
-            }
-        }
-        let Ok(links) = external.links(crate::services::Provider::GoogleTasks).await else {
-            continue;
-        };
-        for link in &links {
-            match external.sync_google_link(link).await {
-                Ok(report) => {
-                    cache_moved |= report.applied > 0 || report.deleted_locally > 0;
-                    tracing::debug!(
-                        link = %link.id,
-                        applied = report.applied,
-                        pushed = report.pushed,
-                        "external pass"
-                    )
-                }
-                // One list failing is not the others failing.
-                Err(error) => tracing::debug!(link = %link.id, %error, "external pass failed"),
-            }
-        }
-        if cache_moved {
-            app.realtime().publish(crate::realtime::Change::Synced {
-                task_ids: Vec::new(),
-                list_ids: Vec::new(),
-            });
-        }
+    }
+    if cache_moved {
+        app.realtime().publish(crate::realtime::Change::Synced {
+            task_ids: Vec::new(),
+            list_ids: Vec::new(),
+        });
     }
 }
 

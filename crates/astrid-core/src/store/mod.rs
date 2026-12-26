@@ -150,9 +150,16 @@ pub struct Store {
     /// Who may write the signed-in account's data, and when sign-out has closed that — see
     /// [`session`].
     session: session::SessionGate,
+    /// Where the account's files are kept, so [`Store::clear`] takes them with the rows.
+    files: std::sync::OnceLock<std::path::PathBuf>,
 }
 
 impl Store {
+    /// Say where the account's files live: downloads, and uploads still waiting. Said once.
+    pub(crate) fn keep_files_in(&self, dir: std::path::PathBuf) {
+        let _ = self.files.set(dir);
+    }
+
     /// The account's session: passes enter it, sign-out closes it.
     pub fn session(&self) -> &session::SessionGate {
         &self.session
@@ -210,6 +217,7 @@ impl Store {
             connection: Mutex::new(connection),
             reader: None,
             session: session::SessionGate::default(),
+            files: std::sync::OnceLock::new(),
         })
     }
 
@@ -891,8 +899,6 @@ impl Store {
         })
     }
 
-    /// Forget everything. Sign-out calls this: a cache that outlives its session is a cache that
-    /// shows the previous user's tasks to the next one.
     /// Forget the account's rows but keep what it has not sent and how to sign in: the next sync
     /// is a full pass that rebuilds them. For a cache that has been caught holding what is not
     /// this account's — a shell's isolation guard — where signing out would be the wrong answer to
@@ -916,7 +922,13 @@ impl Store {
         })
     }
 
+    /// Forget everything. Sign-out and a change of person call this: a cache that outlives its
+    /// session shows the previous user's tasks to the next one. The files go too, both the
+    /// downloads and the uploads whose journal goes here.
     pub fn clear(&self) -> Result<()> {
+        if let Some(files) = self.files.get() {
+            let _ = std::fs::remove_dir_all(files);
+        }
         self.transaction(|connection| {
             for table in [
                 "tasks",
