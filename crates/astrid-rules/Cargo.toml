@@ -102,3 +102,10 @@ serde_json = { workspace = true }
 # features reach only test builds (resolver 2), so the browser artifact is unaffected.
 [dev-dependencies]
 jiff = { workspace = true, features = ["tzdb-bundle-always"] }
+# Property tests (`tests/properties.rs`, ADEV-1252). Dev-only: nothing here reaches a shipped or
+# wasm build. Run heavy with `cargo xtask verify-rules`.
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+# `cfg(kani)` is set only by `cargo kani`; it marks the bounded proofs in `src/proofs.rs`.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
