@@ -6872,7 +6872,7 @@
       "type": "object"
     },
     {
-      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;\non a board, nothing. In every build: the browser's phone and tablet rows ask it.",
+      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). In every\nbuild: the browser's phone and tablet rows ask it.",
       "properties": {
         "kind": {
           "const": "rowSwipe",
