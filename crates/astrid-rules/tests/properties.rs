@@ -14,6 +14,9 @@
 //!
 //! The crate under test reads no clock, so every instant here is an argument. The seed is the one
 //! thing taken from the clock, and only to vary the everyday run.
+//!
+//! Not built for wasm32: proptest needs `getrandom`, which the browser build must not carry.
+#![cfg(not(target_arch = "wasm32"))]
 
 use std::cell::Cell;
 use std::sync::OnceLock;
