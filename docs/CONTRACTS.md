@@ -2543,10 +2543,8 @@ move them, and the test re-measures.
   of `gesture.context-menu-press-ms` (400); a shorter one is a tap (iPhone 17 simulator, iOS 27.2,
   ADEV-1027: 390 ms opened nothing, 400 ms the menu). A long press Astrid times itself is
   `gesture.long-press-ms` (500): a sidebar list row (`Views/Lists/ListRowView.swift`), with a medium haptic.
-- **Swipe** (D80 below). A task row has **one** swipe: trailing **Delete**, in the system's
-  destructive red. A full swipe performs it. There is no leading swipe action, because a rightward
-  swipe on a list belongs to the drawer. iOS asks for no confirmation and offers no undo
-  (`TaskListView.swift`, `.onDelete`).
+- **Swipe** (D80 below). A task row has **no** swipe actions, so no swipe deletes a task (ADEV-1262).
+  A rightward swipe on a list belongs to the drawer.
 - **Reorder:** in a list, press, hold and drag, which is the list's own move (`.onMove`). Dropping on
   a row nests the task under it (`TaskRowNestingDrop`). On a board, a card drags across columns, and
   one drop target per column takes the release point against the cards' frames
@@ -2558,15 +2556,13 @@ move them, and the test re-measures.
 - **Pressed state:** a sidebar row fills with `bg-active` and scales to `state.press-scale` (0.98)
   over `motion.press` (`ListRowView.swift`, `ListRowButtonStyle`).
 
-### D80 — the swipe's Delete is offered on every row on iOS; the core offers it where Delete applies
+### D80 — no swipe deletes a task, on any platform
 
-iOS attaches `.onDelete` to every row, so a viewer who may not edit the task still sees Delete and
-the server refuses it. The core already decides who may delete a selection: `selection::plan` skips
-a target the person may not edit (`SkipReason::CannotEdit`, fixture `contracts/fixtures/selection.json`).
-A row's swipe is a selection of one, so **a client offers the swipe's Delete only where
-`plan(Delete, [row])` applies it**. Web and Android adopt the swipe with that gate. iOS gains the
-gate at its next pin bump. The rule `rowSwipe` answers it as data, so no client re-derives it
-(ADEV-1100, below).
+**Changed 2026-12-25 (Jon, ADEV-1262).** A list row used to offer a trailing Delete, performed by a
+full swipe with no confirmation and no undo. It was confused with the horizontal swipe that opens the
+sidebar, and tasks were deleted by accident. So **a task row has no swipe actions on any client**. A
+task is deleted from its details, or from a selection, which asks first; `selection::plan` still
+decides who may. The rule `rowSwipe` answers it as data (ADEV-1100, below).
 
 ### A task row's swipe actions (ADEV-1100)
 
@@ -2576,18 +2572,12 @@ rows, ADEV-1089; Android). Input: `row` in the `selectionPlan` target shape (`id
 `found`; absent is yes) and `surface` (`list`, the default, or `board`). Answer: `{ leading,
 trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nearest the edge first.
 
-- **A list row**: `trailing` is one `delete`, tone `destructive`, `fullSwipePerforms: true`,
-  label `actions.delete`, where `plan(Delete, [row])` applies it. `leading` is always empty: a
-  rightward swipe on a list is the drawer's. No confirmation and no undo, as on iOS.
-- **Skipped by plan** (`canEdit: false`, `found: false`): both lists empty. A completed row is
-  offered the Delete, as iOS's `.onDelete` is on every row.
-- **A board card has no swipe** (`surface: board`, both empty): iOS attaches `.onDelete` to the
-  list only (`TaskListView.swift`); the board's carousel owns horizontal pans (recorded choice,
-  ADEV-1100).
-- **Empty means nothing is offered**: the row does not move under a horizontal drag.
-- **The distances are tokens, not part of the answer**: `gesture.swipe-min-distance` (20) before
-  the row moves, `gesture.swipe-commit-distance` (80) or a predicted end past
-  `gesture.swipe-commit-predicted` (200) to commit. The fixture's `thresholds` names them.
+- **Both lists are always empty** (ADEV-1262), on a list and on a board, whoever is looking.
+- **Empty means nothing is offered**: the row does not move under a horizontal drag. The answer keeps
+  its shape, so a client that draws what it is told needs only the new revision.
+- **The distances are tokens, not part of the answer** (`gesture.swipe-min-distance`,
+  `gesture.swipe-commit-distance`, `gesture.swipe-commit-predicted`), and the drawer's swipe uses
+  them. The fixture's `thresholds` names them.
 
 ### Which view a chosen list opens in (ADEV-1240)
 

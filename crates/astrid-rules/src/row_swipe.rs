@@ -1,28 +1,20 @@
 //! A task row's swipe actions (ADEV-1100, docs/CONTRACTS.md D80).
 //!
-//! iOS gives a list row **one** swipe: trailing **Delete**, in the system's destructive red, which a
-//! full swipe performs, with no confirmation and no undo (`TaskListView.swift`, `.onDelete`). There
-//! is no leading action, because a rightward swipe on a list belongs to the drawer. A board card has
-//! no swipe at all: the board's carousel owns horizontal pans.
+//! **A task row has no swipe actions, on any platform** (Jon, 2026-12-25, ADEV-1262). A list row used
+//! to offer a trailing Delete that a full swipe performed, with no confirmation and no undo. It was
+//! confused with the horizontal swipe that opens the sidebar, and tasks were deleted by accident.
+//! Delete a task from its details, or from a selection, which asks first.
 //!
-//! A row's swipe is a selection of one, so the Delete is offered only where
-//! [`plan`](crate::selection::plan)`(Delete, [row])` applies it: not to a row the person may not
-//! edit, and not to a row that has left the cache. A completed row still offers it, as on iOS.
-//!
-//! The distances (`gesture.swipe-min-distance`, `gesture.swipe-commit-distance`,
-//! `gesture.swipe-commit-predicted`) are design tokens, not part of this answer. An empty list
-//! means nothing is offered: the row does not move.
+//! An empty list means nothing is offered: the row does not move. The answer keeps its shape, so a
+//! client that draws what it is told stops offering the swipe when it takes this revision.
 
 use serde::{Deserialize, Serialize};
 
-use crate::selection::{plan, Action, Target};
+use crate::selection::Target;
 
-/// The catalog key of the Delete action's label.
-const DELETE_LABEL: &str = "actions.delete";
-
-/// Every catalog key this rule answers (`copy::keys`).
+/// The label clients pinned before ADEV-1262 still draw, kept in the catalog (`copy::keys`).
 pub fn keys() -> Vec<&'static str> {
-    vec![DELETE_LABEL]
+    vec!["actions.delete"]
 }
 
 /// Where the row is drawn.
@@ -76,22 +68,10 @@ pub struct RowSwipe {
     pub trailing: Vec<Swipe>,
 }
 
-/// The swipe actions of `row` on `surface`.
-pub fn actions(row: &Target, surface: Surface) -> RowSwipe {
-    let deletes = surface == Surface::List
-        && !plan(&Action::Delete, std::slice::from_ref(row))
-            .applied
-            .is_empty();
+/// The swipe actions of `row` on `surface`: none, for every row on every surface (ADEV-1262).
+pub fn actions(_row: &Target, _surface: Surface) -> RowSwipe {
     RowSwipe {
         leading: Vec::new(),
-        trailing: deletes
-            .then_some(Swipe {
-                action: SwipeAction::Delete,
-                tone: Tone::Destructive,
-                full_swipe_performs: true,
-                label_key: DELETE_LABEL,
-            })
-            .into_iter()
-            .collect(),
+        trailing: Vec::new(),
     }
 }

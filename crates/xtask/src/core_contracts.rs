@@ -4526,8 +4526,7 @@ pub fn comment_access_fixture() -> Result<String, String> {
     )
 }
 
-/// The cases `row-swipe.json` records (ADEV-1100, D80): a task row's swipe actions, gated by
-/// `selection::plan(Delete, [row])`.
+/// The cases `row-swipe.json` records (ADEV-1100, D80): a task row has no swipe actions (ADEV-1262).
 fn row_swipe_cases() -> Vec<Case> {
     let request = |row: Value, surface: Option<&str>| {
         let mut request = json!({ "kind": "rowSwipe", "row": row });
@@ -4536,34 +4535,25 @@ fn row_swipe_cases() -> Vec<Case> {
         }
         request
     };
-    let delete = || {
-        ok(json!({
-            "leading": [],
-            "trailing": [{
-                "action": "delete", "tone": "destructive",
-                "fullSwipePerforms": true, "labelKey": "actions.delete",
-            }],
-        }))
-    };
     let nothing = || ok(json!({ "leading": [], "trailing": [] }));
     vec![
         case(
-            "owner/list-row-offers-one-trailing-delete",
+            "owner/list-row-has-no-swipe",
             "rowSwipe",
             request(json!({ "id": "mine", "canEdit": true }), Some("list")),
-            delete(),
+            nothing(),
         ),
         case(
-            "surface-absent/is-a-list",
+            "surface-absent/offers-nothing",
             "rowSwipe",
             request(json!({ "id": "mine" }), None),
-            delete(),
+            nothing(),
         ),
         case(
-            "completed-row/still-offers-delete-as-on-ios",
+            "completed-row/offers-nothing",
             "rowSwipe",
             request(json!({ "id": "done", "canEdit": true }), Some("list")),
-            delete(),
+            nothing(),
         ),
         case(
             "viewer-who-cannot-edit/offers-nothing",
@@ -4592,7 +4582,7 @@ pub fn row_swipe_fixture() -> Result<String, String> {
         row_swipe_cases(),
         "crates/astrid-rules/src/row_swipe.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/row_swipe.rs — core-first (ADEV-1100). A task row has one swipe: trailing Delete, destructive, performed by a full swipe, with no leading action (a rightward swipe on a list is the drawer's), no confirmation and no undo (iOS TaskListView.swift, .onDelete). Offered only where selection::plan(Delete, [row]) applies it; a board card has no swipe. Empty `leading` and `trailing` mean nothing is offered: the row does not move. docs/CONTRACTS.md D80 and the ADEV-1100 section.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/row_swipe.rs — core-first (ADEV-1100, ADEV-1262). A task row has no swipe actions on any platform: a swipe that deleted was confused with the one that opens the sidebar. `leading` and `trailing` are always empty: the row does not move. docs/CONTRACTS.md D80 and the ADEV-1100 section.",
             "thresholds": {
                 "minDistance": "gesture.swipe-min-distance",
                 "commitDistance": "gesture.swipe-commit-distance",

@@ -1,6 +1,6 @@
-//! A task row's swipe actions (ADEV-1100): replays `contracts/fixtures/row-swipe.json`, generated
-//! here by `cargo xtask gen-core-contracts`, through the stateless door. In every build, the
-//! browser's included: web's phone and tablet rows ask it (ADEV-1089).
+//! A task row's swipe actions (ADEV-1100, ADEV-1262): replays `contracts/fixtures/row-swipe.json`,
+//! generated here by `cargo xtask gen-core-contracts`, through the stateless door. In every build,
+//! the browser's included: web's phone and tablet rows ask it (ADEV-1089).
 
 mod common;
 
@@ -28,39 +28,31 @@ fn every_row_swipe_case_answers_as_recorded_adev_1100() {
     common::no_failures("row-swipe.json", &failures);
 }
 
+/// A swipe that deletes was confused with the swipe that opens the sidebar, and tasks were lost.
 #[test]
-fn a_list_row_has_one_trailing_delete_and_no_leading_action_adev_1100() {
-    let answer = common::ask(json!({ "kind": "rowSwipe", "row": { "id": "t1" } }));
-    assert_eq!(
-        answer,
-        json!({
-            "leading": [],
-            "trailing": [{
-                "action": "delete",
-                "tone": "destructive",
-                "fullSwipePerforms": true,
-                "labelKey": "actions.delete",
-            }],
-        })
-    );
-}
-
-#[test]
-fn the_delete_is_offered_only_where_plan_applies_it_adev_1100() {
+fn no_row_is_deleted_by_a_swipe_adev_1262() {
     for row in [
+        json!({ "id": "t1" }),
+        json!({ "id": "t1", "canEdit": true }),
         json!({ "id": "t1", "canEdit": false }),
         json!({ "id": "t1", "found": false }),
     ] {
-        let answer = common::ask(json!({ "kind": "rowSwipe", "row": row }));
-        assert_eq!(answer, json!({ "leading": [], "trailing": [] }), "{row}");
+        for surface in ["list", "board"] {
+            let answer = common::ask(json!({
+                "kind": "rowSwipe", "surface": surface, "row": row,
+            }));
+            assert_eq!(
+                answer,
+                json!({ "leading": [], "trailing": [] }),
+                "{surface}: {row}"
+            );
+        }
     }
 }
 
 #[test]
-fn a_board_card_has_no_swipe_adev_1100() {
-    let answer = common::ask(json!({
-        "kind": "rowSwipe", "surface": "board", "row": { "id": "t1" },
-    }));
+fn a_surface_left_out_offers_nothing_either_adev_1262() {
+    let answer = common::ask(json!({ "kind": "rowSwipe", "row": { "id": "t1" } }));
     assert_eq!(answer, json!({ "leading": [], "trailing": [] }));
 }
 

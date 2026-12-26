@@ -938,8 +938,8 @@ pub enum Rule {
         targets: Vec<crate::selection::Target>,
     },
     /// A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers
-    /// `{ leading, trailing }`: on a list, one trailing Delete where `selectionPlan` applies it;
-    /// on a board, nothing. In every build: the browser's phone and tablet rows ask it.
+    /// `{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). In every
+    /// build: the browser's phone and tablet rows ask it.
     RowSwipe {
         row: crate::selection::Target,
         #[serde(default)]
