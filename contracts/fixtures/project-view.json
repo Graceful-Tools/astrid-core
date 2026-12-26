@@ -137,11 +137,13 @@
         "kind": "projectView",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -274,11 +276,13 @@
         "kind": "projectView",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -411,11 +415,13 @@
         "kind": "projectView",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -543,11 +549,13 @@
         "kind": "projectView",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -734,11 +742,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -772,11 +782,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -810,11 +822,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -848,11 +862,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -886,11 +902,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -925,11 +943,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -964,11 +984,13 @@
         "kind": "projectViewNewTask",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"

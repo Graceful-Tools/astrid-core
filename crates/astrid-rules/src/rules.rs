@@ -2633,7 +2633,8 @@ mod tests {
     /// added, instead of the Mac's Swift copy of web's `lib/project-board-rows.ts`.
     #[test]
     fn the_board_rows_and_their_candidates_come_from_the_door_awtd_1676() {
-        let lists = r#"[{"id":"web","name":"Web","projectId":"p1"},{"id":"ios","name":"iOS","projectId":"p1"},
+        let lists = r#"[{"id":"web","name":"Web","projectId":"p1","createdAt":"2026-01-01T00:00:00.000Z"},
+            {"id":"ios","name":"iOS","projectId":"p1","createdAt":"2026-02-01T00:00:00.000Z"},
             {"id":"label","name":"Bug","projectId":"p1","listType":"label"},{"id":"groceries","name":"Groceries"}]"#;
         let defaults: serde_json::Value = serde_json::from_str(&run_json(&format!(
             r#"{{"kind":"boardRows","projectId":"p1","lists":{lists}}}"#

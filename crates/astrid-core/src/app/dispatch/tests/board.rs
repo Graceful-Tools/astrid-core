@@ -1317,8 +1317,8 @@ fn board_rows_app(transport: StubTransport) -> (App, std::sync::Arc<StubTranspor
         .expect("a project")])
         .expect("stores");
     for list in [
-        json!({ "id": "web", "name": "Web", "projectId": "p1" }),
-        json!({ "id": "ios", "name": "iOS", "projectId": "p1" }),
+        json!({ "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" }),
+        json!({ "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" }),
         json!({ "id": "bug", "name": "Bug", "projectId": "p1", "listType": "label" }),
         json!({ "id": "home", "name": "Home", "manualSortOrder": ["h2", "h1"] }),
         json!({ "id": "other", "name": "Other", "projectId": "p2" }),

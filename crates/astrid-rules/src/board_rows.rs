@@ -29,13 +29,25 @@ use crate::board;
 /// The most rows one board may save — web's `PROJECT_BOARD_MAX_ROWS`; the API refuses more.
 pub const MAX_ROWS: usize = 100;
 
-/// The project's own domain lists, in the order the lists arrive (`defaultBoardRowListIds`).
+/// The project's own domain lists, oldest first, then by id (`defaultBoardRowListIds`, ADEV-1278).
+///
+/// Never the order the lists arrive in: a server read or a cache may answer in a different order
+/// each time, and the project would open with a different list on top. A list with no readable
+/// creation time goes last.
 pub fn default_row_list_ids<'a>(project_id: &str, lists: &'a [TaskList]) -> Vec<&'a str> {
-    lists
+    let mut own: Vec<&TaskList> = lists
         .iter()
         .filter(|list| list.project_id.as_deref() == Some(project_id) && list.is_domain_list())
-        .map(|list| list.id.as_str())
-        .collect()
+        .collect();
+    own.sort_by(|a, b| {
+        // `None` sorts before `Some`, so whether the time is missing is compared first.
+        (a.created_at.is_none(), a.created_at, &a.id).cmp(&(
+            b.created_at.is_none(),
+            b.created_at,
+            &b.id,
+        ))
+    });
+    own.into_iter().map(|list| list.id.as_str()).collect()
 }
 
 /// The lists to draw as rows, in order (`resolveBoardRows`).
@@ -204,8 +216,12 @@ mod tests {
 
     fn lists() -> Vec<TaskList> {
         vec![
-            list(serde_json::json!({ "id": "web", "name": "Web", "projectId": "p1" })),
-            list(serde_json::json!({ "id": "ios", "name": "iOS", "projectId": "p1" })),
+            list(
+                serde_json::json!({ "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" }),
+            ),
+            list(
+                serde_json::json!({ "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" }),
+            ),
             list(
                 serde_json::json!({ "id": "status-row", "name": "Ready", "projectId": "p1", "listType": "status" }),
             ),
@@ -231,6 +247,35 @@ mod tests {
         let lists = lists();
         assert_eq!(default_row_list_ids("p1", &lists), ["web", "ios"]);
         assert_eq!(ids(&resolve(None, "p1", &lists)), ["web", "ios"]);
+    }
+
+    /// ADEV-1278: the default is one order, whatever order the lists arrive in: oldest first, then
+    /// id, with a list whose creation time is absent or unreadable last. A saved order is the
+    /// person's, whatever the ages say.
+    #[test]
+    fn nothing_saved_is_oldest_first_however_the_lists_arrive_adev_1278() {
+        let made = |id: &str, created_at: serde_json::Value| {
+            list(serde_json::json!({ "id": id, "projectId": "p1", "createdAt": created_at }))
+        };
+        let mut lists = vec![
+            made("new", "2026-03-01T00:00:00.000Z".into()),
+            made("unreadable", "yesterday".into()),
+            made("tie-b", "2026-02-01T00:00:00.000Z".into()),
+            made("absent", serde_json::Value::Null),
+            made("old", "2026-01-01T00:00:00.000Z".into()),
+            made("tie-a", "2026-02-01T00:00:00.000Z".into()),
+        ];
+        let oldest_first = ["old", "tie-a", "tie-b", "new", "absent", "unreadable"];
+        let saved = strings(&["new", "absent", "old"]);
+        for _ in 0..2 {
+            for _ in 0..lists.len() {
+                lists.rotate_left(1);
+                assert_eq!(default_row_list_ids("p1", &lists), oldest_first);
+                assert_eq!(ids(&resolve(None, "p1", &lists)), oldest_first);
+                assert_eq!(ids(&resolve(Some(&saved), "p1", &lists)), saved);
+            }
+            lists.reverse();
+        }
     }
 
     #[test]

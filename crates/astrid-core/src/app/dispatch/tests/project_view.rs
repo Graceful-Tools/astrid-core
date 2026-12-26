@@ -400,8 +400,8 @@ async fn project_view_is_answered_offline_from_cached_rows_adev_782() {
     seed(
         &app,
         &json!([
-            { "id": "web", "name": "Web", "projectId": "p1" },
-            { "id": "ios", "name": "iOS", "projectId": "p1" },
+            { "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" },
+            { "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" },
             { "id": "home", "name": "Home" },
         ]),
         &json!([
