@@ -238,6 +238,7 @@ impl App {
                 .unwrap_or_else(|| std::path::Path::new("."))
                 .join("attachments"),
         };
+        store.keep_files_in(attachment_cache.clone());
         Ok(App {
             auth: Arc::new(
                 context
@@ -300,13 +301,59 @@ impl App {
         &self.attachment_cache
     }
 
+    /// Run a pass over the cache as the person it belongs to (ADEV-1260).
+    ///
+    /// Everything that sends what this machine holds goes through here: the delivery loop, the
+    /// sync pass, the Google pass. A session this crate has not seen is asked whose it is first,
+    /// and the cache is wiped if they are somebody else ([`AccountService::confirm_session`]).
+    /// The pass then uses that one session throughout.
+    ///
+    /// `None` means the pass did not run: nobody could say whose session it is, or the account is
+    /// being signed out.
+    ///
+    /// [`AccountService::confirm_session`]: crate::services::AccountService::confirm_session
+    pub(crate) async fn as_account<T>(
+        &self,
+        work: impl std::future::Future<Output = T>,
+    ) -> Option<T> {
+        let epoch = self.store.session().epoch();
+        let account = self.context.account();
+        let confirmed = account.confirm_session().await;
+        self.announce_new_account(epoch);
+        match confirmed {
+            Ok(Some((cookie, _pass))) => Some(crate::api::client::with_session(cookie, work).await),
+            Ok(None) => None,
+            Err(error) => {
+                tracing::debug!(%error, "nobody could say whose session this is; the pass waits");
+                None
+            }
+        }
+    }
+
+    /// If the account changed since `epoch`, start the stream again and say everything moved. The
+    /// open stream is the previous person's, and so is whatever is on screen.
+    fn announce_new_account(&self, epoch: u64) {
+        if self.store.session().epoch() == epoch
+            || !matches!(self.context.account().current_user_id(), Ok(Some(_)))
+        {
+            return;
+        }
+        self.realtime.reconnect_now();
+        self.realtime.publish(crate::realtime::Change::Synced {
+            task_ids: Vec::new(),
+            list_ids: Vec::new(),
+        });
+    }
+
     /// Run one command.
     ///
     /// Async throughout, even for the reads that never touch the network, so the boundary has one
     /// shape rather than two. A cache read completes without yielding, so the cost is a future that
     /// is already ready.
     pub async fn run(&self, command: Command) -> Response {
+        let epoch = self.store.session().epoch();
         let response = dispatch::run(self, command).await;
+        self.announce_new_account(epoch);
         // Whatever the command was, if the journal has something waiting the delivery loop
         // should hear about it now. One indexed lookup on a table that is pruned hourly; cheaper
         // than teaching every write arm to ring the bell, and impossible to forget.

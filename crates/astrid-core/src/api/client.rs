@@ -184,6 +184,23 @@ impl Request {
     }
 }
 
+tokio::task_local! {
+    /// The session every request inside [`with_session`] carries.
+    static PINNED_SESSION: Option<String>;
+}
+
+/// Run `work` with every request it makes carrying `cookie`, whatever is stored meanwhile
+/// (ADEV-1260).
+///
+/// A 401 makes the client read the stored session again. The Apple shells replace that on their
+/// own, so in the middle of a drain the rest of one person's writes would go as the next.
+pub(crate) async fn with_session<T>(
+    cookie: Option<String>,
+    work: impl std::future::Future<Output = T>,
+) -> T {
+    PINNED_SESSION.scope(cookie, work).await
+}
+
 /// What this client knows about the session cookie without asking the credential vault.
 ///
 /// `Unknown` and `Known(None)` are different answers, and keeping them apart is half the point:
@@ -293,6 +310,9 @@ impl ApiClient {
     /// until something invalidates the cache. See [`ApiClient::session_cookie`]'s field for why
     /// that matters (task ec54c0a5).
     pub async fn session_cookie(&self) -> Option<String> {
+        if let Ok(pinned) = PINNED_SESSION.try_with(Clone::clone) {
+            return pinned;
+        }
         if let CachedCookie::Known(cookie) = self.cached_cookie() {
             return cookie;
         }

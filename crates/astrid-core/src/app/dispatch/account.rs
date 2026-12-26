@@ -242,7 +242,11 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             )
             .map_err(Into::into),
         ),
-        Command::SyncExternal => sync_external(app).await,
+        // It pushes what this machine holds, so it runs as the person that belongs to.
+        Command::SyncExternal => app
+            .as_account(sync_external(app))
+            .await
+            .unwrap_or_else(|| Response::failed(Failure::unauthorized())),
         Command::ProfileStats => {
             let me = app.context.account().current_user_id().ok().flatten();
             match me {
@@ -523,9 +527,6 @@ pub(super) fn inbox_response(inbox: crate::services::Result<crate::model::Inbox>
 
 /// Forget the session and everything this machine held for it. Sign-out, and the tail of deleting
 /// the account (task 19fd9289).
-/// How long sign-out waits for a sync pass or drain already in flight to finish.
-const SIGN_OUT_WAIT: std::time::Duration = std::time::Duration::from_secs(10);
-
 pub(super) async fn sign_out(app: &App) -> Response {
     // The flow in progress goes with the session. Leaving it would let a callback from before the
     // sign-out complete afterwards and sign the user back in.
@@ -535,14 +536,11 @@ pub(super) async fn sign_out(app: &App) -> Response {
     // applying frames. Cleared before this, the cache was refilled with the departing account's
     // data by whatever was already on its way back.
     let session = app.store.session();
-    let settled = session.close(SIGN_OUT_WAIT).await;
+    let settled = session.close(crate::store::session::CLOSE_WAIT).await;
     if !settled {
         tracing::debug!("sign-out went ahead with a pass still in flight");
     }
-    // Every file this installation holds goes: the ones waiting to be uploaded — their journal is
-    // about to be wiped — and the downloads. The next person on this machine should not hold them.
-    let _ = std::fs::remove_dir_all(app.attachment_cache());
-    // The credentials, then the cache (`AccountService::sign_out`).
+    // The credentials, then the cache and every file beside it (`AccountService::sign_out`).
     let signed_out = app.context.account().sign_out().await;
     // After the credentials are gone, not before: dropped earlier, the stream would reconnect at
     // once with the departing account's cookie. Now its reconnect finds no session and waits.

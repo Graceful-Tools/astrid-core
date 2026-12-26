@@ -22,6 +22,21 @@ use crate::platform::CURRENT_USER_ID_KEY;
 /// Cache keys for the things that are one value under one name.
 pub(crate) const CURRENT_USER_KEY: &str = "account.current-user";
 
+/// Which session belongs to [`CURRENT_USER_KEY`]'s person, as [`session_fingerprint`] (ADEV-1260).
+const SESSION_OWNER_KEY: &str = "account.session-owner";
+
+/// `"1"` once a pass has found somebody new signed in, until the shell names them and is told.
+const REPLACED_KEY: &str = "account.replaced";
+
+/// Names a session without storing it: the cache is a plain file, and the cookie is a credential.
+fn session_fingerprint(cookie: &str) -> String {
+    use sha2::{Digest, Sha256};
+    Sha256::digest(cookie.as_bytes())
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
 /// The signed-in user's id, from the cache, for code that holds the store but not the service —
 /// the sync pass deciding whether a public list still seats this account (ADEV-899). `None` when
 /// nobody is recorded or the record does not read.
@@ -114,8 +129,87 @@ impl AccountService {
         Ok(self.current_user()?.map(|user| user.id))
     }
 
-    /// Remember who is signed in. Called by sign-in, before anything is fetched.
-    pub async fn set_current_user(&self, user: &User) -> Result<()> {
+    /// Remember who is signed in. Called by sign-in, before anything is fetched. Answers whether
+    /// that is somebody new, whose predecessor's cache and journal are now gone — see
+    /// [`Self::record`].
+    pub async fn set_current_user(&self, user: &User) -> Result<bool> {
+        let _naming = self.context.store.session().naming().await;
+        // The Apple shells store a new session beside this client, not through it.
+        self.context.client.forget_session_cookie();
+        let cookie = self.context.client.session_cookie().await;
+        self.record(user, cookie.as_deref()).await
+    }
+
+    /// [`Self::set_current_user`] for a shell that holds per-person state of its own: also answers
+    /// `true` when a pass found the new person before the shell named them ([`REPLACED_KEY`]).
+    pub(crate) async fn name_current_user(&self, user: &User) -> Result<bool> {
+        let replaced = self.set_current_user(user).await?;
+        let found_earlier = self.context.store.metadata(REPLACED_KEY)?.as_deref() == Some("1");
+        if found_earlier {
+            self.context.store.set_metadata(REPLACED_KEY, "")?;
+        }
+        Ok(replaced || found_earlier)
+    }
+
+    /// Make sure the stored session belongs to the person whose cache this is, and hold the
+    /// account open for a pass (ADEV-1260).
+    ///
+    /// Answers the session the pass must use, or `None` while the account is being closed. An
+    /// error means nobody could say whose session it is, and nothing may be sent.
+    pub(crate) async fn confirm_session(
+        &self,
+    ) -> Result<Option<(Option<String>, crate::store::session::Pass<'_>)>> {
+        for _ in 0..2 {
+            {
+                let gate = self.context.store.session();
+                let _naming = gate.naming().await;
+                let cookie = self.context.client.session_cookie().await;
+                let known = match &cookie {
+                    // Nobody recorded has nothing to protect, and no session sends nothing.
+                    Some(cookie) if self.current_user()?.is_some() => {
+                        self.context.store.metadata(SESSION_OWNER_KEY)?
+                            == Some(session_fingerprint(cookie))
+                    }
+                    _ => true,
+                };
+                if known {
+                    return Ok(gate.enter().map(|pass| (cookie, pass)));
+                }
+            }
+            self.refresh_current_user().await?;
+        }
+        Err(crate::api::ApiError::Unauthorized.into())
+    }
+
+    /// Record `user` as the owner of the cache and of `cookie`. Called with the naming lock held.
+    ///
+    /// A session that expires leaves the cache and journal where they are, so the same person
+    /// signing back in loses nothing. If somebody else signs in, everything here belongs to the
+    /// last person: sent now, their writes would go as the new one. So it is wiped first. A person
+    /// with no account yet ([`handlers::PLACEHOLDER_USER_PREFIX`]) becomes whoever they sign in as
+    /// and keeps their work.
+    ///
+    /// [`handlers::PLACEHOLDER_USER_PREFIX`]: crate::outbox::handlers::PLACEHOLDER_USER_PREFIX
+    async fn record(&self, user: &User, cookie: Option<&str>) -> Result<bool> {
+        let replaced = self.current_user()?.is_some_and(|last| {
+            last.id != user.id
+                && !last
+                    .id
+                    .starts_with(crate::outbox::handlers::PLACEHOLDER_USER_PREFIX)
+        });
+        if replaced {
+            let gate = self.context.store.session();
+            gate.close(crate::store::session::CLOSE_WAIT).await;
+            let cleared = self.context.store.clear();
+            gate.reopen();
+            cleared?;
+        }
+        let owner = cookie.map(session_fingerprint).unwrap_or_default();
+        if self.context.store.metadata(SESSION_OWNER_KEY)?.as_deref() != Some(&owner) {
+            self.context.store.set_metadata(SESSION_OWNER_KEY, &owner)?;
+            // What waited for a session has one.
+            crate::outbox::journal::wake_offline(&self.context.store, self.context.clock.now())?;
+        }
         self.context
             .store
             .upsert_users(std::slice::from_ref(user))?;
@@ -130,18 +224,24 @@ impl AccountService {
             .secure_store()
             .set(CURRENT_USER_ID_KEY, &user.id)
             .await;
-        Ok(())
+        Ok(replaced)
     }
 
     pub async fn refresh_current_user(&self) -> Result<User> {
-        let value = self
-            .context
-            .client
-            .send(self.context.client.get(endpoints::ME))
-            .await?;
+        let client = &self.context.client;
+        let cookie = client.session_cookie().await;
+        let request = client.send(client.get(endpoints::ME));
+        let value = crate::api::client::with_session(cookie.clone(), request).await?;
         let user: User = serde_json::from_value(value.get("user").cloned().unwrap_or(value))
             .map_err(|error| crate::api::ApiError::Decode(error.to_string()))?;
-        self.set_current_user(&user).await?;
+        let _naming = self.context.store.session().naming().await;
+        if client.session_cookie().await != cookie {
+            // Somebody signed in meanwhile: this says who the last session was.
+            return Err(crate::api::ApiError::Unauthorized.into());
+        }
+        if self.record(&user, cookie.as_deref()).await? {
+            self.context.store.set_metadata(REPLACED_KEY, "1")?;
+        }
         Ok(user)
     }
 
