@@ -1,0 +1,1000 @@
+//! Property tests for the rules every client runs (ADEV-1252).
+//!
+//! The fixture and example tests say what the rules answer for the inputs somebody thought of. These
+//! say what must hold for *any* input: that a repeat moves forward, that a series which never ends
+//! never ends (ADEV-667), that a viewer never edits, that nothing sits in Waiting with nothing to
+//! wait on.
+//!
+//! **Case count.** `cargo test` runs [`DEFAULT_CASES`] per property, so the everyday loop stays fast.
+//! The heavy run is `cargo xtask verify-rules`, which sets `PROPTEST_CASES` and a seed and prints each
+//! property with its case count. `PROPTEST_RNG_SEED=<n>` replays a failure exactly.
+//!
+//! **A failing property is a finding.** Keep the case as a regression test beside the rule and file
+//! the fix; do not loosen the property to get green.
+//!
+//! The crate under test reads no clock, so every instant here is an argument. The seed is the one
+//! thing taken from the clock, and only to vary the everyday run.
+//!
+//! Not built for wasm32: proptest needs `getrandom`, which the browser build must not carry.
+#![cfg(not(target_arch = "wasm32"))]
+
+use std::cell::Cell;
+use std::sync::OnceLock;
+
+use astrid_rules::model::Task;
+use astrid_rules::permissions::{
+    can_delete_list, can_edit_task, can_edit_tasks, can_manage_list, can_manage_members,
+    can_set_list_default_view, can_view_list, has_explicit_list_role, role_in_list, Access,
+    ListAccess, ListMembership, ListRole, ProjectAccess, ProjectList, ProjectListMember,
+    ProjectMembership, UserRef,
+};
+use astrid_rules::repeating::{
+    calculate_custom_next_occurrence, calculate_simple_next_occurrence, CustomRepeatingPattern,
+    EndCondition, MonthRepeatType, MonthWeekday, RepeatFrom, Repeating, SimplePatternEndCondition,
+    Weekday, LAST_WEEK_OF_MONTH,
+};
+use astrid_rules::waiting::{
+    blockers_after, has_wait_condition, resolve_status_write, resolve_status_write_returning,
+    settle, settle_returning, AssigneeWrite, Blocker, StatusChange,
+};
+use jiff::tz::{AmbiguousOffset, TimeZone};
+use jiff::{SignedDuration, Timestamp};
+use proptest::prelude::*;
+use proptest::test_runner::{Config, RngSeed, TestCaseError, TestRunner};
+
+/// What `cargo test` runs per property. `cargo xtask verify-rules` raises it through `PROPTEST_CASES`.
+const DEFAULT_CASES: u32 = 32;
+
+fn cases() -> u32 {
+    std::env::var("PROPTEST_CASES")
+        .ok()
+        .and_then(|text| text.parse().ok())
+        .unwrap_or(DEFAULT_CASES)
+}
+
+fn seed() -> u64 {
+    static SEED: OnceLock<u64> = OnceLock::new();
+    *SEED.get_or_init(|| {
+        std::env::var("PROPTEST_RNG_SEED")
+            .ok()
+            .and_then(|text| text.parse().ok())
+            .unwrap_or_else(|| {
+                std::time::SystemTime::now()
+                    .duration_since(std::time::UNIX_EPOCH)
+                    .map(|elapsed| elapsed.as_nanos() as u64)
+                    .unwrap_or(1)
+            })
+    })
+}
+
+/// Run one property, and say so: `PROPERTY <name>: ok, <n> cases, seed <s>` on success, and a panic
+/// that names the property, the seed and the shrunk input on failure. `cargo xtask verify-rules`
+/// reads these lines.
+fn check<S: Strategy>(
+    name: &str,
+    strategy: S,
+    test: impl Fn(S::Value) -> Result<(), TestCaseError>,
+) {
+    let seed = seed();
+    let mut runner = TestRunner::new(Config {
+        cases: cases(),
+        rng_seed: RngSeed::Fixed(seed),
+        failure_persistence: None,
+        max_global_rejects: 100_000,
+        ..Config::default()
+    });
+    let ran = Cell::new(0u32);
+    let outcome = runner.run(&strategy, |value| {
+        ran.set(ran.get() + 1);
+        test(value)
+    });
+    match outcome {
+        Ok(()) => println!("PROPERTY {name}: ok, {} cases, seed {seed}", ran.get()),
+        Err(failure) => {
+            println!(
+                "PROPERTY {name}: FAILED after {} cases, seed {seed}",
+                ran.get()
+            );
+            panic!("property {name} failed (replay with PROPTEST_RNG_SEED={seed}): {failure}");
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------
+// Repeats
+// ---------------------------------------------------------------------------------------------
+
+/// Zones that between them have a daylight-saving change in each hemisphere, a half-hour one
+/// (Lord Howe), a fixed offset with no change, and UTC (what an all-day task steps in).
+const ZONES: [&str; 7] = [
+    "UTC",
+    "America/Los_Angeles",
+    "Europe/London",
+    "Australia/Lord_Howe",
+    "Pacific/Auckland",
+    "Asia/Kolkata",
+    "America/Sao_Paulo",
+];
+
+const WEEKDAYS: [Weekday; 7] = [
+    Weekday::Sunday,
+    Weekday::Monday,
+    Weekday::Tuesday,
+    Weekday::Wednesday,
+    Weekday::Thursday,
+    Weekday::Friday,
+    Weekday::Saturday,
+];
+
+/// 2010-01-01 and 2100-01-01: the dates people have tasks on.
+const FIRST_DUE: i64 = 1_262_304_000;
+const LAST_DUE: i64 = 4_102_444_800;
+
+fn zone_of(index: usize) -> TimeZone {
+    TimeZone::get(ZONES[index]).expect("a bundled zone")
+}
+
+fn instant(second: i64) -> Timestamp {
+    Timestamp::from_second(second).expect("an instant")
+}
+
+fn repeat_from() -> impl Strategy<Value = RepeatFrom> {
+    prop_oneof![Just(RepeatFrom::DueDate), Just(RepeatFrom::CompletionDate)]
+}
+
+fn simple_kind() -> impl Strategy<Value = Repeating> {
+    prop_oneof![
+        Just(Repeating::Daily),
+        Just(Repeating::Weekly),
+        Just(Repeating::Monthly),
+        Just(Repeating::Yearly),
+    ]
+}
+
+/// A custom pattern that is complete: everything its unit needs is present, so the series has a next
+/// occurrence. A pattern missing what its unit needs ends the series by design.
+fn complete_pattern(end: EndCondition) -> impl Strategy<Value = CustomRepeatingPattern> {
+    (
+        0..4usize,
+        1..=12i32,
+        prop::collection::vec(0..7usize, 1..=7),
+        any::<bool>(),
+        0..7usize,
+        prop_oneof![1..=5i32, Just(LAST_WEEK_OF_MONTH)],
+        (1..=12u32, 1..=31u32, any::<bool>()),
+    )
+        .prop_map(
+            move |(unit, interval, days, same_weekday, weekday, week, (month, day, yearly_set))| {
+                let unit = ["days", "weeks", "months", "years"][unit];
+                CustomRepeatingPattern {
+                    r#type: Some("custom".into()),
+                    unit: Some(unit.into()),
+                    interval: Some(interval),
+                    end_condition: Some(end),
+                    // Red herrings. "Never" must outrank a stale limit, which is how ADEV-667 ended
+                    // a series that was meant to go on.
+                    end_after_occurrences: Some(1),
+                    end_until_date: Some(instant(FIRST_DUE)),
+                    weekdays: Some(days.into_iter().map(|day| WEEKDAYS[day]).collect()),
+                    month_repeat_type: Some(if same_weekday {
+                        MonthRepeatType::SameWeekday
+                    } else {
+                        MonthRepeatType::SameDate
+                    }),
+                    month_day: Some(day),
+                    month_weekday: Some(MonthWeekday {
+                        weekday: WEEKDAYS[weekday],
+                        week_of_month: week,
+                    }),
+                    month: yearly_set.then_some(month),
+                    day: yearly_set.then_some(day),
+                }
+            },
+        )
+}
+
+/// The weekday names a pattern selects, as civil weekdays.
+fn selected(pattern: &CustomRepeatingPattern) -> Vec<jiff::civil::Weekday> {
+    use jiff::civil::Weekday as Civil;
+    pattern
+        .weekdays
+        .iter()
+        .flatten()
+        .map(|day| match day {
+            Weekday::Sunday => Civil::Sunday,
+            Weekday::Monday => Civil::Monday,
+            Weekday::Tuesday => Civil::Tuesday,
+            Weekday::Wednesday => Civil::Wednesday,
+            Weekday::Thursday => Civil::Thursday,
+            Weekday::Friday => Civil::Friday,
+            Weekday::Saturday => Civil::Saturday,
+        })
+        .collect()
+}
+
+#[test]
+fn repeats_the_next_occurrence_is_strictly_later_for_a_simple_pattern() {
+    check(
+        "repeating/simple: next occurrence is strictly later than the one it follows",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            0..(60 * 86_400i64),
+            repeat_from(),
+            simple_kind(),
+            0..1_000i32,
+        ),
+        |(zone, due, wait, from, kind, count)| {
+            let zone = zone_of(zone);
+            let due = instant(due);
+            let completed = instant(due.as_second() + wait);
+            let next = calculate_simple_next_occurrence(
+                kind,
+                Some(due),
+                completed,
+                from,
+                count,
+                None,
+                &zone,
+            );
+            let at = next.next_due_date.expect("a series with no end has a next");
+            prop_assert!(at > due, "{kind:?} from {due} gave {at}");
+            prop_assert!(!next.should_terminate);
+            prop_assert_eq!(next.new_occurrence_count, count + 1);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn repeats_the_next_occurrence_is_strictly_later_for_a_custom_pattern() {
+    check(
+        "repeating/custom: next occurrence is strictly later than the one it follows",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            0..(60 * 86_400i64),
+            repeat_from(),
+            complete_pattern(EndCondition::Never),
+        ),
+        |(zone, due, wait, from, pattern)| {
+            let zone = zone_of(zone);
+            let due = instant(due);
+            let completed = instant(due.as_second() + wait);
+            let next =
+                calculate_custom_next_occurrence(&pattern, Some(due), completed, from, 0, &zone);
+            let at = next.next_due_date.expect("a complete pattern has a next");
+            prop_assert!(at > due, "{pattern:?} from {due} gave {at}");
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn repeats_a_series_that_never_ends_never_ends() {
+    // ADEV-667: a "never" series was ended by a limit left behind on it. Walk many completions,
+    // each exactly on its due date, from any starting count.
+    check(
+        "repeating/custom: a never-ending series never ends, however many completions",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            repeat_from(),
+            complete_pattern(EndCondition::Never),
+            0..1_000_000_000i32,
+        ),
+        |(zone, start, from, pattern, first_count)| {
+            let zone = zone_of(zone);
+            let mut current = instant(start);
+            let mut count = first_count;
+            for step in 0..40 {
+                let next = calculate_custom_next_occurrence(
+                    &pattern,
+                    Some(current),
+                    current,
+                    from,
+                    count,
+                    &zone,
+                );
+                prop_assert!(
+                    !next.should_terminate,
+                    "ended at step {step}, count {count}: {pattern:?}"
+                );
+                let at = next.next_due_date.expect("not terminated means a date");
+                prop_assert!(at > current, "step {step} did not move forward");
+                prop_assert_eq!(next.new_occurrence_count, count + 1);
+                current = at;
+                count = next.new_occurrence_count;
+            }
+            Ok(())
+        },
+    );
+    check(
+        "repeating/simple: a never-ending series never ends, however many completions",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            repeat_from(),
+            simple_kind(),
+            0..1_000_000_000i32,
+        ),
+        |(zone, start, from, kind, first_count)| {
+            let zone = zone_of(zone);
+            // "Never" with a limit and an end date both left on it.
+            let end = SimplePatternEndCondition {
+                end_condition: EndCondition::Never,
+                end_after_occurrences: Some(1),
+                end_until_date: Some(instant(FIRST_DUE)),
+            };
+            let mut current = instant(start);
+            let mut count = first_count;
+            for step in 0..40 {
+                let next = calculate_simple_next_occurrence(
+                    kind,
+                    Some(current),
+                    current,
+                    from,
+                    count,
+                    Some(&end),
+                    &zone,
+                );
+                prop_assert!(
+                    !next.should_terminate,
+                    "ended at step {step}, count {count}"
+                );
+                let at = next.next_due_date.expect("not terminated means a date");
+                prop_assert!(at > current);
+                current = at;
+                count = next.new_occurrence_count;
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn repeats_a_weekly_pattern_lands_only_on_its_weekdays() {
+    check(
+        "repeating/weekly: lands only on its selected weekdays, in the person's zone",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            0..(60 * 86_400i64),
+            repeat_from(),
+            prop::collection::vec(0..7usize, 1..=7),
+            1..=6i32,
+        ),
+        |(zone_index, due, wait, from, days, interval)| {
+            let zone = zone_of(zone_index);
+            let pattern = CustomRepeatingPattern {
+                r#type: Some("custom".into()),
+                unit: Some("weeks".into()),
+                interval: Some(interval),
+                end_condition: Some(EndCondition::Never),
+                weekdays: Some(days.into_iter().map(|day| WEEKDAYS[day]).collect()),
+                ..Default::default()
+            };
+            let due = instant(due);
+            let completed = instant(due.as_second() + wait);
+            let next =
+                calculate_custom_next_occurrence(&pattern, Some(due), completed, from, 0, &zone);
+            let at = next.next_due_date.expect("weekdays are selected");
+            let lands = zone.to_datetime(at).weekday();
+            prop_assert!(
+                selected(&pattern).contains(&lands),
+                "{lands:?} is not among {:?}",
+                pattern.weekdays
+            );
+            Ok(())
+        },
+    );
+}
+
+/// Whether the wall clock never shows `reading` that day (the hour a spring-forward removes).
+fn is_skipped(reading: jiff::civil::DateTime, zone: &TimeZone) -> bool {
+    matches!(
+        zone.to_ambiguous_timestamp(reading).offset(),
+        AmbiguousOffset::Gap { .. }
+    )
+}
+
+#[test]
+fn repeats_the_local_time_of_day_survives_a_daylight_saving_change() {
+    // "Monthly at 2pm" is 2pm on both sides of the change. Unless that reading does not exist that
+    // day, in which case the rule lands an hour later, where the clock is by then.
+    check(
+        "repeating: the local time of day survives a daylight-saving change",
+        (
+            0..ZONES.len(),
+            FIRST_DUE..LAST_DUE,
+            0..(40 * 86_400i64),
+            repeat_from(),
+            0..5usize,
+            complete_pattern(EndCondition::Never),
+        ),
+        |(zone_index, due, wait, from, which, pattern)| {
+            let zone = zone_of(zone_index);
+            let due = instant(due);
+            let completed = instant(due.as_second() + wait);
+            let time = zone.to_datetime(due).time();
+
+            // The anchor wears the due time on the base date; if the clock skips that reading on
+            // that date, the anchor itself shifts and there is no fixed time to compare with.
+            let base = match from {
+                RepeatFrom::DueDate => due,
+                RepeatFrom::CompletionDate => completed,
+            };
+            let anchor_reading = zone.to_datetime(base).date().to_datetime(time);
+            prop_assume!(!is_skipped(anchor_reading, &zone));
+
+            // Every pattern that keeps the time of day. A numbered "third Tuesday" keeps midnight
+            // instead, by design (D3), so it is left out.
+            let pattern = CustomRepeatingPattern {
+                unit: Some(["days", "weeks", "months", "years"][which.min(3)].into()),
+                month_repeat_type: Some(MonthRepeatType::SameDate),
+                ..pattern
+            };
+            let at = if which == 4 {
+                calculate_simple_next_occurrence(
+                    Repeating::Monthly,
+                    Some(due),
+                    completed,
+                    from,
+                    0,
+                    None,
+                    &zone,
+                )
+                .next_due_date
+            } else {
+                calculate_custom_next_occurrence(&pattern, Some(due), completed, from, 0, &zone)
+                    .next_due_date
+            }
+            .expect("a next occurrence");
+
+            let landed = zone.to_datetime(at);
+            if landed.time() != time {
+                let wanted = landed.date().to_datetime(time);
+                prop_assert!(
+                    is_skipped(wanted, &zone),
+                    "wanted {wanted}, got {landed}, in {zone:?}"
+                );
+                let shifted = wanted
+                    .checked_add(SignedDuration::from_hours(1))
+                    .expect("an hour later");
+                prop_assert_eq!(landed, shifted);
+            }
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Permissions
+// ---------------------------------------------------------------------------------------------
+
+/// The person asking, and a name no generated list ever mentions.
+const ME: &str = "me";
+const STRANGER: &str = "stranger";
+const PEOPLE: [&str; 3] = ["me", "ann", "bob"];
+
+fn person() -> impl Strategy<Value = String> {
+    (0..PEOPLE.len()).prop_map(|index| PEOPLE[index].to_string())
+}
+
+fn user_ref() -> impl Strategy<Value = UserRef> {
+    person().prop_map(|id| UserRef { id })
+}
+
+fn role_text() -> impl Strategy<Value = Option<String>> {
+    prop::sample::select(vec![
+        None,
+        Some("admin"),
+        Some("ADMIN"),
+        Some("member"),
+        Some("Member"),
+        Some("viewer"),
+        Some("VIEWER"),
+        Some("collaborator"),
+        Some(""),
+    ])
+    .prop_map(|role| role.map(str::to_string))
+}
+
+fn membership() -> impl Strategy<Value = ListMembership> {
+    (person(), role_text(), prop::option::of(user_ref())).prop_map(|(user_id, role, user)| {
+        ListMembership {
+            user_id,
+            role,
+            user,
+        }
+    })
+}
+
+fn project() -> impl Strategy<Value = ProjectAccess> {
+    (
+        prop::option::of(person()),
+        prop::option::of(prop::collection::vec(
+            (person(), role_text()).prop_map(|(user_id, role)| ProjectMembership { user_id, role }),
+            0..3,
+        )),
+        prop::option::of(prop::collection::vec(
+            prop::option::of(prop::collection::vec(
+                person().prop_map(|user_id| ProjectListMember { user_id }),
+                0..3,
+            ))
+            .prop_map(|list_members| ProjectList { list_members }),
+            0..3,
+        )),
+    )
+        .prop_map(|(owner_id, members, lists)| ProjectAccess {
+            owner_id,
+            members,
+            lists,
+        })
+}
+
+/// Any list, with the legacy arrays and the project cascade as well as the plain memberships.
+fn list_access() -> impl Strategy<Value = ListAccess> {
+    (
+        (
+            prop::sample::select(vec!["me", "ann", "bob", ""]),
+            prop::option::of(user_ref()),
+            prop::sample::select(vec!["PRIVATE", "SHARED", "PUBLIC", "public"]),
+            prop::sample::select(vec![
+                None,
+                Some("collaborative"),
+                Some("copy_only"),
+                Some("colaborative"),
+            ]),
+            prop::collection::vec(membership(), 0..4),
+        ),
+        (
+            prop::sample::select(vec![None, Some("status"), Some("other")]),
+            prop::option::of(prop::collection::vec(user_ref(), 0..3)),
+            prop::option::of(prop::collection::vec(user_ref(), 0..3)),
+            prop::option::of(project()),
+        ),
+    )
+        .prop_map(
+            |(
+                (owner_id, owner, privacy, public_type, list_members),
+                (list_type, admins, members, project),
+            )| {
+                ListAccess {
+                    owner_id: owner_id.to_string(),
+                    owner,
+                    privacy: privacy.to_string(),
+                    public_list_type: public_type.map(str::to_string),
+                    list_members,
+                    list_type: list_type.map(str::to_string),
+                    admins,
+                    members,
+                    project,
+                }
+            },
+        )
+}
+
+fn creator() -> impl Strategy<Value = Option<String>> {
+    prop::option::of(person())
+}
+
+/// Everything a person can be offered, in one comparable row.
+fn abilities(user: &str, creator: Option<&str>, list: &ListAccess) -> [bool; 9] {
+    [
+        can_view_list(user, list),
+        can_edit_tasks(user, list),
+        has_explicit_list_role(user, list),
+        can_manage_list(user, list),
+        can_manage_members(user, list),
+        can_delete_list(user, list),
+        can_edit_task(user, creator, list),
+        can_set_list_default_view(user, list),
+        // The role itself exists: it is what "can view" asks.
+        role_in_list(user, list).is_some(),
+    ]
+}
+
+fn is_collaborative(list: &ListAccess) -> bool {
+    list.privacy == "PUBLIC" && list.public_list_type.as_deref() == Some("collaborative")
+}
+
+#[test]
+fn permissions_no_role_means_no_view_and_no_edit() {
+    check(
+        "permissions: no role means no view, no edit, no management",
+        (list_access(), creator()),
+        |(list, creator)| {
+            if role_in_list(ME, &list).is_none() {
+                prop_assert_eq!(Access::of(ME, creator.as_deref(), &list), Access::NONE);
+            }
+            Ok(())
+        },
+    );
+    check(
+        "permissions: a stranger on a list that is not public has no access at all",
+        (list_access(), creator()),
+        |(mut list, creator)| {
+            // `STRANGER` is named nowhere, so only the public fallback could give them a role.
+            if list.privacy == "PUBLIC" {
+                list.privacy = "PRIVATE".into();
+            }
+            prop_assert_eq!(
+                Access::of(STRANGER, creator.as_deref(), &list),
+                Access::NONE
+            );
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn permissions_managing_implies_viewing() {
+    check(
+        "permissions: managing implies viewing, and each stronger power implies the weaker",
+        (list_access(), creator()),
+        |(list, creator)| {
+            let access = Access::of(ME, creator.as_deref(), &list);
+            prop_assert!(!access.can_manage || access.can_view);
+            prop_assert!(!access.can_manage || access.can_edit_tasks);
+            prop_assert!(!access.can_manage_members || access.can_manage);
+            prop_assert!(!access.can_delete || access.can_manage);
+            prop_assert!(!access.can_set_default_view || access.can_manage);
+            prop_assert!(!access.has_explicit_role || access.can_edit_tasks);
+            prop_assert!(!access.can_edit_task || access.can_edit_tasks);
+            prop_assert!(!access.can_edit_tasks || access.can_view);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn permissions_a_viewer_never_edits() {
+    check(
+        "permissions: a viewer never edits (but may add to a collaborative list, their own tasks only)",
+        (list_access(), creator()),
+        |(list, creator)| {
+            if role_in_list(ME, &list) == Some(ListRole::Viewer) {
+                let access = Access::of(ME, creator.as_deref(), &list);
+                prop_assert!(!access.can_manage && !access.can_delete && !access.can_manage_members);
+                prop_assert!(!access.has_explicit_role);
+                if is_collaborative(&list) {
+                    // The one write a viewer has: what they wrote themselves.
+                    prop_assert!(!access.can_edit_task || creator.as_deref() == Some(ME));
+                } else {
+                    prop_assert!(!access.can_edit_tasks && !access.can_edit_task);
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+/// `me` as the list's viewer, member, admin or owner, everything else about the list the same.
+fn as_role(list: &ListAccess, role: Option<&str>, owner: bool) -> ListAccess {
+    let mut list = list.clone();
+    list.list_members.retain(|row| {
+        row.user_id != ME && row.user.as_ref().map(|user| user.id.as_str()) != Some(ME)
+    });
+    if list.owner_id == ME {
+        list.owner_id = "ann".into();
+    }
+    if list.owner.as_ref().map(|owner| owner.id.as_str()) == Some(ME) {
+        list.owner = None;
+    }
+    if let Some(role) = role {
+        list.list_members.insert(
+            0,
+            ListMembership {
+                user_id: ME.into(),
+                role: Some(role.into()),
+                user: None,
+            },
+        );
+    }
+    if owner {
+        list.owner_id = ME.into();
+    }
+    list
+}
+
+#[test]
+fn permissions_raising_a_role_never_removes_an_ability() {
+    check(
+        "permissions: raising a role (viewer, member, admin, owner) never removes an ability",
+        (list_access(), creator(), any::<bool>()),
+        |(list, creator, shout)| {
+            let spell = |role: &str| {
+                if shout {
+                    role.to_uppercase()
+                } else {
+                    role.to_string()
+                }
+            };
+            let ladder = [
+                ("viewer", as_role(&list, Some(&spell("viewer")), false)),
+                ("member", as_role(&list, Some(&spell("member")), false)),
+                ("admin", as_role(&list, Some(&spell("admin")), false)),
+                ("owner", as_role(&list, None, true)),
+            ];
+            for pair in ladder.windows(2) {
+                let lower = abilities(ME, creator.as_deref(), &pair[0].1);
+                let higher = abilities(ME, creator.as_deref(), &pair[1].1);
+                for (index, (low, high)) in lower.iter().zip(higher.iter()).enumerate() {
+                    prop_assert!(
+                        !low || *high,
+                        "raising {} to {} removed ability #{index} ({lower:?} -> {higher:?})",
+                        pair[0].0,
+                        pair[1].0
+                    );
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Waiting and claims
+// ---------------------------------------------------------------------------------------------
+
+/// "Now" for the Waiting rules: an argument, never a clock.
+const NOW: i64 = 1_800_000_000;
+
+fn near_now() -> impl Strategy<Value = Timestamp> {
+    // Exactly now, and a second either side of it, are the edges that matter.
+    prop_oneof![Just(0i64), Just(-1i64), Just(1i64), -400_000..400_000i64]
+        .prop_map(|offset| instant(NOW + offset))
+}
+
+fn blocker() -> impl Strategy<Value = Blocker> {
+    (
+        prop::sample::select(vec!["b1", "b2", "b3"]),
+        any::<bool>(),
+        any::<bool>(),
+    )
+        .prop_map(|(id, completed, merged)| Blocker::new(id, completed).with_code_merged(merged))
+}
+
+/// Blockers as the server holds them: one row per id.
+fn blockers() -> impl Strategy<Value = Vec<Blocker>> {
+    prop::collection::vec(blocker(), 0..4).prop_map(|mut held| {
+        let mut seen = Vec::new();
+        held.retain(|blocker| {
+            let fresh = !seen.contains(&blocker.id);
+            seen.push(blocker.id.clone());
+            fresh
+        });
+        held
+    })
+}
+
+fn task() -> impl Strategy<Value = Task> {
+    (
+        prop::sample::select(vec![
+            None,
+            Some("ready"),
+            Some("waiting"),
+            Some("waiting"),
+            Some("doing"),
+            Some(""),
+        ]),
+        prop::option::of(near_now()),
+        prop::sample::select(vec![None, Some("jon"), Some("agent"), Some("")]),
+        prop_oneof![9 => Just(false), 1 => Just(true)],
+    )
+        .prop_map(|(role, due, assignee, completed)| Task {
+            status_role: role.map(str::to_string),
+            due_date_time: due,
+            assignee_id: assignee.map(str::to_string),
+            completed,
+            ..Task::new("t", "t")
+        })
+}
+
+fn change() -> impl Strategy<Value = StatusChange> {
+    (
+        prop::sample::select(vec![
+            None,
+            Some(None),
+            Some(Some("waiting")),
+            Some(Some("waiting")),
+            Some(Some("ready")),
+            Some(Some("doing")),
+            Some(Some("")),
+        ]),
+        prop::option::of(prop::option::of(near_now())),
+        blockers(),
+        prop::collection::vec(prop::sample::select(vec!["b1", "b2", "b3"]), 0..3),
+        any::<bool>(),
+    )
+        .prop_map(|(role, due, add, remove, keep)| StatusChange {
+            status_role: role.map(|role| role.map(str::to_string)),
+            due_date_time: due,
+            add_blockers: add,
+            remove_blocker_ids: remove.into_iter().map(str::to_string).collect(),
+            keep_assignee: keep,
+        })
+}
+
+fn holder() -> impl Strategy<Value = Option<String>> {
+    prop::sample::select(vec![None, Some("agent"), Some("")]).prop_map(|id| id.map(str::to_string))
+}
+
+/// A task's Waiting-relevant state, so a write can be applied and applied again.
+#[derive(Debug, Clone, PartialEq)]
+struct State {
+    role: Option<String>,
+    assignee: Option<String>,
+    due: Option<Timestamp>,
+    blockers: Vec<Blocker>,
+}
+
+impl State {
+    fn of(task: &Task, blockers: &[Blocker]) -> State {
+        State {
+            role: task.status_role.clone(),
+            assignee: task.assignee_id.clone(),
+            due: task.due_date_time,
+            blockers: sorted(blockers.to_vec()),
+        }
+    }
+
+    fn task(&self, completed: bool) -> Task {
+        Task {
+            status_role: self.role.clone(),
+            assignee_id: self.assignee.clone(),
+            due_date_time: self.due,
+            completed,
+            ..Task::new("t", "t")
+        }
+    }
+}
+
+fn sorted(mut blockers: Vec<Blocker>) -> Vec<Blocker> {
+    blockers.sort_by(|a, b| a.id.cmp(&b.id));
+    blockers
+}
+
+fn assignee_after(
+    before: &Option<String>,
+    write: AssigneeWrite,
+    returned: &Option<String>,
+) -> Option<String> {
+    match write {
+        AssigneeWrite::Keep => before.clone(),
+        AssigneeWrite::Clear => None,
+        AssigneeWrite::Return => returned.clone(),
+    }
+}
+
+#[test]
+fn waiting_no_write_leaves_a_task_waiting_with_nothing_to_wait_on() {
+    check(
+        "waiting: no write leaves a task in Waiting with nothing to wait on",
+        (task(), blockers(), change(), holder()),
+        |(task, held, change, return_to)| {
+            let now = instant(NOW);
+            let after = blockers_after(&held, &change);
+            let due = change.due_date_time.unwrap_or(task.due_date_time);
+            for resolved in [
+                resolve_status_write(&task, &held, &change, now),
+                resolve_status_write_returning(&task, &held, &change, return_to.as_deref(), now),
+            ]
+            .into_iter()
+            .flatten()
+            {
+                let waiting = resolved.status_role.as_deref() == Some("waiting") && !task.completed;
+                prop_assert!(
+                    !waiting || has_wait_condition(due, &after, now),
+                    "left waiting with no condition: {resolved:?}"
+                );
+            }
+            Ok(())
+        },
+    );
+    check(
+        "waiting: settling never leaves a task in Waiting with nothing to wait on",
+        (task(), blockers(), holder()),
+        |(task, held, return_to)| {
+            let now = instant(NOW);
+            for settled in [
+                settle(&task, &held, now),
+                settle_returning(&task, &held, return_to.as_deref(), now),
+            ] {
+                let waiting = settled.status_role.as_deref() == Some("waiting") && !task.completed;
+                prop_assert!(
+                    !waiting || has_wait_condition(task.due_date_time, &held, now),
+                    "left waiting with no condition: {settled:?}"
+                );
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn waiting_applying_the_same_write_twice_changes_nothing_more() {
+    check(
+        "waiting: applying the same write twice changes nothing more",
+        (task(), blockers(), change(), holder(), any::<bool>()),
+        |(task, held, change, return_to, returning)| {
+            let now = instant(NOW);
+            let resolve = |task: &Task, held: &[Blocker]| {
+                if returning {
+                    resolve_status_write_returning(task, held, &change, return_to.as_deref(), now)
+                } else {
+                    resolve_status_write(task, held, &change, now)
+                }
+            };
+            let Ok(first) = resolve(&task, &held) else {
+                // Refused: nothing was written, so there is nothing to repeat.
+                return Ok(());
+            };
+            let once = State {
+                role: first.status_role.clone(),
+                assignee: assignee_after(
+                    &task.assignee_id,
+                    first.assignee,
+                    &first.return_assignee_id,
+                ),
+                due: change.due_date_time.unwrap_or(task.due_date_time),
+                blockers: sorted(blockers_after(&held, &change)),
+            };
+            let twice = match resolve(&once.task(task.completed), &once.blockers) {
+                // A replay that is refused writes nothing.
+                Err(_) => once.clone(),
+                Ok(second) => State {
+                    role: second.status_role.clone(),
+                    assignee: assignee_after(
+                        &once.assignee,
+                        second.assignee,
+                        &second.return_assignee_id,
+                    ),
+                    due: change.due_date_time.unwrap_or(once.due),
+                    blockers: sorted(blockers_after(&once.blockers, &change)),
+                },
+            };
+            prop_assert_eq!(&once, &twice);
+            let _ = State::of(&task, &held);
+            Ok(())
+        },
+    );
+    check(
+        "waiting: settling twice changes nothing more",
+        (task(), blockers(), holder(), any::<bool>()),
+        |(task, held, return_to, returning)| {
+            let now = instant(NOW);
+            let settle_it = |task: &Task| {
+                if returning {
+                    settle_returning(task, &held, return_to.as_deref(), now)
+                } else {
+                    settle(task, &held, now)
+                }
+            };
+            let first = settle_it(&task);
+            let once = State {
+                role: first.status_role.clone(),
+                assignee: assignee_after(
+                    &task.assignee_id,
+                    first.assignee,
+                    &first.return_assignee_id,
+                ),
+                due: task.due_date_time,
+                blockers: sorted(held.clone()),
+            };
+            let second = settle_it(&once.task(task.completed));
+            let twice = State {
+                role: second.status_role.clone(),
+                assignee: assignee_after(
+                    &once.assignee,
+                    second.assignee,
+                    &second.return_assignee_id,
+                ),
+                ..once.clone()
+            };
+            prop_assert_eq!(&once, &twice);
+            Ok(())
+        },
+    );
+}

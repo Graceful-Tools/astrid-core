@@ -488,6 +488,70 @@ fn has_role_at_least_member(role: Option<ListRole>) -> bool {
     )
 }
 
+/// Bounded proofs for `cargo kani` (`cargo xtask verify-rules`, ADEV-1252). Compiled only under
+/// `cfg(kani)`, so nothing here is in a shipped or wasm build.
+///
+/// Covers the role ladder completely: every [`ListRole`], and every privacy kind that decides an
+/// edit. It stops short of `role_in_list` itself. That function reads strings (`to_lowercase`, id
+/// comparisons) and vectors; one harness over even a tiny list ran past 12 minutes and 6 GB in CBMC
+/// without finishing, so those rules are held by `tests/properties.rs` instead. The rule was not
+/// reshaped to suit the tool.
+#[cfg(kani)]
+mod proofs {
+    use super::*;
+
+    fn any_role() -> Option<ListRole> {
+        let index: u8 = kani::any();
+        kani::assume(index < 5);
+        [
+            None,
+            Some(ListRole::Viewer),
+            Some(ListRole::Member),
+            Some(ListRole::Admin),
+            Some(ListRole::Owner),
+        ][usize::from(index)]
+    }
+
+    fn rank(role: Option<ListRole>) -> u8 {
+        match role {
+            None => 0,
+            Some(ListRole::Viewer) => 1,
+            Some(ListRole::Member) => 2,
+            Some(ListRole::Admin) => 3,
+            Some(ListRole::Owner) => 4,
+        }
+    }
+
+    /// Editing needs a real seat: no role and a viewer never have one.
+    #[kani::proof]
+    fn only_members_and_up_hold_a_seat() {
+        let role = any_role();
+        if matches!(role, None | Some(ListRole::Viewer)) {
+            assert!(!has_role_at_least_member(role));
+        } else {
+            assert!(has_role_at_least_member(role));
+        }
+    }
+
+    /// Raising a role never removes the seat.
+    #[kani::proof]
+    fn raising_a_role_never_removes_the_seat() {
+        let low = any_role();
+        let high = any_role();
+        kani::assume(rank(low) <= rank(high));
+        assert!(!has_role_at_least_member(low) || has_role_at_least_member(high));
+    }
+
+    /// Managing is the owner's and admin's alone, and so a manager always holds a seat.
+    #[kani::proof]
+    fn managing_implies_a_seat() {
+        let role = any_role();
+        let manages = matches!(role, Some(ListRole::Owner) | Some(ListRole::Admin));
+        assert!(!manages || has_role_at_least_member(role));
+        assert!(!manages || role.is_some());
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

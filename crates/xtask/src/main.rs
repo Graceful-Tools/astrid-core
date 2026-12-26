@@ -13,6 +13,7 @@ mod design;
 mod icons;
 mod schema;
 mod strings;
+mod verify_rules;
 mod windows_strings;
 
 const COMMANDS: &[(&str, &str)] = &[
@@ -80,6 +81,10 @@ const COMMANDS: &[(&str, &str)] = &[
         "check-schema",
         "verify generated/schema is what this core's types produce",
     ),
+    (
+        "verify-rules",
+        "weekly: property tests and Kani proofs over the rules [--cases N] [--seed N] [--skip-kani]",
+    ),
 ];
 
 fn main() -> ExitCode {
@@ -121,6 +126,10 @@ fn main() -> ExitCode {
         "check-strings" => strings::check(&repo_root()),
         "gen-schema" => schema::generate(&repo_root()),
         "check-schema" => schema::check(&repo_root()),
+        "verify-rules" => verify_rules::run(
+            &repo_root(),
+            &std::env::args().skip(2).collect::<Vec<String>>(),
+        ),
         "check-design" => design::check(
             &repo_root(),
             std::env::args()

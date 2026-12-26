@@ -53,7 +53,16 @@ cargo xtask check-strings                                # the string catalog co
 cargo xtask check-schema                                 # generated/schema is what the wire types produce
 cargo xtask check-deny                                   # supply-chain/deny.<repo>.toml is what deny.toml renders
 cargo build -p astrid-rules --target wasm32-unknown-unknown   # the pure rules stay I/O-free
+cargo xtask verify-rules                                 # WEEKLY, not per push: property tests + Kani proofs (ADEV-1252)
 ```
+
+`cargo xtask verify-rules [--cases N] [--seed N] [--skip-kani]` runs `crates/astrid-rules/tests/properties.rs`
+(repeats, permissions, Waiting) at 10,000 cases and the Kani proofs in `src/permissions/mod.rs` (`mod proofs`: the role ladder; `role_in_list` itself
+is too string-heavy for CBMC and is property-tested only).
+It prints each property with its case count and seed, and exits `1` on a failure, `2` when a tool
+could not run (Kani missing is "could not run", never a pass). A failing property is a finding: save
+its case as a regression test and file the fix; never loosen the property. `cargo test` runs the same
+properties at 32 cases. Install Kani once: `cargo install --locked kani-verifier && cargo kani setup`.
 
 ## Quality gate
 

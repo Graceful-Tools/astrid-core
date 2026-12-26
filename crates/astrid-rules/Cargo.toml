@@ -102,3 +102,13 @@ serde_json = { workspace = true }
 # features reach only test builds (resolver 2), so the browser artifact is unaffected.
 [dev-dependencies]
 jiff = { workspace = true, features = ["tzdb-bundle-always"] }
+
+# Property tests (`tests/properties.rs`, ADEV-1252). Dev-only: nothing here reaches a shipped build.
+# Not for wasm32: proptest's RNG pulls in `getrandom`, which will not compile there, and CI clippies
+# this crate's tests for wasm32. Run heavy with `cargo xtask verify-rules`.
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+proptest = { version = "1", default-features = false, features = ["std"] }
+
+# `cfg(kani)` is set only by `cargo kani`; it marks the bounded proofs in `mod proofs` in `src/permissions/mod.rs`.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
