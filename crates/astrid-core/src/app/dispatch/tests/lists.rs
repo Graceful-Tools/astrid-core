@@ -1167,7 +1167,8 @@ fn moving_app(transport: StubTransport) -> (App, std::sync::Arc<StubTransport>) 
         json!({ "id": "loose", "name": "Groceries", "ownerId": "me" }),
         json!({ "id": "theirs", "name": "Theirs", "ownerId": "someone",
                 "listMembers": [{ "userId": "me", "role": "member" }] }),
-        json!({ "id": "web", "name": "Web", "ownerId": "me", "projectId": "mine" }),
+        json!({ "id": "web", "name": "Web", "ownerId": "me", "projectId": "mine",
+                "createdAt": "2026-01-01T00:00:00.000Z" }),
     ] {
         app.store
             .upsert_list(&serde_json::from_value(list).expect("a list"))

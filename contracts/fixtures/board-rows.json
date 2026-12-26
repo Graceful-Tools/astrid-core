@@ -6,6 +6,251 @@
       "answer": {
         "ok": true,
         "value": {
+          "candidateListIds": [],
+          "rowListIds": [
+            "old",
+            "tie-a",
+            "tie-b",
+            "new",
+            "absent",
+            "unreadable"
+          ]
+        }
+      },
+      "name": "rows/default-order-is-oldest-first-when-lists-arrive-oldest-first",
+      "request": {
+        "kind": "boardRows",
+        "lists": [
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "old",
+            "name": "old",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-a",
+            "name": "tie-a",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-b",
+            "name": "tie-b",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-03-01T00:00:00.000Z",
+            "id": "new",
+            "name": "new",
+            "projectId": "p1"
+          },
+          {
+            "id": "absent",
+            "name": "absent",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "yesterday",
+            "id": "unreadable",
+            "name": "unreadable",
+            "projectId": "p1"
+          }
+        ],
+        "projectId": "p1",
+        "savedListIds": null
+      },
+      "rule": "board_rows"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "candidateListIds": [],
+          "rowListIds": [
+            "old",
+            "tie-a",
+            "tie-b",
+            "new",
+            "absent",
+            "unreadable"
+          ]
+        }
+      },
+      "name": "rows/default-order-is-oldest-first-when-lists-arrive-newest-first",
+      "request": {
+        "kind": "boardRows",
+        "lists": [
+          {
+            "createdAt": "yesterday",
+            "id": "unreadable",
+            "name": "unreadable",
+            "projectId": "p1"
+          },
+          {
+            "id": "absent",
+            "name": "absent",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-03-01T00:00:00.000Z",
+            "id": "new",
+            "name": "new",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-b",
+            "name": "tie-b",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-a",
+            "name": "tie-a",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "old",
+            "name": "old",
+            "projectId": "p1"
+          }
+        ],
+        "projectId": "p1",
+        "savedListIds": null
+      },
+      "rule": "board_rows"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "candidateListIds": [],
+          "rowListIds": [
+            "old",
+            "tie-a",
+            "tie-b",
+            "new",
+            "absent",
+            "unreadable"
+          ]
+        }
+      },
+      "name": "rows/default-order-is-oldest-first-when-lists-arrive-shuffled",
+      "request": {
+        "kind": "boardRows",
+        "lists": [
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-b",
+            "name": "tie-b",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "yesterday",
+            "id": "unreadable",
+            "name": "unreadable",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "old",
+            "name": "old",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-03-01T00:00:00.000Z",
+            "id": "new",
+            "name": "new",
+            "projectId": "p1"
+          },
+          {
+            "id": "absent",
+            "name": "absent",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-a",
+            "name": "tie-a",
+            "projectId": "p1"
+          }
+        ],
+        "projectId": "p1",
+        "savedListIds": null
+      },
+      "rule": "board_rows"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "candidateListIds": [
+            "tie-a",
+            "tie-b",
+            "unreadable"
+          ],
+          "rowListIds": [
+            "new",
+            "absent",
+            "old"
+          ]
+        }
+      },
+      "name": "rows/a-saved-order-ignores-the-lists-ages",
+      "request": {
+        "kind": "boardRows",
+        "lists": [
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-b",
+            "name": "tie-b",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "yesterday",
+            "id": "unreadable",
+            "name": "unreadable",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "old",
+            "name": "old",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-03-01T00:00:00.000Z",
+            "id": "new",
+            "name": "new",
+            "projectId": "p1"
+          },
+          {
+            "id": "absent",
+            "name": "absent",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "tie-a",
+            "name": "tie-a",
+            "projectId": "p1"
+          }
+        ],
+        "projectId": "p1",
+        "savedListIds": [
+          "new",
+          "absent",
+          "old"
+        ]
+      },
+      "rule": "board_rows"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
           "candidateListIds": [
             "groceries",
             "other-project"
@@ -21,11 +266,13 @@
         "kind": "boardRows",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -81,11 +328,13 @@
         "kind": "boardRows",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -143,11 +392,13 @@
         "kind": "boardRows",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -203,11 +454,13 @@
         "kind": "boardRows",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -269,11 +522,13 @@
         "kind": "boardRows",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -384,11 +639,13 @@
         "kind": "boardRow",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -550,11 +807,13 @@
         "kind": "boardRow",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"
@@ -714,11 +973,13 @@
         "kind": "boardRow",
         "lists": [
           {
+            "createdAt": "2026-01-01T00:00:00.000Z",
             "id": "web",
             "name": "Web",
             "projectId": "p1"
           },
           {
+            "createdAt": "2026-02-01T00:00:00.000Z",
             "id": "ios",
             "name": "iOS",
             "projectId": "p1"

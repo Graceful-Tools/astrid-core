@@ -1217,14 +1217,35 @@ fn list_default_picks_cases() -> Vec<Case> {
 /// virtual list (`ProjectBoardRowsTests`), which *Add list* must never offer.
 fn board_row_lists() -> Value {
     json!([
-        { "id": "web", "name": "Web", "projectId": "p1" },
-        { "id": "ios", "name": "iOS", "projectId": "p1" },
+        { "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" },
+        { "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" },
         { "id": "status-row", "name": "Ready", "projectId": "p1", "listType": "status" },
         { "id": "label", "name": "Bug", "projectId": "p1", "listType": "label" },
         { "id": "groceries", "name": "Groceries" },
         { "id": "other-project", "name": "Other", "projectId": "p2" },
         { "id": "smart", "name": "Smart", "isVirtual": true },
     ])
+}
+
+/// `boardRows` over six of the project's lists arriving in the order `arriving` names them
+/// (ADEV-1278): two made at the same instant, one with no creation time, one with an unreadable one.
+fn board_rows_arriving(arriving: [&str; 6], saved: Value) -> Value {
+    let lists: Vec<Value> = arriving
+        .iter()
+        .map(|id| {
+            let mut list = json!({ "id": id, "name": id, "projectId": "p1" });
+            let created_at = match *id {
+                "old" => "2026-01-01T00:00:00.000Z",
+                "tie-a" | "tie-b" => "2026-02-01T00:00:00.000Z",
+                "new" => "2026-03-01T00:00:00.000Z",
+                "unreadable" => "yesterday",
+                _ => return list,
+            };
+            list["createdAt"] = json!(created_at);
+            list
+        })
+        .collect();
+    json!({ "kind": "boardRows", "projectId": "p1", "savedListIds": saved, "lists": lists })
 }
 
 /// `boardRows` over [`board_row_lists`], with `saved` as the server's `listIds`.
@@ -1268,11 +1289,39 @@ fn cell(id: &str, task_ids: Value) -> Value {
 /// Web's TypeScript is canonical, so every `expect` here is one of web's own test assertions
 /// (`tests/lib/project-board-rows-awtd-1660.test.ts`) or the Mac's (`ProjectBoardRowsTests`),
 /// written out rather than computed. The last two cases are D67: a list with no board, and a role
-/// the project has no column for.
+/// the project has no column for. The `rows/default-order-*` cases are ADEV-1278: one default
+/// order, whatever order the lists arrive in.
 fn board_rows_cases() -> Vec<Case> {
     let rule = "board_rows";
     let row_lists = || board_row_lists();
+    let oldest_first = ["old", "tie-a", "tie-b", "new", "absent", "unreadable"];
+    let newest_first = ["unreadable", "absent", "new", "tie-b", "tie-a", "old"];
+    let shuffled = ["tie-b", "unreadable", "old", "new", "absent", "tie-a"];
     vec![
+        case(
+            "rows/default-order-is-oldest-first-when-lists-arrive-oldest-first",
+            rule,
+            board_rows_arriving(oldest_first, Value::Null),
+            ok(json!({ "rowListIds": oldest_first })),
+        ),
+        case(
+            "rows/default-order-is-oldest-first-when-lists-arrive-newest-first",
+            rule,
+            board_rows_arriving(newest_first, Value::Null),
+            ok(json!({ "rowListIds": oldest_first })),
+        ),
+        case(
+            "rows/default-order-is-oldest-first-when-lists-arrive-shuffled",
+            rule,
+            board_rows_arriving(shuffled, Value::Null),
+            ok(json!({ "rowListIds": oldest_first })),
+        ),
+        case(
+            "rows/a-saved-order-ignores-the-lists-ages",
+            rule,
+            board_rows_arriving(shuffled, json!(["new", "absent", "old"])),
+            ok(json!({ "rowListIds": ["new", "absent", "old"] })),
+        ),
         case(
             "rows/nothing-saved-is-the-projects-own-domain-lists",
             rule,
@@ -3092,8 +3141,8 @@ fn project_view_cases() -> Vec<Case> {
     let rule = "projectView";
     let lists = || {
         json!([
-            { "id": "web", "name": "Web", "projectId": "p1" },
-            { "id": "ios", "name": "iOS", "projectId": "p1" },
+            { "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" },
+            { "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" },
             { "id": "home", "name": "Home" },
         ])
     };

@@ -426,8 +426,12 @@ mod tests {
 
     fn lists() -> Vec<TaskList> {
         vec![
-            list(json!({ "id": "web", "name": "Web", "projectId": "p1" })),
-            list(json!({ "id": "ios", "name": "iOS", "projectId": "p1" })),
+            list(
+                json!({ "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" }),
+            ),
+            list(
+                json!({ "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" }),
+            ),
             list(json!({ "id": "home", "name": "Home" })),
         ]
     }

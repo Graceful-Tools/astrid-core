@@ -1743,8 +1743,11 @@ both put the card in the Inbox. The core takes web's rule (`board_rows::row_colu
 same `completedAt` and `updatedAt`, so web and the core answer it alike.
 
 **The saved rows** follow web exactly. `null` means nothing saved, which draws the project's own
-domain lists. `[]` is a board emptied on purpose, and it stays empty. Ids this person cannot see,
-repeats, status rows and labels are dropped. *Add list* offers domain lists that are neither
+domain lists, **oldest first, then by id, a list with no readable creation time last** (ADEV-1278;
+web ADEV-1277). It was the order the lists arrived in, which a server read without an order could
+change between two visits. The project view's groups, the quick-add List choices and the fallback
+default list read the same function, so they share the order. A saved order is never re-sorted.
+`[]` is a board emptied on purpose, and it stays empty. Ids this person cannot see, repeats, status rows and labels are dropped. *Add list* offers domain lists that are neither
 virtual nor already rows, sorted by name. A save is at most 100 non-empty ids with repeats
 removed, refused locally in the server's words. One small judgement call: web's `localeCompare`
 and the Mac's `localizedCompare` sort with collation tables, and the core folds case and then
