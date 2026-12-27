@@ -688,6 +688,8 @@ fn access_token_body(
 pub enum OAuthClientPreset {
     GithubActions,
     WebhookServer,
+    /// The person's own computer, answering Messages (ADEV-1319).
+    OwnComputer,
 }
 
 /// Why a draft cannot be sent yet.

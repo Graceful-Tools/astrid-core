@@ -1277,7 +1277,7 @@ pub enum Command {
         draft: OAuthClientDraftFields,
     },
     /// Client credentials for a transport the agents page configures (`githubActions`,
-    /// `webhookServer`). The server decides scopes and grant types from the preset.
+    /// `webhookServer`, `ownComputer`). The server decides scopes and grant types from the preset.
     MintTransportCredentials {
         preset: String,
         agent: String,

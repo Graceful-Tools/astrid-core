@@ -283,6 +283,30 @@ async fn editing_a_client_loads_it_and_writes_back_only_its_redirect_uris() {
     assert_eq!(refused["ok"], false);
 }
 
+/// ADEV-1319: the Messages setup makes its pair from web's `ownComputer` preset. The core refused
+/// it as unknown without asking the server.
+#[tokio::test]
+async fn the_messages_setup_mints_from_the_own_computer_preset_adev1319() {
+    let (app, transport) = app_and_transport(StubTransport::new().push_json(
+        "oauth/clients",
+        201,
+        json!({ "client": { "clientId": "astrid_client_mine", "clientSecret": "shh" } }),
+    ));
+
+    let minted = call(
+        &app,
+        json!({ "kind": "mintTransportCredentials", "preset": "ownComputer", "agent": "claude" }),
+    )
+    .await;
+
+    assert_eq!(minted["ok"], true, "{minted}");
+    assert_eq!(minted["value"]["clientId"], "astrid_client_mine");
+    let sent = transport.requests();
+    let body: serde_json::Value =
+        serde_json::from_slice(&sent[0].body.clone().unwrap_or_default()).expect("a body");
+    assert_eq!(body, json!({ "preset": "ownComputer", "agent": "claude" }));
+}
+
 /// The preset request carries only the preset and the agent: scopes and grant types are the
 /// server's decision, never the client's.
 #[tokio::test]

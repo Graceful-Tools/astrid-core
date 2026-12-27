@@ -6482,7 +6482,7 @@
       "type": "object"
     },
     {
-      "description": "Client credentials for a transport the agents page configures (`githubActions`,\n`webhookServer`). The server decides scopes and grant types from the preset.",
+      "description": "Client credentials for a transport the agents page configures (`githubActions`,\n`webhookServer`, `ownComputer`). The server decides scopes and grant types from the preset.",
       "properties": {
         "agent": {
           "type": "string"
