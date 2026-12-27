@@ -74,6 +74,7 @@
   "decision.recommended": "Recomendada",
   "delete": "Eliminar",
   "done": "Hecho",
+  "empty.load_failed": "No pude cargar tus tareas. Revisa tu conexión e inténtalo de nuevo.",
   "empty_state.list_with_name": "¡Llenemos \"{listName}\"! Agrega tu primera tarea para comenzar.",
   "empty_state.my_tasks_caught_up": "¡Estás al día! No hay tareas asignadas ahora. ¡Hora de relajarse!",
   "empty_state.no_lists": "Aún no hay listas. ¡Crea tu primera lista para comenzar!",

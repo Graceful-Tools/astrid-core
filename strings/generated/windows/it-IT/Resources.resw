@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Questa lista è vuota al momento! Copiala per farla tua e inizia ad aggiungere attività.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>Non sono riuscita a caricare le tue attività. Controlla la connessione e riprova.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>Sei in pari! Nessuna attività assegnata al momento. È ora di rilassarsi!</value>
   </data>

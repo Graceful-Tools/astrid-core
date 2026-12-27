@@ -170,6 +170,27 @@ fn the_run_this_command_step_says_to_create_credentials_adev1310() {
     );
 }
 
+/// ADEV-1331: a first load that failed says so (ADEV-1326, ADEV-1328), in Apple's words where web's
+/// translation differs.
+#[test]
+fn the_failed_load_message_is_shared_in_apples_words_adev1331() {
+    let message = |tag: &str| -> serde_json::Value {
+        let path = root().join(format!("strings/shared/{tag}.json"));
+        let words: serde_json::Value =
+            serde_json::from_str(&read(&path)).unwrap_or_else(|err| panic!("{tag}: {err}"));
+        words["empty.load_failed"].clone()
+    };
+    assert_eq!(
+        message("en"),
+        "I couldn't load your tasks. Check your connection and try again."
+    );
+    // Web wrote "riuscito".
+    assert_eq!(
+        message("it"),
+        "Non sono riuscita a caricare le tue attività. Controlla la connessione e riprova."
+    );
+}
+
 /// Keys this crate's source holds that are deliberately NOT words.
 ///
 /// A dotted lower-case string is not automatically something to translate. Each of these is the

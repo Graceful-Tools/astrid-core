@@ -74,6 +74,7 @@
   "decision.recommended": "Recomendada",
   "delete": "Excluir",
   "done": "Concluído",
+  "empty.load_failed": "Não consegui carregar suas tarefas. Verifique sua conexão e tente novamente.",
   "empty_state.list_with_name": "Vamos preencher \"{listName}\"! Adicione sua primeira tarefa para começar.",
   "empty_state.my_tasks_caught_up": "Você está em dia! Nenhuma tarefa atribuída a você no momento.",
   "empty_state.no_lists": "Nenhuma lista ainda. Crie sua primeira lista!",

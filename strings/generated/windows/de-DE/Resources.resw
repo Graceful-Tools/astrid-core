@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Diese Liste ist gerade leer! Kopiere sie, um sie zu deiner eigenen zu machen und beginne Aufgaben hinzuzufügen.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>Ich konnte deine Aufgaben nicht laden. Prüfe deine Verbindung und versuche es erneut.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>Du bist auf dem neuesten Stand! Keine Aufgaben zugewiesen. Zeit zum Entspannen!</value>
   </data>

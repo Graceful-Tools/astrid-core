@@ -74,6 +74,7 @@
   "decision.recommended": "Recommended",
   "delete": "Delete",
   "done": "Done",
+  "empty.load_failed": "I couldn't load your tasks. Check your connection and try again.",
   "empty_state.list_with_name": "Let's fill up \"{listName}\"! Add your first task to get started.",
   "empty_state.my_tasks_caught_up": "You're all caught up! No tasks assigned to you right now. Time to relax!",
   "empty_state.no_lists": "No lists yet. Create your first list to get started!",

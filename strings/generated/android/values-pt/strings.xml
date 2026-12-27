@@ -103,6 +103,7 @@
     <string name="empty_default">Vamos preencher \"%1$s\"! Adicione sua primeira tarefa para começar.</string>
     <string name="empty_default_no_name">Hora de se organizar! Adicione sua primeira tarefa para começar.</string>
     <string name="empty_featured">Esta lista está vazia! Copie para torná-la sua e comece a adicionar tarefas.</string>
+    <string name="empty_load_failed">Não consegui carregar suas tarefas. Verifique sua conexão e tente novamente.</string>
     <string name="empty_my_tasks">Você está em dia! Nenhuma tarefa atribuída no momento. Hora de relaxar!</string>
     <string name="empty_no_lists">Ainda não há listas. Crie sua primeira lista para começar!</string>
     <string name="empty_not_in_list">Nenhuma tarefa órfã! Todas as suas tarefas estão organizadas em listas.</string>

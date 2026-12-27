@@ -74,6 +74,7 @@
   "decision.recommended": "Aanbevolen",
   "delete": "Verwijderen",
   "done": "Klaar",
+  "empty.load_failed": "Ik kon je taken niet laden. Controleer je verbinding en probeer het opnieuw.",
   "empty_state.list_with_name": "Laten we \"{listName}\" vullen! Voeg je eerste taak toe om te beginnen.",
   "empty_state.my_tasks_caught_up": "Je bent helemaal bij! Geen taken aan jou toegewezen op dit moment.",
   "empty_state.no_lists": "Nog geen lijsten. Maak je eerste lijst aan!",

@@ -74,6 +74,7 @@
   "decision.recommended": "推薦",
   "delete": "刪除",
   "done": "完成",
+  "empty.load_failed": "無法載入你的任務。請檢查網路連線後重試。",
   "empty_state.list_with_name": "讓我們填滿 \"{listName}\"！添加您的第一個任務開始吧。",
   "empty_state.my_tasks_caught_up": "您已完成所有任務！目前沒有分配給您的任務。",
   "empty_state.no_lists": "暫無清單。創建您的第一個清單開始吧！",
