@@ -74,6 +74,7 @@
   "decision.recommended": "推荐",
   "delete": "删除",
   "done": "完成",
+  "empty.load_failed": "无法加载你的任务。请检查网络连接后重试。",
   "empty_state.list_with_name": "让我们填满 \"{listName}\"！添加您的第一个任务开始吧。",
   "empty_state.my_tasks_caught_up": "您已完成所有任务！目前没有分配给您的任务。",
   "empty_state.no_lists": "暂无清单。创建您的第一个清单开始吧！",

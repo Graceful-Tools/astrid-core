@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Deze lijst is momenteel leeg! Kopieer hem om hem je eigen te maken en begin met taken toevoegen.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>Ik kon je taken niet laden. Controleer je verbinding en probeer het opnieuw.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>Je bent helemaal bij! Geen taken aan jou toegewezen. Tijd om te ontspannen!</value>
   </data>

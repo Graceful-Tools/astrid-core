@@ -74,6 +74,7 @@
   "decision.recommended": "おすすめ",
   "delete": "削除",
   "done": "完了",
+  "empty.load_failed": "タスクを読み込めませんでした。接続を確認して、もう一度お試しください。",
   "empty_state.list_with_name": "\"{listName}\"を埋めましょう！最初のタスクを追加して始めましょう。",
   "empty_state.my_tasks_caught_up": "すべて完了しました！現在割り当てられているタスクはありません。",
   "empty_state.no_lists": "リストがまだありません。最初のリストを作成して始めましょう！",
