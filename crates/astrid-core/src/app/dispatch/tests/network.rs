@@ -30,13 +30,11 @@ async fn a_sync_that_cannot_reach_the_server_reports_rather_than_fails() {
 #[tokio::test]
 async fn adev_1329_a_sync_that_fetched_nothing_says_why() {
     let answering = |status: u16, body: serde_json::Value| {
-        app_with(
-            StubTransport::new().fallback(Ok(crate::api::HttpResponse {
-                status,
-                headers: vec![("content-type".into(), "application/json".into())],
-                body: body.to_string().into_bytes(),
-            })),
-        )
+        app_with(StubTransport::new().fallback(Ok(crate::api::HttpResponse {
+            status,
+            headers: vec![("content-type".into(), "application/json".into())],
+            body: body.to_string().into_bytes(),
+        })))
     };
 
     let rejected = answering(401, json!({ "error": "Unauthorized" }));
