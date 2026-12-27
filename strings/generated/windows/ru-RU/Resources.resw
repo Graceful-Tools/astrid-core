@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Этот список пока пуст! Скопируйте его и начните добавлять задачи.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>Не удалось загрузить ваши задачи. Проверьте подключение и попробуйте снова.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>Все сделано! Нет назначенных задач. Время отдохнуть!</value>
   </data>

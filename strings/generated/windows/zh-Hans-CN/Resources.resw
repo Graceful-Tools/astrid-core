@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>这个列表目前是空的！复制它并开始添加任务吧。</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>无法加载你的任务。请检查网络连接后重试。</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>全部完成！目前没有分配给你的任务。休息一下吧！</value>
   </data>

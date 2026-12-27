@@ -84,6 +84,7 @@
     "decision.recommended": {},
     "delete": {},
     "done": {},
+    "empty.load_failed": {},
     "empty_state.list_with_name": {
       "args": [
         "listName"

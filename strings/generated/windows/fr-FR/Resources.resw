@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Cette liste est vide pour le moment ! Copiez-la pour en faire la vôtre et commencer à ajouter des tâches.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>Je n'ai pas pu charger vos tâches. Vérifiez votre connexion et réessayez.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>Vous êtes à jour ! Aucune tâche assignée pour le moment. Il est temps de se détendre !</value>
   </data>

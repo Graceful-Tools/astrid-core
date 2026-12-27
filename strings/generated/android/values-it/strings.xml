@@ -103,6 +103,7 @@
     <string name="empty_default">Riempiamo \"%1$s\"! Aggiungi la tua prima attività per iniziare.</string>
     <string name="empty_default_no_name">È ora di organizzarsi! Aggiungi la tua prima attività per iniziare.</string>
     <string name="empty_featured">Questa lista è vuota al momento! Copiala per farla tua e inizia ad aggiungere attività.</string>
+    <string name="empty_load_failed">Non sono riuscita a caricare le tue attività. Controlla la connessione e riprova.</string>
     <string name="empty_my_tasks">Sei in pari! Nessuna attività assegnata al momento. È ora di rilassarsi!</string>
     <string name="empty_no_lists">Ancora nessuna lista. Crea la tua prima lista per iniziare!</string>
     <string name="empty_not_in_list">Nessuna attività orfana! Tutte le tue attività sono organizzate in liste.</string>

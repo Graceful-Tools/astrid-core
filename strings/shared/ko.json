@@ -74,6 +74,7 @@
   "decision.recommended": "추천",
   "delete": "삭제",
   "done": "완료",
+  "empty.load_failed": "작업을 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.",
   "empty_state.list_with_name": "\"{listName}\" 목록을 채워보세요! 첫 번째 작업을 추가하여 시작해 보세요.",
   "empty_state.my_tasks_caught_up": "모든 작업을 완료했습니다! 현재 할당된 작업이 없습니다.",
   "empty_state.no_lists": "아직 목록이 없습니다. 첫 번째 목록을 만들어 시작해 보세요!",

@@ -1282,6 +1282,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>¡Esta lista está vacía ahora! Cópiala para hacerla tuya y empezar a agregar tareas.</value>
   </data>
+  <data name="empty_load_failed" xml:space="preserve">
+    <value>No pude cargar tus tareas. Revisa tu conexión e inténtalo de nuevo.</value>
+  </data>
   <data name="empty_my_tasks" xml:space="preserve">
     <value>¡Estás al día! No hay tareas asignadas ahora. ¡Hora de relajarse!</value>
   </data>

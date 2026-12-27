@@ -76,6 +76,7 @@
     "decision.recommended",
     "delete",
     "done",
+    "empty.load_failed",
     "empty_state.list_with_name",
     "empty_state.my_tasks_caught_up",
     "empty_state.no_lists",
