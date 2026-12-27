@@ -1017,6 +1017,14 @@ pub enum Rule {
         width: f64,
         height: f64,
     },
+    /// How wide Astrid is drawn beside an empty state's speech bubble at the comfortable density -
+    /// [`crate::empty_art::size`] (ADEV-1356). Answers `{ art }`: the art gives way on a narrow
+    /// phone so a long word fits the bubble.
+    #[cfg(feature = "rules-shell")]
+    EmptyArt {
+        /// The art, the gap and the bubble together, the side margins already taken off.
+        row_width: f64,
+    },
     /// What a task's detail draws: its field order, and whether the board-state and blockers rows
     /// appear - [`crate::rows::detail`] (AWTD2-216; iOS's `TaskDetailFieldOrder`,
     /// `TaskDetailProjectStateRow.isVisible`, tasks c8a1ff51, AITD-327/332/555).
@@ -2248,6 +2256,8 @@ pub fn run(rule: Rule) -> Response {
             width,
             height,
         } => Response::ok(crate::rows::callout::place(anchor, viewport, width, height)),
+        #[cfg(feature = "rules-shell")]
+        Rule::EmptyArt { row_width } => Response::ok(crate::empty_art::size(row_width)),
         Rule::BoardColumnSymbol {
             id,
             column_kind,

@@ -7088,6 +7088,25 @@
       "type": "object"
     },
     {
+      "description": "How wide Astrid is drawn beside an empty state's speech bubble at the comfortable density -\n[`crate::empty_art::size`] (ADEV-1356). Answers `{ art }`: the art gives way on a narrow\nphone so a long word fits the bubble.",
+      "properties": {
+        "kind": {
+          "const": "emptyArt",
+          "type": "string"
+        },
+        "rowWidth": {
+          "description": "The art, the gap and the bubble together, the side margins already taken off.",
+          "format": "double",
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind",
+        "rowWidth"
+      ],
+      "type": "object"
+    },
+    {
       "description": "What a task's detail draws: its field order, and whether the board-state and blockers rows\nappear - [`crate::rows::detail`] (AWTD2-216; iOS's `TaskDetailFieldOrder`,\n`TaskDetailProjectStateRow.isVisible`, tasks c8a1ff51, AITD-327/332/555).\n\nAsked on its own because the Apple detail views do not read the App door's `taskDetail`.",
       "properties": {
         "hasBlockers": {

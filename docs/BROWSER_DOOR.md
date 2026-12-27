@@ -134,6 +134,7 @@ Left out, and why that seems safe (each one is a question for web, not a fact):
   server. Leaving these out also takes the zone table out (§2).
 - **`waitingWrite`, `waitingWake`, `waitingSettle`, `handBack`**: server-side writes.
 - **Shell presentation rules**: `shortcut`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
+  `emptyArt` (ADEV-1356: web lays the same answer out in CSS from the tokens),
   `listChips`, `dayOffset`, `dueDateOptions` (needs `rules-repeating` for the zone; ADEV-1189, so web's time
   picker reads the Apple apps' choices from the node build), `quickAddDefaults`, `reminderTriage`, `mentionTrigger`,
   `mentionCandidates`, `mentionInsert`, `copyOnly`, `commentVisibility`, `capabilities`, `listDefaultPicks`,

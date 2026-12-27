@@ -30,6 +30,7 @@ pub mod copy;
 pub mod decisions;
 pub mod editing;
 pub mod empathy;
+pub mod empty_art;
 pub mod empty_state;
 pub mod envelope;
 pub mod filters;

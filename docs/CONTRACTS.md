@@ -2427,6 +2427,21 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 - **`art` is `astrid`** (the character beside a speech bubble) on every surface today.
 - **`showAddPrompt`** is `canAdd`, not featured, and not a project with no lists.
 
+**`emptyArt`** (ADEV-1356; fixture `contracts/fixtures/empty-art.json`; a `rules-shell` rule) — how
+wide Astrid is beside the speech bubble at the comfortable density. In: `rowWidth`, the art, the gap
+and the bubble together, with the empty state's side margins already taken off. Out: `{ art }`.
+
+- **The words come first.** The bubble keeps `layout.comfortable.empty-bubble-min-width` (216, which
+  is 184 for the words) and the art takes the rest: `rowWidth − 12 − 216`, never above `empty-art`
+  (160) or below `empty-art-min` (96). It was a fixed 160, and at 375 a long word had 123 and split.
+- **Phones** (24 margins): 320 → 96, 375 → 99, 390 → 114, 402 → 126, 430 → 154, 436 and wider → 160.
+  At 320 the words get 132, so the longest words can still split there.
+- **It is the row's width, not the screen's**: a narrow board column gives way the same way.
+- **The message does not decide.** Astrid is one size on a screen in every language.
+- **The compact density does not ask**: its art is already 96.
+- **Web lays it out in CSS** from the same tokens:
+  `clamp(empty-art-min, 100% − space-12 − empty-bubble-min-width, empty-art)`.
+
 **Tokens**: `layout.<density>.header-control-size` and `header-control-gap`, and for a picker
 `picker-row-min-height`, `picker-row-gap` and `picker-sheet-radius`. These are **not verified
 against iOS**: no iOS checkout was available when they were added. They follow the existing row
