@@ -91,6 +91,8 @@ const browserKinds = [
   'repeatOptions', 'listToggles',
   // ADEV-1240: which view a chosen list opens in.
   'listOpening',
+  // ADEV-1292: who answers a chat message as Astrid.
+  'astridReply',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
 const webKinds = [...webPkg.kinds()]
