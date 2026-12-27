@@ -1815,7 +1815,8 @@ pub enum Command {
         channel_id: String,
         content: String,
     },
-    /// Ask the server to answer as Astrid when this device cannot. Online only.
+    /// Ask the server to answer as Astrid when this device cannot. Online only — except that a
+    /// `messageId` still temporary is queued, and asked with the server's once it is delivered.
     RequestAstridResponse {
         channel_id: String,
         #[serde(default)]
