@@ -67,6 +67,11 @@ pub mod kind {
     pub const UPDATE_COMMENT: &str = "updateComment";
     pub const DELETE_COMMENT: &str = "deleteComment";
     pub const SEND_CHAT_MESSAGE: &str = "sendChatMessage";
+    /// Asking the server to answer a chat message as Astrid, once that message is delivered
+    /// (ADEV-1301). An entry of its own, so its failure is never the message's. It names the
+    /// message by its temporary id, which is what makes it wait. Replays safely: the server
+    /// answers a message once.
+    pub const REQUEST_ASTRID_RESPONSE: &str = "requestAstridResponse";
     pub const CREATE_LIST: &str = "createList";
     pub const UPDATE_LIST: &str = "updateList";
     pub const DELETE_LIST: &str = "deleteList";

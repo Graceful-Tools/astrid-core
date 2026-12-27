@@ -84,6 +84,7 @@ pub async fn perform(client: &ApiClient, store: &Store, entry: &Entry) -> Outcom
         kind::UPDATE_COMMENT => update_comment(client, store, entry).await,
         kind::DELETE_COMMENT => delete_comment(client, store, entry).await,
         kind::SEND_CHAT_MESSAGE => send_chat_message(client, store, entry).await,
+        kind::REQUEST_ASTRID_RESPONSE => request_astrid_response(client, entry).await,
         kind::INVITE_TO_LIST => invite_to_list(client, store, entry).await,
         kind::SET_MEMBER_ROLE => set_member_role(client, entry).await,
         kind::REMOVE_MEMBER => remove_member(client, entry).await,
@@ -525,6 +526,29 @@ async fn send_chat_message(client: &ApiClient, store: &Store, entry: &Entry) -> 
         }
         Err(error) => from_error(error),
     }
+}
+
+/// Ask for Astrid's reply to a message that has been delivered (ADEV-1301).
+///
+/// The runner has already swapped the message's temporary id for the server's. One that is still
+/// temporary belongs to a message the server refused: there is nothing to answer, and the server
+/// could not find it. Dead rather than done, so "try again" brings back both.
+async fn request_astrid_response(client: &ApiClient, entry: &Entry) -> Outcome {
+    let channel_id = match id(entry, "channelId") {
+        Ok(id) => id,
+        Err(outcome) => return outcome,
+    };
+    let body = body(entry);
+    let delivered = body["message_id"]
+        .as_str()
+        .is_some_and(|id| !crate::model::is_temp_id(id));
+    if !delivered {
+        return Outcome::Dead("the message it is about was not delivered".into());
+    }
+    let request = client
+        .post(endpoints::channel_astrid_response(channel_id))
+        .value(body);
+    done_or(client.send(request).await)
 }
 
 /// Deliver an invitation made offline, and put the server's answer — a member, or an invitation

@@ -24,6 +24,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             name,
             mime_type,
             client_request_id,
+            ask_astrid,
         } => send_chat_message(
             app,
             &channel_id,
@@ -36,6 +37,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 name: name.as_deref(),
                 mime_type: mime_type.as_deref(),
                 client_request_id: client_request_id.as_deref(),
+                ask_astrid,
             },
         ),
         Command::ResolveChatChannel {
@@ -190,6 +192,7 @@ pub(super) struct ChatSendOptions<'a> {
     pub name: Option<&'a str>,
     pub mime_type: Option<&'a str>,
     pub client_request_id: Option<&'a str>,
+    pub ask_astrid: Option<crate::services::chat::AskAstrid>,
 }
 
 /// Say something — with a file from this device, queued to upload first, or one already on the
@@ -249,6 +252,7 @@ pub(super) fn send_chat_message(
             reply_to_id: options.reply_to_id,
             author_id: author.as_deref(),
             id: options.client_request_id,
+            ask_astrid: options.ask_astrid,
         },
     ))
 }

@@ -2596,6 +2596,13 @@ no. Answer: `{ responder, prompt }`.
   `requestAstridResponse`, passing `prompt` as its `content` and the sent message's id. A client with
   no on-device model leaves both flags out.
 - **`prompt` is the message without its mentions.** When nothing is left, the answer is `nobody`.
+- **A client on the whole core does not ask for the reply itself** (ADEV-1301). It sends
+  `sendChatMessage` with `askAstrid`, whose `onDeviceChosen` and `onDeviceAvailable` are this rule's
+  (`{}` for a device with no model). When the answer is `server`, the question is queued in the
+  Outbox behind the message and goes out with the server's id, on a later launch if need be. Its
+  failure never fails or resends the message. When the answer is `onDevice` nothing is queued, and
+  the device answers. **`askAstrid` left out asks nobody**, so a client that still sends
+  `requestAstridResponse`, or answers on the device without saying so, is not doubled by a re-pin.
 - **Web's first rule differed in two places** (ADEV-1290), and iOS wins both. Web answered every
   message in a private list only its owner is in, where iOS waits for a mention. In My Tasks, web
   stayed quiet when another agent was mentioned, where iOS still asks her.

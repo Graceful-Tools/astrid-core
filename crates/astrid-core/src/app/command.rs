@@ -1774,6 +1774,13 @@ pub enum Command {
         /// The id a shell already drew the message under; see `postComment`.
         #[serde(default)]
         client_request_id: Option<String>,
+        /// Ask for Astrid's reply once the message is delivered, on whichever launch that is.
+        /// `astridReply` decides whether the server is asked, from the conversation and what this
+        /// says the device can do; `{}` is a device with no model of its own. A shell that sends
+        /// it does not also send `requestAstridResponse`, and one whose device is the one to
+        /// answer still answers itself. Absent, nothing is asked: the shell does the asking.
+        #[serde(default)]
+        ask_astrid: Option<crate::services::chat::AskAstrid>,
     },
     /// The chat channel for a list, or — with `virtualKey` — for a virtual list such as My Tasks.
     /// From the cache, else from the server, which creates it on first use. Fails offline when
