@@ -352,6 +352,23 @@ impl ChatService {
         Ok(())
     }
 
+    /// What this person's own computer is doing with their messages (web ADEV-1284).
+    pub async fn computer(&self, channel_id: Option<&str>) -> Result<ComputerStatus> {
+        let request = self
+            .context
+            .client
+            .get(endpoints::CHAT_COMPUTER)
+            .query("channelId", channel_id.map(str::to_string));
+        let value = match self.context.client.send(request).await {
+            // A server from before the choice: nobody's computer answers there.
+            Err(error) if error.status() == Some(404) => return Ok(ComputerStatus::default()),
+            answer => answer?,
+        };
+        let answer: ComputerAnswer = serde_json::from_value(value)
+            .map_err(|error| crate::api::ApiError::Decode(error.to_string()))?;
+        Ok(answer.into())
+    }
+
     /// Whether anything in this channel is still waiting to be delivered. What the "sending…"
     /// state in the transcript is drawn from.
     pub fn has_pending(&self, channel_id: &str) -> Result<bool> {
@@ -359,6 +376,64 @@ impl ChatService {
             .messages(channel_id)?
             .iter()
             .any(ChatMessage::is_pending))
+    }
+}
+
+/// "I run it" for Messages, as a conversation and the settings row draw it (ADEV-1286).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ComputerStatus {
+    /// The person chose "I run it".
+    pub enabled: bool,
+    pub computer: Computer,
+    /// The one line to draw, or none when nothing is open.
+    pub status: Option<OpenMessage>,
+}
+
+/// The person's computer. `last_seen_at` is null until one has checked in.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Computer {
+    pub online: bool,
+    pub last_seen_at: Option<String>,
+    pub name: Option<String>,
+}
+
+/// Where a message is while the sender's own computer answers it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OpenMessage {
+    /// `waiting`, `working` or `offline`.
+    pub state: String,
+    /// Who is answering, as "{name} is working…" says it.
+    #[serde(default)]
+    pub agent_name: Option<String>,
+}
+
+#[derive(Deserialize)]
+struct ComputerAnswer {
+    #[serde(default)]
+    enabled: bool,
+    #[serde(default)]
+    computer: Computer,
+    #[serde(default)]
+    requests: Vec<OpenMessage>,
+}
+
+impl From<ComputerAnswer> for ComputerStatus {
+    /// One state for the conversation, as on web (`useChatComputer`): working if any message is
+    /// being worked on, else the oldest open one's.
+    fn from(answer: ComputerAnswer) -> Self {
+        let mut open = answer.requests;
+        let shown = open
+            .iter()
+            .position(|message| message.state == "working")
+            .unwrap_or(0);
+        ComputerStatus {
+            enabled: answer.enabled,
+            computer: answer.computer,
+            status: (shown < open.len()).then(|| open.swap_remove(shown)),
+        }
     }
 }
 

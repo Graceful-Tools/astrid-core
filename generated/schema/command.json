@@ -8222,6 +8222,26 @@
       "type": "object"
     },
     {
+      "description": "\"I run it\" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name },\nstatus }`. `status` is the one line a conversation shows — `{ state, agentName }`, where\n`state` is `waiting`, `working` or `offline` — or null when this person's computer has\nnothing open. With `channelId`, that channel's; without, any. Read it when a conversation\nopens, on a `chatComputer` change, after a reconnect, and about every 20 seconds while\n`status` is not null: a claim running out and a computer going offline have no event.\nA server without the route answers `enabled: false`. Online only.",
+      "properties": {
+        "channelId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "chatComputer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Who a list is shared with, and what this account may do about it.\n\nFrom the cache — the roster the lists payload carried, or the last refresh — so the\nflyout opens at once and opens offline with the list's own name, colour and privacy,\nnone of which need a connection. Follow it with [`Command::RefreshListMembers`]:\nmembership is not a local fact, and a roster a day old is how somebody removed last week\nis still offered a role.",
       "properties": {
         "kind": {

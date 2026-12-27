@@ -86,6 +86,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 .request_astrid_response(&channel_id, message_id.as_deref(), &content)
                 .await,
         ),
+        Command::ChatComputer { channel_id } => {
+            answer(app.context.chat().computer(channel_id.as_deref()).await)
+        }
         // `super::run` is one exhaustive match over every variant and the groups it routes are
         // disjoint, so the compiler has already proved nothing else reaches this arm.
         _ => misrouted("chat"),

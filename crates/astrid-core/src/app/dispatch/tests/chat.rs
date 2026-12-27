@@ -487,3 +487,122 @@ async fn adev_1301_forgetting_an_unsent_message_withdraws_its_question() {
     .await;
     assert_eq!(queued(), 0);
 }
+
+// ── "I run it" for Messages (ADEV-1286) ──────────────────────────────────────────────────────
+
+/// The computer and the one state a conversation shows: working if any message is being worked
+/// on, else the oldest open one's, as on web.
+#[tokio::test]
+async fn adev_1286_the_computers_state_is_one_line_per_conversation() {
+    let open = |state: &str, agent: Option<&str>| {
+        json!({ "messageId": state, "channelId": "c7", "state": state, "agentName": agent,
+                "createdAt": "2026-12-27T00:00:00.000Z" })
+    };
+    for (requests, status) in [
+        (json!([]), json!(null)),
+        (
+            json!([
+                open("waiting", Some("Astrid")),
+                open("working", Some("Claude"))
+            ]),
+            json!({ "state": "working", "agentName": "Claude" }),
+        ),
+        (
+            json!([open("offline", None), open("offline", Some("Claude"))]),
+            json!({ "state": "offline", "agentName": null }),
+        ),
+    ] {
+        let computer =
+            json!({ "online": true, "lastSeenAt": "2026-12-27T00:00:00.000Z", "name": "Mac" });
+        let (app, transport) = app_and_transport(StubTransport::new().push_json(
+            "/api/v1/chat/computer",
+            200,
+            json!({ "enabled": true, "computer": computer, "requests": requests }),
+        ));
+        let answer = call(&app, json!({ "kind": "chatComputer", "channelId": "c7" })).await;
+        assert_eq!(
+            answer["value"],
+            json!({ "enabled": true, "computer": computer, "status": status })
+        );
+        assert!(transport.requests()[0]
+            .url
+            .ends_with("/api/v1/chat/computer?channelId=c7"));
+    }
+}
+
+/// A server from before the choice has no such route, which is nobody's computer rather than an
+/// error on screen.
+#[tokio::test]
+async fn adev_1286_a_server_without_the_choice_has_no_computer() {
+    let app = app_with(StubTransport::new().push_json(
+        "/api/v1/chat/computer",
+        404,
+        json!({ "error": "Not found" }),
+    ));
+    let answer = call(&app, json!({ "kind": "chatComputer" })).await;
+    assert_eq!(answer["ok"], true, "{answer}");
+    assert_eq!(answer["value"]["enabled"], false);
+    assert_eq!(answer["value"]["status"], json!(null));
+}
+
+/// Shells draw "Astrid is working…" when the message is sent. The delivery says when she is not
+/// the one answering, so it does not stand there until it times out.
+#[tokio::test]
+async fn adev_1286_a_delivery_says_when_astrid_is_not_the_one_answering() {
+    for (status, answer, expected) in [
+        (200, json!({ "dispatched": "astrid" }), 0),
+        // A server that does not say who took it.
+        (202, json!({ "accepted": true }), 0),
+        (
+            200,
+            json!({ "dispatched": "none", "reason": "no-agent" }),
+            1,
+        ),
+        (200, json!({ "dispatched": "own-computer" }), 1),
+        (200, json!({ "dispatched": "external-agent" }), 1),
+        (403, json!({ "error": "no" }), 1),
+    ] {
+        let (app, _) = app_and_transport(delivering("c7").push_json(
+            "/astrid-response",
+            status,
+            answer.clone(),
+        ));
+        with_conversations(&app);
+        let heard = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
+        {
+            let heard = heard.clone();
+            app.realtime().on_change(move |change| {
+                if matches!(change, crate::realtime::Change::AgentTyping(_)) {
+                    heard.lock().expect("lock").push(change.to_json());
+                }
+            });
+        }
+        say(&app, "c7", "hi").await;
+        let report = app.runner.drain().await.expect("drains");
+        crate::app::background::announce_delivery(&app, report.delivered);
+
+        let heard = heard.lock().expect("lock");
+        assert_eq!(heard.len(), expected, "{answer}");
+        if let Some(change) = heard.first() {
+            let change: serde_json::Value = serde_json::from_str(change).expect("json");
+            assert_eq!(change["channelId"], "c7");
+            assert_eq!(change["active"], false);
+        }
+    }
+}
+
+/// The stored event names the channel to read again.
+#[test]
+fn adev_1286_the_computers_event_names_its_channel() {
+    let event = crate::realtime::parse::parse(
+        "data: {\"type\":\"chat_computer_updated\",\"data\":{\"channelId\":\"c7\",\
+         \"messageId\":\"m1\",\"state\":\"working\"}}\n\n",
+    )
+    .expect("parses");
+    let store = crate::store::Store::in_memory().expect("opens");
+    let change = crate::realtime::apply(&store, &event).expect("a change");
+    assert_eq!(
+        serde_json::from_str::<serde_json::Value>(&change.to_json()).expect("json"),
+        json!({ "change": "chatComputer", "channelId": "c7" })
+    );
+}
