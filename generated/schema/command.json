@@ -25,6 +25,22 @@
         }
       ]
     },
+    "AskAstrid": {
+      "description": "What this device can do about answering as Astrid itself: `astridReply`'s inputs.",
+      "properties": {
+        "onDeviceAvailable": {
+          "default": false,
+          "description": "The on-device model can run here. Absent is no.",
+          "type": "boolean"
+        },
+        "onDeviceChosen": {
+          "default": false,
+          "description": "The person chose the on-device model as their assistant. Absent is no.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "Attachment": {
       "description": "A legacy file attachment. Superseded by [`SecureFile`]; still returned on older tasks.",
       "properties": {
@@ -7976,6 +7992,18 @@
     {
       "description": "Say something. In the transcript before this returns, whatever the network is doing.",
       "properties": {
+        "askAstrid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AskAstrid"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ask for Astrid's reply once the message is delivered, on whichever launch that is.\n`astridReply` decides whether the server is asked, from the conversation and what this\nsays the device can do; `{}` is a device with no model of its own. A shell that sends\nit does not also send `requestAstridResponse`, and one whose device is the one to\nanswer still answers itself. Absent, nothing is asked: the shell does the asking."
+        },
         "channelId": {
           "type": "string"
         },

@@ -187,7 +187,11 @@ impl Delivery {
             }
             // Nothing on screen reads these back from the cache: the settings were merged when
             // they were made, and an upload is announced by the comment or message carrying it.
-            kind::UPDATE_SETTINGS | kind::UPDATE_SMART_TASKS | kind::UPLOAD_ATTACHMENT => {}
+            // Astrid's reply arrives as a message of its own.
+            kind::UPDATE_SETTINGS
+            | kind::UPDATE_SMART_TASKS
+            | kind::UPLOAD_ATTACHMENT
+            | kind::REQUEST_ASTRID_RESPONSE => {}
             _ => self.undescribed = true,
         }
     }

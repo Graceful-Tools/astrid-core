@@ -60,35 +60,47 @@ pub fn holds(store: &Store, kind: &str, client_request_id: &str) -> Result<bool>
 }
 
 pub fn enqueue(store: &Store, entry: &Entry) -> Result<Entry> {
+    store.transaction(|connection| insert(connection, entry))
+}
+
+/// Enqueue several entries, in order, or none of them: a crash cannot keep one and lose another.
+pub fn enqueue_all(store: &Store, entries: &[Entry]) -> Result<()> {
     store.transaction(|connection| {
-        connection.execute(
-            "INSERT INTO outbox (
-                id, kind, payload, client_request_id, depends_on, temp_id, status, attempts,
-                next_attempt_at, last_error, result, created_at, updated_at
-             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
-            rusqlite::params![
-                entry.id,
-                entry.kind,
-                entry.payload.to_string(),
-                entry.client_request_id,
-                serde_json::to_string(&entry.depends_on).unwrap_or_else(|_| "[]".into()),
-                entry.temp_id,
-                entry.status.as_str(),
-                entry.attempts,
-                date::format(entry.next_attempt_at),
-                entry.last_error,
-                entry
-                    .result
-                    .as_ref()
-                    .map(|result| serde_json::to_string(result).unwrap_or_default()),
-                date::format(entry.created_at),
-                date::format(entry.updated_at),
-            ],
-        )?;
-        let mut stored = entry.clone();
-        stored.sequence = connection.last_insert_rowid();
-        Ok(stored)
+        for entry in entries {
+            insert(connection, entry)?;
+        }
+        Ok(())
     })
+}
+
+fn insert(connection: &Connection, entry: &Entry) -> Result<Entry> {
+    connection.execute(
+        "INSERT INTO outbox (
+            id, kind, payload, client_request_id, depends_on, temp_id, status, attempts,
+            next_attempt_at, last_error, result, created_at, updated_at
+         ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)",
+        rusqlite::params![
+            entry.id,
+            entry.kind,
+            entry.payload.to_string(),
+            entry.client_request_id,
+            serde_json::to_string(&entry.depends_on).unwrap_or_else(|_| "[]".into()),
+            entry.temp_id,
+            entry.status.as_str(),
+            entry.attempts,
+            date::format(entry.next_attempt_at),
+            entry.last_error,
+            entry
+                .result
+                .as_ref()
+                .map(|result| serde_json::to_string(result).unwrap_or_default()),
+            date::format(entry.created_at),
+            date::format(entry.updated_at),
+        ],
+    )?;
+    let mut stored = entry.clone();
+    stored.sequence = connection.last_insert_rowid();
+    Ok(stored)
 }
 
 /// Claim an entry for a handler, refusing if something else got there first.

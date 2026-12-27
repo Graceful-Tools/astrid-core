@@ -7,7 +7,9 @@
 //! moment it was written rather than from when it was delivered: a message that jumps to the
 //! bottom of a conversation when the network comes back reads as a different message.
 
+use astrid_rules::astrid_reply::{self, Responder};
 use jiff::Timestamp;
+use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use super::{Context, Result};
@@ -30,6 +32,22 @@ pub struct Outgoing<'a> {
     /// The id a shell already drew the message under. A temporary one becomes the message's id
     /// until the server answers; anything else is ignored and one is minted.
     pub id: Option<&'a str>,
+    /// Have the delivery ask for Astrid's reply, if the server is the one to answer. None leaves
+    /// asking to the shell.
+    pub ask_astrid: Option<AskAstrid>,
+}
+
+/// What this device can do about answering as Astrid itself: `astridReply`'s inputs.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct AskAstrid {
+    /// The person chose the on-device model as their assistant. Absent is no.
+    #[serde(default)]
+    pub on_device_chosen: bool,
+    /// The on-device model can run here. Absent is no.
+    #[serde(default)]
+    pub on_device_available: bool,
 }
 
 pub struct ChatService {
@@ -130,9 +148,65 @@ impl ChatService {
             now,
         )
         .for_temp_id(&temp_id);
-        journal::enqueue(&self.context.store, &entry)?;
+        let mut entries = vec![entry];
+        if let Some(device) = message.ask_astrid {
+            entries.extend(self.question(channel_id, message.content, device, &temp_id, now)?);
+        }
+        journal::enqueue_all(&self.context.store, &entries)?;
 
         Ok(optimistic)
+    }
+
+    /// The request for Astrid's reply that follows a message out, when the server is the one to
+    /// answer it (ADEV-1301).
+    ///
+    /// Asking needs the id the server gives the message, so it cannot be done until the message is
+    /// delivered — which may be on another launch. Journaled with the message, it is not lost with
+    /// the app. Naming the message by its temporary id is what makes it wait
+    /// ([`outbox::scheduler`]); an explicit dependency would strand a retry once the delivered
+    /// message's own entry is pruned.
+    fn question(
+        &self,
+        channel_id: &str,
+        content: &str,
+        device: AskAstrid,
+        temp_id: &str,
+        now: Timestamp,
+    ) -> Result<Option<outbox::Entry>> {
+        let channel = self
+            .channels()?
+            .into_iter()
+            .find(|channel| channel.id == channel_id);
+        let is_my_tasks = channel
+            .as_ref()
+            .and_then(|channel| channel.virtual_key.as_deref())
+            .is_some_and(|key| key.ends_with(":my-tasks"));
+        // The rule reads "no list" as My Tasks, where everything is hers. A conversation this
+        // device cannot place is not that, so it is named by its channel: she is asked there only
+        // when she is mentioned.
+        let list_id = (!is_my_tasks).then(|| {
+            channel
+                .and_then(|channel| channel.list_id)
+                .unwrap_or_else(|| channel_id.to_string())
+        });
+        let reply = astrid_reply::reply(&astrid_reply::Message {
+            content: content.to_string(),
+            list_id,
+            on_device_chosen: device.on_device_chosen,
+            on_device_available: device.on_device_available,
+        });
+        if reply.responder != Responder::Server {
+            return Ok(None);
+        }
+        Ok(Some(outbox::build(
+            kind::REQUEST_ASTRID_RESPONSE,
+            json!({
+                "channelId": channel_id,
+                "body": { "message_id": temp_id, "content": reply.prompt },
+            }),
+            &format!("astrid-reply:{temp_id}"),
+            now,
+        )))
     }
 
     /// The channel for a list — or, with `virtual_key`, for a virtual list such as My Tasks —
@@ -218,7 +292,8 @@ impl ChatService {
     /// the Apple apps' local hide. A message still waiting to be sent is not sent.
     pub fn forget(&self, message_id: &str) -> Result<()> {
         if crate::model::is_temp_id(message_id) {
-            for entry in journal::all(&self.context.store)? {
+            let entries = journal::all(&self.context.store)?;
+            for entry in &entries {
                 if entry.kind == kind::SEND_CHAT_MESSAGE
                     && entry.temp_id.as_deref() == Some(message_id)
                     // Claimed between the look and the delete — already on its way: it lands, and
@@ -227,6 +302,13 @@ impl ChatService {
                 {
                     return Ok(());
                 }
+            }
+            // And what was going to be asked about it.
+            for entry in entries.iter().filter(|entry| {
+                entry.kind == kind::REQUEST_ASTRID_RESPONSE
+                    && entry.payload["body"]["message_id"] == message_id
+            }) {
+                journal::remove_if_pending(&self.context.store, &entry.id)?;
             }
         }
         self.context.store.delete_message(message_id)?;

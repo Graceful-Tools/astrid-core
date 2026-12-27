@@ -158,3 +158,253 @@ async fn a_list_with_no_channel_has_an_empty_chat_rather_than_an_error() {
         .expect("messages")
         .is_empty());
 }
+
+// ── Astrid's reply is asked for by the delivery (ADEV-1301) ──────────────────────────────────
+
+/// An app over the cache at `path`, as a launch at `now` finds it.
+fn launched_at(
+    path: &std::path::Path,
+    now: &str,
+    transport: StubTransport,
+) -> (App, std::sync::Arc<StubTransport>) {
+    let transport = std::sync::Arc::new(transport);
+    let app = App::with_parts(
+        &Config {
+            cache_path: path.to_string_lossy().into_owned(),
+            base_url: "https://astrid.cc".into(),
+            platform: Default::default(),
+            url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
+            handoff_client_id: None,
+            app_version: None,
+        },
+        std::sync::Arc::new(crate::platform::MemorySecureStore::new()),
+        transport.clone(),
+        std::sync::Arc::new(crate::platform::FixedClock::parsed(now)),
+    )
+    .expect("starts");
+    (app, transport)
+}
+
+/// A list's conversation and My Tasks', known to this device.
+fn with_conversations(app: &App) {
+    app.store
+        .upsert_channels(&[
+            serde_json::from_value(json!({ "id": "c1", "listId": "l1" })).expect("a channel"),
+            serde_json::from_value(json!({ "id": "c7", "virtualKey": "virtual-chat:me:my-tasks" }))
+                .expect("a channel"),
+        ])
+        .expect("stores");
+}
+
+/// The server taking a message and giving it the id `m1`.
+fn delivering(channel: &str) -> StubTransport {
+    StubTransport::new().push_json(
+        &format!("/chat/channels/{channel}/messages"),
+        200,
+        json!({ "message": { "id": "m1", "channelId": channel, "content": "x" } }),
+    )
+}
+
+/// The bodies of the requests for Astrid's reply.
+fn asked(transport: &StubTransport) -> Vec<serde_json::Value> {
+    transport
+        .requests()
+        .iter()
+        .filter(|request| request.url.ends_with("/astrid-response"))
+        .map(|request| {
+            serde_json::from_slice(request.body.as_deref().unwrap_or_default()).expect("json")
+        })
+        .collect()
+}
+
+fn messages_posted(transport: &StubTransport) -> usize {
+    transport
+        .requests()
+        .iter()
+        .filter(|request| request.url.ends_with("/messages"))
+        .count()
+}
+
+/// Say `content` in `channel`, leaving Astrid's reply to the core.
+async fn say(app: &App, channel: &str, content: &str) -> serde_json::Value {
+    let sent = call(
+        app,
+        json!({
+            "kind": "sendChatMessage", "channelId": channel, "content": content, "askAstrid": {}
+        }),
+    )
+    .await;
+    assert_eq!(sent["ok"], true, "{sent}");
+    sent
+}
+
+/// The report: written offline, the app closed, delivered at the next start — and nobody asked
+/// her. The question is in the journal beside the message, so it survives the restart.
+#[tokio::test]
+async fn adev_1301_astrid_is_asked_about_a_message_delivered_after_a_restart() {
+    let path = std::env::temp_dir().join(format!("astrid-{}.db", crate::outbox::new_temp_id()));
+    {
+        let offline = crate::api::TransportError::Unreachable("no network".into());
+        let (app, transport) = launched_at(
+            &path,
+            "2026-09-07T12:00:00Z",
+            StubTransport::new().fallback(Err(offline)),
+        );
+        with_conversations(&app);
+        say(&app, "c1", "@[Astrid](a1) what is due?").await;
+        app.runner.drain().await.expect("drains");
+        assert!(asked(&transport).is_empty(), "the message is not there yet");
+    }
+
+    let (app, transport) = launched_at(
+        &path,
+        "2026-09-07T15:00:00Z",
+        delivering("c1").push_json("/astrid-response", 202, json!({ "accepted": true })),
+    );
+    app.runner.drain().await.expect("drains");
+    app.runner.drain().await.expect("drains");
+
+    assert_eq!(
+        asked(&transport),
+        vec![json!({ "message_id": "m1", "content": "what is due?" })],
+        "once, with the server's id and the question without its mention"
+    );
+    assert_eq!(messages_posted(&transport), 1);
+    drop(app);
+    let _ = std::fs::remove_file(&path);
+}
+
+/// Who is asked is `astridReply`'s decision, given where the message was said and what the device
+/// can do. A client that says nothing about Astrid still asks for itself, as it did before.
+#[tokio::test]
+async fn adev_1301_the_server_is_asked_only_when_it_is_the_one_to_answer() {
+    let on_device = json!({ "onDeviceChosen": true, "onDeviceAvailable": true });
+    let cannot_run = json!({ "onDeviceChosen": true });
+    for (channel, content, ask, expected) in [
+        ("c7", "plan the week", Some(json!({})), 1),
+        ("c1", "morning all", Some(json!({})), 0),
+        ("c1", "@[Astrid](a1) hi", Some(json!({})), 1),
+        ("c1", "@[Astrid](a1)", Some(json!({})), 0),
+        ("c7", "plan the week", Some(on_device), 0),
+        ("c7", "plan the week", Some(cannot_run), 1),
+        ("c7", "plan the week", None, 0),
+        // A conversation this device cannot place is not taken for My Tasks.
+        ("c9", "morning all", Some(json!({})), 0),
+    ] {
+        let (app, transport) =
+            app_and_transport(delivering(channel).push_json("/astrid-response", 202, json!({})));
+        with_conversations(&app);
+        let mut command =
+            json!({ "kind": "sendChatMessage", "channelId": channel, "content": content });
+        if let Some(ask) = &ask {
+            command["askAstrid"] = ask.clone();
+        }
+        call(&app, command).await;
+        app.runner.drain().await.expect("drains");
+        assert_eq!(
+            asked(&transport).len(),
+            expected,
+            "{channel} {content:?} {ask:?}"
+        );
+    }
+}
+
+/// Her not being reachable is not the message's failure: it stays delivered and is not sent
+/// again.
+#[tokio::test]
+async fn adev_1301_a_failed_question_neither_fails_nor_resends_the_message() {
+    for status in [404, 503] {
+        let (app, transport) = app_and_transport(delivering("c7").push_json(
+            "/astrid-response",
+            status,
+            json!({ "error": "no" }),
+        ));
+        with_conversations(&app);
+        say(&app, "c7", "hi").await;
+        app.runner.drain().await.expect("drains");
+        app.runner.drain().await.expect("drains");
+
+        assert_eq!(asked(&transport).len(), 1, "{status}");
+        assert_eq!(messages_posted(&transport), 1, "{status}");
+        let messages = app.context.chat().messages("c7").expect("reads");
+        assert_eq!(messages.len(), 1);
+        assert_eq!(messages[0].id, "m1", "delivered, whatever became of her");
+    }
+}
+
+/// "Try again" a day later: the message's own entry is long pruned, and the question still goes.
+#[tokio::test]
+async fn adev_1301_a_refused_question_can_be_tried_again_after_the_message_is_pruned() {
+    let path = std::env::temp_dir().join(format!("astrid-{}.db", crate::outbox::new_temp_id()));
+    {
+        let (app, _) = launched_at(
+            &path,
+            "2026-09-07T12:00:00Z",
+            delivering("c7").push_json("/astrid-response", 403, json!({ "error": "no" })),
+        );
+        with_conversations(&app);
+        say(&app, "c7", "hi").await;
+        app.runner.drain().await.expect("drains");
+    }
+    let (app, transport) = launched_at(
+        &path,
+        "2026-09-08T12:00:00Z",
+        StubTransport::new().push_json("/astrid-response", 202, json!({})),
+    );
+    app.runner.drain().await.expect("drains");
+    let retried = call(&app, json!({ "kind": "retryDeadLetters" })).await;
+    assert_eq!(retried["value"]["revived"], 1, "{retried}");
+    app.runner.drain().await.expect("drains");
+    assert_eq!(
+        asked(&transport),
+        vec![json!({ "message_id": "m1", "content": "hi" })]
+    );
+    drop(app);
+    let _ = std::fs::remove_file(&path);
+}
+
+/// A message the server refused has nothing to answer, so she is not asked about it. Tried again
+/// and delivered, it does.
+#[tokio::test]
+async fn adev_1301_a_refused_message_is_asked_about_only_once_it_is_delivered() {
+    let refused_then_taken = StubTransport::new()
+        .push_json("/messages", 403, json!({ "error": "not yours" }))
+        .push_json(
+            "/messages",
+            200,
+            json!({ "message": { "id": "m1", "channelId": "c7", "content": "hi" } }),
+        )
+        .push_json("/astrid-response", 202, json!({}));
+    let (app, transport) = app_and_transport(refused_then_taken);
+    with_conversations(&app);
+    say(&app, "c7", "hi").await;
+    app.runner.drain().await.expect("drains");
+    assert!(asked(&transport).is_empty());
+
+    call(&app, json!({ "kind": "retryDeadLetters" })).await;
+    app.runner.drain().await.expect("drains");
+    assert_eq!(
+        asked(&transport),
+        vec![json!({ "message_id": "m1", "content": "hi" })]
+    );
+}
+
+/// Taking back an unsent message takes back its question.
+#[tokio::test]
+async fn adev_1301_forgetting_an_unsent_message_withdraws_its_question() {
+    let app = app_with(StubTransport::new());
+    with_conversations(&app);
+    let sent = say(&app, "c7", "oops").await;
+    let queued = || {
+        crate::outbox::journal::all(&app.store)
+            .expect("reads")
+            .len()
+    };
+    assert_eq!(queued(), 2, "the message and its question");
+    call(
+        &app,
+        json!({ "kind": "forgetChatMessage", "messageId": sent["value"]["id"] }),
+    )
+    .await;
+    assert_eq!(queued(), 0);
+}
