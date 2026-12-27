@@ -25,6 +25,40 @@ async fn a_sync_that_cannot_reach_the_server_reports_rather_than_fails() {
     assert_eq!(report["value"]["fetched"], false);
 }
 
+/// ADEV-1329. A rejected session and a dead network both answered `fetched: false` and nothing
+/// else, so a shell could not tell "try later" from "sign in again" and did neither.
+#[tokio::test]
+async fn adev_1329_a_sync_that_fetched_nothing_says_why() {
+    let answering = |status: u16, body: serde_json::Value| {
+        app_with(StubTransport::new().fallback(Ok(crate::api::HttpResponse {
+            status,
+            headers: vec![("content-type".into(), "application/json".into())],
+            body: body.to_string().into_bytes(),
+        })))
+    };
+
+    let rejected = answering(401, json!({ "error": "Unauthorized" }));
+    let answer = call(&rejected, json!({ "kind": "sync" })).await;
+    assert_eq!(answer["ok"], true, "still an answer, not an error");
+    assert_eq!(answer["value"]["fetched"], false);
+    assert_eq!(answer["value"]["failure"]["kind"], "unauthorized");
+
+    let offline = app_with(StubTransport::new().fallback(Err(
+        crate::api::TransportError::Unreachable("no network".into()),
+    )));
+    let answer = call(&offline, json!({ "kind": "sync" })).await;
+    assert_eq!(answer["value"]["failure"]["kind"], "offline");
+
+    let broken = answering(500, json!({ "error": "boom" }));
+    let answer = call(&broken, json!({ "kind": "sync" })).await;
+    assert_eq!(answer["value"]["failure"]["status"], 500);
+
+    let fine = answering(200, json!({ "lists": [], "tasks": [] }));
+    let answer = call(&fine, json!({ "kind": "sync" })).await;
+    assert_eq!(answer["value"]["fetched"], true);
+    assert!(answer["value"]["failure"].is_null(), "nothing went wrong");
+}
+
 /// A callback that arrives after signing out must not sign the user back in.
 /// A refused write says why, where its count is shown — the Apple settings screen's readout.
 #[tokio::test]

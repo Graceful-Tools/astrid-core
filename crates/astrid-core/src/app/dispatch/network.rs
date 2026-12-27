@@ -170,6 +170,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             }
             Response::ok(serde_json::json!({
                 "fetched": report.fetched,
+                "failure": report.failure,
                 "skipped": report.skipped,
                 "delta": report.delta,
                 "listsAdded": report.lists_added,

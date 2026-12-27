@@ -78,7 +78,7 @@ pub enum FailureKind {
 /// One shape for every failure — a kind, a message, and the two optional details that some kinds
 /// carry — rather than a tagged union whose payload differs per case. The shell reads this in C#,
 /// where a shape that changes per variant is a `switch` over `JsonElement` at every call site.
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
 #[serde(rename_all = "camelCase")]
 pub struct Failure {
