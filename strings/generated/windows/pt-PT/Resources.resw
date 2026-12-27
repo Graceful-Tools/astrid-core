@@ -2102,7 +2102,7 @@
     <value>Criar um projeto</value>
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
-    <value>Eliminar lista</value>
+    <value>Excluir Lista</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Descrição</value>
@@ -2141,13 +2141,13 @@
     <value>Linhas do quadro</value>
   </data>
   <data name="list_settings_section_connected_services" xml:space="preserve">
-    <value>Serviços ligados</value>
+    <value>Serviços conectados</value>
   </data>
   <data name="list_settings_section_danger_zone" xml:space="preserve">
-    <value>Zona de perigo</value>
+    <value>Zona de Perigo</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Predefinições das tarefas</value>
+    <value>Configurações padrão de tarefas</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Sincronização externa</value>
@@ -2171,7 +2171,7 @@
     <value>Concluídas recentemente</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>Chave (guardada cifrada, nunca mais mostrada)</value>
+    <value>Chave (armazenada criptografada, nunca mais exibida)</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>Endpoint personalizado</value>

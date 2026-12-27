@@ -40,7 +40,7 @@
   "failure.timeout": "Die Anfrage hat zu lange gedauert. Versuche es erneut.",
   "failure.unauthorized": "Deine Sitzung ist abgelaufen. Melde dich erneut an.",
   "failure.unreadable": "Die Antwort des Servers konnte nicht gelesen werden. Versuche es erneut.",
-  "filter.lists.also_in":"Auch in {list}",
+  "filter.lists.also_in": "Auch in {list}",
   "filter.lists.also_in_unavailable": "Auch in einer Liste, die du nicht sehen kannst",
   "filter.lists.public": "In einer öffentlichen Liste",
   "format.ordinal": {

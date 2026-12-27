@@ -1259,6 +1259,39 @@ fn parse_apple_strings(source: &str) -> BTreeMap<String, String> {
     table
 }
 
+/// `scripts/seed-exceptions.json`: the matches `scripts/seed-strings.mjs` refuses, so this check
+/// does not ask for a harvest the seeder will not do (ADEV-1339).
+const SEED_EXCEPTIONS: &str = include_str!("../../../scripts/seed-exceptions.json");
+
+/// The names under one heading of `scripts/seed-exceptions.json`.
+fn seed_exceptions(heading: &str) -> Vec<String> {
+    let file: serde_json::Value =
+        serde_json::from_str(SEED_EXCEPTIONS).expect("scripts/seed-exceptions.json is valid JSON");
+    file[heading]
+        .as_object()
+        .unwrap_or_else(|| panic!("scripts/seed-exceptions.json has no {heading}"))
+        .keys()
+        .cloned()
+        .collect()
+}
+
+/// How many arguments a value takes: `{name}` in the catalog, a printf conversion in iOS.
+fn argument_count(text: &str) -> usize {
+    let mut count = 0;
+    let mut chars = text.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '{' => count += 1,
+            '%' => {
+                let conversion = chars.find(|c| c.is_ascii_alphabetic() || matches!(c, '@' | '%'));
+                count += usize::from(conversion.is_some_and(|c| c != '%'));
+            }
+            _ => {}
+        }
+    }
+    count
+}
+
 /// Every key `provenance.json` records as `authored` whose English is also an iOS string.
 ///
 /// iOS translates that English in eleven languages, so the key should have been harvested. It is
@@ -1270,12 +1303,23 @@ fn ios_twin_problems(
     catalog: &Catalog,
     ios_english: &BTreeMap<String, String>,
 ) -> Vec<String> {
-    let mut by_words: BTreeMap<String, &str> = BTreeMap::new();
+    let refused_prefixes = seed_exceptions("iosKeyPrefixes");
+    let on_purpose = seed_exceptions("authoredOnPurpose");
+    // With the argument count: "Until" is not a translation of "until {date}" (ADEV-1339).
+    let mut by_words: BTreeMap<(String, usize), &str> = BTreeMap::new();
     for (ios_key, text) in ios_english {
-        by_words.entry(same_words(text)).or_insert(ios_key);
+        if refused_prefixes.iter().any(|p| ios_key.starts_with(p)) {
+            continue;
+        }
+        by_words
+            .entry((same_words(text), argument_count(text)))
+            .or_insert(ios_key);
     }
     let mut problems = Vec::new();
     for key in authored {
+        if on_purpose.contains(key) {
+            continue;
+        }
         let Some(Message::Simple(text)) = catalog.messages.get("en").and_then(|t| t.get(key))
         else {
             continue;
@@ -1284,12 +1328,12 @@ fn ios_twin_problems(
         if words.is_empty() {
             continue;
         }
-        if let Some(ios_key) = by_words.get(&words) {
+        if let Some(ios_key) = by_words.get(&(words, argument_count(text))) {
             problems.push(format!(
                 "{key} (\"{text}\") is recorded as authored in strings/provenance.json, but \
                  astrid-ios already translates the same English as {ios_key}. Run \
-                 `node scripts/seed-strings.mjs` with astrid-ios beside this checkout so it is \
-                 harvested (ADEV-776)."
+                 `node scripts/seed-strings.mjs --only {key}` with astrid-ios beside this checkout \
+                 so it is harvested (ADEV-776)."
             ));
         }
     }
@@ -1779,6 +1823,42 @@ mod tests {
         assert_eq!(found.len(), 2, "{found:?}");
         assert!(found[0].contains("comment_attach.camera") && found[0].contains("photo.camera"));
         assert!(found[1].contains("tasks.addTaskToList"));
+    }
+
+    /// ADEV-1339: the seeder never harvests from iOS's snooze durations ("1주일 후", a week LATER,
+    /// is not the length "1 week"), so the check must not ask for that. An ordinary iOS key with
+    /// the same English still counts, whichever of the two sorts first.
+    #[test]
+    fn adev1339_a_snooze_duration_is_not_a_twin() {
+        let catalog = catalog_of(&[("smart.offset.1_week", spec(&[]), "1 week")]);
+        let authored = ["smart.offset.1_week".to_string()];
+        let snooze = "\"reminders.snooze_1_week\" = \"1 week\";\n";
+        let found = ios_twin_problems(&authored, &catalog, &parse_apple_strings(snooze));
+        assert!(found.is_empty(), "{found:?}");
+
+        let both = format!("{snooze}\"time.one_week\" = \"1 week\";\n");
+        let found = ios_twin_problems(&authored, &catalog, &parse_apple_strings(&both));
+        assert_eq!(found.len(), 1, "{found:?}");
+        assert!(found[0].contains("time.one_week"), "{found:?}");
+    }
+
+    /// ADEV-1339: iOS's bare "Until" label has no date in it, so it cannot supply "until {date}".
+    #[test]
+    fn adev1339_a_twin_takes_the_same_arguments() {
+        let catalog = catalog_of(&[("repeat.ends_on", spec(&["date"]), "until {date}")]);
+        let authored = ["repeat.ends_on".to_string()];
+        let twins = |ios: &str| ios_twin_problems(&authored, &catalog, &parse_apple_strings(ios));
+        assert!(twins("\"mac.until\" = \"Until\";").is_empty());
+        assert_eq!(twins("\"until\" = \"until %1$@\";").len(), 1);
+    }
+
+    /// ADEV-1339: a key whose words are written here on purpose is not asked for again.
+    #[test]
+    fn adev1339_a_key_authored_on_purpose_is_left_alone() {
+        let key = "list_settings.section.appearance";
+        let catalog = catalog_of(&[(key, spec(&[]), "Appearance")]);
+        let ios = parse_apple_strings("\"Appearance\" = \"Appearance\";");
+        assert!(ios_twin_problems(&[key.to_string()], &catalog, &ios).is_empty());
     }
 
     /// Jon chose option 1: the strings iOS and web share go into the catalog in a section of their

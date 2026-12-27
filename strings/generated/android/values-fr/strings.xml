@@ -246,10 +246,10 @@
     <string name="list_settings_section_board_rows">Lignes du tableau</string>
     <string name="list_settings_section_connected_services">Services connectés</string>
     <string name="list_settings_section_danger_zone">Zone de danger</string>
-    <string name="list_settings_section_default_task_settings">Paramètres par défaut des tâches</string>
+    <string name="list_settings_section_default_task_settings">Paramètres de tâche par défaut</string>
     <string name="list_settings_section_external_sync">Synchronisation externe</string>
     <string name="list_settings_section_goals">Objectifs et garde-fous</string>
-    <string name="list_settings_section_ideas">Comment les idées sont évaluées</string>
+    <string name="list_settings_section_ideas">Comment les idées sont jugées</string>
     <string name="list_settings_section_list_id">ID de la liste</string>
     <string name="list_settings_section_name_and_description">Nom et description</string>
     <string name="list_settings_section_project">Projet</string>

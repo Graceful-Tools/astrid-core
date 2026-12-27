@@ -2147,7 +2147,7 @@
     <value>Gevarenzone</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Standaardinstellingen voor taken</value>
+    <value>Standaard taakinstellingen</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Externe synchronisatie</value>
@@ -2168,16 +2168,16 @@
     <value>Project</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
-    <value>Onlangs afgerond</value>
+    <value>Onlangs voltooid</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
     <value>Sleutel (versleuteld opgeslagen, nooit meer getoond)</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
-    <value>Aangepast eindpunt</value>
+    <value>Eigen endpoint</value>
   </data>
   <data name="list_settings_services_endpoint_url" xml:space="preserve">
-    <value>Eindpunt-URL (https)</value>
+    <value>Endpoint-URL (https)</value>
   </data>
   <data name="list_settings_services_kind_estimator" xml:space="preserve">
     <value>Schattingen</value>

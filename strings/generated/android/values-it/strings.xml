@@ -230,7 +230,7 @@
     <string name="list_settings_row_board">Mostra come bacheca</string>
     <string name="list_settings_row_color">Colore</string>
     <string name="list_settings_row_create_project">Crea un progetto</string>
-    <string name="list_settings_row_delete_list">Elimina elenco</string>
+    <string name="list_settings_row_delete_list">Elimina lista</string>
     <string name="list_settings_row_description">Descrizione</string>
     <string name="list_settings_row_image">Immagine</string>
     <string name="list_settings_row_model">Modello</string>
@@ -244,8 +244,8 @@
     <string name="list_settings_section_board_columns">Colonne della bacheca</string>
     <string name="list_settings_section_board_rows">Righe della bacheca</string>
     <string name="list_settings_section_connected_services">Servizi collegati</string>
-    <string name="list_settings_section_danger_zone">Zona pericolosa</string>
-    <string name="list_settings_section_default_task_settings">Impostazioni predefinite delle attività</string>
+    <string name="list_settings_section_danger_zone">Zona Pericolosa</string>
+    <string name="list_settings_section_default_task_settings">Impostazioni attività predefinite</string>
     <string name="list_settings_section_external_sync">Sincronizzazione esterna</string>
     <string name="list_settings_section_goals">Obiettivi e limiti</string>
     <string name="list_settings_section_ideas">Come vengono valutate le idee</string>
@@ -253,9 +253,9 @@
     <string name="list_settings_section_name_and_description">Nome e descrizione</string>
     <string name="list_settings_section_project">Progetto</string>
     <string name="list_settings_section_recently_completed">Completate di recente</string>
-    <string name="list_settings_services_credential">Chiave (salvata cifrata, non viene più mostrata)</string>
+    <string name="list_settings_services_credential">Chiave (salvata cifrata, mai più mostrata)</string>
     <string name="list_settings_services_custom">Endpoint personalizzato</string>
-    <string name="list_settings_services_endpoint_url">URL dell\'endpoint (https)</string>
+    <string name="list_settings_services_endpoint_url">URL dell’endpoint (https)</string>
     <string name="list_settings_services_kind_estimator">Stime</string>
     <string name="list_settings_services_kind_experiment">Esperimenti</string>
     <string name="list_settings_services_kind_metric">Metriche</string>

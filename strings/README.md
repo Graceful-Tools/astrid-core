@@ -233,8 +233,15 @@ Each language is filled from the best evidence there is for it, in this order:
 6. English.
 
 iOS's printf placeholders (`%d`, `%2$@`) are read **by their index** into the key's declared
-arguments, so a translation that reorders them keeps them straight. A value iOS has left in
+arguments, so a translation that reorders them keeps them straight. A value iOS or web has left in
 English never outranks a real translation lower down.
+
+**To reseed a few keys and nothing else**, pass `--only <key>[,<key>]` (ADEV-1339); `a.b` also covers
+`a.b.c`. That is the run `check-strings` asks for when a key is recorded as authored although iOS
+translates it. It needs astrid-ios and astrid-web beside this checkout, and astrid-windows for the
+German. **Read the diff**: the same English is not always the same meaning. A match that does not fit
+goes in `scripts/seed-exceptions.json` with the reason, which the seeder and `check-strings` both
+read. A key the seeder has no English for, such as the plurals, keeps the words it has.
 
 `provenance.json` records which of three kinds each key's translations are, **from where its
 values actually came** rather than from which files mention it:

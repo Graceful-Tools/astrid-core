@@ -14,9 +14,12 @@
 // translator has corrected one, this stops being the right tool for that key — which is why it
 // reports every key it filled and from where.
 //
-//   node scripts/seed-strings.mjs [--check]
+//   node scripts/seed-strings.mjs [--check] [--only <key>[,<key>]]
 //
-// `--check` writes nothing and only prints the coverage report.
+// `--check` writes nothing and only prints the coverage report. `--only` rewrites the named keys
+// (and any key under one, `a.b` covering `a.b.c`) and leaves every other key as it is. Either way a
+// key this script finds no English for, such as the plurals `add-repeat-plurals.mjs` wrote, keeps
+// the words it already has (ADEV-1339).
 
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
@@ -35,6 +38,14 @@ import {
 
 const out = join(root, 'strings')
 const check = process.argv.includes('--check')
+const onlyAt = process.argv.indexOf('--only')
+const only = onlyAt < 0 ? null : (process.argv[onlyAt + 1] ?? '').split(',').filter(Boolean)
+if (only && (only.length === 0 || only[0].startsWith('--'))) {
+  console.error('--only needs a comma-separated list of keys')
+  process.exit(1)
+}
+const inScope = (key) =>
+  only === null || only.some((name) => key === name || key.startsWith(`${name}.`))
 
 // Core keys whose meaning iOS already carries in other English (AITD-660). A words-match cannot
 // find these: iOS says "1 hour before" where the core says "An hour before", and "Recently
@@ -62,11 +73,14 @@ const IOS_ALIASES = {
   'filter.lists.not_in_a_list': { ios: 'lists.not_in_any_list' },
 }
 
-// iOS keys a words-match must never take, however well their English agrees, because their
-// translations carry a context the core's key does not have. A snooze duration is "1 week" in
-// English but "1주일 후" (a week later), "1 周后" and "На 1 неделю" (for a week) elsewhere, and it
-// was matched to `smart.offset.1_week`, a due-date offset that is just a length.
-const IOS_NOT_A_WORDS_MATCH = [/^reminders\.snooze_/]
+// Matches that must never be taken, however well their English agrees, because their translations
+// carry a context the core's key does not have: iOS keys by prefix, and core keys whose words are
+// written for this catalog on purpose. Each says why, in a file `check-strings` reads too, so the
+// check never asks for a harvest this script refuses (ADEV-1339).
+const exceptions = JSON.parse(readFileSync(join(root, 'scripts', 'seed-exceptions.json'), 'utf8'))
+const iosNeverMatches = (iosKey) =>
+  Object.keys(exceptions.iosKeyPrefixes).some((prefix) => iosKey.startsWith(prefix))
+const authoredOnPurpose = (key) => exceptions.authoredOnPurpose[key] !== undefined
 
 // ── What each key interpolates, IN ORDER ────────────────────────────────────────────────────────
 //
@@ -263,7 +277,14 @@ function windowsResw(language, keys) {
 
 // ── The join ────────────────────────────────────────────────────────────────────────────────────
 
-const keys = coreKeys()
+const emitted = coreKeys()
+const keys = emitted.filter(inScope)
+for (const name of only ?? []) {
+  if (!keys.some((key) => key === name || key.startsWith(`${name}.`))) {
+    console.error(`--only ${name}: the core emits no such key`)
+    process.exit(1)
+  }
+}
 const fromWindows = windowsEnglish()
 const catalogs = Object.fromEntries(LOCALES.map((locale) => [locale.tag, webCatalog(locale.web)]))
 // The shell's own German, which is a translation of these exact keys. It wins over a words-match
@@ -373,7 +394,7 @@ for (const key of keys) {
       : null
   const iosMatches = (iosByEnglish.get(sameWords(text)) ?? []).filter(
     (candidate) =>
-      !IOS_NOT_A_WORDS_MATCH.some((pattern) => pattern.test(candidate)) &&
+      !iosNeverMatches(candidate) &&
       fromPrintf(iosCatalogs.en[candidate], names) !== undefined,
   )
   const iosWords =
@@ -382,9 +403,12 @@ for (const key of keys) {
       : null
   // An iOS value identical to the English is iOS not having translated that string yet (it has a
   // few), so it never outranks a real translation further down the order.
-  const fromIos = (tag, iosKey) => {
+  const fromIosRaw = (tag, iosKey) => {
     const raw = iosKey === null ? undefined : iosCatalogs[tag][iosKey]
-    const value = raw === undefined ? undefined : fromPrintf(raw, names)
+    return raw === undefined ? undefined : fromPrintf(raw, names)
+  }
+  const fromIos = (tag, iosKey) => {
+    const value = fromIosRaw(tag, iosKey)
     return value === text ? undefined : value
   }
   // An alias says the same thing in other English, so it is read with the alias's own arguments and
@@ -415,13 +439,26 @@ for (const key of keys) {
       translations.en[key] = text
       continue
     }
+    // Web's value is held to iOS's rule (ADEV-1339): identical to the English, it may only be
+    // untranslated, so a real translation lower down wins. With none there, it stands: Dutch does
+    // say "Filters".
+    const fromWeb = source === null ? undefined : catalogs[tag][source]
+    const webTranslated = fromWeb === text ? undefined : fromWeb
+    const authored = authoredTranslations[key]?.[tag]
+    const authoredTranslated = authored === text ? undefined : authored
     const candidates = [
+      ['authored', authoredOnPurpose(key) ? authored : undefined, 'authored-translations.json'],
       ['shell', tag === 'de' ? fromWindowsGerman[key] : undefined, 'astrid-windows de-DE'],
       ['ios', fromIos(tag, iosSameKey), iosSameKey],
-      ['web', source === null ? undefined : catalogs[tag][source], source],
+      ['web', webTranslated, source],
       ['ios', fromIos(tag, iosWords), iosWords],
       ['ios', fromIosAlias(tag), alias?.ios ?? null],
-      ['authored',authoredTranslations[key]?.[tag], 'authored-translations.json'],
+      ['authored', authoredTranslated, 'authored-translations.json'],
+      ['web', fromWeb, source],
+      // iOS says the English word and the authored file says that IS the word ("Color" in Spanish):
+      // iOS supplies it, and the key does not rest on the authored file.
+      ['ios', authored === text ? fromIosRaw(tag, iosSameKey ?? iosWords) : undefined, iosSameKey ?? iosWords],
+      ['authored', authored, 'authored-translations.json'],
     ]
     const [from, value, where] = candidates.find(([, candidate]) => candidate !== undefined) ?? [
       'english',
@@ -543,13 +580,27 @@ const stable = (table) =>
 
 mkdirSync(out, { recursive: true })
 
+// What this run did not decide stays as it is on disk: the keys outside `--only`, and any emitted
+// key with no English here. A key the core stopped emitting is still dropped.
+const onDisk = (file) => {
+  try {
+    return JSON.parse(readFileSync(join(out, file), 'utf8'))
+  } catch (error) {
+    if (error.code === 'ENOENT') return {}
+    throw error
+  }
+}
+const isKept = (key) => emitted.includes(key) && english[key] === undefined
+const kept = (table = {}) => Object.fromEntries(Object.entries(table).filter(([key]) => isKept(key)))
+
 const catalog = {
   note: 'GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md.',
-  keys: stable(
-    Object.fromEntries(
+  keys: stable({
+    ...kept(onDisk('catalog.json').keys),
+    ...Object.fromEntries(
       Object.keys(english).map((key) => [key, ARGS[key] ? { args: ARGS[key] } : {}]),
     ),
-  ),
+  }),
 }
 writeFileSync(join(out, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`)
 
@@ -564,20 +615,20 @@ writeFileSync(join(out, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`
 // of its languages still rests on that file, English-only while every one is English, and
 // harvested otherwise.
 const restsOn = (key, from) => translated.some((tag) => sourceOf[tag][key] === from)
+const provenanceBefore = onDisk('provenance.json')
+const listed = (kind, belongs) =>
+  [...(provenanceBefore[kind] ?? []).filter(isKept), ...Object.keys(english).filter(belongs)].sort()
 const provenance = {
   note: 'GENERATED by scripts/seed-strings.mjs. Which evidence each key\'s translations rest on. See strings/README.md.',
-  harvested: Object.keys(english)
-    .filter(
-      (key) =>
-        !restsOn(key, 'authored') && !translated.every((tag) => sourceOf[tag][key] === 'english'),
-    )
-    .sort(),
-  authored: Object.keys(english)
-    .filter((key) => restsOn(key, 'authored'))
-    .sort(),
-  englishOnly: Object.keys(english)
-    .filter((key) => translated.every((tag) => sourceOf[tag][key] === 'english'))
-    .sort(),
+  harvested: listed(
+    'harvested',
+    (key) =>
+      !restsOn(key, 'authored') && !translated.every((tag) => sourceOf[tag][key] === 'english'),
+  ),
+  authored: listed('authored', (key) => restsOn(key, 'authored')),
+  englishOnly: listed('englishOnly', (key) =>
+    translated.every((tag) => sourceOf[tag][key] === 'english'),
+  ),
 }
 
 // Prune the superseded authored translations, line by line, so the file keeps its hand-made
@@ -612,7 +663,7 @@ writeFileSync(join(out, 'locales.json'), `${JSON.stringify({ locales: LOCALES },
 for (const locale of LOCALES) {
   writeFileSync(
     join(out, `${locale.tag}.json`),
-    `${JSON.stringify(stable(translations[locale.tag]), null, 2)}\n`,
+    `${JSON.stringify(stable({ ...kept(onDisk(`${locale.tag}.json`)), ...translations[locale.tag] }), null, 2)}\n`,
   )
 }
 console.log(`\nwrote ${LOCALES.length} locales, catalog.json and locales.json to strings/`)

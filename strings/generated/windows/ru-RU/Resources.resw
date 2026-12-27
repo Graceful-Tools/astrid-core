@@ -2147,7 +2147,7 @@
     <value>Опасная зона</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Настройки задач по умолчанию</value>
+    <value>Настройки задачи по умолчанию</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Внешняя синхронизация</value>
@@ -2171,7 +2171,7 @@
     <value>Недавно завершённые</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>Ключ (хранится в зашифрованном виде, больше не показывается)</value>
+    <value>Ключ (хранится в зашифрованном виде и больше не показывается)</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>Свой эндпоинт</value>

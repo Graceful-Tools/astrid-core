@@ -1,0 +1,9 @@
+{
+  "$note": "Matches by English that are wrong in translation. Read by scripts/seed-strings.mjs, which must not harvest them, and by `cargo xtask check-strings`, which must not ask for them (ADEV-1339).",
+  "iosKeyPrefixes": {
+    "reminders.snooze_": "A snooze duration is \"1 week\" in English but a week LATER elsewhere (ko \"1주일 후\", ru \"На 1 неделю\"). It was matched to smart.offset.1_week, which is just a length."
+  },
+  "authoredOnPurpose": {
+    "list_settings.section.appearance": "The other apps' \"Appearance\" is the app's theme setting, and Korean says \"테마\" (Theme). This section holds a list's image and color."
+  }
+}

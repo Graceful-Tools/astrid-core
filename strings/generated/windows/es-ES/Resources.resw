@@ -2147,7 +2147,7 @@
     <value>Zona de peligro</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Ajustes predeterminados de tareas</value>
+    <value>Configuración predeterminada de tareas</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Sincronización externa</value>
@@ -2171,7 +2171,7 @@
     <value>Completadas recientemente</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>Clave (se guarda cifrada y no se vuelve a mostrar)</value>
+    <value>Clave (guardada cifrada, no se vuelve a mostrar)</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>Endpoint personalizado</value>

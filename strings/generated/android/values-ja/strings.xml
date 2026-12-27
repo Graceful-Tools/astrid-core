@@ -244,8 +244,8 @@
     <string name="list_settings_section_board_columns">ボードの列</string>
     <string name="list_settings_section_board_rows">ボードの行</string>
     <string name="list_settings_section_connected_services">接続済みのサービス</string>
-    <string name="list_settings_section_danger_zone">危険な操作</string>
-    <string name="list_settings_section_default_task_settings">タスクの既定の設定</string>
+    <string name="list_settings_section_danger_zone">危険ゾーン</string>
+    <string name="list_settings_section_default_task_settings">デフォルトタスク設定</string>
     <string name="list_settings_section_external_sync">外部同期</string>
     <string name="list_settings_section_goals">目標とガードレール</string>
     <string name="list_settings_section_ideas">アイデアの評価方法</string>
@@ -253,9 +253,9 @@
     <string name="list_settings_section_name_and_description">名前と説明</string>
     <string name="list_settings_section_project">プロジェクト</string>
     <string name="list_settings_section_recently_completed">最近完了</string>
-    <string name="list_settings_services_credential">キー(暗号化して保存され、再表示されません)</string>
+    <string name="list_settings_services_credential">キー（暗号化して保存され、再表示されません）</string>
     <string name="list_settings_services_custom">カスタムエンドポイント</string>
-    <string name="list_settings_services_endpoint_url">エンドポイントURL(https)</string>
+    <string name="list_settings_services_endpoint_url">エンドポイント URL（https）</string>
     <string name="list_settings_services_kind_estimator">見積もり</string>
     <string name="list_settings_services_kind_experiment">実験</string>
     <string name="list_settings_services_kind_metric">指標</string>

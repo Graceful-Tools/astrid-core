@@ -230,7 +230,7 @@
     <string name="list_settings_row_board">Mostrar como quadro</string>
     <string name="list_settings_row_color">Cor</string>
     <string name="list_settings_row_create_project">Criar um projeto</string>
-    <string name="list_settings_row_delete_list">Eliminar lista</string>
+    <string name="list_settings_row_delete_list">Excluir Lista</string>
     <string name="list_settings_row_description">Descrição</string>
     <string name="list_settings_row_image">Imagem</string>
     <string name="list_settings_row_model">Modelo</string>
@@ -243,9 +243,9 @@
     <string name="list_settings_section_appearance">Aparência</string>
     <string name="list_settings_section_board_columns">Colunas do quadro</string>
     <string name="list_settings_section_board_rows">Linhas do quadro</string>
-    <string name="list_settings_section_connected_services">Serviços ligados</string>
-    <string name="list_settings_section_danger_zone">Zona de perigo</string>
-    <string name="list_settings_section_default_task_settings">Predefinições das tarefas</string>
+    <string name="list_settings_section_connected_services">Serviços conectados</string>
+    <string name="list_settings_section_danger_zone">Zona de Perigo</string>
+    <string name="list_settings_section_default_task_settings">Configurações padrão de tarefas</string>
     <string name="list_settings_section_external_sync">Sincronização externa</string>
     <string name="list_settings_section_goals">Objetivos e limites</string>
     <string name="list_settings_section_ideas">Como as ideias são avaliadas</string>
@@ -253,7 +253,7 @@
     <string name="list_settings_section_name_and_description">Nome e descrição</string>
     <string name="list_settings_section_project">Projeto</string>
     <string name="list_settings_section_recently_completed">Concluídas recentemente</string>
-    <string name="list_settings_services_credential">Chave (guardada cifrada, nunca mais mostrada)</string>
+    <string name="list_settings_services_credential">Chave (armazenada criptografada, nunca mais exibida)</string>
     <string name="list_settings_services_custom">Endpoint personalizado</string>
     <string name="list_settings_services_endpoint_url">URL do endpoint (https)</string>
     <string name="list_settings_services_kind_estimator">Estimativas</string>
