@@ -2169,6 +2169,23 @@ rule takes `currentUserId` for the assignee filters). The fixture is
 - **Left to the shell.** Hidden columns are the viewer's own setting on web (ADEV-397), not a list
   field, so they stay a render concern. Swimlane rows (`board_rows`) are unchanged.
 
+### A public board's columns for someone outside its project (ADEV-1335)
+
+Columns are the project's `customStates`, and the server sends projects only to their owner and
+members. A public list on a board therefore brings its own copy, `boardStates: [{ role, name,
+order }]` (web ADEV-1334, `docs/API_CONTRACT.md`), on `GET`/`PUT /api/v1/lists/{id}` and the live
+`v1List`.
+
+- **One lookup:** `board::custom_states_of`. A held project wins, even one with no states; else the
+  most recently updated list on that board that carries `boardStates`. The board, moves, the status
+  menu, the list's Statuses section and the row's status pill (`board_status`) all read it.
+- **Absent is not empty.** `GET /api/v1/lists` never sends the key, so the cache keeps the value it
+  has. `[]` means the board has no columns of its own. The kept value goes when the list changes
+  project or stops being public.
+- **Opening** (`publicList`) refreshes the columns of a list the cache already holds, and still
+  caches nothing else. A shell that draws a board with the `board` rule and does not hold the
+  project passes the list's `boardStates` as `customStates`.
+
 ### D77 — the "in lists" filter offers "Also in <list>" (ADEV-736)
 
 `filterOptions` for a list appends to the `filterInLists` group one pick per **other** list the

@@ -20,7 +20,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::board::parse_custom_states;
+use crate::board::{custom_states_of, parse_custom_states};
 use crate::model::{Project, Task, TaskList};
 
 /// Where the row is drawn.
@@ -127,12 +127,18 @@ pub fn of(task: &Task, lists: &[TaskList], projects: &[Project]) -> Option<Statu
         Kind::Waiting => Some("waiting"),
         Kind::Inbox | Kind::Done => None,
     };
+    // The held projects first, in their own order, then the boards known only by a public list
+    // (ADEV-1335).
+    let held = projects.iter().map(|project| project.id.as_str());
+    let unheld = boards
+        .iter()
+        .copied()
+        .filter(|board| !projects.iter().any(|project| project.id == *board));
     let name = lookup.and_then(|lookup| {
-        projects
-            .iter()
-            .filter(|project| boards.contains(&project.id.as_str()))
-            .find_map(|project| {
-                parse_custom_states(project.custom_states.as_ref())
+        held.filter(|project| boards.contains(project))
+            .chain(unheld)
+            .find_map(|board| {
+                parse_custom_states(custom_states_of(board, projects, lists))
                     .into_iter()
                     .find(|state| state.role == lookup)
                     .map(|state| state.name)
@@ -261,5 +267,22 @@ mod tests {
             status(Kind::Doing, None)
         );
         assert_eq!(on(doing, json!({ "projectId": "p2" })), None);
+    }
+
+    /// ADEV-1335: someone outside the project holds only the public list, which names its columns.
+    #[test]
+    fn adev1335_a_public_lists_board_states_name_the_pill_without_the_project() {
+        let on = |projects: Value| {
+            in_view(&input(json!({
+                "task": task(json!({ "listIds": ["pub"], "statusRole": "custom-review" })),
+                "lists": [{ "id": "pub", "name": "Feedback", "projectId": "p9", "boardStates": [
+                    { "role": "custom-review", "name": "Review", "order": 0 }
+                ] }],
+                "projects": projects
+            })))
+        };
+        assert_eq!(on(json!([])), status(Kind::Custom, Some("Review")));
+        // A held project wins, and this one has no such column.
+        assert_eq!(on(json!([{ "id": "p9", "name": "Dev" }])), None);
     }
 }

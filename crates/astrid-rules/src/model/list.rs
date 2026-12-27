@@ -466,6 +466,14 @@ pub struct TaskList {
         deserialize_with = "deserialize_recently_completed_window"
     )]
     pub recently_completed_window: Option<RecentlyCompletedWindow>,
+    /// The board's own columns, `[{ role, name, order }]`, for a reader outside its project (web
+    /// ADEV-1334). Sent by the single-list read and the live event, and only for a public list on
+    /// a board. **`None` means the server did not say**, which is what the list collection always
+    /// answers; `[]` means the board has no columns of its own. Free-form like
+    /// [`crate::model::Project::custom_states`], and read only through
+    /// [`crate::board::custom_states_of`], where a held project wins.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub board_states: Option<serde_json::Value>,
 }
 
 /// `aiAgentsEnabled` arrives as `string[]`, as the stored `{ enabledTypes, defaultAgentId }`, as
@@ -523,6 +531,33 @@ impl TaskList {
             name: name.into(),
             ..TaskList::default()
         }
+    }
+
+    /// Put this list on another board, or on none. [`TaskList::board_states`] described the board
+    /// it leaves, so it goes with it (ADEV-1335).
+    pub fn set_project(&mut self, project_id: Option<String>) {
+        if self.project_id != project_id {
+            self.board_states = None;
+        }
+        self.project_id = project_id;
+    }
+
+    /// The `boardStates` to keep from `cached` when this newer copy of the list does not carry any
+    /// (ADEV-1335). `None` when this copy says for itself, is on another board, or is no longer
+    /// public: only a public list has them.
+    pub fn board_states_kept_from<'a>(
+        &self,
+        cached: &'a TaskList,
+    ) -> Option<&'a serde_json::Value> {
+        if self.board_states.is_some()
+            || self.project_id != cached.project_id
+            || self
+                .privacy
+                .is_some_and(|privacy| privacy != Privacy::Public)
+        {
+            return None;
+        }
+        cached.board_states.as_ref()
     }
 
     pub fn display_color(&self) -> &str {

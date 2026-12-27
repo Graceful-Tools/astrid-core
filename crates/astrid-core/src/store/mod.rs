@@ -1117,7 +1117,24 @@ pub(crate) fn upsert_task_in(connection: &Connection, task: &Task) -> Result<()>
     Ok(())
 }
 
+/// Write a list over its cached copy.
+///
+/// The one thing kept from that copy is `boardStates` (ADEV-1335): `GET /api/v1/lists` never sends
+/// it, so a list without it has not said the board lost its columns. Here rather than in the sync
+/// pass because every path that replaces a cached list has the same absence to read.
 pub(crate) fn upsert_list_in(connection: &Connection, list: &TaskList) -> Result<()> {
+    let kept = match list.project_id.is_some() && list.board_states.is_none() {
+        true => list_in(connection, &list.id)?
+            .and_then(|cached| list.board_states_kept_from(&cached).cloned()),
+        false => None,
+    };
+    let json = match kept {
+        Some(states) => encode(&TaskList {
+            board_states: Some(states),
+            ..list.clone()
+        })?,
+        None => encode(list)?,
+    };
     connection
         .prepare_cached(
             "INSERT OR REPLACE INTO lists (
@@ -1145,7 +1162,7 @@ pub(crate) fn upsert_list_in(connection: &Connection, list: &TaskList) -> Result
             list.task_count,
             list.created_at.map(date::format),
             list.updated_at.map(date::format),
-            encode(list)?,
+            json,
         ])?;
     Ok(())
 }
