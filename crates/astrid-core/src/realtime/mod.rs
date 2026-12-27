@@ -241,7 +241,16 @@ pub enum Change {
     Stream {
         live: bool,
     },
+    /// The server refused this session on a pass nobody asked for, or on the live stream
+    /// (ADEV-1336). Not proof that it is over — one endpoint can refuse — so a shell asks the
+    /// server about the session, and only its answer signs anybody out. At most once a
+    /// [`SESSION_REFUSED_INTERVAL`]. A `sync` the shell asked for says it in its own `failure`.
+    SessionRefused,
 }
+
+/// How long [`RealtimeSink::session_refused`] stays quiet after saying so. The stream tries a
+/// refused session again every two seconds, and each announcement costs the shell a request.
+pub const SESSION_REFUSED_INTERVAL: std::time::Duration = std::time::Duration::from_secs(60);
 
 impl Change {
     /// A [`Change::Task`] naming the lists it touches. Pass an empty iterator for "could not say".
@@ -296,6 +305,7 @@ impl Change {
             }),
             Change::Notifications => serde_json::json!({ "change": "notifications" }),
             Change::Stream { live } => serde_json::json!({ "change": "stream", "live": live }),
+            Change::SessionRefused => serde_json::json!({ "change": "sessionRefused" }),
         };
         value.to_string()
     }
@@ -312,6 +322,8 @@ pub struct RealtimeSink {
     /// How many times the stream has connected — see [`RealtimeSink::connections`].
     connections: std::sync::atomic::AtomicU64,
     wake: tokio::sync::Notify,
+    /// When [`Change::SessionRefused`] last went out.
+    refused_at: std::sync::Mutex<Option<tokio::time::Instant>>,
 }
 
 impl RealtimeSink {
@@ -322,7 +334,20 @@ impl RealtimeSink {
             live: std::sync::atomic::AtomicBool::new(false),
             connections: std::sync::atomic::AtomicU64::new(0),
             wake: tokio::sync::Notify::new(),
+            refused_at: std::sync::Mutex::new(None),
         }
+    }
+
+    /// The server refused the session where no command is waiting for the answer (ADEV-1336).
+    pub(crate) fn session_refused(&self) {
+        {
+            let mut last = self.refused_at.lock().expect("refused lock");
+            if last.is_some_and(|at| at.elapsed() < SESSION_REFUSED_INTERVAL) {
+                return;
+            }
+            *last = Some(tokio::time::Instant::now());
+        }
+        self.publish(Change::SessionRefused);
     }
 
     /// Drop the stream and connect again now, from a clean failure count — the machine woke, or
