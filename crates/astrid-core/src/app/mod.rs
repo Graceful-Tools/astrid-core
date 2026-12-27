@@ -325,6 +325,10 @@ impl App {
             Ok(None) => None,
             Err(error) => {
                 tracing::debug!(%error, "nobody could say whose session this is; the pass waits");
+                if matches!(&error, crate::services::ServiceError::Api(api) if api.needs_authentication())
+                {
+                    self.realtime.session_refused();
+                }
                 None
             }
         }

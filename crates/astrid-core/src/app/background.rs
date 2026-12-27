@@ -91,6 +91,13 @@ pub async fn sync_loop(
             tasks_deleted = report.tasks_deleted,
             "background sync"
         );
+        if report
+            .failure
+            .as_ref()
+            .is_some_and(|failure| failure.needs_sign_in())
+        {
+            app.realtime.session_refused();
+        }
         if let Some(delivered) = report.delivered.take() {
             announce_delivery(&app, delivered);
         }
@@ -395,6 +402,7 @@ pub async fn realtime_loop(app: Arc<App>, should_continue: impl Fn() -> bool + S
             // The session went while we were connected. Wait for a new one rather than hammering
             // an endpoint that will keep saying no.
             realtime::Stopped::Unauthorized => {
+                app.realtime.session_refused();
                 tokio::time::sleep(SIGNED_OUT_RETRY).await;
             }
             // It gave up. The timer is still running, so the app is not stale — it is just slower
@@ -1066,6 +1074,137 @@ mod tests {
             !transport.requests().is_empty(),
             "a signed-in timer tick has to try"
         );
+    }
+
+    /// Run `sync_loop` for `ticks` minutes against `transport` and answer what the shell heard.
+    async fn heard_from_passes(transport: StubTransport, ticks: usize) -> Vec<String> {
+        let app = app_with(
+            transport,
+            Arc::new(MemorySecureStore::with(SESSION_COOKIE_KEY, "cookie=abc")),
+        );
+        let heard = Arc::new(std::sync::Mutex::new(Vec::new()));
+        {
+            let heard = heard.clone();
+            app.realtime().on_change(move |change| {
+                heard.lock().expect("lock").push(change.to_json());
+            });
+        }
+        // The flag is read twice a tick: before the sleep and after it.
+        let asked = AtomicUsize::new(0);
+        sync_loop(
+            app,
+            || asked.fetch_add(1, Ordering::SeqCst) < ticks * 2,
+            Duration::from_secs(60),
+        )
+        .await;
+        let heard = heard.lock().expect("lock").clone();
+        heard
+    }
+
+    fn answering(status: u16) -> StubTransport {
+        StubTransport::new().fallback(Ok(crate::api::HttpResponse {
+            status,
+            headers: vec![("content-type".into(), "application/json".into())],
+            body: b"{\"error\":\"no\"}".to_vec(),
+        }))
+    }
+
+    /// ADEV-1336: a pass nobody asked for was refused, and only the log heard about it. The person
+    /// kept seeing old tasks until they refreshed by hand.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1336_a_background_pass_the_server_refuses_says_so() {
+        assert_eq!(
+            heard_from_passes(answering(401), 1).await,
+            vec![r#"{"change":"sessionRefused"}"#]
+        );
+    }
+
+    /// No network is not signed out, and neither is a server having a bad day.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1336_no_network_and_a_server_error_say_nothing() {
+        let offline =
+            StubTransport::new().fallback(Err(TransportError::Unreachable("offline".into())));
+        assert!(heard_from_passes(offline, 1).await.is_empty());
+        assert!(heard_from_passes(answering(500), 1).await.is_empty());
+    }
+
+    /// A session the core has not seen is asked whose it is before the pass runs, so a refusal
+    /// there leaves no report at all.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1336_a_refusal_before_the_pass_starts_says_so_too() {
+        let app = app_with(
+            answering(401),
+            Arc::new(MemorySecureStore::with(SESSION_COOKIE_KEY, "cookie=abc")),
+        );
+        app.store
+            .set_metadata(
+                crate::services::account::CURRENT_USER_KEY,
+                r#"{"id":"u1","email":"a@example.com"}"#,
+            )
+            .expect("records");
+        let heard = Arc::new(AtomicUsize::new(0));
+        {
+            let heard = heard.clone();
+            app.realtime().on_change(move |change| {
+                if matches!(change, crate::realtime::Change::SessionRefused) {
+                    heard.fetch_add(1, Ordering::SeqCst);
+                }
+            });
+        }
+        assert!(app.as_account(async {}).await.is_none(), "it did not run");
+        assert_eq!(heard.load(Ordering::SeqCst), 1);
+    }
+
+    /// The stream tries a refused session again every two seconds. The shell answers each
+    /// `sessionRefused` with a request, so it hears one a minute, not thirty.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1336_a_refused_stream_says_so_once_a_minute() {
+        /// `StubTransport` opens no streams.
+        struct RefusedStream;
+        #[async_trait::async_trait]
+        impl crate::api::HttpTransport for RefusedStream {
+            async fn send(
+                &self,
+                _request: crate::api::HttpRequest,
+            ) -> Result<crate::api::HttpResponse, TransportError> {
+                Err(TransportError::Unreachable("only streams".into()))
+            }
+            async fn open_stream(
+                &self,
+                _request: crate::api::HttpRequest,
+            ) -> Result<crate::api::transport::FrameStream, TransportError> {
+                Err(TransportError::Refused(401))
+            }
+        }
+        let app = Arc::new(
+            App::with_parts(
+                &Config {
+                    cache_path: ":memory:".into(),
+                    base_url: "https://astrid.cc".into(),
+                    platform: Default::default(),
+                    url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
+                    handoff_client_id: None,
+                    app_version: None,
+                },
+                Arc::new(MemorySecureStore::with(SESSION_COOKIE_KEY, "cookie=abc")),
+                Arc::new(RefusedStream),
+                Arc::new(FixedClock::parsed("2026-09-07T12:00:00Z")),
+            )
+            .expect("starts"),
+        );
+        let heard = Arc::new(AtomicUsize::new(0));
+        {
+            let heard = heard.clone();
+            app.realtime().on_change(move |change| {
+                if matches!(change, crate::realtime::Change::SessionRefused) {
+                    heard.fetch_add(1, Ordering::SeqCst);
+                }
+            });
+        }
+        let started = tokio::time::Instant::now();
+        let keep_going = || started.elapsed() < Duration::from_secs(90);
+        realtime_loop(app, &keep_going).await;
+        assert_eq!(heard.load(Ordering::SeqCst), 2, "at once, and a minute on");
     }
 
     /// Stopping is checked before the work as well as after the sleep, so a shutdown that lands
