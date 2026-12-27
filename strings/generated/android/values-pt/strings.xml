@@ -59,6 +59,17 @@
     <string name="board_status_ready">Pronto</string>
     <string name="board_status_waiting">Aguardando</string>
     <string name="cancel">Cancelar</string>
+    <string name="chat_agent_working">%1$s está trabalhando…</string>
+    <string name="chat_computer_choice">Quem responde às mensagens</string>
+    <string name="chat_computer_connected">Conectado. Seu computador responde às mensagens.</string>
+    <string name="chat_computer_not_seen">Seu computador não deu sinal. Confira se o comando está rodando e teste de novo.</string>
+    <string name="chat_computer_offline">Seu computador parece estar offline. Vou responder quando ele voltar.</string>
+    <string name="chat_computer_own_note">As respostas demoram mais e só chegam enquanto seu computador está ligado. Usa seu próprio plano do Claude.</string>
+    <string name="chat_computer_server_note">Responde em segundos. Usa sua chave de API.</string>
+    <string name="chat_computer_step_install">No seu computador, instale o Claude Code e entre com seu próprio plano.</string>
+    <string name="chat_computer_step_run">Execute este comando nele e deixe-o rodando.</string>
+    <string name="chat_computer_step_test">Verifique se seu computador está conectado.</string>
+    <string name="chat_computer_waiting">Aguardando seu computador…</string>
     <string name="chat_hide_messages">Ocultar mensagens</string>
     <string name="chat_send">Enviar</string>
     <string name="chat_show_messages">Mostrar mensagens</string>

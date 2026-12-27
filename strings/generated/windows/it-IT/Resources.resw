@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>Chat</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0} sta lavorando…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>Chi risponde ai messaggi</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>Connesso. Il tuo computer risponde ai messaggi.</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>Il tuo computer non si è fatto sentire. Controlla che il comando sia in esecuzione, poi riprova.</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>Il tuo computer sembra offline. Risponderò quando torna.</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>Le risposte richiedono più tempo e arrivano solo mentre il computer è acceso. Usa il tuo piano Claude.</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>Risponde in pochi secondi. Usa la tua chiave API.</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>Sul tuo computer, installa Claude Code e accedi con il tuo piano.</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>Esegui lì questo comando e lascialo in esecuzione.</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>Verifica che il tuo computer sia connesso.</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>In attesa del tuo computer…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Nascondi messaggi</value>
   </data>

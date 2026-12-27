@@ -59,6 +59,17 @@
     <string name="board_status_ready">Bereit</string>
     <string name="board_status_waiting">Wartet</string>
     <string name="cancel">Abbrechen</string>
+    <string name="chat_agent_working">%1$s arbeitet…</string>
+    <string name="chat_computer_choice">Wer Nachrichten beantwortet</string>
+    <string name="chat_computer_connected">Verbunden. Dein Computer beantwortet Nachrichten.</string>
+    <string name="chat_computer_not_seen">Dein Computer hat sich nicht gemeldet. Prüfe, ob der Befehl läuft, und teste dann erneut.</string>
+    <string name="chat_computer_offline">Dein Computer scheint offline zu sein. Ich antworte, sobald er wieder da ist.</string>
+    <string name="chat_computer_own_note">Antworten dauern länger und kommen nur, solange dein Computer an ist. Nutzt dein eigenes Claude-Abo.</string>
+    <string name="chat_computer_server_note">Antwortet in Sekunden. Nutzt deinen API-Schlüssel.</string>
+    <string name="chat_computer_step_install">Installiere Claude Code auf deinem Computer und melde dich dort mit deinem eigenen Abo an.</string>
+    <string name="chat_computer_step_run">Führe dort diesen Befehl aus und lass ihn laufen.</string>
+    <string name="chat_computer_step_test">Prüfe, ob dein Computer verbunden ist.</string>
+    <string name="chat_computer_waiting">Warten auf deinen Computer…</string>
     <string name="chat_hide_messages">Nachrichten ausblenden</string>
     <string name="chat_send">Senden</string>
     <string name="chat_show_messages">Nachrichten einblenden</string>

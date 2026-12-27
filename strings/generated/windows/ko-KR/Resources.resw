@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>채팅</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0}이(가) 작업 중…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>메시지에 답하는 주체</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>연결되었습니다. 내 컴퓨터가 메시지에 답합니다.</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>컴퓨터의 응답이 없습니다. 명령이 실행 중인지 확인한 다음 다시 테스트하세요.</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>컴퓨터가 오프라인인 것 같습니다. 다시 연결되면 답변하겠습니다.</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>답변이 더 오래 걸리며 컴퓨터가 켜져 있을 때만 옵니다. 내 Claude 요금제를 사용합니다.</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>몇 초 안에 답합니다. 내 API 키를 사용합니다.</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>컴퓨터에 Claude Code를 설치하고 내 요금제로 로그인하세요.</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>컴퓨터에서 이 명령을 실행하고 계속 켜 두세요.</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>컴퓨터가 연결되었는지 확인하세요.</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>내 컴퓨터를 기다리는 중…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>메시지 숨기기</value>
   </data>

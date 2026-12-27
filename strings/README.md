@@ -117,6 +117,12 @@ clients converge; it rewrites `shared/` whole. To move one screen's words and no
 are refreshed, or dropped when the clients no longer share them, and the rest stay as they are.
 A refreshed key whose English has not changed keeps the translations it already has here.
 
+**A feature web ships first** is worded here before iOS builds it, with `--web-first <web key
+prefix>[,<prefix>]` (ADEV-1289 did, with `chat.computer,chat.agentWorking`). It needs no iOS
+checkout and touches only the keys it names. Such a key has no `ios` in `sources.json`. Later runs
+carry it from web until iOS has the same key with the same English, and then it is an ordinary
+shared key.
+
 A shared argument reaches Apple as `%n$@` like every other, so an iOS lookup that passed an `Int`
 for a `%d` passes a string once it switches over.
 

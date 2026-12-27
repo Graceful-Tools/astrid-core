@@ -25,8 +25,13 @@
 // `cargo xtask gen-strings` then generates the four formats from it.
 //
 //   node scripts/hoist-shared-strings.mjs [--check] [--only settings.agents,settings.openclaw.subtitle]
+//   node scripts/hoist-shared-strings.mjs [--check] --web-first chat.computer,chat.agentWorking
 //
 // `--only` refreshes the keys under those prefixes and keeps every other key as it is.
+// `--web-first` takes the WEB keys under those prefixes though iOS does not say them yet, so a
+// feature web shipped first is worded here before iOS builds it (ADEV-1289). It needs no iOS
+// checkout and keeps every other key as it is. Such a key has no `ios` in `sources.json`; every
+// later run carries it from web until iOS has the same key and English, and then it is ordinary.
 // `--check` writes nothing and prints the report. ASTRID_WEB_DIR / ASTRID_IOS_DIR point it at
 // another checkout (see `catalogs.mjs`).
 
@@ -36,6 +41,23 @@ import { join } from 'node:path'
 import { LOCALES, PRINTF, fromPrintf, iosCatalog, root, webCatalog } from './catalogs.mjs'
 
 const check = process.argv.includes('--check')
+/** The comma-separated prefixes after a flag, or `null` without the flag. */
+const prefixes = (flag) => {
+  const at = process.argv.indexOf(flag)
+  if (at < 0) return null
+  const value = process.argv[at + 1]
+  if (!value || value.startsWith('--')) {
+    console.error(`${flag} needs a comma-separated list of key prefixes`)
+    process.exit(1)
+  }
+  return value.split(',')
+}
+const only = prefixes('--only')
+const webFirst = prefixes('--web-first')
+if (only && webFirst) {
+  console.error('--only and --web-first are two different runs')
+  process.exit(1)
+}
 const out = join(root, 'strings', 'shared')
 
 // ── Names ───────────────────────────────────────────────────────────────────────────────────────
@@ -125,7 +147,7 @@ const ios = Object.fromEntries(LOCALES.map((locale) => [locale.tag, iosCatalog(l
 const web = Object.fromEntries(LOCALES.map((locale) => [locale.tag, webCatalog(locale.web)]))
 const translated = LOCALES.filter((locale) => locale.tag !== 'en').map((locale) => locale.tag)
 
-if (Object.keys(ios.en).length === 0) {
+if (!webFirst && Object.keys(ios.en).length === 0) {
   console.error('no astrid-ios Localizable.strings found; set ASTRID_IOS_DIR')
   process.exit(1)
 }
@@ -156,7 +178,7 @@ const flatTaken = new Map() // flat name → shared key
 
 // Sorted, and keys already in snake_case first, so a collision keeps the name that needs no
 // rename on iOS.
-const iosKeys = Object.keys(ios.en).sort((a, b) => {
+const iosKeys = Object.keys(webFirst ? {} : ios.en).sort((a, b) => {
   const renamed = (key) => (snakeKey(key) === key ? 0 : 1)
   return renamed(a) - renamed(b) || a.localeCompare(b)
 })
@@ -245,6 +267,54 @@ for (const iosKey of iosKeys) {
   flatTaken.set(flat(key), key)
 }
 
+// ── Web first (ADEV-1289) ───────────────────────────────────────────────────────────────────────
+//
+// The keys web says and iOS does not yet: the ones already here, and the ones `--web-first` names.
+// Only the named web key is mapped, never another with the same English, because the words are
+// that key's translations.
+
+const under = (key, list) => list.some((prefix) => key === prefix || key.startsWith(`${prefix}.`))
+const current = JSON.parse(readFileSync(join(out, 'sources.json'), 'utf8')).keys
+const fromWebFirst = new Map() // shared key → web key
+for (const [key, entry] of Object.entries(current)) {
+  if (entry.ios === undefined) fromWebFirst.set(key, entry.web[0])
+}
+const named = new Set() // the shared keys `--web-first` names: this run's whole scope
+for (const webKey of webFirst ? Object.keys(web.en).filter((key) => under(key, webFirst)) : []) {
+  const key = snakeKey(webKey)
+  if (current[key]?.ios !== undefined) {
+    skip('already shared with iOS', webKey)
+    continue
+  }
+  fromWebFirst.set(key, webKey)
+  named.add(key)
+}
+if (webFirst && named.size === 0) {
+  console.error(`no web key to take under ${webFirst.join(', ')}`)
+  process.exit(1)
+}
+
+for (const [key, webKey] of fromWebFirst) {
+  if (hoisted.has(key)) continue // iOS says it now, so it is an ordinary shared key
+  const english = web.en[webKey]
+  if (english === undefined) {
+    skip('a web-first key web no longer has', webKey)
+    continue
+  }
+  const names = [...new Set(namesIn(english))]
+  const why = unsafe(english, names)
+  const taken = coreFlat.get(flat(key)) ?? flatTaken.get(flat(key))
+  const missing = translated.find((tag) => web[tag][webKey] === undefined || unsafe(web[tag][webKey], names))
+  if (why || taken || missing) {
+    skip(why ? `${why} in the English` : taken ? `flattens onto ${taken}` : `no usable ${missing} value on web`, webKey)
+    continue
+  }
+  const values = Object.fromEntries(LOCALES.map(({ tag }) => [tag, web[tag][webKey]]))
+  const sources = Object.fromEntries(translated.map((tag) => [tag, 'web']))
+  hoisted.set(key, { web: [webKey], names, values, sources })
+  flatTaken.set(flat(key), key)
+}
+
 // ── Report ──────────────────────────────────────────────────────────────────────────────────────
 
 const keys = [...hoisted.keys()].sort()
@@ -256,7 +326,8 @@ const englishOnly = keys.filter((key) => {
   const { values } = hoisted.get(key)
   return translated.every((tag) => values[tag] === values.en)
 })
-const renamed = keys.filter((key) => hoisted.get(key).ios !== key)
+const renamed = keys.filter((key) => (hoisted.get(key).ios ?? key) !== key)
+const webOnly = keys.filter((key) => hoisted.get(key).ios === undefined)
 
 console.log(`iOS keys: ${Object.keys(ios.en).length}, web keys: ${Object.keys(web.en).length}`)
 console.log(`hoisted: ${keys.length}`)
@@ -264,10 +335,11 @@ console.log(`  renamed to snake_case from iOS's spelling: ${renamed.length}`)
 console.log(`  values from web where iOS had none or English: ${fromWebCount} of ${keys.length * translated.length}`)
 console.log(`  the same in every language (deliberately English): ${englishOnly.length}`)
 for (const key of englishOnly) console.log(`    ${key} = ${JSON.stringify(hoisted.get(key).values.en)}`)
+console.log(`  web first, not on iOS yet: ${webOnly.length}`)
 console.log('\nleft out:')
 for (const [reason, list] of [...skipped].sort((a, b) => b[1].length - a[1].length)) {
   console.log(`  ${reason}: ${list.length}`)
-  for (const key of list.slice(0, 8)) console.log(`    ${key} = ${JSON.stringify(ios.en[key])}`)
+  for (const key of list.slice(0, 8)) console.log(`    ${key} = ${JSON.stringify(ios.en[key] ?? web.en[key])}`)
   if (list.length > 8) console.log(`    … ${list.length - 8} more`)
 }
 
@@ -281,18 +353,17 @@ const json = (value) => `${JSON.stringify(value, null, 2)}\n`
 // `--only <prefix>[,<prefix>]`: refresh the keys under those prefixes and leave every other key as
 // it is in the files. One screen's words can then move without carrying every other string the
 // clients have changed since the last whole run.
-const only = process.argv.includes('--only')
-  ? process.argv[process.argv.indexOf('--only') + 1].split(',')
-  : null
-const inScope = (key) => !only || only.some((prefix) => key === prefix || key.startsWith(prefix))
+const partial = only !== null || webFirst !== null
+const inScope = (key) =>
+  webFirst ? named.has(key) : !only || only.some((prefix) => key === prefix || key.startsWith(prefix))
 const written = keys.filter(inScope)
 
 /** The refreshed entries, over the file's own for every key out of scope, in key order. */
 function merged(file, field, entry) {
   const entries = Object.fromEntries(written.map((key) => [key, entry(key)]))
-  if (only) {
-    const current = JSON.parse(readFileSync(join(out, file), 'utf8'))
-    for (const [key, value] of Object.entries(field ? current[field] : current)) {
+  if (partial) {
+    const before = JSON.parse(readFileSync(join(out, file), 'utf8'))
+    for (const [key, value] of Object.entries(field ? before[field] : before)) {
       if (!inScope(key)) entries[key] = value
     }
   }
@@ -312,11 +383,11 @@ writeFileSync(
 writeFileSync(
   join(out, 'sources.json'),
   json({
-    note: 'GENERATED by scripts/hoist-shared-strings.mjs. Each shared key\'s iOS key and the web keys with the same English: what a client re-points when it switches over.',
+    note: 'GENERATED by scripts/hoist-shared-strings.mjs. Each shared key\'s iOS key and the web keys with the same English: what a client re-points when it switches over. A key with no iOS key is one web said first (ADEV-1289).',
     keys: merged('sources.json', 'keys', (key) => ({ ios: hoisted.get(key).ios, web: hoisted.get(key).web })),
   }),
 )
-const kept = only ? JSON.parse(readFileSync(join(out, 'provenance.json'), 'utf8')) : {}
+const kept = partial ? JSON.parse(readFileSync(join(out, 'provenance.json'), 'utf8')) : {}
 const provenance = (kind, fresh) => [...(kept[kind] ?? []).filter((key) => !inScope(key)), ...fresh].sort()
 writeFileSync(
   join(out, 'provenance.json'),
@@ -329,7 +400,7 @@ writeFileSync(
 )
 // A refresh does not reopen a translation this catalog has settled: while the English is the same,
 // a key keeps the words it has, unless those are still English.
-const settled = only
+const settled = partial
   ? Object.fromEntries(LOCALES.map(({ tag }) => [tag, JSON.parse(readFileSync(join(out, `${tag}.json`), 'utf8'))]))
   : {}
 const word = (tag, key) => {

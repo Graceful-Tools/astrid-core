@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>聊天</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0} 正在处理…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>由谁回复消息</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>已连接。你的电脑会回复消息。</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>你的电脑尚未响应。请确认命令正在运行，然后再次测试。</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>你的电脑似乎已离线。等它恢复后我会回复。</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>回复需要更长时间，且仅在你的电脑开机时可用。使用你自己的 Claude 订阅。</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>几秒内回复。使用你的 API 密钥。</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>在你的电脑上安装 Claude Code，并用你自己的订阅登录。</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>在电脑上运行此命令，并让它保持运行。</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>检查你的电脑是否已连接。</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>正在等待你的电脑…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>隐藏消息</value>
   </data>
