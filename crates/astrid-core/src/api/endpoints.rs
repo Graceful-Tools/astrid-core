@@ -33,6 +33,9 @@ pub fn project_statuses(project_id: &str) -> String {
     format!("{}/statuses", project(project_id))
 }
 pub const CHAT_CHANNELS: &str = "/api/v1/chat/channels";
+/// "I run it" for Messages: whether the person's own computer is on, and where their open messages
+/// are (`GET`, with an optional `channelId`; web ADEV-1284).
+pub const CHAT_COMPUTER: &str = "/api/v1/chat/computer";
 pub const CAPABILITIES: &str = "/api/v1/capabilities";
 /// This USER's feature flags — `project_mode`, `google_tasks`, `task_cost` — beside
 /// `CAPABILITIES`, which is what the DEPLOYMENT ships. A client needs both (web task AWTD-566).

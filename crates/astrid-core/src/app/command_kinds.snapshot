@@ -21,6 +21,7 @@ cancelSignIn
 cancelVerification
 changeEmail
 chat
+chatComputer
 chatMessages
 checkOAuthClientDraft
 clearCache

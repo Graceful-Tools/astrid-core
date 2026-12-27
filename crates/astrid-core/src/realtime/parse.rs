@@ -48,6 +48,9 @@ pub enum EventKind {
         channel_id: String,
     },
     AgentTyping(Typing),
+    /// A message this person sent in the named channel is waiting for, being worked by, or
+    /// answered by their own computer (web ADEV-1284). Only says it moved: the state is read.
+    ChatComputer(String),
     /// A task changed and the event names it rather than carrying it — the web sends the lean
     /// agent shape of a task (`taskId`, `task: {…}`), which is not the task. Fetched, then applied
     /// as an update.
@@ -208,6 +211,7 @@ fn read(kind: &str, body: serde_json::Value) -> EventKind {
             (typing.channel_id.is_some() || typing.task_id.is_some())
                 .then_some(EventKind::AgentTyping(typing))
         }
+        "chat_computer_updated" => id_of(&body, "channelId").map(EventKind::ChatComputer),
         "user_settings_updated" | "my_tasks_preferences_updated" | "feature_flags_updated" => {
             Some(EventKind::SettingsUpdated)
         }

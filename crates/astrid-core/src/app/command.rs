@@ -1823,6 +1823,17 @@ pub enum Command {
         message_id: Option<String>,
         content: String,
     },
+    /// "I run it" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name },
+    /// status }`. `status` is the one line a conversation shows — `{ state, agentName }`, where
+    /// `state` is `waiting`, `working` or `offline` — or null when this person's computer has
+    /// nothing open. With `channelId`, that channel's; without, any. Read it when a conversation
+    /// opens, on a `chatComputer` change, after a reconnect, and about every 20 seconds while
+    /// `status` is not null: a claim running out and a computer going offline have no event.
+    /// A server without the route answers `enabled: false`. Online only.
+    ChatComputer {
+        #[serde(default)]
+        channel_id: Option<String>,
+    },
     /// Who a list is shared with, and what this account may do about it.
     ///
     /// From the cache — the roster the lists payload carried, or the last refresh — so the

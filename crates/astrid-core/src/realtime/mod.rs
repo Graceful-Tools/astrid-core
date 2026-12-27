@@ -145,6 +145,7 @@ pub fn apply(store: &Store, event: &Event) -> Option<Change> {
             Some(Change::Chat(channel_id.clone()))
         }
         EventKind::AgentTyping(typing) => Some(Change::AgentTyping(typing.clone())),
+        EventKind::ChatComputer(channel_id) => Some(Change::ChatComputer(channel_id.clone())),
         EventKind::SettingsUpdated => Some(Change::Settings),
         EventKind::ExternalSyncRefresh => Some(Change::NeedsSync),
         // A heartbeat means the connection is alive, which is worth nothing to a reader.
@@ -194,6 +195,9 @@ pub enum Change {
     Comments(String),
     Chat(String),
     AgentTyping(Typing),
+    /// What this person's own computer is doing with their messages in a channel moved
+    /// (ADEV-1286). Ask `chatComputer`.
+    ChatComputer(String),
     Settings,
     /// A project's goals and guardrails moved in the cache (ADEV-187). Ask `getProjectGoals`.
     ProjectGoals(String),
@@ -266,6 +270,9 @@ impl Change {
                 "change": "agentTyping", "channelId": typing.channel_id, "taskId": typing.task_id,
                 "agentName": typing.agent_name, "active": typing.active
             }),
+            Change::ChatComputer(id) => {
+                serde_json::json!({ "change": "chatComputer", "channelId": id })
+            }
             Change::Settings => serde_json::json!({ "change": "settings" }),
             Change::ProjectGoals(id) => serde_json::json!({ "change": "projectGoals", "id": id }),
             Change::TaskGoalSignals(id) => {

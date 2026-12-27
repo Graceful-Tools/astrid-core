@@ -185,6 +185,18 @@ pub(crate) fn announce_delivery(app: &App, touched: crate::outbox::Delivery) {
         app.realtime()
             .publish(crate::realtime::Change::ProjectGoals(project_id.clone()));
     }
+    // Astrid was asked and is not the one answering, so a "working" indicator a shell drew when the
+    // message was sent ends now rather than when it times out (ADEV-1286).
+    for channel_id in &touched.not_answering_channel_ids {
+        app.realtime().publish(crate::realtime::Change::AgentTyping(
+            crate::realtime::Typing {
+                channel_id: Some(channel_id.clone()),
+                task_id: None,
+                agent_name: None,
+                active: false,
+            },
+        ));
+    }
     // An empty one still goes out — a settings write settled, which nothing on screen reads back
     // — because the counts moved, and a shell showing them has to hear so.
     match crate::outbox::journal::stats(&app.store) {

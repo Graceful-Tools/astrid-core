@@ -548,7 +548,15 @@ async fn request_astrid_response(client: &ApiClient, entry: &Entry) -> Outcome {
     let request = client
         .post(endpoints::channel_astrid_response(channel_id))
         .value(body);
-    done_or(client.send(request).await)
+    match client.send(request).await {
+        // Who took it: `astrid`, `external-agent`, `own-computer` or `none`. A server that does
+        // not say has taken it for her.
+        Ok(answer) => Outcome::producing(
+            "dispatched",
+            answer["dispatched"].as_str().unwrap_or("astrid"),
+        ),
+        Err(error) => from_error(error),
+    }
 }
 
 /// Deliver an invitation made offline, and put the server's answer — a member, or an invitation

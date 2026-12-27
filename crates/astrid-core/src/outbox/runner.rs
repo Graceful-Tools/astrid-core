@@ -71,6 +71,9 @@ pub struct Delivery {
     pub channel_ids: Vec<String>,
     /// Projects whose goals and guardrails moved (ADEV-187).
     pub project_ids: Vec<String>,
+    /// Channels where Astrid was asked and will not be the one to answer (ADEV-1286): nobody took
+    /// the question, another agent or the person's own computer did, or it was refused for good.
+    pub not_answering_channel_ids: Vec<String>,
     /// An entry settled whose kind this build cannot describe — one a newer build journalled.
     /// The shell refreshes everything it shows, as it did for every delivery before.
     pub undescribed: bool,
@@ -84,6 +87,7 @@ impl Delivery {
             && self.comment_task_ids.is_empty()
             && self.channel_ids.is_empty()
             && self.project_ids.is_empty()
+            && self.not_answering_channel_ids.is_empty()
             && !self.undescribed
     }
 
@@ -103,6 +107,9 @@ impl Delivery {
         }
         for id in other.project_ids {
             push_unique(&mut self.project_ids, id);
+        }
+        for id in other.not_answering_channel_ids {
+            push_unique(&mut self.not_answering_channel_ids, id);
         }
         self.undescribed |= other.undescribed;
     }
@@ -185,13 +192,18 @@ impl Delivery {
                     push_unique(&mut self.channel_ids, channel_id);
                 }
             }
+            // Astrid's reply arrives as a message of its own. That none is coming has no message,
+            // so it is said here; a refused question produces nothing.
+            kind::REQUEST_ASTRID_RESPONSE => {
+                if produced("dispatched").as_deref() != Some("astrid") {
+                    if let Some(channel_id) = field("channelId") {
+                        push_unique(&mut self.not_answering_channel_ids, channel_id);
+                    }
+                }
+            }
             // Nothing on screen reads these back from the cache: the settings were merged when
             // they were made, and an upload is announced by the comment or message carrying it.
-            // Astrid's reply arrives as a message of its own.
-            kind::UPDATE_SETTINGS
-            | kind::UPDATE_SMART_TASKS
-            | kind::UPLOAD_ATTACHMENT
-            | kind::REQUEST_ASTRID_RESPONSE => {}
+            kind::UPDATE_SETTINGS | kind::UPDATE_SMART_TASKS | kind::UPLOAD_ATTACHMENT => {}
             _ => self.undescribed = true,
         }
     }

@@ -166,7 +166,8 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::LoadChatMessages { .. }
         | Command::ForgetChatMessage { .. }
         | Command::PostAgentResponse { .. }
-        | Command::RequestAstridResponse { .. }) => chat::run(app, command).await,
+        | Command::RequestAstridResponse { .. }
+        | Command::ChatComputer { .. }) => chat::run(app, command).await,
         // ── Reminders ──
         command @ (Command::ReminderOptions { .. }
         | Command::RemindersDue
