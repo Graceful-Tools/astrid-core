@@ -602,7 +602,7 @@
     <value>On your computer, install Claude Code and sign in to it with your own plan.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
-    <value>Run this command there and leave it running.</value>
+    <value>Create credentials, then run this command on that computer and paste them when it asks.</value>
   </data>
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>Check that your computer is connected.</value>
