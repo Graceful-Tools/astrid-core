@@ -389,6 +389,85 @@ async fn adev_1301_a_refused_message_is_asked_about_only_once_it_is_delivered() 
     );
 }
 
+/// The device was to answer and could not, so the shell asks the server after all — naming the
+/// message by the only id `sendChatMessage` gave it. That was sent as it was, and the server,
+/// which has no such message, answered 404. It waits for the delivery instead, restart or not.
+#[tokio::test]
+async fn adev_1303_asking_about_an_undelivered_message_waits_for_its_delivery() {
+    let path = std::env::temp_dir().join(format!("astrid-{}.db", crate::outbox::new_temp_id()));
+    {
+        let offline = crate::api::TransportError::Unreachable("no network".into());
+        let (app, transport) = launched_at(
+            &path,
+            "2026-09-07T12:00:00Z",
+            StubTransport::new().fallback(Err(offline)),
+        );
+        with_conversations(&app);
+        let sent = call(
+            &app,
+            json!({
+                "kind": "sendChatMessage", "channelId": "c7", "content": "hi",
+                "askAstrid": { "onDeviceChosen": true, "onDeviceAvailable": true }
+            }),
+        )
+        .await;
+        for _ in 0..2 {
+            let ask = call(
+                &app,
+                json!({
+                    "kind": "requestAstridResponse", "channelId": "c7", "content": "hi",
+                    "messageId": sent["value"]["id"]
+                }),
+            )
+            .await;
+            assert_eq!(ask["ok"], true, "{ask}");
+        }
+        assert!(asked(&transport).is_empty());
+    }
+    let (app, transport) = launched_at(
+        &path,
+        "2026-09-07T15:00:00Z",
+        delivering("c7").push_json("/astrid-response", 202, json!({})),
+    );
+    app.runner.drain().await.expect("drains");
+    app.runner.drain().await.expect("drains");
+    assert_eq!(
+        asked(&transport),
+        vec![json!({ "message_id": "m1", "content": "hi" })],
+        "once, with the server's id"
+    );
+    drop(app);
+    let _ = std::fs::remove_file(&path);
+}
+
+/// The answer on the device can fail after the message has gone: the temporary id the shell still
+/// holds is the server's by then.
+#[tokio::test]
+async fn adev_1303_asking_about_a_message_delivered_meanwhile_uses_the_servers_id() {
+    let (app, transport) =
+        app_and_transport(delivering("c7").push_json("/astrid-response", 202, json!({})));
+    with_conversations(&app);
+    let sent = call(
+        &app,
+        json!({ "kind": "sendChatMessage", "channelId": "c7", "content": "hi" }),
+    )
+    .await;
+    app.runner.drain().await.expect("drains");
+    call(
+        &app,
+        json!({
+            "kind": "requestAstridResponse", "channelId": "c7", "content": "hi",
+            "messageId": sent["value"]["id"]
+        }),
+    )
+    .await;
+    app.runner.drain().await.expect("drains");
+    assert_eq!(
+        asked(&transport),
+        vec![json!({ "message_id": "m1", "content": "hi" })]
+    );
+}
+
 /// Taking back an unsent message takes back its question.
 #[tokio::test]
 async fn adev_1301_forgetting_an_unsent_message_withdraws_its_question() {

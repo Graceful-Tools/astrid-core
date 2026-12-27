@@ -8194,7 +8194,7 @@
       "type": "object"
     },
     {
-      "description": "Ask the server to answer as Astrid when this device cannot. Online only.",
+      "description": "Ask the server to answer as Astrid when this device cannot. Online only — except that a\n`messageId` still temporary is queued, and asked with the server's once it is delivered.",
       "properties": {
         "channelId": {
           "type": "string"

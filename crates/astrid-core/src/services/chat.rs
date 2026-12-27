@@ -198,13 +198,10 @@ impl ChatService {
         if reply.responder != Responder::Server {
             return Ok(None);
         }
-        Ok(Some(outbox::build(
-            kind::REQUEST_ASTRID_RESPONSE,
-            json!({
-                "channelId": channel_id,
-                "body": { "message_id": temp_id, "content": reply.prompt },
-            }),
-            &format!("astrid-reply:{temp_id}"),
+        Ok(Some(question_entry(
+            channel_id,
+            temp_id,
+            &reply.prompt,
             now,
         )))
     }
@@ -329,12 +326,23 @@ impl ChatService {
 
     /// Ask the server to answer as Astrid, when this device cannot (task 9dce4c73). `message_id`
     /// is what the server dedupes on, so a retry does not produce two replies.
+    ///
+    /// A temporary id is all a shell has straight after a send, and the server knows no message by
+    /// it (ADEV-1303). That question is queued, once, and goes out with the server's id.
     pub async fn request_astrid_response(
         &self,
         channel_id: &str,
         message_id: Option<&str>,
         content: &str,
     ) -> Result<()> {
+        if let Some(temp_id) = message_id.filter(|id| crate::model::is_temp_id(id)) {
+            let entry = question_entry(channel_id, temp_id, content, self.context.clock.now());
+            let store = &self.context.store;
+            if !journal::holds(store, &entry.kind, &entry.client_request_id)? {
+                journal::enqueue(store, &entry)?;
+            }
+            return Ok(());
+        }
         let request = self
             .context
             .client
@@ -352,6 +360,19 @@ impl ChatService {
             .iter()
             .any(ChatMessage::is_pending))
     }
+}
+
+/// The journal's request for Astrid's reply to the message this device still knows as `temp_id`.
+fn question_entry(channel_id: &str, temp_id: &str, prompt: &str, now: Timestamp) -> outbox::Entry {
+    outbox::build(
+        kind::REQUEST_ASTRID_RESPONSE,
+        json!({
+            "channelId": channel_id,
+            "body": { "message_id": temp_id, "content": prompt },
+        }),
+        &format!("astrid-reply:{temp_id}"),
+        now,
+    )
 }
 
 /// The stretch of a channel's history one fetched page can speak for.

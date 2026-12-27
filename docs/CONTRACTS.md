@@ -2603,6 +2603,9 @@ no. Answer: `{ responder, prompt }`.
   failure never fails or resends the message. When the answer is `onDevice` nothing is queued, and
   the device answers. **`askAstrid` left out asks nobody**, so a client that still sends
   `requestAstridResponse`, or answers on the device without saying so, is not doubled by a re-pin.
+- **A device that was to answer and could not** sends `requestAstridResponse` after all, with the id
+  `sendChatMessage` gave it (ADEV-1303). While that id is temporary the question is queued like the
+  one above, and asked once with the server's id.
 - **Web's first rule differed in two places** (ADEV-1290), and iOS wins both. Web answered every
   message in a private list only its owner is in, where iOS waits for a mention. In My Tasks, web
   stayed quiet when another agent was mentioned, where iOS still asks her.
