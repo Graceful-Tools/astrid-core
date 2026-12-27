@@ -258,6 +258,8 @@
       ]
     },
     "comments_heading_none": {},
+    "comments_voice": {},
+    "comments_voice_stop": {},
     "common_cancel": {},
     "common_complete": {},
     "complete_this_task.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {},
@@ -727,6 +729,7 @@
     "message_passkey_start_failed": {},
     "message_passkeys_load_failed": {},
     "message_sign_in_start_failed": {},
+    "message_voice_no_microphone": {},
     "message_webhook_not_sent": {},
     "message_webhook_sent": {},
     "mint_copilot_token.Content": {},

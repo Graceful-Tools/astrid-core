@@ -724,6 +724,12 @@
   <data name="comments_heading_none" xml:space="preserve">
     <value>Opmerkingen (0)</value>
   </data>
+  <data name="comments_voice" xml:space="preserve">
+    <value>Reageren met je stem</value>
+  </data>
+  <data name="comments_voice_stop" xml:space="preserve">
+    <value>Stoppen met luisteren</value>
+  </data>
   <data name="common_cancel" xml:space="preserve">
     <value>Annuleren</value>
   </data>
@@ -2715,6 +2721,9 @@
   </data>
   <data name="message_sign_in_start_failed" xml:space="preserve">
     <value>Het inloggen kon niet worden gestart.</value>
+  </data>
+  <data name="message_voice_no_microphone" xml:space="preserve">
+    <value>Astrid kon de microfoon niet gebruiken. Controleer of er een is aangesloten en of Windows apps toegang geeft.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>De test is niet verzonden.</value>
