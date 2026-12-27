@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>Chat</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0} is bezig…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>Wie berichten beantwoordt</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>Verbonden. Je computer beantwoordt berichten.</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>Je computer heeft zich niet gemeld. Controleer of de opdracht draait en test opnieuw.</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>Je computer lijkt offline. Ik antwoord zodra hij terug is.</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>Antwoorden duren langer en komen alleen als je computer aanstaat. Gebruikt je eigen Claude-abonnement.</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>Antwoordt binnen enkele seconden. Gebruikt je API-sleutel.</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>Installeer Claude Code op je computer en log in met je eigen abonnement.</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>Voer daar deze opdracht uit en laat hem draaien.</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>Controleer of je computer verbonden is.</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>Wachten op je computer…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Berichten verbergen</value>
   </data>

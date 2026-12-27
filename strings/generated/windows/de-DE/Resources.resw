@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>Chat</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0} arbeitet…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>Wer Nachrichten beantwortet</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>Verbunden. Dein Computer beantwortet Nachrichten.</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>Dein Computer hat sich nicht gemeldet. Prüfe, ob der Befehl läuft, und teste dann erneut.</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>Dein Computer scheint offline zu sein. Ich antworte, sobald er wieder da ist.</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>Antworten dauern länger und kommen nur, solange dein Computer an ist. Nutzt dein eigenes Claude-Abo.</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>Antwortet in Sekunden. Nutzt deinen API-Schlüssel.</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>Installiere Claude Code auf deinem Computer und melde dich dort mit deinem eigenen Abo an.</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>Führe dort diesen Befehl aus und lass ihn laufen.</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>Prüfe, ob dein Computer verbunden ist.</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>Warten auf deinen Computer…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Nachrichten ausblenden</value>
   </data>

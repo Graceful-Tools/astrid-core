@@ -59,6 +59,17 @@
     <string name="board_status_ready">Готово к работе</string>
     <string name="board_status_waiting">Ожидание</string>
     <string name="cancel">Отмена</string>
+    <string name="chat_agent_working">%1$s работает…</string>
+    <string name="chat_computer_choice">Кто отвечает на сообщения</string>
+    <string name="chat_computer_connected">Подключено. На сообщения отвечает ваш компьютер.</string>
+    <string name="chat_computer_not_seen">Компьютер не выходил на связь. Убедитесь, что команда запущена, и проверьте ещё раз.</string>
+    <string name="chat_computer_offline">Похоже, ваш компьютер не в сети. Я отвечу, когда он вернётся.</string>
+    <string name="chat_computer_own_note">Ответы идут дольше и только пока ваш компьютер включён. Использует вашу подписку Claude.</string>
+    <string name="chat_computer_server_note">Отвечает за секунды. Использует ваш API-ключ.</string>
+    <string name="chat_computer_step_install">Установите Claude Code на свой компьютер и войдите со своей подпиской.</string>
+    <string name="chat_computer_step_run">Запустите там эту команду и не останавливайте её.</string>
+    <string name="chat_computer_step_test">Проверьте, что компьютер подключён.</string>
+    <string name="chat_computer_waiting">Ожидаем ваш компьютер…</string>
     <string name="chat_hide_messages">Скрыть сообщения</string>
     <string name="chat_send">Отправить</string>
     <string name="chat_show_messages">Показать сообщения</string>

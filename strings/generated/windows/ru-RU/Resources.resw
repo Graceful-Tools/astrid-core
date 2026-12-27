@@ -577,6 +577,39 @@
   <data name="chat.Text" xml:space="preserve">
     <value>Чат</value>
   </data>
+  <data name="chat_agent_working" xml:space="preserve">
+    <value>{0} работает…</value>
+  </data>
+  <data name="chat_computer_choice" xml:space="preserve">
+    <value>Кто отвечает на сообщения</value>
+  </data>
+  <data name="chat_computer_connected" xml:space="preserve">
+    <value>Подключено. На сообщения отвечает ваш компьютер.</value>
+  </data>
+  <data name="chat_computer_not_seen" xml:space="preserve">
+    <value>Компьютер не выходил на связь. Убедитесь, что команда запущена, и проверьте ещё раз.</value>
+  </data>
+  <data name="chat_computer_offline" xml:space="preserve">
+    <value>Похоже, ваш компьютер не в сети. Я отвечу, когда он вернётся.</value>
+  </data>
+  <data name="chat_computer_own_note" xml:space="preserve">
+    <value>Ответы идут дольше и только пока ваш компьютер включён. Использует вашу подписку Claude.</value>
+  </data>
+  <data name="chat_computer_server_note" xml:space="preserve">
+    <value>Отвечает за секунды. Использует ваш API-ключ.</value>
+  </data>
+  <data name="chat_computer_step_install" xml:space="preserve">
+    <value>Установите Claude Code на свой компьютер и войдите со своей подпиской.</value>
+  </data>
+  <data name="chat_computer_step_run" xml:space="preserve">
+    <value>Запустите там эту команду и не останавливайте её.</value>
+  </data>
+  <data name="chat_computer_step_test" xml:space="preserve">
+    <value>Проверьте, что компьютер подключён.</value>
+  </data>
+  <data name="chat_computer_waiting" xml:space="preserve">
+    <value>Ожидаем ваш компьютер…</value>
+  </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Скрыть сообщения</value>
   </data>

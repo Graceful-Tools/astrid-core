@@ -59,6 +59,17 @@
     <string name="board_status_ready">Klaar</string>
     <string name="board_status_waiting">Wachten</string>
     <string name="cancel">Annuleren</string>
+    <string name="chat_agent_working">%1$s is bezig…</string>
+    <string name="chat_computer_choice">Wie berichten beantwoordt</string>
+    <string name="chat_computer_connected">Verbonden. Je computer beantwoordt berichten.</string>
+    <string name="chat_computer_not_seen">Je computer heeft zich niet gemeld. Controleer of de opdracht draait en test opnieuw.</string>
+    <string name="chat_computer_offline">Je computer lijkt offline. Ik antwoord zodra hij terug is.</string>
+    <string name="chat_computer_own_note">Antwoorden duren langer en komen alleen als je computer aanstaat. Gebruikt je eigen Claude-abonnement.</string>
+    <string name="chat_computer_server_note">Antwoordt binnen enkele seconden. Gebruikt je API-sleutel.</string>
+    <string name="chat_computer_step_install">Installeer Claude Code op je computer en log in met je eigen abonnement.</string>
+    <string name="chat_computer_step_run">Voer daar deze opdracht uit en laat hem draaien.</string>
+    <string name="chat_computer_step_test">Controleer of je computer verbonden is.</string>
+    <string name="chat_computer_waiting">Wachten op je computer…</string>
     <string name="chat_hide_messages">Berichten verbergen</string>
     <string name="chat_send">Verzenden</string>
     <string name="chat_show_messages">Berichten tonen</string>

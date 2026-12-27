@@ -103,6 +103,53 @@ fn every_key_the_core_emits_is_in_the_catalog_in_every_language_1bdf84d7() {
     }
 }
 
+/// ADEV-1289: the words for "I run it" in Messages are shared words, so iPhone, iPad, Mac and web
+/// read the same ones. They came from web before any other client had them, so `sources.json` names
+/// the web key each one feeds, which is what web's sync writes back into.
+#[test]
+fn the_messages_own_computer_words_are_shared_in_every_language_adev1289() {
+    let shared = root().join("strings/shared");
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&shared.join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let keys = [
+        ("chat.agent_working", "chat.agentWorking"),
+        ("chat.computer.choice", "chat.computer.choice"),
+        ("chat.computer.connected", "chat.computer.connected"),
+        ("chat.computer.not_seen", "chat.computer.notSeen"),
+        ("chat.computer.offline", "chat.computer.offline"),
+        ("chat.computer.own_note", "chat.computer.ownNote"),
+        ("chat.computer.server_note", "chat.computer.serverNote"),
+        ("chat.computer.step_install", "chat.computer.stepInstall"),
+        ("chat.computer.step_run", "chat.computer.stepRun"),
+        ("chat.computer.step_test", "chat.computer.stepTest"),
+        ("chat.computer.waiting", "chat.computer.waiting"),
+    ];
+
+    let sources = json("sources.json");
+    for (key, web) in keys {
+        let named = sources["keys"][key]["web"].as_array();
+        assert!(
+            named.is_some_and(|named| named.iter().any(|one| one == web)),
+            "strings/shared/sources.json does not map {key} to web's {web}"
+        );
+    }
+
+    let english = json("en.json");
+    for locale in locales() {
+        let words = json(&format!("{locale}.json"));
+        for (key, _) in keys {
+            let word = words[key].as_str().unwrap_or_default();
+            assert!(!word.is_empty(), "{locale} has no words for {key}");
+            assert!(
+                locale == "en" || word != english[key],
+                "{locale} still says {key} in English"
+            );
+        }
+    }
+}
+
 /// Keys this crate's source holds that are deliberately NOT words.
 ///
 /// A dotted lower-case string is not automatically something to translate. Each of these is the
