@@ -3326,6 +3326,39 @@ mod tests {
         );
     }
 
+    /// ADEV-1356: web lays the empty state out from the tokens and the native clients can ask the
+    /// `emptyArt` rule; they agree only while the rule's numbers are the tokens'.
+    #[test]
+    fn the_empty_art_rule_s_numbers_are_the_tokens_adev_1356() {
+        use astrid_rules::empty_art;
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        let raw = &tokens.raw;
+        for (density, key, value) in [
+            ("comfortable", "empty-art", empty_art::ART),
+            ("comfortable", "empty-art-min", empty_art::ART_MIN),
+            (
+                "comfortable",
+                "empty-bubble-min-width",
+                empty_art::BUBBLE_MIN_WIDTH,
+            ),
+            ("compact", "empty-art", empty_art::ART_MIN),
+        ] {
+            assert_eq!(
+                raw["layout"][density][key].as_f64(),
+                Some(value),
+                "layout.{density}.{key}"
+            );
+        }
+        assert!(
+            raw["space"]
+                .as_array()
+                .is_some_and(|steps| steps.iter().any(|s| s.as_f64() == Some(empty_art::GAP))),
+            "the gap is a spacing step"
+        );
+    }
+
     /// ADEV-153: a pill naming a meaning with no ink, or a label the wash would swallow, is refused.
     #[test]
     fn a_pill_with_an_unreadable_label_or_an_unknown_meaning_is_refused() {

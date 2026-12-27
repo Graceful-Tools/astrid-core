@@ -35,6 +35,7 @@ pub const CORE_OWNED: &[&str] = &[
     "list-project-moves.json",
     "repeat-summary-l10n.json",
     "callout-placement.json",
+    "empty-art.json",
     "board-column-symbol.json",
     "sidebar-projects.json",
     "orchestration.json",
@@ -2503,6 +2504,53 @@ pub fn callout_placement_fixture() -> Result<String, String> {
             "coordinates": "Logical pixels in the window's space, y increasing downward. The caller has already divided by its scale factor.",
             "gutter": astrid_rules::rows::callout::GUTTER,
             "arrowMargin": astrid_rules::rows::callout::ARROW_MARGIN,
+        }),
+    )
+}
+
+/// The cases `empty-art.json` records (ADEV-1356): how wide the art is in the row each phone width
+/// leaves (the phone less the empty state's 24 margins), and in a board column.
+fn empty_art_cases() -> Vec<Case> {
+    let row = |name, row_width: f64, art: f64| {
+        case(
+            name,
+            "emptyArt",
+            json!({ "kind": "emptyArt", "rowWidth": row_width }),
+            ok(json!({ "art": art })),
+        )
+    };
+    vec![
+        row("phone-320/the-art-stops-at-its-smallest", 272.0, 96.0),
+        row("phone-375/the-words-keep-184", 327.0, 99.0),
+        row("phone-390/the-words-keep-184", 342.0, 114.0),
+        row("phone-402/the-words-keep-184", 354.0, 126.0),
+        row("phone-430/the-words-keep-184", 382.0, 154.0),
+        row("phone-440/there-is-room-for-the-whole-art", 392.0, 160.0),
+        row("edge/the-last-row-at-the-smallest-art", 324.0, 96.0),
+        row("edge/the-first-row-with-the-whole-art", 388.0, 160.0),
+        row(
+            "board-column/a-300-column-draws-the-smallest-art",
+            300.0,
+            96.0,
+        ),
+        row("tablet/never-wider-than-the-token", 1000.0, 160.0),
+        row("no-room/never-below-the-smallest", 0.0, 96.0),
+    ]
+}
+
+/// The text of `empty-art.json` (ADEV-1356).
+pub fn empty_art_fixture() -> Result<String, String> {
+    use astrid_rules::empty_art;
+    render(
+        empty_art_cases(),
+        "crates/astrid-rules/src/empty_art.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/empty_art.rs — core-first (ADEV-1356). At the comfortable density the art beside an empty state's speech bubble gives way on a narrow phone, so a long word fits the bubble; it was a fixed 160 on every client. The compact density stays at 96. docs/CONTRACTS.md, the ADEV-1356 section.",
+            "coordinates": "Logical pixels. rowWidth is the art, the gap and the bubble together, the side margins already taken off.",
+            "art": empty_art::ART,
+            "artMin": empty_art::ART_MIN,
+            "bubbleMinWidth": empty_art::BUBBLE_MIN_WIDTH,
+            "gap": empty_art::GAP,
         }),
     )
 }
@@ -6213,6 +6261,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("list-filter-options.json", list_filter_options_fixture()?),
         ("mention-candidates.json", mention_candidates_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
+        ("empty-art.json", empty_art_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),
         ("board-rows.json", board_rows_fixture()?),
         ("task-attention.json", task_attention_fixture()?),

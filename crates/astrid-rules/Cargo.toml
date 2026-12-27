@@ -42,7 +42,7 @@ rules-decisions = []
 # `listProjectMoves`, `sidebar`, `listDefaultPicks`, `nesting`, `mentionTrigger`, `mentionCandidates`, `mentionInsert`,
 # `copyOnly`, `commentVisibility`, `capabilities`, `paletteRank`, `shortcut`, `quickAddDefaults`,
 # `reminderTriage`, `pluralCategory`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
-# `listChips`, `dayOffset`. Web has its own component for each. (`listSettings`,
+# `listChips`, `dayOffset`, `emptyArt`. Web has its own component for each. (`listSettings`,
 # `projectSourceOffering` and `projectSourceConnectFields` are in every build since ADEV-535.)
 rules-shell = ["rules-browser-shell"]
 # The slice of `rules-shell` the browser asks (ADEV-944): web re-decides each of these in
