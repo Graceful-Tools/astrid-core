@@ -724,6 +724,12 @@
   <data name="comments_heading_none" xml:space="preserve">
     <value>댓글 (0)</value>
   </data>
+  <data name="comments_voice" xml:space="preserve">
+    <value>음성으로 댓글 달기</value>
+  </data>
+  <data name="comments_voice_stop" xml:space="preserve">
+    <value>듣기 중지</value>
+  </data>
   <data name="common_cancel" xml:space="preserve">
     <value>취소</value>
   </data>
@@ -2715,6 +2721,9 @@
   </data>
   <data name="message_sign_in_start_failed" xml:space="preserve">
     <value>로그인을 시작하지 못했어요.</value>
+  </data>
+  <data name="message_voice_no_microphone" xml:space="preserve">
+    <value>마이크를 사용할 수 없습니다. 마이크가 연결되어 있고 Windows에서 앱의 마이크 사용을 허용하는지 확인하세요.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>테스트를 보내지 못했어요.</value>

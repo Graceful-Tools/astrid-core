@@ -724,6 +724,12 @@
   <data name="comments_heading_none" xml:space="preserve">
     <value>Commenti (0)</value>
   </data>
+  <data name="comments_voice" xml:space="preserve">
+    <value>Commenta a voce</value>
+  </data>
+  <data name="comments_voice_stop" xml:space="preserve">
+    <value>Interrompi ascolto</value>
+  </data>
   <data name="common_cancel" xml:space="preserve">
     <value>Annulla</value>
   </data>
@@ -2715,6 +2721,9 @@
   </data>
   <data name="message_sign_in_start_failed" xml:space="preserve">
     <value>Impossibile avviare l'accesso.</value>
+  </data>
+  <data name="message_voice_no_microphone" xml:space="preserve">
+    <value>Impossibile usare il microfono. Controlla che ce ne sia uno collegato e che Windows consenta alle app di usarlo.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>Il test non è stato inviato.</value>

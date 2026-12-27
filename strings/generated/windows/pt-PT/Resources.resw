@@ -724,6 +724,12 @@
   <data name="comments_heading_none" xml:space="preserve">
     <value>Comentários (0)</value>
   </data>
+  <data name="comments_voice" xml:space="preserve">
+    <value>Comentar por voz</value>
+  </data>
+  <data name="comments_voice_stop" xml:space="preserve">
+    <value>Parar de ouvir</value>
+  </data>
   <data name="common_cancel" xml:space="preserve">
     <value>Cancelar</value>
   </data>
@@ -2715,6 +2721,9 @@
   </data>
   <data name="message_sign_in_start_failed" xml:space="preserve">
     <value>Não foi possível iniciar a sessão.</value>
+  </data>
+  <data name="message_voice_no_microphone" xml:space="preserve">
+    <value>Não foi possível usar o microfone. Verifique se há um conectado e se o Windows permite que os aplicativos o usem.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>O teste não foi enviado.</value>
