@@ -300,14 +300,8 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
     // renamed or not, and the board's own — never Inbox or Done, which are derived.
     let statuses: Vec<serde_json::Value> = match &list.project_id {
         Some(project_id) => {
-            let custom_states = app
-                .store
-                .projects()
-                .unwrap_or_default()
-                .into_iter()
-                .find(|project| &project.id == project_id)
-                .and_then(|project| project.custom_states);
-            crate::board::columns(custom_states.as_ref())
+            let cached = app.store.lists().unwrap_or_default();
+            super::board::board_columns(app, Some(project_id), &cached)
                 .into_iter()
                 .filter(|column| column.kind == crate::board::ColumnKind::Status)
                 .map(|column| {

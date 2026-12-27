@@ -26,6 +26,7 @@ mod lists;
 mod network;
 mod project_settings;
 mod project_view;
+mod public_board;
 mod reminders;
 mod row_json;
 mod shell;

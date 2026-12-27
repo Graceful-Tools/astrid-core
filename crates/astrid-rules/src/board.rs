@@ -32,7 +32,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::model::{Task, TaskList};
+use crate::model::{Project, Task, TaskList};
 
 /// The Inbox column's id. Virtual: no row exists for it.
 pub const VIRTUAL_INBOX_COLUMN_ID: &str = "__virtual_inbox__";
@@ -307,6 +307,28 @@ pub fn parse_custom_states(raw: Option<&serde_json::Value>) -> Vec<CustomState> 
     }
     states.sort_by_key(|state| state.order);
     states
+}
+
+/// A board's `customStates` as this client can know them (ADEV-1335): the project's when it holds
+/// the project, even one with none, and otherwise the `boardStates` a public list on that board
+/// brought. The server sends projects only to their members, so the list is all an outsider has.
+///
+/// Where several lists of the board brought them, the most recently updated list answers, so every
+/// surface that asks about one board is told the same thing.
+pub fn custom_states_of<'a>(
+    project_id: &str,
+    projects: &'a [Project],
+    lists: &'a [TaskList],
+) -> Option<&'a serde_json::Value> {
+    if let Some(held) = projects.iter().find(|project| project.id == project_id) {
+        return held.custom_states.as_ref();
+    }
+    lists
+        .iter()
+        .filter(|list| list.project_id.as_deref() == Some(project_id))
+        .filter(|list| list.board_states.is_some())
+        .max_by_key(|list| (list.updated_at, &list.id))
+        .and_then(|list| list.board_states.as_ref())
 }
 
 /// Whether a role is one of the three every board shares.

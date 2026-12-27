@@ -665,7 +665,7 @@ pub(super) async fn move_task_to_column(
         .iter()
         .find(|list| list.id == list_id)
         .and_then(|list| list.project_id.clone());
-    let columns = board_columns(app, project_id.as_deref());
+    let columns = board_columns(app, project_id.as_deref(), &lists);
     move_to_column(app, &task, &lists, &columns, column_id, wait).await
 }
 
@@ -696,7 +696,7 @@ pub(super) async fn add_board_card(
     let Some(opened) = lists.iter().find(|list| list.id == list_id) else {
         return Response::failed(Failure::not_found("list", list_id));
     };
-    let columns = board_columns(app, opened.project_id.as_deref());
+    let columns = board_columns(app, opened.project_id.as_deref(), &lists);
     let Some(target) = columns.iter().find(|column| column.id == column_id) else {
         return Response::failed(Failure::bad_request("that column is not on this board"));
     };
@@ -770,20 +770,24 @@ pub(super) async fn add_board_card(
     Response::ok(created)
 }
 
+/// A board's own states: the held project's, or else what a public list on it brought
+/// (ADEV-1335). The one place this layer reads them, so no surface forgets the outsider.
+fn custom_states(
+    app: &App,
+    project_id: Option<&str>,
+    lists: &[crate::model::TaskList],
+) -> Option<serde_json::Value> {
+    let projects = app.store.projects().unwrap_or_default();
+    crate::board::custom_states_of(project_id?, &projects, lists).cloned()
+}
+
 /// A project's columns, or the ones every board shares when there is no project.
-pub(super) fn board_columns(app: &App, project_id: Option<&str>) -> Vec<crate::board::BoardColumn> {
-    let project = project_id.and_then(|id| {
-        app.store
-            .projects()
-            .unwrap_or_default()
-            .into_iter()
-            .find(|project| project.id == id)
-    });
-    crate::board::columns(
-        project
-            .as_ref()
-            .and_then(|project| project.custom_states.as_ref()),
-    )
+pub(super) fn board_columns(
+    app: &App,
+    project_id: Option<&str>,
+    lists: &[crate::model::TaskList],
+) -> Vec<crate::board::BoardColumn> {
+    crate::board::columns(custom_states(app, project_id, lists).as_ref())
 }
 
 /// A project's columns as iOS names them — a cached status row may name a default (AITD-461,
@@ -793,19 +797,7 @@ pub(super) fn board_columns_with_rows(
     project_id: Option<&str>,
     lists: &[crate::model::TaskList],
 ) -> Vec<crate::board::BoardColumn> {
-    let project = project_id.and_then(|id| {
-        app.store
-            .projects()
-            .unwrap_or_default()
-            .into_iter()
-            .find(|project| project.id == id)
-    });
-    crate::board_cards::columns_with_rows(
-        project
-            .as_ref()
-            .and_then(|project| project.custom_states.as_ref()),
-        lists,
-    )
+    crate::board_cards::columns_with_rows(custom_states(app, project_id, lists).as_ref(), lists)
 }
 
 /// The columns a task's own menu can put it in (task 016ce981).
@@ -968,7 +960,7 @@ pub(super) async fn drop_board_card(
     let Some(project_id) = opened.project_id.clone() else {
         return Response::failed(Failure::bad_request("that list has no board"));
     };
-    let columns = board_columns(app, Some(&project_id));
+    let columns = board_columns(app, Some(&project_id), &lists);
     let Some(target) = columns.iter().find(|column| column.id == column_id) else {
         return Response::failed(Failure::bad_request("that column is not on this board"));
     };

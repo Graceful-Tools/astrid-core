@@ -198,7 +198,7 @@ impl ListChanges {
             list.virtual_list_type = value.clone();
         }
         if let Some(value) = &self.project_id {
-            list.project_id = value.clone();
+            list.set_project(value.clone());
         }
         if let Some(value) = &self.ai_agent_config {
             list.ai_agent_config = value
@@ -625,7 +625,7 @@ impl ListService {
         let now = self.context.clock.now();
         let mut list = self.require(id)?;
         let previous = list.project_id.clone();
-        list.project_id = project_id.clone();
+        list.set_project(project_id.clone());
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;
 
@@ -760,15 +760,29 @@ impl ListService {
     /// account is not in would be swept into My Tasks, search and the next sync's diff. Online
     /// only, for the same reason the catalogue is: a list made private last week should stop
     /// opening.
+    ///
+    /// The exception is a list the cache **already** holds: it takes the `boardStates` from this
+    /// read, and nothing else (ADEV-1335). The list collection never sends them, so for a member
+    /// of the list who is not in its project this is the read that names the board's columns.
     pub async fn public_list(&self, id: &str) -> Result<TaskList> {
         let request = self.context.client.get(endpoints::list(id));
         let answer = self.context.client.send(request).await?;
         let list = answer.get("list").cloned().unwrap_or(answer);
-        serde_json::from_value(list).map_err(|error| {
+        let list: TaskList = serde_json::from_value(list).map_err(|error| {
             ServiceError::Api(crate::api::ApiError::Decode(format!(
                 "the public list could not be read: {error}"
             )))
-        })
+        })?;
+        if list.board_states.is_some() {
+            if let Some(mut cached) = self.context.store.list(&list.id)? {
+                if cached.project_id == list.project_id && cached.board_states != list.board_states
+                {
+                    cached.board_states = list.board_states.clone();
+                    self.context.store.upsert_list(&cached)?;
+                }
+            }
+        }
+        Ok(list)
     }
 
     // ─── Insights (web AWTD-1329, AWTD-1333) ──────────────────────────────────────────────────

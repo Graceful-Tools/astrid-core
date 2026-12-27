@@ -384,7 +384,7 @@ impl BoardService {
         self.context.store.delete_project(project_id)?;
         for mut list in self.context.store.lists()? {
             if list.project_id.as_deref() == Some(project_id) {
-                list.project_id = None;
+                list.set_project(None);
                 self.context.store.upsert_list(&list)?;
             }
         }
@@ -540,7 +540,7 @@ impl BoardService {
                 // The cached list is richer than the echo; it gains the link rather than being
                 // replaced by a thinner copy.
                 if let Some(mut cached) = self.context.store.list(&list.id)? {
-                    cached.project_id = Some(project.id.clone());
+                    cached.set_project(Some(project.id.clone()));
                     if list.list_type.is_some() {
                         cached.list_type = list.list_type.clone();
                     }
@@ -555,7 +555,7 @@ impl BoardService {
         if let Some(list_id) = attached_list {
             if let Some(mut cached) = self.context.store.list(list_id)? {
                 if cached.project_id.as_deref() != Some(project.id.as_str()) {
-                    cached.project_id = Some(project.id.clone());
+                    cached.set_project(Some(project.id.clone()));
                     self.context.store.upsert_list(&cached)?;
                 }
             }

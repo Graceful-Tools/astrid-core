@@ -845,7 +845,7 @@ fn roll_back_project_move(store: &Store, list_id: &str, entry: &Entry) {
         return;
     };
     if let Ok(Some(mut list)) = store.list(list_id) {
-        list.project_id = previous.as_str().map(str::to_string);
+        list.set_project(previous.as_str().map(str::to_string));
         let _ = store.upsert_list(&list);
     }
 }
