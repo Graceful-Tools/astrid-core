@@ -98,6 +98,10 @@ pub struct SyncReport {
     /// Whether the fetch actually happened. False means the pass ran offline and changed nothing,
     /// which is a different thing from a pass that found nothing.
     pub fetched: bool,
+    /// Why a pass that ran fetched nothing: offline, a rejected session, or whatever else the
+    /// server said (ADEV-1329). A shell keeps quiet about the first and must act on the second,
+    /// which no later pass will fix. `None` when it fetched, or never ran.
+    pub failure: Option<astrid_rules::envelope::Failure>,
     /// The pass never ran, because another was already running. For a timer tick that is the
     /// right answer; for a person it means the wait ran out — see [`policy`].
     pub skipped: bool,
@@ -126,8 +130,8 @@ impl SyncReport {
     ///
     /// Each apply phase runs on a blocking thread (task `bb20ca56`) and so cannot hold a borrow of
     /// the pass's report; it fills its own and the pass absorbs it. Only the fields an apply sets
-    /// are folded — `fetched`, `skipped`, `delta` and `delivered` are the pass's own answer about
-    /// itself, not any one phase's.
+    /// are folded — `fetched`, `failure`, `skipped`, `delta` and `delivered` are the pass's own
+    /// answer about itself, not any one phase's.
     fn absorb(&mut self, phase: SyncReport) {
         self.lists_added += phase.lists_added;
         self.lists_updated += phase.lists_updated;
@@ -227,9 +231,9 @@ impl SyncManager {
     /// [`policy::WAIT_FOR_SLOT_SECS`]; past it the report says `skipped`, which is honest, and
     /// the spinner stops.
     ///
-    /// Never fails on being offline. A pass that cannot reach the server reports `fetched: false`
-    /// and leaves the cache exactly as it was — which is the whole offline story, and why the
-    /// return type is a report rather than an error.
+    /// Never fails on being offline. A pass that cannot reach the server reports `fetched: false`,
+    /// says why in `failure`, and leaves the cache exactly as it was — which is the whole offline
+    /// story, and why the return type is a report rather than an error.
     pub async fn sync(&self) -> SyncReport {
         self.sync_as(true).await
     }
@@ -349,6 +353,7 @@ impl SyncManager {
                 SyncReport {
                     pushes_failed,
                     delivered,
+                    failure: Some(error.into()),
                     ..SyncReport::default()
                 }
             }

@@ -1187,7 +1187,9 @@ pub enum Command {
     },
 
     // ── Things that need the network by their nature. ────────────────────────────────────────
-    /// One sync pass: push, fetch, apply.
+    /// One sync pass: push, fetch, apply. Answers with the pass's counts, `fetched`, `skipped`, and
+    /// `failure` — an envelope failure saying why nothing was fetched, else null. `unauthorized`
+    /// there means the session is gone and no later pass will help (ADEV-1329).
     Sync,
     /// Drain the Outbox without fetching. What a "retry now" button does.
     Drain,

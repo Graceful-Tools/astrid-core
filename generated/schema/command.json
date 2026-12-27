@@ -6116,7 +6116,7 @@
       "type": "object"
     },
     {
-      "description": "One sync pass: push, fetch, apply.",
+      "description": "One sync pass: push, fetch, apply. Answers with the pass's counts, `fetched`, `skipped`, and\n`failure` — an envelope failure saying why nothing was fetched, else null. `unauthorized`\nthere means the session is gone and no later pass will help (ADEV-1329).",
       "properties": {
         "kind": {
           "const": "sync",
