@@ -1956,6 +1956,37 @@
       },
       "type": "object"
     },
+    "Message": {
+      "description": "A message that was just sent, and what this device can do about it.",
+      "properties": {
+        "content": {
+          "description": "The message as sent, its `@[Name](id)` mentions included.",
+          "type": "string"
+        },
+        "listId": {
+          "default": null,
+          "description": "The list whose conversation it is. My Tasks is absent, `my-tasks` or `virtual:my-tasks`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "onDeviceAvailable": {
+          "default": false,
+          "description": "The on-device model can run here.",
+          "type": "boolean"
+        },
+        "onDeviceChosen": {
+          "default": false,
+          "description": "The person chose the on-device model as their assistant. Absent (or unknown, when the\nsettings could not be read) is no: the server knows, so it is asked.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "type": "object"
+    },
     "MigrationKind": {
       "description": "What a migration does to existing data.",
       "oneOf": [
@@ -6897,6 +6928,20 @@
       "properties": {
         "kind": {
           "const": "listOpening",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Message",
+      "description": "Who answers a chat message as Astrid - [`crate::astrid_reply::reply`] (ADEV-1292). Answers\n`{ responder, prompt }`: `onDevice`, `server` (ask with `requestAstridResponse`) or\n`nobody`. In every build: the browser asks it after each message it sends.",
+      "properties": {
+        "kind": {
+          "const": "astridReply",
           "type": "string"
         }
       },

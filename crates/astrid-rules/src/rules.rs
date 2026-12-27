@@ -948,6 +948,10 @@ pub enum Rule {
     /// Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers
     /// `{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.
     ListOpening(crate::list_opening::Choice),
+    /// Who answers a chat message as Astrid - [`crate::astrid_reply::reply`] (ADEV-1292). Answers
+    /// `{ responder, prompt }`: `onDevice`, `server` (ask with `requestAstridResponse`) or
+    /// `nobody`. In every build: the browser asks it after each message it sends.
+    AstridReply(crate::astrid_reply::Message),
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
@@ -2219,6 +2223,7 @@ pub fn run(rule: Rule) -> Response {
         }
         Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ListOpening(choice) => Response::ok(crate::list_opening::opening(choice)),
+        Rule::AstridReply(message) => Response::ok(crate::astrid_reply::reply(&message)),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }

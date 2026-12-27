@@ -53,6 +53,7 @@ pub const CORE_OWNED: &[&str] = &[
     "selection.json",
     "row-swipe.json",
     "list-opening.json",
+    "astrid-reply.json",
     "status-filter.json",
 ];
 
@@ -4713,6 +4714,137 @@ pub fn list_opening_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `astrid-reply.json` records (ADEV-1292): who answers a chat message as Astrid.
+fn astrid_reply_cases() -> Vec<Case> {
+    // `None` is My Tasks, as a client that names no list asks it.
+    let sent = |content: &str, list: Option<&str>| {
+        let mut request = json!({ "kind": "astridReply", "content": content });
+        if let Some(list) = list {
+            request["listId"] = json!(list);
+        }
+        request
+    };
+    let on_device = |mut request: Value, chosen: bool, available: bool| {
+        request["onDeviceChosen"] = json!(chosen);
+        request["onDeviceAvailable"] = json!(available);
+        request
+    };
+    let list = Some("list-1");
+    let rows = [
+        (
+            "mention/in-a-list-is-hers",
+            sent("@[Astrid](u1) what is due today?", list),
+            ("server", "what is due today?"),
+        ),
+        (
+            "mention/lowercase-is-hers",
+            sent("@[astrid](u1) hi", list),
+            ("server", "hi"),
+        ),
+        (
+            "mention/beside-another-agent-is-hers",
+            sent("@[Claude](u2) @[Astrid](u1) hi", list),
+            ("server", "hi"),
+        ),
+        (
+            "mention/her-name-without-the-markup-is-not-one",
+            sent("ask Astrid about it", list),
+            ("nobody", ""),
+        ),
+        (
+            "mention/of-another-agent-in-a-list-is-not-hers",
+            sent("@[Claude](u2) hi", list),
+            ("nobody", ""),
+        ),
+        (
+            "list/no-mention-asks-nobody-even-with-the-model-ready",
+            on_device(sent("morning all", list), true, true),
+            ("nobody", ""),
+        ),
+        (
+            "my-tasks/every-message-is-hers",
+            sent("what is due today?", None),
+            ("server", "what is due today?"),
+        ),
+        (
+            "my-tasks/by-the-id-ios-uses",
+            sent("hello", Some("my-tasks")),
+            ("server", "hello"),
+        ),
+        (
+            "my-tasks/by-the-core-virtual-list-id",
+            sent("hello", Some("virtual:my-tasks")),
+            ("server", "hello"),
+        ),
+        (
+            "my-tasks/another-agent-mentioned-is-still-hers",
+            sent("@[Claude](u2) hi", Some("my-tasks")),
+            ("server", "hi"),
+        ),
+        (
+            "on-device/chosen-and-available-answers-here",
+            on_device(sent("@[Astrid](u1) hi", list), true, true),
+            ("onDevice", "hi"),
+        ),
+        (
+            "on-device/chosen-but-unavailable-asks-the-server",
+            on_device(sent("@[Astrid](u1) hi", None), true, false),
+            ("server", "hi"),
+        ),
+        (
+            "on-device/available-but-not-chosen-asks-the-server",
+            on_device(sent("@[Astrid](u1) hi", None), false, true),
+            ("server", "hi"),
+        ),
+        (
+            "prompt/every-mention-is-taken-out-and-the-rest-trimmed",
+            sent("  @[Astrid](u1) ping @[Bob](u2)  ", list),
+            ("server", "ping"),
+        ),
+        (
+            "prompt/list-and-task-references-stay",
+            sent("@[Astrid](u1) sort #[Home](l1) by ![Paint](t1)", list),
+            ("server", "sort #[Home](l1) by ![Paint](t1)"),
+        ),
+        (
+            "prompt/only-a-mention-asks-nobody",
+            sent("@[Astrid](u1)", list),
+            ("nobody", ""),
+        ),
+        (
+            "prompt/only-a-mention-asks-nobody-with-the-model-ready",
+            on_device(sent("@[Astrid](u1) ", None), true, true),
+            ("nobody", ""),
+        ),
+        (
+            "prompt/an-empty-message-asks-nobody",
+            sent("", None),
+            ("nobody", ""),
+        ),
+    ];
+    rows.into_iter()
+        .map(|(name, request, (responder, prompt))| {
+            case(
+                name,
+                "astridReply",
+                request,
+                ok(json!({ "responder": responder, "prompt": prompt })),
+            )
+        })
+        .collect()
+}
+
+/// The text of `astrid-reply.json` (ADEV-1292).
+pub fn astrid_reply_fixture() -> Result<String, String> {
+    render(
+        astrid_reply_cases(),
+        "crates/astrid-rules/src/astrid_reply.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/astrid_reply.rs — core-first (ADEV-1292). The rule is iOS's (OnDeviceAstrid.swift, isAddressed and responder): a mention of Astrid is hers anywhere, every message in My Tasks is hers, and nothing else is; the on-device model answers when it is chosen and available, the server otherwise. docs/CONTRACTS.md, the ADEV-1292 section.",
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -6105,6 +6237,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("selection.json", selection_fixture()?),
         ("row-swipe.json", row_swipe_fixture()?),
         ("list-opening.json", list_opening_fixture()?),
+        ("astrid-reply.json", astrid_reply_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
     ])
 }

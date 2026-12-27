@@ -267,6 +267,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "rowSwipe",
         // ADEV-1240: which view a chosen list opens in.
         "listOpening",
+        // ADEV-1292: who answers a chat message as Astrid.
+        "astridReply",
         "rows",
         "searchParse",
         "smartParse",

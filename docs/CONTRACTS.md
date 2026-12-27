@@ -2582,6 +2582,24 @@ trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nea
   `gesture.swipe-commit-distance`, `gesture.swipe-commit-predicted`), and the drawer's swipe uses
   them. The fixture's `thresholds` names them.
 
+### Who answers a chat message as Astrid (ADEV-1292)
+
+`astrid_reply`; rule `astridReply`; fixture `contracts/fixtures/astrid-reply.json` (generated here;
+in the browser build too). The message POST does not start her reply, so the client that sent the
+message asks this rule, then asks for the reply. Input: `content` as sent, `listId` (absent,
+`my-tasks` or `virtual:my-tasks` is My Tasks), `onDeviceChosen` and `onDeviceAvailable`; absent is
+no. Answer: `{ responder, prompt }`.
+
+- **`@Astrid` is hers in any conversation**, and **every message in My Tasks is hers**. Nothing else
+  is. This is iOS's rule (`OnDeviceAstrid.isAddressed`), and the Mac app shares its code.
+- **`onDevice`** when the on-device model is chosen and can run; **`server`** otherwise, asked with
+  `requestAstridResponse`, passing `prompt` as its `content` and the sent message's id. A client with
+  no on-device model leaves both flags out.
+- **`prompt` is the message without its mentions.** When nothing is left, the answer is `nobody`.
+- **Web's first rule differed in two places** (ADEV-1290), and iOS wins both. Web answered every
+  message in a private list only its owner is in, where iOS waits for a mention. In My Tasks, web
+  stayed quiet when another agent was mentioned, where iOS still asks her.
+
 ### Which view a chosen list opens in (ADEV-1240)
 
 `list_opening`; rule `listOpening`; fixture `contracts/fixtures/list-opening.json` (generated here;
