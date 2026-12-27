@@ -63,6 +63,8 @@ const SURFACES: &[(&str, Kind, Shape)] = &[
     ("task.read.working", Kind::Task, Shape::One("/task")),
     ("task.event", Kind::Task, Shape::One("/v1Task")),
     ("list.read", Kind::List, Shape::One("/list")),
+    // ADEV-1350: a public list on a board, the only place `boardStates` appears (web ADEV-1334).
+    ("list.read.publicBoard", Kind::List, Shape::One("/list")),
     ("list.event", Kind::List, Shape::One("/v1List")),
 ];
 
