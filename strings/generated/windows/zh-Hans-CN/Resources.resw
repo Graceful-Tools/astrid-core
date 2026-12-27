@@ -602,7 +602,7 @@
     <value>在你的电脑上安装 Claude Code，并用你自己的订阅登录。</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
-    <value>在电脑上运行此命令，并让它保持运行。</value>
+    <value>创建凭据，然后在那台电脑上运行此命令，并在提示时粘贴。</value>
   </data>
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>检查你的电脑是否已连接。</value>

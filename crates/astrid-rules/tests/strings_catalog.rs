@@ -150,6 +150,26 @@ fn the_messages_own_computer_words_are_shared_in_every_language_adev1289() {
     }
 }
 
+/// ADEV-1310: the command in the "I run it" setup asks for credentials (ADEV-1285), so the step
+/// that says to run it has to say to create them first. The old words left that out.
+#[test]
+fn the_run_this_command_step_says_to_create_credentials_adev1310() {
+    let words = |tag: &str| -> serde_json::Value {
+        let path = root().join(format!("strings/shared/{tag}.json"));
+        serde_json::from_str(&read(&path)).unwrap_or_else(|err| panic!("{tag}: {err}"))
+    };
+    let step = |tag: &str| words(tag)["chat.computer.step_run"].clone();
+    assert_eq!(
+        step("en"),
+        "Create credentials, then run this command on that computer and paste them when it asks."
+    );
+    // One translation, so a refresh that moved only the English is caught too.
+    assert_eq!(
+        step("de"),
+        "Erstelle Zugangsdaten, führe dann auf diesem Computer den Befehl aus und füge sie ein, wenn er danach fragt."
+    );
+}
+
 /// Keys this crate's source holds that are deliberately NOT words.
 ///
 /// A dotted lower-case string is not automatically something to translate. Each of these is the

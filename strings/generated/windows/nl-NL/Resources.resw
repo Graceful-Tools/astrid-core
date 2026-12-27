@@ -602,7 +602,7 @@
     <value>Installeer Claude Code op je computer en log in met je eigen abonnement.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
-    <value>Voer daar deze opdracht uit en laat hem draaien.</value>
+    <value>Maak inloggegevens aan, voer dan deze opdracht uit op die computer en plak ze wanneer erom wordt gevraagd.</value>
   </data>
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>Controleer of je computer verbonden is.</value>

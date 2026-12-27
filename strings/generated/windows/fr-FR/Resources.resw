@@ -602,7 +602,7 @@
     <value>Sur votre ordinateur, installez Claude Code et connectez-vous avec votre propre abonnement.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
-    <value>Lancez-y cette commande et laissez-la tourner.</value>
+    <value>Créez des identifiants, puis lancez cette commande sur cet ordinateur et collez-les quand elle les demande.</value>
   </data>
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>Vérifiez que votre ordinateur est connecté.</value>
