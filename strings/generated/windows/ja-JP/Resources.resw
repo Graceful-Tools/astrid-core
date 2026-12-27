@@ -2147,10 +2147,10 @@
     <value>接続済みのサービス</value>
   </data>
   <data name="list_settings_section_danger_zone" xml:space="preserve">
-    <value>危険な操作</value>
+    <value>危険ゾーン</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>タスクの既定の設定</value>
+    <value>デフォルトタスク設定</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>外部同期</value>
@@ -2174,13 +2174,13 @@
     <value>最近完了</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>キー(暗号化して保存され、再表示されません)</value>
+    <value>キー（暗号化して保存され、再表示されません）</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>カスタムエンドポイント</value>
   </data>
   <data name="list_settings_services_endpoint_url" xml:space="preserve">
-    <value>エンドポイントURL(https)</value>
+    <value>エンドポイント URL（https）</value>
   </data>
   <data name="list_settings_services_kind_estimator" xml:space="preserve">
     <value>見積もり</value>

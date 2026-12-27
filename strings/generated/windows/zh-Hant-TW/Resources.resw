@@ -2126,7 +2126,7 @@
     <value>專案代碼</value>
   </data>
   <data name="list_settings_row_repository" xml:space="preserve">
-    <value>程式碼倉庫</value>
+    <value>儲存庫</value>
   </data>
   <data name="list_settings_section_agent_policy" xml:space="preserve">
     <value>代理政策</value>
@@ -2144,7 +2144,7 @@
     <value>看板列</value>
   </data>
   <data name="list_settings_section_connected_services" xml:space="preserve">
-    <value>已連接的服務</value>
+    <value>已連線的服務</value>
   </data>
   <data name="list_settings_section_danger_zone" xml:space="preserve">
     <value>危險區域</value>
@@ -2159,7 +2159,7 @@
     <value>目標與護欄</value>
   </data>
   <data name="list_settings_section_ideas" xml:space="preserve">
-    <value>如何評估想法</value>
+    <value>如何評判想法</value>
   </data>
   <data name="list_settings_section_list_id" xml:space="preserve">
     <value>清單 ID</value>
@@ -2174,13 +2174,13 @@
     <value>最近完成</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>金鑰(加密儲存,不再顯示)</value>
+    <value>金鑰（加密儲存，不再顯示）</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>自訂端點</value>
   </data>
   <data name="list_settings_services_endpoint_url" xml:space="preserve">
-    <value>端點 URL(https)</value>
+    <value>端點 URL（https）</value>
   </data>
   <data name="list_settings_services_kind_estimator" xml:space="preserve">
     <value>估算</value>

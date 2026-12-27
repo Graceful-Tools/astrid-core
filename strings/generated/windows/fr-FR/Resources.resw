@@ -2150,7 +2150,7 @@
     <value>Zone de danger</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Paramètres par défaut des tâches</value>
+    <value>Paramètres de tâche par défaut</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Synchronisation externe</value>
@@ -2159,7 +2159,7 @@
     <value>Objectifs et garde-fous</value>
   </data>
   <data name="list_settings_section_ideas" xml:space="preserve">
-    <value>Comment les idées sont évaluées</value>
+    <value>Comment les idées sont jugées</value>
   </data>
   <data name="list_settings_section_list_id" xml:space="preserve">
     <value>ID de la liste</value>

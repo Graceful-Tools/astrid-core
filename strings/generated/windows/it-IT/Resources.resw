@@ -2105,7 +2105,7 @@
     <value>Crea un progetto</value>
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
-    <value>Elimina elenco</value>
+    <value>Elimina lista</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Descrizione</value>
@@ -2147,10 +2147,10 @@
     <value>Servizi collegati</value>
   </data>
   <data name="list_settings_section_danger_zone" xml:space="preserve">
-    <value>Zona pericolosa</value>
+    <value>Zona Pericolosa</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
-    <value>Impostazioni predefinite delle attività</value>
+    <value>Impostazioni attività predefinite</value>
   </data>
   <data name="list_settings_section_external_sync" xml:space="preserve">
     <value>Sincronizzazione esterna</value>
@@ -2174,13 +2174,13 @@
     <value>Completate di recente</value>
   </data>
   <data name="list_settings_services_credential" xml:space="preserve">
-    <value>Chiave (salvata cifrata, non viene più mostrata)</value>
+    <value>Chiave (salvata cifrata, mai più mostrata)</value>
   </data>
   <data name="list_settings_services_custom" xml:space="preserve">
     <value>Endpoint personalizzato</value>
   </data>
   <data name="list_settings_services_endpoint_url" xml:space="preserve">
-    <value>URL dell'endpoint (https)</value>
+    <value>URL dell’endpoint (https)</value>
   </data>
   <data name="list_settings_services_kind_estimator" xml:space="preserve">
     <value>Stime</value>

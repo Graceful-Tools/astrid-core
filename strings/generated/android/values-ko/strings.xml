@@ -245,11 +245,11 @@
     <string name="list_settings_section_board_columns">보드 열</string>
     <string name="list_settings_section_board_rows">보드 행</string>
     <string name="list_settings_section_connected_services">연결된 서비스</string>
-    <string name="list_settings_section_danger_zone">위험 구역</string>
+    <string name="list_settings_section_danger_zone">위험 영역</string>
     <string name="list_settings_section_default_task_settings">기본 작업 설정</string>
     <string name="list_settings_section_external_sync">외부 동기화</string>
     <string name="list_settings_section_goals">목표 및 가드레일</string>
-    <string name="list_settings_section_ideas">아이디어 평가 방식</string>
+    <string name="list_settings_section_ideas">아이디어를 평가하는 방법</string>
     <string name="list_settings_section_list_id">목록 ID</string>
     <string name="list_settings_section_name_and_description">이름 및 설명</string>
     <string name="list_settings_section_project">프로젝트</string>

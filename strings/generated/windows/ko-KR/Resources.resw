@@ -2147,7 +2147,7 @@
     <value>연결된 서비스</value>
   </data>
   <data name="list_settings_section_danger_zone" xml:space="preserve">
-    <value>위험 구역</value>
+    <value>위험 영역</value>
   </data>
   <data name="list_settings_section_default_task_settings" xml:space="preserve">
     <value>기본 작업 설정</value>
@@ -2159,7 +2159,7 @@
     <value>목표 및 가드레일</value>
   </data>
   <data name="list_settings_section_ideas" xml:space="preserve">
-    <value>아이디어 평가 방식</value>
+    <value>아이디어를 평가하는 방법</value>
   </data>
   <data name="list_settings_section_list_id" xml:space="preserve">
     <value>목록 ID</value>

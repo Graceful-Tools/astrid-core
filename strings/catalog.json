@@ -1,4 +1,5 @@
 {
+  "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md.",
   "keys": {
     "actions.delete": {},
     "agents.status.connected": {},
@@ -45,7 +46,7 @@
     "failure.timeout": {},
     "failure.unauthorized": {},
     "failure.unreadable": {},
-    "filter.lists.also_in":{
+    "filter.lists.also_in": {
       "args": [
         "list"
       ]
@@ -337,6 +338,5 @@
     "tasks.tradeoffRatings.veryGood": {},
     "tasks.tradeoffRatings.veryPoor": {},
     "time.today": {}
-  },
-  "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md."
+  }
 }
