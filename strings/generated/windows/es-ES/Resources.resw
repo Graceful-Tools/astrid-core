@@ -2723,7 +2723,7 @@
     <value>No se pudo iniciar el inicio de sesión.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>Astrid no pudo usar el micrófono. Comprueba que haya uno conectado y que Windows permita que las aplicaciones lo usen.</value>
+    <value>No se pudo usar el micrófono. Comprueba que haya uno conectado y que Windows permita que las aplicaciones lo usen.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>La prueba no se envió.</value>

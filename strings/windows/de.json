@@ -490,7 +490,7 @@
   "message_passkey_start_failed": "Das Hinzufügen eines Passkeys konnte nicht gestartet werden.",
   "message_passkeys_load_failed": "Deine Passkeys konnten nicht geladen werden.",
   "message_sign_in_start_failed": "Die Anmeldung konnte nicht gestartet werden.",
-  "message_voice_no_microphone": "Astrid konnte das Mikrofon nicht verwenden. Prüfe, ob eines angeschlossen ist und ob Windows Apps den Zugriff erlaubt.",
+  "message_voice_no_microphone": "Das Mikrofon konnte nicht verwendet werden. Prüfe, ob eines angeschlossen ist und ob Windows Apps den Zugriff erlaubt.",
   "message_webhook_not_sent": "Der Test wurde nicht gesendet.",
   "message_webhook_sent": "Test gesendet.",
   "mint_copilot_token.Content": "Cloud-Agent-Token erstellen",

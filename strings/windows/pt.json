@@ -490,7 +490,7 @@
   "message_passkey_start_failed": "Não foi possível iniciar a adição de uma chave de acesso.",
   "message_passkeys_load_failed": "Não foi possível carregar as suas chaves de acesso.",
   "message_sign_in_start_failed": "Não foi possível iniciar a sessão.",
-  "message_voice_no_microphone": "O Astrid não conseguiu usar o microfone. Verifique se há um conectado e se o Windows permite que os aplicativos o usem.",
+  "message_voice_no_microphone": "Não foi possível usar o microfone. Verifique se há um conectado e se o Windows permite que os aplicativos o usem.",
   "message_webhook_not_sent": "O teste não foi enviado.",
   "message_webhook_sent": "Teste enviado.",
   "mint_copilot_token.Content": "Criar token do agente na nuvem",

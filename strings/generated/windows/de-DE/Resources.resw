@@ -2723,7 +2723,7 @@
     <value>Die Anmeldung konnte nicht gestartet werden.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>Astrid konnte das Mikrofon nicht verwenden. Prüfe, ob eines angeschlossen ist und ob Windows Apps den Zugriff erlaubt.</value>
+    <value>Das Mikrofon konnte nicht verwendet werden. Prüfe, ob eines angeschlossen ist und ob Windows Apps den Zugriff erlaubt.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>Der Test wurde nicht gesendet.</value>

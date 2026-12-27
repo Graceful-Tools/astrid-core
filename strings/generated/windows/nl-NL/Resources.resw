@@ -2723,7 +2723,7 @@
     <value>Het inloggen kon niet worden gestart.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>Astrid kon de microfoon niet gebruiken. Controleer of er een is aangesloten en of Windows apps toegang geeft.</value>
+    <value>De microfoon kon niet worden gebruikt. Controleer of er een is aangesloten en of Windows apps toegang geeft.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>De test is niet verzonden.</value>

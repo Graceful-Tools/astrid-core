@@ -490,7 +490,7 @@
   "message_passkey_start_failed": "No se pudo iniciar la creación de la clave de acceso.",
   "message_passkeys_load_failed": "No se pudieron cargar tus claves de acceso.",
   "message_sign_in_start_failed": "No se pudo iniciar el inicio de sesión.",
-  "message_voice_no_microphone": "Astrid no pudo usar el micrófono. Comprueba que haya uno conectado y que Windows permita que las aplicaciones lo usen.",
+  "message_voice_no_microphone": "No se pudo usar el micrófono. Comprueba que haya uno conectado y que Windows permita que las aplicaciones lo usen.",
   "message_webhook_not_sent": "La prueba no se envió.",
   "message_webhook_sent": "Prueba enviada.",
   "mint_copilot_token.Content": "Generar token del agente en la nube",

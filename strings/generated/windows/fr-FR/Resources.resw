@@ -2723,7 +2723,7 @@
     <value>Impossible de démarrer la connexion.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>Astrid n'a pas pu utiliser le microphone. Vérifiez qu'un microphone est connecté et que Windows autorise les applications à l'utiliser.</value>
+    <value>Impossible d'utiliser le microphone. Vérifiez qu'un microphone est connecté et que Windows autorise les applications à l'utiliser.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>Le test n'a pas été envoyé.</value>

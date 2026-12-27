@@ -2723,7 +2723,7 @@
     <value>Não foi possível iniciar a sessão.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>O Astrid não conseguiu usar o microfone. Verifique se há um conectado e se o Windows permite que os aplicativos o usem.</value>
+    <value>Não foi possível usar o microfone. Verifique se há um conectado e se o Windows permite que os aplicativos o usem.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>O teste não foi enviado.</value>

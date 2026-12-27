@@ -2723,7 +2723,7 @@
     <value>Impossibile avviare l'accesso.</value>
   </data>
   <data name="message_voice_no_microphone" xml:space="preserve">
-    <value>Astrid non è riuscita a usare il microfono. Controlla che ce ne sia uno collegato e che Windows consenta alle app di usarlo.</value>
+    <value>Impossibile usare il microfono. Controlla che ce ne sia uno collegato e che Windows consenta alle app di usarlo.</value>
   </data>
   <data name="message_webhook_not_sent" xml:space="preserve">
     <value>Il test non è stato inviato.</value>
