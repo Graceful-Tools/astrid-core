@@ -300,6 +300,37 @@ fn the_messages_service_words_name_only_the_assistant_adev1388() {
     }
 }
 
+/// ADEV-1382: "I run it" offers an agent of your own beside the shared one, and you can add yours
+/// to a list. Every app says it in the same words, and in the reader's language.
+#[test]
+fn the_own_agent_words_are_shared_in_every_language_adev1382() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let (catalog, english) = (json("catalog.json"), json("en.json"));
+    for word in [
+        "setup.add_to_list",
+        "setup.mine",
+        "setup.mine_hint",
+        "setup.shared",
+        "setup.shared_hint",
+        "your_agents",
+    ] {
+        let key = format!("agents.personal.{word}");
+        assert!(catalog["keys"][&key].is_object(), "{key}");
+        for locale in locales() {
+            let words = json(&format!("{locale}.json"));
+            let text = words[&key].as_str().unwrap_or_default();
+            assert!(!text.is_empty(), "{locale} has no {key}");
+            assert!(
+                locale == "en" || text != english[&key],
+                "{locale} still says {key} in English"
+            );
+        }
+    }
+}
+
 /// ADEV-1331: a first load that failed says so (ADEV-1326, ADEV-1328), in Apple's words where web's
 /// translation differs.
 #[test]

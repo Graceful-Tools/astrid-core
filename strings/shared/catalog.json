@@ -30,6 +30,21 @@
     "actions.submit": {},
     "actions.update": {},
     "add": {},
+    "agents.personal.setup.add_to_list": {},
+    "agents.personal.setup.mine": {},
+    "agents.personal.setup.mine_hint": {},
+    "agents.personal.setup.shared": {
+      "args": [
+        "agent"
+      ]
+    },
+    "agents.personal.setup.shared_hint": {
+      "args": [
+        "agent",
+        "address"
+      ]
+    },
+    "agents.personal.your_agents": {},
     "appearance": {},
     "assignee": {},
     "assignee.clear": {},

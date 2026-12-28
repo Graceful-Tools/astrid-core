@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>소유자만 이 에이전트에게 작업을 맡길 수 있습니다</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>목록에서 사용하려면 해당 목록 설정의 멤버에서 추가하세요.</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>나만 사용</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>내 이름이 붙습니다. 목록에 공개하지 않는 한 나만 작업을 맡길 수 있습니다.</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>공유 {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>모두가 함께 쓰는 {0}({1})입니다.</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>이 목록의 모든 사람</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>작업을 맡길 수 있는 사람</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>내 에이전트</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>연결됨</value>

@@ -39,9 +39,15 @@
     <string name="agents_personal_not_your_agent">追加できるのは自分のエージェントだけです</string>
     <string name="agents_personal_only_owner">このエージェントに作業を依頼できるのは%1$sだけです</string>
     <string name="agents_personal_only_owner_no_name">このエージェントに作業を依頼できるのは所有者だけです</string>
+    <string name="agents_personal_setup_add_to_list">リストで使うには、そのリストの設定の「メンバー」で追加してください。</string>
+    <string name="agents_personal_setup_mine">自分専用</string>
+    <string name="agents_personal_setup_mine_hint">あなたの名前が付きます。リストに開放しない限り、作業を依頼できるのは自分だけです。</string>
+    <string name="agents_personal_setup_shared">共有の%1$s</string>
+    <string name="agents_personal_setup_shared_hint">全員で使う1つの%1$s（%2$s）です。</string>
     <string name="agents_personal_work_from_everyone_on_list">このリストの全員</string>
     <string name="agents_personal_work_from_only_me">自分のみ</string>
     <string name="agents_personal_work_from_title">作業を依頼できる人</string>
+    <string name="agents_personal_your_agents">あなたのエージェント</string>
     <string name="agents_status_connected">接続済み</string>
     <string name="agents_status_not_connected">未接続</string>
     <string name="appearance">外観</string>

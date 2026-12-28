@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>Nur wem dieser Agent gehört, kann ihm Arbeit geben</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>Um ihn in einer Liste zu nutzen, füge ihn in den Einstellungen der Liste unter „Mitglieder“ hinzu.</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>Nur meiner</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>Trägt deinen Namen. Nur du gibst ihm Arbeit, außer du gibst ihn für eine Liste frei.</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>Gemeinsamer {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>Ein {0} für alle, als {1}.</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Alle in dieser Liste</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>Wer ihm Arbeit geben kann</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>Deine Agenten</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Verbunden</value>

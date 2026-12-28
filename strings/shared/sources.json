@@ -192,6 +192,36 @@
         "common.add"
       ]
     },
+    "agents.personal.setup.add_to_list": {
+      "web": [
+        "personalAgents.setup.add_to_list"
+      ]
+    },
+    "agents.personal.setup.mine": {
+      "web": [
+        "personalAgents.setup.mine"
+      ]
+    },
+    "agents.personal.setup.mine_hint": {
+      "web": [
+        "personalAgents.setup.mine_hint"
+      ]
+    },
+    "agents.personal.setup.shared": {
+      "web": [
+        "personalAgents.setup.shared"
+      ]
+    },
+    "agents.personal.setup.shared_hint": {
+      "web": [
+        "personalAgents.setup.shared_hint"
+      ]
+    },
+    "agents.personal.your_agents": {
+      "web": [
+        "settingsPages.aiAgents.yourAgents.title"
+      ]
+    },
     "appearance": {
       "ios": "appearance",
       "web": [

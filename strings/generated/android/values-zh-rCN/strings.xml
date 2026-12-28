@@ -39,9 +39,15 @@
     <string name="agents_personal_not_your_agent">你只能添加自己的智能体</string>
     <string name="agents_personal_only_owner">只有 %1$s 可以给此智能体分配工作</string>
     <string name="agents_personal_only_owner_no_name">只有所有者可以给此智能体分配工作</string>
+    <string name="agents_personal_setup_add_to_list">要在列表中使用它，请在该列表设置的“成员”中添加。</string>
+    <string name="agents_personal_setup_mine">仅归我用</string>
+    <string name="agents_personal_setup_mine_hint">以你的名字命名。除非你向某个列表开放，否则只有你能给它分配工作。</string>
+    <string name="agents_personal_setup_shared">共享的 %1$s</string>
+    <string name="agents_personal_setup_shared_hint">所有人共用一个 %1$s，身份为 %2$s。</string>
     <string name="agents_personal_work_from_everyone_on_list">此列表中的所有人</string>
     <string name="agents_personal_work_from_only_me">仅自己</string>
     <string name="agents_personal_work_from_title">谁可以给它分配工作</string>
+    <string name="agents_personal_your_agents">你的智能体</string>
     <string name="agents_status_connected">已连接</string>
     <string name="agents_status_not_connected">未连接</string>
     <string name="appearance">外观</string>

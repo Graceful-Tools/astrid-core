@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>只有所有者可以给此智能体分配工作</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>要在列表中使用它，请在该列表设置的“成员”中添加。</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>仅归我用</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>以你的名字命名。除非你向某个列表开放，否则只有你能给它分配工作。</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>共享的 {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>所有人共用一个 {0}，身份为 {1}。</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>此列表中的所有人</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>谁可以给它分配工作</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>你的智能体</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>已连接</value>
