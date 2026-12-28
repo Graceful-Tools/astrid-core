@@ -56,9 +56,14 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X20 | web | A bottom sheet drags from its handle only, never from the body (W26) | Pointer events on a body that scrolls would capture the scroll; a browser has no native sheet that arbitrates the two | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X21 | web | From the `sm` breakpoint up a bottom sheet is a card, `max-w-md`, centred and 1rem off the bottom edge, desktop included (W27) | A full-width sheet is wrong on a pointer window; a browser has no sheet presentation that sizes itself. Sort & Filters used to be a centred dialog on desktop and now follows this | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X22 | web | Four surfaces and the Radix dialogs stay centred modals, not bottom sheets (W28) | Each is a blocking confirm, a picker or a browse screen, not the sheet content core's detent and dim describe | agent, 2026-12-23 (ADEV-1120); Jon can override |
-| X23 | web | A notifications bell sits beside search in the sidebar; the apps have none (ADEV-1116) | The bell opens web's notifications list, and nothing else on web does. The apps have no such list and rely on system notifications, which a browser tab only gets when push is allowed or the site is installed | agent, 2026-12-22 (ADEV-1116); Jon can override |
 | X24 | Windows | The leading control is 32 wide, not the compact `leading-control` 17 (WN5) | 32 is the pointer's click target, around a mark of about 20 to 24. At 17 the target would be smaller than the mark, or every mark would have to shrink | Jon, 2026-12-23 (ADEV-1086) |
 | X25 | Windows | The add-task box stays at the top of the list when the task pane is closed, though `composer` answers `columnFooter` for `regular` (WN24) | Desktop pointer layout, the way the Mac does it (X8). Windows takes the answer's words ("Add a task...") and not its place | agent, 2026-12-24 (ADEV-1211, from ADEV-1206); Jon can override |
+
+Closed, and their numbers are not reused:
+
+- **X23** (the notifications bell beside search in the sidebar, web only; ADEV-1116): **CLOSED** by
+  ADEV-1407. iPhone, iPad and Mac have the bell since astrid-ios PR #773, and Windows and Android
+  already had one. A sidebar without it is now a **BUG** (ADEV-1421).
 
 ## Rows by client — astrid-web
 
