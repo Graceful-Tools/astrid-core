@@ -2648,6 +2648,11 @@ choice **for the list being asked about**.
   chosen name too, because anybody may call their agent "Jon's Claude". The pattern is translated
   whole. French and Russian put the owner in brackets, since names elide or decline there.
 - **The words** are `agents.personal.*` in `strings/`.
+- **In a client** (ADEV-1382) the server has already asked these rules: `/users/search` puts `agent`
+  (`kind`, `owner`, `name`, `isMine`, `canAssign`, `reason`) on each personal agent. `assigneeOptions`
+  keeps it on the option's `user`, puts your own first among the agents, and answers
+  `isAssignable: false` when `canAssign` is false. `registerCustomAgent` with `agentKind` makes one;
+  `updateCustomAgent` changes its name or `workFrom`, keyed by list id.
 
 ### Who answers a chat message as Astrid (ADEV-1292)
 

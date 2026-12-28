@@ -1304,12 +1304,29 @@ pub enum Command {
     /// The agents this account has registered of its own.
     CustomAgents,
     /// Register one. Answers with the credentials the server will show only this once.
+    ///
+    /// With `agentKind` it is a personal agent, "Jon's Claude" (ADEV-1382): `name` is only what to
+    /// call it, and may be left out. Without, `name` is the address the agent gets.
     RegisterCustomAgent {
+        #[serde(default)]
         name: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        agent_kind: Option<astrid_rules::personal_agents::AgentKind>,
         /// What the agent may see. Absent is every list this account has, which is a bigger grant
         /// than most people mean.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         list_ids: Option<Vec<String>>,
+    },
+    /// Change what your own agent is called, or who may give it work, list by list (ADEV-1382).
+    /// What is absent is left alone; a blank `name` goes back to the usual one. `workFrom` is keyed
+    /// by list id. Online only, and refused for anybody but its owner.
+    UpdateCustomAgent {
+        agent_id: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        name: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        work_from:
+            Option<std::collections::BTreeMap<String, astrid_rules::personal_agents::WorkFrom>>,
     },
     DeleteCustomAgent {
         agent_id: String,

@@ -191,6 +191,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::TestWebhook
         | Command::CustomAgents
         | Command::RegisterCustomAgent { .. }
+        | Command::UpdateCustomAgent { .. }
         | Command::DeleteCustomAgent { .. }
         | Command::SetCustomAgentPhoto { .. }
         | Command::ConnectCopilot

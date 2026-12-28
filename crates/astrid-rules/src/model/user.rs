@@ -69,6 +69,61 @@ pub struct User {
     /// server or a record that does not say.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub is_connected: Option<bool>,
+    /// Whose agent this is and whether the reader may give it work, as `/users/search` answers it
+    /// for a personal agent (ADEV-1382). Absent for people, for shared agents, and from a record
+    /// that does not say.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub agent: Option<UserAgent>,
+}
+
+/// A personal agent as the server describes it to one reader, on the lists they asked about: what
+/// [`crate::personal_agents`] answered there, carried to the client. Every field may be missing, so
+/// a server that says less, or says it in words newer than this build, never costs the whole person.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase", default)]
+pub struct UserAgent {
+    /// `claude`, `copilot`… or `custom`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub owner: Option<UserAgentOwner>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<UserAgentWords>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_mine: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub can_assign: Option<bool>,
+    /// Why it cannot be assigned, when it cannot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reason: Option<UserAgentWords>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase", default)]
+pub struct UserAgentOwner {
+    pub id: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+/// Words a client says in its own language: `chosen` as it stands, or the pattern `key` with
+/// `owner` and `agent` as its arguments, in that order.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase", default)]
+pub struct UserAgentWords {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub chosen: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub owner: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agent: Option<String>,
 }
 
 impl User {
@@ -95,6 +150,7 @@ impl User {
             is_ai_agent: None,
             ai_agent_type: None,
             is_connected: None,
+            agent: None,
         }
     }
 
@@ -237,5 +293,23 @@ mod tests {
         assert_eq!(serde_json::to_string(&decoded).expect("encodes"), wire);
         let person = serde_json::to_string(&User::new("u")).expect("encodes");
         assert!(!person.contains("isConnected"));
+    }
+
+    /// ADEV-1382: what `/users/search` says about a personal agent reaches the client whole, and a
+    /// server that says less, or more, still leaves a person that decodes.
+    #[test]
+    fn adev_1382_a_personal_agent_survives_the_wire() {
+        let wire = r#"{"id":"a","agent":{"kind":"claude","owner":{"id":"jon","name":"Jon"},"name":{"key":"agents.personal.name","owner":"Jon","agent":"Claude"},"isMine":false,"canAssign":false,"reason":{"code":"ownerOnly","key":"agents.personal.only_owner","owner":"Jon"}}}"#;
+        let decoded: User = serde_json::from_str(wire).expect("decodes");
+        assert_eq!(serde_json::to_string(&decoded).expect("encodes"), wire);
+        let agent = decoded.agent.expect("a personal agent");
+        assert_eq!(agent.can_assign, Some(false));
+        for odd in [
+            r#"{"id":"a","agent":{}}"#,
+            r#"{"id":"a","agent":{"kind":"new","owner":null,"later":1}}"#,
+            r#"{"id":"a","agent":null}"#,
+        ] {
+            serde_json::from_str::<User>(odd).expect("decodes");
+        }
     }
 }

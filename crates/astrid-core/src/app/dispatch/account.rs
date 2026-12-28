@@ -55,10 +55,24 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         Command::DeleteWebhook => answer_done(app.context.agents().delete_webhook().await),
         Command::TestWebhook => answer(app.context.agents().test_webhook().await),
         Command::CustomAgents => answer(app.context.agents().custom_agents().await),
-        Command::RegisterCustomAgent { name, list_ids } => answer(
+        Command::RegisterCustomAgent {
+            name,
+            agent_kind,
+            list_ids,
+        } => answer(
             app.context
                 .agents()
-                .register_custom_agent(&name, list_ids)
+                .register_custom_agent(&name, agent_kind, list_ids)
+                .await,
+        ),
+        Command::UpdateCustomAgent {
+            agent_id,
+            name,
+            work_from,
+        } => answer(
+            app.context
+                .agents()
+                .update_custom_agent(&agent_id, name.as_deref(), work_from.as_ref())
                 .await,
         ),
         Command::DeleteCustomAgent { agent_id } => {

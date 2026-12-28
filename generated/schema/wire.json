@@ -85,7 +85,7 @@
           "type": "boolean"
         },
         "isAssignable": {
-          "description": "Whether the row can be picked. False only for a list's agent with no connection (ADEV-1123):\nit is drawn, because it is a member, but a task cannot be given to it.",
+          "description": "Whether the row can be picked. False only for a list's agent with no connection (ADEV-1123),\nor a personal agent whose owner takes no work for it from this person (ADEV-1382;\n`user.agent.reason` says why): it is drawn, because it is a member, but a task cannot be\ngiven to it.",
           "type": "boolean"
         },
         "isCurrentUser": {
@@ -5123,6 +5123,17 @@
     },
     "User": {
       "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whose agent this is and whether the reader may give it work, as `/users/search` answers it\nfor a personal agent (ADEV-1382). Absent for people, for shared agents, and from a record\nthat does not say."
+        },
         "aiAgentType": {
           "type": [
             "string",
@@ -5226,6 +5237,113 @@
       "required": [
         "id"
       ],
+      "type": "object"
+    },
+    "UserAgent": {
+      "description": "A personal agent as the server describes it to one reader, on the lists they asked about: what\n[`crate::personal_agents`] answered there, carried to the client. Every field may be missing, so\na server that says less, or says it in words newer than this build, never costs the whole person.",
+      "properties": {
+        "canAssign": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "isMine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`claude`, `copilot`… or `custom`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentWords"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentOwner"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentWords"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why it cannot be assigned, when it cannot."
+        }
+      },
+      "type": "object"
+    },
+    "UserAgentOwner": {
+      "properties": {
+        "id": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "UserAgentWords": {
+      "description": "Words a client says in its own language: `chosen` as it stands, or the pattern `key` with\n`owner` and `agent` as its arguments, in that order.",
+      "properties": {
+        "agent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chosen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "ViewOptions": {

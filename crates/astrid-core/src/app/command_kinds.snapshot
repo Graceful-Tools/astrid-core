@@ -238,6 +238,7 @@ transferListOwnership
 unlinkList
 unlinkListGoal
 unlinkTaskGoal
+updateCustomAgent
 updateList
 updateOAuthClient
 updateProfile

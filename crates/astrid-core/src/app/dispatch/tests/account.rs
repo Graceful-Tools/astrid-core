@@ -458,6 +458,40 @@ async fn registering_without_naming_lists_sends_no_list_field_at_all() {
     assert!(body.get("listIds").is_none(), "{body}");
 }
 
+/// A personal agent is made by kind, with no address to choose, and its name only when one was
+/// given; its owner then says who may give it work (ADEV-1382).
+#[tokio::test]
+async fn adev_1382_a_personal_agent_is_made_by_kind_and_its_owner_says_who_gives_it_work() {
+    let made = json!({ "agent": { "id": "a1" } });
+    let changed = json!({ "success": true });
+    let (app, transport) = app_and_transport(
+        StubTransport::new()
+            .push_json("custom-agents/register", 200, made.clone())
+            .push_json("custom-agents/register", 200, made)
+            .push_json("custom-agents/agents/a1", 200, changed.clone())
+            .push_json("custom-agents/agents/a1", 200, changed),
+    );
+    for command in [
+        json!({ "kind": "registerCustomAgent", "agentKind": "claude", "listIds": ["l1"] }),
+        json!({ "kind": "registerCustomAgent", "agentKind": "copilot", "name": "Scout" }),
+        json!({ "kind": "updateCustomAgent", "agentId": "a1", "workFrom": { "l1": "everyoneOnList" } }),
+        json!({ "kind": "updateCustomAgent", "agentId": "a1", "name": " " }),
+    ] {
+        let answered = call(&app, command).await;
+        assert_eq!(answered["ok"], true, "{answered}");
+    }
+
+    let sent = transport.requests();
+    let body = |i: usize| -> serde_json::Value {
+        serde_json::from_slice(sent[i].body.as_deref().expect("a body")).expect("json")
+    };
+    assert_eq!(body(0), json!({ "kind": "claude", "listIds": ["l1"] }));
+    assert_eq!(body(1), json!({ "kind": "copilot", "name": "Scout" }));
+    assert_eq!(sent[2].method.as_str(), "PATCH");
+    assert_eq!(body(2), json!({ "workFrom": { "l1": "everyoneOnList" } }));
+    assert_eq!(body(3), json!({ "name": null }), "back to the usual name");
+}
+
 /// The route describes agents as mailbox rows (`{ mailbox, email, mode, locked }`), and the
 /// shell was reading `id` and `name` off them: every agent drew nameless and, joined on an empty
 /// id, off. The hub answers with named rows, each saying which modes it may be offered — a locked
