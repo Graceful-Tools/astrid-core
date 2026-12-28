@@ -60,8 +60,10 @@
     <string name="board_status_waiting">Aguardando</string>
     <string name="cancel">Cancelar</string>
     <string name="chat_agent_working">%1$s está trabalhando…</string>
+    <string name="chat_computer_agent_note">As respostas demoram mais e só chegam enquanto seu computador está ligado. Usa seu próprio plano do %1$s.</string>
     <string name="chat_computer_choice">Quem responde às mensagens</string>
     <string name="chat_computer_connected">Conectado. Seu computador responde às mensagens.</string>
+    <string name="chat_computer_install_agent">No seu computador, instale o %1$s e entre com seu próprio plano.</string>
     <string name="chat_computer_model_note">Usa o Claude Opus. Para usar outro modelo, adicione --model sonnet ao final do comando.</string>
     <string name="chat_computer_not_seen">Seu computador não deu sinal. Confira se o comando está rodando e teste de novo.</string>
     <string name="chat_computer_offline">Seu computador parece estar offline. Vou responder quando ele voltar.</string>
@@ -71,6 +73,7 @@
     <string name="chat_computer_step_run">Crie as credenciais, execute este comando nesse computador e cole-as quando ele pedir.</string>
     <string name="chat_computer_step_test">Verifique se seu computador está conectado.</string>
     <string name="chat_computer_waiting">Aguardando seu computador…</string>
+    <string name="chat_computer_which_agent">Qual agente</string>
     <string name="chat_hide_messages">Ocultar mensagens</string>
     <string name="chat_send">Enviar</string>
     <string name="chat_show_messages">Mostrar mensagens</string>

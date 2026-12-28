@@ -580,11 +580,17 @@
   <data name="chat_agent_working" xml:space="preserve">
     <value>{0} 正在处理…</value>
   </data>
+  <data name="chat_computer_agent_note" xml:space="preserve">
+    <value>回复需要更长时间，且仅在你的电脑开机时可用。使用你自己的 {0} 订阅。</value>
+  </data>
   <data name="chat_computer_choice" xml:space="preserve">
     <value>由谁回复消息</value>
   </data>
   <data name="chat_computer_connected" xml:space="preserve">
     <value>已连接。你的电脑会回复消息。</value>
+  </data>
+  <data name="chat_computer_install_agent" xml:space="preserve">
+    <value>在你的电脑上安装 {0}，并用你自己的订阅登录。</value>
   </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>使用 Claude Opus。要使用其他模型，请在命令末尾添加 --model sonnet。</value>
@@ -612,6 +618,9 @@
   </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>正在等待你的电脑…</value>
+  </data>
+  <data name="chat_computer_which_agent" xml:space="preserve">
+    <value>使用哪个智能体</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>隐藏消息</value>

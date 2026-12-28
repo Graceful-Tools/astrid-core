@@ -580,11 +580,17 @@
   <data name="chat_agent_working" xml:space="preserve">
     <value>{0} is bezig…</value>
   </data>
+  <data name="chat_computer_agent_note" xml:space="preserve">
+    <value>Antwoorden duren langer en komen alleen als je computer aanstaat. Gebruikt je eigen {0}-abonnement.</value>
+  </data>
   <data name="chat_computer_choice" xml:space="preserve">
     <value>Wie berichten beantwoordt</value>
   </data>
   <data name="chat_computer_connected" xml:space="preserve">
     <value>Verbonden. Je computer beantwoordt berichten.</value>
+  </data>
+  <data name="chat_computer_install_agent" xml:space="preserve">
+    <value>Installeer {0} op je computer en log in met je eigen abonnement.</value>
   </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Gebruikt Claude Opus. Voeg --model sonnet toe aan het einde van de opdracht om een ander model te gebruiken.</value>
@@ -612,6 +618,9 @@
   </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>Wachten op je computer…</value>
+  </data>
+  <data name="chat_computer_which_agent" xml:space="preserve">
+    <value>Welke agent</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Berichten verbergen</value>

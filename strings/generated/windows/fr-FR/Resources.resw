@@ -580,11 +580,17 @@
   <data name="chat_agent_working" xml:space="preserve">
     <value>{0} travaille…</value>
   </data>
+  <data name="chat_computer_agent_note" xml:space="preserve">
+    <value>Les réponses prennent plus de temps et n'arrivent que si votre ordinateur est allumé. Utilise votre propre abonnement {0}.</value>
+  </data>
   <data name="chat_computer_choice" xml:space="preserve">
     <value>Qui répond aux messages</value>
   </data>
   <data name="chat_computer_connected" xml:space="preserve">
     <value>Connecté. Votre ordinateur répond aux messages.</value>
+  </data>
+  <data name="chat_computer_install_agent" xml:space="preserve">
+    <value>Sur votre ordinateur, installez {0} et connectez-vous avec votre propre abonnement.</value>
   </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Utilise Claude Opus. Pour utiliser un autre modèle, ajoutez --model sonnet à la fin de la commande.</value>
@@ -612,6 +618,9 @@
   </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>En attente de votre ordinateur…</value>
+  </data>
+  <data name="chat_computer_which_agent" xml:space="preserve">
+    <value>Quel agent</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Masquer les messages</value>

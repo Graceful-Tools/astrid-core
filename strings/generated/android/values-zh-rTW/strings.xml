@@ -60,8 +60,10 @@
     <string name="board_status_waiting">等待中</string>
     <string name="cancel">取消</string>
     <string name="chat_agent_working">%1$s 正在處理…</string>
+    <string name="chat_computer_agent_note">回覆需要較長時間，且僅在你的電腦開機時可用。使用你自己的 %1$s 訂閱。</string>
     <string name="chat_computer_choice">由誰回覆訊息</string>
     <string name="chat_computer_connected">已連線。你的電腦會回覆訊息。</string>
+    <string name="chat_computer_install_agent">在你的電腦上安裝 %1$s，並用你自己的訂閱登入。</string>
     <string name="chat_computer_model_note">使用 Claude Opus。若要使用其他模型，請在指令結尾加上 --model sonnet。</string>
     <string name="chat_computer_not_seen">你的電腦尚未回應。請確認指令正在執行，然後再次測試。</string>
     <string name="chat_computer_offline">你的電腦似乎已離線。等它恢復後我會回覆。</string>
@@ -71,6 +73,7 @@
     <string name="chat_computer_step_run">建立憑證，然後在那台電腦上執行此指令，並在提示時貼上。</string>
     <string name="chat_computer_step_test">檢查你的電腦是否已連線。</string>
     <string name="chat_computer_waiting">正在等待你的電腦…</string>
+    <string name="chat_computer_which_agent">使用哪個代理</string>
     <string name="chat_hide_messages">隱藏訊息</string>
     <string name="chat_send">傳送</string>
     <string name="chat_show_messages">顯示訊息</string>
