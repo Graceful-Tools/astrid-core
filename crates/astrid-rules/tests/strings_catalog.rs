@@ -199,6 +199,68 @@ fn the_model_note_keeps_the_option_as_typed_in_every_language_adev1371() {
     }
 }
 
+/// ADEV-1392: the setup steps name the agent the person chose, so the name is an argument and no
+/// agent is written into the words. They are new keys: a shipped client draws the older ones without
+/// filling anything in, so `{agent}` there would show on screen.
+#[test]
+fn the_messages_setup_words_take_the_chosen_agents_name_adev1392() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let keys = [
+        ("chat.computer.agent_note", "chat.computer.agentNote", true),
+        (
+            "chat.computer.install_agent",
+            "chat.computer.installAgent",
+            true,
+        ),
+        (
+            "chat.computer.which_agent",
+            "chat.computer.whichAgent",
+            false,
+        ),
+    ];
+
+    let (catalog, sources, english) = (json("catalog.json"), json("sources.json"), json("en.json"));
+    for (key, web, named) in keys {
+        assert_eq!(
+            sources["keys"][key]["web"],
+            serde_json::json!([web]),
+            "{key}"
+        );
+        let args = &catalog["keys"][key]["args"];
+        if named {
+            assert_eq!(*args, serde_json::json!(["agent"]), "{key}");
+        } else {
+            assert!(args.is_null(), "{key} takes no argument");
+        }
+    }
+
+    for locale in locales() {
+        let words = json(&format!("{locale}.json"));
+        for (key, _, named) in keys {
+            let word = words[key].as_str().unwrap_or_default();
+            assert!(!word.is_empty(), "{locale} has no words for {key}");
+            assert!(
+                locale == "en" || word != english[key],
+                "{locale} still says {key} in English"
+            );
+            assert_eq!(word.contains("{agent}"), named, "{locale} {key}: {word:?}");
+            for agent in ["Claude", "Copilot", "Codex", "Muse"] {
+                assert!(
+                    !word.contains(agent),
+                    "{locale} {key} fixes {agent}: {word:?}"
+                );
+            }
+        }
+        for key in ["chat.computer.own_note", "chat.computer.step_install"] {
+            let word = words[key].as_str().unwrap_or_default();
+            assert!(!word.contains('{'), "{locale} {key} is drawn as it is");
+        }
+    }
+}
+
 /// ADEV-1331: a first load that failed says so (ADEV-1326, ADEV-1328), in Apple's words where web's
 /// translation differs.
 #[test]

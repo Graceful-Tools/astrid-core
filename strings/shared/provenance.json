@@ -589,7 +589,10 @@
     "welcome.sign_in"
   ],
   "authored": [
+    "chat.computer.agent_note",
+    "chat.computer.install_agent",
     "chat.computer.model_note",
+    "chat.computer.which_agent",
     "tradeoff.very_good",
     "tradeoff.very_poor"
   ],

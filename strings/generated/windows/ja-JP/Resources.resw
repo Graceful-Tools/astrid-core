@@ -613,11 +613,17 @@
   <data name="chat_agent_working" xml:space="preserve">
     <value>{0}が作業中…</value>
   </data>
+  <data name="chat_computer_agent_note" xml:space="preserve">
+    <value>返信には時間がかかり、コンピュータの電源が入っている間だけ届きます。あなた自身の{0}プランを使います。</value>
+  </data>
   <data name="chat_computer_choice" xml:space="preserve">
     <value>メッセージに答えるのは</value>
   </data>
   <data name="chat_computer_connected" xml:space="preserve">
     <value>接続済みです。あなたのコンピュータがメッセージに答えます。</value>
+  </data>
+  <data name="chat_computer_install_agent" xml:space="preserve">
+    <value>コンピュータに{0}をインストールし、自分のプランでサインインします。</value>
   </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Claude Opusを使います。別のモデルを使うには、コマンドの末尾に --model sonnet を追加します。</value>
@@ -645,6 +651,9 @@
   </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>あなたのコンピュータを待っています…</value>
+  </data>
+  <data name="chat_computer_which_agent" xml:space="preserve">
+    <value>使用するエージェント</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>メッセージを隠す</value>

@@ -54,8 +54,18 @@
         "name"
       ]
     },
+    "chat.computer.agent_note": {
+      "args": [
+        "agent"
+      ]
+    },
     "chat.computer.choice": {},
     "chat.computer.connected": {},
+    "chat.computer.install_agent": {
+      "args": [
+        "agent"
+      ]
+    },
     "chat.computer.model_note": {},
     "chat.computer.not_seen":{},
     "chat.computer.offline": {},
@@ -65,6 +75,7 @@
     "chat.computer.step_run": {},
     "chat.computer.step_test": {},
     "chat.computer.waiting": {},
+    "chat.computer.which_agent": {},
     "chat.hide_messages": {},
     "chat.send": {},
     "chat.show_messages": {},

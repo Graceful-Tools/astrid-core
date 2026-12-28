@@ -613,11 +613,17 @@
   <data name="chat_agent_working" xml:space="preserve">
     <value>{0} работает…</value>
   </data>
+  <data name="chat_computer_agent_note" xml:space="preserve">
+    <value>Ответы идут дольше и только пока ваш компьютер включён. Использует вашу подписку {0}.</value>
+  </data>
   <data name="chat_computer_choice" xml:space="preserve">
     <value>Кто отвечает на сообщения</value>
   </data>
   <data name="chat_computer_connected" xml:space="preserve">
     <value>Подключено. На сообщения отвечает ваш компьютер.</value>
+  </data>
+  <data name="chat_computer_install_agent" xml:space="preserve">
+    <value>Установите {0} на свой компьютер и войдите со своей подпиской.</value>
   </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Использует Claude Opus. Чтобы выбрать другую модель, добавьте --model sonnet в конец команды.</value>
@@ -645,6 +651,9 @@
   </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>Ожидаем ваш компьютер…</value>
+  </data>
+  <data name="chat_computer_which_agent" xml:space="preserve">
+    <value>Какой агент</value>
   </data>
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Скрыть сообщения</value>

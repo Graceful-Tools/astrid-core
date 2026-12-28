@@ -325,6 +325,11 @@
         "chat.agentWorking"
       ]
     },
+    "chat.computer.agent_note": {
+      "web": [
+        "chat.computer.agentNote"
+      ]
+    },
     "chat.computer.choice": {
       "web": [
         "chat.computer.choice"
@@ -333,6 +338,11 @@
     "chat.computer.connected": {
       "web": [
         "chat.computer.connected"
+      ]
+    },
+    "chat.computer.install_agent": {
+      "web": [
+        "chat.computer.installAgent"
       ]
     },
     "chat.computer.model_note": {
@@ -378,6 +388,11 @@
     "chat.computer.waiting": {
       "web": [
         "chat.computer.waiting"
+      ]
+    },
+    "chat.computer.which_agent": {
+      "web": [
+        "chat.computer.whichAgent"
       ]
     },
     "chat.hide_messages": {

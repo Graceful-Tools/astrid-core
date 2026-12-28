@@ -71,8 +71,10 @@
     <string name="board_status_waiting">待機中</string>
     <string name="cancel">キャンセル</string>
     <string name="chat_agent_working">%1$sが作業中…</string>
+    <string name="chat_computer_agent_note">返信には時間がかかり、コンピュータの電源が入っている間だけ届きます。あなた自身の%1$sプランを使います。</string>
     <string name="chat_computer_choice">メッセージに答えるのは</string>
     <string name="chat_computer_connected">接続済みです。あなたのコンピュータがメッセージに答えます。</string>
+    <string name="chat_computer_install_agent">コンピュータに%1$sをインストールし、自分のプランでサインインします。</string>
     <string name="chat_computer_model_note">Claude Opusを使います。別のモデルを使うには、コマンドの末尾に --model sonnet を追加します。</string>
     <string name="chat_computer_not_seen">コンピュータからの応答がありません。コマンドが動いていることを確かめて、もう一度テストしてください。</string>
     <string name="chat_computer_offline">あなたのコンピュータはオフラインのようです。復帰したらお答えします。</string>
@@ -82,6 +84,7 @@
     <string name="chat_computer_step_run">認証情報を作成し、そのコンピュータでこのコマンドを実行して、求められたら貼り付けます。</string>
     <string name="chat_computer_step_test">コンピュータが接続されているか確認します。</string>
     <string name="chat_computer_waiting">あなたのコンピュータを待っています…</string>
+    <string name="chat_computer_which_agent">使用するエージェント</string>
     <string name="chat_hide_messages">メッセージを隠す</string>
     <string name="chat_send">送信</string>
     <string name="chat_show_messages">メッセージを表示</string>

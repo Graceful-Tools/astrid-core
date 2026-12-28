@@ -71,8 +71,10 @@
     <string name="board_status_waiting">Wartet</string>
     <string name="cancel">Abbrechen</string>
     <string name="chat_agent_working">%1$s arbeitet…</string>
+    <string name="chat_computer_agent_note">Antworten dauern länger und kommen nur, solange dein Computer an ist. Nutzt dein eigenes %1$s-Abo.</string>
     <string name="chat_computer_choice">Wer Nachrichten beantwortet</string>
     <string name="chat_computer_connected">Verbunden. Dein Computer beantwortet Nachrichten.</string>
+    <string name="chat_computer_install_agent">Installiere %1$s auf deinem Computer und melde dich dort mit deinem eigenen Abo an.</string>
     <string name="chat_computer_model_note">Nutzt Claude Opus. Für ein anderes Modell hänge --model sonnet an das Ende des Befehls an.</string>
     <string name="chat_computer_not_seen">Dein Computer hat sich nicht gemeldet. Prüfe, ob der Befehl läuft, und teste dann erneut.</string>
     <string name="chat_computer_offline">Dein Computer scheint offline zu sein. Ich antworte, sobald er wieder da ist.</string>
@@ -82,6 +84,7 @@
     <string name="chat_computer_step_run">Erstelle Zugangsdaten, führe dann auf diesem Computer den Befehl aus und füge sie ein, wenn er danach fragt.</string>
     <string name="chat_computer_step_test">Prüfe, ob dein Computer verbunden ist.</string>
     <string name="chat_computer_waiting">Warten auf deinen Computer…</string>
+    <string name="chat_computer_which_agent">Welcher Agent</string>
     <string name="chat_hide_messages">Nachrichten ausblenden</string>
     <string name="chat_send">Senden</string>
     <string name="chat_show_messages">Nachrichten einblenden</string>
