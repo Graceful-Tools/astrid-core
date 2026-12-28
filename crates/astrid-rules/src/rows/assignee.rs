@@ -766,11 +766,11 @@ mod tests {
         use crate::model::user::UserAgent;
         let personal = |id: &str, name: &str, is_mine, can_assign| User {
             is_connected: Some(true),
-            agent: Some(UserAgent {
+            agent: Some(Box::new(UserAgent {
                 is_mine: Some(is_mine),
                 can_assign: Some(can_assign),
                 ..Default::default()
-            }),
+            })),
             ..agent(id, name)
         };
         let me = user("me", "Jon");

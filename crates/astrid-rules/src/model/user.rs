@@ -73,7 +73,7 @@ pub struct User {
     /// for a personal agent (ADEV-1382). Absent for people, for shared agents, and from a record
     /// that does not say.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub agent: Option<UserAgent>,
+    pub agent: Option<Box<UserAgent>>,
 }
 
 /// A personal agent as the server describes it to one reader, on the lists they asked about: what
