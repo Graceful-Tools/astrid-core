@@ -1,5 +1,17 @@
 {
   "$defs": {
+    "AgentKind": {
+      "description": "Which tool a personal agent is. A kind this build does not know reads as [`AgentKind::Custom`],\nso an older app still names and draws it.",
+      "enum": [
+        "claude",
+        "copilot",
+        "codex",
+        "gemini",
+        "muse",
+        "custom"
+      ],
+      "type": "string"
+    },
     "AgentMode": {
       "description": "How one agent runs.",
       "oneOf": [
@@ -2837,6 +2849,17 @@
     },
     "User": {
       "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Whose agent this is and whether the reader may give it work, as `/users/search` answers it\nfor a personal agent (ADEV-1382). Absent for people, for shared agents, and from a record\nthat does not say."
+        },
         "aiAgentType": {
           "type": [
             "string",
@@ -2941,6 +2964,121 @@
         "id"
       ],
       "type": "object"
+    },
+    "UserAgent": {
+      "description": "A personal agent as the server describes it to one reader, on the lists they asked about: what\n[`crate::personal_agents`] answered there, carried to the client. Every field may be missing, so\na server that says less, or says it in words newer than this build, never costs the whole person.",
+      "properties": {
+        "canAssign": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "isMine": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kind": {
+          "description": "`claude`, `copilot`… or `custom`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentWords"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentOwner"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserAgentWords"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Why it cannot be assigned, when it cannot."
+        }
+      },
+      "type": "object"
+    },
+    "UserAgentOwner": {
+      "properties": {
+        "id": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "UserAgentWords": {
+      "description": "Words a client says in its own language: `chosen` as it stands, or the pattern `key` with\n`owner` and `agent` as its arguments, in that order.",
+      "properties": {
+        "agent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chosen": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "WorkFrom": {
+      "description": "Who the owner lets give the agent work on one list. Anything this build does not know reads as\nthe default: a setting that cannot be understood must not open somebody's computer to a list.",
+      "enum": [
+        "everyoneOnList",
+        "onlyMe"
+      ],
+      "type": "string"
     },
     "Working": {
       "description": "Who is on a Doing task, as the server serves it (`working`, ADEV-676).",
@@ -6561,8 +6699,18 @@
       "type": "object"
     },
     {
-      "description": "Register one. Answers with the credentials the server will show only this once.",
+      "description": "Register one. Answers with the credentials the server will show only this once.\n\nWith `agentKind` it is a personal agent, \"Jon's Claude\" (ADEV-1382): `name` is only what to\ncall it, and may be left out. Without, `name` is the address the agent gets.",
       "properties": {
+        "agentKind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentKind"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "kind": {
           "const": "registerCustomAgent",
           "type": "string"
@@ -6578,12 +6726,44 @@
           ]
         },
         "name": {
+          "default": "",
           "type": "string"
         }
       },
       "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Change what your own agent is called, or who may give it work, list by list (ADEV-1382).\nWhat is absent is left alone; a blank `name` goes back to the usual one. `workFrom` is keyed\nby list id. Online only, and refused for anybody but its owner.",
+      "properties": {
+        "agentId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "updateCustomAgent",
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "workFrom": {
+          "additionalProperties": {
+            "$ref": "#/$defs/WorkFrom"
+          },
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "required": [
         "kind",
-        "name"
+        "agentId"
       ],
       "type": "object"
     },

@@ -23,11 +23,14 @@
 //! can say "OpenAI is set up" and cannot say what the key is — which is the right shape, and the
 //! reason a screen shows a masked row rather than a text box with something in it.
 
+use std::collections::BTreeMap;
+
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
 use super::{Context, Result};
 use crate::api::endpoints;
+use astrid_rules::personal_agents::{AgentKind, WorkFrom};
 
 /// How one agent runs. Defined with the rows that draw it, in `astrid-rules`.
 pub use crate::rows::agent::AgentMode;
@@ -225,12 +228,21 @@ impl AgentService {
     ///
     /// `list_ids` limits what the agent can see. Absent means the account's lists, which is a
     /// bigger grant than most people want and is why the screen asks.
+    ///
+    /// With a `kind` it is a personal agent (ADEV-1382): the server makes its address, and `name` is
+    /// only what to call it, with the rule's own name ("Jon's Claude") when it is blank. Without one,
+    /// `name` is the address, as before kinds.
     pub async fn register_custom_agent(
         &self,
         name: &str,
+        kind: Option<AgentKind>,
         list_ids: Option<Vec<String>>,
     ) -> Result<serde_json::Value> {
-        let mut body = json!({ "agentName": name });
+        let mut body = match kind {
+            Some(kind) if name.trim().is_empty() => json!({ "kind": kind }),
+            Some(kind) => json!({ "kind": kind, "name": name }),
+            None => json!({ "agentName": name }),
+        };
         if let Some(list_ids) = list_ids {
             body["listIds"] = json!(list_ids);
         }
@@ -238,6 +250,29 @@ impl AgentService {
             .context
             .client
             .post(endpoints::CUSTOM_AGENT_REGISTER)
+            .value(body);
+        Ok(self.context.client.send(request).await?)
+    }
+
+    /// Change what your own agent is called, or who may give it work on each list named
+    /// (ADEV-1382). What is absent is left alone; a blank name goes back to the rule's own.
+    pub async fn update_custom_agent(
+        &self,
+        id: &str,
+        name: Option<&str>,
+        work_from: Option<&BTreeMap<String, WorkFrom>>,
+    ) -> Result<serde_json::Value> {
+        let mut body = json!({});
+        if let Some(name) = name {
+            body["name"] = json!(Some(name).filter(|name| !name.trim().is_empty()));
+        }
+        if let Some(work_from) = work_from {
+            body["workFrom"] = json!(work_from);
+        }
+        let request = self
+            .context
+            .client
+            .patch(endpoints::custom_agent(id))
             .value(body);
         Ok(self.context.client.send(request).await?)
     }

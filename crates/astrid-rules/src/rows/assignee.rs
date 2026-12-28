@@ -46,8 +46,10 @@ pub struct AssigneeOption {
     pub image: Option<String>,
     pub is_current_user: bool,
     pub is_agent: bool,
-    /// Whether the row can be picked. False only for a list's agent with no connection (ADEV-1123):
-    /// it is drawn, because it is a member, but a task cannot be given to it.
+    /// Whether the row can be picked. False only for a list's agent with no connection (ADEV-1123),
+    /// or a personal agent whose owner takes no work for it from this person (ADEV-1382;
+    /// `user.agent.reason` says why): it is drawn, because it is a member, but a task cannot be
+    /// given to it.
     pub is_assignable: bool,
     /// The person's record as the pools hold it, for a shell that draws its own avatar from a
     /// user (the Apple apps). `None` for the unassigned row.
@@ -80,8 +82,10 @@ impl AssigneeOption {
             image: user.image.clone(),
             is_current_user: current_user_id == Some(user.id.as_str()),
             is_agent: user.is_agent(),
-            // The web's `isAssignable`: only agents are ever sent the flag.
-            is_assignable: user.is_connected != Some(false),
+            // The web's `isAssignable`: only agents are ever sent the flags. A personal agent also
+            // needs its owner's yes (ADEV-1382).
+            is_assignable: user.is_connected != Some(false)
+                && user.agent.as_ref().and_then(|agent| agent.can_assign) != Some(false),
             user: Some(user.clone()),
         }
     }
@@ -122,12 +126,15 @@ pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
         Some(held) => {
             // Only the search says whether an agent is connected; a list's record of the same
             // agent does not, and must not hide the answer (ADEV-1123).
+            // Nor does it say whose a personal agent is (ADEV-1382).
             let is_connected = held.is_connected.or(user.is_connected);
+            let agent = held.agent.take().or_else(|| user.agent.clone());
             // The richest record wins: a hydrated member beats the bare id a board card carries.
             if held.name.is_none() && user.name.is_some() {
                 *held = user.clone();
             }
             held.is_connected = is_connected;
+            held.agent = agent;
         }
         None => people.push(user.clone()),
     };
@@ -219,7 +226,11 @@ pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
             .unwrap_or_default()
     };
     people.sort_by(|a, b| {
-        let mine = |user: &User| current_user_id == Some(user.id.as_str());
+        // Yourself among people, your own among agents (ADEV-1382).
+        let mine = |user: &User| {
+            current_user_id == Some(user.id.as_str())
+                || user.agent.as_ref().and_then(|agent| agent.is_mine) == Some(true)
+        };
         b.is_agent()
             .cmp(&a.is_agent())
             .then_with(|| mine(b).cmp(&mine(a)))
@@ -744,6 +755,52 @@ mod tests {
             assert!(!found[1].is_assignable);
             let record = found[1].user.as_ref().expect("a record");
             assert_eq!(record.is_connected, Some(false));
+        }
+    }
+
+    /// ADEV-1382: two people's agents on one list. Yours comes first of the agents. Theirs is drawn
+    /// but not picked while its owner keeps it to themselves, and the list's own record of it, which
+    /// says nothing of owners, does not hide that.
+    #[test]
+    fn adev_1382_a_personal_agent_is_yours_first_and_picked_only_with_its_owners_yes() {
+        use crate::model::user::UserAgent;
+        let personal = |id: &str, name: &str, is_mine, can_assign| User {
+            is_connected: Some(true),
+            agent: Some(Box::new(UserAgent {
+                is_mine: Some(is_mine),
+                can_assign: Some(can_assign),
+                ..Default::default()
+            })),
+            ..agent(id, name)
+        };
+        let me = user("me", "Jon");
+        let members = [
+            agent("cathys", "Cathy's Claude"),
+            agent("jons", "Jon's Claude"),
+            agent("claude", "Claude"),
+        ];
+        let lists = vec![list("l", Some(&me), &members)];
+        let list_ids = vec!["l".to_string()];
+        for cathy_agrees in [false, true] {
+            let searched = [
+                personal("cathys", "Cathy's Claude", false, cathy_agrees),
+                personal("jons", "Jon's Claude", true, true),
+            ];
+            let found = options(&AssigneeSources {
+                lists: &lists,
+                task_list_ids: &list_ids,
+                agents: &searched,
+                current_user: Some(&me),
+                ..Default::default()
+            });
+            assert_eq!(ids(&found), vec!["jons", "cathys", "claude", "me"]);
+            let cathys = &found[2];
+            assert_eq!(cathys.is_assignable, cathy_agrees);
+            assert!(cathys
+                .user
+                .as_ref()
+                .is_some_and(|held| held.agent.is_some()));
+            assert!(found[1].is_assignable && found[3].is_assignable);
         }
     }
 
