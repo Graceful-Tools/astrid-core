@@ -117,6 +117,7 @@ fn the_messages_own_computer_words_are_shared_in_every_language_adev1289() {
         ("chat.agent_working", "chat.agentWorking"),
         ("chat.computer.choice", "chat.computer.choice"),
         ("chat.computer.connected", "chat.computer.connected"),
+        ("chat.computer.model_note", "chat.computer.modelNote"),
         ("chat.computer.not_seen", "chat.computer.notSeen"),
         ("chat.computer.offline", "chat.computer.offline"),
         ("chat.computer.own_note", "chat.computer.ownNote"),
@@ -168,6 +169,34 @@ fn the_run_this_command_step_says_to_create_credentials_adev1310() {
         step("de"),
         "Erstelle Zugangsdaten, führe dann auf diesem Computer den Befehl aus und füge sie ein, wenn er danach fragt."
     );
+}
+
+/// ADEV-1371: the note under that command says how to change the model. `--model sonnet` is typed
+/// as written, so a translation that touches it hands people a command that fails.
+#[test]
+fn the_model_note_keeps_the_option_as_typed_in_every_language_adev1371() {
+    let note = |tag: &str| -> String {
+        let path = root().join(format!("strings/shared/{tag}.json"));
+        let words: serde_json::Value =
+            serde_json::from_str(&read(&path)).unwrap_or_else(|err| panic!("{tag}: {err}"));
+        words["chat.computer.model_note"]
+            .as_str()
+            .unwrap_or_default()
+            .to_string()
+    };
+    assert_eq!(
+        note("en"),
+        "Uses Claude Opus. To use another model, add --model sonnet to the end of the command."
+    );
+    for locale in locales() {
+        let words = note(&locale);
+        for literal in ["Claude Opus", "--model sonnet"] {
+            assert!(
+                words.contains(literal),
+                "{locale} does not say {literal}: {words:?}"
+            );
+        }
+    }
 }
 
 /// ADEV-1331: a first load that failed says so (ADEV-1326, ADEV-1328), in Apple's words where web's

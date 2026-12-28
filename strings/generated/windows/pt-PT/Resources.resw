@@ -586,6 +586,9 @@
   <data name="chat_computer_connected" xml:space="preserve">
     <value>Conectado. Seu computador responde às mensagens.</value>
   </data>
+  <data name="chat_computer_model_note" xml:space="preserve">
+    <value>Usa o Claude Opus. Para usar outro modelo, adicione --model sonnet ao final do comando.</value>
+  </data>
   <data name="chat_computer_not_seen" xml:space="preserve">
     <value>Seu computador não deu sinal. Confira se o comando está rodando e teste de novo.</value>
   </data>
