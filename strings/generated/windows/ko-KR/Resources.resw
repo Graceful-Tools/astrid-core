@@ -619,6 +619,9 @@
   <data name="chat_computer_connected" xml:space="preserve">
     <value>연결되었습니다. 내 컴퓨터가 메시지에 답합니다.</value>
   </data>
+  <data name="chat_computer_model_note" xml:space="preserve">
+    <value>Claude Opus를 사용합니다. 다른 모델을 사용하려면 명령 끝에 --model sonnet 옵션을 추가하세요.</value>
+  </data>
   <data name="chat_computer_not_seen" xml:space="preserve">
     <value>컴퓨터의 응답이 없습니다. 명령이 실행 중인지 확인한 다음 다시 테스트하세요.</value>
   </data>

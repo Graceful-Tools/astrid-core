@@ -73,6 +73,7 @@
     <string name="chat_agent_working">%1$s 正在处理…</string>
     <string name="chat_computer_choice">由谁回复消息</string>
     <string name="chat_computer_connected">已连接。你的电脑会回复消息。</string>
+    <string name="chat_computer_model_note">使用 Claude Opus。要使用其他模型，请在命令末尾添加 --model sonnet。</string>
     <string name="chat_computer_not_seen">你的电脑尚未响应。请确认命令正在运行，然后再次测试。</string>
     <string name="chat_computer_offline">你的电脑似乎已离线。等它恢复后我会回复。</string>
     <string name="chat_computer_own_note">回复需要更长时间，且仅在你的电脑开机时可用。使用你自己的 Claude 订阅。</string>

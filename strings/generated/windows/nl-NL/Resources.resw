@@ -619,6 +619,9 @@
   <data name="chat_computer_connected" xml:space="preserve">
     <value>Verbonden. Je computer beantwoordt berichten.</value>
   </data>
+  <data name="chat_computer_model_note" xml:space="preserve">
+    <value>Gebruikt Claude Opus. Voeg --model sonnet toe aan het einde van de opdracht om een ander model te gebruiken.</value>
+  </data>
   <data name="chat_computer_not_seen" xml:space="preserve">
     <value>Je computer heeft zich niet gemeld. Controleer of de opdracht draait en test opnieuw.</value>
   </data>

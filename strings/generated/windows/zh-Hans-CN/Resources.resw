@@ -619,6 +619,9 @@
   <data name="chat_computer_connected" xml:space="preserve">
     <value>已连接。你的电脑会回复消息。</value>
   </data>
+  <data name="chat_computer_model_note" xml:space="preserve">
+    <value>使用 Claude Opus。要使用其他模型，请在命令末尾添加 --model sonnet。</value>
+  </data>
   <data name="chat_computer_not_seen" xml:space="preserve">
     <value>你的电脑尚未响应。请确认命令正在运行，然后再次测试。</value>
   </data>

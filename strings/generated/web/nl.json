@@ -72,6 +72,7 @@
   "chat_agent_working": "{name} is bezig…",
   "chat_computer_choice": "Wie berichten beantwoordt",
   "chat_computer_connected": "Verbonden. Je computer beantwoordt berichten.",
+  "chat_computer_model_note": "Gebruikt Claude Opus. Voeg --model sonnet toe aan het einde van de opdracht om een ander model te gebruiken.",
   "chat_computer_not_seen": "Je computer heeft zich niet gemeld. Controleer of de opdracht draait en test opnieuw.",
   "chat_computer_offline": "Je computer lijkt offline. Ik antwoord zodra hij terug is.",
   "chat_computer_own_note": "Antwoorden duren langer en komen alleen als je computer aanstaat. Gebruikt je eigen Claude-abonnement.",

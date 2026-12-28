@@ -73,6 +73,7 @@
     <string name="chat_agent_working">%1$s está trabajando…</string>
     <string name="chat_computer_choice">Quién responde los mensajes</string>
     <string name="chat_computer_connected">Conectado. Tu ordenador responde los mensajes.</string>
+    <string name="chat_computer_model_note">Usa Claude Opus. Para usar otro modelo, añade --model sonnet al final del comando.</string>
     <string name="chat_computer_not_seen">Tu ordenador no ha dado señales. Asegúrate de que el comando está en marcha y vuelve a probar.</string>
     <string name="chat_computer_offline">Parece que tu ordenador está desconectado. Responderé cuando vuelva.</string>
     <string name="chat_computer_own_note">Las respuestas tardan más y solo llegan mientras tu ordenador está encendido. Usa tu propio plan de Claude.</string>

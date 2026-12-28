@@ -72,6 +72,7 @@
   "chat_agent_working": "{name}が作業中…",
   "chat_computer_choice": "メッセージに答えるのは",
   "chat_computer_connected": "接続済みです。あなたのコンピュータがメッセージに答えます。",
+  "chat_computer_model_note": "Claude Opusを使います。別のモデルを使うには、コマンドの末尾に --model sonnet を追加します。",
   "chat_computer_not_seen": "コンピュータからの応答がありません。コマンドが動いていることを確かめて、もう一度テストしてください。",
   "chat_computer_offline": "あなたのコンピュータはオフラインのようです。復帰したらお答えします。",
   "chat_computer_own_note": "返信には時間がかかり、コンピュータの電源が入っている間だけ届きます。あなた自身のClaudeプランを使います。",
