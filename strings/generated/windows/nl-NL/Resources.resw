@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>Alleen de eigenaar kan deze agent werk geven</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>Wil je hem in een lijst gebruiken, voeg hem dan toe in de instellingen van die lijst, onder Leden.</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>Alleen van mij</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>Draagt jouw naam. Alleen jij geeft hem werk, tenzij je hem voor een lijst openstelt.</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>Gedeelde {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>Eén {0} voor iedereen, als {1}.</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Iedereen in deze lijst</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>Wie het werk kan geven</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>Je agents</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Verbonden</value>

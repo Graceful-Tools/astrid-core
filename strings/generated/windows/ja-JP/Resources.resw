@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>このエージェントに作業を依頼できるのは所有者だけです</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>リストで使うには、そのリストの設定の「メンバー」で追加してください。</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>自分専用</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>あなたの名前が付きます。リストに開放しない限り、作業を依頼できるのは自分だけです。</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>共有の{0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>全員で使う1つの{0}（{1}）です。</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>このリストの全員</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>作業を依頼できる人</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>あなたのエージェント</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>接続済み</value>

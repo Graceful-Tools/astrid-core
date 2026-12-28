@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>只有擁有者可以指派工作給此代理</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>要在清單中使用它，請在該清單設定的「成員」中新增。</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>僅供我用</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>以你的名字命名。除非你向某個清單開放，否則只有你能指派工作給它。</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>共用的 {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>所有人共用一個 {0}，身分為 {1}。</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>此清單中的所有人</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>誰可以指派工作給它</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>你的代理</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>已連接</value>

@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>Only its owner can give work to this agent</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>To use it on a list, add it in that list's settings, under Members.</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>Just mine</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>Named after you. Only you give it work, unless you open it to a list.</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>Shared {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>One {0} for everyone, as {1}.</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Everyone on this list</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>Who can give it work</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>Your agents</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Connected</value>

@@ -283,6 +283,21 @@
   <data name="agents_personal_only_owner_no_name" xml:space="preserve">
     <value>Давать работу этому агенту может только его владелец</value>
   </data>
+  <data name="agents_personal_setup_add_to_list" xml:space="preserve">
+    <value>Чтобы использовать его в списке, добавьте его в настройках этого списка, в разделе «Участники».</value>
+  </data>
+  <data name="agents_personal_setup_mine" xml:space="preserve">
+    <value>Только мой</value>
+  </data>
+  <data name="agents_personal_setup_mine_hint" xml:space="preserve">
+    <value>Носит ваше имя. Работу ему даёте только вы, пока не откроете его для списка.</value>
+  </data>
+  <data name="agents_personal_setup_shared" xml:space="preserve">
+    <value>Общий {0}</value>
+  </data>
+  <data name="agents_personal_setup_shared_hint" xml:space="preserve">
+    <value>Один {0} для всех, как {1}.</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Все участники этого списка</value>
   </data>
@@ -291,6 +306,9 @@
   </data>
   <data name="agents_personal_work_from_title" xml:space="preserve">
     <value>Кто может давать ему работу</value>
+  </data>
+  <data name="agents_personal_your_agents" xml:space="preserve">
+    <value>Ваши агенты</value>
   </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Подключён</value>

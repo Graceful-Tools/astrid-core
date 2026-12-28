@@ -589,6 +589,12 @@
     "welcome.sign_in"
   ],
   "authored": [
+    "agents.personal.setup.add_to_list",
+    "agents.personal.setup.mine",
+    "agents.personal.setup.mine_hint",
+    "agents.personal.setup.shared",
+    "agents.personal.setup.shared_hint",
+    "agents.personal.your_agents",
     "chat.computer.agent_note",
     "chat.computer.install_agent",
     "chat.computer.model_note",
