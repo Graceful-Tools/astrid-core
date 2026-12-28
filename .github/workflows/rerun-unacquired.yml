@@ -40,8 +40,10 @@ jobs:
             --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .id')
           unacquired=0
           for id in $ids; do
-            if gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message' \
-              | grep -q "was not acquired by Runner"; then
+            # Read them all, then match. Piping into `grep -q` closes the pipe at the first match, and
+            # `gh` dying on the next line made `pipefail` report a miss (ADEV-1346).
+            messages=$(gh api "repos/$REPO/check-runs/$id/annotations" --jq '.[].message')
+            if [[ "$messages" == *"was not acquired by Runner"* ]]; then
               echo "job $id was never acquired by a runner"
               unacquired=1
             fi
