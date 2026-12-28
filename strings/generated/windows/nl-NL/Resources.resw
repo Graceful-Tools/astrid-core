@@ -259,6 +259,39 @@
   <data name="agent_modes.Text" xml:space="preserve">
     <value>Agents</value>
   </data>
+  <data name="agents_personal_cannot_edit_list" xml:space="preserve">
+    <value>Je kunt taken in deze lijst niet wijzigen</value>
+  </data>
+  <data name="agents_personal_name" xml:space="preserve">
+    <value>{1} van {0}</value>
+  </data>
+  <data name="agents_personal_name_custom" xml:space="preserve">
+    <value>Agent van {0}</value>
+  </data>
+  <data name="agents_personal_name_custom_no_owner" xml:space="preserve">
+    <value>Persoonlijke agent</value>
+  </data>
+  <data name="agents_personal_name_no_owner" xml:space="preserve">
+    <value>Persoonlijke {0}</value>
+  </data>
+  <data name="agents_personal_not_your_agent" xml:space="preserve">
+    <value>Je kunt alleen je eigen agent toevoegen</value>
+  </data>
+  <data name="agents_personal_only_owner" xml:space="preserve">
+    <value>Alleen {0} kan deze agent werk geven</value>
+  </data>
+  <data name="agents_personal_only_owner_no_name" xml:space="preserve">
+    <value>Alleen de eigenaar kan deze agent werk geven</value>
+  </data>
+  <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
+    <value>Iedereen in deze lijst</value>
+  </data>
+  <data name="agents_personal_work_from_only_me" xml:space="preserve">
+    <value>Alleen ik</value>
+  </data>
+  <data name="agents_personal_work_from_title" xml:space="preserve">
+    <value>Wie het werk kan geven</value>
+  </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Verbonden</value>
   </data>

@@ -179,6 +179,18 @@
         }
       ]
     },
+    "AgentKind": {
+      "description": "Which tool a personal agent is. A kind this build does not know reads as [`AgentKind::Custom`],\nso an older app still names and draws it.",
+      "enum": [
+        "claude",
+        "copilot",
+        "codex",
+        "gemini",
+        "muse",
+        "custom"
+      ],
+      "type": "string"
+    },
     "AskInput": {
       "description": "Q1: everything [`ask`] reads.",
       "properties": {
@@ -2163,6 +2175,96 @@
       "required": [
         "modes",
         "now"
+      ],
+      "type": "object"
+    },
+    "Person": {
+      "description": "A person, as far as naming their agent needs. A wire user decodes as one.",
+      "properties": {
+        "email": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "id": {
+          "default": "",
+          "type": "string"
+        },
+        "name": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "PersonalAgent": {
+      "description": "One personal agent, as it stands on the list being asked about.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "isConnected": {
+          "default": null,
+          "description": "False when it has no working connection. Absent is not known, and does not stop anybody.",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentKind"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "name": {
+          "default": null,
+          "description": "The name its owner chose, if they chose one.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Person"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The owner's record. Absent, they are looked up among the `people` of the request."
+        },
+        "ownerId": {
+          "type": "string"
+        },
+        "workFrom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkFrom"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The owner's choice for this list. Absent is [`WorkFrom::OnlyMe`]."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId"
       ],
       "type": "object"
     },
@@ -4272,6 +4374,14 @@
         "compact",
         "regular",
         "wide"
+      ],
+      "type": "string"
+    },
+    "WorkFrom": {
+      "description": "Who the owner lets give the agent work on one list. Anything this build does not know reads as\nthe default: a setting that cannot be understood must not open somebody's computer to a list.",
+      "enum": [
+        "everyoneOnList",
+        "onlyMe"
       ],
       "type": "string"
     },
@@ -6950,6 +7060,151 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What to call a personal agent - [`crate::personal_agents::name`] (ADEV-1376). Answers\n`{ chosen }`, or a pattern `key` with `owner` and `agent` as its arguments. `people` are the\npeople on the list it is shown on, so two Jons are told apart. In every build, as the four\nrules below are.",
+      "properties": {
+        "agent": {
+          "$ref": "#/$defs/PersonalAgent"
+        },
+        "kind": {
+          "const": "personalAgentName",
+          "type": "string"
+        },
+        "people": {
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "agent"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The personal agents a \"who\" picker shows for one list, and why one can't be picked -\n[`crate::personal_agents::picker`].",
+      "properties": {
+        "actorId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agents": {
+          "items": {
+            "$ref": "#/$defs/PersonalAgent"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "personalAgentPicker",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/ListAccess"
+        },
+        "people": {
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The owner's \"Who can give it work\" setting as rows -\n[`crate::personal_agents::work_from_setting`].",
+      "properties": {
+        "chosen": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkFrom"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "kind": {
+          "const": "personalAgentWorkFrom",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "May this person give a personal agent work on this list -\n[`crate::personal_agents::may_give_work`]. Answers `{ allowed, reason }`. Nobody signed in\nmay not. Not for the shared built-in agents, which have no owner.",
+      "properties": {
+        "actorId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent": {
+          "$ref": "#/$defs/PersonalAgent"
+        },
+        "kind": {
+          "const": "mayGiveWork",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/ListAccess"
+        },
+        "people": {
+          "items": {
+            "$ref": "#/$defs/Person"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "agent",
+        "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "May this person put a personal agent on this list - [`crate::personal_agents::may_add`].\nAnswers `{ allowed, reason }`.",
+      "properties": {
+        "actorId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "agent": {
+          "$ref": "#/$defs/PersonalAgent"
+        },
+        "kind": {
+          "const": "mayAddAgent",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/ListAccess"
+        }
+      },
+      "required": [
+        "kind",
+        "agent",
+        "list"
       ],
       "type": "object"
     },

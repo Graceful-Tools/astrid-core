@@ -19,7 +19,9 @@ list settings draw their layout client-side, so they are in no group), `manualOr
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
 `selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `rowSwipe` (ADEV-1100:
 a phone or tablet row asks its swipe actions), `listOpening` (ADEV-1240: which view a chosen list
-opens in), `astridReply` (ADEV-1292: who answers a chat message as Astrid), `smartParse` and
+opens in), `astridReply` (ADEV-1292: who answers a chat message as Astrid),
+`personalAgentName`, `personalAgentPicker`, `personalAgentWorkFrom`, `mayGiveWork` and `mayAddAgent`
+(ADEV-1376: the "who" picker and a personal agent's settings ask them client-side), `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.

@@ -31,6 +31,17 @@
     <string name="actions_submit">Submit</string>
     <string name="actions_update">Update</string>
     <string name="add">Add</string>
+    <string name="agents_personal_cannot_edit_list">You can\'t change tasks in this list</string>
+    <string name="agents_personal_name">%1$s\'s %2$s</string>
+    <string name="agents_personal_name_custom">%1$s\'s agent</string>
+    <string name="agents_personal_name_custom_no_owner">Personal agent</string>
+    <string name="agents_personal_name_no_owner">Personal %1$s</string>
+    <string name="agents_personal_not_your_agent">You can only add your own agent</string>
+    <string name="agents_personal_only_owner">Only %1$s can give work to this agent</string>
+    <string name="agents_personal_only_owner_no_name">Only its owner can give work to this agent</string>
+    <string name="agents_personal_work_from_everyone_on_list">Everyone on this list</string>
+    <string name="agents_personal_work_from_only_me">Only me</string>
+    <string name="agents_personal_work_from_title">Who can give it work</string>
     <string name="agents_status_connected">Connected</string>
     <string name="agents_status_not_connected">Not connected</string>
     <string name="appearance">Appearance</string>
