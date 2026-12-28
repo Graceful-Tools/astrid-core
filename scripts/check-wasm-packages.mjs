@@ -93,6 +93,8 @@ const browserKinds = [
   'listOpening',
   // ADEV-1292: who answers a chat message as Astrid.
   'astridReply',
+  // ADEV-1376: personal agents, their names and who may give them work.
+  'personalAgentName', 'personalAgentPicker', 'personalAgentWorkFrom', 'mayGiveWork', 'mayAddAgent',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
 const webKinds = [...webPkg.kinds()]

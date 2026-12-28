@@ -259,6 +259,39 @@
   <data name="agent_modes.Text" xml:space="preserve">
     <value>Agenten</value>
   </data>
+  <data name="agents_personal_cannot_edit_list" xml:space="preserve">
+    <value>Du kannst Aufgaben in dieser Liste nicht ändern</value>
+  </data>
+  <data name="agents_personal_name" xml:space="preserve">
+    <value>{1} von {0}</value>
+  </data>
+  <data name="agents_personal_name_custom" xml:space="preserve">
+    <value>Agent von {0}</value>
+  </data>
+  <data name="agents_personal_name_custom_no_owner" xml:space="preserve">
+    <value>Persönlicher Agent</value>
+  </data>
+  <data name="agents_personal_name_no_owner" xml:space="preserve">
+    <value>{0} (persönlich)</value>
+  </data>
+  <data name="agents_personal_not_your_agent" xml:space="preserve">
+    <value>Du kannst nur deinen eigenen Agenten hinzufügen</value>
+  </data>
+  <data name="agents_personal_only_owner" xml:space="preserve">
+    <value>Nur {0} kann diesem Agenten Arbeit geben</value>
+  </data>
+  <data name="agents_personal_only_owner_no_name" xml:space="preserve">
+    <value>Nur wem dieser Agent gehört, kann ihm Arbeit geben</value>
+  </data>
+  <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
+    <value>Alle in dieser Liste</value>
+  </data>
+  <data name="agents_personal_work_from_only_me" xml:space="preserve">
+    <value>Nur ich</value>
+  </data>
+  <data name="agents_personal_work_from_title" xml:space="preserve">
+    <value>Wer ihm Arbeit geben kann</value>
+  </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>Verbunden</value>
   </data>

@@ -2,6 +2,34 @@
   "note": "GENERATED first by scripts/seed-strings.mjs, then maintained by hand. See strings/README.md.",
   "keys": {
     "actions.delete": {},
+    "agents.personal.cannot_edit_list": {},
+    "agents.personal.name": {
+      "args": [
+        "owner",
+        "agent"
+      ]
+    },
+    "agents.personal.name_custom": {
+      "args": [
+        "owner"
+      ]
+    },
+    "agents.personal.name_custom_no_owner": {},
+    "agents.personal.name_no_owner": {
+      "args": [
+        "agent"
+      ]
+    },
+    "agents.personal.not_your_agent": {},
+    "agents.personal.only_owner": {
+      "args": [
+        "owner"
+      ]
+    },
+    "agents.personal.only_owner_no_name": {},
+    "agents.personal.work_from.everyone_on_list": {},
+    "agents.personal.work_from.only_me": {},
+    "agents.personal.work_from.title": {},
     "agents.status.connected": {},
     "agents.status.not_connected": {},
     "assignee.unassigned": {},

@@ -28,6 +28,7 @@ use astrid_rules::permissions::{
     ListAccess, ListMembership, ListRole, ProjectAccess, ProjectList, ProjectListMember,
     ProjectMembership, UserRef,
 };
+use astrid_rules::personal_agents::{may_add, may_give_work, picker, PersonalAgent, WorkFrom};
 use astrid_rules::repeating::{
     calculate_custom_next_occurrence, calculate_simple_next_occurrence, CustomRepeatingPattern,
     EndCondition, MonthRepeatType, MonthWeekday, RepeatFrom, Repeating, SimplePatternEndCondition,
@@ -729,6 +730,117 @@ fn permissions_raising_a_role_never_removes_an_ability() {
                     );
                 }
             }
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Personal agents (ADEV-1376)
+// ---------------------------------------------------------------------------------------------
+
+fn work_from() -> impl Strategy<Value = Option<WorkFrom>> {
+    prop::sample::select(vec![
+        None,
+        Some(WorkFrom::OnlyMe),
+        Some(WorkFrom::EveryoneOnList),
+    ])
+}
+
+/// An agent of anybody's, the person asking included, or of somebody no list mentions.
+fn personal_agent() -> impl Strategy<Value = PersonalAgent> {
+    (
+        prop::sample::select(vec!["me", "ann", "bob", "stranger", ""]),
+        work_from(),
+        prop::sample::select(vec![None, Some(true), Some(false)]),
+    )
+        .prop_map(|(owner_id, work_from, is_connected)| PersonalAgent {
+            id: "agent".into(),
+            owner_id: owner_id.into(),
+            work_from,
+            is_connected,
+            ..PersonalAgent::default()
+        })
+}
+
+#[test]
+fn personal_agents_only_me_means_nobody_but_the_owner() {
+    check(
+        "personal agents: under \"only me\" nobody but the owner gives it work, whatever their role",
+        (list_access(), personal_agent(), any::<bool>()),
+        |(list, mut agent, unset)| {
+            agent.work_from = (!unset).then_some(WorkFrom::OnlyMe);
+            if agent.owner_id == ME {
+                agent.owner_id = STRANGER.into();
+            }
+            // The list as it came, and then with me in every role on it, its owner included.
+            for (role, list) in [
+                ("as drawn", list.clone()),
+                ("viewer", as_role(&list, Some("viewer"), false)),
+                ("member", as_role(&list, Some("member"), false)),
+                ("admin", as_role(&list, Some("admin"), false)),
+                ("owner", as_role(&list, None, true)),
+            ] {
+                let verdict = may_give_work(ME, &agent, &list, &[]);
+                prop_assert!(!verdict.allowed, "allowed as {role}");
+                prop_assert!(verdict.reason.is_some(), "refused as {role} with no reason");
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn personal_agents_giving_work_needs_a_seat_and_the_owners_yes() {
+    check(
+        "personal agents: giving work needs a seat on the list and the owner's yes, and no more",
+        (list_access(), personal_agent()),
+        |(list, agent)| {
+            let agreed = agent.owner_id == ME || agent.work_from == Some(WorkFrom::EveryoneOnList);
+            let allowed = may_give_work(ME, &agent, &list, &[]).allowed;
+            prop_assert_eq!(allowed, has_explicit_list_role(ME, &list) && agreed);
+            if role_in_list(ME, &list) == Some(ListRole::Viewer) {
+                prop_assert!(!allowed, "a viewer gave it work");
+            }
+            prop_assert!(!may_give_work("", &agent, &list, &[]).allowed);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn personal_agents_only_the_owner_adds_one() {
+    check(
+        "personal agents: only its owner adds one, and only to a list they can edit",
+        (list_access(), personal_agent()),
+        |(list, agent)| {
+            let allowed = may_add(ME, &agent, &list).allowed;
+            prop_assert_eq!(
+                allowed,
+                has_explicit_list_role(ME, &list) && agent.owner_id == ME
+            );
+            prop_assert!(!may_add("", &agent, &list).allowed);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn personal_agents_the_picker_never_offers_what_would_be_refused() {
+    check(
+        "personal agents: the picker offers exactly what may be given work and is connected",
+        (list_access(), personal_agent()),
+        |(mut list, agent)| {
+            list.list_members.push(ListMembership {
+                user_id: agent.id.clone(),
+                role: Some("member".into()),
+                user: None,
+            });
+            let rows = picker(ME, std::slice::from_ref(&agent), &list, &[]);
+            prop_assert_eq!(rows.len(), 1);
+            let may = may_give_work(ME, &agent, &list, &[]).allowed;
+            prop_assert_eq!(rows[0].can_pick, may && agent.is_connected != Some(false));
+            prop_assert_eq!(rows[0].can_pick, rows[0].reason.is_none());
             Ok(())
         },
     );

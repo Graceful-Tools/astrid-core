@@ -48,6 +48,7 @@ pub mod orchestration;
 pub mod palette;
 pub mod parse;
 pub mod permissions;
+pub mod personal_agents;
 pub mod plurals;
 pub mod project_view;
 pub mod questions;

@@ -168,6 +168,13 @@ pub fn keys() -> Vec<String> {
             .map(|key| (*key).to_string()),
     );
 
+    // A personal agent's name, why it can't be given work, and its owner's setting (ADEV-1376).
+    keys.extend(
+        crate::personal_agents::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // The failures this core words itself (ADEV-1106).
     keys.extend(
         crate::envelope::CopyKey::ALL

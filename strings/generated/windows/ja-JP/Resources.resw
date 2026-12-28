@@ -259,6 +259,39 @@
   <data name="agent_modes.Text" xml:space="preserve">
     <value>エージェント</value>
   </data>
+  <data name="agents_personal_cannot_edit_list" xml:space="preserve">
+    <value>このリストのタスクは変更できません</value>
+  </data>
+  <data name="agents_personal_name" xml:space="preserve">
+    <value>{0}の{1}</value>
+  </data>
+  <data name="agents_personal_name_custom" xml:space="preserve">
+    <value>{0}のエージェント</value>
+  </data>
+  <data name="agents_personal_name_custom_no_owner" xml:space="preserve">
+    <value>個人用エージェント</value>
+  </data>
+  <data name="agents_personal_name_no_owner" xml:space="preserve">
+    <value>個人用{0}</value>
+  </data>
+  <data name="agents_personal_not_your_agent" xml:space="preserve">
+    <value>追加できるのは自分のエージェントだけです</value>
+  </data>
+  <data name="agents_personal_only_owner" xml:space="preserve">
+    <value>このエージェントに作業を依頼できるのは{0}だけです</value>
+  </data>
+  <data name="agents_personal_only_owner_no_name" xml:space="preserve">
+    <value>このエージェントに作業を依頼できるのは所有者だけです</value>
+  </data>
+  <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
+    <value>このリストの全員</value>
+  </data>
+  <data name="agents_personal_work_from_only_me" xml:space="preserve">
+    <value>自分のみ</value>
+  </data>
+  <data name="agents_personal_work_from_title" xml:space="preserve">
+    <value>作業を依頼できる人</value>
+  </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>接続済み</value>
   </data>

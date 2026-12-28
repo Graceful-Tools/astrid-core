@@ -952,6 +952,51 @@ pub enum Rule {
     /// `{ responder, prompt }`: `onDevice`, `server` (ask with `requestAstridResponse`) or
     /// `nobody`. In every build: the browser asks it after each message it sends.
     AstridReply(crate::astrid_reply::Message),
+    /// What to call a personal agent - [`crate::personal_agents::name`] (ADEV-1376). Answers
+    /// `{ chosen }`, or a pattern `key` with `owner` and `agent` as its arguments. `people` are the
+    /// people on the list it is shown on, so two Jons are told apart. In every build, as the four
+    /// rules below are.
+    PersonalAgentName {
+        agent: crate::personal_agents::PersonalAgent,
+        #[serde(default)]
+        people: Vec<crate::personal_agents::Person>,
+    },
+    /// The personal agents a "who" picker shows for one list, and why one can't be picked -
+    /// [`crate::personal_agents::picker`].
+    PersonalAgentPicker {
+        list: crate::permissions::ListAccess,
+        #[serde(default)]
+        actor_id: Option<String>,
+        #[serde(default)]
+        agents: Vec<crate::personal_agents::PersonalAgent>,
+        #[serde(default)]
+        people: Vec<crate::personal_agents::Person>,
+    },
+    /// The owner's "Who can give it work" setting as rows -
+    /// [`crate::personal_agents::work_from_setting`].
+    PersonalAgentWorkFrom {
+        #[serde(default)]
+        chosen: Option<crate::personal_agents::WorkFrom>,
+    },
+    /// May this person give a personal agent work on this list -
+    /// [`crate::personal_agents::may_give_work`]. Answers `{ allowed, reason }`. Nobody signed in
+    /// may not. Not for the shared built-in agents, which have no owner.
+    MayGiveWork {
+        agent: crate::personal_agents::PersonalAgent,
+        list: crate::permissions::ListAccess,
+        #[serde(default)]
+        actor_id: Option<String>,
+        #[serde(default)]
+        people: Vec<crate::personal_agents::Person>,
+    },
+    /// May this person put a personal agent on this list - [`crate::personal_agents::may_add`].
+    /// Answers `{ allowed, reason }`.
+    MayAddAgent {
+        agent: crate::personal_agents::PersonalAgent,
+        list: crate::permissions::ListAccess,
+        #[serde(default)]
+        actor_id: Option<String>,
+    },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
@@ -2232,6 +2277,43 @@ pub fn run(rule: Rule) -> Response {
         Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ListOpening(choice) => Response::ok(crate::list_opening::opening(choice)),
         Rule::AstridReply(message) => Response::ok(crate::astrid_reply::reply(&message)),
+        Rule::PersonalAgentName { agent, people } => {
+            Response::ok(crate::personal_agents::name(&agent, &people))
+        }
+        Rule::PersonalAgentPicker {
+            list,
+            actor_id,
+            agents,
+            people,
+        } => Response::ok(crate::personal_agents::picker(
+            actor_id.as_deref().unwrap_or_default(),
+            &agents,
+            &list,
+            &people,
+        )),
+        Rule::PersonalAgentWorkFrom { chosen } => {
+            Response::ok(crate::personal_agents::work_from_setting(chosen))
+        }
+        Rule::MayGiveWork {
+            agent,
+            list,
+            actor_id,
+            people,
+        } => Response::ok(crate::personal_agents::may_give_work(
+            actor_id.as_deref().unwrap_or_default(),
+            &agent,
+            &list,
+            &people,
+        )),
+        Rule::MayAddAgent {
+            agent,
+            list,
+            actor_id,
+        } => Response::ok(crate::personal_agents::may_add(
+            actor_id.as_deref().unwrap_or_default(),
+            &agent,
+            &list,
+        )),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }
