@@ -658,6 +658,15 @@
   <data name="chat_hide_messages" xml:space="preserve">
     <value>隱藏訊息</value>
   </data>
+  <data name="chat_messages_service_note" xml:space="preserve">
+    <value>你的組織在這裡為所有人執行 {0}，你不需要進行任何設定。</value>
+  </data>
+  <data name="chat_messages_service_offline" xml:space="preserve">
+    <value>{0} 目前無法回覆。你的訊息會一直等候，直到可以回覆。</value>
+  </data>
+  <data name="chat_messages_service_waiting" xml:space="preserve">
+    <value>正在等待 {0}…</value>
+  </data>
   <data name="chat_send" xml:space="preserve">
     <value>傳送</value>
   </data>

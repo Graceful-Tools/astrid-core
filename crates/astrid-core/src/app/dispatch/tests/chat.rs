@@ -530,6 +530,27 @@ async fn adev_1286_the_computers_state_is_one_line_per_conversation() {
     }
 }
 
+/// The organization's service answers for everyone: nobody chose "I run it", and the conversation
+/// still has a state to draw (ADEV-1377's `answeredBy`).
+#[tokio::test]
+async fn adev_1388_the_answer_says_when_the_organizations_service_answers() {
+    let app = app_with(StubTransport::new().push_json(
+        "/api/v1/chat/computer",
+        200,
+        json!({
+            "enabled": false,
+            "answeredBy": "service",
+            "computer": { "online": false, "lastSeenAt": null, "name": null },
+            "requests": [{ "messageId": "m1", "channelId": "c7", "state": "waiting",
+                           "agentName": null, "createdAt": "2026-12-28T00:00:00.000Z" }],
+        }),
+    ));
+    let answer = call(&app, json!({ "kind": "chatComputer", "channelId": "c7" })).await;
+    assert_eq!(answer["value"]["answeredBy"], "service", "{answer}");
+    assert_eq!(answer["value"]["enabled"], false);
+    assert_eq!(answer["value"]["status"]["state"], "waiting");
+}
+
 /// A server from before the choice has no such route, which is nobody's computer rather than an
 /// error on screen.
 #[tokio::test]

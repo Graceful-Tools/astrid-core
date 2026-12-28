@@ -86,6 +86,9 @@
     <string name="chat_computer_waiting">あなたのコンピュータを待っています…</string>
     <string name="chat_computer_which_agent">使用するエージェント</string>
     <string name="chat_hide_messages">メッセージを隠す</string>
+    <string name="chat_messages_service_note">ここでは組織が全員のために%1$sを運用しているため、設定は必要ありません。</string>
+    <string name="chat_messages_service_offline">%1$sは今、返信できません。返信できるようになるまでメッセージは保留されます。</string>
+    <string name="chat_messages_service_waiting">%1$sの返信を待っています…</string>
     <string name="chat_send">送信</string>
     <string name="chat_show_messages">メッセージを表示</string>
     <string name="chat_toggle_tasks">タスク</string>

@@ -658,6 +658,15 @@
   <data name="chat_hide_messages" xml:space="preserve">
     <value>메시지 숨기기</value>
   </data>
+  <data name="chat_messages_service_note" xml:space="preserve">
+    <value>조직에서 모두를 위해 {0} 서비스를 운영하므로 설정할 것이 없습니다.</value>
+  </data>
+  <data name="chat_messages_service_offline" xml:space="preserve">
+    <value>지금은 {0}의 답변을 받을 수 없습니다. 답변할 수 있을 때까지 메시지가 대기합니다.</value>
+  </data>
+  <data name="chat_messages_service_waiting" xml:space="preserve">
+    <value>{0}의 답변을 기다리는 중…</value>
+  </data>
   <data name="chat_send" xml:space="preserve">
     <value>보내기</value>
   </data>

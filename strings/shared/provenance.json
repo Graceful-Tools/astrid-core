@@ -593,6 +593,9 @@
     "chat.computer.install_agent",
     "chat.computer.model_note",
     "chat.computer.which_agent",
+    "chat.messages_service.note",
+    "chat.messages_service.offline",
+    "chat.messages_service.waiting",
     "tradeoff.very_good",
     "tradeoff.very_poor"
   ],

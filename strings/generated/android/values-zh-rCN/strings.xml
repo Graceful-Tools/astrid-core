@@ -86,6 +86,9 @@
     <string name="chat_computer_waiting">正在等待你的电脑…</string>
     <string name="chat_computer_which_agent">使用哪个智能体</string>
     <string name="chat_hide_messages">隐藏消息</string>
+    <string name="chat_messages_service_note">你的组织在这里为所有人运行 %1$s，你无需进行任何设置。</string>
+    <string name="chat_messages_service_offline">%1$s 目前无法回复。你的消息会一直等待，直到可以回复。</string>
+    <string name="chat_messages_service_waiting">正在等待 %1$s…</string>
     <string name="chat_send">发送</string>
     <string name="chat_show_messages">显示消息</string>
     <string name="chat_toggle_tasks">任务</string>

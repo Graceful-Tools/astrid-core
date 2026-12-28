@@ -385,6 +385,10 @@ impl ChatService {
 pub struct ComputerStatus {
     /// The person chose "I run it".
     pub enabled: bool,
+    /// `service` when this server's organization runs the assistant for everyone, so there is no
+    /// choice to make (ADEV-1388). Absent on every other server.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub answered_by: Option<String>,
     pub computer: Computer,
     /// The one line to draw, or none when nothing is open.
     pub status: Option<OpenMessage>,
@@ -411,9 +415,12 @@ pub struct OpenMessage {
 }
 
 #[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
 struct ComputerAnswer {
     #[serde(default)]
     enabled: bool,
+    #[serde(default)]
+    answered_by: Option<String>,
     #[serde(default)]
     computer: Computer,
     #[serde(default)]
@@ -431,6 +438,7 @@ impl From<ComputerAnswer> for ComputerStatus {
             .unwrap_or(0);
         ComputerStatus {
             enabled: answer.enabled,
+            answered_by: answer.answered_by,
             computer: answer.computer,
             status: (shown < open.len()).then(|| open.swap_remove(shown)),
         }
