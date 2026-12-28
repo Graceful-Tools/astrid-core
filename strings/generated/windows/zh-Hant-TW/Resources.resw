@@ -259,6 +259,39 @@
   <data name="agent_modes.Text" xml:space="preserve">
     <value>代理</value>
   </data>
+  <data name="agents_personal_cannot_edit_list" xml:space="preserve">
+    <value>你無法更改此清單中的任務</value>
+  </data>
+  <data name="agents_personal_name" xml:space="preserve">
+    <value>{0} 的 {1}</value>
+  </data>
+  <data name="agents_personal_name_custom" xml:space="preserve">
+    <value>{0} 的代理</value>
+  </data>
+  <data name="agents_personal_name_custom_no_owner" xml:space="preserve">
+    <value>個人代理</value>
+  </data>
+  <data name="agents_personal_name_no_owner" xml:space="preserve">
+    <value>個人 {0}</value>
+  </data>
+  <data name="agents_personal_not_your_agent" xml:space="preserve">
+    <value>你只能新增自己的代理</value>
+  </data>
+  <data name="agents_personal_only_owner" xml:space="preserve">
+    <value>只有 {0} 可以指派工作給此代理</value>
+  </data>
+  <data name="agents_personal_only_owner_no_name" xml:space="preserve">
+    <value>只有擁有者可以指派工作給此代理</value>
+  </data>
+  <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
+    <value>此清單中的所有人</value>
+  </data>
+  <data name="agents_personal_work_from_only_me" xml:space="preserve">
+    <value>僅自己</value>
+  </data>
+  <data name="agents_personal_work_from_title" xml:space="preserve">
+    <value>誰可以指派工作給它</value>
+  </data>
   <data name="agents_status_connected" xml:space="preserve">
     <value>已連接</value>
   </data>

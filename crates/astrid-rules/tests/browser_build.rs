@@ -269,6 +269,12 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "listOpening",
         // ADEV-1292: who answers a chat message as Astrid.
         "astridReply",
+        // ADEV-1376: personal agents, their names and who may give them work.
+        "personalAgentName",
+        "personalAgentPicker",
+        "personalAgentWorkFrom",
+        "mayGiveWork",
+        "mayAddAgent",
         "rows",
         "searchParse",
         "smartParse",

@@ -209,6 +209,17 @@
     "time.today"
   ],
   "authored": [
+    "agents.personal.cannot_edit_list",
+    "agents.personal.name",
+    "agents.personal.name_custom",
+    "agents.personal.name_custom_no_owner",
+    "agents.personal.name_no_owner",
+    "agents.personal.not_your_agent",
+    "agents.personal.only_owner",
+    "agents.personal.only_owner_no_name",
+    "agents.personal.work_from.everyone_on_list",
+    "agents.personal.work_from.only_me",
+    "agents.personal.work_from.title",
     "failure.cache",
     "failure.not_found",
     "failure.offline",

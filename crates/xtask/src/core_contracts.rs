@@ -55,6 +55,7 @@ pub const CORE_OWNED: &[&str] = &[
     "row-swipe.json",
     "list-opening.json",
     "astrid-reply.json",
+    "personal-agents.json",
     "status-filter.json",
 ];
 
@@ -4893,6 +4894,366 @@ pub fn astrid_reply_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `personal-agents.json` records (ADEV-1376): what a personal agent is called, who may
+/// give it work, who may add it, and what a picker shows.
+fn personal_agents_cases() -> Vec<Case> {
+    let person = |id: &str, name: &str| json!({ "id": id, "name": name, "email": format!("{id}@example.com") });
+    let jon = person("jon", "Jon Paris");
+    let cathy = person("cathy", "Cathy Lee");
+    let team = json!([jon, cathy]);
+    let with = |mut base: Value, extra: Value| {
+        for (key, value) in extra.as_object().expect("an object") {
+            base[key] = value.clone();
+        }
+        base
+    };
+    let claude = json!({ "id": "jons-claude", "ownerId": "jon", "kind": "claude" });
+    let copilot = json!({ "id": "cathys-copilot", "ownerId": "cathy", "kind": "copilot" });
+    let named = |agent: Value, people: Value| json!({ "kind": "personalAgentName", "agent": agent, "people": people });
+    let called = |key: &str, owner: Option<&str>, agent: Option<&str>| {
+        ok(json!({ "key": key, "owner": owner, "agent": agent }))
+    };
+
+    // Dana owns the list and Ed administers it; Jon and Cathy are members, Vic a viewer.
+    let list = json!({
+        "ownerId": "dana", "privacy": "PRIVATE",
+        "listMembers": [
+            { "userId": "ed", "role": "admin" },
+            { "userId": "jon", "role": "member" },
+            { "userId": "cathy", "role": "member" },
+            { "userId": "vic", "role": "viewer" },
+            { "userId": "jons-claude", "role": "member" },
+            { "userId": "cathys-copilot", "role": "member" },
+        ],
+    });
+    let shared = with(claude.clone(), json!({ "workFrom": "everyoneOnList" }));
+    let give = |actor: Option<&str>, agent: &Value, list: &Value| {
+        json!({
+            "kind": "mayGiveWork", "actorId": actor, "agent": agent, "list": list, "people": team,
+        })
+    };
+    let add = |actor: Option<&str>, agent: &Value, list: &Value| json!({ "kind": "mayAddAgent", "actorId": actor, "agent": agent, "list": list });
+    let yes = || ok(json!({ "allowed": true }));
+    let no = |code: &str, key: &str| {
+        ok(json!({ "allowed": false, "reason": { "code": code, "key": key } }))
+    };
+    let only_jon = || {
+        ok(json!({
+            "allowed": false,
+            "reason": { "code": "ownerOnly", "key": "agents.personal.only_owner", "owner": "Jon" },
+        }))
+    };
+    let cannot_edit = || no("cannotEditList", "agents.personal.cannot_edit_list");
+    let public =
+        |kind: &str| json!({ "ownerId": "dana", "privacy": "PUBLIC", "publicListType": kind });
+
+    let name = "personalAgentName";
+    let work = "mayGiveWork";
+    let adds = "mayAddAgent";
+    let picks = "personalAgentPicker";
+    vec![
+        // ── What it is called ───────────────────────────────────────────────────────────────
+        case(
+            "name/the-owners-first-name-and-the-kind",
+            name,
+            named(claude.clone(), team.clone()),
+            called("agents.personal.name", Some("Jon"), Some("Claude")),
+        ),
+        case(
+            "name/the-owner-sent-with-the-agent-is-enough",
+            name,
+            named(with(copilot.clone(), json!({ "owner": cathy })), json!([])),
+            called("agents.personal.name", Some("Cathy"), Some("Copilot")),
+        ),
+        case(
+            "name/the-one-its-owner-chose-with-the-owner-beside-it",
+            name,
+            named(
+                with(claude.clone(), json!({ "name": "  Night   shift " })),
+                team.clone(),
+            ),
+            ok(json!({ "chosen": "Night shift", "owner": "Jon" })),
+        ),
+        case(
+            "name/a-blank-one-is-not-chosen",
+            name,
+            named(with(claude.clone(), json!({ "name": "  " })), team.clone()),
+            called("agents.personal.name", Some("Jon"), Some("Claude")),
+        ),
+        case(
+            "name/two-people-share-a-first-name",
+            name,
+            named(claude.clone(), json!([jon, person("jon2", "jon Smith")])),
+            called("agents.personal.name", Some("Jon Paris"), Some("Claude")),
+        ),
+        case(
+            "name/two-people-share-the-whole-name",
+            name,
+            named(claude.clone(), json!([jon, person("jon2", "Jon Paris")])),
+            called(
+                "agents.personal.name",
+                Some("jon@example.com"),
+                Some("Claude"),
+            ),
+        ),
+        case(
+            "name/an-owner-with-no-name-goes-by-email",
+            name,
+            named(
+                claude.clone(),
+                json!([{ "id": "jon", "name": "", "email": "jon@example.com" }]),
+            ),
+            called(
+                "agents.personal.name",
+                Some("jon@example.com"),
+                Some("Claude"),
+            ),
+        ),
+        case(
+            "name/an-owner-nothing-is-known-of",
+            name,
+            named(claude.clone(), json!([])),
+            ok(json!({ "key": "agents.personal.name_no_owner", "agent": "Claude" })),
+        ),
+        case(
+            "name/a-custom-agent-has-no-product-name",
+            name,
+            named(
+                with(claude.clone(), json!({ "kind": "custom" })),
+                team.clone(),
+            ),
+            ok(json!({ "key": "agents.personal.name_custom", "owner": "Jon" })),
+        ),
+        case(
+            "name/a-kind-this-build-does-not-know-is-custom",
+            name,
+            named(
+                with(claude.clone(), json!({ "kind": "somethingNew" })),
+                json!([]),
+            ),
+            ok(json!({ "key": "agents.personal.name_custom_no_owner" })),
+        ),
+        // ── Who may give it work ────────────────────────────────────────────────────────────
+        case(
+            "work/its-owner",
+            work,
+            give(Some("jon"), &claude, &list),
+            yes(),
+        ),
+        case(
+            "work/only-me-is-the-default/another-member",
+            work,
+            give(Some("cathy"), &claude, &list),
+            only_jon(),
+        ),
+        case(
+            "work/only-me/the-lists-owner-gets-no-exception",
+            work,
+            give(Some("dana"), &claude, &list),
+            only_jon(),
+        ),
+        case(
+            "work/only-me/an-admin-gets-no-exception",
+            work,
+            give(Some("ed"), &claude, &list),
+            only_jon(),
+        ),
+        case(
+            "work/only-me/said-out-loud",
+            work,
+            give(
+                Some("cathy"),
+                &with(claude.clone(), json!({ "workFrom": "onlyMe" })),
+                &list,
+            ),
+            only_jon(),
+        ),
+        case(
+            "work/a-setting-this-build-does-not-know-is-only-me",
+            work,
+            give(
+                Some("cathy"),
+                &with(claude.clone(), json!({ "workFrom": "somethingNew" })),
+                &list,
+            ),
+            only_jon(),
+        ),
+        case(
+            "work/only-me/an-owner-with-no-name",
+            work,
+            json!({ "kind": work, "actorId": "cathy", "agent": claude, "list": list }),
+            no("ownerOnly", "agents.personal.only_owner_no_name"),
+        ),
+        case(
+            "work/everyone-on-this-list/another-member",
+            work,
+            give(Some("cathy"), &shared, &list),
+            yes(),
+        ),
+        case(
+            "work/everyone-on-this-list/a-viewer-never",
+            work,
+            give(Some("vic"), &shared, &list),
+            cannot_edit(),
+        ),
+        case(
+            "work/everyone-on-this-list/somebody-not-on-it",
+            work,
+            give(Some("sam"), &shared, &list),
+            cannot_edit(),
+        ),
+        case(
+            "work/everyone-on-this-list/a-passer-by-on-a-public-collaborative-list",
+            work,
+            give(Some("sam"), &shared, &public("collaborative")),
+            cannot_edit(),
+        ),
+        case(
+            "work/its-owner-where-they-only-view",
+            work,
+            give(
+                Some("jon"),
+                &claude,
+                &json!({
+                    "ownerId": "dana", "privacy": "PRIVATE",
+                    "listMembers": [{ "userId": "jon", "role": "viewer" }],
+                }),
+            ),
+            cannot_edit(),
+        ),
+        case(
+            "work/its-owner-off-the-list",
+            work,
+            give(Some("jon"), &claude, &public("copy_only")),
+            cannot_edit(),
+        ),
+        case(
+            "work/nobody-signed-in",
+            work,
+            give(None, &shared, &list),
+            cannot_edit(),
+        ),
+        case(
+            "work/nobody-is-not-the-owner-of-a-list-with-no-owner",
+            work,
+            give(None, &json!({ "id": "a", "ownerId": "" }), &json!({})),
+            cannot_edit(),
+        ),
+        // ── Who may add it ──────────────────────────────────────────────────────────────────
+        case(
+            "add/their-own-as-an-ordinary-member",
+            adds,
+            add(Some("jon"), &claude, &list),
+            yes(),
+        ),
+        case(
+            "add/somebody-elses-even-as-the-lists-owner",
+            adds,
+            add(Some("dana"), &claude, &list),
+            no("notYourAgent", "agents.personal.not_your_agent"),
+        ),
+        case(
+            "add/somebody-elses-open-to-everyone-is-still-not-theirs",
+            adds,
+            add(Some("cathy"), &shared, &list),
+            no("notYourAgent", "agents.personal.not_your_agent"),
+        ),
+        case(
+            "add/their-own-as-a-viewer",
+            adds,
+            add(
+                Some("vic"),
+                &json!({ "id": "vics", "ownerId": "vic", "kind": "codex" }),
+                &list,
+            ),
+            cannot_edit(),
+        ),
+        // ── What the picker shows ───────────────────────────────────────────────────────────
+        case(
+            "picker/mine-first-and-why-the-other-cannot-be-picked",
+            picks,
+            json!({
+                "kind": picks, "actorId": "jon", "list": list, "people": team,
+                "agents": [
+                    copilot, claude,
+                    { "id": "not-on-the-list", "ownerId": "jon", "kind": "codex" },
+                ],
+            }),
+            ok(json!([
+                {
+                    "id": "jons-claude", "kind": "claude", "isMine": true, "canPick": true,
+                    "name": { "key": "agents.personal.name", "owner": "Jon", "agent": "Claude" },
+                },
+                {
+                    "id": "cathys-copilot", "kind": "copilot", "isMine": false, "canPick": false,
+                    "name": { "key": "agents.personal.name", "owner": "Cathy", "agent": "Copilot" },
+                    "reason": { "code": "ownerOnly", "key": "agents.personal.only_owner", "owner": "Cathy" },
+                },
+            ])),
+        ),
+        case(
+            "picker/open-to-everyone-but-not-connected",
+            picks,
+            json!({
+                "kind": picks, "actorId": "cathy", "list": list, "people": team,
+                "agents": [with(shared.clone(), json!({ "isConnected": false })), copilot],
+            }),
+            ok(json!([
+                { "id": "cathys-copilot", "isMine": true, "canPick": true },
+                {
+                    "id": "jons-claude", "isMine": false, "canPick": false,
+                    "reason": { "code": "notConnected", "key": "agents.status.not_connected" },
+                },
+            ])),
+        ),
+        case(
+            "picker/two-owners-with-one-first-name-are-told-apart",
+            picks,
+            json!({
+                "kind": picks, "actorId": "dana", "list": list,
+                "agents": [
+                    with(claude.clone(), json!({ "owner": jon })),
+                    { "id": "cathys-copilot", "ownerId": "jon2", "kind": "claude", "owner": { "name": "Jon Smith" } },
+                ],
+            }),
+            ok(json!([
+                { "id": "jons-claude", "name": { "owner": "Jon Paris" }, "reason": { "owner": "Jon Paris" } },
+                { "id": "cathys-copilot", "name": { "owner": "Jon Smith" }, "reason": { "owner": "Jon Smith" } },
+            ])),
+        ),
+        // ── The owner's setting ─────────────────────────────────────────────────────────────
+        case(
+            "setting/only-me-unless-chosen",
+            "personalAgentWorkFrom",
+            json!({ "kind": "personalAgentWorkFrom" }),
+            ok(json!({
+                "titleKey": "agents.personal.work_from.title",
+                "choices": [
+                    { "value": "onlyMe", "titleKey": "agents.personal.work_from.only_me", "isSelected": true },
+                    { "value": "everyoneOnList", "titleKey": "agents.personal.work_from.everyone_on_list", "isSelected": false },
+                ],
+            })),
+        ),
+        case(
+            "setting/everyone-chosen",
+            "personalAgentWorkFrom",
+            json!({ "kind": "personalAgentWorkFrom", "chosen": "everyoneOnList" }),
+            ok(json!({ "choices": [{ "isSelected": false }, { "isSelected": true }] })),
+        ),
+    ]
+}
+
+/// The text of `personal-agents.json` (ADEV-1376).
+pub fn personal_agents_fixture() -> Result<String, String> {
+    render(
+        personal_agents_cases(),
+        "crates/astrid-rules/src/personal_agents.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/personal_agents.rs — core-first (ADEV-1376). A personal agent belongs to one person. Its owner may give it work where they can edit tasks; anyone else who can edit may only when the owner chose everyone on this list, and a list's owner and admins get no exception. docs/CONTRACTS.md, the ADEV-1376 section.",
+        }),
+    )
+}
+
 /// The cases `composer.json` records (ADEV-943): what the add-task input shows and does on each
 /// surface — the gate, the prompt, the sheet's rows and what follows a create.
 fn composer_cases() -> Vec<Case> {
@@ -6287,6 +6648,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("row-swipe.json", row_swipe_fixture()?),
         ("list-opening.json", list_opening_fixture()?),
         ("astrid-reply.json", astrid_reply_fixture()?),
+        ("personal-agents.json", personal_agents_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
     ])
 }

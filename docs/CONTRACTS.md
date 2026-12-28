@@ -2614,6 +2614,41 @@ trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nea
   `gesture.swipe-commit-distance`, `gesture.swipe-commit-predicted`), and the drawer's swipe uses
   them. The fixture's `thresholds` names them.
 
+### Personal agents: their name, and who may give them work (ADEV-1376)
+
+`personal_agents`; fixture `contracts/fixtures/personal-agents.json` (generated here; in the browser
+build too). "Jon's Claude" belongs to Jon and runs on his computer and plan, so Jon decides who may
+give it work, list by list (Jon, 2026-12-28). The shared built-in agents (`claude@` and the rest) have
+no owner, are not asked about here, and keep their rules.
+
+An agent is `{ id, ownerId, owner, kind, name, workFrom, isConnected }`. `workFrom` is the owner's
+choice **for the list being asked about**.
+
+| Rule | Answers |
+|---|---|
+| `mayGiveWork` (`actorId`, `agent`, `list`, `people`) | `{ allowed, reason }` |
+| `mayAddAgent` (`actorId`, `agent`, `list`) | `{ allowed, reason }` |
+| `personalAgentPicker` (`actorId`, `agents`, `list`, `people`) | the rows to show, each with `canPick` and `reason` |
+| `personalAgentName` (`agent`, `people`) | `{ chosen, owner }`, or a pattern `key` with `owner` and `agent` |
+| `personalAgentWorkFrom` (`chosen`) | the owner's setting as rows |
+
+- **Giving it work.** The owner may, where they can edit tasks. Anyone else who can edit may only when
+  the owner chose `everyoneOnList`. The list's owner and admins get **no** exception. Missing or
+  unknown settings read as `onlyMe`.
+- **A viewer never may**, its owner included. This asks for a real role (`has_explicit_list_role`), not
+  `can_edit_tasks`, which also lets a passer-by add tasks to a public collaborative list.
+- **Another agent** handing work over is judged as itself, so it needs the owner's yes too.
+- **Adding it to a list**: its owner, on a list they can edit. Nobody adds somebody else's.
+- **A task on several lists** is asked one list at a time: the owner's yes on one says nothing about
+  another.
+- **The picker** shows the ones that are on the list (as ADEV-1190 settled), mine first. One that
+  can't be picked stays, with the reason. An agent known to have no connection can't be picked.
+- **The name** is the owner's first name and the kind; the full name when somebody else in `people`
+  shares the first; the email address when they share both, or there is no name. `owner` comes beside a
+  chosen name too, because anybody may call their agent "Jon's Claude". The pattern is translated
+  whole. French and Russian put the owner in brackets, since names elide or decline there.
+- **The words** are `agents.personal.*` in `strings/`.
+
 ### Who answers a chat message as Astrid (ADEV-1292)
 
 `astrid_reply`; rule `astridReply`; fixture `contracts/fixtures/astrid-reply.json` (generated here;
