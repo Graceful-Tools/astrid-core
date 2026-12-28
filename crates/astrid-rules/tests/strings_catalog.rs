@@ -261,6 +261,45 @@ fn the_messages_setup_words_take_the_chosen_agents_name_adev1392() {
     }
 }
 
+/// ADEV-1388: a server whose organization runs the assistant for everyone. The words name the
+/// assistant, which a branded server renames, and nobody's computer or model provider.
+#[test]
+fn the_messages_service_words_name_only_the_assistant_adev1388() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let (catalog, sources, english) = (json("catalog.json"), json("sources.json"), json("en.json"));
+    for word in ["note", "offline", "waiting"] {
+        let key = format!("chat.messages_service.{word}");
+        assert_eq!(
+            sources["keys"][&key]["web"],
+            serde_json::json!([format!("chat.messagesService.{word}")]),
+            "{key}"
+        );
+        assert_eq!(
+            catalog["keys"][&key]["args"],
+            serde_json::json!(["agent"]),
+            "{key}"
+        );
+        for locale in locales() {
+            let words = json(&format!("{locale}.json"));
+            let text = words[&key].as_str().unwrap_or_default();
+            assert!(text.contains("{agent}"), "{locale} {key}: {text:?}");
+            assert!(
+                locale == "en" || text != english[&key],
+                "{locale} still says {key} in English"
+            );
+            for fixed in ["Astrid", "Claude", "computer", "Computer"] {
+                assert!(
+                    !text.contains(fixed),
+                    "{locale} {key} says {fixed}: {text:?}"
+                );
+            }
+        }
+    }
+}
+
 /// ADEV-1331: a first load that failed says so (ADEV-1326, ADEV-1328), in Apple's words where web's
 /// translation differs.
 #[test]

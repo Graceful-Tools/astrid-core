@@ -86,6 +86,9 @@
     <string name="chat_computer_waiting">In attesa del tuo computer…</string>
     <string name="chat_computer_which_agent">Quale agente</string>
     <string name="chat_hide_messages">Nascondi messaggi</string>
+    <string name="chat_messages_service_note">La tua organizzazione gestisce %1$s qui per tutti: non devi configurare nulla.</string>
+    <string name="chat_messages_service_offline">%1$s non sta rispondendo in questo momento. Il tuo messaggio resterà in attesa.</string>
+    <string name="chat_messages_service_waiting">In attesa di %1$s…</string>
     <string name="chat_send">Invia</string>
     <string name="chat_show_messages">Mostra messaggi</string>
     <string name="chat_toggle_tasks">Attività</string>

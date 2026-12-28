@@ -77,6 +77,21 @@
     "chat.computer.waiting": {},
     "chat.computer.which_agent": {},
     "chat.hide_messages": {},
+    "chat.messages_service.note": {
+      "args": [
+        "agent"
+      ]
+    },
+    "chat.messages_service.offline": {
+      "args": [
+        "agent"
+      ]
+    },
+    "chat.messages_service.waiting": {
+      "args": [
+        "agent"
+      ]
+    },
     "chat.send": {},
     "chat.show_messages": {},
     "chat.toggle.tasks": {},

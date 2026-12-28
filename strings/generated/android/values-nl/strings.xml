@@ -86,6 +86,9 @@
     <string name="chat_computer_waiting">Wachten op je computer…</string>
     <string name="chat_computer_which_agent">Welke agent</string>
     <string name="chat_hide_messages">Berichten verbergen</string>
+    <string name="chat_messages_service_note">Je organisatie beheert %1$s hier voor iedereen, dus je hoeft niets in te stellen.</string>
+    <string name="chat_messages_service_offline">%1$s antwoordt nu niet. Je bericht wacht tot het weer kan.</string>
+    <string name="chat_messages_service_waiting">Wachten op %1$s…</string>
     <string name="chat_send">Verzenden</string>
     <string name="chat_show_messages">Berichten tonen</string>
     <string name="chat_toggle_tasks">Taken</string>

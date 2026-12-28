@@ -658,6 +658,15 @@
   <data name="chat_hide_messages" xml:space="preserve">
     <value>Masquer les messages</value>
   </data>
+  <data name="chat_messages_service_note" xml:space="preserve">
+    <value>Votre organisation gère {0} ici pour tout le monde : vous n'avez rien à configurer.</value>
+  </data>
+  <data name="chat_messages_service_offline" xml:space="preserve">
+    <value>{0} ne répond pas pour le moment. Votre message attendra son retour.</value>
+  </data>
+  <data name="chat_messages_service_waiting" xml:space="preserve">
+    <value>En attente de {0}…</value>
+  </data>
   <data name="chat_send" xml:space="preserve">
     <value>Envoyer</value>
   </data>

@@ -401,6 +401,21 @@
         "navigation.hideMessages"
       ]
     },
+    "chat.messages_service.note": {
+      "web": [
+        "chat.messagesService.note"
+      ]
+    },
+    "chat.messages_service.offline": {
+      "web": [
+        "chat.messagesService.offline"
+      ]
+    },
+    "chat.messages_service.waiting": {
+      "web": [
+        "chat.messagesService.waiting"
+      ]
+    },
     "chat.send": {
       "ios": "chat.send",
       "web": [
