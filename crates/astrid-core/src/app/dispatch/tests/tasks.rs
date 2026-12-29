@@ -713,6 +713,25 @@ async fn the_blocker_picker_asks_the_server_then_the_cache() {
     assert_eq!(titles, vec!["Cached offline task"], "{offline}");
 }
 
+/// ADEV-1449: a result found online carries its short id, as one from the cache does.
+#[tokio::test]
+async fn adev_1449_a_server_search_hit_keeps_its_identifier() {
+    let app = app_with(StubTransport::new().push_json(
+        "/api/v1/search",
+        200,
+        json!({ "tasks": [{ "id": "s1", "title": "Order the paint", "identifier": "ADEV-42" }] }),
+    ));
+    let found = call(
+        &app,
+        json!({ "kind": "taskBlockerCandidates", "taskId": "t1", "query": "adev-42" }),
+    )
+    .await;
+    assert_eq!(
+        found["value"]["candidates"][0]["identifier"], "ADEV-42",
+        "{found}"
+    );
+}
+
 /// Neighbours first means the task's own lists, as web ranks (`rankBlockerCandidates` is given
 /// `task.lists`) — not every list on its board.
 #[tokio::test]

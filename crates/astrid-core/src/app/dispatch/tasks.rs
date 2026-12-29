@@ -1821,6 +1821,10 @@ async fn server_search(app: &App, query: &str) -> Option<Vec<crate::model::Task>
             .filter_map(|hit| {
                 let id = hit.get("id")?.as_str()?;
                 let mut task = crate::model::Task::new(id, hit.get("title")?.as_str()?);
+                task.identifier = hit
+                    .get("identifier")
+                    .and_then(|identifier| identifier.as_str())
+                    .map(str::to_string);
                 task.completed = hit
                     .get("completed")
                     .and_then(|done| done.as_bool())
