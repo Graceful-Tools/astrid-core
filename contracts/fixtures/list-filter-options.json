@@ -9,6 +9,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -39,6 +40,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -69,6 +71,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -111,6 +114,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -147,6 +151,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -170,7 +175,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -219,6 +270,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -243,6 +295,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -304,6 +357,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -334,6 +388,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -364,6 +419,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -406,6 +462,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -442,6 +499,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -465,7 +523,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -514,6 +618,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -538,6 +643,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -602,6 +708,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -632,6 +739,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -662,6 +770,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -704,6 +813,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -740,6 +850,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -763,7 +874,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -812,6 +969,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -836,6 +994,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -904,6 +1063,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -934,6 +1094,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -964,6 +1125,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -1006,6 +1168,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -1042,6 +1205,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -1065,7 +1229,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -1114,6 +1324,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -1138,6 +1349,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -1206,6 +1418,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -1236,6 +1449,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -1266,6 +1480,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -1308,6 +1523,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -1344,6 +1560,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -1367,7 +1584,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -1416,6 +1679,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -1446,6 +1710,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -1508,6 +1773,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -1538,6 +1804,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -1568,6 +1835,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -1610,6 +1878,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -1646,6 +1915,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -1669,7 +1939,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -1718,6 +2034,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -1756,6 +2073,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -1832,6 +2150,7 @@
           "groups": [
             {
               "field": "filterCompletion",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterCompletion",
@@ -1862,6 +2181,7 @@
             },
             {
               "field": "filterAssignee",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignee",
@@ -1892,6 +2212,7 @@
             },
             {
               "field": "filterDueDate",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterDueDate",
@@ -1934,6 +2255,7 @@
             },
             {
               "field": "filterPriority",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterPriority",
@@ -1970,6 +2292,7 @@
             },
             {
               "field": "filterAssignedBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterAssignedBy",
@@ -1993,7 +2316,53 @@
               "titleKey": "lists.assigned_by"
             },
             {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
               "field": "filterRepeating",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterRepeating",
@@ -2042,6 +2411,7 @@
             },
             {
               "field": "filterInLists",
+              "kind": "single",
               "picks": [
                 {
                   "field": "filterInLists",
@@ -2066,6 +2436,7 @@
             },
             {
               "field": "sortBy",
+              "kind": "single",
               "picks": [
                 {
                   "field": "sortBy",
@@ -2120,6 +2491,1879 @@
         }
       },
       "rule": "rows::filter_picks::options"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "groups": [
+            {
+              "field": "filterCompletion",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterCompletion",
+                  "isSelected": true,
+                  "titleKey": "lists.incomplete_completed_recently",
+                  "value": "default"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.completed",
+                  "value": "completed"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.incomplete",
+                  "value": "incomplete"
+                }
+              ],
+              "titleKey": "lists.task_completion"
+            },
+            {
+              "field": "filterAssignee",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignee",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "assignee.unassigned",
+                  "value": "unassigned"
+                }
+              ],
+              "titleKey": "tasks.assignee"
+            },
+            {
+              "field": "filterDueDate",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterDueDate",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.overdue",
+                  "value": "overdue"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "time.today",
+                  "value": "today"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_week",
+                  "value": "this_week"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_month",
+                  "value": "this_month"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.no_date",
+                  "value": "no_date"
+                }
+              ],
+              "titleKey": "tasks.due_date"
+            },
+            {
+              "field": "filterPriority",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterPriority",
+                  "isSelected": true,
+                  "titleKey": "lists.all_priorities",
+                  "value": "all"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.highest_priority",
+                  "value": "3"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.high_priority",
+                  "value": "2"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.medium_priority",
+                  "value": "1"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.low_priority",
+                  "value": "0"
+                }
+              ],
+              "titleKey": "tasks.priority"
+            },
+            {
+              "field": "filterAssignedBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                }
+              ],
+              "titleKey": "lists.assigned_by"
+            },
+            {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "showAll": {
+                  "titleKey": "filter.states.show_all",
+                  "value": null
+                },
+                "summary": {
+                  "shown": 4,
+                  "titleKey": "filter.states.shown",
+                  "total": 6
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": false,
+                    "title": "Waiting",
+                    "value": "__done__"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "waiting,__done__,__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "waiting,__done__,ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Building",
+                    "value": "waiting,__done__,doing"
+                  },
+                  {
+                    "id": "custom-qa",
+                    "isShown": true,
+                    "title": "QA",
+                    "value": "waiting,__done__,custom-qa"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": false,
+                    "title": "Done",
+                    "value": "waiting"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
+              "field": "filterRepeating",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterRepeating",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "lists.not_repeating",
+                  "value": "not_repeating"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.daily",
+                  "value": "daily"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.weekly",
+                  "value": "weekly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.monthly",
+                  "value": "monthly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.yearly",
+                  "value": "yearly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.custom",
+                  "value": "custom"
+                }
+              ],
+              "titleKey": "lists.repeating"
+            },
+            {
+              "field": "filterInLists",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterInLists",
+                  "isSelected": true,
+                  "titleKey": "lists.all_tasks",
+                  "value": "dont_filter"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.in_any_list",
+                  "value": "in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.not_in_any_list",
+                  "value": "not_in_list"
+                }
+              ],
+              "titleKey": "lists.list_membership"
+            },
+            {
+              "field": "sortBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "sortBy",
+                  "isSelected": true,
+                  "titleKey": "lists.auto",
+                  "value": "auto"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.manual",
+                  "value": "manual"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.due_date",
+                  "value": "when"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "tasks.priority",
+                  "value": "priority"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.created_date",
+                  "value": "createdAt"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.recently_completed",
+                  "value": "completedAt"
+                }
+              ],
+              "titleKey": "lists.sort_by"
+            }
+          ],
+          "isFiltered": true
+        }
+      },
+      "name": "board-state/the-boards-own-columns-with-two-hidden",
+      "request": {
+        "customStates": [
+          {
+            "name": "QA",
+            "order": 1,
+            "role": "custom-qa"
+          },
+          {
+            "name": "Building",
+            "order": 0,
+            "role": "doing"
+          }
+        ],
+        "kind": "listFilterOptions",
+        "list": {
+          "filterHiddenStatuses": "waiting,__done__",
+          "id": "l1",
+          "name": "Work"
+        }
+      },
+      "rule": "rows::filter_picks::options"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "groups": [
+            {
+              "field": "filterCompletion",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterCompletion",
+                  "isSelected": true,
+                  "titleKey": "lists.incomplete_completed_recently",
+                  "value": "default"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.completed",
+                  "value": "completed"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.incomplete",
+                  "value": "incomplete"
+                }
+              ],
+              "titleKey": "lists.task_completion"
+            },
+            {
+              "field": "filterAssignee",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignee",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "assignee.unassigned",
+                  "value": "unassigned"
+                }
+              ],
+              "titleKey": "tasks.assignee"
+            },
+            {
+              "field": "filterDueDate",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterDueDate",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.overdue",
+                  "value": "overdue"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "time.today",
+                  "value": "today"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_week",
+                  "value": "this_week"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_month",
+                  "value": "this_month"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.no_date",
+                  "value": "no_date"
+                }
+              ],
+              "titleKey": "tasks.due_date"
+            },
+            {
+              "field": "filterPriority",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterPriority",
+                  "isSelected": true,
+                  "titleKey": "lists.all_priorities",
+                  "value": "all"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.highest_priority",
+                  "value": "3"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.high_priority",
+                  "value": "2"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.medium_priority",
+                  "value": "1"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.low_priority",
+                  "value": "0"
+                }
+              ],
+              "titleKey": "tasks.priority"
+            },
+            {
+              "field": "filterAssignedBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                }
+              ],
+              "titleKey": "lists.assigned_by"
+            },
+            {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "showAll": {
+                  "titleKey": "filter.states.show_all",
+                  "value": null
+                },
+                "summary": {
+                  "shown": 4,
+                  "titleKey": "filter.states.shown",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": false,
+                    "title": "Waiting",
+                    "value": null
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "waiting,__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "waiting,ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "waiting,doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "waiting,__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
+              "field": "filterRepeating",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterRepeating",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "lists.not_repeating",
+                  "value": "not_repeating"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.daily",
+                  "value": "daily"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.weekly",
+                  "value": "weekly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.monthly",
+                  "value": "monthly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.yearly",
+                  "value": "yearly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.custom",
+                  "value": "custom"
+                }
+              ],
+              "titleKey": "lists.repeating"
+            },
+            {
+              "field": "filterInLists",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterInLists",
+                  "isSelected": true,
+                  "titleKey": "lists.all_tasks",
+                  "value": "dont_filter"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.in_any_list",
+                  "value": "in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.not_in_any_list",
+                  "value": "not_in_list"
+                }
+              ],
+              "titleKey": "lists.list_membership"
+            },
+            {
+              "field": "sortBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "sortBy",
+                  "isSelected": true,
+                  "titleKey": "lists.auto",
+                  "value": "auto"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.manual",
+                  "value": "manual"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.due_date",
+                  "value": "when"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "tasks.priority",
+                  "value": "priority"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.created_date",
+                  "value": "createdAt"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.recently_completed",
+                  "value": "completedAt"
+                }
+              ],
+              "titleKey": "lists.sort_by"
+            }
+          ],
+          "isFiltered": true
+        }
+      },
+      "name": "board-state/the-last-hidden-one-clears-to-null",
+      "request": {
+        "kind": "listFilterOptions",
+        "list": {
+          "filterHiddenStatuses": "waiting",
+          "id": "l1",
+          "name": "Work"
+        }
+      },
+      "rule": "rows::filter_picks::options"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "groups": [
+            {
+              "field": "filterCompletion",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterCompletion",
+                  "isSelected": true,
+                  "titleKey": "lists.incomplete_completed_recently",
+                  "value": "default"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.completed",
+                  "value": "completed"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.incomplete",
+                  "value": "incomplete"
+                }
+              ],
+              "titleKey": "lists.task_completion"
+            },
+            {
+              "field": "filterAssignee",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignee",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "assignee.unassigned",
+                  "value": "unassigned"
+                }
+              ],
+              "titleKey": "tasks.assignee"
+            },
+            {
+              "field": "filterDueDate",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterDueDate",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.overdue",
+                  "value": "overdue"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "time.today",
+                  "value": "today"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_week",
+                  "value": "this_week"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_month",
+                  "value": "this_month"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.no_date",
+                  "value": "no_date"
+                }
+              ],
+              "titleKey": "tasks.due_date"
+            },
+            {
+              "field": "filterPriority",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterPriority",
+                  "isSelected": true,
+                  "titleKey": "lists.all_priorities",
+                  "value": "all"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.highest_priority",
+                  "value": "3"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.high_priority",
+                  "value": "2"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.medium_priority",
+                  "value": "1"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.low_priority",
+                  "value": "0"
+                }
+              ],
+              "titleKey": "tasks.priority"
+            },
+            {
+              "field": "filterAssignedBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                }
+              ],
+              "titleKey": "lists.assigned_by"
+            },
+            {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "showAll": {
+                  "titleKey": "filter.states.show_all",
+                  "value": null
+                },
+                "summary": {
+                  "shown": 1,
+                  "title": "Waiting",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "__inbox__,ready,doing,__done__,waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": false,
+                    "title": "Ideas/Inbox",
+                    "value": "ready,doing,__done__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": false,
+                    "title": "Ready",
+                    "value": "__inbox__,doing,__done__"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": false,
+                    "title": "Doing",
+                    "value": "__inbox__,ready,__done__"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": false,
+                    "title": "Done",
+                    "value": "__inbox__,ready,doing"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
+              "field": "filterRepeating",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterRepeating",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "lists.not_repeating",
+                  "value": "not_repeating"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.daily",
+                  "value": "daily"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.weekly",
+                  "value": "weekly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.monthly",
+                  "value": "monthly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.yearly",
+                  "value": "yearly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.custom",
+                  "value": "custom"
+                }
+              ],
+              "titleKey": "lists.repeating"
+            },
+            {
+              "field": "filterInLists",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterInLists",
+                  "isSelected": true,
+                  "titleKey": "lists.all_tasks",
+                  "value": "dont_filter"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.in_any_list",
+                  "value": "in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.not_in_any_list",
+                  "value": "not_in_list"
+                }
+              ],
+              "titleKey": "lists.list_membership"
+            },
+            {
+              "field": "sortBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "sortBy",
+                  "isSelected": true,
+                  "titleKey": "lists.auto",
+                  "value": "auto"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.manual",
+                  "value": "manual"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.due_date",
+                  "value": "when"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "tasks.priority",
+                  "value": "priority"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.created_date",
+                  "value": "createdAt"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.recently_completed",
+                  "value": "completedAt"
+                }
+              ],
+              "titleKey": "lists.sort_by"
+            }
+          ],
+          "isFiltered": true
+        }
+      },
+      "name": "board-state/only-one-shown-says-its-name",
+      "request": {
+        "kind": "listFilterOptions",
+        "list": {
+          "filterHiddenStatuses": "__inbox__,ready,doing,__done__",
+          "id": "l1",
+          "name": "Work"
+        }
+      },
+      "rule": "rows::filter_picks::options"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "groups": [
+            {
+              "field": "filterCompletion",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterCompletion",
+                  "isSelected": true,
+                  "titleKey": "lists.incomplete_completed_recently",
+                  "value": "default"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.completed",
+                  "value": "completed"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.incomplete",
+                  "value": "incomplete"
+                }
+              ],
+              "titleKey": "lists.task_completion"
+            },
+            {
+              "field": "filterAssignee",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignee",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "assignee.unassigned",
+                  "value": "unassigned"
+                }
+              ],
+              "titleKey": "tasks.assignee"
+            },
+            {
+              "field": "filterDueDate",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterDueDate",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.overdue",
+                  "value": "overdue"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "time.today",
+                  "value": "today"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_week",
+                  "value": "this_week"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_month",
+                  "value": "this_month"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.no_date",
+                  "value": "no_date"
+                }
+              ],
+              "titleKey": "tasks.due_date"
+            },
+            {
+              "field": "filterPriority",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterPriority",
+                  "isSelected": true,
+                  "titleKey": "lists.all_priorities",
+                  "value": "all"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.highest_priority",
+                  "value": "3"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.high_priority",
+                  "value": "2"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.medium_priority",
+                  "value": "1"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.low_priority",
+                  "value": "0"
+                }
+              ],
+              "titleKey": "tasks.priority"
+            },
+            {
+              "field": "filterAssignedBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                }
+              ],
+              "titleKey": "lists.assigned_by"
+            },
+            {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "summary": {
+                  "shown": 5,
+                  "titleKey": "filter.states.all",
+                  "total": 5
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": true,
+                    "title": "Waiting",
+                    "value": "waiting"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Doing",
+                    "value": "doing"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": true,
+                    "title": "Done",
+                    "value": "__done__"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
+              "field": "filterRepeating",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterRepeating",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "lists.not_repeating",
+                  "value": "not_repeating"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.daily",
+                  "value": "daily"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.weekly",
+                  "value": "weekly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.monthly",
+                  "value": "monthly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.yearly",
+                  "value": "yearly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.custom",
+                  "value": "custom"
+                }
+              ],
+              "titleKey": "lists.repeating"
+            },
+            {
+              "field": "filterInLists",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterInLists",
+                  "isSelected": true,
+                  "titleKey": "lists.all_tasks",
+                  "value": "dont_filter"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.in_any_list",
+                  "value": "in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.not_in_any_list",
+                  "value": "not_in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "title": "iOS",
+                  "titleKey": "filter.lists.also_in",
+                  "value": "list:ios"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "title": "Web",
+                  "titleKey": "filter.lists.also_in",
+                  "value": "list:web"
+                }
+              ],
+              "titleKey": "lists.list_membership"
+            },
+            {
+              "field": "sortBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.auto",
+                  "value": "auto"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": true,
+                  "titleKey": "sort.list",
+                  "value": "list"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.manual",
+                  "value": "manual"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.due_date",
+                  "value": "when"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "tasks.priority",
+                  "value": "priority"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.created_date",
+                  "value": "createdAt"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.recently_completed",
+                  "value": "completedAt"
+                }
+              ],
+              "titleKey": "lists.sort_by"
+            }
+          ],
+          "isFiltered": false
+        }
+      },
+      "name": "project/wide-with-nothing-saved-sorts-by-list",
+      "request": {
+        "kind": "projectViewFilterOptions",
+        "lists": [
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "home",
+            "name": "Home"
+          }
+        ],
+        "projectId": "p1",
+        "wide": true
+      },
+      "rule": "rows::filter_picks::project_view_options"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": {
+          "groups": [
+            {
+              "field": "filterCompletion",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterCompletion",
+                  "isSelected": true,
+                  "titleKey": "lists.incomplete_completed_recently",
+                  "value": "default"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.completed",
+                  "value": "completed"
+                },
+                {
+                  "field": "filterCompletion",
+                  "isSelected": false,
+                  "titleKey": "tasks.incomplete",
+                  "value": "incomplete"
+                }
+              ],
+              "titleKey": "lists.task_completion"
+            },
+            {
+              "field": "filterAssignee",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignee",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                },
+                {
+                  "field": "filterAssignee",
+                  "isSelected": false,
+                  "titleKey": "assignee.unassigned",
+                  "value": "unassigned"
+                }
+              ],
+              "titleKey": "tasks.assignee"
+            },
+            {
+              "field": "filterDueDate",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterDueDate",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.overdue",
+                  "value": "overdue"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "time.today",
+                  "value": "today"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_week",
+                  "value": "this_week"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.this_month",
+                  "value": "this_month"
+                },
+                {
+                  "field": "filterDueDate",
+                  "isSelected": false,
+                  "titleKey": "lists.no_date",
+                  "value": "no_date"
+                }
+              ],
+              "titleKey": "tasks.due_date"
+            },
+            {
+              "field": "filterPriority",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.all_priorities",
+                  "value": "all"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": true,
+                  "titleKey": "lists.highest_priority",
+                  "value": "3"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.high_priority",
+                  "value": "2"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.medium_priority",
+                  "value": "1"
+                },
+                {
+                  "field": "filterPriority",
+                  "isSelected": false,
+                  "titleKey": "lists.low_priority",
+                  "value": "0"
+                }
+              ],
+              "titleKey": "tasks.priority"
+            },
+            {
+              "field": "filterAssignedBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.me",
+                  "value": "current_user"
+                },
+                {
+                  "field": "filterAssignedBy",
+                  "isSelected": false,
+                  "titleKey": "lists.not_me",
+                  "value": "not_current_user"
+                }
+              ],
+              "titleKey": "lists.assigned_by"
+            },
+            {
+              "field": "filterHiddenStatuses",
+              "kind": "multi",
+              "multi": {
+                "showAll": {
+                  "titleKey": "filter.states.show_all",
+                  "value": null
+                },
+                "summary": {
+                  "shown": 4,
+                  "titleKey": "filter.states.shown",
+                  "total": 6
+                },
+                "toggles": [
+                  {
+                    "id": "waiting",
+                    "isShown": false,
+                    "title": "Waiting",
+                    "value": "__done__"
+                  },
+                  {
+                    "id": "__inbox__",
+                    "isShown": true,
+                    "title": "Ideas/Inbox",
+                    "value": "waiting,__done__,__inbox__"
+                  },
+                  {
+                    "id": "ready",
+                    "isShown": true,
+                    "title": "Ready",
+                    "value": "waiting,__done__,ready"
+                  },
+                  {
+                    "id": "doing",
+                    "isShown": true,
+                    "title": "Building",
+                    "value": "waiting,__done__,doing"
+                  },
+                  {
+                    "id": "custom-qa",
+                    "isShown": true,
+                    "title": "QA",
+                    "value": "waiting,__done__,custom-qa"
+                  },
+                  {
+                    "id": "__done__",
+                    "isShown": false,
+                    "title": "Done",
+                    "value": "waiting"
+                  }
+                ]
+              },
+              "picks": [],
+              "titleKey": "filter.states.title"
+            },
+            {
+              "field": "filterRepeating",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterRepeating",
+                  "isSelected": true,
+                  "titleKey": "lists.all",
+                  "value": "all"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "lists.not_repeating",
+                  "value": "not_repeating"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.daily",
+                  "value": "daily"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.weekly",
+                  "value": "weekly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.monthly",
+                  "value": "monthly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.yearly",
+                  "value": "yearly"
+                },
+                {
+                  "field": "filterRepeating",
+                  "isSelected": false,
+                  "titleKey": "repeating.custom",
+                  "value": "custom"
+                }
+              ],
+              "titleKey": "lists.repeating"
+            },
+            {
+              "field": "filterInLists",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.all_tasks",
+                  "value": "dont_filter"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.in_any_list",
+                  "value": "in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "titleKey": "lists.not_in_any_list",
+                  "value": "not_in_list"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": true,
+                  "title": "iOS",
+                  "titleKey": "filter.lists.also_in",
+                  "value": "list:ios"
+                },
+                {
+                  "field": "filterInLists",
+                  "isSelected": false,
+                  "title": "Web",
+                  "titleKey": "filter.lists.also_in",
+                  "value": "list:web"
+                }
+              ],
+              "titleKey": "lists.list_membership"
+            },
+            {
+              "field": "sortBy",
+              "kind": "single",
+              "picks": [
+                {
+                  "field": "sortBy",
+                  "isSelected": true,
+                  "titleKey": "lists.auto",
+                  "value": "auto"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "sort.list",
+                  "value": "list"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.manual",
+                  "value": "manual"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.due_date",
+                  "value": "when"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "tasks.priority",
+                  "value": "priority"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.created_date",
+                  "value": "createdAt"
+                },
+                {
+                  "field": "sortBy",
+                  "isSelected": false,
+                  "titleKey": "lists.recently_completed",
+                  "value": "completedAt"
+                }
+              ],
+              "titleKey": "lists.sort_by"
+            }
+          ],
+          "isFiltered": true
+        }
+      },
+      "name": "project/phone-with-a-saved-view-offers-what-a-list-does",
+      "request": {
+        "customStates": [
+          {
+            "name": "QA",
+            "order": 1,
+            "role": "custom-qa"
+          },
+          {
+            "name": "Building",
+            "order": 0,
+            "role": "doing"
+          }
+        ],
+        "kind": "projectViewFilterOptions",
+        "lists": [
+          {
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1"
+          },
+          {
+            "createdAt": "2026-02-01T00:00:00.000Z",
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "home",
+            "name": "Home"
+          }
+        ],
+        "projectId": "p1",
+        "view": {
+          "filterHiddenStatuses": "waiting,__done__",
+          "filterInLists": "list:ios",
+          "filterPriority": "3",
+          "id": "project-view",
+          "name": ""
+        }
+      },
+      "rule": "rows::filter_picks::project_view_options"
     }
   ],
   "door": "astrid_rules::rules::run_json — the WebAssembly build's runJson. Send `request`, expect `answer`.",

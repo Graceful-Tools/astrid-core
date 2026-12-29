@@ -163,6 +163,93 @@ async fn adev_736_filter_options_offer_also_in_the_other_lists() {
     assert_eq!(selected, vec![json!(format!("list:{home}"))]);
 }
 
+/// ADEV-1448: "Board state" on a list and on its project offers the project's own columns, and a
+/// tap's `value` written back with `setFilter`, `null` included, is what the sheet then shows.
+#[tokio::test]
+async fn adev_1448_board_state_is_offered_on_a_list_and_its_project_and_set_by_a_tap() {
+    let app = app_with(StubTransport::new());
+    app.store
+        .upsert_projects(&[serde_json::from_value(json!({
+            "id": "p1", "name": "Work",
+            "customStates": [{ "role": "custom-qa", "name": "QA", "order": 0 }],
+        }))
+        .expect("a project")])
+        .expect("stores");
+    app.store
+        .upsert_list(
+            &serde_json::from_value(json!({ "id": "web", "name": "Web", "projectId": "p1" }))
+                .expect("a list"),
+        )
+        .expect("stores");
+    let states = |sheet: &serde_json::Value| -> serde_json::Value {
+        sheet["value"]["groups"]
+            .as_array()
+            .expect("groups")
+            .iter()
+            .find(|group| group["field"] == "filterHiddenStatuses")
+            .unwrap_or_else(|| panic!("no board state in {sheet}"))
+            .clone()
+    };
+    let toggle = |group: &serde_json::Value, id: &str| -> serde_json::Value {
+        group["multi"]["toggles"]
+            .as_array()
+            .expect("toggles")
+            .iter()
+            .find(|toggle| toggle["id"] == id)
+            .unwrap_or_else(|| panic!("no {id} in {group}"))
+            .clone()
+    };
+
+    let list = json!({ "kind": "filterOptions", "listId": "web" });
+    let on_list = states(&call(&app, list.clone()).await);
+    let on_project = states(
+        &call(
+            &app,
+            json!({ "kind": "projectViewFilterOptions", "projectId": "p1" }),
+        )
+        .await,
+    );
+    assert_eq!(on_list, on_project);
+    assert_eq!(on_list["kind"], "multi");
+    assert_eq!(toggle(&on_list, "custom-qa")["title"], "QA");
+
+    for (shown_after, hidden) in [(false, json!("custom-qa")), (true, json!(null))] {
+        let tapped = toggle(&states(&call(&app, list.clone()).await), "custom-qa");
+        assert_eq!(tapped["value"], hidden);
+        let set = call(
+            &app,
+            json!({ "kind": "setFilter", "listId": "web",
+                    "field": "filterHiddenStatuses", "value": tapped["value"] }),
+        )
+        .await;
+        assert_eq!(set["ok"], true, "{set}");
+        let sheet = call(&app, list.clone()).await;
+        assert_eq!(
+            toggle(&states(&sheet), "custom-qa")["isShown"],
+            shown_after,
+            "{sheet}"
+        );
+        assert_eq!(sheet["value"]["isFiltered"], !shown_after, "{sheet}");
+    }
+
+    // A forgotten `value` is refused, never read as `null`.
+    let forgotten = call(
+        &app,
+        json!({ "kind": "setFilter", "listId": "web", "field": "filterHiddenStatuses" }),
+    )
+    .await;
+    assert_eq!(forgotten["ok"], false, "{forgotten}");
+
+    // My Tasks has nothing to clear, so it says so.
+    let mine = call(
+        &app,
+        json!({ "kind": "setFilter", "listId": "virtual:my-tasks",
+                "field": "filterDueDate", "value": null }),
+    )
+    .await;
+    assert_eq!(mine["ok"], false, "{mine}");
+}
+
 /// ADEV-1065: `filterOptions` offers the Policy sort last in `sortBy` when a trade-off policy is
 /// stated for the list, and not otherwise.
 #[tokio::test]

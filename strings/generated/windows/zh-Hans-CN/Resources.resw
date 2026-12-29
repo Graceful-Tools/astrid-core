@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>在公开列表中</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>所有状态</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>显示所有状态</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{1} 个状态中的 {0} 个</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>看板状态筛选</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>任意</value>
   </data>

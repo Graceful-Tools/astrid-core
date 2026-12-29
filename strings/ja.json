@@ -54,6 +54,10 @@
   "filter.lists.also_in": "{list} にも含まれる",
   "filter.lists.also_in_unavailable": "表示できないリストにも含まれる",
   "filter.lists.public": "公開リスト内",
+  "filter.states.all": "すべての状態",
+  "filter.states.show_all": "すべての状態を表示",
+  "filter.states.shown": "{total}件中{shown}件の状態",
+  "filter.states.title": "ボード状態フィルター",
   "format.ordinal": {
     "other": "{count}"
   },

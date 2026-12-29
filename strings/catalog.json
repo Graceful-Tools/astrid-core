@@ -81,6 +81,15 @@
     },
     "filter.lists.also_in_unavailable": {},
     "filter.lists.public": {},
+    "filter.states.all": {},
+    "filter.states.show_all": {},
+    "filter.states.shown": {
+      "args": [
+        "shown",
+        "total"
+      ]
+    },
+    "filter.states.title": {},
     "format.ordinal": {
       "args": [
         "count"

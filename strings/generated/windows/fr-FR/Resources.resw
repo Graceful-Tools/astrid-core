@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>Dans une liste publique</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Tous les états</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Afficher tous les états</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} états sur {1}</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Filtre d’état du tableau</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Tous</value>
   </data>

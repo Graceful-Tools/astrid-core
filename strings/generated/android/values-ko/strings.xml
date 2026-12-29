@@ -150,6 +150,10 @@
     <string name="filter_lists_also_in">%1$s에도 포함</string>
     <string name="filter_lists_also_in_unavailable">볼 수 없는 목록에도 포함</string>
     <string name="filter_lists_public">공개 목록에 있음</string>
+    <string name="filter_states_all">모든 상태</string>
+    <string name="filter_states_show_all">모든 상태 표시</string>
+    <string name="filter_states_shown">상태 %2$s개 중 %1$s개</string>
+    <string name="filter_states_title">보드 상태 필터</string>
     <string name="filters_all">전체</string>
     <string name="filters_auto">자동</string>
     <string name="filters_clear_all">모든 필터 지우기</string>

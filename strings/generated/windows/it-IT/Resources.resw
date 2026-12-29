@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>In un elenco pubblico</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Tutti gli stati</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Mostra tutti gli stati</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} stati su {1}</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Filtro stato della bacheca</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Qualsiasi</value>
   </data>

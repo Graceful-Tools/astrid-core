@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>公開リスト内</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>すべての状態</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>すべての状態を表示</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{1}件中{0}件の状態</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>ボード状態フィルター</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>すべて</value>
   </data>

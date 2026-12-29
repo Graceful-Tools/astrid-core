@@ -17,7 +17,7 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             list_id,
             field,
             value,
-        } => set_filter(app, &list_id, &field, &value).await,
+        } => set_filter(app, &list_id, &field, value.as_deref()).await,
         // `super::run` is one exhaustive match over every variant and the groups it routes are
         // disjoint, so the compiler has already proved nothing else reaches this arm.
         _ => misrouted("list_filters"),
@@ -70,10 +70,13 @@ pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
     // The Policy sort (ADEV-1065): offered when a trade-off policy applies to the list, the same
     // `effective.tradeoff` the policy sort reads (ADEV-273/321). My Tasks has no list policy.
     let policy_stated = is_list && policy_stated(app, list_id).await;
+    // "Board state" (ADEV-1448) offers the columns of the board the list is on.
+    let columns = super::board::board_columns_with_rows(app, list.project_id.as_deref(), &others);
+    let sheet = rows::filter_picks::options(&list, &others, &columns, policy_stated);
     Response::ok(serde_json::json!({
         "listId": list_id,
-        "isFiltered": rows::filter_picks::is_filtered(&list),
-        "groups": rows::filter_picks::groups_offering(&list, &others, policy_stated),
+        "isFiltered": sheet.is_filtered,
+        "groups": sheet.groups,
         "canSetDefaultView": can_set_default_view,
         "followsDefaultView": is_list && list.follows_default_view(),
     }))
@@ -120,8 +123,14 @@ pub(super) fn my_tasks_shape(
     shape
 }
 
-/// Set one filter, wherever that filter lives.
-pub(super) async fn set_filter(app: &App, list_id: &str, field: &str, value: &str) -> Response {
+/// Set one filter, wherever that filter lives. `None` clears it, which is how "Board state" shows
+/// everything again (ADEV-1448).
+pub(super) async fn set_filter(
+    app: &App,
+    list_id: &str,
+    field: &str,
+    value: Option<&str>,
+) -> Response {
     if list_id != crate::filters::my_tasks::VIRTUAL_ID {
         // A list's filters are fields on the list, so this is an ordinary update — through the
         // same decoder the `updateList` command uses, so one field cannot mean two things.
@@ -131,6 +140,10 @@ pub(super) async fn set_filter(app: &App, list_id: &str, field: &str, value: &st
         };
     }
 
+    // Every My Tasks filter has a value for its default, so there is nothing to clear.
+    let Some(value) = value else {
+        return Response::failed(Failure::bad_request(format!("{field} needs a value")));
+    };
     let account = app.context.account();
     let mut preferences = match account.my_tasks_preferences() {
         Ok(preferences) => preferences,

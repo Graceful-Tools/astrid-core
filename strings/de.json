@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Auch in {list}",
   "filter.lists.also_in_unavailable": "Auch in einer Liste, die du nicht sehen kannst",
   "filter.lists.public": "In einer öffentlichen Liste",
+  "filter.states.all": "Alle Status",
+  "filter.states.show_all": "Alle Status anzeigen",
+  "filter.states.shown": "{shown} von {total} Status",
+  "filter.states.title": "Board-Status-Filter",
   "format.ordinal": {
     "other": "{count}."
   },

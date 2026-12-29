@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>공개 목록에 있음</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>모든 상태</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>모든 상태 표시</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>상태 {1}개 중 {0}개</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>보드 상태 필터</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>모두</value>
   </data>

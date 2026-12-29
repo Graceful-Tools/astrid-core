@@ -150,6 +150,10 @@
     <string name="filter_lists_also_in">Anche in %1$s</string>
     <string name="filter_lists_also_in_unavailable">Anche in una lista che non puoi vedere</string>
     <string name="filter_lists_public">In un elenco pubblico</string>
+    <string name="filter_states_all">Tutti gli stati</string>
+    <string name="filter_states_show_all">Mostra tutti gli stati</string>
+    <string name="filter_states_shown">%1$s stati su %2$s</string>
+    <string name="filter_states_title">Filtro stato della bacheca</string>
     <string name="filters_all">Tutti</string>
     <string name="filters_auto">Automatico</string>
     <string name="filters_clear_all">Cancella tutti i filtri</string>

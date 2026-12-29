@@ -62,17 +62,124 @@ pub fn keeps(
     now: Timestamp,
     offset: Offset,
 ) -> bool {
-    // Completion first: it is the one that hides most of what it hides, and every other
-    // filter is cheaper to skip than to run.
-    if !shown_by_completion(task, list, now, offset) {
-        return false;
-    }
-    keeps_except_completion(task, list, current_user_id, now, offset)
+    // Completion is first in the list: it hides most of what is hidden, and every other filter is
+    // cheaper to skip than to run.
+    FilterField::ALL
+        .into_iter()
+        .all(|field| field.keeps(task, list, current_user_id, now, offset))
 }
 
-/// [`keeps`] without the completion filter: priority, due date, assignee, repeating, assigned-by,
-/// in-lists and board state. The board reads exactly these from the list it was opened from and decides
-/// completion itself, through its Done column and window (ADEV-695).
+/// Every filter a list or a project view saves (ADEV-1448).
+///
+/// **The one list of them.** What the sheet offers ([`crate::rows::filter_picks`]), whether a view
+/// is narrowed (`is_filtered`) and which tasks it keeps ([`keeps`]) all walk [`FilterField::ALL`],
+/// so a filter added here reaches a list and a project, in every app, at once. Board state was once
+/// in two of the three, and each app drew its own control for it, on a list only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FilterField {
+    Completion,
+    Assignee,
+    DueDate,
+    Priority,
+    AssignedBy,
+    HiddenStatuses,
+    Repeating,
+    InLists,
+}
+
+impl FilterField {
+    /// In the order the sheet draws them (ADEV-1053, D81).
+    pub const ALL: [FilterField; 8] = [
+        FilterField::Completion,
+        FilterField::Assignee,
+        FilterField::DueDate,
+        FilterField::Priority,
+        FilterField::AssignedBy,
+        FilterField::HiddenStatuses,
+        FilterField::Repeating,
+        FilterField::InLists,
+    ];
+
+    /// The field on the list and in the saved project view, as the API spells it.
+    pub const fn name(self) -> &'static str {
+        match self {
+            FilterField::Completion => "filterCompletion",
+            FilterField::Assignee => "filterAssignee",
+            FilterField::DueDate => "filterDueDate",
+            FilterField::Priority => "filterPriority",
+            FilterField::AssignedBy => "filterAssignedBy",
+            FilterField::HiddenStatuses => "filterHiddenStatuses",
+            FilterField::Repeating => "filterRepeating",
+            FilterField::InLists => "filterInLists",
+        }
+    }
+
+    /// What `list` has saved for it.
+    pub fn saved(self, list: &TaskList) -> Option<&str> {
+        match self {
+            FilterField::Completion => &list.filter_completion,
+            FilterField::Assignee => &list.filter_assignee,
+            FilterField::DueDate => &list.filter_due_date,
+            FilterField::Priority => &list.filter_priority,
+            FilterField::AssignedBy => &list.filter_assigned_by,
+            FilterField::HiddenStatuses => &list.filter_hidden_statuses,
+            FilterField::Repeating => &list.filter_repeating,
+            FilterField::InLists => &list.filter_in_lists,
+        }
+        .as_deref()
+    }
+
+    /// The value that means the same as nothing saved. Board state has none: its "show all" is
+    /// `null`.
+    pub const fn unset(self) -> &'static str {
+        match self {
+            FilterField::Completion => "default",
+            FilterField::InLists => "dont_filter",
+            FilterField::HiddenStatuses => "",
+            FilterField::Assignee
+            | FilterField::DueDate
+            | FilterField::Priority
+            | FilterField::AssignedBy
+            | FilterField::Repeating => "all",
+        }
+    }
+
+    /// Whether it is set to something other than its default on `list`.
+    pub fn narrows(self, list: &TaskList) -> bool {
+        let saved = self.saved(list);
+        match self {
+            // A value that names no column hides nothing.
+            FilterField::HiddenStatuses => !hidden_statuses(saved).is_empty(),
+            _ => saved.is_some_and(|value| !value.is_empty() && value != self.unset()),
+        }
+    }
+
+    /// Whether what `list` has saved for it keeps `task`.
+    pub fn keeps(
+        self,
+        task: &Task,
+        list: &TaskList,
+        current_user_id: Option<&str>,
+        now: Timestamp,
+        offset: Offset,
+    ) -> bool {
+        let saved = self.saved(list);
+        match self {
+            FilterField::Completion => shown_by_completion(task, list, now, offset),
+            FilterField::Assignee => matches_assignee(task, saved, current_user_id),
+            FilterField::DueDate => matches_due_date(task, saved, now, offset),
+            FilterField::Priority => matches_priority(task, saved),
+            FilterField::AssignedBy => matches_assigned_by(task, saved, current_user_id),
+            FilterField::HiddenStatuses => matches_hidden_statuses(task, saved),
+            FilterField::Repeating => matches_repeating(task, saved),
+            FilterField::InLists => matches_in_lists(task, saved),
+        }
+    }
+}
+
+/// [`keeps`] without the completion filter: every other [`FilterField`]. The board reads exactly
+/// these from the list it was opened from and decides completion itself, through its Done column
+/// and window (ADEV-695).
 pub fn keeps_except_completion(
     task: &Task,
     list: &TaskList,
@@ -80,13 +187,10 @@ pub fn keeps_except_completion(
     now: Timestamp,
     offset: Offset,
 ) -> bool {
-    matches_priority(task, list.filter_priority.as_deref())
-        && matches_due_date(task, list.filter_due_date.as_deref(), now, offset)
-        && matches_assignee(task, list.filter_assignee.as_deref(), current_user_id)
-        && matches_repeating(task, list.filter_repeating.as_deref())
-        && matches_assigned_by(task, list.filter_assigned_by.as_deref(), current_user_id)
-        && matches_in_lists(task, list.filter_in_lists.as_deref())
-        && matches_hidden_statuses(task, list.filter_hidden_statuses.as_deref())
+    FilterField::ALL
+        .into_iter()
+        .filter(|field| *field != FilterField::Completion)
+        .all(|field| field.keeps(task, list, current_user_id, now, offset))
 }
 
 /// The board-state column of a task with no state — "Ideas/Inbox" (web `INBOX_COLUMN_ID`).
@@ -117,6 +221,21 @@ pub fn hidden_statuses(value: Option<&str>) -> Vec<&str> {
         }
     }
     hidden
+}
+
+/// The value to save for a set of hidden column ids (web `formatHiddenStatuses`): `None` shows all.
+pub fn format_hidden_statuses(hidden: &[&str]) -> Option<String> {
+    (!hidden.is_empty()).then(|| hidden.join(","))
+}
+
+/// The id `filterHiddenStatuses` saves for a board column. A state column's is its role; Inbox and
+/// Done have ids of the filter's own, not the board's `__virtual_*` ones.
+pub fn status_filter_id(column: &crate::board::BoardColumn) -> &str {
+    match column.kind {
+        crate::board::ColumnKind::Inbox => INBOX_COLUMN_ID,
+        crate::board::ColumnKind::Done => DONE_COLUMN_ID,
+        crate::board::ColumnKind::Status => &column.id,
+    }
 }
 
 /// Whether `task`'s board state is not one `filter` hides (web `matchesStatusFilter`, ADEV-397).
