@@ -581,6 +581,12 @@ rules; nobody else spells them** — not fixall, not an agent script, not a shel
   plain move into Waiting remembers nobody and still unassigns. A finished source is refused with
   `HANDOFF_SOURCE_DONE`. Remembering and creating the half are the server's (astrid-web `POST
   /api/v1/tasks/{id}/handoff`); a native client sees the result as ordinary task updates.
+- **R10 — an edit that adds a condition (ADEV-1445).** A task on a project board, open and in Inbox
+  or Ready, enters Waiting when an edit changes its due date to a future one or adds an open
+  blocker (`waitingWrite` with `change.onBoard: true`). The assignee is kept, except that a Ready
+  task given only a blocker is unassigned (R2, as before). Doing, Testing, Results and custom
+  columns stay put; a lane named in the same write wins. Not for creation or a repeating rollover.
+  The server applies it; a native client sees the result as an ordinary task update.
 
 **"Due to start"** is ported from astrid-web `lib/ready-queue-scope.ts` `isDueToStart`: no
 readable date is due now, a date is due once `due <= now`. All-day dates are stored at midnight

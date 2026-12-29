@@ -1343,6 +1343,8 @@ pub(super) fn resolve_waiting(
             .collect(),
         remove_blocker_ids: Vec::new(),
         keep_assignee: wait.keep_assignee,
+        // R10 is the server's to apply; a native client sees its answer as a task update.
+        on_board: false,
     };
     astrid_rules::waiting::resolve_status_write(
         task,

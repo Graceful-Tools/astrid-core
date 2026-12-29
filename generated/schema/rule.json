@@ -3034,6 +3034,11 @@
           "description": "Keep the assignee when entering Waiting. Default: clear it.",
           "type": "boolean"
         },
+        "onBoard": {
+          "default": false,
+          "description": "R10: this is an edit to a task on a project board, so a condition it adds may move the\ntask to Waiting. Default: false, and only a named lane moves it.",
+          "type": "boolean"
+        },
         "removeBlockerIds": {
           "default": [],
           "description": "Blockers detached in the same operation, by id.",
