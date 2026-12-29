@@ -54,6 +54,10 @@
   "filter.lists.also_in": "{list}에도 포함",
   "filter.lists.also_in_unavailable": "볼 수 없는 목록에도 포함",
   "filter.lists.public": "공개 목록에 있음",
+  "filter.states.all": "모든 상태",
+  "filter.states.show_all": "모든 상태 표시",
+  "filter.states.shown": "상태 {total}개 중 {shown}개",
+  "filter.states.title": "보드 상태 필터",
   "format.ordinal": {
     "other": "{count}"
   },

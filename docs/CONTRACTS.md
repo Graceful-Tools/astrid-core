@@ -1942,6 +1942,21 @@ which said other words ("Any" where iOS says "All"). Now:
 5. **A pure synchronous rule**: `listFilterOptions { list, lists?, policyStated? }` on the rules
    door answers `{ isFiltered, groups }`, the same groups the `filterOptions` command answers. The
    command offers Policy only when saved (it does not read the policy).
+6. **Board state** (`filterHiddenStatuses`, ADEV-1448), after "assigned by", on a list's sheet and a
+   project's. Its choices are the board's columns, so the rule also takes the project's
+   `customStates`. Every group says its `kind`: `single` (one of `picks`) or `multi`. A `multi` group
+   has empty `picks` and its choices in `multi.toggles`, each with `isShown` and the `value` a tap
+   writes: the whole comma-separated list of **hidden** column ids, or `null` for "show all".
+   `multi.summary` is the closed control's words and `multi.showAll` the row that clears it. **A
+   shell leaves out a group whose `kind` it does not know**, never drawing it as a radio group. The
+   ids are the filter's (`__inbox__`, `__done__`), not the board's `__virtual_*` ones. My Tasks has
+   nowhere to save it, so its sheet has no such group.
+7. **One list of filters** (ADEV-1448): `filters::FilterField`. The sheet's groups, `is_filtered` and
+   the matchers all walk it, so a filter added there is on lists and projects in every app that draws
+   from the core. Tests hold the list model's `filter*` fields to it.
+8. **The project's sheet as a pure rule** (ADEV-1448): `projectViewFilterOptions { projectId,
+   savedListIds?, lists?, view?, customStates?, wide? }` answers `{ isFiltered, groups }`, the groups
+   the command of the same name answers.
 
 Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
 `filter-options.tsx` offers the same values under its own words until it moves onto the rule.
@@ -2368,6 +2383,7 @@ shape `filterOptions` answers, filled from the person's saved project view (spec
 - **`sortBy` gains `list`** (`sort.list`, "Grouped by list"), second after `auto`. It is selected
   when nothing is saved and `wide`; a phone's default stays `auto`.
 - **"Also in {list}"** offers the project's resolved lists only (rule 4), not every list.
+- **Every filter a list offers is here** (ADEV-1448), "Board state" included: D81, points 6 to 8.
 - **Every pick's `field` and `value`** is what `saveProjectBoardRows { view: { <field>: <value> } }`
   takes, so a shell writes a pick back untranslated. Defaults are written as their own values
   (`all`, `dont_filter`, `auto`), as a list's are.

@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>In einer öffentlichen Liste</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Alle Status</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Alle Status anzeigen</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} von {1} Status</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Board-Status-Filter</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Alle</value>
   </data>

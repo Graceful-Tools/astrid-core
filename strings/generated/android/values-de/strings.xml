@@ -150,6 +150,10 @@
     <string name="filter_lists_also_in">Auch in %1$s</string>
     <string name="filter_lists_also_in_unavailable">Auch in einer Liste, die du nicht sehen kannst</string>
     <string name="filter_lists_public">In einer öffentlichen Liste</string>
+    <string name="filter_states_all">Alle Status</string>
+    <string name="filter_states_show_all">Alle Status anzeigen</string>
+    <string name="filter_states_shown">%1$s von %2$s Status</string>
+    <string name="filter_states_title">Board-Status-Filter</string>
     <string name="filters_all">Alle</string>
     <string name="filters_auto">Automatisch</string>
     <string name="filters_clear_all">Alle Filter löschen</string>

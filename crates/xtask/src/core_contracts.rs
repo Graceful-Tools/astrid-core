@@ -1901,7 +1901,65 @@ fn list_filter_options_cases() -> Vec<Case> {
             })
             .collect();
         picks.extend(extra);
-        json!({ "field": field, "titleKey": title, "picks": picks })
+        json!({ "field": field, "titleKey": title, "kind": "single", "picks": picks })
+    };
+    // "Board state" (ADEV-1448): each row is a column's id, its name, whether it is shown and what
+    // a tap writes. `summary` is the closed control's words.
+    type States = &'static [(&'static str, &'static str, bool, Option<&'static str>)];
+    let states = |rows: States, summary: Value, show_all: bool| {
+        let toggles: Vec<Value> = rows
+            .iter()
+            .map(|(id, title, shown, value)| {
+                json!({ "id": id, "title": title, "isShown": shown, "value": value })
+            })
+            .collect();
+        let mut multi = json!({ "toggles": toggles, "summary": summary });
+        if show_all {
+            multi["showAll"] = json!({ "titleKey": "filter.states.show_all", "value": null });
+        }
+        json!({
+            "field": "filterHiddenStatuses", "titleKey": "filter.states.title", "kind": "multi",
+            "picks": [], "multi": multi,
+        })
+    };
+    let all_states = || {
+        states(
+            &[
+                ("waiting", "Waiting", true, Some("waiting")),
+                ("__inbox__", "Ideas/Inbox", true, Some("__inbox__")),
+                ("ready", "Ready", true, Some("ready")),
+                ("doing", "Doing", true, Some("doing")),
+                ("__done__", "Done", true, Some("__done__")),
+            ],
+            json!({ "titleKey": "filter.states.all", "shown": 5, "total": 5 }),
+            false,
+        )
+    };
+    // Waiting and Done hidden, on a board with a column of its own and a renamed default.
+    let custom_states = || {
+        json!([
+            { "role": "custom-qa", "name": "QA", "order": 1 },
+            { "role": "doing", "name": "Building", "order": 0 },
+        ])
+    };
+    let two_hidden = || {
+        states(
+            &[
+                ("waiting", "Waiting", false, Some("__done__")),
+                (
+                    "__inbox__",
+                    "Ideas/Inbox",
+                    true,
+                    Some("waiting,__done__,__inbox__"),
+                ),
+                ("ready", "Ready", true, Some("waiting,__done__,ready")),
+                ("doing", "Building", true, Some("waiting,__done__,doing")),
+                ("custom-qa", "QA", true, Some("waiting,__done__,custom-qa")),
+                ("__done__", "Done", false, Some("waiting")),
+            ],
+            json!({ "titleKey": "filter.states.shown", "shown": 4, "total": 6 }),
+            true,
+        )
     };
     const COMPLETION: Rows = &[
         ("default", "lists.incomplete_completed_recently"),
@@ -1957,14 +2015,25 @@ fn list_filter_options_cases() -> Vec<Case> {
         ("createdAt", "lists.created_date"),
         ("completedAt", "lists.recently_completed"),
     ];
+    const PROJECT_SORT: Rows = &[
+        ("auto", "lists.auto"),
+        ("list", "sort.list"),
+        ("manual", "lists.manual"),
+        ("when", "lists.due_date"),
+        ("priority", "tasks.priority"),
+        ("createdAt", "lists.created_date"),
+        ("completedAt", "lists.recently_completed"),
+    ];
     let policy = |selected: bool| json!({ "field": "sortBy", "value": "policy", "titleKey": "lists.sort_policy", "isSelected": selected });
     // The sheet with each group's selection, the extra picks for "in lists" and the sort.
     struct Sheet {
         filtered: bool,
         completion: &'static str,
         priority: &'static str,
+        states: Value,
         in_lists: &'static str,
         in_lists_extra: Vec<Value>,
+        sort_rows: Rows,
         sort: &'static str,
         sort_extra: Vec<Value>,
     }
@@ -1977,9 +2046,10 @@ fn list_filter_options_cases() -> Vec<Case> {
                 group("filterDueDate", "tasks.due_date", DUE, "all", vec![]),
                 group("filterPriority", "tasks.priority", PRIORITY, s.priority, vec![]),
                 group("filterAssignedBy", "lists.assigned_by", ASSIGNED_BY, "all", vec![]),
+                s.states,
                 group("filterRepeating", "lists.repeating", REPEATING, "all", vec![]),
                 group("filterInLists", "lists.list_membership", IN_LISTS, s.in_lists, s.in_lists_extra),
-                group("sortBy", "lists.sort_by", SORT, s.sort, s.sort_extra),
+                group("sortBy", "lists.sort_by", s.sort_rows, s.sort, s.sort_extra),
             ],
         }))
     };
@@ -1987,10 +2057,29 @@ fn list_filter_options_cases() -> Vec<Case> {
         filtered: false,
         completion: "default",
         priority: "all",
+        states: all_states(),
         in_lists: "dont_filter",
         in_lists_extra: vec![],
+        sort_rows: SORT,
         sort: "auto",
         sort_extra: vec![],
+    };
+    let project_rule = "rows::filter_picks::project_view_options";
+    // Two lists of the project and one that is not.
+    let project_lists = || {
+        json!([
+            { "id": "web", "name": "Web", "projectId": "p1", "createdAt": "2026-01-01T00:00:00.000Z" },
+            { "id": "ios", "name": "iOS", "projectId": "p1", "createdAt": "2026-02-01T00:00:00.000Z" },
+            { "id": "home", "name": "Home" },
+        ])
+    };
+    let also_in = |selected: &str| -> Vec<Value> {
+        [("ios", "iOS"), ("web", "Web")]
+            .iter()
+            .map(|(id, name)| {
+                json!({ "field": "filterInLists", "value": format!("list:{id}"), "titleKey": "filter.lists.also_in", "title": name, "isSelected": *id == selected })
+            })
+            .collect()
     };
     let ask = |list: Value| json!({ "kind": "listFilterOptions", "list": list });
     vec![
@@ -2074,6 +2163,103 @@ fn list_filter_options_cases() -> Vec<Case> {
             ask(json!({ "id": "l1", "name": "Work", "sortBy": "next_quarter" })),
             sheet(Sheet {
                 sort: "next_quarter",
+                ..plain()
+            }),
+        ),
+        case(
+            "board-state/the-boards-own-columns-with-two-hidden",
+            rule,
+            json!({
+                "kind": "listFilterOptions",
+                "list": { "id": "l1", "name": "Work", "filterHiddenStatuses": "waiting,__done__" },
+                "customStates": custom_states(),
+            }),
+            sheet(Sheet {
+                filtered: true,
+                states: two_hidden(),
+                ..plain()
+            }),
+        ),
+        case(
+            "board-state/the-last-hidden-one-clears-to-null",
+            rule,
+            ask(json!({ "id": "l1", "name": "Work", "filterHiddenStatuses": "waiting" })),
+            sheet(Sheet {
+                filtered: true,
+                states: states(
+                    &[
+                        ("waiting", "Waiting", false, None),
+                        ("__inbox__", "Ideas/Inbox", true, Some("waiting,__inbox__")),
+                        ("ready", "Ready", true, Some("waiting,ready")),
+                        ("doing", "Doing", true, Some("waiting,doing")),
+                        ("__done__", "Done", true, Some("waiting,__done__")),
+                    ],
+                    json!({ "titleKey": "filter.states.shown", "shown": 4, "total": 5 }),
+                    true,
+                ),
+                ..plain()
+            }),
+        ),
+        case(
+            "board-state/only-one-shown-says-its-name",
+            rule,
+            ask(
+                json!({ "id": "l1", "name": "Work", "filterHiddenStatuses": "__inbox__,ready,doing,__done__" }),
+            ),
+            sheet(Sheet {
+                filtered: true,
+                states: states(
+                    &[
+                        (
+                            "waiting",
+                            "Waiting",
+                            true,
+                            Some("__inbox__,ready,doing,__done__,waiting"),
+                        ),
+                        (
+                            "__inbox__",
+                            "Ideas/Inbox",
+                            false,
+                            Some("ready,doing,__done__"),
+                        ),
+                        ("ready", "Ready", false, Some("__inbox__,doing,__done__")),
+                        ("doing", "Doing", false, Some("__inbox__,ready,__done__")),
+                        ("__done__", "Done", false, Some("__inbox__,ready,doing")),
+                    ],
+                    json!({ "title": "Waiting", "shown": 1, "total": 5 }),
+                    true,
+                ),
+                ..plain()
+            }),
+        ),
+        case(
+            "project/wide-with-nothing-saved-sorts-by-list",
+            project_rule,
+            json!({ "kind": "projectViewFilterOptions", "projectId": "p1", "lists": project_lists(), "wide": true }),
+            sheet(Sheet {
+                in_lists_extra: also_in(""),
+                sort_rows: PROJECT_SORT,
+                sort: "list",
+                ..plain()
+            }),
+        ),
+        case(
+            "project/phone-with-a-saved-view-offers-what-a-list-does",
+            project_rule,
+            json!({
+                "kind": "projectViewFilterOptions",
+                "projectId": "p1",
+                "lists": project_lists(),
+                "customStates": custom_states(),
+                "view": { "id": "project-view", "name": "", "filterPriority": "3", "filterInLists": "list:ios", "filterHiddenStatuses": "waiting,__done__" },
+            }),
+            sheet(Sheet {
+                filtered: true,
+                priority: "3",
+                states: two_hidden(),
+                in_lists: "list:ios",
+                in_lists_extra: also_in("ios"),
+                sort_rows: PROJECT_SORT,
                 ..plain()
             }),
         ),

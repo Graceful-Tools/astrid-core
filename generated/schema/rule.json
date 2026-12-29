@@ -6323,8 +6323,11 @@
       "type": "object"
     },
     {
-      "description": "A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in\niOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).\n`lists` are the other lists \"Also in\" may offer; `policyStated` offers the Policy sort.\nWhat the `filterOptions` command answers, asked synchronously of the list the shell holds.",
+      "description": "A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in\niOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).\n`lists` are the other lists \"Also in\" may offer; `customStates` is the PROJECT's, whose\ncolumns \"Board state\" offers (ADEV-1448); `policyStated` offers the Policy sort.\nWhat the `filterOptions` command answers, asked synchronously of the list the shell holds.",
       "properties": {
+        "customStates": {
+          "default": null
+        },
         "kind": {
           "const": "listFilterOptions",
           "type": "string"
@@ -6347,6 +6350,58 @@
       "required": [
         "kind",
         "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A project's Sort & Filters sheet, in `listFilterOptions`' shape —\n[`crate::rows::filter_picks::project_view_options`] (ADEV-1448). Every field is as for\n[`Rule::ProjectView`]. What the `projectViewFilterOptions` command answers, asked\nsynchronously of what the shell holds.",
+      "properties": {
+        "customStates": {
+          "default": null
+        },
+        "kind": {
+          "const": "projectViewFilterOptions",
+          "type": "string"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "savedListIds": {
+          "default": null,
+          "items": {
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "view": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "wide": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
       ],
       "type": "object"
     },

@@ -1754,7 +1754,11 @@ pub enum Command {
         list_id: String,
         /// The field the group names — `filterCompletion`, `sortBy`, and so on.
         field: String,
-        value: String,
+        /// The pick's or toggle's `value`. `null` clears the filter, which is what "Board state"'s
+        /// "show all" writes (ADEV-1448). Leaving it out is still refused: a forgotten field must
+        /// not clear one.
+        #[serde(deserialize_with = "serde::Deserialize::deserialize")]
+        value: Option<String>,
     },
     /// A list's chat, from the cache.
     ///
@@ -2024,8 +2028,9 @@ pub enum Command {
     /// [`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's
     /// saved view for the project. `sortBy` offers **List** (`sort.list`), selected by default when
     /// `wide` and nothing is saved; the "in lists" group's "Also in" picks are the project's
-    /// resolved lists. Every pick's `field` and `value` is what `saveProjectBoardRows { view }`
-    /// takes. Never touches the network.
+    /// resolved lists. Every filter a list's sheet offers is here, "Board state" included
+    /// (ADEV-1448). Every `field` and `value` is what `saveProjectBoardRows { view }` takes. Never
+    /// touches the network.
     ProjectViewFilterOptions {
         project_id: String,
         #[serde(default)]

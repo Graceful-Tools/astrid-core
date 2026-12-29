@@ -1758,7 +1758,23 @@
           "description": "The field on the list, as the API spells it — `filterPriority`, `sortBy`, and so on.",
           "type": "string"
         },
+        "kind": {
+          "$ref": "#/$defs/FilterKind",
+          "description": "How it is chosen. A shell leaves out a kind it does not know, never drawing it as a radio\ngroup."
+        },
+        "multi": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FilterToggles"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The choices of a `multi` group, and only of one."
+        },
         "picks": {
+          "description": "The choices of a `single` group. Empty for a `multi` one, whose choices are in `multi`.",
           "items": {
             "$ref": "#/$defs/FilterPick"
           },
@@ -1771,9 +1787,25 @@
       "required": [
         "field",
         "titleKey",
+        "kind",
         "picks"
       ],
       "type": "object"
+    },
+    "FilterKind": {
+      "description": "How a group is chosen (ADEV-1448).",
+      "oneOf": [
+        {
+          "const": "single",
+          "description": "One of `picks`; a tap writes the pick's `value`.",
+          "type": "string"
+        },
+        {
+          "const": "multi",
+          "description": "Any number of `multi.toggles`, each on or off; a tap writes the toggle's `value`.",
+          "type": "string"
+        }
+      ]
     },
     "FilterOptions": {
       "description": "What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the\nsaved choice ticked — the `listFilterOptions` rule (ADEV-1053), and what `filterOptions` answers\nbeside the list's default-view flags.",
@@ -1824,6 +1856,97 @@
         "value",
         "titleKey",
         "isSelected"
+      ],
+      "type": "object"
+    },
+    "FilterSummary": {
+      "description": "What the closed control says: `title` as it is, or else `titleKey` with `{shown}` and `{total}`.",
+      "properties": {
+        "shown": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titleKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "shown",
+        "total"
+      ],
+      "type": "object"
+    },
+    "FilterToggle": {
+      "description": "One switch of a multi-select.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "isShown": {
+          "description": "Whether the view shows it: what the switch is set to.",
+          "type": "boolean"
+        },
+        "title": {
+          "description": "The column's own name, as the board heads it.",
+          "type": "string"
+        },
+        "value": {
+          "description": "What a tap writes to the group's field: the whole new value, `null` to show everything.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "isShown"
+      ],
+      "type": "object"
+    },
+    "FilterToggles": {
+      "description": "A multi-select's choices, its closed row's words and its way back to everything.",
+      "properties": {
+        "showAll": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ShowAll"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Offered only while something is hidden."
+        },
+        "summary": {
+          "$ref": "#/$defs/FilterSummary"
+        },
+        "toggles": {
+          "items": {
+            "$ref": "#/$defs/FilterToggle"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "toggles",
+        "summary"
       ],
       "type": "object"
     },
@@ -3996,6 +4119,24 @@
         "id",
         "titleKey",
         "sections"
+      ],
+      "type": "object"
+    },
+    "ShowAll": {
+      "description": "The row that clears a multi-select. `value` is what it writes, always `null`.",
+      "properties": {
+        "titleKey": {
+          "type": "string"
+        },
+        "value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "titleKey"
       ],
       "type": "object"
     },

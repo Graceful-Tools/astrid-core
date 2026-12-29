@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>В общедоступном списке</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Все состояния</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Показать все состояния</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} из {1} состояний</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Фильтр по состоянию доски</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Любой</value>
   </data>

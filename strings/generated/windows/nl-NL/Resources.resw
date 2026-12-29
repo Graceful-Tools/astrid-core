@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>In een openbare lijst</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Alle statussen</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Alle statussen tonen</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} van {1} statussen</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Bordstatusfilter</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Alle</value>
   </data>

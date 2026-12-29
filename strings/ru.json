@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Также в {list}",
   "filter.lists.also_in_unavailable": "Также в списке, который вам недоступен",
   "filter.lists.public": "В общедоступном списке",
+  "filter.states.all": "Все состояния",
+  "filter.states.show_all": "Показать все состояния",
+  "filter.states.shown": "{shown} из {total} состояний",
+  "filter.states.title": "Фильтр по состоянию доски",
   "format.ordinal": {
     "other": "{count}"
   },

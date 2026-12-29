@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Ook in {list}",
   "filter.lists.also_in_unavailable": "Ook in een lijst die je niet kunt zien",
   "filter.lists.public": "In een openbare lijst",
+  "filter.states.all": "Alle statussen",
+  "filter.states.show_all": "Alle statussen tonen",
+  "filter.states.shown": "{shown} van {total} statussen",
+  "filter.states.title": "Bordstatusfilter",
   "format.ordinal": {
     "other": "{count}e"
   },

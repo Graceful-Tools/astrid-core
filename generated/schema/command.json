@@ -8127,14 +8127,17 @@
           "type": "string"
         },
         "value": {
-          "type": "string"
+          "description": "The pick's or toggle's `value`. `null` clears the filter, which is what \"Board state\"'s\n\"show all\" writes (ADEV-1448). Leaving it out is still refused: a forgotten field must\nnot clear one.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
         "kind",
         "listId",
-        "field",
-        "value"
+        "field"
       ],
       "type": "object"
     },
@@ -8914,7 +8917,7 @@
       "type": "object"
     },
     {
-      "description": "The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape\n[`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's\nsaved view for the project. `sortBy` offers **List** (`sort.list`), selected by default when\n`wide` and nothing is saved; the \"in lists\" group's \"Also in\" picks are the project's\nresolved lists. Every pick's `field` and `value` is what `saveProjectBoardRows { view }`\ntakes. Never touches the network.",
+      "description": "The project view's Sort & Filters (ADEV-786, spec rules 4, 5, 7 and 8): the shape\n[`Command::FilterOptions`] answers — `{ isFiltered, groups }` — filled from the person's\nsaved view for the project. `sortBy` offers **List** (`sort.list`), selected by default when\n`wide` and nothing is saved; the \"in lists\" group's \"Also in\" picks are the project's\nresolved lists. Every filter a list's sheet offers is here, \"Board state\" included\n(ADEV-1448). Every `field` and `value` is what `saveProjectBoardRows { view }` takes. Never\ntouches the network.",
       "properties": {
         "kind": {
           "const": "projectViewFilterOptions",

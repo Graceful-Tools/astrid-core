@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Aussi dans {list}",
   "filter.lists.also_in_unavailable": "Aussi dans une liste que vous ne pouvez pas voir",
   "filter.lists.public": "Dans une liste publique",
+  "filter.states.all": "Tous les états",
+  "filter.states.show_all": "Afficher tous les états",
+  "filter.states.shown": "{shown} états sur {total}",
+  "filter.states.title": "Filtre d’état du tableau",
   "format.ordinal": {
     "one": "{count}er",
     "other": "{count}e"

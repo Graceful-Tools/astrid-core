@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>In a public list</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>All states</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Show all states</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} of {1} states</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Board state filter</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Any</value>
   </data>

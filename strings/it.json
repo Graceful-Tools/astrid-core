@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Anche in {list}",
   "filter.lists.also_in_unavailable": "Anche in una lista che non puoi vedere",
   "filter.lists.public": "In un elenco pubblico",
+  "filter.states.all": "Tutti gli stati",
+  "filter.states.show_all": "Mostra tutti gli stati",
+  "filter.states.shown": "{shown} stati su {total}",
+  "filter.states.title": "Filtro stato della bacheca",
   "format.ordinal": {
     "other": "{count}º"
   },

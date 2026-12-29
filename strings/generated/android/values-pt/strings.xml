@@ -150,6 +150,10 @@
     <string name="filter_lists_also_in">Também em %1$s</string>
     <string name="filter_lists_also_in_unavailable">Também numa lista que não pode ver</string>
     <string name="filter_lists_public">Numa lista pública</string>
+    <string name="filter_states_all">Todos os estados</string>
+    <string name="filter_states_show_all">Mostrar todos os estados</string>
+    <string name="filter_states_shown">%1$s de %2$s estados</string>
+    <string name="filter_states_title">Filtro de estado do quadro</string>
     <string name="filters_all">Todos</string>
     <string name="filters_auto">Automático</string>
     <string name="filters_clear_all">Limpar todos os filtros</string>

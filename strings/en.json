@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Also in {list}",
   "filter.lists.also_in_unavailable": "Also in a list you can't see",
   "filter.lists.public": "In a public list",
+  "filter.states.all": "All states",
+  "filter.states.show_all": "Show all states",
+  "filter.states.shown": "{shown} of {total} states",
+  "filter.states.title": "Board state filter",
   "format.ordinal": {
     "few": "{count}rd",
     "one": "{count}st",

@@ -54,6 +54,10 @@
   "filter.lists.also_in": "Também em {list}",
   "filter.lists.also_in_unavailable": "Também numa lista que não pode ver",
   "filter.lists.public": "Numa lista pública",
+  "filter.states.all": "Todos os estados",
+  "filter.states.show_all": "Mostrar todos os estados",
+  "filter.states.shown": "{shown} de {total} estados",
+  "filter.states.title": "Filtro de estado do quadro",
   "format.ordinal": {
     "other": "{count}º"
   },

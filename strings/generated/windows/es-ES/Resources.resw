@@ -1465,6 +1465,18 @@
   <data name="filter_lists_public" xml:space="preserve">
     <value>En una lista pública</value>
   </data>
+  <data name="filter_states_all" xml:space="preserve">
+    <value>Todos los estados</value>
+  </data>
+  <data name="filter_states_show_all" xml:space="preserve">
+    <value>Mostrar todos los estados</value>
+  </data>
+  <data name="filter_states_shown" xml:space="preserve">
+    <value>{0} de {1} estados</value>
+  </data>
+  <data name="filter_states_title" xml:space="preserve">
+    <value>Filtro de estado del tablero</value>
+  </data>
   <data name="filter_any" xml:space="preserve">
     <value>Cualquiera</value>
   </data>

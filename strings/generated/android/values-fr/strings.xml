@@ -150,6 +150,10 @@
     <string name="filter_lists_also_in">Aussi dans %1$s</string>
     <string name="filter_lists_also_in_unavailable">Aussi dans une liste que vous ne pouvez pas voir</string>
     <string name="filter_lists_public">Dans une liste publique</string>
+    <string name="filter_states_all">Tous les états</string>
+    <string name="filter_states_show_all">Afficher tous les états</string>
+    <string name="filter_states_shown">%1$s états sur %2$s</string>
+    <string name="filter_states_title">Filtre d’état du tableau</string>
     <string name="filters_all">Tous</string>
     <string name="filters_auto">Automatique</string>
     <string name="filters_clear_all">Effacer tous les filtres</string>

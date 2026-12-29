@@ -14,6 +14,8 @@
 
 use serde::Serialize;
 
+use crate::board::BoardColumn;
+use crate::filters::{self, FilterField};
 use crate::model::TaskList;
 
 /// One choice, and whether the list is set to it.
@@ -44,7 +46,73 @@ pub struct FilterGroup {
     /// The field on the list, as the API spells it — `filterPriority`, `sortBy`, and so on.
     pub field: &'static str,
     pub title_key: &'static str,
+    /// How it is chosen. A shell leaves out a kind it does not know, never drawing it as a radio
+    /// group.
+    pub kind: FilterKind,
+    /// The choices of a `single` group. Empty for a `multi` one, whose choices are in `multi`.
     pub picks: Vec<FilterPick>,
+    /// The choices of a `multi` group, and only of one.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub multi: Option<FilterToggles>,
+}
+
+/// How a group is chosen (ADEV-1448).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum FilterKind {
+    /// One of `picks`; a tap writes the pick's `value`.
+    Single,
+    /// Any number of `multi.toggles`, each on or off; a tap writes the toggle's `value`.
+    Multi,
+}
+
+/// A multi-select's choices, its closed row's words and its way back to everything.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct FilterToggles {
+    pub toggles: Vec<FilterToggle>,
+    pub summary: FilterSummary,
+    /// Offered only while something is hidden.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub show_all: Option<ShowAll>,
+}
+
+/// One switch of a multi-select.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct FilterToggle {
+    pub id: String,
+    /// The column's own name, as the board heads it.
+    pub title: String,
+    /// Whether the view shows it: what the switch is set to.
+    pub is_shown: bool,
+    /// What a tap writes to the group's field: the whole new value, `null` to show everything.
+    pub value: Option<String>,
+}
+
+/// What the closed control says: `title` as it is, or else `titleKey` with `{shown}` and `{total}`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct FilterSummary {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title_key: Option<&'static str>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    pub shown: usize,
+    pub total: usize,
+}
+
+/// The row that clears a multi-select. `value` is what it writes, always `null`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct ShowAll {
+    pub title_key: &'static str,
+    pub value: Option<String>,
 }
 
 type Choices = &'static [(&'static str, &'static str)];
@@ -132,6 +200,14 @@ pub const ALSO_IN_KEY: &str = "filter.lists.also_in";
 /// still hides tasks (ADEV-736, D77).
 pub const ALSO_IN_UNAVAILABLE_KEY: &str = "filter.lists.also_in_unavailable";
 
+/// "Board state" (ADEV-1448), in the words web's control says (ADEV-397).
+pub const STATES_KEY: &str = "filter.states.title";
+/// Nothing hidden.
+pub const STATES_ALL_KEY: &str = "filter.states.all";
+/// "{shown} of {total} states".
+pub const STATES_SHOWN_KEY: &str = "filter.states.shown";
+pub const STATES_SHOW_ALL_KEY: &str = "filter.states.show_all";
+
 /// iOS's sort choices in iOS's order, Recently completed (`completedAt`, which
 /// `filters::sort_by_setting` already sorts by) included (ADEV-1053).
 const SORT_BY: Choices = &[
@@ -178,6 +254,8 @@ fn group(
     FilterGroup {
         field,
         title_key,
+        kind: FilterKind::Single,
+        multi: None,
         picks: choices
             .iter()
             .map(|(value, title_key)| FilterPick {
@@ -199,13 +277,13 @@ fn group(
 /// the sheet, selected, under [`ALSO_IN_UNAVAILABLE_KEY`] (D77).
 fn in_lists_group(list: &TaskList, others: &[TaskList]) -> FilterGroup {
     let mut group = group(
-        "filterInLists",
+        FilterField::InLists.name(),
         "lists.list_membership",
         IN_LISTS,
-        list.filter_in_lists.as_deref(),
-        "dont_filter",
+        FilterField::InLists.saved(list),
+        FilterField::InLists.unset(),
     );
-    let current = list.filter_in_lists.as_deref().unwrap_or("");
+    let current = FilterField::InLists.saved(list).unwrap_or("");
     if current == PUBLIC_LISTS {
         group.picks.push(FilterPick {
             field: "filterInLists",
@@ -242,14 +320,105 @@ fn in_lists_group(list: &TaskList, others: &[TaskList]) -> FilterGroup {
     group
 }
 
-/// Every filter a list carries, with the current setting marked, and no "Also in" picks.
-pub fn groups(list: &TaskList) -> Vec<FilterGroup> {
-    groups_among(list, &[])
+/// "Board state" (ADEV-1448): which of the board's `columns` the view shows, each a switch.
+///
+/// Not one choice out of several, so it is [`FilterKind::Multi`] with no `picks`: an app that does
+/// not know the kind has nothing to draw as a radio group.
+fn states_group(list: &TaskList, columns: &[BoardColumn]) -> FilterGroup {
+    let field = FilterField::HiddenStatuses;
+    let hidden = filters::hidden_statuses(field.saved(list));
+    let toggles: Vec<FilterToggle> = columns
+        .iter()
+        .map(|column| {
+            let id = filters::status_filter_id(column);
+            let is_shown = !hidden.contains(&id);
+            // What the saved value becomes: this column in or out, the others as they are. A saved
+            // id this board has no column for is kept, since the column may not have loaded yet.
+            let mut after = hidden.clone();
+            if is_shown {
+                after.push(id);
+            } else {
+                after.retain(|held| *held != id);
+            }
+            FilterToggle {
+                id: id.to_string(),
+                title: column.name.clone(),
+                is_shown,
+                value: filters::format_hidden_statuses(&after),
+            }
+        })
+        .collect();
+    let shown: Vec<&FilterToggle> = toggles.iter().filter(|toggle| toggle.is_shown).collect();
+    let (title_key, title) = match shown.as_slice() {
+        _ if hidden.is_empty() => (Some(STATES_ALL_KEY), None),
+        [only] => (None, Some(only.title.clone())),
+        _ => (Some(STATES_SHOWN_KEY), None),
+    };
+    let summary = FilterSummary {
+        title_key,
+        title,
+        shown: shown.len(),
+        total: toggles.len(),
+    };
+    FilterGroup {
+        field: field.name(),
+        title_key: STATES_KEY,
+        kind: FilterKind::Multi,
+        picks: Vec::new(),
+        multi: Some(FilterToggles {
+            show_all: (!hidden.is_empty()).then_some(ShowAll {
+                title_key: STATES_SHOW_ALL_KEY,
+                value: None,
+            }),
+            summary,
+            toggles,
+        }),
+    }
 }
 
-/// [`groups`], with the "in lists" group offering the other lists in `others`.
-pub fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
-    groups_offering(list, others, false)
+/// The group that sets `field`, or `None` where the view has nowhere to save it. Exhaustive, so a
+/// field added to [`FilterField`] does not compile until the sheet offers it.
+fn filter_group(
+    field: FilterField,
+    list: &TaskList,
+    others: &[TaskList],
+    columns: &[BoardColumn],
+) -> Option<FilterGroup> {
+    let single = |title_key, choices| {
+        let saved = field.saved(list);
+        Some(group(
+            field.name(),
+            title_key,
+            choices,
+            saved,
+            field.unset(),
+        ))
+    };
+    match field {
+        FilterField::Completion => single("lists.task_completion", COMPLETION),
+        FilterField::Assignee => single("tasks.assignee", ASSIGNEE),
+        FilterField::DueDate => single("tasks.due_date", DUE_DATE),
+        FilterField::Priority => single("tasks.priority", PRIORITY),
+        FilterField::AssignedBy => single("lists.assigned_by", ASSIGNED_BY),
+        // My Tasks is on no board, and its preferences have no field for this.
+        FilterField::HiddenStatuses => {
+            (!TaskList::is_synthesised_id(&list.id)).then(|| states_group(list, columns))
+        }
+        FilterField::Repeating => single("lists.repeating", REPEATING),
+        FilterField::InLists => Some(in_lists_group(list, others)),
+    }
+}
+
+/// Every filter's group, in [`FilterField::ALL`]'s order.
+fn filter_groups(
+    list: &TaskList,
+    others: &[TaskList],
+    columns: &[BoardColumn],
+) -> Vec<FilterGroup> {
+    FilterField::ALL
+        .into_iter()
+        .filter_map(|field| filter_group(field, list, others, columns))
+        .collect()
 }
 
 /// The sort group, with the Policy sort last when `policy_stated` or already saved.
@@ -276,59 +445,22 @@ fn sort_group(
 }
 
 /// Every group, in iOS's order (ADEV-1053): the filters as `ListSortFiltersTab` draws them, then
-/// the sort. `policy_stated` is whether a trade-off policy applies to the list, which offers the
-/// Policy sort.
+/// the sort. `columns` are the board's, which "Board state" offers (ADEV-1448). `policy_stated` is
+/// whether a trade-off policy applies to the list, which offers the Policy sort.
 pub fn groups_offering(
     list: &TaskList,
     others: &[TaskList],
+    columns: &[BoardColumn],
     policy_stated: bool,
 ) -> Vec<FilterGroup> {
-    vec![
-        group(
-            "filterCompletion",
-            "lists.task_completion",
-            COMPLETION,
-            list.filter_completion.as_deref(),
-            "default",
-        ),
-        group(
-            "filterAssignee",
-            "tasks.assignee",
-            ASSIGNEE,
-            list.filter_assignee.as_deref(),
-            "all",
-        ),
-        group(
-            "filterDueDate",
-            "tasks.due_date",
-            DUE_DATE,
-            list.filter_due_date.as_deref(),
-            "all",
-        ),
-        group(
-            "filterPriority",
-            "tasks.priority",
-            PRIORITY,
-            list.filter_priority.as_deref(),
-            "all",
-        ),
-        group(
-            "filterAssignedBy",
-            "lists.assigned_by",
-            ASSIGNED_BY,
-            list.filter_assigned_by.as_deref(),
-            "all",
-        ),
-        group(
-            "filterRepeating",
-            "lists.repeating",
-            REPEATING,
-            list.filter_repeating.as_deref(),
-            "all",
-        ),
-        in_lists_group(list, others),
-        sort_group(SORT_BY, list.sort_by.as_deref(), "auto", policy_stated),
-    ]
+    let mut groups = filter_groups(list, others, columns);
+    groups.push(sort_group(
+        SORT_BY,
+        list.sort_by.as_deref(),
+        "auto",
+        policy_stated,
+    ));
+    groups
 }
 
 /// What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the
@@ -342,19 +474,24 @@ pub struct FilterOptions {
     pub groups: Vec<FilterGroup>,
 }
 
-/// [`FilterOptions`] for `list`, offering "Also in" each of `others` and, when `policy_stated`,
-/// the Policy sort. Pure and synchronous: the shell hands in the list it holds.
-pub fn options(list: &TaskList, others: &[TaskList], policy_stated: bool) -> FilterOptions {
+/// [`FilterOptions`] for `list`, offering "Also in" each of `others`, the board's `columns` and,
+/// when `policy_stated`, the Policy sort. Pure and synchronous: the shell hands in the list it holds.
+pub fn options(
+    list: &TaskList,
+    others: &[TaskList],
+    columns: &[BoardColumn],
+    policy_stated: bool,
+) -> FilterOptions {
     FilterOptions {
         is_filtered: is_filtered(list),
-        groups: groups_offering(list, others, policy_stated),
+        groups: groups_offering(list, others, columns, policy_stated),
     }
 }
 
 /// Every key the sheet can ask for, the conditional picks' included.
 pub fn keys() -> Vec<&'static str> {
     let mut keys: Vec<&'static str> = Vec::new();
-    for group in groups_offering(&TaskList::new("", ""), &[], true) {
+    for group in groups_offering(&TaskList::new("", ""), &[], &[], true) {
         keys.push(group.title_key);
         keys.extend(group.picks.iter().map(|pick| pick.title_key));
     }
@@ -363,28 +500,43 @@ pub fn keys() -> Vec<&'static str> {
         ALSO_IN_KEY,
         ALSO_IN_UNAVAILABLE_KEY,
         PROJECT_SORT_LIST_KEY,
+        STATES_ALL_KEY,
+        STATES_SHOWN_KEY,
+        STATES_SHOW_ALL_KEY,
     ]);
     keys
 }
 
 /// A project view's Sort & Filters (ADEV-786), filled from the person's saved view (`view`, in the
-/// shape of a list) and drawn for a wide screen or a phone.
+/// shape of a list) and drawn for a wide screen or a phone — the `projectViewFilterOptions` rule
+/// and command.
 ///
-/// The same groups as a list's, except that `sortBy` gains **List** (rule 5), selected when nothing
-/// is saved and `wide` — a phone's default stays `auto` — and the "in lists" picks are limited to
-/// `rows`, the project's resolved lists (rule 4). Every pick's `field` and `value` is what the view
+/// A list's filters, every one of them (ADEV-1448), with the "in lists" picks limited to `rows`,
+/// the project's resolved lists (rule 4). `sortBy` gains **List** (rule 5), selected when nothing is
+/// saved and `wide` — a phone's default stays `auto`. Every `field` and `value` is what the view
 /// saves under that name.
-pub fn project_view_groups(view: &TaskList, rows: &[TaskList], wide: bool) -> Vec<FilterGroup> {
-    let mut groups = groups_among(view, rows);
-    if let Some(sort) = groups.iter_mut().find(|group| group.field == "sortBy") {
-        let fallback = if wide {
-            crate::project_view::LIST_SORT
-        } else {
-            "auto"
-        };
-        *sort = sort_group(PROJECT_SORT_BY, view.sort_by.as_deref(), fallback, false);
+pub fn project_view_options(
+    view: &TaskList,
+    rows: &[TaskList],
+    columns: &[BoardColumn],
+    wide: bool,
+) -> FilterOptions {
+    let fallback = if wide {
+        crate::project_view::LIST_SORT
+    } else {
+        "auto"
+    };
+    let mut groups = filter_groups(view, rows, columns);
+    groups.push(sort_group(
+        PROJECT_SORT_BY,
+        view.sort_by.as_deref(),
+        fallback,
+        false,
+    ));
+    FilterOptions {
+        is_filtered: is_filtered(view),
+        groups,
     }
-    groups
 }
 
 /// The part of a list window's and a board's answer that says whether the view narrows the list
@@ -411,19 +563,9 @@ impl ViewState {
 /// What the button says: a list quietly hiding half its tasks because of a setting somebody made
 /// last month is the complaint this answers.
 pub fn is_filtered(list: &TaskList) -> bool {
-    let set = |value: Option<&str>, default: &str| {
-        value
-            .filter(|value| !value.is_empty())
-            .is_some_and(|value| value != default)
-    };
-    set(list.filter_completion.as_deref(), "default")
-        || set(list.filter_priority.as_deref(), "all")
-        || set(list.filter_due_date.as_deref(), "all")
-        || set(list.filter_assignee.as_deref(), "all")
-        || set(list.filter_repeating.as_deref(), "all")
-        || set(list.filter_assigned_by.as_deref(), "all")
-        || set(list.filter_in_lists.as_deref(), "dont_filter")
-        || !crate::filters::hidden_statuses(list.filter_hidden_statuses.as_deref()).is_empty()
+    FilterField::ALL
+        .into_iter()
+        .any(|field| field.narrows(list))
 }
 
 #[cfg(test)]
@@ -432,6 +574,18 @@ mod tests {
 
     fn list() -> TaskList {
         TaskList::new("l1", "Work")
+    }
+
+    fn groups(list: &TaskList) -> Vec<FilterGroup> {
+        groups_among(list, &[])
+    }
+
+    fn groups_among(list: &TaskList, others: &[TaskList]) -> Vec<FilterGroup> {
+        groups_offering(list, others, &crate::board::columns(None), false)
+    }
+
+    fn project_view_groups(view: &TaskList, rows: &[TaskList], wide: bool) -> Vec<FilterGroup> {
+        project_view_options(view, rows, &crate::board::columns(None), wide).groups
     }
 
     fn picked(groups: &[FilterGroup], field: &str) -> String {
@@ -587,7 +741,7 @@ mod tests {
         let mut stated = owned(&ios);
         stated.push(("policy".into(), "lists.sort_policy"));
         assert_eq!(
-            picks_of(&groups_offering(&list(), &[], true), "sortBy"),
+            picks_of(&groups_offering(&list(), &[], &[], true), "sortBy"),
             stated
         );
 
@@ -633,6 +787,8 @@ mod tests {
                 ("filterDueDate", "tasks.due_date"),
                 ("filterPriority", "tasks.priority"),
                 ("filterAssignedBy", "lists.assigned_by"),
+                // After "assigned by", where web's sheet has it (ADEV-1448).
+                ("filterHiddenStatuses", "filter.states.title"),
                 ("filterRepeating", "lists.repeating"),
                 ("filterInLists", "lists.list_membership"),
                 ("sortBy", "lists.sort_by"),
@@ -696,9 +852,12 @@ mod tests {
     fn adev_1053_options_carry_is_filtered_and_every_key_is_listed() {
         let mut narrowed = list();
         narrowed.filter_priority = Some("3".into());
-        let answer = options(&narrowed, &lists(), true);
+        let answer = options(&narrowed, &lists(), &[], true);
         assert!(answer.is_filtered);
-        assert_eq!(answer.groups, groups_offering(&narrowed, &lists(), true));
+        assert_eq!(
+            answer.groups,
+            groups_offering(&narrowed, &lists(), &[], true)
+        );
 
         let keys = keys();
         for key in [
@@ -902,6 +1061,178 @@ mod tests {
             .map(|p| p.value.as_str())
             .collect();
         assert_eq!(offered, vec!["list:l2", "list:l1"]);
+    }
+
+    fn states(groups: Vec<FilterGroup>) -> FilterGroup {
+        groups
+            .into_iter()
+            .find(|group| group.field == "filterHiddenStatuses")
+            .expect("a board-state group")
+    }
+
+    /// ADEV-1448: every `filter*` field of a list is in the one list of filters. The model's source
+    /// is read because a field nobody added to [`FilterField`] is exactly what no value can show.
+    #[test]
+    fn adev_1448_every_filter_field_of_the_model_is_in_the_one_list() {
+        let mut in_model: Vec<String> = include_str!("../model/list.rs")
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("pub filter_"))
+            .filter_map(|line| line.split(':').next())
+            .map(|name| {
+                let words = name.split('_').map(|word| {
+                    let (first, rest) = word.split_at(1);
+                    first.to_uppercase() + rest
+                });
+                format!("filter{}", words.collect::<String>())
+            })
+            .collect();
+        let mut listed: Vec<String> = FilterField::ALL
+            .iter()
+            .map(|field| field.name().to_string())
+            .collect();
+        in_model.sort();
+        listed.sort();
+        assert_eq!(in_model, listed);
+    }
+
+    /// ADEV-1448: each filter is offered on a list's sheet and a project's, counted by
+    /// `is_filtered`, and applied. One that is in some of those and not the others fails here.
+    #[test]
+    fn adev_1448_every_filter_is_offered_counted_and_applied() {
+        let task: crate::model::Task = serde_json::from_value(serde_json::json!({
+            "id": "t", "title": "t", "listIds": ["l1"], "priority": 1, "statusRole": "waiting",
+            "assigneeId": "someone", "creatorId": "someone",
+        }))
+        .expect("a task");
+        let now = "2026-12-29T12:00:00Z".parse().expect("a time");
+        for field in FilterField::ALL {
+            // A value of this filter that the task above does not pass.
+            let value = match field {
+                FilterField::Completion => "completed",
+                FilterField::Assignee => "unassigned",
+                FilterField::DueDate => "today",
+                FilterField::Priority => "3",
+                FilterField::AssignedBy => "current_user",
+                FilterField::HiddenStatuses => "waiting",
+                FilterField::Repeating => "daily",
+                FilterField::InLists => "not_in_list",
+            };
+            let name = field.name();
+            let with = |value: Option<&str>| -> TaskList {
+                serde_json::from_value(serde_json::json!({ "id": "l1", name: value }))
+                    .expect("a list")
+            };
+            let keeps = |list: &TaskList| {
+                filters::keeps(&task, list, Some("me"), now, jiff::tz::Offset::UTC)
+            };
+            let (plain, narrowed) = (with(None), with(Some(value)));
+
+            assert_eq!(field.saved(&narrowed), Some(value), "{name}");
+            assert!(!is_filtered(&plain) && keeps(&plain), "{name}");
+            assert!(is_filtered(&narrowed), "{name} is not counted");
+            assert!(!keeps(&narrowed), "{name} is not applied");
+            for sheet in [groups(&narrowed), project_view_groups(&narrowed, &[], true)] {
+                let offered: Vec<_> = sheet.iter().filter(|group| group.field == name).collect();
+                assert_eq!(offered.len(), 1, "{name} is not offered once");
+                match &offered[0].multi {
+                    Some(multi) => assert!(multi.toggles.iter().any(|toggle| !toggle.is_shown)),
+                    None => assert_eq!(picked(&sheet, name), value),
+                }
+            }
+        }
+    }
+
+    /// ADEV-1448: the choices are the board's columns, custom and renamed ones included, under the
+    /// ids the filter saves. A multi-select has no `picks`, so nothing can draw it as a radio.
+    #[test]
+    fn adev_1448_board_state_offers_the_boards_columns() {
+        let custom = serde_json::json!([
+            { "role": "custom-qa", "name": "QA", "order": 1 },
+            { "role": "doing", "name": "Building", "order": 0 },
+        ]);
+        let columns = crate::board::columns(Some(&custom));
+        let on_list = states(groups_offering(&list(), &[], &columns, false));
+        let on_project = states(project_view_options(&list(), &[], &columns, true).groups);
+        assert_eq!(on_list, on_project);
+        assert_eq!(on_list.kind, FilterKind::Multi);
+        assert!(on_list.picks.is_empty());
+
+        let multi = on_list.multi.expect("toggles");
+        let offered: Vec<_> = multi
+            .toggles
+            .iter()
+            .map(|toggle| (toggle.id.as_str(), toggle.title.as_str(), toggle.is_shown))
+            .collect();
+        assert_eq!(
+            offered,
+            vec![
+                ("waiting", "Waiting", true),
+                ("__inbox__", "Ideas/Inbox", true),
+                ("ready", "Ready", true),
+                ("doing", "Building", true),
+                ("custom-qa", "QA", true),
+                ("__done__", "Done", true),
+            ]
+        );
+        assert_eq!(multi.summary.title_key, Some("filter.states.all"));
+        assert_eq!(multi.show_all, None);
+    }
+
+    /// ADEV-1448: a tap writes the whole new value, and turning the last hidden state back on
+    /// writes `null`. A saved id with no column on this board survives the tap.
+    #[test]
+    fn adev_1448_a_tap_on_a_board_state_writes_the_whole_value() {
+        let after = |saved: Option<&str>, id: &str| {
+            let mut list = list();
+            list.filter_hidden_statuses = saved.map(str::to_string);
+            let multi = states(groups(&list)).multi.expect("toggles");
+            let toggle = multi.toggles.into_iter().find(|toggle| toggle.id == id);
+            toggle.expect("a toggle").value
+        };
+        assert_eq!(after(None, "waiting").as_deref(), Some("waiting"));
+        assert_eq!(
+            after(Some("waiting"), "__done__").as_deref(),
+            Some("waiting,__done__")
+        );
+        assert_eq!(
+            after(Some("waiting, __done__"), "waiting").as_deref(),
+            Some("__done__")
+        );
+        assert_eq!(after(Some("waiting"), "waiting"), None);
+        assert_eq!(
+            after(Some("custom-gone,waiting"), "waiting").as_deref(),
+            Some("custom-gone")
+        );
+    }
+
+    /// ADEV-1448: the closed control says "All states", the one state shown, or how many are.
+    #[test]
+    fn adev_1448_board_state_summary() {
+        let summary = |saved: &str| {
+            let mut list = list();
+            list.filter_hidden_statuses = Some(saved.into());
+            let multi = states(groups(&list)).multi.expect("toggles");
+            assert_eq!(multi.show_all.is_some(), !saved.is_empty(), "{saved}");
+            multi.summary
+        };
+        assert_eq!(summary("").title_key, Some("filter.states.all"));
+        let some = summary("waiting,__done__");
+        assert_eq!(some.title_key, Some("filter.states.shown"));
+        assert_eq!((some.shown, some.total), (3, 5));
+        let one = summary("__inbox__,ready,doing,__done__");
+        assert_eq!(
+            (one.title_key, one.title.as_deref()),
+            (None, Some("Waiting"))
+        );
+    }
+
+    /// ADEV-1448: My Tasks has no field to save a board state in, so its sheet does not offer one.
+    #[test]
+    fn adev_1448_my_tasks_offers_no_board_state() {
+        let mine = TaskList::new(crate::filters::my_tasks::VIRTUAL_ID, "My Tasks");
+        assert!(!groups(&mine)
+            .iter()
+            .any(|group| group.field == "filterHiddenStatuses"));
     }
 
     /// Virtual lists are not somewhere a card lives, so they are not offered.

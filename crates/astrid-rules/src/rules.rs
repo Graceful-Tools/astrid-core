@@ -610,14 +610,34 @@ pub enum Rule {
     },
     /// A list's Sort & Filters sheet: whether it is narrowed, and every sort and filter choice in
     /// iOS's order with the saved one ticked — [`crate::rows::filter_picks::options`] (ADEV-1053).
-    /// `lists` are the other lists "Also in" may offer; `policyStated` offers the Policy sort.
+    /// `lists` are the other lists "Also in" may offer; `customStates` is the PROJECT's, whose
+    /// columns "Board state" offers (ADEV-1448); `policyStated` offers the Policy sort.
     /// What the `filterOptions` command answers, asked synchronously of the list the shell holds.
     ListFilterOptions {
         list: Box<crate::model::TaskList>,
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
         #[serde(default)]
+        custom_states: Option<serde_json::Value>,
+        #[serde(default)]
         policy_stated: bool,
+    },
+    /// A project's Sort & Filters sheet, in `listFilterOptions`' shape —
+    /// [`crate::rows::filter_picks::project_view_options`] (ADEV-1448). Every field is as for
+    /// [`Rule::ProjectView`]. What the `projectViewFilterOptions` command answers, asked
+    /// synchronously of what the shell holds.
+    ProjectViewFilterOptions {
+        project_id: String,
+        #[serde(default)]
+        saved_list_ids: Option<Vec<String>>,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        view: Option<Box<crate::model::TaskList>>,
+        #[serde(default)]
+        custom_states: Option<serde_json::Value>,
+        #[serde(default)]
+        wide: bool,
     },
     /// The board's Done-since periods, the week they count in and, given the person's local
     /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
@@ -1876,12 +1896,38 @@ pub fn run(rule: Rule) -> Response {
         Rule::ListFilterOptions {
             list,
             lists,
+            custom_states,
             policy_stated,
         } => Response::ok(crate::rows::filter_picks::options(
             &list,
             &lists,
+            &crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists),
             policy_stated,
         )),
+        Rule::ProjectViewFilterOptions {
+            project_id,
+            saved_list_ids,
+            lists,
+            view,
+            custom_states,
+            wide,
+        } => {
+            let rows: Vec<crate::model::TaskList> =
+                crate::board_rows::resolve(saved_list_ids.as_deref(), &project_id, &lists)
+                    .into_iter()
+                    .cloned()
+                    .collect();
+            let view = view.map_or_else(
+                || crate::model::TaskList::new("project-view", ""),
+                |view| *view,
+            );
+            Response::ok(crate::rows::filter_picks::project_view_options(
+                &view,
+                &rows,
+                &crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists),
+                wide,
+            ))
+        }
         Rule::ViewOptions { done_since, today } => Response::ok(
             crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),

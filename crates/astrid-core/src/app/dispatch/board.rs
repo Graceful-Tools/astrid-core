@@ -1195,11 +1195,12 @@ fn project_view_filter_options(app: &App, project_id: &str, wide: bool) -> Respo
             .into_iter()
             .cloned()
             .collect();
-    let view = saved.as_list();
+    let columns = board_columns_with_rows(app, Some(project_id), &lists);
+    let sheet = rows::filter_picks::project_view_options(&saved.as_list(), &rows, &columns, wide);
     Response::ok(serde_json::json!({
         "projectId": project_id,
-        "isFiltered": rows::filter_picks::is_filtered(&view),
-        "groups": rows::filter_picks::project_view_groups(&view, &rows, wide),
+        "isFiltered": sheet.is_filtered,
+        "groups": sheet.groups,
     }))
 }
 

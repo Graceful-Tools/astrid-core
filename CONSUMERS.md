@@ -248,3 +248,11 @@ the one-line PR; that is the safety net, not the procedure.
   `sort.*` keys are now in the Windows section only, under their resw names, so astrid-windows keeps
   its words until it re-pins; Android and web draw the new keys when they re-pin. Fixture:
   `contracts/fixtures/list-filter-options.json`.
+- **Board state in Sort & Filters (ADEV-1448, CONTRACTS D81 points 6 to 8).** `filterOptions`,
+  `listFilterOptions` and `projectViewFilterOptions` answer a `filterHiddenStatuses` group, and every
+  group carries `kind`. **When you re-pin:** leave out a group whose `kind` you do not know, draw a
+  `multi` group's `multi.toggles` as switches, write back the tapped toggle's `value` (it may be
+  `null`), and remove your own Board state row. `setFilter`'s `value` may now be `null`. Pass the
+  project's `customStates` to `listFilterOptions`, or custom columns are missing.
+  `projectViewFilterOptions` is now also a rule on the door, in the browser build too. New words:
+  `filter.states.*`.
