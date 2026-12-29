@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>Dein Computer scheint offline zu sein. Ich antworte, sobald er wieder da ist.</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>Antworten dauern länger und kommen nur, solange dein Computer an ist. Nutzt dein eigenes Claude-Abo.</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>Antwortet in Sekunden. Nutzt deinen API-Schlüssel.</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>Installiere Claude Code auf deinem Computer und melde dich dort mit deinem eigenen Abo an.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>Erstelle Zugangsdaten, führe dann auf diesem Computer den Befehl aus und füge sie ein, wenn er danach fragt.</value>

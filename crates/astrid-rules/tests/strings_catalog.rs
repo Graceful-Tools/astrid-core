@@ -120,9 +120,7 @@ fn the_messages_own_computer_words_are_shared_in_every_language_adev1289() {
         ("chat.computer.model_note", "chat.computer.modelNote"),
         ("chat.computer.not_seen", "chat.computer.notSeen"),
         ("chat.computer.offline", "chat.computer.offline"),
-        ("chat.computer.own_note", "chat.computer.ownNote"),
         ("chat.computer.server_note", "chat.computer.serverNote"),
-        ("chat.computer.step_install", "chat.computer.stepInstall"),
         ("chat.computer.step_run", "chat.computer.stepRun"),
         ("chat.computer.step_test", "chat.computer.stepTest"),
         ("chat.computer.waiting", "chat.computer.waiting"),
@@ -200,8 +198,7 @@ fn the_model_note_keeps_the_option_as_typed_in_every_language_adev1371() {
 }
 
 /// ADEV-1392: the setup steps name the agent the person chose, so the name is an argument and no
-/// agent is written into the words. They are new keys: a shipped client draws the older ones without
-/// filling anything in, so `{agent}` there would show on screen.
+/// agent is written into the words.
 #[test]
 fn the_messages_setup_words_take_the_chosen_agents_name_adev1392() {
     let json = |name: &str| -> serde_json::Value {
@@ -254,9 +251,24 @@ fn the_messages_setup_words_take_the_chosen_agents_name_adev1392() {
                 );
             }
         }
-        for key in ["chat.computer.own_note", "chat.computer.step_install"] {
-            let word = words[key].as_str().unwrap_or_default();
-            assert!(!word.contains('{'), "{locale} {key} is drawn as it is");
+    }
+}
+
+/// ADEV-1400: `install_agent` and `agent_note` replaced two keys that named Claude whichever agent
+/// was chosen. No client draws the old ones, so they stay gone.
+#[test]
+fn the_messages_setup_words_that_named_claude_are_gone_adev1400() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let (catalog, sources) = (json("catalog.json"), json("sources.json"));
+    for key in ["chat.computer.own_note", "chat.computer.step_install"] {
+        assert!(catalog["keys"][key].is_null(), "catalog.json has {key}");
+        assert!(sources["keys"][key].is_null(), "sources.json has {key}");
+        for locale in locales() {
+            let words = json(&format!("{locale}.json"));
+            assert!(words[key].is_null(), "{locale} still has {key}");
         }
     }
 }

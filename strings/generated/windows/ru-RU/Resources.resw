@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>Похоже, ваш компьютер не в сети. Я отвечу, когда он вернётся.</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>Ответы идут дольше и только пока ваш компьютер включён. Использует вашу подписку Claude.</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>Отвечает за секунды. Использует ваш API-ключ.</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>Установите Claude Code на свой компьютер и войдите со своей подпиской.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>Создайте учётные данные, затем запустите эту команду на том компьютере и вставьте их, когда она попросит.</value>

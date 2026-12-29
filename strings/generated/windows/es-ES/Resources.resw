@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>Parece que tu ordenador está desconectado. Responderé cuando vuelva.</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>Las respuestas tardan más y solo llegan mientras tu ordenador está encendido. Usa tu propio plan de Claude.</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>Responde en segundos. Usa tu clave de API.</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>En tu ordenador, instala Claude Code e inicia sesión con tu propio plan.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>Crea las credenciales, ejecuta este comando en ese ordenador y pégalas cuando las pida.</value>

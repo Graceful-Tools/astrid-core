@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>你的電腦似乎已離線。等它恢復後我會回覆。</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>回覆需要較長時間，且僅在你的電腦開機時可用。使用你自己的 Claude 訂閱。</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>幾秒內回覆。使用你的 API 金鑰。</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>在你的電腦上安裝 Claude Code，並用你自己的訂閱登入。</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>建立憑證，然後在那台電腦上執行此指令，並在提示時貼上。</value>
