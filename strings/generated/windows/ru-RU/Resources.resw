@@ -643,6 +643,9 @@
   <data name="chat_computer_install_agent" xml:space="preserve">
     <value>Установите {0} на свой компьютер и войдите со своей подпиской.</value>
   </data>
+  <data name="chat_computer_install_copilot" xml:space="preserve">
+    <value>Установите на свой компьютер командную строку GitHub (gh). Затем выполните gh auth login и войдите в аккаунт, у которого есть Copilot.</value>
+  </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Использует Claude Opus. Чтобы выбрать другую модель, добавьте --model sonnet в конец команды.</value>
   </data>

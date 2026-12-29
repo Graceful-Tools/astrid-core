@@ -81,6 +81,7 @@
     <string name="chat_computer_choice">Wie berichten beantwoordt</string>
     <string name="chat_computer_connected">Verbonden. Je computer beantwoordt berichten.</string>
     <string name="chat_computer_install_agent">Installeer %1$s op je computer en log in met je eigen abonnement.</string>
+    <string name="chat_computer_install_copilot">Installeer de opdrachtregel van GitHub (gh) op je computer. Voer daarna gh auth login uit en log in met het account dat Copilot heeft.</string>
     <string name="chat_computer_model_note">Gebruikt Claude Opus. Voeg --model sonnet toe aan het einde van de opdracht om een ander model te gebruiken.</string>
     <string name="chat_computer_not_seen">Je computer heeft zich niet gemeld. Controleer of de opdracht draait en test opnieuw.</string>
     <string name="chat_computer_offline">Je computer lijkt offline. Ik antwoord zodra hij terug is.</string>

@@ -643,6 +643,9 @@
   <data name="chat_computer_install_agent" xml:space="preserve">
     <value>Installiere {0} auf deinem Computer und melde dich dort mit deinem eigenen Abo an.</value>
   </data>
+  <data name="chat_computer_install_copilot" xml:space="preserve">
+    <value>Installiere auf deinem Computer die Befehlszeile von GitHub (gh). Führe dann gh auth login aus und melde dich mit dem Konto an, das Copilot hat.</value>
+  </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>Nutzt Claude Opus. Für ein anderes Modell hänge --model sonnet an das Ende des Befehls an.</value>
   </data>

@@ -375,6 +375,11 @@
         "chat.computer.installAgent"
       ]
     },
+    "chat.computer.install_copilot": {
+      "web": [
+        "chat.computer.installCopilot"
+      ]
+    },
     "chat.computer.model_note": {
       "web": [
         "chat.computer.modelNote"

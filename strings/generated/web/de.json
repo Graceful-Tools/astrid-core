@@ -80,6 +80,7 @@
   "chat_computer_choice": "Wer Nachrichten beantwortet",
   "chat_computer_connected": "Verbunden. Dein Computer beantwortet Nachrichten.",
   "chat_computer_install_agent": "Installiere {agent} auf deinem Computer und melde dich dort mit deinem eigenen Abo an.",
+  "chat_computer_install_copilot": "Installiere auf deinem Computer die Befehlszeile von GitHub (gh). Führe dann gh auth login aus und melde dich mit dem Konto an, das Copilot hat.",
   "chat_computer_model_note": "Nutzt Claude Opus. Für ein anderes Modell hänge --model sonnet an das Ende des Befehls an.",
   "chat_computer_not_seen": "Dein Computer hat sich nicht gemeldet. Prüfe, ob der Befehl läuft, und teste dann erneut.",
   "chat_computer_offline": "Dein Computer scheint offline zu sein. Ich antworte, sobald er wieder da ist.",

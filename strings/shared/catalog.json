@@ -81,7 +81,8 @@
         "agent"
       ]
     },
-    "chat.computer.model_note": {},
+    "chat.computer.install_copilot": {},
+    "chat.computer.model_note":{},
     "chat.computer.not_seen":{},
     "chat.computer.offline": {},
     "chat.computer.own_note": {},
