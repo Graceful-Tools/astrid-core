@@ -1797,6 +1797,26 @@
         "tasks.projectFields.clear"
       ]
     },
+    "notification_bell.from.assigned": {
+      "web": [
+        "notificationBell.from.assigned"
+      ]
+    },
+    "notification_bell.from.commented": {
+      "web": [
+        "notificationBell.from.commented"
+      ]
+    },
+    "notification_bell.from.mentioned": {
+      "web": [
+        "notificationBell.from.mentioned"
+      ]
+    },
+    "notification_bell.from.replied": {
+      "web": [
+        "notificationBell.from.replied"
+      ]
+    },
     "notifications": {
       "ios": "Notifications",
       "web": [

@@ -462,6 +462,10 @@
     <string name="navigation_today">Heute</string>
     <string name="never">Nie</string>
     <string name="none">Keine</string>
+    <string name="notification_bell_from_assigned">Zugewiesen von %1$s</string>
+    <string name="notification_bell_from_commented">Kommentar von %1$s</string>
+    <string name="notification_bell_from_mentioned">%1$s hat dich erwähnt</string>
+    <string name="notification_bell_from_replied">Antwort von %1$s</string>
     <string name="notifications">Benachrichtigungen</string>
     <string name="notifications_due_soon_title">Aufgabe bald fällig</string>
     <string name="notifications_enable_push">Push-Benachrichtigungen aktivieren</string>

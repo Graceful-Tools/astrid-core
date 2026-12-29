@@ -2983,6 +2983,17 @@
     "Notification": {
       "description": "One row of the inbox.",
       "properties": {
+        "actor": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NotificationActor"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The same person, named (ADEV-1407). Absent when nobody can be named, and from a server\nolder than the name."
+        },
         "actorId": {
           "description": "Who caused it. Never the reader — nobody is told what they just did.",
           "type": [
@@ -3034,6 +3045,22 @@
             "string",
             "null"
           ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "NotificationActor": {
+      "description": "Who caused a notification. `name` is drawn as sent: the server has already named an agent for\nthis reader.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "default": "",
+          "type": "string"
         }
       },
       "required": [

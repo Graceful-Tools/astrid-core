@@ -524,6 +524,12 @@ pub(super) fn inbox_response(inbox: crate::services::Result<crate::model::Inbox>
                 // not heard of gets a key nobody has a string for, and the shell falls back to
                 // the key, which is ugly and visible rather than blank.
                 "labelKey": format!("notification.{}", notification.kind),
+                // Null when nobody can be named, and the shell then keeps the kind's plain words.
+                "actorName": notification
+                    .actor
+                    .as_ref()
+                    .map(|actor| actor.name.as_str())
+                    .filter(|name| !name.is_empty()),
                 "taskId": notification.task_id,
                 "taskTitle": notification.task.as_ref().map(|task| task.title.clone()),
                 "taskIdentifier": notification.task.as_ref().and_then(|task| task.identifier.clone()),

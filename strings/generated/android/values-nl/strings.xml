@@ -462,6 +462,10 @@
     <string name="navigation_today">Vandaag</string>
     <string name="never">Nooit</string>
     <string name="none">Geen</string>
+    <string name="notification_bell_from_assigned">Toegewezen door %1$s</string>
+    <string name="notification_bell_from_commented">Opmerking van %1$s</string>
+    <string name="notification_bell_from_mentioned">%1$s heeft je vermeld</string>
+    <string name="notification_bell_from_replied">Reactie van %1$s</string>
     <string name="notifications">Meldingen</string>
     <string name="notifications_due_soon_title">Taak verloopt binnenkort</string>
     <string name="notifications_enable_push">Push-meldingen inschakelen</string>

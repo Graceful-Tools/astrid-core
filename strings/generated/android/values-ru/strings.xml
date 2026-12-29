@@ -462,6 +462,10 @@
     <string name="navigation_today">Сегодня</string>
     <string name="never">Никогда</string>
     <string name="none">Нет</string>
+    <string name="notification_bell_from_assigned">%1$s назначил(а) вам задачу</string>
+    <string name="notification_bell_from_commented">Комментарий: %1$s</string>
+    <string name="notification_bell_from_mentioned">%1$s упомянул(а) вас</string>
+    <string name="notification_bell_from_replied">Ответ: %1$s</string>
     <string name="notifications">Уведомления</string>
     <string name="notifications_due_soon_title">Скоро срок задачи</string>
     <string name="notifications_enable_push">Включить push-уведомления</string>

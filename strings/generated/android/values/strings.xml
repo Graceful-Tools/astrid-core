@@ -465,6 +465,10 @@
     <string name="navigation_today">Today</string>
     <string name="never">Never</string>
     <string name="none">None</string>
+    <string name="notification_bell_from_assigned">Assigned by %1$s</string>
+    <string name="notification_bell_from_commented">Comment from %1$s</string>
+    <string name="notification_bell_from_mentioned">%1$s mentioned you</string>
+    <string name="notification_bell_from_replied">Reply from %1$s</string>
     <string name="notifications">Notifications</string>
     <string name="notifications_due_soon_title">Task Due Soon</string>
     <string name="notifications_enable_push">Enable Push Notifications</string>

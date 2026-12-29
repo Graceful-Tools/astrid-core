@@ -35,7 +35,7 @@ pub use list::{
     DeleteTaskMode, DurationUnit, ListAgentConfig, ListInvite, ListMember, ListRemote,
     ListSupports, Privacy, RecentlyCompletedWindow, TaskList,
 };
-pub use notification::{Inbox, Notification, NotificationTask};
+pub use notification::{Inbox, Notification, NotificationActor, NotificationTask};
 pub use project::{Project, ProjectMember};
 pub use task::EstimateSummary;
 pub use task::{

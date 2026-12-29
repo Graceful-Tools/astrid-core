@@ -26,6 +26,10 @@ pub struct Notification {
     /// Who caused it. Never the reader — nobody is told what they just did.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub actor_id: Option<String>,
+    /// The same person, named (ADEV-1407). Absent when nobody can be named, and from a server
+    /// older than the name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actor: Option<NotificationActor>,
     #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
     #[serde(
         default,
@@ -49,6 +53,17 @@ impl Notification {
     pub fn is_read(&self) -> bool {
         self.read_at.is_some()
     }
+}
+
+/// Who caused a notification. `name` is drawn as sent: the server has already named an agent for
+/// this reader.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct NotificationActor {
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
 }
 
 /// What the inbox knows about a task without opening it.

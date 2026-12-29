@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>Назначено вам</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>{0} назначил(а) вам задачу</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>Комментарий: {0}</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0} упомянул(а) вас</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>Ответ: {0}</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>Комментарий</value>
   </data>

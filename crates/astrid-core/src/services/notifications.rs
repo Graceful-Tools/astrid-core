@@ -182,6 +182,24 @@ mod tests {
         assert_eq!(service.inbox().expect("reads"), fetched);
     }
 
+    /// An inbox saved before the name was kept still reads: its rows are drawn without one.
+    #[test]
+    fn adev_1407_an_inbox_saved_without_names_still_reads() {
+        let (service, _) = service(StubTransport::new());
+        let saved = json!({ "notifications": [
+            { "id": "n1", "kind": "commented", "actorId": "u2", "createdAt": "2026-09-07T11:00:00Z" }
+        ], "unreadCount": 1 });
+        service
+            .context
+            .store
+            .set_metadata(INBOX_KEY, &saved.to_string())
+            .expect("saves");
+
+        let inbox = service.inbox().expect("reads");
+        assert_eq!(inbox.notifications.len(), 1);
+        assert_eq!(inbox.unread_count, 1);
+    }
+
     /// The badge clears on the click, and the server hears which rows.
     #[tokio::test]
     async fn marking_read_clears_the_badge_at_once_and_tells_the_server() {

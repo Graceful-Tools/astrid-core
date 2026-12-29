@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>Aan jou toegewezen</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>Toegewezen door {0}</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>Opmerking van {0}</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0} heeft je vermeld</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>Reactie van {0}</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>Opmerking</value>
   </data>
