@@ -643,6 +643,9 @@
   <data name="chat_computer_install_agent" xml:space="preserve">
     <value>在你的電腦上安裝 {0}，並用你自己的訂閱登入。</value>
   </data>
+  <data name="chat_computer_install_copilot" xml:space="preserve">
+    <value>在你的電腦上安裝 GitHub 命令列工具 (gh)。然後執行 gh auth login，並用擁有 Copilot 的帳號登入。</value>
+  </data>
   <data name="chat_computer_model_note" xml:space="preserve">
     <value>使用 Claude Opus。若要使用其他模型，請在指令結尾加上 --model sonnet。</value>
   </data>

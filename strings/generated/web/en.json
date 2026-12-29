@@ -80,6 +80,7 @@
   "chat_computer_choice": "Who answers Messages",
   "chat_computer_connected": "Connected. Your computer answers Messages.",
   "chat_computer_install_agent": "On your computer, install {agent} and sign in to it with your own plan.",
+  "chat_computer_install_copilot": "On your computer, install GitHub's command line (gh). Then run gh auth login and sign in with the account that has Copilot.",
   "chat_computer_model_note": "Uses Claude Opus. To use another model, add --model sonnet to the end of the command.",
   "chat_computer_not_seen": "Your computer hasn't checked in. Make sure the command is running, then test again.",
   "chat_computer_offline": "Your computer looks offline. I'll answer when it's back.",

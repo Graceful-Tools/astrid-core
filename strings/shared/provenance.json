@@ -601,6 +601,7 @@
     "agents.personal.your_agents",
     "chat.computer.agent_note",
     "chat.computer.install_agent",
+    "chat.computer.install_copilot",
     "chat.computer.model_note",
     "chat.computer.which_agent",
     "chat.messages_service.note",
