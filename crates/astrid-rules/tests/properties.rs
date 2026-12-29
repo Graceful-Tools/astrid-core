@@ -919,13 +919,15 @@ fn change() -> impl Strategy<Value = StatusChange> {
         blockers(),
         prop::collection::vec(prop::sample::select(vec!["b1", "b2", "b3"]), 0..3),
         any::<bool>(),
+        any::<bool>(),
     )
-        .prop_map(|(role, due, add, remove, keep)| StatusChange {
+        .prop_map(|(role, due, add, remove, keep, on_board)| StatusChange {
             status_role: role.map(|role| role.map(str::to_string)),
             due_date_time: due,
             add_blockers: add,
             remove_blocker_ids: remove.into_iter().map(str::to_string).collect(),
             keep_assignee: keep,
+            on_board,
         })
 }
 

@@ -59,6 +59,18 @@
 //! - *No marker*, or a sha not on `main`: false, so R1 is unchanged. "Done" for the blocker is
 //!   unchanged too; it still completes on its build or deploy.
 //!
+//! ## R10 — an edit that adds a condition moves the task itself (ADEV-1445)
+//!
+//! A task on a project board ([`StatusChange::on_board`]), open and in Inbox or Ready, enters
+//! Waiting when an edit gives it something to wait for: a due date changed to one strictly in the
+//! future, or a new open blocker. Doing, Testing, Results and a board's own columns stay put, and
+//! a write that names a lane wins, because the person chose it.
+//!
+//! Nobody asked for the move, so the assignee is kept: dating your own task must not drop it from
+//! My Tasks. The one exception is older than this rule: a Ready task given only a blocker is
+//! unassigned, as any entry is (R2). Creating a task and a repeating task's rollover are not
+//! edits; the server leaves `on_board` off for them. R3 wakes the task as usual.
+//!
 //! ## "Due to start"
 //!
 //! Ported from astrid-web `lib/ready-queue-scope.ts` `isDueToStart`: a task with no (readable) date
@@ -146,6 +158,10 @@ pub struct StatusChange {
     /// Keep the assignee when entering Waiting. Default: clear it.
     #[serde(default)]
     pub keep_assignee: bool,
+    /// R10: this is an edit to a task on a project board, so a condition it adds may move the
+    /// task to Waiting. Default: false, and only a named lane moves it.
+    #[serde(default)]
+    pub on_board: bool,
 }
 
 /// What a write does to the assignee.
@@ -241,7 +257,44 @@ pub fn blockers_after(blockers: &[Blocker], change: &StatusChange) -> Vec<Blocke
     after
 }
 
-/// R1/R2: resolve a write that may move a task into, within or out of Waiting.
+/// R10: the assignee write of an edit that moves `task` to Waiting by adding a condition, or
+/// `None` when it does not move it.
+fn enters_by_edit(
+    task: &Task,
+    blockers: &[Blocker],
+    change: &StatusChange,
+    now: Timestamp,
+) -> Option<AssigneeWrite> {
+    let lane = task.status_role.as_deref().filter(|role| !role.is_empty());
+    let from_ready = lane == Some(READY_STATUS_ROLE);
+    if !change.on_board
+        || change.status_role.is_some()
+        || task.completed
+        || !(lane.is_none() || from_ready)
+    {
+        return None;
+    }
+    let dated = change
+        .due_date_time
+        .is_some_and(|due| due != task.due_date_time && !is_due_to_start(due, now));
+    let blocked = change.add_blockers.iter().any(|added| {
+        added.is_open()
+            && !blockers
+                .iter()
+                .any(|held| held.id == added.id && held.is_open())
+    });
+    if !dated && !blocked {
+        return None;
+    }
+    let clear = from_ready && !dated && !change.keep_assignee && task.assignee_id.is_some();
+    Some(if clear {
+        AssigneeWrite::Clear
+    } else {
+        AssigneeWrite::Keep
+    })
+}
+
+/// R1/R2/R10: resolve a write that may move a task into, within or out of Waiting.
 ///
 /// `task` is the task before the write; `blockers` its blockers before the write, each with its
 /// completion; `change` what the write asks for. A write that is not about Waiting at all lands as
@@ -252,6 +305,14 @@ pub fn resolve_status_write(
     change: &StatusChange,
     now: Timestamp,
 ) -> Result<ResolvedStatus, WaitingError> {
+    if let Some(assignee) = enters_by_edit(task, blockers, change, now) {
+        return Ok(ResolvedStatus {
+            status_role: Some(WAITING_STATUS_ROLE.to_string()),
+            assignee,
+            transition: Transition::Enter,
+            return_assignee_id: None,
+        });
+    }
     let was_waiting = is_waiting(task);
     let asked = match &change.status_role {
         Some(role) => role.clone().filter(|role| !role.is_empty()),
@@ -921,6 +982,100 @@ mod tests {
         let merged: Blocker =
             serde_json::from_value(serde_json::json!({ "id": "b", "codeMerged": true })).unwrap();
         assert!(merged.code_merged);
+    }
+
+    /// R10: an edit as the server sends it, `onBoard` included.
+    fn edit(change: serde_json::Value) -> StatusChange {
+        serde_json::from_value(change).expect("a change")
+    }
+
+    #[test]
+    fn adev_1445_a_new_future_date_moves_inbox_and_ready_to_waiting_keeping_the_assignee() {
+        let dated = edit(serde_json::json!({
+            "onBoard": true, "dueDateTime": "2026-11-20T09:00:00Z"
+        }));
+        for lane in [None, Some(""), Some("ready")] {
+            let resolved =
+                resolve_status_write(&task(lane, None, Some("jon")), &[], &dated, at(NOW)).unwrap();
+            assert_eq!(resolved.status_role.as_deref(), Some("waiting"), "{lane:?}");
+            assert_eq!(resolved.assignee, AssigneeWrite::Keep, "{lane:?}");
+            assert_eq!(resolved.transition, Transition::Enter, "{lane:?}");
+        }
+    }
+
+    #[test]
+    fn adev_1445_an_open_blocker_moves_inbox_keeping_the_assignee_and_ready_clearing_it() {
+        let blocked = edit(serde_json::json!({
+            "onBoard": true, "addBlockers": [{ "id": "b", "completed": false }]
+        }));
+        let from = |lane| {
+            resolve_status_write(&task(lane, None, Some("jon")), &[], &blocked, at(NOW)).unwrap()
+        };
+        assert_eq!(from(None).status_role.as_deref(), Some("waiting"));
+        assert_eq!(from(None).assignee, AssigneeWrite::Keep);
+        assert_eq!(from(Some("ready")).status_role.as_deref(), Some("waiting"));
+        assert_eq!(from(Some("ready")).assignee, AssigneeWrite::Clear);
+    }
+
+    #[test]
+    fn adev_1445_every_other_edit_leaves_the_lane_alone() {
+        let future = "2026-11-20T09:00:00Z";
+        let stays = |before: Task, held: &[Blocker], change: serde_json::Value| {
+            let lane = before.status_role.clone();
+            let resolved = resolve_status_write(&before, held, &edit(change.clone()), at(NOW))
+                .expect("never refused");
+            assert_eq!(resolved.status_role, lane, "{change}");
+            assert_eq!(resolved.assignee, AssigneeWrite::Keep, "{change}");
+            assert_eq!(resolved.transition, Transition::None, "{change}");
+        };
+        let dated = serde_json::json!({ "onBoard": true, "dueDateTime": future });
+        for lane in ["doing", "testing", "results", "custom-review"] {
+            stays(task(Some(lane), None, Some("jon")), &[], dated.clone());
+        }
+        let ready = || task(Some("ready"), None, Some("jon"));
+        // Not on a project board, or a caller that does not say.
+        stays(ready(), &[], serde_json::json!({ "dueDateTime": future }));
+        // Due now, past or cleared is not a date to wait for.
+        for due in [Some(NOW), Some("2026-11-01T00:00:00Z"), None] {
+            stays(
+                ready(),
+                &[],
+                serde_json::json!({ "onBoard": true, "dueDateTime": due }),
+            );
+        }
+        // The date it already had is not a change, and neither is a blocker it already had.
+        stays(task(Some("ready"), Some(future), None), &[], dated.clone());
+        stays(
+            ready(),
+            &[Blocker::new("b", false)],
+            serde_json::json!({ "onBoard": true, "addBlockers": [{ "id": "b" }] }),
+        );
+        // A finished blocker holds nothing.
+        stays(
+            ready(),
+            &[],
+            serde_json::json!({ "onBoard": true, "addBlockers": [{ "id": "b", "completed": true }] }),
+        );
+        let done = Task {
+            completed: true,
+            ..task(None, None, Some("jon"))
+        };
+        stays(done, &[], dated);
+    }
+
+    #[test]
+    fn adev_1445_a_lane_named_in_the_same_write_wins() {
+        let resolved = resolve_status_write(
+            &task(None, None, Some("jon")),
+            &[],
+            &edit(serde_json::json!({
+                "onBoard": true, "statusRole": "ready", "dueDateTime": "2026-11-20T09:00:00Z"
+            })),
+            at(NOW),
+        )
+        .unwrap();
+        assert_eq!(resolved.status_role.as_deref(), Some("ready"));
+        assert_eq!(resolved.transition, Transition::None);
     }
 
     #[test]

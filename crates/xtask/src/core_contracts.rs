@@ -428,6 +428,137 @@ fn waiting_cases() -> Vec<Case> {
             ),
             ok(json!({ "statusRole": null, "assignee": "keep", "transition": "none" })),
         ),
+        // ── R10: an edit that adds a condition moves the task itself (ADEV-1445) ───────────
+        case(
+            "edit/a-future-date-moves-ready-to-waiting-keeping-the-assignee",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            entered("keep"),
+        ),
+        case(
+            "edit/a-future-date-moves-inbox-to-waiting-keeping-the-assignee",
+            "R10",
+            write(
+                json!({ "id": "t", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            entered("keep"),
+        ),
+        case(
+            "edit/an-open-blocker-moves-inbox-to-waiting-keeping-the-assignee",
+            "R10",
+            write(
+                json!({ "id": "t", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "addBlockers": [{ "id": "b1", "completed": false }] }),
+            ),
+            entered("keep"),
+        ),
+        case(
+            "edit/an-open-blocker-moves-ready-to-waiting-unassigned",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready", "assigneeId": "agent" }),
+                json!([]),
+                json!({ "onBoard": true, "addBlockers": [{ "id": "b1", "completed": false }] }),
+            ),
+            entered("clear"),
+        ),
+        case(
+            "edit/a-date-and-a-blocker-together-keep-the-assignee",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": "2026-11-20T09:00:00.000Z", "addBlockers": [{ "id": "b1", "completed": false }] }),
+            ),
+            entered("keep"),
+        ),
+        case(
+            "edit/a-complete-blocker-moves-nothing",
+            "R10",
+            write(
+                json!({ "id": "t", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "addBlockers": [{ "id": "b1", "completed": true }] }),
+            ),
+            ok(json!({ "statusRole": null, "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/a-date-exactly-now-moves-nothing",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": NOW }),
+            ),
+            ok(json!({ "statusRole": "ready", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/the-date-it-already-had-moves-nothing",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready", "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            ok(json!({ "statusRole": "ready", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/a-blocker-it-already-had-moves-nothing",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "ready" }),
+                json!([{ "id": "b1", "completed": false }]),
+                json!({ "onBoard": true, "addBlockers": [{ "id": "b1", "completed": false }] }),
+            ),
+            ok(json!({ "statusRole": "ready", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/a-future-date-leaves-doing-alone",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "doing", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            ok(json!({ "statusRole": "doing", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/a-custom-column-stays-put",
+            "R10",
+            write(
+                json!({ "id": "t", "statusRole": "custom-review", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "addBlockers": [{ "id": "b1", "completed": false }] }),
+            ),
+            ok(json!({ "statusRole": "custom-review", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/a-lane-named-in-the-write-wins",
+            "R10",
+            write(
+                json!({ "id": "t", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "onBoard": true, "statusRole": "ready", "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            ok(json!({ "statusRole": "ready", "assignee": "keep", "transition": "none" })),
+        ),
+        case(
+            "edit/off-a-board-a-future-date-moves-nothing",
+            "R10",
+            write(
+                json!({ "id": "t", "assigneeId": "jon" }),
+                json!([]),
+                json!({ "dueDateTime": "2026-11-20T09:00:00.000Z" }),
+            ),
+            ok(json!({ "statusRole": null, "assignee": "keep", "transition": "none" })),
+        ),
         // ── R3: waking ─────────────────────────────────────────────────────────────────────
         case(
             "wake/date-reached",
