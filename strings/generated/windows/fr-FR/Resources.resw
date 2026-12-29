@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>Votre ordinateur semble hors ligne. Je répondrai à son retour.</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>Les réponses prennent plus de temps et n'arrivent que si votre ordinateur est allumé. Utilise votre propre abonnement Claude.</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>Répond en quelques secondes. Utilise votre clé API.</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>Sur votre ordinateur, installez Claude Code et connectez-vous avec votre propre abonnement.</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>Créez des identifiants, puis lancez cette commande sur cet ordinateur et collez-les quand elle les demande.</value>

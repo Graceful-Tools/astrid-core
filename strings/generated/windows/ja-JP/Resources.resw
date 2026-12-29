@@ -655,14 +655,8 @@
   <data name="chat_computer_offline" xml:space="preserve">
     <value>あなたのコンピュータはオフラインのようです。復帰したらお答えします。</value>
   </data>
-  <data name="chat_computer_own_note" xml:space="preserve">
-    <value>返信には時間がかかり、コンピュータの電源が入っている間だけ届きます。あなた自身のClaudeプランを使います。</value>
-  </data>
   <data name="chat_computer_server_note" xml:space="preserve">
     <value>数秒で返信します。あなたのAPIキーを使います。</value>
-  </data>
-  <data name="chat_computer_step_install" xml:space="preserve">
-    <value>コンピュータにClaude Codeをインストールし、自分のプランでサインインします。</value>
   </data>
   <data name="chat_computer_step_run" xml:space="preserve">
     <value>認証情報を作成し、そのコンピュータでこのコマンドを実行して、求められたら貼り付けます。</value>
