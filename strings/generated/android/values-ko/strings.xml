@@ -462,6 +462,10 @@
     <string name="navigation_today">오늘</string>
     <string name="never">없음</string>
     <string name="none">없음</string>
+    <string name="notification_bell_from_assigned">%1$s님이 할당했습니다</string>
+    <string name="notification_bell_from_commented">%1$s님의 댓글</string>
+    <string name="notification_bell_from_mentioned">%1$s님이 회원님을 멘션했습니다</string>
+    <string name="notification_bell_from_replied">%1$s님의 답글</string>
     <string name="notifications">알림</string>
     <string name="notifications_due_soon_title">곧 마감되는 작업</string>
     <string name="notifications_enable_push">푸시 알림 활성화</string>

@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>あなたに割り当てられました</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>{0}さんが割り当てました</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>{0}さんからのコメント</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0}さんがあなたをメンションしました</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>{0}さんからの返信</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>コメント</value>
   </data>

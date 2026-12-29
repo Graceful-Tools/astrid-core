@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>나에게 할당됨</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>{0}님이 할당했습니다</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>{0}님의 댓글</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0}님이 회원님을 멘션했습니다</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>{0}님의 답글</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>댓글</value>
   </data>

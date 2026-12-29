@@ -462,6 +462,10 @@
     <string name="navigation_today">今日</string>
     <string name="never">なし</string>
     <string name="none">なし</string>
+    <string name="notification_bell_from_assigned">%1$sさんが割り当てました</string>
+    <string name="notification_bell_from_commented">%1$sさんからのコメント</string>
+    <string name="notification_bell_from_mentioned">%1$sさんがあなたをメンションしました</string>
+    <string name="notification_bell_from_replied">%1$sさんからの返信</string>
     <string name="notifications">通知</string>
     <string name="notifications_due_soon_title">まもなく期限のタスク</string>
     <string name="notifications_enable_push">プッシュ通知を有効にする</string>

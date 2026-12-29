@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>指派給你</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>由{0}指派</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>{0}的留言</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0}提及了你</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>{0}的回覆</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>已留言</value>
   </data>

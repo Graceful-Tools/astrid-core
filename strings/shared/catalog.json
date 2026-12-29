@@ -406,6 +406,26 @@
     "navigation.today": {},
     "never": {},
     "none": {},
+    "notification_bell.from.assigned": {
+      "args": [
+        "name"
+      ]
+    },
+    "notification_bell.from.commented": {
+      "args": [
+        "name"
+      ]
+    },
+    "notification_bell.from.mentioned": {
+      "args": [
+        "name"
+      ]
+    },
+    "notification_bell.from.replied": {
+      "args": [
+        "name"
+      ]
+    },
     "notifications": {},
     "notifications.due_soon_title": {},
     "notifications.enable_push": {},

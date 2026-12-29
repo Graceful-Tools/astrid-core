@@ -2950,6 +2950,18 @@
   <data name="notification_assigned" xml:space="preserve">
     <value>Te la han asignado</value>
   </data>
+  <data name="notification_bell_from_assigned" xml:space="preserve">
+    <value>Asignada por {0}</value>
+  </data>
+  <data name="notification_bell_from_commented" xml:space="preserve">
+    <value>Comentario de {0}</value>
+  </data>
+  <data name="notification_bell_from_mentioned" xml:space="preserve">
+    <value>{0} te mencionó</value>
+  </data>
+  <data name="notification_bell_from_replied" xml:space="preserve">
+    <value>Respuesta de {0}</value>
+  </data>
   <data name="notification_commented" xml:space="preserve">
     <value>Comentario</value>
   </data>

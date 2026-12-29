@@ -2,6 +2,33 @@
 
 use super::*;
 
+/// An inbox row says who did it, on arrival and read back from the cache. `actor` is null when
+/// nobody can be named, and missing from an older server.
+#[tokio::test]
+async fn adev_1407_an_inbox_row_names_who_did_it() {
+    let app = app_with(StubTransport::new().push_json(
+        "/api/v1/notifications",
+        200,
+        json!({ "notifications": [
+            { "id": "n1", "kind": "commented", "actorId": "u2",
+              "actor": { "id": "u2", "name": "Claude" } },
+            { "id": "n2", "kind": "commented", "actorId": "u3", "actor": null },
+            { "id": "n3", "kind": "commented", "actorId": "u2" }
+        ], "unreadCount": 3 }),
+    ));
+    for kind in ["refreshNotifications", "notifications"] {
+        let answer = call(&app, json!({ "kind": kind })).await;
+        let rows = answer["value"]["notifications"].as_array().expect("rows");
+        let names: Vec<_> = rows.iter().map(|row| row.get("actorName")).collect();
+        let null = json!(null);
+        assert_eq!(
+            names,
+            [Some(&json!("Claude")), Some(&null), Some(&null)],
+            "{kind}"
+        );
+    }
+}
+
 /// The sign-in commands, end to end through the door the shell uses.
 #[tokio::test]
 async fn signing_in_goes_out_through_the_browser_and_comes_back_through_a_callback() {
