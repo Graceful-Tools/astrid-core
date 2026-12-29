@@ -81,6 +81,7 @@
     <string name="chat_computer_choice">Chi risponde ai messaggi</string>
     <string name="chat_computer_connected">Connesso. Il tuo computer risponde ai messaggi.</string>
     <string name="chat_computer_install_agent">Sul tuo computer, installa %1$s e accedi con il tuo piano.</string>
+    <string name="chat_computer_install_copilot">Sul tuo computer, installa la riga di comando di GitHub (gh). Poi esegui gh auth login e accedi con l\'account che ha Copilot.</string>
     <string name="chat_computer_model_note">Usa Claude Opus. Per usare un altro modello, aggiungi --model sonnet alla fine del comando.</string>
     <string name="chat_computer_not_seen">Il tuo computer non si è fatto sentire. Controlla che il comando sia in esecuzione, poi riprova.</string>
     <string name="chat_computer_offline">Il tuo computer sembra offline. Risponderò quando torna.</string>

@@ -261,6 +261,40 @@ fn the_messages_setup_words_take_the_chosen_agents_name_adev1392() {
     }
 }
 
+/// ADEV-1435: with GitHub Copilot the helper reads the sign-in of GitHub's command line, not
+/// Copilot's own, so its first step is not `install_agent`. `gh auth login` is typed as written.
+#[test]
+fn the_copilot_step_signs_in_with_githubs_command_line_adev1435() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let key = "chat.computer.install_copilot";
+    assert_eq!(
+        json("sources.json")["keys"][key]["web"],
+        serde_json::json!(["chat.computer.installCopilot"])
+    );
+    let english = json("en.json");
+    assert_eq!(
+        english[key],
+        "On your computer, install GitHub's command line (gh). Then run gh auth login and sign in with the account that has Copilot."
+    );
+    for locale in locales() {
+        let words = json(&format!("{locale}.json"));
+        let word = words[key].as_str().unwrap_or_default();
+        for literal in ["GitHub", "(gh)", "gh auth login", "Copilot"] {
+            assert!(
+                word.contains(literal),
+                "{locale} does not say {literal}: {word:?}"
+            );
+        }
+        assert!(
+            locale == "en" || word != english[key],
+            "{locale} still says {key} in English"
+        );
+    }
+}
+
 /// ADEV-1388: a server whose organization runs the assistant for everyone. The words name the
 /// assistant, which a branded server renames, and nobody's computer or model provider.
 #[test]
