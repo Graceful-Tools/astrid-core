@@ -266,12 +266,7 @@ pub fn column_cards<'a>(
         // The list's own sort, not the manual order (ADEV-695). Stable over the store order.
         crate::filters::sort_by_setting(&mut held, Some(sort), None);
     } else if let Some(order) = list.manual_order.filter(|order| !order.is_empty()) {
-        // The first mention wins, as a dictionary built in order would keep it.
-        let mut place: std::collections::HashMap<&str, usize> =
-            std::collections::HashMap::with_capacity(order.len());
-        for (at, id) in order.iter().enumerate() {
-            place.entry(id.as_str()).or_insert(at);
-        }
+        let place = crate::filters::manual_places(order);
         // Stable, so the cards the order does not name keep their store order.
         held.sort_by_key(|task| place.get(task.id.as_str()).copied().unwrap_or(usize::MAX));
     }

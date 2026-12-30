@@ -449,6 +449,16 @@ fn matches_in_lists(task: &Task, filter: Option<&str>) -> bool {
     }
 }
 
+/// Where a saved manual order puts each id, built once so a sort never searches the order per task
+/// (ADEV-1567). An id saved twice keeps its first place.
+pub(crate) fn manual_places(order: &[String]) -> std::collections::HashMap<&str, usize> {
+    let mut places = std::collections::HashMap::with_capacity(order.len());
+    for (at, id) in order.iter().enumerate() {
+        places.entry(id.as_str()).or_insert(at);
+    }
+    places
+}
+
 /// The sort orders a list can be set to.
 ///
 /// Completed tasks sink to the bottom in the value-based orders: a list where a finished task sits
@@ -465,7 +475,6 @@ pub fn sort_by_setting<T: std::borrow::Borrow<Task>>(
     let due_date_order = |a: &T, b: &T| due_date_order(a.borrow(), b.borrow());
     let created_at_of = |task: &T| created_at_of(task.borrow());
     let priority_of = |task: &T| task.borrow().priority;
-    let id_of = |task: &T| task.borrow().id.clone();
     match sort_by.unwrap_or("auto") {
         "priority" => tasks.sort_by(|a, b| {
             completed_last(a, b)
@@ -493,15 +502,19 @@ pub fn sort_by_setting<T: std::borrow::Borrow<Task>>(
         }),
         "manual" => match manual_order.filter(|order| !order.is_empty()) {
             Some(order) => {
-                let position = |task: &T| order.iter().position(|id| id == &id_of(task));
-                tasks.sort_by(|a, b| match (position(a), position(b)) {
-                    (Some(a), Some(b)) => a.cmp(&b),
-                    // A task the saved order has never seen — created since, or on another
-                    // device — goes after the arranged ones rather than to the top, where it
-                    // would look like the arrangement had been lost.
-                    (Some(_), None) => std::cmp::Ordering::Less,
-                    (None, Some(_)) => std::cmp::Ordering::Greater,
-                    (None, None) => created_at_of(b).cmp(&created_at_of(a)),
+                let places = manual_places(order);
+                tasks.sort_by_cached_key(|task| {
+                    let task: &Task = task.borrow();
+                    match places.get(task.id.as_str()) {
+                        Some(place) => (*place, None),
+                        // A task the saved order has never seen — created since, or on another
+                        // device — goes after the arranged ones rather than to the top, where it
+                        // would look like the arrangement had been lost. Newest first among them.
+                        None => (
+                            usize::MAX,
+                            Some(std::cmp::Reverse(self::created_at_of(task))),
+                        ),
+                    }
                 })
             }
             // Set to manual with nothing arranged yet: newest first, the same as `createdAt`.
@@ -1184,6 +1197,57 @@ mod tests {
         let mut tasks = vec![task("a"), new_one, task("b")];
         sort_by_setting(&mut tasks, Some("manual"), Some(&order));
         assert_eq!(ids(&tasks), vec!["b", "a", "new"]);
+    }
+
+    /// ADEV-1567: each task's place was searched for inside the comparator, so the cost grew with
+    /// the square of the list. Counted rather than timed: a sort reads each task a fixed number of
+    /// times, however long the saved order is.
+    #[test]
+    fn adev1567_manual_order_looks_each_place_up_once() {
+        struct Counted<'a> {
+            task: Task,
+            reads: &'a std::cell::Cell<usize>,
+        }
+        impl std::borrow::Borrow<Task> for Counted<'_> {
+            fn borrow(&self) -> &Task {
+                self.reads.set(self.reads.get() + 1);
+                &self.task
+            }
+        }
+
+        const LEN: usize = 300;
+        let order: Vec<String> = (0..LEN).map(|at| format!("t{at}")).collect();
+        let reads = std::cell::Cell::new(0);
+        // 7 shares no factor with 300, so this visits every id once, well out of order.
+        let mut tasks: Vec<Counted> = (0..LEN)
+            .map(|at| Counted {
+                task: task(&format!("t{}", at * 7 % LEN)),
+                reads: &reads,
+            })
+            .collect();
+        sort_by_setting(&mut tasks, Some("manual"), Some(&order));
+
+        let sorted: Vec<&str> = tasks.iter().map(|held| held.task.id.as_str()).collect();
+        assert_eq!(sorted, order);
+        assert!(
+            reads.get() <= LEN * 2,
+            "{} reads for {LEN} tasks",
+            reads.get()
+        );
+    }
+
+    /// ADEV-1567: an id saved twice keeps its first place, and tasks the order does not name stay
+    /// newest first after it.
+    #[test]
+    fn adev1567_an_id_saved_twice_keeps_its_first_place() {
+        let order = ["b", "a", "c", "b"].map(String::from);
+        let mut old = task("old");
+        old.created_at = Some(at("2026-01-01T12:00:00Z"));
+        let mut recent = task("recent");
+        recent.created_at = Some(at("2026-09-07T12:00:00Z"));
+        let mut tasks = vec![old, task("c"), task("a"), recent, task("b")];
+        sort_by_setting(&mut tasks, Some("manual"), Some(&order));
+        assert_eq!(ids(&tasks), vec!["b", "a", "c", "recent", "old"]);
     }
 
     /// "Recently completed" sorted as auto on this crate while web and iOS lead with what was
