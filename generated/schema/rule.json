@@ -334,6 +334,64 @@
       ],
       "type": "object"
     },
+    "Audience": {
+      "description": "Who can read a list's conversation: the part of the list's wire shape that says so. The people of\nits project are not in it, because the server lets only the list's own members read its messages.",
+      "properties": {
+        "listMembers": {
+          "items": {
+            "$ref": "#/$defs/AudienceMember"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "ownerId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "privacy": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publicListType": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "AudienceMember": {
+      "properties": {
+        "user": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Speaker"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Absent, the member is taken for a person: staying quiet is the safe mistake."
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId"
+      ],
+      "type": "object"
+    },
     "Autonomy": {
       "description": "What an agent may do about one action class. Ordered from most to least autonomous, so the\nstricter of two is the greater.",
       "oneOf": [
@@ -1988,6 +2046,17 @@
           "description": "The message as sent, its `@[Name](id)` mentions included.",
           "type": "string"
         },
+        "list": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Audience"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "That list, for who is in its conversation. Absent when the client does not hold it, which\nis never taken for a list of one."
+        },
         "listId": {
           "default": null,
           "description": "The list whose conversation it is. My Tasks is absent, `my-tasks` or `virtual:my-tasks`.",
@@ -2005,6 +2074,17 @@
           "default": false,
           "description": "The person chose the on-device model as their assistant. Absent (or unknown, when the\nsettings could not be read) is no: the server knows, so it is asked.",
           "type": "boolean"
+        },
+        "previous": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Said"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The message this one replies to, or else the one just before it in the conversation."
         }
       },
       "required": [
@@ -2951,6 +3031,33 @@
       },
       "type": "object"
     },
+    "Said": {
+      "description": "A message already in the conversation, in its wire shape.",
+      "properties": {
+        "author": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Speaker"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clientRequestId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "SecureFile": {
       "description": "A file held by the server's secure-file store. The wire names differ from the field names, and\nthose aliases are the whole reason this type is hand-mapped.",
       "properties": {
@@ -3020,6 +3127,26 @@
         "key",
         "name"
       ],
+      "type": "object"
+    },
+    "Speaker": {
+      "description": "An account, as far as telling a person from an agent, and Astrid from the others.",
+      "properties": {
+        "aiAgentType": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isAIAgent": {
+          "default": null,
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
       "type": "object"
     },
     "StatusChange": {

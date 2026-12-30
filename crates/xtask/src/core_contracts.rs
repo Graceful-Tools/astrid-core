@@ -5095,8 +5095,151 @@ fn astrid_reply_cases() -> Vec<Case> {
         request["onDeviceAvailable"] = json!(available);
         request
     };
+    // The conversation's list, and the message just before this one (ADEV-1557).
+    let within = |mut request: Value, list: Value| {
+        request["list"] = list;
+        request
+    };
+    let after = |mut request: Value, previous: Value| {
+        request["previous"] = previous;
+        request
+    };
+    let member =
+        |id: &str, agent: bool| json!({ "userId": id, "user": { "id": id, "isAIAgent": agent } });
+    let just_me = || {
+        json!({ "ownerId": "me", "privacy": "PRIVATE",
+            "listMembers": [member("me", false), member("ai-agent-claude", true)] })
+    };
+    let shared =
+        || json!({ "ownerId": "me", "privacy": "SHARED", "listMembers": [member("ann", false)] });
+    let by_astrid = |content: &str| {
+        json!({ "content": content,
+            "author": { "isAIAgent": true, "aiAgentType": "astrid_agent" } })
+    };
+    let plank = "I can't restore the old one. Want me to add **Plank** to Health, starting today?";
     let list = Some("list-1");
     let rows = [
+        (
+            "just-me/every-message-is-hers",
+            within(sent("where did Plank go?", list), just_me()),
+            ("server", "where did Plank go?"),
+        ),
+        (
+            "just-me/a-list-with-no-members-but-its-owner",
+            within(sent("hi", list), json!({ "ownerId": "me" })),
+            ("server", "hi"),
+        ),
+        (
+            "just-me/answered-on-this-device-when-the-model-is-ready",
+            on_device(within(sent("hi", list), just_me()), true, true),
+            ("onDevice", "hi"),
+        ),
+        (
+            "just-me/a-mention-of-another-agent-is-that-agents",
+            within(sent("@[Claude](ai-agent-claude) hi", list), just_me()),
+            ("nobody", ""),
+        ),
+        (
+            "just-me/naming-myself-is-still-said-to-her",
+            within(sent("assign Plank to @[Me](me)", list), just_me()),
+            ("server", "assign Plank to"),
+        ),
+        (
+            "just-me/a-second-person-ends-it",
+            within(sent("morning all", list), shared()),
+            ("nobody", ""),
+        ),
+        (
+            "just-me/a-member-of-unknown-kind-is-a-person",
+            within(
+                sent("morning all", list),
+                json!({ "ownerId": "me", "listMembers": [{ "userId": "x" }] }),
+            ),
+            ("nobody", ""),
+        ),
+        (
+            "just-me/a-public-list-anyone-may-write-in-is-not-just-me",
+            within(
+                sent("morning all", list),
+                json!({ "ownerId": "me", "privacy": "PUBLIC", "publicListType": "collaborative" }),
+            ),
+            ("nobody", ""),
+        ),
+        (
+            "just-me/a-list-with-no-known-owner-is-not-just-me",
+            within(sent("morning all", list), json!({})),
+            ("nobody", ""),
+        ),
+        (
+            "answer/to-her-question-in-a-shared-list-is-hers",
+            after(within(sent("Yes", list), shared()), by_astrid(plank)),
+            ("server", "Yes"),
+        ),
+        (
+            "answer/to-her-question-when-the-list-is-unknown-is-hers",
+            after(sent("Yes", list), by_astrid(plank)),
+            ("server", "Yes"),
+        ),
+        (
+            "answer/to-her-question-signed-by-the-computer-that-ran-it",
+            after(
+                sent("Yes", list),
+                json!({ "content": plank, "clientRequestId": "astrid-reply:m1",
+                    "author": { "isAIAgent": true, "aiAgentType": "claude" } }),
+            ),
+            ("server", "Yes"),
+        ),
+        (
+            "answer/a-question-in-the-middle-still-asks",
+            after(
+                sent("Yes", list),
+                by_astrid("Shall I add it? Say yes and I will."),
+            ),
+            ("server", "Yes"),
+        ),
+        (
+            "answer/a-full-width-question-mark-asks",
+            after(sent("はい", list), by_astrid("追加しますか？")),
+            ("server", "はい"),
+        ),
+        (
+            "answer/after-a-statement-is-not-one",
+            after(sent("thanks", list), by_astrid("Done: Plank is on Health.")),
+            ("nobody", ""),
+        ),
+        (
+            "answer/a-link-with-a-query-is-not-a-question",
+            after(
+                sent("ok", list),
+                by_astrid("See https://example.com/?q=plank for more."),
+            ),
+            ("nobody", ""),
+        ),
+        (
+            "answer/to-a-persons-question-is-not-hers",
+            after(
+                sent("Yes", list),
+                json!({ "content": "Lunch?", "author": { "isAIAgent": false } }),
+            ),
+            ("nobody", ""),
+        ),
+        (
+            "answer/to-another-agents-question-is-not-hers",
+            after(
+                sent("Yes", list),
+                json!({ "content": "Ship it?",
+                    "author": { "isAIAgent": true, "aiAgentType": "claude" } }),
+            ),
+            ("nobody", ""),
+        ),
+        (
+            "answer/that-mentions-somebody-is-said-to-them",
+            after(
+                sent("@[Ann](ann) what do you think", list),
+                by_astrid(plank),
+            ),
+            ("nobody", ""),
+        ),
         (
             "mention/in-a-list-is-hers",
             sent("@[Astrid](u1) what is due today?", list),
@@ -5206,7 +5349,7 @@ pub fn astrid_reply_fixture() -> Result<String, String> {
         astrid_reply_cases(),
         "crates/astrid-rules/src/astrid_reply.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/astrid_reply.rs — core-first (ADEV-1292). The rule is iOS's (OnDeviceAstrid.swift, isAddressed and responder): a mention of Astrid is hers anywhere, every message in My Tasks is hers, and nothing else is; the on-device model answers when it is chosen and available, the server otherwise. docs/CONTRACTS.md, the ADEV-1292 section.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/astrid_reply.rs — core-first (ADEV-1292, ADEV-1557). A mention of Astrid is hers anywhere, and every message in My Tasks is hers. So is one in a list only one person is in, and one straight after a question of hers, unless it mentions somebody else. The on-device model answers when it is chosen and available, the server otherwise. docs/CONTRACTS.md, the ADEV-1292 section.",
         }),
     )
 }

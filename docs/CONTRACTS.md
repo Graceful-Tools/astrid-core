@@ -2713,15 +2713,24 @@ message asks this rule, then asks for the reply. Input: `content` as sent, `list
 `my-tasks` or `virtual:my-tasks` is My Tasks), `onDeviceChosen` and `onDeviceAvailable`; absent is
 no. Answer: `{ responder, prompt }`.
 
-- **`@Astrid` is hers in any conversation**, and **every message in My Tasks is hers**. Nothing else
-  is. This is iOS's rule (`OnDeviceAstrid.isAddressed`), and the Mac app shares its code.
+- **`@Astrid` is hers in any conversation**, and **every message in My Tasks is hers**. This was all
+  of iOS's rule (`OnDeviceAstrid.isAddressed`), and the Mac app shares its code.
+- **So is every message in a list with one person in it, and one straight after a question of hers in
+  any list** (ADEV-1557, Jon, 2026-12-30). Neither holds when the message mentions somebody else.
+  Two inputs say so, and a client that leaves one out gets the older answer for that half:
+  - `list`: the list in its wire shape (`ownerId`, `privacy`, `publicListType`, `listMembers` with
+    each `user`). Agents are not people. A member with no `user` counts as a person, and a public
+    collaborative list never has one person.
+  - `previous`: the message this one replies to, or else the one just before it, in its wire shape
+    (`content`, `clientRequestId`, `author`). It is a question of hers when she or an
+    `astrid-reply:` request wrote it and a sentence in it ends in a question mark.
 - **`onDevice`** when the on-device model is chosen and can run; **`server`** otherwise, asked with
   `requestAstridResponse`, passing `prompt` as its `content` and the sent message's id. A client with
   no on-device model leaves both flags out.
 - **`prompt` is the message without its mentions.** When nothing is left, the answer is `nobody`.
 - **A client on the whole core does not ask for the reply itself** (ADEV-1301). It sends
   `sendChatMessage` with `askAstrid`, whose `onDeviceChosen` and `onDeviceAvailable` are this rule's
-  (`{}` for a device with no model). When the answer is `server`, the question is queued in the
+  (`{}` for a device with no model). The core fills in `list` and `previous` from its cache. When the answer is `server`, the question is queued in the
   Outbox behind the message and goes out with the server's id, on a later launch if need be. Its
   failure never fails or resends the message. When the answer is `onDevice` nothing is queued, and
   the device answers. **`askAstrid` left out asks nobody**, so a client that still sends
@@ -2729,8 +2738,9 @@ no. Answer: `{ responder, prompt }`.
 - **A device that was to answer and could not** sends `requestAstridResponse` after all, with the id
   `sendChatMessage` gave it (ADEV-1303). While that id is temporary the question is queued like the
   one above, and asked once with the server's id.
-- **Web's first rule differed in two places** (ADEV-1290), and iOS wins both. Web answered every
-  message in a private list only its owner is in, where iOS waits for a mention. In My Tasks, web
+- **Web's first rule differed in two places** (ADEV-1290), and iOS won both. Web answered every
+  message in a private list only its owner is in, where iOS waited for a mention; ADEV-1557 brings
+  that back for every client. In My Tasks, web
   stayed quiet when another agent was mentioned, where iOS still asks her.
 
 ### Which view a chosen list opens in (ADEV-1240)

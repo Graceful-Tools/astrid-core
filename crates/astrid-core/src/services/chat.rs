@@ -14,7 +14,9 @@ use serde_json::json;
 
 use super::{Context, Result};
 use crate::api::endpoints;
-use crate::model::{date, ChatChannel, ChatMessage, CommentType, SecureFile};
+use crate::model::{
+    date, ChatChannel, ChatMessage, CommentType, Privacy, SecureFile, TaskList, User,
+};
 use crate::outbox::{self, journal, kind};
 
 /// How many messages a page asks for — the Apple apps' size, and the web's.
@@ -150,7 +152,7 @@ impl ChatService {
         .for_temp_id(&temp_id);
         let mut entries = vec![entry];
         if let Some(device) = message.ask_astrid {
-            entries.extend(self.question(channel_id, message.content, device, &temp_id, now)?);
+            entries.extend(self.question(channel_id, &message, device, &temp_id, now)?);
         }
         journal::enqueue_all(&self.context.store, &entries)?;
 
@@ -168,7 +170,7 @@ impl ChatService {
     fn question(
         &self,
         channel_id: &str,
-        content: &str,
+        message: &Outgoing<'_>,
         device: AskAstrid,
         temp_id: &str,
         now: Timestamp,
@@ -183,15 +185,24 @@ impl ChatService {
             .is_some_and(|key| key.ends_with(":my-tasks"));
         // The rule reads "no list" as My Tasks, where everything is hers. A conversation this
         // device cannot place is not that, so it is named by its channel: she is asked there only
-        // when she is mentioned.
+        // when she is mentioned or is answered.
+        let list = match channel
+            .as_ref()
+            .and_then(|channel| channel.list_id.as_deref())
+        {
+            Some(id) => self.context.store.list(id)?,
+            None => None,
+        };
         let list_id = (!is_my_tasks).then(|| {
             channel
                 .and_then(|channel| channel.list_id)
                 .unwrap_or_else(|| channel_id.to_string())
         });
         let reply = astrid_reply::reply(&astrid_reply::Message {
-            content: content.to_string(),
+            content: message.content.to_string(),
             list_id,
+            list: list.map(|list| self.audience(list)).transpose()?,
+            previous: self.said_before(channel_id, message.reply_to_id, temp_id)?,
             on_device_chosen: device.on_device_chosen,
             on_device_available: device.on_device_available,
         });
@@ -204,6 +215,77 @@ impl ChatService {
             &reply.prompt,
             now,
         )))
+    }
+
+    /// Who is in a list's conversation. A cached member may carry no account, so whether it is an
+    /// agent is looked up.
+    fn audience(&self, list: TaskList) -> Result<astrid_reply::Audience> {
+        let members = list
+            .list_members
+            .into_iter()
+            .flatten()
+            .map(|member| {
+                Ok(astrid_reply::AudienceMember {
+                    user: self.speaker(member.user, Some(&member.user_id))?,
+                    user_id: member.user_id,
+                })
+            })
+            .collect::<Result<Vec<_>>>()?;
+        Ok(astrid_reply::Audience {
+            owner_id: list.owner_id.or_else(|| list.owner.map(|owner| owner.id)),
+            privacy: list.privacy.map(|privacy| {
+                match privacy {
+                    Privacy::Private => "PRIVATE",
+                    Privacy::Shared => "SHARED",
+                    Privacy::Public => "PUBLIC",
+                }
+                .to_string()
+            }),
+            public_list_type: list.public_list_type,
+            list_members: Some(members),
+        })
+    }
+
+    /// What a message answers: the one it replies to, or else the newest before it.
+    fn said_before(
+        &self,
+        channel_id: &str,
+        reply_to_id: Option<&str>,
+        temp_id: &str,
+    ) -> Result<Option<astrid_reply::Said>> {
+        let said = self
+            .messages(channel_id)?
+            .into_iter()
+            .rfind(|message| match reply_to_id {
+                Some(id) => message.id == id,
+                None => message.id != temp_id,
+            });
+        let Some(said) = said else {
+            return Ok(None);
+        };
+        Ok(Some(astrid_reply::Said {
+            author: self.speaker(said.author, said.author_id.as_deref())?,
+            content: said.content,
+            client_request_id: said.client_request_id,
+        }))
+    }
+
+    /// An account as `astridReply` reads it: the one the record carries when that says what kind it
+    /// is, or else the one this device holds under `id`.
+    fn speaker(
+        &self,
+        carried: Option<User>,
+        id: Option<&str>,
+    ) -> Result<Option<astrid_reply::Speaker>> {
+        let user = match (carried, id) {
+            (Some(user), _) if user.is_ai_agent.is_some() => Some(user),
+            (_, Some(id)) => self.context.store.user(id)?,
+            _ => None,
+        };
+        Ok(user.map(|user| astrid_reply::Speaker {
+            is_ai_agent: user.is_ai_agent,
+            ai_agent_type: user.ai_agent_type,
+        }))
     }
 
     /// The channel for a list — or, with `virtual_key`, for a virtual list such as My Tasks —
