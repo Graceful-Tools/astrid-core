@@ -309,6 +309,69 @@ async fn adev_1301_the_server_is_asked_only_when_it_is_the_one_to_answer() {
     }
 }
 
+/// The report (ADEV-1557): in a list with nobody else in it, neither the first question nor the
+/// "Yes" to what she asked back reached her. The core knows who is in the list and what was said
+/// last, so a client that sends `askAstrid` passes nothing new.
+#[tokio::test]
+async fn adev_1557_she_answers_in_a_list_of_one_and_when_she_asked() {
+    let said = |id: &str, author: &str, content: &str, at: &str| {
+        json!({ "id": id, "channelId": "c1", "authorId": author, "content": content,
+            "createdAt": format!("2026-09-07T{at}:00Z") })
+    };
+    let lunch = said("b0", "ann", "Lunch?", "10:00");
+    let plank = said("a1", "astrid", "Want me to add **Plank**?", "10:30");
+    let noon = said("b1", "ann", "Noon?", "11:00");
+    let just_me = json!([{ "userId": "claude" }]);
+    let with_ann = json!([{ "userId": "claude" }, { "userId": "ann" }]);
+    for (name, members, history, reply_to, expected) in [
+        ("just me", &just_me, json!([]), None, 1),
+        ("two people", &with_ann, json!([]), None, 0),
+        ("she asked last", &with_ann, json!([lunch, plank]), None, 1),
+        ("Ann spoke since", &with_ann, json!([plank, noon]), None, 0),
+        (
+            "a reply to her question",
+            &with_ann,
+            json!([plank, noon]),
+            Some("a1"),
+            1,
+        ),
+        (
+            "a reply to Ann",
+            &with_ann,
+            json!([lunch, plank]),
+            Some("b0"),
+            0,
+        ),
+    ] {
+        let (app, transport) =
+            app_and_transport(delivering("c1").push_json("/astrid-response", 202, json!({})));
+        with_conversations(&app);
+        let agents: Vec<crate::model::User> = serde_json::from_value(json!([
+            { "id": "claude", "isAIAgent": true },
+            { "id": "astrid", "isAIAgent": true, "aiAgentType": "astrid_agent" },
+        ]))
+        .expect("agents");
+        app.store.upsert_users(&agents).expect("stores");
+        let list: crate::model::TaskList = serde_json::from_value(
+            json!({ "id": "l1", "name": "Health", "ownerId": "me", "listMembers": members }),
+        )
+        .expect("a list");
+        app.store.upsert_lists(&[list]).expect("stores");
+        let history: Vec<crate::model::ChatMessage> =
+            serde_json::from_value(history).expect("messages");
+        app.store.upsert_messages(&history).expect("stores");
+
+        call(
+            &app,
+            json!({ "kind": "sendChatMessage", "channelId": "c1", "content": "Yes",
+                "replyToId": reply_to, "askAstrid": {} }),
+        )
+        .await;
+        app.runner.drain().await.expect("drains");
+        assert_eq!(asked(&transport).len(), expected, "{name}");
+    }
+}
+
 /// Her not being reachable is not the message's failure: it stays delivered and is not sent
 /// again.
 #[tokio::test]
