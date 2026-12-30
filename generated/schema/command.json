@@ -8279,7 +8279,7 @@
             }
           ],
           "default": null,
-          "description": "Ask for Astrid's reply once the message is delivered, on whichever launch that is.\n`astridReply` decides whether the server is asked, from the conversation and what this\nsays the device can do; `{}` is a device with no model of its own. A shell that sends\nit does not also send `requestAstridResponse`, and one whose device is the one to\nanswer still answers itself. Absent, nothing is asked: the shell does the asking."
+          "description": "Ask for Astrid's reply once the message is delivered, on whichever launch that is.\n`astridReply` decides whether the server is asked, from the conversation and what this\nsays the device can do; `{}` is a device with no model of its own. A shell that sends\nit does not also send `requestAstridResponse`, and one whose device is the one to\nanswer still answers itself. The decision comes back with the message as `astridReply`\n(`responder`, `prompt`), so the shell does not make it again. Absent, nothing is asked\nand nothing comes back: the shell does the asking."
         },
         "channelId": {
           "type": "string"

@@ -2738,7 +2738,10 @@ no. Answer: `{ responder, prompt }`.
   (`{}` for a device with no model). The core fills in `list` and `previous` from its cache. When the answer is `server`, the question is queued in the
   Outbox behind the message and goes out with the server's id, on a later launch if need be. Its
   failure never fails or resends the message. When the answer is `onDevice` nothing is queued, and
-  the device answers. **`askAstrid` left out asks nobody**, so a client that still sends
+  the device answers. **The decision comes back with the message**, as `astridReply`
+  (`{ responder, prompt }`), and the client acts on that one: it does not ask the rule again
+  (ADEV-1562). The core looks accounts up that the client may not hold, so a second answer could
+  differ, and the message would be answered twice or not at all. **`askAstrid` left out asks nobody**, so a client that still sends
   `requestAstridResponse`, or answers on the device without saying so, is not doubled by a re-pin.
 - **A device that was to answer and could not** sends `requestAstridResponse` after all, with the id
   `sendChatMessage` gave it (ADEV-1303). While that id is temporary the question is queued like the

@@ -356,20 +356,52 @@ async fn adev_1557_she_answers_in_a_list_of_one_and_when_she_asked() {
             json!({ "id": "l1", "name": "Health", "ownerId": "me", "listMembers": members }),
         )
         .expect("a list");
-        app.store.upsert_lists(&[list]).expect("stores");
+        app.store
+            .upsert_lists(std::slice::from_ref(&list))
+            .expect("stores");
         let history: Vec<crate::model::ChatMessage> =
             serde_json::from_value(history).expect("messages");
         app.store.upsert_messages(&history).expect("stores");
 
-        call(
-            &app,
+        let send = |device: serde_json::Value| {
             json!({ "kind": "sendChatMessage", "channelId": "c1", "content": "Yes",
-                "replyToId": reply_to, "askAstrid": {} }),
-        )
-        .await;
+                "replyToId": reply_to, "askAstrid": device })
+        };
+        let sent = call(&app, send(json!({}))).await;
         app.runner.drain().await.expect("drains");
         assert_eq!(asked(&transport).len(), expected, "{name}");
+
+        // The decision comes back with the message, so the device acts on the same one (ADEV-1562).
+        let decided = |responder: &str| match expected {
+            1 => json!({ "responder": responder, "prompt": "Yes" }),
+            _ => json!({ "responder": "nobody", "prompt": "" }),
+        };
+        assert_eq!(sent["value"]["astridReply"], decided("server"), "{name}");
+        assert_eq!(sent["value"]["content"], "Yes", "still the message");
+
+        let (app, _) = app_and_transport(StubTransport::new());
+        with_conversations(&app);
+        app.store.upsert_users(&agents).expect("stores");
+        app.store.upsert_lists(&[list]).expect("stores");
+        app.store.upsert_messages(&history).expect("stores");
+        let on_device = json!({ "onDeviceChosen": true, "onDeviceAvailable": true });
+        let sent = call(&app, send(on_device)).await;
+        assert_eq!(sent["value"]["astridReply"], decided("onDevice"), "{name}");
     }
+}
+
+/// Nobody asked, nothing decided: a client that leaves `askAstrid` out gets the plain message.
+#[tokio::test]
+async fn adev_1562_a_send_that_asks_nobody_carries_no_decision() {
+    let (app, _) = app_and_transport(StubTransport::new());
+    with_conversations(&app);
+    let sent = call(
+        &app,
+        json!({ "kind": "sendChatMessage", "channelId": "c7", "content": "hi" }),
+    )
+    .await;
+    assert_eq!(sent["ok"], true, "{sent}");
+    assert!(sent["value"].get("astridReply").is_none(), "{sent}");
 }
 
 /// Her not being reachable is not the message's failure: it stays delivered and is not sent
