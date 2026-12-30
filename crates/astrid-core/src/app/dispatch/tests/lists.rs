@@ -865,6 +865,34 @@ async fn one_public_list_is_opened_by_id_and_not_cached_task_c5f7d870() {
     );
 }
 
+/// ADEV-1514: a public list in the reader's own project says they may add to it, as the rows and
+/// the composer do; the same list says no to somebody the project does not name.
+#[tokio::test]
+async fn adev_1514_a_public_list_offers_adding_to_its_projects_members() {
+    for (member, may_add) in [("me", true), ("them", false)] {
+        let (app, _) = app_and_transport(StubTransport::new().push_json(
+            "/api/v1/lists/pub",
+            200,
+            json!({ "list": {
+                "id": "pub", "name": "Recipes", "ownerId": "lister", "projectId": "p1",
+                "privacy": "PUBLIC", "publicListType": "copy_only",
+            } }),
+        ));
+        app.store
+            .set_metadata("account.current-user", r#"{"id":"me","name":"Jon"}"#)
+            .expect("stores");
+        app.store
+            .upsert_projects(&[serde_json::from_value(json!({
+                "id": "p1", "name": "Launch", "ownerId": "lister",
+                "members": [{ "userId": member, "role": "member" }],
+            }))
+            .expect("a project")])
+            .expect("stores");
+        let opened = call(&app, json!({ "kind": "publicList", "listId": "pub" })).await;
+        assert_eq!(opened["value"]["canAddTask"], may_add, "{member}: {opened}");
+    }
+}
+
 /// Dragging rows into a new order writes the whole list's arrangement, locally first and then
 /// to the server's route for it, whose reconciled answer wins (task 7883f710).
 ///

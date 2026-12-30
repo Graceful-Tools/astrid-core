@@ -5600,6 +5600,17 @@ fn composer_cases() -> Vec<Case> {
     };
     let public_list =
         json!({ "id": "p", "name": "Recipes", "ownerId": "someone-else", "privacy": "PUBLIC" });
+    // Lists in a project somebody else owns, where `me` has no seat unless the case gives one.
+    let theirs = |id: &str, name: &str| json!({ "id": id, "name": name, "ownerId": "someone-else", "color": "#ef4444", "projectId": "p1" });
+    let project_with = |member: &str| {
+        json!([{ "id": "p1", "name": "Launch", "ownerId": "someone-else",
+                 "members": [{ "userId": member, "role": "member" }] }])
+    };
+    let mut their_public = theirs("a", "Work");
+    their_public["privacy"] = json!("PUBLIC");
+    their_public["publicListType"] = json!("copy_only");
+    let mut read_only = theirs("a", "Work");
+    read_only["listMembers"] = json!([{ "userId": "me", "role": "viewer" }]);
     let both = vec![pick("a", "Work"), pick("b", "Home")];
     let with_list_row = |choices: Vec<Value>, rest: &[&str]| {
         let mut rows = vec![json!({ "id": "list", "choices": choices })];
@@ -5699,6 +5710,72 @@ fn composer_cases() -> Vec<Case> {
                 defaults(json!("a"), false),
                 vec![],
                 "openTask",
+            ),
+        ),
+        // ADEV-1514: a project's people add to its lists with no seat there.
+        case(
+            "list/a-project-member-with-no-seat-may-add",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": theirs("a", "Work"),
+                    "projects": project_with("me"), "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "columnFooter",
+                "twoColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/a-project-member-adds-to-its-public-list-rather-than-copying",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": their_public,
+                    "projects": project_with("me"), "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "columnFooter",
+                "twoColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(json!("a"), false),
+                sheet(&["who", "priority", "due"]),
+                "openTask",
+            ),
+        ),
+        case(
+            "list/a-read-only-seat-with-no-project-role-may-not-add",
+            "composer",
+            json!({ "kind": "composer", "surface": "list", "list": read_only,
+                    "projects": project_with("them"), "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                false,
+                false,
+                "columnFooter",
+                "twoColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(json!("a"), false),
+                vec![],
+                "openTask",
+            ),
+        ),
+        case(
+            "project/a-project-member-with-no-seat-is-offered-its-lists",
+            "composer",
+            json!({ "kind": "composer", "surface": "project",
+                    "lists": [theirs("a", "Work"), theirs("b", "Home")],
+                    "projects": project_with("me"), "viewer": viewer, "widthClass": "regular" }),
+            answer(
+                true,
+                false,
+                "columnFooter",
+                "twoColumn",
+                prompt("tasks.addTaskPlaceholder", Value::Null),
+                defaults(Value::Null, true),
+                with_list_row(both.clone(), &["who", "priority", "due"]),
+                "stay",
             ),
         ),
         case(

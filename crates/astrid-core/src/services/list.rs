@@ -476,9 +476,10 @@ impl ListService {
         permissions::can_view_list(user_id, &access_of(list))
     }
 
-    /// Whether the user may add or edit tasks in this list.
-    pub fn can_edit_tasks(&self, user_id: &str, list: &TaskList) -> bool {
-        permissions::can_edit_tasks(user_id, &access_of(list))
+    /// Whether the user may add or edit tasks in this list, by a seat on it or by its project,
+    /// found in `projects` (ADEV-1514).
+    pub fn can_edit_tasks(&self, user_id: &str, list: &TaskList, projects: &[Project]) -> bool {
+        permissions::can_edit_tasks(user_id, &access_in(list, projects))
     }
 
     /// Whether the user may edit one particular task in it — which also depends on who wrote it,
@@ -1352,7 +1353,7 @@ mod tests {
             .list(&created.id)
             .expect("reads")
             .expect("stored");
-        assert!(fixture.service.can_edit_tasks("local_me", &stored));
+        assert!(fixture.service.can_edit_tasks("local_me", &stored, &[]));
         assert!(fixture.service.can_manage("local_me", &stored));
         let entries = journal::all(&fixture.store).expect("reads");
         assert!(entries[0].payload["body"].get("ownerId").is_none());
@@ -1400,7 +1401,7 @@ mod tests {
             .list("temp_old")
             .expect("reads")
             .expect("stored");
-        assert!(fixture.service.can_edit_tasks("local_me", &stored));
+        assert!(fixture.service.can_edit_tasks("local_me", &stored, &[]));
         assert!(
             journal::all(&fixture.store).expect("reads").is_empty(),
             "nothing is sent"
@@ -1649,7 +1650,7 @@ mod tests {
         assert!(!fixture.service.can_delete("admin", &list));
         assert!(fixture.service.can_manage_members("admin", &list));
         assert!(!fixture.service.can_manage_members("member", &list));
-        assert!(fixture.service.can_edit_tasks("member", &list));
+        assert!(fixture.service.can_edit_tasks("member", &list, &[]));
         assert!(!fixture.service.can_view("stranger", &list));
     }
 

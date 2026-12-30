@@ -75,7 +75,8 @@ pub struct Inputs<'a> {
     pub subtasks: &'a [Task],
     /// Every list, for the chips. Only the ones a task is in are read.
     pub lists: &'a [TaskList],
-    /// The projects those lists are in, for whether the reader may edit a task (ADEV-1507).
+    /// The projects those lists are in, for whether the reader may edit a task (ADEV-1507) or add
+    /// one to `list` (ADEV-1514).
     pub projects: &'a [Project],
     /// Everyone the rows might name, for the assignee.
     pub users: &'a [User],
@@ -191,10 +192,14 @@ pub fn select<'a>(inputs: &Inputs<'a>) -> Selection<'a> {
         offset: start,
         window: ordered[start..end].to_vec(),
         sort_by: list.sort_by.as_deref().unwrap_or("auto").to_string(),
-        // A virtual list always; a real one by the reader's right to add to it.
+        // A virtual list always; a real one by the reader's right to add to it, which their
+        // project may give them (ADEV-1514).
         can_add_tasks: list.is_virtual.unwrap_or(false)
             || inputs.current_user_id.is_some_and(|me| {
-                crate::permissions::can_edit_tasks(me, &crate::permissions::access_of(list))
+                crate::permissions::can_edit_tasks(
+                    me,
+                    &crate::permissions::access_in(list, inputs.projects),
+                )
             }),
         // The same test the filter sheet asks, over the view the rows were just filtered by
         // (ADEV-738), so a shell can say "filtered" the moment the list opens.
