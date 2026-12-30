@@ -1968,14 +1968,19 @@ which said other words ("Any" where iOS says "All"). Now:
    writes: the whole comma-separated list of **hidden** column ids, or `null` for "show all".
    `multi.summary` is the closed control's words and `multi.showAll` the row that clears it. **A
    shell leaves out a group whose `kind` it does not know**, never drawing it as a radio group. The
-   ids are the filter's (`__inbox__`, `__done__`), not the board's `__virtual_*` ones. My Tasks has
-   nowhere to save it, so its sheet has no such group.
+   ids are the filter's (`__inbox__`, `__done__`), not the board's `__virtual_*` ones.
 7. **One list of filters** (ADEV-1448): `filters::FilterField`. The sheet's groups, `is_filtered` and
    the matchers all walk it, so a filter added there is on lists and projects in every app that draws
    from the core. Tests hold the list model's `filter*` fields to it.
 8. **The project's sheet as a pure rule** (ADEV-1448): `projectViewFilterOptions { projectId,
    savedListIds?, lists?, view?, customStates?, wide? }` answers `{ isFiltered, groups }`, the groups
    the command of the same name answers.
+9. **My Tasks has the same sheet** (ADEV-1556): every group a list has but the assignee, which is
+   what My Tasks is (D25). Ask either door with the id `virtual:my-tasks`; board state offers the
+   columns every board has. The account's preferences gained `filterAssignedBy`,
+   `filterHiddenStatuses`, `filterRepeating` and `filterInLists`, each with a list's values. **One
+   left out of a write is kept**, so an app that does not know it cannot clear it. Turning one off
+   writes its off value (`all`, `dont_filter`, and `""` for board state).
 
 Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
 `filter-options.tsx` offers the same values under its own words until it moves onto the rule.

@@ -396,14 +396,13 @@ fn filter_group(
     };
     match field {
         FilterField::Completion => single("lists.task_completion", COMPLETION),
+        // My Tasks is what is assigned to the reader (D25), so there is no assignee to choose.
+        FilterField::Assignee if TaskList::is_synthesised_id(&list.id) => None,
         FilterField::Assignee => single("tasks.assignee", ASSIGNEE),
         FilterField::DueDate => single("tasks.due_date", DUE_DATE),
         FilterField::Priority => single("tasks.priority", PRIORITY),
         FilterField::AssignedBy => single("lists.assigned_by", ASSIGNED_BY),
-        // My Tasks is on no board, and its preferences have no field for this.
-        FilterField::HiddenStatuses => {
-            (!TaskList::is_synthesised_id(&list.id)).then(|| states_group(list, columns))
-        }
+        FilterField::HiddenStatuses => Some(states_group(list, columns)),
         FilterField::Repeating => single("lists.repeating", REPEATING),
         FilterField::InLists => Some(in_lists_group(list, others)),
     }
@@ -1226,13 +1225,15 @@ mod tests {
         );
     }
 
-    /// ADEV-1448: My Tasks has no field to save a board state in, so its sheet does not offer one.
+    /// ADEV-1556: My Tasks offers every sort and filter a list does but the assignee, which is what
+    /// My Tasks is (D25).
     #[test]
-    fn adev_1448_my_tasks_offers_no_board_state() {
+    fn adev_1556_my_tasks_offers_a_lists_groups_but_the_assignee() {
+        let others = [TaskList::new("l2", "Home")];
         let mine = TaskList::new(crate::filters::my_tasks::VIRTUAL_ID, "My Tasks");
-        assert!(!groups(&mine)
-            .iter()
-            .any(|group| group.field == "filterHiddenStatuses"));
+        let mut expected = groups_among(&list(), &others);
+        expected.retain(|group| group.field != "filterAssignee");
+        assert_eq!(groups_among(&mine, &others), expected);
     }
 
     /// Virtual lists are not somewhere a card lives, so they are not offered.

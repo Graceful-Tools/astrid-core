@@ -57,20 +57,16 @@ pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
             .ok()
             .flatten()
             .is_some_and(|me| app.context.lists().can_set_default_view(&me, &list));
-    // "Also in <list>" (ADEV-736): the other lists the viewer can see. My Tasks has no "in lists"
-    // filter to set, so it offers none.
-    let others = if is_list {
-        match app.context.lists().all() {
-            Ok(lists) => lists,
-            Err(error) => return Response::failed(error.into()),
-        }
-    } else {
-        Vec::new()
+    // "Also in <list>" (ADEV-736): the other lists the viewer can see.
+    let others = match app.context.lists().all() {
+        Ok(lists) => lists,
+        Err(error) => return Response::failed(error.into()),
     };
     // The Policy sort (ADEV-1065): offered when a trade-off policy applies to the list, the same
     // `effective.tradeoff` the policy sort reads (ADEV-273/321). My Tasks has no list policy.
     let policy_stated = is_list && policy_stated(app, list_id).await;
-    // "Board state" (ADEV-1448) offers the columns of the board the list is on.
+    // "Board state" (ADEV-1448) offers the columns of the board the list is on; My Tasks, which is
+    // on none, offers the ones every board has.
     let columns = super::board::board_columns_with_rows(app, list.project_id.as_deref(), &others);
     let sheet = rows::filter_picks::options(&list, &others, &columns, policy_stated);
     Response::ok(serde_json::json!({
@@ -107,10 +103,8 @@ async fn policy_stated(app: &App, list_id: &str) -> bool {
 pub(super) fn my_tasks_shape(
     preferences: &crate::filters::my_tasks::Preferences,
 ) -> crate::model::TaskList {
-    let mut shape = crate::model::TaskList::new(crate::filters::my_tasks::VIRTUAL_ID, "My Tasks");
-    shape.is_virtual = Some(true);
-    shape.filter_completion = Some(preferences.filter_completion.clone());
-    shape.filter_due_date = Some(preferences.filter_due_date.clone());
+    let mut shape = crate::filters::my_tasks::shape(preferences);
+    shape.name = "My Tasks".into();
     shape.filter_priority = Some(
         preferences
             .filter_priority
@@ -118,8 +112,6 @@ pub(super) fn my_tasks_shape(
             .map(i64::to_string)
             .unwrap_or_else(|| "all".into()),
     );
-    shape.sort_by = Some(preferences.sort_by.clone());
-    shape.manual_sort_order = Some(preferences.manual_sort_order.clone());
     shape
 }
 
@@ -140,9 +132,14 @@ pub(super) async fn set_filter(
         };
     }
 
-    // Every My Tasks filter has a value for its default, so there is nothing to clear.
-    let Some(value) = value else {
-        return Response::failed(Failure::bad_request(format!("{field} needs a value")));
+    // Every My Tasks filter has a value for its default, so there is nothing to clear, but for
+    // "Board state": it is saved as hiding nothing, since leaving it out would keep what was hidden.
+    let value = match (field, value) {
+        ("filterHiddenStatuses", None) => "",
+        (_, Some(value)) => value,
+        (_, None) => {
+            return Response::failed(Failure::bad_request(format!("{field} needs a value")))
+        }
     };
     let account = app.context.account();
     let mut preferences = match account.my_tasks_preferences() {
@@ -161,8 +158,12 @@ pub(super) async fn set_filter(
                 .unwrap_or_default()
         }
         "sortBy" => preferences.sort_by = value.to_string(),
-        // Every other group is a list's own — "in lists", "assigned by" — and My Tasks has no
-        // equivalent. Quietly ignoring it would look like a control that does nothing.
+        "filterAssignedBy" => preferences.filter_assigned_by = Some(value.to_string()),
+        "filterHiddenStatuses" => preferences.filter_hidden_statuses = Some(value.to_string()),
+        "filterRepeating" => preferences.filter_repeating = Some(value.to_string()),
+        "filterInLists" => preferences.filter_in_lists = Some(value.to_string()),
+        // The assignee is a list's own: My Tasks is one person's already. Quietly ignoring it
+        // would look like a control that does nothing.
         other => {
             return Response::failed(Failure::not_found("myTasksFilter", other));
         }

@@ -53,6 +53,38 @@ pub struct Preferences {
     pub sort_by: String,
     #[serde(default)]
     pub manual_sort_order: Vec<String>,
+    /// The filters My Tasks gained when it took a list's sheet (ADEV-1556), each holding what the
+    /// list's field of that name does. `None` is "not said", and is left out of a write: an app
+    /// that does not know one of these then keeps what another device chose
+    /// ([`Preferences::keeping`]). Turned off, it holds the field's own off value.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filter_assigned_by: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filter_hidden_statuses: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filter_repeating: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub filter_in_lists: Option<String>,
+}
+
+impl Preferences {
+    /// These, with anything they do not say taken from `saved`.
+    pub fn keeping(mut self, saved: &Preferences) -> Self {
+        for (field, held) in [
+            (&mut self.filter_assigned_by, &saved.filter_assigned_by),
+            (
+                &mut self.filter_hidden_statuses,
+                &saved.filter_hidden_statuses,
+            ),
+            (&mut self.filter_repeating, &saved.filter_repeating),
+            (&mut self.filter_in_lists, &saved.filter_in_lists),
+        ] {
+            if field.is_none() {
+                field.clone_from(held);
+            }
+        }
+        self
+    }
 }
 
 fn all() -> String {
@@ -76,6 +108,10 @@ impl Default for Preferences {
             filter_completion: default_completion(),
             sort_by: auto(),
             manual_sort_order: Vec::new(),
+            filter_assigned_by: None,
+            filter_hidden_statuses: None,
+            filter_repeating: None,
+            filter_in_lists: None,
         }
     }
 }
@@ -118,6 +154,18 @@ pub fn shape(preferences: &Preferences) -> crate::model::TaskList {
     shape.filter_due_date = Some(preferences.filter_due_date.clone());
     shape.sort_by = Some(preferences.sort_by.clone());
     shape.manual_sort_order = Some(preferences.manual_sort_order.clone());
+    shape
+        .filter_assigned_by
+        .clone_from(&preferences.filter_assigned_by);
+    shape
+        .filter_hidden_statuses
+        .clone_from(&preferences.filter_hidden_statuses);
+    shape
+        .filter_repeating
+        .clone_from(&preferences.filter_repeating);
+    shape
+        .filter_in_lists
+        .clone_from(&preferences.filter_in_lists);
     shape
 }
 
@@ -166,6 +214,72 @@ mod tests {
         let mut task = Task::new(id, id);
         task.assignee_id = assignee.map(str::to_string);
         task
+    }
+
+    /// ADEV-1556: Assigned by, Board state, Repeating and List membership narrow My Tasks as they
+    /// narrow a list.
+    #[test]
+    fn adev_1556_my_tasks_applies_a_lists_other_filters() {
+        let read =
+            |json: serde_json::Value| -> Task { serde_json::from_value(json).expect("a task") };
+        let tasks = vec![
+            read(serde_json::json!({
+                "id": "plain", "title": "plain", "assigneeId": "u1", "creatorId": "u1",
+            })),
+            read(serde_json::json!({
+                "id": "other", "title": "other", "assigneeId": "u1", "creatorId": "u2",
+                "repeating": "daily", "statusRole": "waiting", "listIds": ["l1"],
+            })),
+        ];
+        let kept = |json: serde_json::Value| -> Vec<String> {
+            let preferences: Preferences = serde_json::from_value(json).expect("preferences");
+            filter(&tasks, Some("u1"), &preferences, now(), utc())
+                .iter()
+                .map(|task| task.id.clone())
+                .collect()
+        };
+        assert_eq!(kept(serde_json::json!({})), ["plain", "other"]);
+        for (chosen, expected) in [
+            (serde_json::json!({ "filterRepeating": "daily" }), "other"),
+            (
+                serde_json::json!({ "filterRepeating": "not_repeating" }),
+                "plain",
+            ),
+            (
+                serde_json::json!({ "filterHiddenStatuses": "waiting" }),
+                "plain",
+            ),
+            (
+                serde_json::json!({ "filterInLists": "not_in_list" }),
+                "plain",
+            ),
+            (serde_json::json!({ "filterInLists": "list:l1" }), "other"),
+            (
+                serde_json::json!({ "filterAssignedBy": "not_current_user" }),
+                "other",
+            ),
+        ] {
+            assert_eq!(kept(chosen.clone()), [expected], "{chosen}");
+        }
+    }
+
+    /// ADEV-1556: an app that does not know a filter leaves it out of what it writes, and what
+    /// another device chose stays; one that is turned off is said, so it does not come back.
+    #[test]
+    fn adev_1556_a_filter_left_unsaid_is_kept_and_not_written() {
+        let read = |json: serde_json::Value| -> Preferences {
+            serde_json::from_value(json).expect("preferences")
+        };
+        let saved =
+            read(serde_json::json!({ "filterRepeating": "daily", "filterInLists": "in_list" }));
+        let older = read(serde_json::json!({ "filterDueDate": "today", "filterRepeating": "all" }));
+        let written = serde_json::to_value(&older).expect("json");
+        assert!(written.get("filterInLists").is_none(), "{written}");
+
+        let kept = older.keeping(&saved);
+        assert_eq!(kept.filter_in_lists.as_deref(), Some("in_list"));
+        assert_eq!(kept.filter_repeating.as_deref(), Some("all"));
+        assert_eq!(kept.filter_due_date, "today");
     }
 
     /// D25, resolved toward iOS (`TaskListView`'s inline My Tasks: `assigneeId == currentUserId`):

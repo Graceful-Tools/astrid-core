@@ -1246,6 +1246,13 @@
     "Preferences": {
       "description": "What My Tasks is filtered and sorted by, for this account, on every device.\n\nHeld by the account rather than the machine, which is the whole reason this exists as its own\nendpoint: filters set on a laptop are the filters on the desktop.",
       "properties": {
+        "filterAssignedBy": {
+          "description": "The filters My Tasks gained when it took a list's sheet (ADEV-1556), each holding what the\nlist's field of that name does. `None` is \"not said\", and is left out of a write: an app\nthat does not know one of these then keeps what another device chose\n([`Preferences::keeping`]). Turned off, it holds the field's own off value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "filterAssignee": {
           "default": [],
           "description": "Carried so a write keeps what another client stored; never applied — iOS's My Tasks does\nnot read it, and its scope already is \"assigned to me\" (D25).",
@@ -1262,6 +1269,18 @@
           "default": "all",
           "type": "string"
         },
+        "filterHiddenStatuses": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterInLists": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "filterPriority": {
           "default": [],
           "description": "Empty means every priority — see the module note.",
@@ -1270,6 +1289,12 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "filterRepeating": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "manualSortOrder": {
           "default": [],
@@ -8058,6 +8083,13 @@
     {
       "description": "Change what My Tasks is filtered and sorted by, for this account on every device.",
       "properties": {
+        "filterAssignedBy": {
+          "description": "The filters My Tasks gained when it took a list's sheet (ADEV-1556), each holding what the\nlist's field of that name does. `None` is \"not said\", and is left out of a write: an app\nthat does not know one of these then keeps what another device chose\n([`Preferences::keeping`]). Turned off, it holds the field's own off value.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "filterAssignee": {
           "default": [],
           "description": "Carried so a write keeps what another client stored; never applied — iOS's My Tasks does\nnot read it, and its scope already is \"assigned to me\" (D25).",
@@ -8074,6 +8106,18 @@
           "default": "all",
           "type": "string"
         },
+        "filterHiddenStatuses": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterInLists": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "filterPriority": {
           "default": [],
           "description": "Empty means every priority — see the module note.",
@@ -8082,6 +8126,12 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "filterRepeating": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "kind": {
           "const": "setMyTasksFilters",
