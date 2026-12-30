@@ -46,7 +46,7 @@ use jiff::tz::Offset;
 use jiff::Timestamp;
 
 use crate::filters;
-use crate::model::{date, Priority, Task, TaskList, User};
+use crate::model::{date, Priority, Project, Task, TaskList, User};
 
 /// Where a leading control is being drawn.
 ///
@@ -115,7 +115,15 @@ pub enum LeadingAction {
 /// ([`crate::permissions::can_edit_task`]) — a passer-by on a public list, or, on a
 /// collaborative one, a task somebody else wrote. The owner, the admins and the members keep
 /// their checkboxes (CONTRACTS.md D15).
-pub fn copy_only(task: &Task, lists: &[TaskList], current_user_id: Option<&str>) -> bool {
+///
+/// `projects` is where a project's people are found (ADEV-1507): they hold no seat on its lists, and
+/// one who may edit the task completes it rather than copying it.
+pub fn copy_only(
+    task: &Task,
+    lists: &[TaskList],
+    projects: &[Project],
+    current_user_id: Option<&str>,
+) -> bool {
     let me = current_user_id.unwrap_or("");
     task.effective_list_ids()
         .iter()
@@ -125,7 +133,7 @@ pub fn copy_only(task: &Task, lists: &[TaskList], current_user_id: Option<&str>)
                 && !crate::permissions::can_edit_task(
                     me,
                     task.effective_creator_id(),
-                    &crate::permissions::access_of(list),
+                    &crate::permissions::access_in(list, projects),
                 )
         })
 }
@@ -502,6 +510,8 @@ pub struct RowContext<'a> {
     pub offset: Offset,
     /// Every list, for the chips. Only the ones a task is in are read.
     pub lists: &'a [TaskList],
+    /// The projects those lists are in, for whether the reader may edit a task ([`copy_only`]).
+    pub projects: &'a [Project],
     /// The lists the surrounding view already shows (the list being viewed; on a board its
     /// domain list and column), left off the chips (ADEV-621). Empty for a view that is not one
     /// list: My Tasks, Today, search, profile, triage.
@@ -531,7 +541,12 @@ impl TaskRow {
         );
         // A task in a public list the reader cannot edit is copied, not completed (task
         // f6bc59e8): the web swaps the checkbox for its copy control on such rows.
-        if copy_only(task, context.lists, context.current_user_id) {
+        if copy_only(
+            task,
+            context.lists,
+            context.projects,
+            context.current_user_id,
+        ) {
             leading = LeadingControl::Copy;
         }
         // The action is decided from the ASSIGNEE, not from the mark: a completed task of someone
@@ -809,6 +824,7 @@ mod tests {
             now: at("2026-09-07T12:00:00Z"),
             offset: utc(),
             lists,
+            projects: &[],
             hidden_list_ids: &[],
             users,
             depths,
@@ -873,19 +889,19 @@ mod tests {
         .expect("a task");
 
         assert!(
-            copy_only(&in_public, &lists, Some("me")),
+            copy_only(&in_public, &lists, &[], Some("me")),
             "a passer-by on a public list copies"
         );
         assert!(
-            !copy_only(&in_public, &lists, Some("them")),
+            !copy_only(&in_public, &lists, &[], Some("them")),
             "its owner completes"
         );
         assert!(
-            !copy_only(&in_public, &lists, Some("friend")),
+            !copy_only(&in_public, &lists, &[], Some("friend")),
             "so does a member"
         );
         assert!(
-            !copy_only(&in_private, &lists, Some("me")),
+            !copy_only(&in_private, &lists, &[], Some("me")),
             "a private list is not copied"
         );
         assert_eq!(
@@ -1154,6 +1170,7 @@ mod tests {
                 tasks: &tasks,
                 subtasks: &[],
                 lists: &lists,
+                projects: &[],
                 users: &[],
                 current_user_id: Some("me"),
                 subtask_display: None,

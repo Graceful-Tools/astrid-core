@@ -367,6 +367,16 @@ Two answers surprise people, and both are deliberate on web:
 - **Ownership is `ownerId` OR the `owner` relation.** Payloads exist that carry the relation and a
   different id; a client comparing only `ownerId` locks the real owner out of their own list.
 
+**Whether somebody may change a task is asked with the list's project joined** (ADEV-1507). A
+project's owner and members edit the tasks on its lists with no seat of their own there, and the
+list model carries only `projectId`. So `applySelection` and the copy control (`rows::copy_only`)
+ask with `permissions::access_in`, which finds the project among the cached ones; the stateless
+`rows` and `copyOnly` take them as `projects`, and a caller that sends none gets the answer it got
+before. Three questions are deliberately left without the join, because the server decides them by
+the list's own seats: managing a list, adding a task to it, and moving it between projects (D68).
+The status-list cascade is not joined either: a task on a board sits on its column as well as its
+list, so a read-only seat would edit the task through the column.
+
 ### D6 — the Swift port resolves roles more strictly than web
 
 **Resolved 2026-09-28: the Apple apps ask this crate** (`rules` → `listAccess`), so all three

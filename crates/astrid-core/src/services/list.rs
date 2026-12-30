@@ -13,9 +13,9 @@ use serde_json::{json, Value};
 
 use super::{Context, Result, ServiceError};
 use crate::api::endpoints;
-use crate::model::{ListMember, Privacy, TaskList};
+use crate::model::{ListMember, Privacy, Project, TaskList};
 use crate::outbox::{self, journal, kind};
-use crate::permissions::{self, access_of, ListRole};
+use crate::permissions::{self, access_in, access_of, ListRole};
 
 /// An edit to a list. Doubly optional where clearing is possible, for the reason given on
 /// [`super::TaskChanges`].
@@ -481,14 +481,16 @@ impl ListService {
         permissions::can_edit_tasks(user_id, &access_of(list))
     }
 
-    /// Whether the user may edit one particular task in it — which also depends on who wrote it.
+    /// Whether the user may edit one particular task in it — which also depends on who wrote it,
+    /// and on the list's project, found in `projects` (ADEV-1507).
     pub fn can_edit_task(
         &self,
         user_id: &str,
         task_creator_id: Option<&str>,
         list: &TaskList,
+        projects: &[Project],
     ) -> bool {
-        permissions::can_edit_task(user_id, task_creator_id, &access_of(list))
+        permissions::can_edit_task(user_id, task_creator_id, &access_in(list, projects))
     }
 
     /// Whether the user may change the list's own settings.

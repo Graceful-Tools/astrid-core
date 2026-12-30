@@ -204,7 +204,8 @@ impl Access {
 /// `list_members` and quietly resolves every collaborator to no access.
 ///
 /// The model is the client's wire shape, which carries no project or legacy arrays, so those stay
-/// absent; `list_type` is carried because the model has it, and alone it changes nothing.
+/// absent; `list_type` is carried because the model has it, and alone it changes nothing. Whether
+/// somebody may change a **task** is asked with the project joined: [`access_in`].
 pub fn access_of(list: &crate::model::TaskList) -> ListAccess {
     use crate::model::Privacy;
     ListAccess {
@@ -238,6 +239,48 @@ pub fn access_of(list: &crate::model::TaskList) -> ListAccess {
         admins: None,
         members: None,
         project: None,
+    }
+}
+
+/// [`access_of`], with the list's project joined from `projects` (ADEV-1507).
+///
+/// What the server decides a change to an existing **task** by, so what [`can_edit_task`] is asked
+/// with. A project's people hold no seat on its lists, and without the join they are refused work
+/// the server accepts. A project that is not in `projects` leaves the answer as [`access_of`]'s,
+/// which can only under-grant.
+///
+/// Three things it is not:
+///
+/// - **Not for managing a list.** The server's list routes read the list's own seats, so asking
+///   those questions with this would offer settings that are then refused. They use [`access_of`].
+/// - **Not for adding a task**, for the same reason: creating one is still decided by the list's
+///   own seats there.
+/// - **Not the status-list cascade.** The project's sibling lists are left out: a task on a board
+///   sits on its column as well as its list, so a read-only seat on the list would become a
+///   member's on the column, and edit the task through it.
+pub fn access_in(list: &crate::model::TaskList, projects: &[crate::model::Project]) -> ListAccess {
+    let project = list
+        .project_id
+        .as_deref()
+        .and_then(|id| projects.iter().find(|project| project.id == id));
+    ListAccess {
+        project: project.map(|project| ProjectAccess {
+            owner_id: project
+                .owner_id
+                .clone()
+                .or_else(|| project.owner.as_ref().map(|owner| owner.id.clone())),
+            members: project.members.as_ref().map(|members| {
+                members
+                    .iter()
+                    .map(|member| ProjectMembership {
+                        user_id: member.user_id.clone(),
+                        role: Some(member.role.clone()),
+                    })
+                    .collect()
+            }),
+            lists: None,
+        }),
+        ..access_of(list)
     }
 }
 
@@ -679,6 +722,39 @@ mod tests {
         assert_eq!(role_in_list("me", &l), None);
         l.list_type = Some("status".into());
         assert_eq!(role_in_list("me", &l), Some(ListRole::Member));
+    }
+
+    /// ADEV-1507: the list model names its project and not the project's people, so they are joined
+    /// from the projects a client holds. The sibling lists are not, or a read-only seat would edit
+    /// a task through the board column it sits on.
+    #[test]
+    fn adev_1507_a_projects_people_are_joined_and_its_sibling_lists_are_not() {
+        let projects: Vec<crate::model::Project> = serde_json::from_value(serde_json::json!([
+            { "id": "p0", "name": "Other", "ownerId": "stranger" },
+            {
+                "id": "p1", "name": "Launch", "owner": { "id": "boss" },
+                "members": [{ "userId": "pal", "role": "member" }, { "userId": "aide", "role": "ADMIN" }],
+                "lists": [{
+                    "id": "l1", "name": "Web",
+                    "listMembers": [{ "userId": "reader", "role": "viewer" }],
+                }],
+            },
+        ]))
+        .expect("projects");
+        for list_type in ["regular", "status"] {
+            let list: crate::model::TaskList = serde_json::from_value(serde_json::json!({
+                "id": "l", "name": "L", "ownerId": "owner", "projectId": "p1", "listType": list_type,
+            }))
+            .expect("a list");
+            let role = |user: &str| role_in_list(user, &access_in(&list, &projects));
+            assert_eq!(role("owner"), Some(ListRole::Owner));
+            assert_eq!(role("boss"), Some(ListRole::Admin));
+            assert_eq!(role("aide"), Some(ListRole::Admin));
+            assert_eq!(role("pal"), Some(ListRole::Member));
+            assert_eq!(role("reader"), None, "{list_type}");
+            assert_eq!(role("stranger"), None);
+            assert_eq!(role_in_list("pal", &access_in(&list, &[])), None);
+        }
     }
 
     #[test]

@@ -48,7 +48,7 @@ use jiff::Timestamp;
 
 use super::{filter_picks, RowContext, Surface, TaskRow};
 use crate::filters;
-use crate::model::{Task, TaskList, User};
+use crate::model::{Project, Task, TaskList, User};
 
 /// Everything the pipeline needs, already fetched.
 pub struct Inputs<'a> {
@@ -75,6 +75,8 @@ pub struct Inputs<'a> {
     pub subtasks: &'a [Task],
     /// Every list, for the chips. Only the ones a task is in are read.
     pub lists: &'a [TaskList],
+    /// The projects those lists are in, for whether the reader may edit a task (ADEV-1507).
+    pub projects: &'a [Project],
     /// Everyone the rows might name, for the assignee.
     pub users: &'a [User],
     pub current_user_id: Option<&'a str>,
@@ -262,6 +264,7 @@ pub fn project(inputs: &Inputs<'_>, window: &[&Task]) -> Vec<TaskRow> {
         now: inputs.now,
         offset: inputs.offset,
         lists: inputs.lists,
+        projects: inputs.projects,
         hidden_list_ids: &hidden_list_ids,
         users: inputs.users,
         depths: &depths,
