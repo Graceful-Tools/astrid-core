@@ -1527,6 +1527,83 @@ async fn passkeys_are_listed_renamed_and_revoked_through_the_core_task_19fd9289(
         .contains("does not offer passkeys"));
 }
 
+/// ADEV-1553: a phone is registered for push, and taken off again, at the one route the server
+/// has for it. The token is case-sensitive and holds a colon, so it must arrive exactly as given.
+#[tokio::test]
+async fn a_phone_is_registered_and_unregistered_for_push_task_af6a8fbb() {
+    let token = "cHJv-Ab_12:APA91bExampleExampleExampleExample";
+    let (app, transport) = app_and_transport(
+        StubTransport::new()
+            .push_json("me/fcm-tokens", 200, json!({ "id": "row-1" }))
+            .push_json("me/fcm-tokens", 200, json!({ "id": "row-1" }))
+            .push_json("me/fcm-tokens", 200, json!({ "deactivated": 1 }))
+            .push_json(
+                "me/fcm-tokens",
+                500,
+                json!({ "error": "Internal server error" }),
+            ),
+    );
+
+    let registered = call(
+        &app,
+        json!({ "kind": "registerPushToken", "token": token, "packageName": "com.gracefultools.astrid" }),
+    )
+    .await;
+    assert_eq!(registered["ok"], true, "{registered}");
+    let unnamed = call(&app, json!({ "kind": "registerPushToken", "token": token })).await;
+    assert_eq!(unnamed["ok"], true, "{unnamed}");
+    let removed = call(
+        &app,
+        json!({ "kind": "unregisterPushToken", "token": token }),
+    )
+    .await;
+    assert_eq!(removed["ok"], true, "{removed}");
+
+    let sent = transport.requests();
+    let sent: Vec<_> = sent
+        .iter()
+        .filter(|request| request.url.contains("me/fcm-tokens"))
+        .collect();
+    assert_eq!(sent.len(), 3);
+    let body = |index: usize| -> serde_json::Value {
+        serde_json::from_slice(sent[index].body.as_deref().expect("a body")).expect("json")
+    };
+    assert_eq!(sent[0].method.as_str(), "POST");
+    assert!(sent[0].url.ends_with("/api/v1/users/me/fcm-tokens"));
+    assert_eq!(
+        body(0),
+        json!({ "token": token, "packageName": "com.gracefultools.astrid" })
+    );
+    assert_eq!(
+        body(1),
+        json!({ "token": token }),
+        "the route refuses a null packageName"
+    );
+    assert_eq!(sent[2].method.as_str(), "DELETE");
+    let asked = url::Url::parse(&sent[2].url).expect("a url");
+    let asked: Vec<(String, String)> = asked.query_pairs().into_owned().collect();
+    assert_eq!(asked, [("token".to_string(), token.to_string())]);
+
+    // The shell tries again later, so it has to be told that this did not work.
+    let failed = call(&app, json!({ "kind": "registerPushToken", "token": token })).await;
+    assert_eq!(failed["ok"], false);
+
+    // Nothing to register: refused here, before any request.
+    let before = transport.requests().len();
+    for kind in ["registerPushToken", "unregisterPushToken"] {
+        let blank = call(&app, json!({ "kind": kind, "token": " " })).await;
+        assert_eq!(blank["ok"], false, "{blank}");
+        assert!(
+            blank["error"]["message"]
+                .as_str()
+                .expect("a message")
+                .contains("push token"),
+            "{blank}"
+        );
+    }
+    assert_eq!(transport.requests().len(), before);
+}
+
 /// Task 4c285039: a passkey is registered through the core, so Android's Credential Manager and
 /// Windows Hello each only have to run the ceremony. Two commands, one server-side ceremony — the
 /// `sessionId` the challenge arrived with has to go back out with the attestation.

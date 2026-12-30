@@ -365,6 +365,32 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 Err(error) => Response::failed(error.into()),
             }
         }
+        Command::RegisterPushToken {
+            token,
+            package_name,
+        } => {
+            if token.trim().is_empty() {
+                return Response::failed(Failure::bad_request(NO_PUSH_TOKEN));
+            }
+            match app
+                .context
+                .account()
+                .register_push_token(&token, package_name.as_deref())
+                .await
+            {
+                Ok(()) => Response::done(),
+                Err(error) => Response::failed(error.into()),
+            }
+        }
+        Command::UnregisterPushToken { token } => {
+            if token.trim().is_empty() {
+                return Response::failed(Failure::bad_request(NO_PUSH_TOKEN));
+            }
+            match app.context.account().unregister_push_token(&token).await {
+                Ok(()) => Response::done(),
+                Err(error) => Response::failed(error.into()),
+            }
+        }
         Command::Contacts => match app.context.account().contacts().await {
             Ok((contacts, total)) => {
                 Response::ok(serde_json::json!({ "contacts": contacts, "total": total }))
@@ -544,6 +570,8 @@ pub(super) fn inbox_response(inbox: crate::services::Result<crate::model::Inbox>
         "notifications": notifications,
     }))
 }
+
+const NO_PUSH_TOKEN: &str = "a push token is required";
 
 /// Forget the session and everything this machine held for it. Sign-out, and the tail of deleting
 /// the account (task 19fd9289).

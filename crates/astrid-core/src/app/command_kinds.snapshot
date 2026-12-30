@@ -147,6 +147,7 @@ refreshNotifications
 refreshSettings
 registerCustomAgent
 registerPasskey
+registerPushToken
 reminderOptions
 reminderShown
 reminderTriageDeck
@@ -238,6 +239,7 @@ transferListOwnership
 unlinkList
 unlinkListGoal
 unlinkTaskGoal
+unregisterPushToken
 updateCustomAgent
 updateList
 updateOAuthClient
