@@ -372,8 +372,11 @@ project's owner and members edit the tasks on its lists with no seat of their ow
 list model carries only `projectId`. So `applySelection` and the copy control (`rows::copy_only`)
 ask with `permissions::access_in`, which finds the project among the cached ones; the stateless
 `rows` and `copyOnly` take them as `projects`, and a caller that sends none gets the answer it got
-before. Three questions are deliberately left without the join, because the server decides them by
-the list's own seats: managing a list, adding a task to it, and moving it between projects (D68).
+before. Two questions are deliberately left without the join, because the server decides them by
+the list's own seats: managing a list, and moving it between projects (D68).
+**Adding a task is asked with the join too** (ADEV-1514, once the server accepted it in web
+ADEV-1508): `composer`, which takes `projects` the same way, the rows' `canAddTasks`, and
+`publicList`'s `canAddTask`. A read-only seat with no project role is still not offered it.
 The status-list cascade is not joined either: a task on a board sits on its column as well as its
 list, so a read-only seat would edit the task through the column.
 
@@ -2354,7 +2357,8 @@ list gate (`permissions::can_edit_tasks`), `list_picks`' destinations — so a s
 instead of wiring them itself (web had four "may this person add here" gates; the List row took
 four fixes across two repos in a week). Input: `surface` (`list` | `boardColumn` | `project` |
 `projectBoardColumn` | `share` | `globalEntry`), `list` (the surface's list; absent for My Tasks),
-`lists` (a project's lists, or a share's destinations), `statusRole` (a board column's),
+`lists` (a project's lists, or a share's destinations), `projects` (the projects those lists are in,
+with their owner and members, ADEV-1514), `statusRole` (a board column's),
 `viewer.userId`, `widthClass` (`compact` | `regular` | `wide`). Answer: `canAdd`, `copyOnly`,
 `placement`, `layout`, `placeholder { key, listName }`, `defaults { listId, statusRole?,
 followsPickedList }`, `rows`, `afterCreate`.

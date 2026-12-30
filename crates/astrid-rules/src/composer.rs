@@ -9,9 +9,10 @@
 //! took four fixes across two repos in one week. One question, one answer:
 //!
 //! - **The gate.** `can_add` is [`crate::permissions::can_edit_tasks`] on the list the task would
-//!   land in; on a surface with several destinations, any one the viewer may add to. A viewer of a
-//!   public list that is not collaborative cannot add, but may copy tasks out: `copy_only`. Nobody
-//!   signed in can do neither.
+//!   land in, with its project joined from `projects` (ADEV-1514: a project's people add to its
+//!   lists with no seat there); on a surface with several destinations, any one the viewer may add
+//!   to. A viewer of a public list that is not collaborative cannot add, but may copy tasks out:
+//!   `copy_only`. Nobody signed in can do neither.
 //! - **Placement, layout and placeholder** are [`crate::parse::quick_add`]'s answers for the width
 //!   class. A board column, and the share sheet, are always inline — a bar fixed to the bottom of
 //!   the screen has no column to belong to.
@@ -33,9 +34,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::model::TaskList;
+use crate::model::{Project, TaskList};
 use crate::parse::quick_add::{placeholder, Layout, Placement};
-use crate::permissions::{access_of, can_edit_tasks, role_in_list, ListRole};
+use crate::permissions::{access_in, can_edit_tasks, role_in_list, ListRole};
 use crate::rows::list_picks::{is_destination, ListPick};
 
 /// Where the composer is.
@@ -91,6 +92,10 @@ pub struct Input {
     /// The destinations on offer: a project's lists, or every list a share can file into.
     #[serde(default)]
     pub lists: Vec<TaskList>,
+    /// The projects those lists are in, with their members (ADEV-1514). Absent, somebody who may
+    /// add only through the project is not offered it.
+    #[serde(default)]
+    pub projects: Vec<Project>,
     /// The column's status role, on a board column.
     #[serde(default)]
     pub status_role: Option<String>,
@@ -166,11 +171,12 @@ pub struct Composer {
     pub after_create: AfterCreate,
 }
 
-fn may_add(viewer: &Viewer, list: &TaskList) -> bool {
-    viewer
+fn may_add(input: &Input, list: &TaskList) -> bool {
+    input
+        .viewer
         .user_id
         .as_deref()
-        .is_some_and(|user| can_edit_tasks(user, &access_of(list)))
+        .is_some_and(|user| can_edit_tasks(user, &access_in(list, &input.projects)))
 }
 
 /// Answer the composer for one surface.
@@ -191,7 +197,7 @@ pub fn composer(input: &Input) -> Composer {
     let addable: Vec<&TaskList> = destinations
         .iter()
         .copied()
-        .filter(|list| may_add(viewer, list))
+        .filter(|list| may_add(input, list))
         .collect();
 
     let signed_in = viewer.user_id.is_some();
@@ -199,19 +205,18 @@ pub fn composer(input: &Input) -> Composer {
     // A surface bound to one list is gated on it; My Tasks (no list) only on being signed in; a
     // surface with several destinations on any one of them.
     let can_add = match (on_one_list, input.list.as_deref()) {
-        (true, Some(list)) => may_add(viewer, list),
+        (true, Some(list)) => may_add(input, list),
         (true, None) if input.lists.is_empty() => signed_in,
         _ => !addable.is_empty(),
     };
-    let copy_only =
-        !can_add
-            && on_one_list
-            && input.list.as_deref().is_some_and(|list| {
-                // A viewer by the public fallback only: somebody with a real seat is not "copying".
-                viewer.user_id.as_deref().is_some_and(|user| {
-                    role_in_list(user, &access_of(list)) == Some(ListRole::Viewer)
-                }) && list.privacy == Some(crate::model::Privacy::Public)
-            });
+    let copy_only = !can_add
+        && on_one_list
+        && input.list.as_deref().is_some_and(|list| {
+            // A viewer by the public fallback only: somebody with a real seat is not "copying".
+            viewer.user_id.as_deref().is_some_and(|user| {
+                role_in_list(user, &access_in(list, &input.projects)) == Some(ListRole::Viewer)
+            }) && list.privacy == Some(crate::model::Privacy::Public)
+        });
 
     let inline_only = matches!(
         surface,
@@ -330,6 +335,7 @@ mod tests {
             surface,
             list: list.map(Box::new),
             lists,
+            projects: vec![],
             status_role: None,
             viewer: Viewer {
                 user_id: Some("me".to_string()),
@@ -390,6 +396,7 @@ mod tests {
             surface: Surface::List,
             list: None,
             lists: vec![],
+            projects: vec![],
             status_role: None,
             viewer: Viewer::default(),
             width_class: WidthClass::Regular,
@@ -403,6 +410,7 @@ mod tests {
             surface: Surface::BoardColumn,
             list: Some(Box::new(owned("a", "Work"))),
             lists: vec![],
+            projects: vec![],
             status_role: Some("doing".to_string()),
             viewer: Viewer {
                 user_id: Some("me".to_string()),
@@ -422,6 +430,7 @@ mod tests {
                 surface,
                 list: Some(Box::new(owned("a", "Work"))),
                 lists: vec![owned("a", "Work")],
+                projects: vec![],
                 status_role: Some("doing".to_string()),
                 viewer: Viewer {
                     user_id: Some("me".to_string()),
@@ -441,6 +450,7 @@ mod tests {
             surface: Surface::List,
             list: None,
             lists: vec![],
+            projects: vec![],
             status_role: None,
             viewer: Viewer {
                 user_id: Some("me".to_string()),

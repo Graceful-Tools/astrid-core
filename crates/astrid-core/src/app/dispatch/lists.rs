@@ -518,7 +518,8 @@ pub(super) async fn list_agent_options(app: &App, list_id: &str) -> Response {
 /// `canComment` reads the same `collaborative` gate the comments route enforces
 /// (astrid-web `app/api/v1/tasks/[id]/comments/route.ts` — standard access, *or* the task is in a
 /// public collaborative list). Projecting it in dispatch is what `canAddTasks` already does for
-/// the rows answer.
+/// the rows answer, and like it `canAddTask` counts the list's project (ADEV-1514). `role` and
+/// `canComment` are the list's own seats alone.
 ///
 /// A reader we cannot name — signed out, so there is no current user — is told `null` and `false`
 /// rather than refused: the list is public and still worth drawing, and the honest answer to "may
@@ -529,20 +530,22 @@ async fn public_list(app: &App, list_id: &str) -> Response {
         Err(error) => return Response::failed(error.into()),
     };
     let access = crate::permissions::access_of(&list);
+    let projects = app.store.projects().unwrap_or_default();
     let me = app.context.account().current_user_id().ok().flatten();
-    let (role, can_write) = match me.as_deref() {
+    let (role, can_comment, can_add) = match me.as_deref() {
         Some(me) => (
             crate::permissions::role_in_list(me, &access),
             crate::permissions::can_edit_tasks(me, &access),
+            app.context.lists().can_edit_tasks(me, &list, &projects),
         ),
-        None => (None, false),
+        None => (None, false, false),
     };
     Response::ok(serde_json::json!({
         "list": list,
         "role": role,
         // May the reader file something here — the whole point of opening a feedback list.
-        "canAddTask": can_write,
-        "canComment": can_write,
+        "canAddTask": can_add,
+        "canComment": can_comment,
     }))
 }
 

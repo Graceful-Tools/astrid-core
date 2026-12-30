@@ -205,7 +205,7 @@ impl Access {
 ///
 /// The model is the client's wire shape, which carries no project or legacy arrays, so those stay
 /// absent; `list_type` is carried because the model has it, and alone it changes nothing. Whether
-/// somebody may change a **task** is asked with the project joined: [`access_in`].
+/// somebody may change or add a **task** is asked with the project joined: [`access_in`].
 pub fn access_of(list: &crate::model::TaskList) -> ListAccess {
     use crate::model::Privacy;
     ListAccess {
@@ -244,17 +244,15 @@ pub fn access_of(list: &crate::model::TaskList) -> ListAccess {
 
 /// [`access_of`], with the list's project joined from `projects` (ADEV-1507).
 ///
-/// What the server decides a change to an existing **task** by, so what [`can_edit_task`] is asked
-/// with. A project's people hold no seat on its lists, and without the join they are refused work
+/// What the server decides a change to an existing **task** by, and adding one to the list
+/// (ADEV-1514), so what [`can_edit_task`] and [`can_edit_tasks`] are asked with. A project's people hold no seat on its lists, and without the join they are refused work
 /// the server accepts. A project that is not in `projects` leaves the answer as [`access_of`]'s,
 /// which can only under-grant.
 ///
-/// Three things it is not:
+/// Two things it is not:
 ///
 /// - **Not for managing a list.** The server's list routes read the list's own seats, so asking
 ///   those questions with this would offer settings that are then refused. They use [`access_of`].
-/// - **Not for adding a task**, for the same reason: creating one is still decided by the list's
-///   own seats there.
 /// - **Not the status-list cascade.** The project's sibling lists are left out: a task on a board
 ///   sits on its column as well as its list, so a read-only seat on the list would become a
 ///   member's on the column, and edit the task through it.

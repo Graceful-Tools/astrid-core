@@ -512,6 +512,55 @@ async fn aatd37_rows_say_whether_the_reader_may_add() {
     assert_eq!(theirs["value"]["canAddTasks"], false, "{theirs}");
 }
 
+/// ADEV-1514: a project's people may add to its lists with no seat there, as the server lets them
+/// (web ADEV-1508); a read-only seat with no project role may not. Both paths to the rows say so:
+/// from the cache, and with the tasks handed over.
+#[tokio::test]
+async fn adev_1514_rows_offer_adding_to_a_project_member_with_no_seat() {
+    for (member, owner, seat, may_add) in [
+        ("me", "them", None, true),
+        ("them", "me", None, true),
+        ("me", "them", Some("viewer"), true),
+        ("them", "them", Some("viewer"), false),
+        ("them", "them", None, false),
+    ] {
+        let app = app_with(StubTransport::new());
+        app.store
+            .set_metadata("account.current-user", r#"{"id":"me","name":"Jon"}"#)
+            .expect("stores");
+        app.store
+            .upsert_projects(&[serde_json::from_value(json!({
+                "id": "p1", "name": "Launch", "ownerId": owner,
+                "members": [{ "userId": member, "role": "member" }],
+            }))
+            .expect("a project")])
+            .expect("stores");
+        let seats: Vec<_> = seat
+            .iter()
+            .map(|role| json!({ "userId": "me", "role": role }))
+            .collect();
+        app.store
+            .upsert_list(
+                &serde_json::from_value(json!({
+                    "id": "l1", "name": "Web", "ownerId": "lister", "projectId": "p1",
+                    "listMembers": seats,
+                }))
+                .expect("a list"),
+            )
+            .expect("stores");
+        for command in [
+            json!({ "kind": "rowsForList", "listId": "l1" }),
+            json!({ "kind": "rowsForList", "listId": "l1", "tasks": [] }),
+        ] {
+            let answer = call(&app, command.clone()).await;
+            assert_eq!(
+                answer["value"]["canAddTasks"], may_add,
+                "member {member}, owner {owner}, seat {seat:?}, {command}: {answer}"
+            );
+        }
+    }
+}
+
 /// AWTD-1681: the sidebar's Projects section is drawn from the cached projects only for someone
 /// with Project Mode — each project expanding to the lists whose own `projectId` names it, a
 /// project with no lists still a row — and absent for everyone else.

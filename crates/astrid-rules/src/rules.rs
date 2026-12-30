@@ -907,7 +907,7 @@ pub enum Rule {
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
         /// The projects those lists are in, with their members, for whether the reader may edit a
-        /// task or only copy it (ADEV-1507).
+        /// task or only copy it (ADEV-1507), and may add one to the list (ADEV-1514).
         #[serde(default)]
         projects: Vec<crate::model::Project>,
         /// Everyone the rows might name, for the assignee.
