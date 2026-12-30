@@ -197,8 +197,12 @@ pub fn select<'a>(inputs: &Inputs<'a>) -> Selection<'a> {
                 crate::permissions::can_edit_tasks(me, &crate::permissions::access_of(list))
             }),
         // The same test the filter sheet asks, over the view the rows were just filtered by
-        // (ADEV-738), so a shell can say "filtered" the moment the list opens.
-        is_filtered: filter_picks::is_filtered(list),
+        // (ADEV-738), so a shell can say "filtered" the moment the list opens. My Tasks' priorities
+        // are a set the shape cannot hold, so they are counted from the preferences (ADEV-1523).
+        is_filtered: filter_picks::is_filtered(list)
+            || inputs
+                .my_tasks
+                .is_some_and(|preferences| !preferences.filter_priority.is_empty()),
     }
 }
 
