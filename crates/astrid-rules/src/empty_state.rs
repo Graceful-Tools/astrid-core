@@ -6,12 +6,14 @@
 //! its project list showed nothing. One rule now answers for every surface; the clients draw the
 //! art and say the key.
 //!
-//! The order of the answer is web's, which iOS's `decide` agrees with:
+//! The order of the answer is web's, which iOS's `decide` agrees with, after the first line:
 //!
-//! 1. **A featured list** (browsed read-only, to copy) says `empty.featured`, whatever it is.
-//! 2. **A system list** says its own line: Today, My Tasks, Assigned, Not in a list, Public.
-//! 3. **A project** with no lists says `empty.no_lists`; with lists but no tasks, `empty.project`.
-//! 4. **A list** is Public, else Shared (more than one member), else Personal; a list of no
+//! 1. **Tasks a filter or a search hides** (`filtered`) say `empty.filtered`, whatever the surface
+//!    is (ADEV-1518). Every other line claims there are no tasks, a featured list's included.
+//! 2. **A featured list** (browsed read-only, to copy) says `empty.featured`, whatever it is.
+//! 3. **A system list** says its own line: Today, My Tasks, Assigned, Not in a list, Public.
+//! 4. **A project** with no lists says `empty.no_lists`; with lists but no tasks, `empty.project`.
+//! 5. **A list** is Public, else Shared (more than one member), else Personal; a list of no
 //!    known kind says `empty.default`, or `empty.default_no_name` with no name to say.
 //!
 //! `art` is always `astrid`: the character beside a speech bubble. It is in the answer so a
@@ -19,7 +21,7 @@
 //! change here and not a fork in a client.
 //!
 //! **The add-task prompt** (`showAddPrompt`) stays when the viewer can add here and the list is
-//! not a featured one; a project with no lists has nowhere to add to.
+//! not a featured one; a project with no lists has nowhere to add to. A filter does not change it.
 
 use serde::{Deserialize, Serialize};
 
@@ -73,6 +75,9 @@ pub struct Input {
     /// The viewer may add a task here. Defaults to true.
     #[serde(default = "yes")]
     pub can_add: bool,
+    /// There are tasks here, and a filter or a search hides every one of them. Defaults to false.
+    #[serde(default)]
+    pub filtered: bool,
 }
 
 fn yes() -> bool {
@@ -92,7 +97,8 @@ pub struct Answer {
     pub show_add_prompt: bool,
 }
 
-const ALL_KEYS: [&str; 12] = [
+const ALL_KEYS: [&str; 13] = [
+    "empty.filtered",
     "empty.featured",
     "empty.today",
     "empty.my_tasks",
@@ -115,7 +121,9 @@ pub fn keys() -> Vec<&'static str> {
 /// What an empty list or project says.
 pub fn decide(input: &Input) -> Answer {
     let mut list_name = None;
-    let message_key = if input.featured {
+    let message_key = if input.filtered {
+        "empty.filtered"
+    } else if input.featured {
         "empty.featured"
     } else if let Some(system) = input.system {
         match system {
@@ -169,11 +177,53 @@ mod tests {
             list_count: 0,
             list_name: None,
             can_add: true,
+            filtered: false,
         }
     }
 
     fn key(input: &Input) -> &'static str {
         decide(input).message_key
+    }
+
+    #[test]
+    fn hidden_tasks_are_not_an_empty_list_whatever_it_is_adev_1518() {
+        let my_tasks = Input {
+            system: Some(SystemList::MyTasks),
+            ..list()
+        };
+        let named = Input {
+            member_count: 0,
+            list_name: Some("Groceries".to_string()),
+            ..list()
+        };
+        let public = Input {
+            public: true,
+            ..list()
+        };
+        let shared = Input {
+            member_count: 2,
+            ..list()
+        };
+        let featured = Input {
+            featured: true,
+            ..public.clone()
+        };
+        let project = Input {
+            surface: Surface::Project,
+            list_count: 2,
+            ..list()
+        };
+        for input in [list(), my_tasks, named, public, shared, featured, project] {
+            let filtered = Input {
+                filtered: true,
+                ..input.clone()
+            };
+            let answer = decide(&filtered);
+            assert_eq!(answer.message_key, "empty.filtered", "{input:?}");
+            assert_eq!(answer.list_name, None);
+            // The filter changes the words and not who may add.
+            assert_eq!(answer.show_add_prompt, decide(&input).show_add_prompt);
+        }
     }
 
     #[test]

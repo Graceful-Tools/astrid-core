@@ -1357,6 +1357,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Diese Liste ist gerade leer! Kopiere sie, um sie zu deiner eigenen zu machen und beginne Aufgaben hinzuzufügen.</value>
   </data>
+  <data name="empty_filtered" xml:space="preserve">
+    <value>Keine passenden Aufgaben! Ändere deine Filter oder deine Suche.</value>
+  </data>
   <data name="empty_load_failed" xml:space="preserve">
     <value>Ich konnte deine Aufgaben nicht laden. Prüfe deine Verbindung und versuche es erneut.</value>
   </data>

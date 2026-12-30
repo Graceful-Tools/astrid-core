@@ -1435,6 +1435,11 @@
           "description": "Browsing a featured list read-only, to copy it.",
           "type": "boolean"
         },
+        "filtered": {
+          "default": false,
+          "description": "There are tasks here, and a filter or a search hides every one of them. Defaults to false.",
+          "type": "boolean"
+        },
         "listCount": {
           "default": 0,
           "description": "How many lists a project holds. Ignored for a list.",

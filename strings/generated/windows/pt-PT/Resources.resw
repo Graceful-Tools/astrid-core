@@ -1357,6 +1357,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Esta lista está vazia! Copie para torná-la sua e comece a adicionar tarefas.</value>
   </data>
+  <data name="empty_filtered" xml:space="preserve">
+    <value>Nenhuma tarefa correspondente! Tente mudar os filtros ou a pesquisa.</value>
+  </data>
   <data name="empty_load_failed" xml:space="preserve">
     <value>Não consegui carregar suas tarefas. Verifique sua conexão e tente novamente.</value>
   </data>

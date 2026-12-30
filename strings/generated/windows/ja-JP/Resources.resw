@@ -1357,6 +1357,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>このリストは現在空です！コピーして自分のものにし、タスクを追加し始めましょう。</value>
   </data>
+  <data name="empty_filtered" xml:space="preserve">
+    <value>一致するタスクがありません！フィルターや検索を変更してみてください。</value>
+  </data>
   <data name="empty_load_failed" xml:space="preserve">
     <value>タスクを読み込めませんでした。接続を確認して、もう一度お試しください。</value>
   </data>
