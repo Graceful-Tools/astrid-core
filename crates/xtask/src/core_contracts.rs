@@ -5925,6 +5925,49 @@ fn empty_state_cases() -> Vec<Case> {
             json!({ "kind": "emptyState", "surface": "project", "listCount": 0 }),
             answer("empty.no_lists", false),
         ),
+        // ── A filter or a search hides every task (ADEV-1518) ───────────────────────────────
+        case(
+            "filtered/my-tasks-is-not-all-caught-up",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "myTasks", "filtered": true }),
+            answer("empty.filtered", true),
+        ),
+        case(
+            "filtered/a-list-does-not-ask-for-its-first-task",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "memberCount": 3, "filtered": true }),
+            answer("empty.filtered", true),
+        ),
+        case(
+            "filtered/a-list-of-no-known-kind-does-not-say-its-name",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "listName": "Groceries", "filtered": true }),
+            answer("empty.filtered", true),
+        ),
+        case(
+            "filtered/a-search-that-finds-nothing-is-no-list-at-all",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "canAdd": false, "filtered": true }),
+            answer("empty.filtered", false),
+        ),
+        case(
+            "filtered/a-featured-list-is-not-empty-and-still-has-no-prompt",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "public": true, "featured": true, "memberCount": 1, "filtered": true }),
+            answer("empty.filtered", false),
+        ),
+        case(
+            "filtered/a-project-says-the-same",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 2, "filtered": true }),
+            answer("empty.filtered", true),
+        ),
+        case(
+            "filtered/false-is-an-empty-list-like-any-other",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "myTasks", "filtered": false }),
+            answer("empty.my_tasks", true),
+        ),
     ]
 }
 

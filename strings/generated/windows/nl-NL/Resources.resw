@@ -1357,6 +1357,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>Deze lijst is momenteel leeg! Kopieer hem om hem je eigen te maken en begin met taken toevoegen.</value>
   </data>
+  <data name="empty_filtered" xml:space="preserve">
+    <value>Geen overeenkomende taken! Pas je filters of zoekopdracht aan.</value>
+  </data>
   <data name="empty_load_failed" xml:space="preserve">
     <value>Ik kon je taken niet laden. Controleer je verbinding en probeer het opnieuw.</value>
   </data>

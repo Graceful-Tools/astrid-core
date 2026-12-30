@@ -126,6 +126,7 @@
     <string name="empty_default">Lass uns \"%1$s\" füllen! Füge deine erste Aufgabe hinzu, um zu starten.</string>
     <string name="empty_default_no_name">Zeit, sich zu organisieren! Füge deine erste Aufgabe hinzu, um zu starten.</string>
     <string name="empty_featured">Diese Liste ist gerade leer! Kopiere sie, um sie zu deiner eigenen zu machen und beginne Aufgaben hinzuzufügen.</string>
+    <string name="empty_filtered">Keine passenden Aufgaben! Ändere deine Filter oder deine Suche.</string>
     <string name="empty_load_failed">Ich konnte deine Aufgaben nicht laden. Prüfe deine Verbindung und versuche es erneut.</string>
     <string name="empty_my_tasks">Du bist auf dem neuesten Stand! Keine Aufgaben zugewiesen. Zeit zum Entspannen!</string>
     <string name="empty_no_lists">Noch keine Listen. Erstelle deine erste Liste, um zu starten!</string>

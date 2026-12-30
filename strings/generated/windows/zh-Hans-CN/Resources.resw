@@ -1357,6 +1357,9 @@
   <data name="empty_featured" xml:space="preserve">
     <value>这个列表目前是空的！复制它并开始添加任务吧。</value>
   </data>
+  <data name="empty_filtered" xml:space="preserve">
+    <value>没有匹配的任务！试试更改筛选条件或搜索内容。</value>
+  </data>
   <data name="empty_load_failed" xml:space="preserve">
     <value>无法加载你的任务。请检查网络连接后重试。</value>
   </data>

@@ -224,6 +224,7 @@
     "agents.personal.work_from.everyone_on_list",
     "agents.personal.work_from.only_me",
     "agents.personal.work_from.title",
+    "empty.filtered",
     "failure.cache",
     "failure.not_found",
     "failure.offline",

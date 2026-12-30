@@ -126,6 +126,7 @@
     <string name="empty_default">「%1$s」を埋めましょう！最初のタスクを追加して始めましょう。</string>
     <string name="empty_default_no_name">整理整頓の時間です！最初のタスクを追加して始めましょう。</string>
     <string name="empty_featured">このリストは現在空です！コピーして自分のものにし、タスクを追加し始めましょう。</string>
+    <string name="empty_filtered">一致するタスクがありません！フィルターや検索を変更してみてください。</string>
     <string name="empty_load_failed">タスクを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="empty_my_tasks">全て完了しています！現在割り当てられたタスクはありません。リラックスする時間です！</string>
     <string name="empty_no_lists">まだリストがありません。最初のリストを作成して始めましょう！</string>

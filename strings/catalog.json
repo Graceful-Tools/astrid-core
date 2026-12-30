@@ -60,6 +60,7 @@
     },
     "empty.default_no_name": {},
     "empty.featured": {},
+    "empty.filtered": {},
     "empty.my_tasks": {},
     "empty.no_lists": {},
     "empty.not_in_list": {},

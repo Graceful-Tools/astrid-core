@@ -2448,16 +2448,25 @@ the browser's included (rules `surfaceHeader` and `emptyState`; fixtures
 
 **`emptyState`** — in: `surface` (`list` | `project`), `system` (`today` | `myTasks` | `assigned` |
 `notInList` | `public`), `public`, `memberCount`, `featured`, `listCount`, `listName`, `canAdd`
-(default true). Out: `{ messageKey, listName?, art, showAddPrompt }`. Keys `empty.*` replace web's
-`emptyState.*`, iOS's `EmptyStateMessage.decide` words and the Mac's `mac.empty.*`.
+(default true), `filtered` (default false). Out: `{ messageKey, listName?, art, showAddPrompt }`.
+Keys `empty.*` replace web's `emptyState.*`, iOS's `EmptyStateMessage.decide` words and the Mac's
+`mac.empty.*`.
 
-- **Order**: featured, then a system list's own line, then (a project) no lists / project, then
-  (a list) public, shared (more than one member), personal, and a list of unknown kind says
-  `empty.default` with its name or `empty.default_no_name`.
+- **Order**: filtered, then featured, then a system list's own line, then (a project) no lists /
+  project, then (a list) public, shared (more than one member), personal, and a list of unknown
+  kind says `empty.default` with its name or `empty.default_no_name`.
+- **`filtered` means tasks are hidden, not that a filter is on** (ADEV-1518): the surface has tasks
+  and a filter or a search hides every one. A list with no tasks at all sends `false`, filter or
+  not. A search that finds nothing sends `true`, with no list named. It answers `empty.filtered` on
+  every surface. It wins over `featured` too, whose "this list is empty right now" would be untrue.
+  iOS, iPadOS and the Mac had no line to follow: on 2026-12-30 (astrid-ios `e61f429`) a filtered list
+  said the list's own empty words, and a search said "Time to get organized!" on iOS and "No results
+  found" on the Mac.
 - **A project is never silent**: `empty.project` with lists, `empty.no_lists` without (and then
   nowhere to add, so no prompt). Web's dashed box and bare list are retired by adopting this.
 - **`art` is `astrid`** (the character beside a speech bubble) on every surface today.
-- **`showAddPrompt`** is `canAdd`, not featured, and not a project with no lists.
+- **`showAddPrompt`** is `canAdd`, not featured, and not a project with no lists. `filtered` does not
+  change it: a person may still add to a list whose tasks a filter hides.
 
 **`emptyArt`** (ADEV-1356; fixture `contracts/fixtures/empty-art.json`; a `rules-shell` rule) — how
 wide Astrid is beside the speech bubble at the comfortable density. In: `rowWidth`, the art, the gap

@@ -126,6 +126,7 @@
     <string name="empty_default">让我们填满「%1$s」！添加你的第一个任务开始吧。</string>
     <string name="empty_default_no_name">是时候整理一下了！添加你的第一个任务开始吧。</string>
     <string name="empty_featured">这个列表目前是空的！复制它并开始添加任务吧。</string>
+    <string name="empty_filtered">没有匹配的任务！试试更改筛选条件或搜索内容。</string>
     <string name="empty_load_failed">无法加载你的任务。请检查网络连接后重试。</string>
     <string name="empty_my_tasks">全部完成！目前没有分配给你的任务。休息一下吧！</string>
     <string name="empty_no_lists">还没有列表。创建你的第一个列表开始吧！</string>

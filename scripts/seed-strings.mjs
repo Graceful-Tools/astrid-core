@@ -146,6 +146,8 @@ const AUTHORED = {
   'empty.default_no_name': 'Time to get organized! Add your first task to get started.',
   'empty.no_lists': 'No lists yet. Create your first list to get started!',
   'empty.project': 'Nothing in this project yet! Add a task to get it going.',
+  // Tasks are there and a filter or a search hides them all (ADEV-1518). New words: no client had any.
+  'empty.filtered': 'No matching tasks! Try changing your filters or search.',
   // The comment bar's attach menu (ADEV-755). iOS's wording; decision and file are harvested.
   'comment_attach.camera': 'From Camera',
   'comment_attach.documents': 'From Documents',
