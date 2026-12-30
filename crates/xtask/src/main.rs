@@ -14,6 +14,7 @@ mod icons;
 mod schema;
 mod strings;
 mod verify_rules;
+mod windows_releases;
 mod windows_strings;
 
 const COMMANDS: &[(&str, &str)] = &[
@@ -36,6 +37,10 @@ const COMMANDS: &[(&str, &str)] = &[
     (
         "follow-pins",
         "move CONSUMERS.md rows that are behind their consumer's pin on main [consumer checkout paths]",
+    ),
+    (
+        "record-windows-releases",
+        "point windows-prod at the newest Windows release's core and tag each release <astrid-windows> <releases.json>",
     ),
     (
         "gen-deny",
@@ -97,6 +102,10 @@ fn main() -> ExitCode {
         "check-contracts" => check_contracts(),
         "check-pins" => check_pins(),
         "follow-pins" => follow_pins(),
+        "record-windows-releases" => windows_releases::run(
+            &repo_root(),
+            &std::env::args().skip(2).collect::<Vec<String>>(),
+        ),
         "gen-core-contracts" => core_contracts::write_all(&repo_root()),
         "check-core-contracts" => core_contracts::check_all(&repo_root()),
         "gen-brand" => {
