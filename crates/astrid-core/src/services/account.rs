@@ -615,6 +615,34 @@ impl AccountService {
         }))
     }
 
+    /// Register this install for push (ADEV-1553). An absent `packageName` is left out: the route
+    /// refuses a null one.
+    pub async fn register_push_token(&self, token: &str, package_name: Option<&str>) -> Result<()> {
+        let mut body = serde_json::Map::new();
+        body.insert("token".into(), json!(token));
+        if let Some(package_name) = package_name {
+            body.insert("packageName".into(), json!(package_name));
+        }
+        let request = self
+            .context
+            .client
+            .post(endpoints::FCM_TOKENS)
+            .value(serde_json::Value::Object(body));
+        self.context.client.send(request).await?;
+        Ok(())
+    }
+
+    /// Take this install off push. The server deactivates only the caller's own token.
+    pub async fn unregister_push_token(&self, token: &str) -> Result<()> {
+        let request = self
+            .context
+            .client
+            .delete(endpoints::FCM_TOKENS)
+            .query("token", token.to_string());
+        self.context.client.send(request).await?;
+        Ok(())
+    }
+
     /// Remove every imported contact. The server answers with how many went.
     pub async fn clear_contacts(&self) -> Result<u64> {
         let answer = self

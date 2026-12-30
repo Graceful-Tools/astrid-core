@@ -153,6 +153,9 @@ pub const CONTACTS: &str = "/api/v1/contacts";
 pub const CONTACTS_SEARCH: &str = "/api/v1/contacts/search";
 /// The Astrid users in this account's imported contacts, mutual ones first (AWTD-1610).
 pub const CONTACTS_RECOMMENDED: &str = "/api/v1/contacts/recommended";
+/// The Android installs this account gets push on (web ADEV-1509): `POST {token, packageName?}`
+/// registers one, `DELETE ?token=` stops it.
+pub const FCM_TOKENS: &str = "/api/v1/users/me/fcm-tokens";
 /// The account's passkeys (task 19fd9289, web c4ad9e68): `GET` lists them; one is renamed with
 /// `PATCH` and revoked with `DELETE` at [`passkey`]. Registering one is
 /// [`WEBAUTHN_REGISTER_OPTIONS`].

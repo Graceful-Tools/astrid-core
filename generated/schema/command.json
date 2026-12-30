@@ -7481,6 +7481,47 @@
       "type": "object"
     },
     {
+      "description": "Send this install's push notifications to the signed-in account (ADEV-1553). `token` is the\none Firebase gave the app and `packageName` the app it gave it to. The server moves a token\nto whoever registered it last. Online-only: the shell asks again at its next start.",
+      "properties": {
+        "kind": {
+          "const": "registerPushToken",
+          "type": "string"
+        },
+        "packageName": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "token"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Stop this install's push notifications for the signed-in account (ADEV-1553). Sent before\n[`Command::SignOut`], which drops the session this needs.",
+      "properties": {
+        "kind": {
+          "const": "unregisterPushToken",
+          "type": "string"
+        },
+        "token": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "token"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The contacts this account imported for collaborator suggestions (task 438494c7). Online-only.",
       "properties": {
         "kind": {

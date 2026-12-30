@@ -231,6 +231,8 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::RevokePasskey { .. }
         | Command::PasskeyRegistrationOptions
         | Command::RegisterPasskey { .. }
+        | Command::RegisterPushToken { .. }
+        | Command::UnregisterPushToken { .. }
         | Command::Contacts
         | Command::ClearContacts
         | Command::UploadContacts { .. }

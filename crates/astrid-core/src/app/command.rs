@@ -1559,6 +1559,19 @@ pub enum Command {
         #[serde(default)]
         name: Option<String>,
     },
+    /// Send this install's push notifications to the signed-in account (ADEV-1553). `token` is the
+    /// one Firebase gave the app and `packageName` the app it gave it to. The server moves a token
+    /// to whoever registered it last. Online-only: the shell asks again at its next start.
+    RegisterPushToken {
+        token: String,
+        #[serde(default)]
+        package_name: Option<String>,
+    },
+    /// Stop this install's push notifications for the signed-in account (ADEV-1553). Sent before
+    /// [`Command::SignOut`], which drops the session this needs.
+    UnregisterPushToken {
+        token: String,
+    },
     /// The contacts this account imported for collaborator suggestions (task 438494c7). Online-only.
     Contacts,
     /// Remove every imported contact. Answers with how many went.
