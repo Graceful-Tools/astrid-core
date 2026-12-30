@@ -34,7 +34,7 @@ pub mod sync;
 pub use astrid_rules::{
     board, board_cards, board_rows, copy, decisions, editing, filters, identifier, keyboard,
     list_project_moves, manual_order, markdown, model, palette, parse, permissions, plurals,
-    reminders, repeating, rows, rules, smart_tasks, theme, title_display,
+    project_people, reminders, repeating, rows, rules, smart_tasks, theme, title_display,
 };
 
 /// Every string-catalog key this core asks a shell to say (task 1bdf84d7).

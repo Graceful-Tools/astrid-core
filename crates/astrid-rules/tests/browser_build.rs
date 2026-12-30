@@ -275,6 +275,12 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "personalAgentWorkFrom",
         "mayGiveWork",
         "mayAddAgent",
+        // ADEV-1579: the people in a project, drawn client-side in the Membership tab.
+        "listRoster",
+        "projectPeople",
+        "projectPeopleChange",
+        "projectAccessChange",
+        "projectDeparture",
         "rows",
         "searchParse",
         "smartParse",

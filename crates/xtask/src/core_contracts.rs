@@ -57,6 +57,7 @@ pub const CORE_OWNED: &[&str] = &[
     "astrid-reply.json",
     "personal-agents.json",
     "status-filter.json",
+    "project-people.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -1617,21 +1618,47 @@ fn list_project_moves_cases() -> Vec<Case> {
             moves_answer(true, json!(["mine"])),
         ),
         case(
-            "in-project/a-plain-member-of-the-project-left-can-neither-detach-nor-move-it",
+            "in-project/a-list-admin-who-is-a-plain-member-of-the-project-left-can-neither-detach-nor-move-it",
+            rule,
+            moves_request(move_list("admin", json!("join"))),
+            moves_answer(false, none.clone()),
+        ),
+        case(
+            "in-project/a-list-admin-who-views-the-project-left-cannot-move-it",
+            rule,
+            moves_request(move_list("admin", json!("look"))),
+            moves_answer(false, none.clone()),
+        ),
+        case(
+            "in-project/a-project-a-list-admin-cannot-see-holds-the-list",
+            rule,
+            moves_request(move_list("admin", json!("unseen"))),
+            moves_answer(false, none.clone()),
+        ),
+        // M4 of astrid-web docs/specs/PROJECT_MEMBERSHIP.md (ADEV-1579): an owner's own list always
+        // comes out, and goes on to any project they run.
+        case(
+            "in-project/the-list-owner-takes-it-out-as-a-plain-member-of-the-project-adev-1579",
             rule,
             moves_request(move_list("owner", json!("join"))),
-            moves_answer(false, none.clone()),
+            moves_answer(true, json!(["mine", "run"])),
         ),
         case(
-            "in-project/a-viewer-of-the-project-left-cannot-move-it",
+            "in-project/the-list-owner-takes-it-out-with-no-role-in-the-project-adev-1579",
             rule,
-            moves_request(move_list("owner", json!("look"))),
-            moves_answer(false, none.clone()),
+            moves_request(move_list("owner", json!("away"))),
+            moves_answer(true, json!(["mine", "run"])),
         ),
         case(
-            "in-project/a-project-the-person-cannot-see-holds-the-list",
+            "in-project/the-list-owner-takes-it-out-of-a-project-they-cannot-see-adev-1579",
             rule,
             moves_request(move_list("owner", json!("unseen"))),
+            moves_answer(true, json!(["mine", "run"])),
+        ),
+        case(
+            "in-project/a-list-admin-with-no-role-in-the-project-cannot-take-it-out-adev-1579",
+            rule,
+            moves_request(move_list("admin", json!("away"))),
             moves_answer(false, none.clone()),
         ),
         case(
@@ -1662,6 +1689,745 @@ fn list_project_moves_cases() -> Vec<Case> {
             ok(json!({ "canLeave": false, "destinations": [], "creatableIn": [] })),
         ),
     ]
+}
+
+// ─── The people in a project (ADEV-1579) ──────────────────────────────────────────────────────
+//
+// The access test matrix of astrid-web docs/specs/PROJECT_MEMBERSHIP.md, for every row a pure rule
+// decides. People: `po` project owner, `pa` project admin, `pm` project member, `lo` list owner with
+// no project role, `la` list admin only, `lm` list member only, `lv` read-only seat only, `pmla` and
+// `pmlv` both, `x` stranger, `ag` an agent with a seat. A name ending in `L1` is that person there.
+
+/// A name built from the table it is a row of. The generator runs once and exits.
+fn named(name: String) -> &'static str {
+    Box::leak(name.into_boxed_str())
+}
+
+const MATRIX_PEOPLE: [&str; 10] = [
+    "po", "pa", "pm", "lo", "la", "lm", "lv", "pmla", "pmlv", "x",
+];
+
+/// The project every matrix case is about.
+fn people_project() -> Value {
+    json!({ "ownerId": "po", "members": [
+        { "userId": "po", "role": "owner" },
+        { "userId": "pa", "role": "admin" },
+        { "userId": "pm", "role": "member" },
+        { "userId": "pmla", "role": "member" },
+        { "userId": "pmlv", "role": "member" },
+    ] })
+}
+
+fn seat(user: &str, role: &str) -> Value {
+    json!({ "userId": user, "role": role })
+}
+
+/// `L1`: private, in the project, with a seat of every kind.
+fn l1() -> Value {
+    json!({
+        "id": "L1", "ownerId": "lo", "privacy": "PRIVATE", "project": people_project(),
+        "listMembers": [
+            seat("la", "admin"), seat("lm", "member"), seat("lv", "viewer"),
+            seat("pmla", "admin"), seat("pmlv", "viewer"), seat("ag", "member"),
+        ],
+    })
+}
+
+/// Another list of `l1`'s, owned by somebody else, with `over` laid on it.
+fn sibling(id: &str, over: Value) -> Value {
+    let mut list = json!({
+        "id": id, "ownerId": "other", "privacy": "PRIVATE", "project": people_project(),
+        "listMembers": [],
+    });
+    if let (Value::Object(list), Value::Object(over)) = (&mut list, over) {
+        list.extend(over);
+    }
+    list
+}
+
+fn without_project(mut list: Value) -> Value {
+    if let Value::Object(list) = &mut list {
+        list.remove("project");
+    }
+    list
+}
+
+/// One row of the matrix: for each person, in [`MATRIX_PEOPLE`]'s order, whether `field` of
+/// `listAccess` is true. `creator` is who wrote the task asked about.
+fn access_row(
+    row: &str,
+    list: &Value,
+    field: &str,
+    creator: Option<&str>,
+    answers: &str,
+) -> Vec<Case> {
+    assert_eq!(answers.len(), MATRIX_PEOPLE.len(), "{row}");
+    MATRIX_PEOPLE
+        .iter()
+        .zip(answers.chars())
+        .map(|(person, answer)| {
+            let mut request = json!({ "kind": "listAccess", "userId": person, "list": list });
+            if let Some(creator) = creator {
+                request["taskCreatorId"] = json!(creator);
+            }
+            let mut expect = json!({});
+            expect[field] = json!(answer == 'y');
+            case(
+                named(format!(
+                    "{row}/{person}-{}",
+                    if answer == 'y' { "yes" } else { "no" }
+                )),
+                "listAccess",
+                request,
+                ok(expect),
+            )
+        })
+        .collect()
+}
+
+fn change_case(name: String, actor: &str, kind: &str, change: Value, code: Option<&str>) -> Case {
+    let status = code.map(|code| match code {
+        "PROJECT_NOT_FOUND" | "PROJECT_MEMBER_NOT_FOUND" => 404,
+        "PROJECT_MEMBERS_FORBIDDEN" => 403,
+        "AGENTS_JOIN_LISTS" => 400,
+        _ => 409,
+    });
+    case(
+        named(name),
+        "projectPeopleChange",
+        json!({
+            "kind": "projectPeopleChange", "userId": actor, "project": people_project(),
+            "projectKind": kind, "change": change,
+        }),
+        ok(json!({ "allowed": code.is_none(), "code": code, "status": status })),
+    )
+}
+
+/// R3's table, every cell, and the refusals of B3 to B7.
+fn project_change_cases() -> Vec<Case> {
+    let forbidden = Some("PROJECT_MEMBERS_FORBIDDEN");
+    let hidden = Some("PROJECT_NOT_FOUND");
+    let fixed = Some("PROJECT_OWNER_FIXED");
+    let mut cases = Vec::new();
+    for actor in MATRIX_PEOPLE {
+        let manages = match actor {
+            "po" | "pa" => None,
+            "pm" | "pmla" | "pmlv" => forbidden,
+            _ => hidden,
+        };
+        let other = if actor == "pm" { "pmla" } else { "pm" };
+        for role in ["member", "admin"] {
+            cases.push(change_case(
+                format!("B1/{actor}-adds-somebody-as-{role}"),
+                actor,
+                "ordinary",
+                json!({ "action": "add", "role": role }),
+                manages,
+            ));
+            cases.push(change_case(
+                format!("B1/{actor}-sets-a-member-to-{role}"),
+                actor,
+                "ordinary",
+                json!({ "action": "setRole", "personId": other, "role": role }),
+                manages,
+            ));
+        }
+        cases.push(change_case(
+            format!("B1/{actor}-removes-a-member"),
+            actor,
+            "ordinary",
+            json!({ "action": "remove", "personId": other }),
+            manages,
+        ));
+        cases.push(change_case(
+            format!("B1/{actor}-leaves"),
+            actor,
+            "ordinary",
+            json!({ "action": "leave" }),
+            match actor {
+                "po" => fixed,
+                "pa" | "pm" | "pmla" | "pmlv" => None,
+                _ => hidden,
+            },
+        ));
+        let touches_owner = if manages == hidden { hidden } else { fixed };
+        cases.push(change_case(
+            format!("B3/{actor}-removes-the-owner"),
+            actor,
+            "ordinary",
+            json!({ "action": "remove", "personId": "po" }),
+            touches_owner,
+        ));
+        cases.push(change_case(
+            format!("B3/{actor}-changes-the-owners-role"),
+            actor,
+            "ordinary",
+            json!({ "action": "setRole", "personId": "po", "role": "member" }),
+            touches_owner,
+        ));
+    }
+    cases.extend([
+        change_case(
+            "B2/an-admin-sets-another-admin-back-to-member".into(),
+            "po",
+            "ordinary",
+            json!({ "action": "setRole", "personId": "pa", "role": "member" }),
+            None,
+        ),
+        change_case(
+            "B1/removing-yourself-is-leaving".into(),
+            "pm",
+            "ordinary",
+            json!({ "action": "remove", "personId": "pm" }),
+            None,
+        ),
+        change_case(
+            "B1/a-person-who-is-not-in-the-project-cannot-be-removed-from-it".into(),
+            "pa",
+            "ordinary",
+            json!({ "action": "remove", "personId": "lm" }),
+            Some("PROJECT_MEMBER_NOT_FOUND"),
+        ),
+        change_case(
+            "B6/an-agent-is-never-added".into(),
+            "po",
+            "ordinary",
+            json!({ "action": "add", "isAgent": true }),
+            Some("AGENTS_JOIN_LISTS"),
+        ),
+        change_case(
+            "B7/nobody-is-added-to-a-github-backed-board".into(),
+            "po",
+            "githubBacked",
+            json!({ "action": "add" }),
+            Some("PROJECT_MEMBERS_ON_GITHUB"),
+        ),
+        change_case(
+            "B7/nobody-is-added-to-a-goals-only-project".into(),
+            "po",
+            "goalsOnly",
+            json!({ "action": "add" }),
+            Some("PROJECT_IS_GOALS_ONLY"),
+        ),
+        change_case(
+            "B7/a-member-learns-they-may-not-before-what-is-wrong-with-the-project".into(),
+            "pm",
+            "goalsOnly",
+            json!({ "action": "add" }),
+            forbidden,
+        ),
+        case(
+            "B1/nobody-signed-in-is-a-stranger",
+            "projectPeopleChange",
+            json!({
+                "kind": "projectPeopleChange", "project": people_project(),
+                "change": { "action": "leave" },
+            }),
+            ok(json!({ "allowed": false, "code": "PROJECT_NOT_FOUND" })),
+        ),
+    ]);
+    cases
+}
+
+fn people_request(viewer: &str, kind: &str) -> Value {
+    json!({ "kind": "projectPeople", "userId": viewer, "project": people_project(), "projectKind": kind })
+}
+
+fn project_people_list_cases() -> Vec<Case> {
+    let rule = "projectPeople";
+    let both = json!(["member", "admin"]);
+    let row = |id: &str, role: &str, choices: &Value, can_remove: bool| json!({ "userId": id, "role": role, "roleChoices": choices, "canRemove": can_remove });
+    let none = json!([]);
+    vec![
+        case(
+            "B1/an-admin-sees-everybody-and-manages-all-but-the-owner",
+            rule,
+            people_request("pa", "ordinary"),
+            ok(json!({
+                "role": "admin", "canManage": true, "canAdd": true, "cannotAddKey": null, "canLeave": true,
+                "people": [
+                    row("po", "owner", &none, false),
+                    // Their own row: a role they may give up, and Leave instead of Remove.
+                    row("pa", "admin", &both, false),
+                    row("pm", "member", &both, true),
+                    row("pmla", "member", &both, true),
+                    row("pmlv", "member", &both, true),
+                ],
+            })),
+        ),
+        case(
+            "B1/the-owner-manages-and-cannot-leave",
+            rule,
+            people_request("po", "ordinary"),
+            ok(json!({ "role": "owner", "canManage": true, "canAdd": true, "canLeave": false })),
+        ),
+        case(
+            "B1/a-member-sees-everybody-changes-nobody-and-may-leave",
+            rule,
+            people_request("pm", "ordinary"),
+            ok(json!({
+                "role": "member", "canManage": false, "canAdd": false, "cannotAddKey": null, "canLeave": true,
+                "people": [
+                    row("po", "owner", &none, false),
+                    row("pa", "admin", &none, false),
+                    row("pm", "member", &none, false),
+                    row("pmla", "member", &none, false),
+                    row("pmlv", "member", &none, false),
+                ],
+            })),
+        ),
+        case(
+            "R8/somebody-on-one-list-sees-none-of-the-project",
+            rule,
+            people_request("lm", "ordinary"),
+            ok(
+                json!({ "role": null, "canManage": false, "canAdd": false, "canLeave": false, "people": [] }),
+            ),
+        ),
+        case(
+            "B7/a-goals-only-project-says-why-nobody-can-be-added",
+            rule,
+            people_request("po", "goalsOnly"),
+            ok(
+                json!({ "canManage": true, "canAdd": false, "cannotAddKey": "project_people.refused.goals_only" }),
+            ),
+        ),
+        case(
+            "B7/a-github-backed-board-says-why-nobody-can-be-added",
+            rule,
+            people_request("po", "githubBacked"),
+            ok(
+                json!({ "canManage": true, "canAdd": false, "cannotAddKey": "project_people.refused.on_github" }),
+            ),
+        ),
+    ]
+}
+
+fn roster_request(viewer: &str, list: Value) -> Value {
+    json!({ "kind": "listRoster", "userId": viewer, "list": list })
+}
+
+fn roster_cases() -> Vec<Case> {
+    let rule = "listRoster";
+    let ids = |ids: &[&str]| -> Value {
+        Value::Array(ids.iter().map(|id| json!({ "userId": id })).collect())
+    };
+    // A project member's seat comes and goes with "admin on this list"; anybody else's is their place.
+    let through_project =
+        json!([{ "role": "member", "seat": null }, { "role": "admin", "seat": "admin" }]);
+    let by_seat =
+        json!([{ "role": "member", "seat": "member" }, { "role": "admin", "seat": "admin" }]);
+    let nobody = ok(json!({
+        "fromProject": [], "onlyOnList": [], "canAddToList": false, "canAddToProject": false, "leave": null,
+    }));
+    let mut github = roster_request("po", l1());
+    github["projectKind"] = json!("githubBacked");
+    vec![
+        case(
+            "R1/each-person-once-a-list-admin-manages-seats-and-never-the-project",
+            rule,
+            roster_request("la", l1()),
+            ok(json!({
+                "fromProject": [
+                    { "userId": "po", "role": "admin", "projectRole": "owner", "listRole": null,
+                      "showsEmail": false, "listRoleChoices": [], "canRemove": false, "canRemoveSeat": false,
+                      "projectRoleChoices": [], "canRemoveFromProject": false },
+                    { "userId": "pa", "role": "admin", "projectRole": "admin", "listRoleChoices": [], "canRemove": false },
+                    { "userId": "pm", "role": "member", "projectRole": "member", "listRole": null,
+                      "adminOnList": false, "showsEmail": false, "listRoleChoices": through_project,
+                      "canRemove": false, "canRemoveSeat": false, "canRemoveFromProject": false },
+                    { "userId": "pmla", "role": "admin", "projectRole": "member", "listRole": "admin",
+                      "adminOnList": true, "showsEmail": true, "listRoleChoices": through_project,
+                      "canRemove": false, "canRemoveSeat": true },
+                    { "userId": "pmlv", "role": "member", "projectRole": "member", "listRole": "viewer",
+                      "adminOnList": false, "canRemove": false },
+                ],
+                "onlyOnList": [
+                    { "userId": "lo", "role": "owner", "projectRole": null, "listRoleChoices": [],
+                      "canRemove": false, "canRemoveSeat": false },
+                    { "userId": "la", "role": "admin", "canRemove": false },
+                    { "userId": "lm", "role": "member", "listRoleChoices": by_seat, "canRemove": true, "canRemoveSeat": true },
+                    { "userId": "ag", "role": "member", "canRemove": true },
+                    { "userId": "lv", "role": "viewer", "canRemove": true },
+                ],
+                "canAddToList": true, "canAddToProject": false, "leave": "list",
+            })),
+        ),
+        case(
+            "R2/a-guest-sees-everybody-without-the-projects-addresses",
+            rule,
+            roster_request("lm", l1()),
+            ok(json!({
+                "fromProject": [
+                    { "userId": "po", "showsEmail": false }, { "userId": "pa", "showsEmail": false },
+                    { "userId": "pm", "showsEmail": false }, { "userId": "pmla", "showsEmail": true },
+                    { "userId": "pmlv", "showsEmail": true },
+                ],
+                "onlyOnList": [
+                    { "userId": "lo", "showsEmail": true, "listRoleChoices": [] },
+                    { "userId": "la", "showsEmail": true, "listRoleChoices": [], "canRemove": false },
+                    { "userId": "lm" }, { "userId": "ag" }, { "userId": "lv" },
+                ],
+                "canAddToList": false, "canAddToProject": false, "leave": "list",
+            })),
+        ),
+        case(
+            "R2/a-project-member-sees-every-address-and-leaves-the-project-not-the-list",
+            rule,
+            roster_request("pm", l1()),
+            ok(json!({
+                "fromProject": [
+                    { "userId": "po", "showsEmail": true }, { "userId": "pa", "showsEmail": true },
+                    { "userId": "pm", "showsEmail": true }, {}, {},
+                ],
+                "canAddToList": false, "canAddToProject": false, "leave": "project",
+            })),
+        ),
+        case(
+            "R1/a-project-admin-manages-the-list-and-the-project-from-it",
+            rule,
+            roster_request("pa", l1()),
+            ok(json!({
+                "fromProject": [
+                    { "userId": "po", "projectRoleChoices": [], "canRemoveFromProject": false },
+                    { "userId": "pa", "canRemoveFromProject": false },
+                    { "userId": "pm", "listRoleChoices": through_project,
+                      "projectRoleChoices": ["member", "admin"], "canRemoveFromProject": true },
+                    {}, {},
+                ],
+                "onlyOnList": [
+                    { "userId": "lo", "canRemove": false }, { "userId": "la", "canRemove": true },
+                    {}, {}, {},
+                ],
+                "canAddToList": true, "canAddToProject": true, "leave": "project",
+            })),
+        ),
+        case(
+            "R1/the-list-owner-has-nothing-to-leave",
+            rule,
+            roster_request("lo", l1()),
+            ok(json!({ "canAddToList": true, "canAddToProject": false, "leave": null })),
+        ),
+        case(
+            "R3/people-of-another-list-are-never-in-it",
+            rule,
+            roster_request(
+                "pm",
+                sibling("L2", json!({ "listMembers": [seat("two", "member")] })),
+            ),
+            ok(json!({
+                "fromProject": ids(&["po", "pa", "pm", "pmla", "pmlv"]),
+                "onlyOnList": ids(&["other", "two"]),
+            })),
+        ),
+        case(
+            "R4/a-stranger-on-a-public-list-gets-an-empty-roster",
+            rule,
+            roster_request(
+                "x",
+                sibling(
+                    "L3",
+                    json!({ "privacy": "PUBLIC", "publicListType": "copy_only" }),
+                ),
+            ),
+            nobody.clone(),
+        ),
+        case(
+            "R4/a-read-only-seat-gets-an-empty-roster-as-today",
+            rule,
+            roster_request("lv", l1()),
+            nobody.clone(),
+        ),
+        case(
+            "R4/nobody-signed-in-gets-an-empty-roster",
+            rule,
+            json!({ "kind": "listRoster", "list": l1() }),
+            nobody,
+        ),
+        case(
+            "R6/a-project-member-made-admin-here-and-set-back-has-no-seat-left",
+            rule,
+            roster_request(
+                "la",
+                json!({ "ownerId": "lo", "project": people_project(), "listMembers": [
+                    seat("la", "admin"), seat("pm", "admin"),
+                ] }),
+            ),
+            ok(json!({ "fromProject": [
+                {}, {},
+                { "userId": "pm", "role": "admin", "adminOnList": true, "listRoleChoices": through_project },
+                {}, {},
+            ] })),
+        ),
+        case(
+            "R11/a-list-in-no-project-has-only-its-own-people",
+            rule,
+            roster_request("la", without_project(l1())),
+            ok(json!({
+                "fromProject": [],
+                "onlyOnList": ids(&["lo", "la", "pmla", "lm", "ag", "lv", "pmlv"]),
+                "canAddToList": true, "canAddToProject": false, "leave": "list",
+            })),
+        ),
+        case(
+            "R11/nobody-is-added-to-or-taken-off-a-github-backed-board",
+            rule,
+            github,
+            ok(json!({
+                "onlyOnList": [{ "userId": "lo" }, { "userId": "la", "listRoleChoices": [], "canRemove": false }, {}, {}, {}],
+                "canAddToList": false, "canAddToProject": false,
+            })),
+        ),
+    ]
+}
+
+fn access_change_cases() -> Vec<Case> {
+    let rule = "projectAccessChange";
+    let request = |lists: Value, from: Value, to: Value| json!({ "kind": "projectAccessChange", "lists": lists, "from": from, "to": to });
+    let answer = |gains: Value, loses: Value, role_changes: Value| {
+        ok(json!({ "gains": gains, "loses": loses, "roleChanges": role_changes, "namesShown": 3 }))
+    };
+    let l9 = json!({ "id": "L9", "ownerId": "lo", "listMembers": [seat("nine", "member")] });
+    let second =
+        json!({ "ownerId": "qo", "members": [seat("qm", "member"), seat("pm", "member")] });
+    let public = sibling("L3", json!({ "privacy": "PUBLIC" }));
+    vec![
+        case(
+            "M1/a-list-moving-in-is-gained-by-everybody-in-the-project",
+            rule,
+            request(json!([l9]), Value::Null, people_project()),
+            answer(
+                json!(["po", "pa", "pm", "pmla", "pmlv"]),
+                json!([]),
+                json!([]),
+            ),
+        ),
+        case(
+            "M2/a-list-moving-out-is-lost-by-those-without-a-seat",
+            rule,
+            request(json!([l1()]), people_project(), Value::Null),
+            answer(json!([]), json!(["po", "pa", "pm"]), json!(["pmlv"])),
+        ),
+        case(
+            "M3/a-list-changing-project-names-both-sides-and-not-whoever-is-in-both",
+            rule,
+            request(json!([l1()]), people_project(), second),
+            answer(json!(["qo", "qm"]), json!(["po", "pa"]), json!(["pmlv"])),
+        ),
+        case(
+            "M8/nobody-loses-a-public-list-but-their-role-on-it-changes",
+            rule,
+            request(json!([public]), people_project(), Value::Null),
+            answer(
+                json!([]),
+                json!([]),
+                json!(["po", "pa", "pm", "pmla", "pmlv"]),
+            ),
+        ),
+        case(
+            "L10/deleting-the-project-names-whoever-loses-any-of-its-lists",
+            rule,
+            request(
+                json!([l1(), sibling("L2", json!({}))]),
+                people_project(),
+                Value::Null,
+            ),
+            answer(
+                json!([]),
+                json!(["po", "pa", "pm", "pmla", "pmlv"]),
+                json!([]),
+            ),
+        ),
+        case(
+            "L10/a-project-with-no-lists-takes-nothing-from-anybody",
+            rule,
+            request(json!([]), people_project(), Value::Null),
+            answer(json!([]), json!([]), json!([])),
+        ),
+    ]
+}
+
+fn departure_cases() -> Vec<Case> {
+    let rule = "projectDeparture";
+    let lists = json!([
+        l1(),
+        sibling("L2", json!({})),
+        // Theirs: they stay its owner, and nobody may take them off it.
+        sibling("Lown", json!({ "ownerId": "pmla" })),
+    ]);
+    let request = |actor: &str, person: &str| {
+        json!({
+            "kind": "projectDeparture", "userId": actor, "personId": person,
+            "project": people_project(), "lists": lists,
+        })
+    };
+    vec![
+        case(
+            "L1/somebody-here-only-through-the-project-loses-every-list",
+            rule,
+            request("pa", "pm"),
+            ok(json!({
+                "loses": ["L1", "L2", "Lown"], "stillOnLists": [], "alsoRemovable": [], "notRemovable": [],
+            })),
+        ),
+        case(
+            "L2/seats-of-their-own-stay-and-are-named",
+            rule,
+            request("pa", "pmla"),
+            ok(json!({
+                "loses": ["L2"], "stillOnLists": ["L1", "Lown"],
+                "alsoRemovable": ["L1"], "notRemovable": ["Lown"],
+            })),
+        ),
+        case(
+            "L3/also-from-lists-covers-only-lists-the-remover-manages",
+            rule,
+            request("pm", "pmla"),
+            ok(json!({
+                "stillOnLists": ["L1", "Lown"], "alsoRemovable": [], "notRemovable": ["L1", "Lown"],
+            })),
+        ),
+        case(
+            "L8/leaving-by-yourself-names-the-lists-and-offers-nothing-more",
+            rule,
+            request("pmla", "pmla"),
+            ok(json!({
+                "loses": ["L2"], "stillOnLists": ["L1", "Lown"],
+                "alsoRemovable": [], "notRemovable": ["L1", "Lown"],
+            })),
+        ),
+    ]
+}
+
+fn project_people_cases() -> Vec<Case> {
+    let l1 = l1();
+    let l2 = sibling("L2", json!({}));
+    let later = sibling("later", json!({ "ownerId": "po" }));
+    let column = {
+        let mut project = people_project();
+        project["lists"] = json!([{ "listMembers": [
+            seat("lo", "admin"), seat("la", "admin"), seat("lm", "member"), seat("lv", "viewer"),
+        ] }]);
+        sibling("S", json!({ "listType": "status", "project": project }))
+    };
+    let l9 = without_project(sibling("L9", json!({})));
+    let copy_only = sibling(
+        "L3",
+        json!({ "privacy": "PUBLIC", "publicListType": "copy_only" }),
+    );
+    let collaborative = sibling(
+        "L4",
+        json!({ "privacy": "PUBLIC", "publicListType": "collaborative" }),
+    );
+    let mut cases = Vec::new();
+    // Columns: po pa pm lo la lm lv pmla pmlv x
+    for (row, list, field, creator, answers) in [
+        ("A1/open-L1", &l1, "canView", None, "yyyyyyyyyn"),
+        (
+            "A2/add-a-task-to-L1",
+            &l1,
+            "canEditTasks",
+            None,
+            "yyyyyynyyn",
+        ),
+        (
+            "A2/change-somebody-elses-task-on-L1",
+            &l1,
+            "canEditTask",
+            Some("someone"),
+            "yyyyyynyyn",
+        ),
+        (
+            "A6/change-L1s-settings",
+            &l1,
+            "canManage",
+            None,
+            "yynyynnynn",
+        ),
+        (
+            "A7/manage-L1s-people",
+            &l1,
+            "canManageMembers",
+            None,
+            "yynyynnynn",
+        ),
+        ("A8/delete-L1", &l1, "canDelete", None, "nnnynnnnnn"),
+        ("A9/open-L2", &l2, "canView", None, "yyynnnnyyn"),
+        (
+            "A10/open-a-list-added-later",
+            &later,
+            "canView",
+            None,
+            "yyynnnnyyn",
+        ),
+        (
+            "A11/use-the-boards-columns",
+            &column,
+            "canView",
+            None,
+            "yyyyyyyyyn",
+        ),
+        (
+            "A13/open-L9-outside-the-project",
+            &l9,
+            "canView",
+            None,
+            "nnnnnnnnnn",
+        ),
+        (
+            "A14/change-a-task-on-the-public-L3",
+            &copy_only,
+            "canEditTask",
+            Some("someone"),
+            "yyynnnnyyn",
+        ),
+        (
+            "A14/read-the-public-L3",
+            &copy_only,
+            "canView",
+            None,
+            "yyyyyyyyyy",
+        ),
+        (
+            "A15/change-somebody-elses-task-on-the-collaborative-L4",
+            &collaborative,
+            "canEditTask",
+            Some("someone"),
+            "yynnnnnnnn",
+        ),
+        (
+            "A15/add-a-task-to-the-collaborative-L4",
+            &collaborative,
+            "canEditTasks",
+            None,
+            "yyyyyyyyyy",
+        ),
+    ] {
+        cases.extend(access_row(row, list, field, creator, answers));
+    }
+    cases.push(case(
+        "A15/a-stranger-changes-their-own-task-on-the-collaborative-L4",
+        "listAccess",
+        json!({ "kind": "listAccess", "userId": "x", "taskCreatorId": "x", "list": collaborative }),
+        ok(json!({ "canEditTask": true, "canManage": false })),
+    ));
+    cases.extend(project_change_cases());
+    cases.extend(project_people_list_cases());
+    cases.extend(roster_cases());
+    cases.extend(access_change_cases());
+    cases.extend(departure_cases());
+    cases
+}
+
+/// The text of `project-people.json` (ADEV-1579).
+pub fn project_people_fixture() -> Result<String, String> {
+    render(
+        project_people_cases(),
+        "crates/astrid-rules/src/project_people.rs, crates/astrid-rules/src/permissions/mod.rs (listAccess)",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/project_people.rs — core-first (ADEV-1579). The access test matrix of astrid-web docs/specs/PROJECT_MEMBERSHIP.md, for every row a pure rule decides; each name starts with its row there. Moving a list (M4 to M7) is list-project-moves.json.",
+        }),
+    )
 }
 
 /// The lists every `sidebar` case sees: two projects' lists, a board column and a label inside
@@ -7279,6 +8045,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("astrid-reply.json", astrid_reply_fixture()?),
         ("personal-agents.json", personal_agents_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
+        ("project-people.json", project_people_fixture()?),
     ])
 }
 

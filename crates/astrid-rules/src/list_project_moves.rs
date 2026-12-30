@@ -12,7 +12,8 @@
 //!   membership cascades onto every list in a project, so attaching a list changes who can see
 //!   it; a plain project member must not be able to pull somebody's list in and hand the whole
 //!   project access to it, and a list's admin must not be able to drop it into a project they do
-//!   not run.
+//!   not run. **One exception (ADEV-1579):** a list's owner may always take their own list out, so
+//!   the project it leaves asks nothing of them. A list admin still needs both sides.
 //! - **Creating a list in a project** needs owner, admin or member of the project: the new list is
 //!   the creator's own, so nothing of anybody else's is exposed.
 //! - Viewers and non-members: nothing.
@@ -101,7 +102,14 @@ fn may_move_list(user_id: &str, list: &TaskList) -> bool {
 }
 
 /// May the list leave the project it is in (or, in none, is there nothing to leave)?
+///
+/// A list's **owner** may always take their own list out, whatever they are in the project and even
+/// when they cannot see it (ADEV-1579). Otherwise somebody whose list is in another person's project
+/// could not stop people added to that project from reaching it.
 fn may_leave(user_id: &str, list: &TaskList, from: Option<&Project>) -> bool {
+    if role_in_list(user_id, &access_of(list)) == Some(ListRole::Owner) {
+        return true;
+    }
     match (list.project_id.as_deref(), from) {
         (None, _) => true,
         (Some(id), Some(project)) => project.id == id && runs(user_id, project),
@@ -111,8 +119,9 @@ fn may_leave(user_id: &str, list: &TaskList, from: Option<&Project>) -> bool {
 
 /// May this person move `list` from the project it is in to `to` (`None` detaches)?
 ///
-/// `from` is the list's current project as the caller holds it; a list in a project the caller
-/// cannot find cannot be moved, because nobody can show it may leave. Staying put is not a move.
+/// `from` is the list's current project as the caller holds it. In a project the caller cannot find,
+/// only the list's owner may move it: for anybody else nothing shows it may leave. Staying put is
+/// not a move.
 pub fn can_move(
     user_id: &str,
     list: &TaskList,
@@ -276,15 +285,29 @@ mod tests {
         assert!(in_mine.can_leave);
         assert_eq!(in_mine.destinations, vec!["pa"], "never its own project");
 
-        // In a project where I am a plain member: I can neither detach it nor move it on.
-        let in_theirs = moves("me", Some(&list(Some("pm"), "me", json!([]))), &all);
-        assert!(!in_theirs.can_leave);
-        assert!(in_theirs.destinations.is_empty());
+        // A list I only administer, in a project where I am a plain member, or cannot see at all: I
+        // can neither detach it nor move it on.
+        let admin = json!([{ "userId": "me", "role": "admin" }]);
+        for project in ["pm", "gone"] {
+            let held = moves(
+                "me",
+                Some(&list(Some(project), "someone", admin.clone())),
+                &all,
+            );
+            assert!(!held.can_leave, "{project}");
+            assert!(held.destinations.is_empty(), "{project}");
+        }
+    }
 
-        // In a project I cannot see at all.
-        let unseen = moves("me", Some(&list(Some("gone"), "me", json!([]))), &all);
-        assert!(!unseen.can_leave);
-        assert!(unseen.destinations.is_empty());
+    /// M4: the list is theirs, so its project asks nothing of them. Where it goes next still does.
+    #[test]
+    fn an_owner_always_takes_their_own_list_out_adev_1579() {
+        let all = projects();
+        for project in ["pm", "pv", "px", "gone"] {
+            let mine = moves("me", Some(&list(Some(project), "me", json!([]))), &all);
+            assert!(mine.can_leave, "{project}");
+            assert_eq!(mine.destinations, vec!["pa", "pz"], "{project}");
+        }
     }
 
     #[test]
@@ -311,8 +334,13 @@ mod tests {
         assert!(can_move("me", &mine, Some(&all[0]), Some(&all[1])));
         assert!(can_move("me", &mine, Some(&all[0]), None));
         assert!(!can_move("me", &mine, Some(&all[0]), Some(&all[2])));
+        let administered = list(
+            Some("pz"),
+            "someone",
+            json!([{ "userId": "me", "role": "admin" }]),
+        );
         assert!(
-            !can_move("me", &mine, None, Some(&all[1])),
+            !can_move("me", &administered, None, Some(&all[1])),
             "its project unknown"
         );
         let loose = list(None, "me", json!([]));

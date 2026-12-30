@@ -21,6 +21,7 @@
 use std::cell::Cell;
 use std::sync::OnceLock;
 
+use astrid_rules::list_project_moves::ProjectRole;
 use astrid_rules::model::Task;
 use astrid_rules::permissions::{
     can_delete_list, can_edit_task, can_edit_tasks, can_manage_list, can_manage_members,
@@ -29,6 +30,10 @@ use astrid_rules::permissions::{
     ProjectMembership, UserRef,
 };
 use astrid_rules::personal_agents::{may_add, may_give_work, picker, PersonalAgent, WorkFrom};
+use astrid_rules::project_people::{
+    access_change, departure, may, role_in_project, roster, Change, GivenRole, NamedList,
+    ProjectKind, Roster, RosterPerson,
+};
 use astrid_rules::repeating::{
     calculate_custom_next_occurrence, calculate_simple_next_occurrence, CustomRepeatingPattern,
     EndCondition, MonthRepeatType, MonthWeekday, RepeatFrom, Repeating, SimplePatternEndCondition,
@@ -728,6 +733,291 @@ fn permissions_raising_a_role_never_removes_an_ability() {
                         pair[0].0,
                         pair[1].0
                     );
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// The people in a project (ADEV-1579; the properties of astrid-web docs/specs/PROJECT_MEMBERSHIP.md)
+// ---------------------------------------------------------------------------------------------
+
+/// A list that is not a board column, with each row naming one person: a row whose `userId` and
+/// `user` disagree is `permissions`' business (D6), and nobody could say who it puts on the list.
+fn ordinary_list() -> impl Strategy<Value = ListAccess> {
+    list_access().prop_map(|mut list| {
+        list.list_type = None;
+        list.owner = None;
+        for row in &mut list.list_members {
+            row.user = None;
+        }
+        list
+    })
+}
+
+fn project_kind() -> impl Strategy<Value = ProjectKind> {
+    prop::sample::select(vec![
+        ProjectKind::Ordinary,
+        ProjectKind::GoalsOnly,
+        ProjectKind::GithubBacked,
+    ])
+}
+
+fn in_project(list: &ListAccess, project: Option<&ProjectAccess>) -> ListAccess {
+    ListAccess {
+        project: project.cloned(),
+        ..list.clone()
+    }
+}
+
+/// The access a list gives by itself, to somebody who cannot merely browse to it.
+fn private(list: &ListAccess) -> ListAccess {
+    ListAccess {
+        privacy: "PRIVATE".into(),
+        ..list.clone()
+    }
+}
+
+fn without(project: &ProjectAccess, person: &str) -> ProjectAccess {
+    let mut project = project.clone();
+    project.owner_id = project.owner_id.filter(|owner| owner != person);
+    if let Some(members) = &mut project.members {
+        members.retain(|member| member.user_id != person);
+    }
+    project
+}
+
+fn with(project: &ProjectAccess, person: &str, role: Option<String>) -> ProjectAccess {
+    let mut project = without(project, person);
+    project
+        .members
+        .get_or_insert_default()
+        .push(ProjectMembership {
+            user_id: person.into(),
+            role,
+        });
+    project
+}
+
+fn named(lists: Vec<ListAccess>) -> Vec<NamedList> {
+    lists
+        .into_iter()
+        .enumerate()
+        .map(|(index, access)| NamedList {
+            id: format!("L{index}"),
+            access,
+        })
+        .collect()
+}
+
+#[test]
+fn project_people_a_project_role_never_lowers_access() {
+    check(
+        "project people: a role in the project never takes an ability away",
+        (list_access(), project(), role_text(), creator()),
+        |(list, project, role, creator)| {
+            let out = in_project(&list, Some(&without(&project, ME)));
+            let joined = in_project(&list, Some(&with(&project, ME, role)));
+            let before = abilities(ME, creator.as_deref(), &out);
+            let after = abilities(ME, creator.as_deref(), &joined);
+            for (index, (had, has)) in before.iter().zip(after.iter()).enumerate() {
+                prop_assert!(!had || *has, "joining removed ability #{index}");
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_a_seat_on_one_list_opens_no_other() {
+    check(
+        "project people: a seat on one list of a project changes nothing on its other lists",
+        (ordinary_list(), project(), creator()),
+        |(other, project, creator)| {
+            // A seat reaches a sibling only through the project's lists, which is how a board's
+            // columns open for one-list people.
+            let mut seated = project.clone();
+            seated.lists.get_or_insert_default().push(ProjectList {
+                list_members: Some(vec![ProjectListMember {
+                    user_id: STRANGER.into(),
+                }]),
+            });
+            let creator = creator.as_deref();
+            prop_assert_eq!(
+                abilities(STRANGER, creator, &in_project(&other, Some(&project))),
+                abilities(STRANGER, creator, &in_project(&other, Some(&seated)))
+            );
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_adding_then_removing_restores_access() {
+    // Only for somebody who was not in the project before, with nothing else changed in between and
+    // without `alsoFromLists`: that one takes seats away as well, and has its own property below.
+    check(
+        "project people: adding a newcomer then removing them leaves the access they had",
+        (
+            prop::collection::vec(ordinary_list(), 0..4),
+            project(),
+            role_text(),
+        ),
+        |(lists, project, role)| {
+            let before = without(&project, ME);
+            let during = with(&before, ME, role);
+            let lists = named(lists);
+            let going = departure("ann", ME, &during, &lists);
+            for list in &lists {
+                let could = can_view_list(ME, &in_project(&list.access, Some(&before)));
+                let can = can_view_list(ME, &in_project(&list.access, Some(&during)));
+                prop_assert!(can, "a project role opens every list in it");
+                // What removing them takes is exactly what adding them gave.
+                prop_assert_eq!(going.loses.contains(&list.id), !could);
+            }
+            let gained = access_change(&lists, Some(&before), Some(&during));
+            let lost = access_change(&lists, Some(&during), Some(&before));
+            prop_assert_eq!(gained.gains, lost.loses);
+            prop_assert_eq!(gained.role_changes, lost.role_changes);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_also_from_lists_takes_only_what_the_remover_manages() {
+    check(
+        "project people: alsoFromLists covers only seats the remover may manage, and names the rest",
+        (prop::collection::vec(ordinary_list(), 0..4), project()),
+        |(lists, project)| {
+            let project = with(&project, "bob", None);
+            let lists = named(lists);
+            let going = departure(ME, "bob", &project, &lists);
+            for list in &lists {
+                let access = in_project(&list.access, Some(&project));
+                let also = going.also_removable.contains(&list.id);
+                let kept = going.not_removable.contains(&list.id);
+                prop_assert_eq!(also || kept, going.still_on_lists.contains(&list.id));
+                prop_assert!(!(also && kept));
+                if also {
+                    prop_assert!(can_manage_members(ME, &access));
+                    prop_assert!(!can_delete_list("bob", &access), "an owner was removable");
+                    // Without the seat, and out of the project, they cannot open it.
+                    let mut gone = private(&in_project(&list.access, None));
+                    gone.list_members.retain(|row| row.user_id != "bob");
+                    for people in [&mut gone.admins, &mut gone.members].into_iter().flatten() {
+                        people.retain(|user| user.id != "bob");
+                    }
+                    prop_assert!(!can_view_list("bob", &gone));
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_the_preview_is_what_happens() {
+    check(
+        "project people: a move's preview is the difference between access before and after",
+        (
+            ordinary_list(),
+            prop::option::of(project()),
+            prop::option::of(project()),
+        ),
+        |(list, from, to)| {
+            let lists = named(vec![list]);
+            let said = access_change(&lists, from.as_ref(), to.as_ref());
+            let before = in_project(&lists[0].access, from.as_ref());
+            let after = in_project(&lists[0].access, to.as_ref());
+            for person in PEOPLE.into_iter().chain([STRANGER]) {
+                let could = can_view_list(person, &before);
+                let can = can_view_list(person, &after);
+                let is_in = |people: &[String]| people.iter().any(|id| id == person);
+                prop_assert_eq!(is_in(&said.gains), !could && can, "{} gains", person);
+                prop_assert_eq!(is_in(&said.loses), could && !can, "{} loses", person);
+                prop_assert_eq!(
+                    is_in(&said.role_changes),
+                    could && can && role_in_list(person, &before) != role_in_list(person, &after),
+                    "{} changes role",
+                    person
+                );
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_the_roster_is_who_can_open_the_list() {
+    check(
+        "project people: the roster is everybody who can open the list other than by browsing, once",
+        (ordinary_list(), project_kind()),
+        |(list, kind)| {
+            let said = roster(ME, &list, kind);
+            if !has_explicit_list_role(ME, &list) {
+                prop_assert_eq!(said, Roster::default());
+                return Ok(());
+            }
+            let everybody: Vec<&RosterPerson> =
+                said.from_project.iter().chain(&said.only_on_list).collect();
+            for person in PEOPLE.into_iter().chain([STRANGER]) {
+                let rows = everybody.iter().filter(|row| row.user_id == person).count();
+                let opens = can_view_list(person, &private(&list));
+                prop_assert_eq!(rows, usize::from(opens), "{}", person);
+            }
+            for row in everybody {
+                prop_assert_eq!(row.role, role_in_list(&row.user_id, &list));
+                let may_change = !row.list_role_choices.is_empty() || row.can_remove_seat;
+                prop_assert!(!may_change || can_manage_members(ME, &list));
+                // Being taken off the list is never offered for somebody the project keeps on it.
+                prop_assert!(!row.can_remove || row.project_role.is_none());
+                prop_assert!(!row.can_remove || row.role != Some(ListRole::Owner));
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_only_the_lists_owner_deletes_it() {
+    check(
+        "project people: whatever somebody is in the project, only the list's owner deletes it",
+        (list_access(), project(), role_text()),
+        |(list, project, role)| {
+            let list = in_project(&list, Some(&with(&project, ME, role)));
+            let owns =
+                list.owner_id == ME || list.owner.as_ref().is_some_and(|owner| owner.id == ME);
+            prop_assert!(!can_delete_list(ME, &list) || owns);
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_people_the_owner_stays_and_only_managers_change_anybody() {
+    check(
+        "project people: nobody touches the owner, and only an owner or admin changes anybody else",
+        (project(), project_kind()),
+        |(project, kind)| {
+            let mine = role_in_project(ME, &project);
+            for person in PEOPLE.into_iter().chain([STRANGER]) {
+                let theirs = role_in_project(person, &project);
+                let person_id = person.to_string();
+                let role = GivenRole::Member;
+                for change in [
+                    Change::Remove {
+                        person_id: person_id.clone(),
+                    },
+                    Change::SetRole { person_id, role },
+                ] {
+                    if may(ME, &project, kind, &change).is_ok() {
+                        prop_assert!(theirs.is_some() && theirs != Some(ProjectRole::Owner));
+                        let leaving = person == ME && matches!(change, Change::Remove { .. });
+                        prop_assert!(leaving || mine >= Some(ProjectRole::Admin));
+                    }
                 }
             }
             Ok(())

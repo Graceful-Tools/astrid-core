@@ -50,6 +50,7 @@ pub mod parse;
 pub mod permissions;
 pub mod personal_agents;
 pub mod plurals;
+pub mod project_people;
 pub mod project_view;
 pub mod questions;
 pub mod reminders;

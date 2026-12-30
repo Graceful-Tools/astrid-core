@@ -1025,6 +1025,56 @@ pub enum Rule {
         #[serde(default)]
         actor_id: Option<String>,
     },
+    /// Who is on a list, in the Membership tab's two groups, and what the reader may do to each of
+    /// them - [`crate::project_people::roster`] (ADEV-1579). `list` carries its `project` with the
+    /// project's people, as [`Rule::ListAccess`] takes it. In every build, as the four below are.
+    ListRoster {
+        list: crate::permissions::ListAccess,
+        #[serde(default)]
+        user_id: Option<String>,
+        #[serde(default)]
+        project_kind: crate::project_people::ProjectKind,
+    },
+    /// A project's people, and what the reader may do to each of them -
+    /// [`crate::project_people::people`].
+    ProjectPeople {
+        project: crate::permissions::ProjectAccess,
+        #[serde(default)]
+        user_id: Option<String>,
+        #[serde(default)]
+        project_kind: crate::project_people::ProjectKind,
+    },
+    /// May this person make one change to a project's people - [`crate::project_people::may`].
+    /// Answers `{ allowed, code, status, messageKey }`, the code and status being the API's.
+    ProjectPeopleChange {
+        project: crate::permissions::ProjectAccess,
+        change: crate::project_people::Change,
+        #[serde(default)]
+        user_id: Option<String>,
+        #[serde(default)]
+        project_kind: crate::project_people::ProjectKind,
+    },
+    /// Who gains and who loses access when lists go from one project to another, or to none -
+    /// [`crate::project_people::access_change`]. With every list of a project and no `to`, what
+    /// deleting it does.
+    ProjectAccessChange {
+        #[serde(default)]
+        lists: Vec<crate::project_people::NamedList>,
+        #[serde(default)]
+        from: Option<crate::permissions::ProjectAccess>,
+        #[serde(default)]
+        to: Option<crate::permissions::ProjectAccess>,
+    },
+    /// What somebody taken out of a project keeps, and what `user_id`, taking them out, may remove
+    /// them from as well - [`crate::project_people::departure`]. Asked before the change.
+    ProjectDeparture {
+        project: crate::permissions::ProjectAccess,
+        person_id: String,
+        #[serde(default)]
+        lists: Vec<crate::project_people::NamedList>,
+        #[serde(default)]
+        user_id: Option<String>,
+    },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
@@ -2375,6 +2425,51 @@ pub fn run(rule: Rule) -> Response {
             actor_id.as_deref().unwrap_or_default(),
             &agent,
             &list,
+        )),
+        Rule::ListRoster {
+            list,
+            user_id,
+            project_kind,
+        } => Response::ok(crate::project_people::roster(
+            user_id.as_deref().unwrap_or_default(),
+            &list,
+            project_kind,
+        )),
+        Rule::ProjectPeople {
+            project,
+            user_id,
+            project_kind,
+        } => Response::ok(crate::project_people::people(
+            user_id.as_deref().unwrap_or_default(),
+            &project,
+            project_kind,
+        )),
+        Rule::ProjectPeopleChange {
+            project,
+            change,
+            user_id,
+            project_kind,
+        } => Response::ok(crate::project_people::Verdict::from(
+            crate::project_people::may(
+                user_id.as_deref().unwrap_or_default(),
+                &project,
+                project_kind,
+                &change,
+            ),
+        )),
+        Rule::ProjectAccessChange { lists, from, to } => Response::ok(
+            crate::project_people::access_change(&lists, from.as_ref(), to.as_ref()),
+        ),
+        Rule::ProjectDeparture {
+            project,
+            person_id,
+            lists,
+            user_id,
+        } => Response::ok(crate::project_people::departure(
+            user_id.as_deref().unwrap_or_default(),
+            &person_id,
+            &project,
+            &lists,
         )),
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
