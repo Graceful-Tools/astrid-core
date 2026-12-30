@@ -52,6 +52,19 @@ pub struct AskAstrid {
     pub on_device_available: bool,
 }
 
+/// A message just sent and, when it was sent with [`Outgoing::ask_astrid`], who answers it.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Sent {
+    #[serde(flatten)]
+    pub message: ChatMessage,
+    /// `astridReply`'s answer, the one the question was queued by. A shell acts on this and does
+    /// not ask the rule again: it may not hold the accounts the answer was made from, and two
+    /// answers that differ are two replies, or none (ADEV-1562).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub astrid_reply: Option<astrid_reply::Reply>,
+}
+
 pub struct ChatService {
     context: Context,
 }
@@ -97,7 +110,7 @@ impl ChatService {
         author_id: Option<&str>,
         reply_to_id: Option<&str>,
     ) -> Result<ChatMessage> {
-        self.send_as(
+        let sent = self.send_as(
             channel_id,
             Outgoing {
                 content,
@@ -105,12 +118,13 @@ impl ChatService {
                 reply_to_id,
                 ..Outgoing::default()
             },
-        )
+        )?;
+        Ok(sent.message)
     }
 
     /// [`Self::send`], with everything a message can carry: a type, a file, the id a shell drew it
     /// under.
-    pub fn send_as(&self, channel_id: &str, message: Outgoing<'_>) -> Result<ChatMessage> {
+    pub fn send_as(&self, channel_id: &str, message: Outgoing<'_>) -> Result<Sent> {
         let now = self.context.clock.now();
         let temp_id = message
             .id
@@ -151,30 +165,37 @@ impl ChatService {
         )
         .for_temp_id(&temp_id);
         let mut entries = vec![entry];
-        if let Some(device) = message.ask_astrid {
-            entries.extend(self.question(channel_id, &message, device, &temp_id, now)?);
+        let astrid_reply = message
+            .ask_astrid
+            .map(|device| self.who_answers(channel_id, &message, device, &temp_id))
+            .transpose()?;
+        // The request for her reply follows the message out, when the server is the one to answer
+        // (ADEV-1301). Asking needs the id the server gives the message, so it cannot be done until
+        // the message is delivered — which may be on another launch. Journaled with the message, it
+        // is not lost with the app. Naming the message by its temporary id is what makes it wait
+        // (`outbox::scheduler`); an explicit dependency would strand a retry once the delivered
+        // message's own entry is pruned.
+        if let Some(reply) = &astrid_reply {
+            if reply.responder == Responder::Server {
+                entries.push(question_entry(channel_id, &temp_id, &reply.prompt, now));
+            }
         }
         journal::enqueue_all(&self.context.store, &entries)?;
 
-        Ok(optimistic)
+        Ok(Sent {
+            message: optimistic,
+            astrid_reply,
+        })
     }
 
-    /// The request for Astrid's reply that follows a message out, when the server is the one to
-    /// answer it (ADEV-1301).
-    ///
-    /// Asking needs the id the server gives the message, so it cannot be done until the message is
-    /// delivered — which may be on another launch. Journaled with the message, it is not lost with
-    /// the app. Naming the message by its temporary id is what makes it wait
-    /// ([`outbox::scheduler`]); an explicit dependency would strand a retry once the delivered
-    /// message's own entry is pruned.
-    fn question(
+    /// Who answers `message`, from what this device holds of the conversation.
+    fn who_answers(
         &self,
         channel_id: &str,
         message: &Outgoing<'_>,
         device: AskAstrid,
         temp_id: &str,
-        now: Timestamp,
-    ) -> Result<Option<outbox::Entry>> {
+    ) -> Result<astrid_reply::Reply> {
         let channel = self
             .channels()?
             .into_iter()
@@ -198,23 +219,14 @@ impl ChatService {
                 .and_then(|channel| channel.list_id)
                 .unwrap_or_else(|| channel_id.to_string())
         });
-        let reply = astrid_reply::reply(&astrid_reply::Message {
+        Ok(astrid_reply::reply(&astrid_reply::Message {
             content: message.content.to_string(),
             list_id,
             list: list.map(|list| self.audience(list)).transpose()?,
             previous: self.said_before(channel_id, message.reply_to_id, temp_id)?,
             on_device_chosen: device.on_device_chosen,
             on_device_available: device.on_device_available,
-        });
-        if reply.responder != Responder::Server {
-            return Ok(None);
-        }
-        Ok(Some(question_entry(
-            channel_id,
-            temp_id,
-            &reply.prompt,
-            now,
-        )))
+        }))
     }
 
     /// Who is in a list's conversation. A cached member may carry no account, so whether it is an
@@ -893,7 +905,8 @@ mod tests {
                     ..Outgoing::default()
                 },
             )
-            .expect("sends");
+            .expect("sends")
+            .message;
         assert_eq!(sent.id, "temp_row");
         assert_eq!(
             sent.secure_files.as_deref(),

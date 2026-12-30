@@ -1814,7 +1814,9 @@ pub enum Command {
         /// `astridReply` decides whether the server is asked, from the conversation and what this
         /// says the device can do; `{}` is a device with no model of its own. A shell that sends
         /// it does not also send `requestAstridResponse`, and one whose device is the one to
-        /// answer still answers itself. Absent, nothing is asked: the shell does the asking.
+        /// answer still answers itself. The decision comes back with the message as `astridReply`
+        /// (`responder`, `prompt`), so the shell does not make it again. Absent, nothing is asked
+        /// and nothing comes back: the shell does the asking.
         #[serde(default)]
         ask_astrid: Option<crate::services::chat::AskAstrid>,
     },
