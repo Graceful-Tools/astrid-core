@@ -1,0 +1,69 @@
+# Records which core revision each Windows release shipped (task ADEV-1545).
+#
+# astrid-windows holds no key that can push here, so this repository reads its public releases and
+# moves its own refs: the `windows-prod` branch and one `windows-v<version>-…` tag per release.
+# The logic is the xtask's, and tested there; see CONSUMERS.md.
+
+name: Record Windows releases
+
+on:
+  # Daily, 06:47 UTC: a release lands in another repository on no schedule of ours.
+  schedule:
+    - cron: "47 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: record-windows-releases
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  record:
+    name: record Windows releases
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # The Astrid Agent CI app key lives here (main-only), as for consumers-follow-pins.yml.
+    environment: pins
+    steps:
+      # Not github.token: GitHub refuses to let it move a ref over commits that change a workflow
+      # file (ADEV-405), and core's main changes them often. Nothing is copied to astrid-windows.
+      - name: Mint the Astrid Agent CI token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ secrets.AGENT_APP_ID }}
+          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+          owner: Graceful-Tools
+          repositories: astrid-core
+          permission-contents: write
+          permission-workflows: write
+
+      # The whole history: a release's rev must be an ancestor of main.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          path: astrid-core
+          token: ${{ steps.app-token.outputs.token }}
+
+      # Public, so no secret is needed. The whole history brings the release tags.
+      - uses: actions/checkout@v7
+        with:
+          repository: Graceful-Tools/astrid-windows
+          fetch-depth: 0
+          persist-credentials: false
+          path: astrid-windows
+
+      - name: Record the releases
+        working-directory: astrid-core
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate repos/Graceful-Tools/astrid-windows/releases > "$RUNNER_TEMP/releases.json"
+          cargo xtask record-windows-releases ../astrid-windows "$RUNNER_TEMP/releases.json"

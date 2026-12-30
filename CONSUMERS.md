@@ -217,6 +217,20 @@ the one-line PR; that is the safety net, not the procedure.
 3. Update this table — `cargo xtask follow-pins ../<consumer>` writes the row from the consumer's
    checkout — and run `cargo xtask check-pins`.
 
+## What a shipped Windows release was built from (ADEV-1545)
+
+A row above says what a client's `main` pins. What its users are running is a different question, and
+for Windows two refs here answer it:
+
+- branch **`windows-prod`**: the core commit the newest published Windows release was built from;
+- tag **`windows-v<version>-<published, UTC>-<sha7>`**: one per release.
+
+`cargo xtask record-windows-releases <astrid-windows> <releases.json>` moves them, and nobody pushes
+them by hand. It reads the `astrid-core` rev in `crates/astrid-ffi/Cargo.toml` at each release's tag.
+Drafts and prereleases do not count. A rollback moves the branch back, with a warning. If the newest
+release pins a rev that is not on `main`, the run fails and nothing moves. `record-windows-releases.yml` runs it
+daily: astrid-windows holds no key that can push here, and needs none.
+
 ## Wire schema additions a client can pair against
 
 - **List-settings layout (ADEV-569).** `wire.json` now carries `ListSettingsLayout`, `SettingsTab`,
