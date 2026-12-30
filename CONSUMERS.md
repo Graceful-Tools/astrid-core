@@ -228,8 +228,8 @@ for Windows two refs here answer it:
 `cargo xtask record-windows-releases <astrid-windows> <releases.json>` moves them, and nobody pushes
 them by hand. It reads the `astrid-core` rev in `crates/astrid-ffi/Cargo.toml` at each release's tag.
 Drafts and prereleases do not count. A rollback moves the branch back, with a warning. If the newest
-release pins a rev that is not on `main`, the run fails and nothing moves. It is meant for a scheduled
-workflow in this repository: astrid-windows holds no key that can push here, and needs none.
+release pins a rev that is not on `main`, the run fails and nothing moves. `record-windows-releases.yml` runs it
+daily: astrid-windows holds no key that can push here, and needs none.
 
 ## Wire schema additions a client can pair against
 
