@@ -374,10 +374,41 @@ async fn adev_738_rows_and_board_answer_is_filtered_as_the_filter_sheet_does() {
 
     let missing = call(&app, json!({ "kind": "rowsForList", "listId": "nope" })).await;
     assert_eq!(missing["ok"], false, "{missing}");
-    let my_tasks = call(
-        &app,
-        json!({ "kind": "rowsForList", "listId": "virtual:my-tasks" }),
-    )
-    .await;
-    assert_eq!(my_tasks["value"]["isFiltered"], false, "{my_tasks}");
+
+    // My Tasks, whose filters are the account's. It can hold several priorities, and any of them
+    // narrows it, which the rows did not say (ADEV-1523).
+    for (preferences, expected) in [
+        (json!({}), false),
+        (json!({ "sortBy": "priority" }), false),
+        (json!({ "filterDueDate": "today" }), true),
+        (json!({ "filterPriority": [3] }), true),
+        (json!({ "filterPriority": [0] }), true),
+        (json!({ "filterPriority": [2, 3] }), true),
+    ] {
+        // The account is not reachable here; the choice is kept on this machine either way.
+        let mut set = preferences.clone();
+        set["kind"] = json!("setMyTasksFilters");
+        call(&app, set).await;
+
+        let sheet = call(
+            &app,
+            json!({ "kind": "filterOptions", "listId": "virtual:my-tasks" }),
+        )
+        .await;
+        assert_eq!(
+            sheet["value"]["isFiltered"], expected,
+            "{preferences}: {sheet}"
+        );
+        for ids_only in [false, true] {
+            let rows = call(
+                &app,
+                json!({ "kind": "rowsForList", "listId": "virtual:my-tasks", "idsOnly": ids_only }),
+            )
+            .await;
+            assert_eq!(
+                rows["value"]["isFiltered"], expected,
+                "{preferences}: {rows}"
+            );
+        }
+    }
 }
