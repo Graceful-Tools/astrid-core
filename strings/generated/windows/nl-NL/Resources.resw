@@ -3367,6 +3367,75 @@
   <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Projectbord</value>
   </data>
+  <data name="project_people_add_only_this_list" xml:space="preserve">
+    <value>Alleen deze lijst</value>
+  </data>
+  <data name="project_people_add_whole_project" xml:space="preserve">
+    <value>Het hele project</value>
+  </data>
+  <data name="project_people_add_whole_project_note" xml:space="preserve">
+    <value>Ziet elke lijst in {0}, ook lijsten die later worden toegevoegd.</value>
+  </data>
+  <data name="project_people_admin_on_list" xml:space="preserve">
+    <value>Beheerder van deze lijst</value>
+  </data>
+  <data name="project_people_delete_lose_access" xml:space="preserve">
+    <value>Mensen die toegang tot de lijsten verliezen: {0}</value>
+  </data>
+  <data name="project_people_group_from_project" xml:space="preserve">
+    <value>Uit {0}</value>
+  </data>
+  <data name="project_people_group_only_on_list" xml:space="preserve">
+    <value>Alleen in deze lijst</value>
+  </data>
+  <data name="project_people_here_through_project" xml:space="preserve">
+    <value>Deze persoon is hier via het project. Verwijder de persoon uit het project.</value>
+  </data>
+  <data name="project_people_leave_action" xml:space="preserve">
+    <value>Project verlaten</value>
+  </data>
+  <data name="project_people_leave_still_on" xml:space="preserve">
+    <value>Je blijft in: {0}</value>
+  </data>
+  <data name="project_people_move_gain_access" xml:space="preserve">
+    <value>Krijgen toegang: {0}</value>
+  </data>
+  <data name="project_people_move_lose_access" xml:space="preserve">
+    <value>Verliezen toegang: {0}</value>
+  </data>
+  <data name="project_people_names_and_more" xml:space="preserve">
+    <value>{0} en nog {1}</value>
+  </data>
+  <data name="project_people_refused_agent" xml:space="preserve">
+    <value>Agents worden lid van lijsten, niet van projecten</value>
+  </data>
+  <data name="project_people_refused_forbidden" xml:space="preserve">
+    <value>Alleen de eigenaar of een beheerder van het project kan wijzigen wie erin zit</value>
+  </data>
+  <data name="project_people_refused_goals_only" xml:space="preserve">
+    <value>Dit project bevat alleen de doelen van een lijst, dus er kunnen geen mensen worden toegevoegd</value>
+  </data>
+  <data name="project_people_refused_on_github" xml:space="preserve">
+    <value>GitHub bepaalt wie er op dit bord zit</value>
+  </data>
+  <data name="project_people_refused_owner_fixed" xml:space="preserve">
+    <value>De eigenaar van het project kan niet worden gewijzigd of verwijderd en kan het niet verlaten</value>
+  </data>
+  <data name="project_people_remove_action" xml:space="preserve">
+    <value>Verwijderen uit {0}</value>
+  </data>
+  <data name="project_people_remove_also_from_lists" xml:space="preserve">
+    <value>Ook daaruit verwijderen</value>
+  </data>
+  <data name="project_people_remove_loses_lists" xml:space="preserve">
+    <value>Verliest toegang tot: {0}</value>
+  </data>
+  <data name="project_people_remove_not_removed" xml:space="preserve">
+    <value>Nog in: {0}. Alleen een beheerder van een lijst kan de persoon daar verwijderen.</value>
+  </data>
+  <data name="project_people_remove_still_on" xml:space="preserve">
+    <value>Blijft in: {0}</value>
+  </data>
   <data name="projects.Text" xml:space="preserve">
     <value>Projecten</value>
   </data>

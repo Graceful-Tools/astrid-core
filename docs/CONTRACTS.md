@@ -373,7 +373,10 @@ list model carries only `projectId`. So `applySelection` and the copy control (`
 ask with `permissions::access_in`, which finds the project among the cached ones; the stateless
 `rows` and `copyOnly` take them as `projects`, and a caller that sends none gets the answer it got
 before. Two questions are deliberately left without the join, because the server decides them by
-the list's own seats: managing a list, and moving it between projects (D68).
+the list's own seats: changing a list's settings, and moving it between projects (D68).
+**Managing a list's people is asked with the join** (ADEV-1579), because the server's member routes
+are: see *The people in a project*, below. Settings follow once `PUT /api/v1/lists/{id}` does (web
+ADEV-1580); until then a project admin with no seat is told 404 there.
 **Adding a task is asked with the join too** (ADEV-1514, once the server accepted it in web
 ADEV-1508): `composer`, which takes `projects` the same way, the rows' `canAddTasks`, and
 `publicList`'s `canAddTask`. A read-only seat with no project role is still not offered it.
@@ -1789,7 +1792,7 @@ Attaching changes who can see a list, so it now needs both sides' admins.
 
 | Action | The list | The project(s) |
 |---|---|---|
-| Move a list in, out, or across | owner or admin **of the list itself** | owner or admin of the project it joins **and** of the one it leaves |
+| Move a list in, out, or across | owner or admin **of the list itself** | owner or admin of the project it joins **and** of the one it leaves (the list's owner needs nothing of the one it leaves) |
 | Create a list in a project | — (the creator owns it) | owner, admin or member |
 | Anything, as a viewer or a stranger | nothing | nothing |
 
@@ -1797,10 +1800,15 @@ Attaching changes who can see a list, so it now needs both sides' admins.
   cascades onto it (`permissions::access_of`, which carries no project). A project admin who is
   nobody on a list may not carry it off. Detaching is a move, so it needs admin of the project
   left, too.
+- **One exception: a list's owner may always take their own list out** (ADEV-1579), whatever they
+  are in the project it leaves and even when they cannot see it. Everybody in a project reaches
+  every list in it, so without this somebody whose list is in another person's project could not
+  stop new people reaching it. A list **admin** still needs both sides, and the project a list
+  joins still asks for its own admin.
 - **A project role** is the project's `ownerId`, then a membership row read case-blind
   (`owner`/`admin`/`viewer`; anything else, including missing, is `member`: presence is
-  membership, as on a list). A list in a project the person cannot see cannot be moved, because
-  nothing shows they may leave it.
+  membership, as on a list). A list in a project the person cannot see can be moved only by its
+  owner: for anybody else nothing shows they may leave it.
 - **A board's status list** (`listType: "status"`) is a column, never a movable list.
 - **Destinations** never include the list's current project, and they are ordered by name,
   case-blind, then id. So is `creatableIn`.
@@ -1818,6 +1826,40 @@ and is dead-lettered with the server's words. `createList` takes `projectId` and
 create, so the list is born in the project in one request (`LIST_PROJECT_CREATE_FORBIDDEN` when
 the person is not a member). `listProjectMoves {listId?}` answers the rules door's
 `listProjectMoves` over the signed-in person and the cached projects.
+
+### The people in a project (ADEV-1579)
+
+**Core-first**, from astrid-web's `docs/specs/PROJECT_MEMBERSHIP.md` (ADEV-1578), whose rules are
+named R1 to R11. The rule is `astrid_rules::project_people`. Its fixture, `project-people.json`, is
+the spec's access test matrix for every row a pure rule decides, and `properties.rs` holds what must
+be true of any project. Who has access is still `permissions::role_in_list`; nothing here decides it
+a second time.
+
+| Rules door | Answers |
+|---|---|
+| `listRoster {list, userId, projectKind}` | who is on a list, each person once, in two groups (`fromProject`, `onlyOnList`), with their role, where it comes from, and what the reader may do to them |
+| `projectPeople {project, userId, projectKind}` | the project's people, and what the reader may do |
+| `projectPeopleChange {project, change, userId, projectKind}` | whether one change is allowed, or the API's `code` and `status` |
+| `projectAccessChange {lists, from, to}` | who gains and who loses access when lists change project, or the project is deleted (`to` absent) |
+| `projectDeparture {project, personId, lists, userId}` | which lists somebody keeps on leaving, and which of those the remover may take away too |
+
+- **`canRemove` and `canRemoveSeat` differ on purpose.** The first is what a screen offers: it is never
+  true of somebody the project keeps on the list. The second is what the server asks before deleting a
+  seat, which a project member can have as well.
+- **`listRoleChoices` name the seat each role needs.** A project member set back to member needs no
+  seat, so theirs is deleted (`seat: null`).
+- **Refusals come in the API's order**: a stranger is told the project does not exist whatever they
+  asked, then the owner is fixed, then the right to manage, then what is wrong with the request.
+- **`showsEmail`** is false for a reader on one list only, about people who are there through the
+  project. The App leaves the address out.
+
+**The commands** are `projectMembers`, `refreshProjectMembers`, `inviteToProject`,
+`setProjectMemberRole`, `removeProjectMember`, `leaveProject`, `setProjectInvitationRole` and
+`cancelProjectInvitation`. **They are online only and never journalled**, unlike a list's own members
+(D31): a removal that looked done while the person could still read every list would be worse than one
+that failed. `previewListMove`, `previewProjectDeletion` and `previewProjectDeparture` say who and what
+is affected first, from the cache. `listMembers` gained `roster`; its `members` is still the list's own
+seats.
 
 ### D69 — an opened list's board is that list's cards (ADEV-3)
 

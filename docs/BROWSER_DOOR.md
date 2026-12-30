@@ -9,7 +9,7 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's 33 rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser's rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
 `agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
 client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: the board's column
 headers ask it client-side), `boardMove`,
@@ -21,7 +21,9 @@ composer asks it client-side, so it is in no group), `rows`, `searchParse`, `sel
 a phone or tablet row asks its swipe actions), `listOpening` (ADEV-1240: which view a chosen list
 opens in), `astridReply` (ADEV-1292: who answers a chat message as Astrid),
 `personalAgentName`, `personalAgentPicker`, `personalAgentWorkFrom`, `mayGiveWork` and `mayAddAgent`
-(ADEV-1376: the "who" picker and a personal agent's settings ask them client-side), `smartParse` and
+(ADEV-1376: the "who" picker and a personal agent's settings ask them client-side), `listRoster`,
+`projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture` (ADEV-1579: the
+Membership tab draws them client-side), `smartParse` and
 `theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
 `check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
 its group in `astrid-rules-wasm`'s features, at the cost in §2.

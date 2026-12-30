@@ -175,6 +175,13 @@ pub fn keys() -> Vec<String> {
             .map(str::to_string),
     );
 
+    // The people in a project, and moving a list in or out of one (ADEV-1579).
+    keys.extend(
+        crate::project_people::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // The failures this core words itself (ADEV-1106).
     keys.extend(
         crate::envelope::CopyKey::ALL

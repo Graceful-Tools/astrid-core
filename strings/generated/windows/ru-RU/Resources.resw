@@ -3367,6 +3367,75 @@
   <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Доска проекта</value>
   </data>
+  <data name="project_people_add_only_this_list" xml:space="preserve">
+    <value>Только этот список</value>
+  </data>
+  <data name="project_people_add_whole_project" xml:space="preserve">
+    <value>Весь проект</value>
+  </data>
+  <data name="project_people_add_whole_project_note" xml:space="preserve">
+    <value>Будут видны все списки проекта {0}, в том числе добавленные позже.</value>
+  </data>
+  <data name="project_people_admin_on_list" xml:space="preserve">
+    <value>Администратор этого списка</value>
+  </data>
+  <data name="project_people_delete_lose_access" xml:space="preserve">
+    <value>Сколько человек потеряет доступ к спискам: {0}</value>
+  </data>
+  <data name="project_people_group_from_project" xml:space="preserve">
+    <value>Из проекта {0}</value>
+  </data>
+  <data name="project_people_group_only_on_list" xml:space="preserve">
+    <value>Только в этом списке</value>
+  </data>
+  <data name="project_people_here_through_project" xml:space="preserve">
+    <value>Этот человек здесь благодаря проекту. Удалите его из проекта.</value>
+  </data>
+  <data name="project_people_leave_action" xml:space="preserve">
+    <value>Покинуть проект</value>
+  </data>
+  <data name="project_people_leave_still_on" xml:space="preserve">
+    <value>Вы останетесь в списках: {0}</value>
+  </data>
+  <data name="project_people_move_gain_access" xml:space="preserve">
+    <value>Получат доступ: {0}</value>
+  </data>
+  <data name="project_people_move_lose_access" xml:space="preserve">
+    <value>Потеряют доступ: {0}</value>
+  </data>
+  <data name="project_people_names_and_more" xml:space="preserve">
+    <value>{0} и ещё {1}</value>
+  </data>
+  <data name="project_people_refused_agent" xml:space="preserve">
+    <value>Агенты присоединяются к спискам, а не к проектам</value>
+  </data>
+  <data name="project_people_refused_forbidden" xml:space="preserve">
+    <value>Менять участников проекта может только его владелец или администратор</value>
+  </data>
+  <data name="project_people_refused_goals_only" xml:space="preserve">
+    <value>В этом проекте только цели одного списка, поэтому добавить людей нельзя</value>
+  </data>
+  <data name="project_people_refused_on_github" xml:space="preserve">
+    <value>Кто есть на этой доске, решает GitHub</value>
+  </data>
+  <data name="project_people_refused_owner_fixed" xml:space="preserve">
+    <value>Владельца проекта нельзя изменить или удалить, и он не может покинуть проект</value>
+  </data>
+  <data name="project_people_remove_action" xml:space="preserve">
+    <value>Удалить из проекта {0}</value>
+  </data>
+  <data name="project_people_remove_also_from_lists" xml:space="preserve">
+    <value>Удалить и оттуда</value>
+  </data>
+  <data name="project_people_remove_loses_lists" xml:space="preserve">
+    <value>Пропадёт доступ к спискам: {0}</value>
+  </data>
+  <data name="project_people_remove_not_removed" xml:space="preserve">
+    <value>Остаётся в списках: {0}. Удалить оттуда может только администратор списка.</value>
+  </data>
+  <data name="project_people_remove_still_on" xml:space="preserve">
+    <value>Останется в списках: {0}</value>
+  </data>
   <data name="projects.Text" xml:space="preserve">
     <value>Проекты</value>
   </data>

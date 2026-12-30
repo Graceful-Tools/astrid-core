@@ -1969,6 +1969,89 @@ pub enum Command {
     DeleteProject {
         project_id: String,
     },
+    /// The people in a project, from the cache (ADEV-1579). Answers `{ projectId, role, canManage,
+    /// canAdd, cannotAddKey, canLeave, currentUserId, members, invitations }`. A member is
+    /// `{ userId, role, roleChoices, canRemove, initials, user }`. `roleChoices` is empty when the
+    /// reader may not change that person's role; their own row never offers Remove, because that is
+    /// `leaveProject`. `cannotAddKey` is the sentence for somebody who manages the project and still
+    /// cannot add to it. Follow it with `refreshProjectMembers`.
+    ProjectMembers {
+        project_id: String,
+    },
+    /// The same answer, after asking the server. Fails offline, and the caller keeps what
+    /// `projectMembers` gave it.
+    RefreshProjectMembers {
+        project_id: String,
+    },
+    /// Add somebody to a project by account (`userId`), or invite an address (`email`). `role` is
+    /// `member` or `admin`.
+    ///
+    /// Every change to a project's people is **online only and never journalled**: it opens or
+    /// closes every list in the project, so it is not shown before the server agrees. Each answers
+    /// as `projectMembers` does, with the server's `member`, `invitation` or `stillOnLists` beside
+    /// it. A refusal fails the command with the server's `code` (`PROJECT_MEMBERS_FORBIDDEN`,
+    /// `PROJECT_OWNER_FIXED`, `AGENTS_JOIN_LISTS`, `PROJECT_MEMBERS_ON_GITHUB`,
+    /// `PROJECT_IS_GOALS_ONLY`).
+    InviteToProject {
+        project_id: String,
+        #[serde(default)]
+        user_id: Option<String>,
+        #[serde(default)]
+        email: Option<String>,
+        role: String,
+    },
+    SetProjectMemberRole {
+        project_id: String,
+        user_id: String,
+        role: String,
+    },
+    /// Take somebody out of a project. They stay on lists they have a seat of their own on, which
+    /// the answer's `stillOnLists` names; `alsoFromLists` takes those seats too, where the reader
+    /// may. Show `previewProjectDeparture` first.
+    RemoveProjectMember {
+        project_id: String,
+        user_id: String,
+        #[serde(default)]
+        also_from_lists: bool,
+    },
+    /// Leave a project. The owner cannot. Answers the server's `{ stillOnLists }`; the project, and
+    /// the lists the reader was on only through it, go from this device.
+    LeaveProject {
+        project_id: String,
+    },
+    /// Change a project invitation's role before it is accepted.
+    SetProjectInvitationRole {
+        project_id: String,
+        invitation_id: String,
+        role: String,
+    },
+    /// Withdraw a project invitation not yet accepted.
+    CancelProjectInvitation {
+        project_id: String,
+        invitation_id: String,
+    },
+    /// Who gains and who loses access if a list goes to `projectId`, or with none, to no project.
+    /// Asked before `setListProject`. Answers `{ gains, loses, roleChanges, namesShown }`, each
+    /// person `{ userId, initials, user }`: name `namesShown` of them and count the rest. From the
+    /// cache.
+    PreviewListMove {
+        list_id: String,
+        #[serde(default)]
+        project_id: Option<String>,
+    },
+    /// Who loses access to a project's lists if it is deleted. Asked before `deleteProject`, and
+    /// answers as `previewListMove` does. From the cache.
+    PreviewProjectDeletion {
+        project_id: String,
+    },
+    /// What taking `userId` out of a project leaves, or with none, what leaving it means for the
+    /// reader. Answers `{ loses, stillOnLists, alsoRemovable, notRemovable }`, each a list of
+    /// `{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. From the cache.
+    PreviewProjectDeparture {
+        project_id: String,
+        #[serde(default)]
+        user_id: Option<String>,
+    },
     /// Which lists this person's multi-list board for a project draws as rows, and which could be
     /// added (AWTD-1676; web AWTD-1660). Read from `GET /api/v1/projects/{id}/board-rows`; offline,
     /// the last answer, with `fromCache: true`. Answers `{ projectId, savedListIds, rowListIds,

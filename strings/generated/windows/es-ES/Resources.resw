@@ -3367,6 +3367,75 @@
   <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>Tablero del proyecto</value>
   </data>
+  <data name="project_people_add_only_this_list" xml:space="preserve">
+    <value>Solo esta lista</value>
+  </data>
+  <data name="project_people_add_whole_project" xml:space="preserve">
+    <value>Todo el proyecto</value>
+  </data>
+  <data name="project_people_add_whole_project_note" xml:space="preserve">
+    <value>Verá todas las listas de {0}, incluidas las que se añadan después.</value>
+  </data>
+  <data name="project_people_admin_on_list" xml:space="preserve">
+    <value>Administra esta lista</value>
+  </data>
+  <data name="project_people_delete_lose_access" xml:space="preserve">
+    <value>Personas que perderán el acceso a sus listas: {0}</value>
+  </data>
+  <data name="project_people_group_from_project" xml:space="preserve">
+    <value>De {0}</value>
+  </data>
+  <data name="project_people_group_only_on_list" xml:space="preserve">
+    <value>Solo en esta lista</value>
+  </data>
+  <data name="project_people_here_through_project" xml:space="preserve">
+    <value>Esta persona está aquí a través del proyecto. Quítala del proyecto.</value>
+  </data>
+  <data name="project_people_leave_action" xml:space="preserve">
+    <value>Salir del proyecto</value>
+  </data>
+  <data name="project_people_leave_still_on" xml:space="preserve">
+    <value>Seguirás en: {0}</value>
+  </data>
+  <data name="project_people_move_gain_access" xml:space="preserve">
+    <value>Tendrán acceso: {0}</value>
+  </data>
+  <data name="project_people_move_lose_access" xml:space="preserve">
+    <value>Perderán el acceso: {0}</value>
+  </data>
+  <data name="project_people_names_and_more" xml:space="preserve">
+    <value>{0} y {1} más</value>
+  </data>
+  <data name="project_people_refused_agent" xml:space="preserve">
+    <value>Los agentes se unen a listas, no a proyectos</value>
+  </data>
+  <data name="project_people_refused_forbidden" xml:space="preserve">
+    <value>Solo quien es propietario o administra el proyecto puede cambiar quién está en él</value>
+  </data>
+  <data name="project_people_refused_goals_only" xml:space="preserve">
+    <value>Este proyecto solo contiene los objetivos de una lista, así que no se pueden añadir personas</value>
+  </data>
+  <data name="project_people_refused_on_github" xml:space="preserve">
+    <value>GitHub decide quién está en este tablero</value>
+  </data>
+  <data name="project_people_refused_owner_fixed" xml:space="preserve">
+    <value>No se puede cambiar ni quitar a quien es propietario del proyecto, ni puede salir de él</value>
+  </data>
+  <data name="project_people_remove_action" xml:space="preserve">
+    <value>Quitar de {0}</value>
+  </data>
+  <data name="project_people_remove_also_from_lists" xml:space="preserve">
+    <value>Quitar también de esas</value>
+  </data>
+  <data name="project_people_remove_loses_lists" xml:space="preserve">
+    <value>Perderá el acceso a: {0}</value>
+  </data>
+  <data name="project_people_remove_not_removed" xml:space="preserve">
+    <value>Sigue en: {0}. Solo quien administra una lista puede quitarla de allí.</value>
+  </data>
+  <data name="project_people_remove_still_on" xml:space="preserve">
+    <value>Seguirá en: {0}</value>
+  </data>
   <data name="projects.Text" xml:space="preserve">
     <value>Proyectos</value>
   </data>

@@ -249,13 +249,15 @@ pub fn access_of(list: &crate::model::TaskList) -> ListAccess {
 /// the server accepts. A project that is not in `projects` leaves the answer as [`access_of`]'s,
 /// which can only under-grant.
 ///
-/// Two things it is not:
+/// **Managing a list's people is asked with it too** (ADEV-1579; rows A6 to A8 of
+/// `project-people.json`): a project's owner and admins are admins of every list in it, and the
+/// server's member routes load the project to say so. Changing the list's settings is the same rule,
+/// but `PUT /api/v1/lists/{id}` still finds the list by its own seats (read 2026-12-30), so the App
+/// door offers settings by [`access_of`] until ADEV-1580 changes that route.
 ///
-/// - **Not for managing a list.** The server's list routes read the list's own seats, so asking
-///   those questions with this would offer settings that are then refused. They use [`access_of`].
-/// - **Not the status-list cascade.** The project's sibling lists are left out: a task on a board
-///   sits on its column as well as its list, so a read-only seat on the list would become a
-///   member's on the column, and edit the task through it.
+/// It is **not the status-list cascade.** The project's sibling lists are left out: a task on a board
+/// sits on its column as well as its list, so a read-only seat on the list would become a member's on
+/// the column, and edit the task through it.
 pub fn access_in(list: &crate::model::TaskList, projects: &[crate::model::Project]) -> ListAccess {
     let project = list
         .project_id

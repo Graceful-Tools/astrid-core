@@ -318,9 +318,16 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
 
     let me = app.context.account().current_user_id().ok().flatten();
     let lists = app.context.lists();
+    let projects = app.store.projects().unwrap_or_default();
+    let roster = super::project_people::list_roster(
+        app,
+        me.as_deref().unwrap_or_default(),
+        &list,
+        &projects,
+    );
     let (can_manage_members, can_manage_list, can_delete) = match me.as_deref() {
         Some(me) => (
-            lists.can_manage_members(me, &list),
+            lists.can_manage_members(me, &list, &projects),
             lists.can_manage(me, &list),
             lists.can_delete(me, &list),
         ),
@@ -412,8 +419,13 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
         "canManageList": can_manage_list,
         "canDeleteList": can_delete,
         // Leaving is for a list somebody else owns: an owner leaving their own list would strand
-        // it, which is what deleting is for.
-        "canLeave": membership && me.is_some() && list.owner_id.as_deref() != me.as_deref(),
+        // it, which is what deleting is for. And for a list they are on by themselves: somebody here
+        // through the project leaves that (`roster.leave`), and leaving the list would change
+        // nothing (ADEV-1579).
+        "canLeave": membership
+            && me.is_some()
+            && list.owner_id.as_deref() != me.as_deref()
+            && roster["leave"] != "project",
         // The owner is offered a handover instead: ownership is what `canDelete` keys on, so it
         // is handed to someone by name rather than implied by whoever remains (Apple AITD-392).
         // Whether there is anybody to hand it to is the server's answer, asked when the control
@@ -421,6 +433,9 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
         "canTransferOwnership": membership && me.is_some() && list.owner_id.is_some() && list.owner_id.as_deref() == me.as_deref(),
         "currentUserId": me,
         "members": members,
+        // Everybody on the list, once each, in the Membership tab's two groups, with what the reader
+        // may do to them (ADEV-1579). `members` above stays the list's own seats, as it always was.
+        "roster": roster,
     }))
 }
 

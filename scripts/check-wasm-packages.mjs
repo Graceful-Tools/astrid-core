@@ -95,6 +95,8 @@ const browserKinds = [
   'astridReply',
   // ADEV-1376: personal agents, their names and who may give them work.
   'personalAgentName', 'personalAgentPicker', 'personalAgentWorkFrom', 'mayGiveWork', 'mayAddAgent',
+  // ADEV-1579: the people in a project, drawn client-side in the Membership tab.
+  'listRoster', 'projectPeople', 'projectPeopleChange', 'projectAccessChange', 'projectDeparture',
 ]
 const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
 const webKinds = [...webPkg.kinds()]

@@ -121,6 +121,18 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::CancelInvitation { .. }
         | Command::SetInvitationRole { .. }
         | Command::LeaveList { .. }) => lists::run(app, command).await,
+        // ── The people in a project ──
+        command @ (Command::ProjectMembers { .. }
+        | Command::RefreshProjectMembers { .. }
+        | Command::InviteToProject { .. }
+        | Command::SetProjectMemberRole { .. }
+        | Command::RemoveProjectMember { .. }
+        | Command::LeaveProject { .. }
+        | Command::SetProjectInvitationRole { .. }
+        | Command::CancelProjectInvitation { .. }
+        | Command::PreviewListMove { .. }
+        | Command::PreviewProjectDeletion { .. }
+        | Command::PreviewProjectDeparture { .. }) => project_people::run(app, command).await,
         // ── Boards, statuses and projects ──
         command @ (Command::Board { .. }
         | Command::DropBoardCard { .. }
@@ -375,6 +387,7 @@ mod connections;
 mod list_filters;
 mod lists;
 mod network;
+mod project_people;
 mod reminders;
 mod row_json;
 mod selection;

@@ -3367,6 +3367,75 @@
   <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>项目看板</value>
   </data>
+  <data name="project_people_add_only_this_list" xml:space="preserve">
+    <value>仅此列表</value>
+  </data>
+  <data name="project_people_add_whole_project" xml:space="preserve">
+    <value>整个项目</value>
+  </data>
+  <data name="project_people_add_whole_project_note" xml:space="preserve">
+    <value>对方将看到{0}中的所有列表，包括以后添加的列表。</value>
+  </data>
+  <data name="project_people_admin_on_list" xml:space="preserve">
+    <value>此列表的管理员</value>
+  </data>
+  <data name="project_people_delete_lose_access" xml:space="preserve">
+    <value>将失去其列表访问权限的人数：{0}</value>
+  </data>
+  <data name="project_people_group_from_project" xml:space="preserve">
+    <value>来自{0}</value>
+  </data>
+  <data name="project_people_group_only_on_list" xml:space="preserve">
+    <value>仅在此列表中</value>
+  </data>
+  <data name="project_people_here_through_project" xml:space="preserve">
+    <value>此人通过项目加入。请改为从项目中移除。</value>
+  </data>
+  <data name="project_people_leave_action" xml:space="preserve">
+    <value>退出项目</value>
+  </data>
+  <data name="project_people_leave_still_on" xml:space="preserve">
+    <value>你仍在以下列表中：{0}</value>
+  </data>
+  <data name="project_people_move_gain_access" xml:space="preserve">
+    <value>将获得访问权限：{0}</value>
+  </data>
+  <data name="project_people_move_lose_access" xml:space="preserve">
+    <value>将失去访问权限：{0}</value>
+  </data>
+  <data name="project_people_names_and_more" xml:space="preserve">
+    <value>{0}等另外{1}人</value>
+  </data>
+  <data name="project_people_refused_agent" xml:space="preserve">
+    <value>智能体只能加入列表，不能加入项目</value>
+  </data>
+  <data name="project_people_refused_forbidden" xml:space="preserve">
+    <value>只有项目所有者或管理员可以更改项目成员</value>
+  </data>
+  <data name="project_people_refused_goals_only" xml:space="preserve">
+    <value>此项目只保存一个列表的目标，因此无法添加成员</value>
+  </data>
+  <data name="project_people_refused_on_github" xml:space="preserve">
+    <value>此看板的成员由 GitHub 决定</value>
+  </data>
+  <data name="project_people_refused_owner_fixed" xml:space="preserve">
+    <value>项目所有者不能更改或移除，也不能退出</value>
+  </data>
+  <data name="project_people_remove_action" xml:space="preserve">
+    <value>从{0}中移除</value>
+  </data>
+  <data name="project_people_remove_also_from_lists" xml:space="preserve">
+    <value>同时从这些列表中移除</value>
+  </data>
+  <data name="project_people_remove_loses_lists" xml:space="preserve">
+    <value>将无法访问：{0}</value>
+  </data>
+  <data name="project_people_remove_not_removed" xml:space="preserve">
+    <value>仍在以下列表中：{0}。只有列表的管理员才能将其移除。</value>
+  </data>
+  <data name="project_people_remove_still_on" xml:space="preserve">
+    <value>仍将在以下列表中：{0}</value>
+  </data>
   <data name="projects.Text" xml:space="preserve">
     <value>项目</value>
   </data>

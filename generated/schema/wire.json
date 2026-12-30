@@ -3472,6 +3472,32 @@
       },
       "type": "object"
     },
+    "ProjectInvitation": {
+      "description": "An invitation to a project, waiting to be accepted.",
+      "properties": {
+        "createdAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "email": {
+          "default": "",
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "default": "",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "ProjectMember": {
       "properties": {
         "createdAt": {
@@ -3521,6 +3547,22 @@
       },
       "required": [
         "userId"
+      ],
+      "type": "object"
+    },
+    "ProjectPersonRow": {
+      "description": "One person in a project. `role` is `owner`, `admin` or `member`.",
+      "properties": {
+        "role": {
+          "default": "",
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/$defs/User"
+        }
+      },
+      "required": [
+        "user"
       ],
       "type": "object"
     },
@@ -5708,8 +5750,14 @@
     "projectGoals": {
       "$ref": "#/$defs/ProjectGoals"
     },
+    "projectInvitation": {
+      "$ref": "#/$defs/ProjectInvitation"
+    },
     "projectOrchestrationPolicy": {
       "$ref": "#/$defs/ProjectPolicy"
+    },
+    "projectPersonRow": {
+      "$ref": "#/$defs/ProjectPersonRow"
     },
     "recentlyCompletedPick": {
       "$ref": "#/$defs/RecentlyCompletedPick"
@@ -5804,6 +5852,8 @@
     "reminderPick",
     "githubApp",
     "projectGoals",
+    "projectPersonRow",
+    "projectInvitation",
     "projectConnectors",
     "connector",
     "connectorTest",
