@@ -447,6 +447,7 @@ fn draw_board(
         .collect();
     let depths = std::collections::HashMap::new();
     let counts = rows::subtask_counts(tasks);
+    let projects = app.store.projects().unwrap_or_default();
     let current_user_id = app.context.account().current_user_id().ok().flatten();
     let drawn: Vec<serde_json::Value> = columns
         .iter()
@@ -466,6 +467,7 @@ fn draw_board(
                 now,
                 offset,
                 lists,
+                projects: &projects,
                 hidden_list_ids: &hidden_list_ids,
                 users: &users,
                 // Cards are flat. A card indented under a parent in another column would be
@@ -1161,6 +1163,7 @@ fn project_view(
         .collect();
     let depths = std::collections::HashMap::new();
     let counts = rows::subtask_counts(&app.store.subtasks().unwrap_or_default());
+    let projects = app.store.projects().unwrap_or_default();
     let context = RowContext {
         current_user_id: me.as_deref(),
         surface: if built.view_mode == "board" {
@@ -1171,6 +1174,7 @@ fn project_view(
         now,
         offset,
         lists: &lists,
+        projects: &projects,
         // Which lists to draw as chips is the group's, in `chips`; a task in two groups is one row.
         hidden_list_ids: &[],
         users: &users,

@@ -9,7 +9,15 @@ use crate::app::command::SelectionAction;
 
 /// What one selected task needs to be planned: whether it is here, whether the person may edit
 /// it, and whether it already holds a Waiting condition.
-fn target(app: &App, me: Option<&str>, id: &str) -> astrid_rules::selection::Target {
+///
+/// `projects` are the cached ones: a project's people edit its lists' tasks with no seat of their
+/// own on the list (ADEV-1507).
+fn target(
+    app: &App,
+    me: Option<&str>,
+    projects: &[crate::model::Project],
+    id: &str,
+) -> astrid_rules::selection::Target {
     let task = app
         .store
         .resolve_id(id)
@@ -32,11 +40,12 @@ fn target(app: &App, me: Option<&str>, id: &str) -> astrid_rules::selection::Tar
             || list_ids
                 .iter()
                 .any(|list_id| match app.store.list(list_id).ok().flatten() {
-                    Some(list) => {
-                        app.context
-                            .lists()
-                            .can_edit_task(me, task.effective_creator_id(), &list)
-                    }
+                    Some(list) => app.context.lists().can_edit_task(
+                        me,
+                        task.effective_creator_id(),
+                        &list,
+                        projects,
+                    ),
                     None => true,
                 })
     });
@@ -131,9 +140,10 @@ fn single(task_id: &str, action: &SelectionAction) -> Command {
 /// reported against its task and never stops the others.
 pub(super) async fn apply(app: &App, task_ids: Vec<String>, action: SelectionAction) -> Response {
     let me = app.context.account().current_user_id().ok().flatten();
+    let projects = app.store.projects().unwrap_or_default();
     let targets: Vec<_> = task_ids
         .iter()
-        .map(|id| target(app, me.as_deref(), id))
+        .map(|id| target(app, me.as_deref(), &projects, id))
         .collect();
     let plan = astrid_rules::selection::plan(&rule_action(&action), &targets);
     let mut applied = Vec::new();

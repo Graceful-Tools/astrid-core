@@ -860,7 +860,8 @@ pub(super) fn task_detail(app: &App, task_id: &str) -> Response {
     subtasks.sort_by_key(|subtask| (subtask.created_at, subtask.id.clone()));
 
     let me = app.context.account().current_user_id().ok().flatten();
-    let is_copy_only = rows::copy_only(&task, &lists, me.as_deref());
+    let projects = app.store.projects().unwrap_or_default();
+    let is_copy_only = rows::copy_only(&task, &lists, &projects, me.as_deref());
 
     // The leading control and what a tap on it does, from the functions a row uses (ADEV-263), so
     // a shell never works out whose task this is. Additive: absent means an older core.
@@ -1337,6 +1338,7 @@ pub(super) fn search_tasks(
 
     let depths = std::collections::HashMap::new();
     let counts = rows::subtask_counts(&tasks);
+    let projects = app.store.projects().unwrap_or_default();
 
     let context = RowContext {
         current_user_id: current_user_id.as_deref(),
@@ -1344,6 +1346,7 @@ pub(super) fn search_tasks(
         now,
         offset,
         lists: &lists,
+        projects: &projects,
         hidden_list_ids: &[],
         users: &users,
         // Results are flat. A search result indented under a parent that did not match reads as a

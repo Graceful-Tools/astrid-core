@@ -759,6 +759,10 @@ pub enum Rule {
         task: Box<Task>,
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
+        /// The projects those lists are in, with their members (ADEV-1507). Absent, somebody who
+        /// may edit the task only through its project reads as copying it.
+        #[serde(default)]
+        projects: Vec<crate::model::Project>,
         #[serde(default)]
         user_id: Option<String>,
     },
@@ -902,6 +906,10 @@ pub enum Rule {
         /// Every list, for the chips. Only the ones a task is in are read.
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
+        /// The projects those lists are in, with their members, for whether the reader may edit a
+        /// task or only copy it (ADEV-1507).
+        #[serde(default)]
+        projects: Vec<crate::model::Project>,
         /// Everyone the rows might name, for the assignee.
         #[serde(default)]
         users: Vec<crate::model::User>,
@@ -2112,8 +2120,14 @@ pub fn run(rule: Rule) -> Response {
         Rule::CopyOnly {
             task,
             lists,
+            projects,
             user_id,
-        } => Response::ok(crate::rows::copy_only(&task, &lists, user_id.as_deref())),
+        } => Response::ok(crate::rows::copy_only(
+            &task,
+            &lists,
+            &projects,
+            user_id.as_deref(),
+        )),
         #[cfg(feature = "rules-shell")]
         Rule::CommentVisibility { comment, offline } => Response::ok(CommentVisibilityAnswer {
             is_system: !offline && comment.is_system(),
@@ -2263,6 +2277,7 @@ pub fn run(rule: Rule) -> Response {
             tasks,
             subtasks,
             lists,
+            projects,
             users,
             current_user_id,
             subtask_display,
@@ -2287,6 +2302,7 @@ pub fn run(rule: Rule) -> Response {
                 tasks: &tasks,
                 subtasks: &subtasks,
                 lists: &lists,
+                projects: &projects,
                 users: &users,
                 current_user_id: current_user_id.as_deref(),
                 subtask_display: subtask_display.as_deref(),

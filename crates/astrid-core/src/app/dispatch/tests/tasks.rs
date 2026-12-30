@@ -137,6 +137,123 @@ async fn apply_selection_skips_a_task_that_cannot_wait_adev_696() {
     assert!(task["value"]["statusRole"].is_null(), "{task}");
 }
 
+/// An app signed in as `me`, holding `list` (in project `p1`, which somebody else owns) with two
+/// tasks in it that somebody else wrote.
+async fn app_in_somebody_elses_project(
+    project_members: serde_json::Value,
+    mut list: serde_json::Value,
+) -> App {
+    let app = app_with(StubTransport::new());
+    call(
+        &app,
+        json!({ "kind": "seedCache", "currentUser": { "id": "me", "name": "Me" } }),
+    )
+    .await;
+    app.store
+        .upsert_projects(&[serde_json::from_value(json!({
+            "id": "p1", "name": "Launch", "ownerId": "owner", "members": project_members,
+        }))
+        .expect("a project")])
+        .expect("stores");
+    list["id"] = json!("l1");
+    list["name"] = json!("Web");
+    list["ownerId"] = json!("owner");
+    list["projectId"] = json!("p1");
+    // A column of the same board, as a task on a board carries one beside its list.
+    let column = json!({
+        "id": "s1", "name": "Doing", "listType": "status", "ownerId": "owner", "projectId": "p1",
+    });
+    for held in [list, column] {
+        app.store
+            .upsert_list(&serde_json::from_value(held).expect("a list"))
+            .expect("stores");
+    }
+    for id in ["a", "b"] {
+        app.store
+            .upsert_task(
+                &serde_json::from_value(json!({
+                    "id": id, "title": id, "creatorId": "owner", "listIds": ["l1", "s1"],
+                }))
+                .expect("a task"),
+            )
+            .expect("stores");
+    }
+    app
+}
+
+async fn set_priority_of_both(app: &App) -> serde_json::Value {
+    let answer = call(
+        app,
+        json!({
+            "kind": "applySelection",
+            "taskIds": ["a", "b"],
+            "action": { "kind": "setPriority", "priority": 3 },
+        }),
+    )
+    .await;
+    assert_eq!(answer["ok"], true, "{answer}");
+    answer["value"].clone()
+}
+
+/// ADEV-1507: a project member holds no seat on the project's list, and may still edit its tasks.
+#[tokio::test]
+async fn apply_selection_reaches_a_project_member_with_no_seat_adev_1507() {
+    let member = json!([{ "userId": "me", "role": "member" }]);
+    for list in [
+        json!({ "privacy": "PRIVATE" }),
+        // A project role raises a read-only seat, as it does on the server.
+        json!({ "privacy": "PRIVATE", "listMembers": [{ "userId": "me", "role": "viewer" }] }),
+    ] {
+        let app = app_in_somebody_elses_project(member.clone(), list).await;
+        let answer = set_priority_of_both(&app).await;
+        assert_eq!(answer["applied"], json!(["a", "b"]), "{answer}");
+        assert_eq!(answer["skipped"], json!([]), "{answer}");
+    }
+}
+
+/// ADEV-1507: joining the project opens nothing to somebody the project does not name.
+#[tokio::test]
+async fn apply_selection_still_refuses_without_a_project_role_adev_1507() {
+    let somebody_else = json!([{ "userId": "them", "role": "member" }]);
+    for list in [
+        json!({ "privacy": "PRIVATE", "listMembers": [{ "userId": "me", "role": "viewer" }] }),
+        json!({ "privacy": "PUBLIC", "publicListType": "copy_only" }),
+        json!({ "privacy": "PUBLIC", "publicListType": "collaborative" }),
+    ] {
+        let app = app_in_somebody_elses_project(somebody_else.clone(), list.clone()).await;
+        let answer = set_priority_of_both(&app).await;
+        assert_eq!(answer["applied"], json!([]), "{list}: {answer}");
+        assert_eq!(
+            answer["skipped"],
+            json!([
+                { "id": "a", "reason": "cannotEdit" },
+                { "id": "b", "reason": "cannotEdit" },
+            ]),
+            "{list}: {answer}"
+        );
+    }
+}
+
+/// ADEV-1507: on a public list the same person is not handed the copy control, in the rows or in
+/// the details; somebody the project does not name still is.
+#[tokio::test]
+async fn a_project_member_is_not_offered_only_a_copy_adev_1507() {
+    for (member, leading) in [("me", "unassigned"), ("them", "copy")] {
+        let app = app_in_somebody_elses_project(
+            json!([{ "userId": member, "role": "member" }]),
+            json!({ "privacy": "PUBLIC", "publicListType": "copy_only" }),
+        )
+        .await;
+        let rows = call(&app, json!({ "kind": "rowsForList", "listId": "l1" })).await;
+        assert_eq!(
+            rows["value"]["rows"][0]["leading"]["kind"], leading,
+            "{rows}"
+        );
+        let detail = call(&app, json!({ "kind": "taskDetail", "taskId": "a" })).await;
+        assert_eq!(detail["value"]["leading"]["kind"], leading, "{detail}");
+    }
+}
+
 /// The detail's list editor: add, remove, and what it offers in between (task d3f3b111).
 #[tokio::test]
 async fn a_task_can_be_added_to_and_removed_from_a_list_from_its_editor_task_d3f3b111() {

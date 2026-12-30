@@ -198,6 +198,12 @@ pub(super) fn rows_for_list(
         }
     };
 
+    // Who may edit a task through its project (ADEV-1507); only a drawn row asks.
+    let projects = match inputs.ids_only {
+        true => Vec::new(),
+        false => app.store.projects().unwrap_or_default(),
+    };
+
     // Everything above this line is a fetch. The pipeline itself — filter, sort, splice, window,
     // project — is `astrid_rules::rows::assemble`, which the stateless door runs too, so a client
     // that cannot link Rust gets the same list rather than its own approximation of one
@@ -208,6 +214,7 @@ pub(super) fn rows_for_list(
         tasks: &tasks,
         subtasks: &subtasks,
         lists: &lists,
+        projects: &projects,
         users: &users,
         current_user_id: current_user_id.as_deref(),
         subtask_display: Some(&subtask_display),
@@ -287,7 +294,10 @@ fn bounded_rows_for_list(
         .collect();
 
     let mut lists = Vec::new();
+    // Who may edit a task through its project (ADEV-1507); only a drawn row asks.
+    let mut projects = Vec::new();
     if !inputs.ids_only {
+        projects = app.store.projects().unwrap_or_default();
         lists = match app.store.lists() {
             Ok(lists) => lists,
             Err(error) => return Response::failed(error.into()),
@@ -304,6 +314,7 @@ fn bounded_rows_for_list(
         tasks: &skeletons,
         subtasks: &subtask_skeletons,
         lists: &lists,
+        projects: &projects,
         users: &[],
         current_user_id: current_user_id.as_deref(),
         subtask_display: Some(&subtask_display),
@@ -629,6 +640,7 @@ pub(super) async fn profile_rows(app: &App, user_id: Option<&str>) -> Response {
         .unwrap_or_default();
     let shown: Vec<&crate::model::Task> = tasks.iter().collect();
     let lists = app.store.lists().unwrap_or_default();
+    let projects = app.store.projects().unwrap_or_default();
     let users = app.store.users().unwrap_or_default();
     let depths = std::collections::HashMap::new();
     let counts = std::collections::HashMap::new();
@@ -638,6 +650,7 @@ pub(super) async fn profile_rows(app: &App, user_id: Option<&str>) -> Response {
         now: app.clock.now(),
         offset: app.clock.utc_offset(),
         lists: &lists,
+        projects: &projects,
         hidden_list_ids: &[],
         users: &users,
         depths: &depths,
@@ -680,6 +693,7 @@ pub(super) fn reminder_triage_deck(app: &App, reminded_task_id: Option<&str>) ->
     // `reminderTriage` answers from passed tasks, and this one from the cache, over one copy.
     let deck = rows::triage::deck(&tasks, &me, reminded_task_id, now, offset);
     let lists = app.store.lists().unwrap_or_default();
+    let projects = app.store.projects().unwrap_or_default();
     let users = app.store.users().unwrap_or_default();
     let depths = std::collections::HashMap::new();
     let counts = std::collections::HashMap::new();
@@ -689,6 +703,7 @@ pub(super) fn reminder_triage_deck(app: &App, reminded_task_id: Option<&str>) ->
         now,
         offset,
         lists: &lists,
+        projects: &projects,
         hidden_list_ids: &[],
         users: &users,
         depths: &depths,
