@@ -35,6 +35,9 @@ use crate::model::User;
 /// one is on the versioned prefix — see `astrid-web`'s route of the same name.
 const EXCHANGE_PATH: &str = "/api/v1/auth/desktop/exchange";
 
+/// Where a Google ID token becomes a session. It answers with the exchange's own body.
+const GOOGLE_PATH: &str = "/api/v1/auth/google";
+
 /// The scheme Windows activates the app on. Registered by the installer; see `docs/PARITY.md`.
 ///
 /// Astrid's, and the default. A white-label shell registers its own and names it in
@@ -170,6 +173,32 @@ impl AuthService {
             .client
             .send(self.context.client.post(EXCHANGE_PATH).json(&request))
             .await?;
+        self.keep_session(value).await
+    }
+
+    /// Sign in with the ID token Google's own sheet gave the shell (AATD-28), with no browser.
+    ///
+    /// The shell asks Google for a token for `auth.googleClientId` in the capabilities; the server
+    /// checks it was issued for that client. A browser flow left open is abandoned only once this
+    /// has worked, so a refused token does not cost the person the other way in.
+    pub async fn sign_in_with_google(&self, id_token: &str) -> Result<User> {
+        let id_token = id_token.trim();
+        if id_token.is_empty() {
+            return Err(crate::api::ApiError::Refused("Google gave no ID token".into()).into());
+        }
+        let request = self
+            .context
+            .client
+            .post(GOOGLE_PATH)
+            .json(&serde_json::json!({ "idToken": id_token }));
+        let value = self.context.client.send(request).await?;
+        let user = self.keep_session(value).await?;
+        self.cancel();
+        Ok(user)
+    }
+
+    /// Store the session a sign-in route answered with, and who it belongs to.
+    async fn keep_session(&self, value: serde_json::Value) -> Result<User> {
         let exchange: ExchangeResponse = serde_json::from_value(value)
             .map_err(|error| crate::api::ApiError::Decode(error.to_string()))?;
 

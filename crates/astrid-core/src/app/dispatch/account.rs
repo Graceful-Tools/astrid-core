@@ -511,6 +511,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             Err(error) => Response::failed(error.into()),
         },
         Command::CompleteSignIn { callback_url } => answer(app.auth.complete(&callback_url).await),
+        Command::SignInWithGoogle { id_token } => {
+            answer(app.auth.sign_in_with_google(&id_token).await)
+        }
         Command::CancelSignIn => {
             app.auth.cancel();
             Response::done()

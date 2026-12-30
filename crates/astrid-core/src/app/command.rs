@@ -2109,6 +2109,11 @@ pub enum Command {
     CompleteSignIn {
         callback_url: String,
     },
+    /// Sign in with the ID token Google's own sheet gave the shell, instead of the browser. Ask
+    /// Google for one for `auth.googleClientId` in `refreshCapabilities`; no id, no sheet (AATD-28).
+    SignInWithGoogle {
+        id_token: String,
+    },
     /// Abandon the sign-in in progress — the user closed the browser prompt.
     CancelSignIn,
     /// Forget everything: the cache, the journal, the credential.

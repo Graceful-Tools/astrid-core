@@ -75,6 +75,76 @@ async fn signing_in_goes_out_through_the_browser_and_comes_back_through_a_callba
     );
 }
 
+/// AATD-28. A shell with Google's own sheet hands over the ID token it was given, and is signed in
+/// as after the browser: the credential kept, the person known, and no hand-off left waiting.
+#[tokio::test]
+async fn aatd_28_a_google_id_token_signs_in_without_the_browser() {
+    let (app, transport) = app_and_transport(StubTransport::new().push_json(
+        "/api/v1/auth/google",
+        200,
+        json!({
+            "user": { "id": "u1", "email": "ada@example.com", "name": "Ada", "image": null },
+            "sessionToken": "eyJhbGciOi.token",
+            "expiresAt": "2026-10-07T12:00:00Z",
+            "sessionCookieName": "__Secure-next-auth.session-token",
+            "meta": { "apiVersion": "v1", "authSource": "google" }
+        }),
+    ));
+    call(&app, json!({ "kind": "beginSignIn" })).await;
+
+    let answer = call(
+        &app,
+        json!({ "kind": "signInWithGoogle", "idToken": "google.id.token" }),
+    )
+    .await;
+    assert_eq!(answer["value"]["id"], "u1", "{answer}");
+
+    let sent = transport.recorded.lock().expect("recorded").clone();
+    let body: serde_json::Value =
+        serde_json::from_slice(sent.last().expect("sent").body.as_deref().expect("a body"))
+            .expect("json");
+    assert_eq!(body, json!({ "idToken": "google.id.token" }));
+    assert_eq!(
+        app.client().session_cookie().await.as_deref(),
+        Some("__Secure-next-auth.session-token=eyJhbGciOi.token")
+    );
+    let session = call(&app, json!({ "kind": "isSignedIn" })).await;
+    assert_eq!(session["value"]["signedIn"], true);
+    assert_eq!(session["value"]["waitingForCallback"], false);
+    assert_eq!(
+        call(&app, json!({ "kind": "currentUser" })).await["value"]["email"],
+        "ada@example.com"
+    );
+}
+
+/// AATD-28. A token the server refuses, or none at all, leaves the app signed out, and a browser
+/// sign-in already open can still finish.
+#[tokio::test]
+async fn aatd_28_a_refused_google_token_leaves_the_app_signed_out() {
+    let (app, transport) = app_and_transport(StubTransport::new().push_json(
+        "/api/v1/auth/google",
+        401,
+        json!({ "error": "Invalid Google ID token" }),
+    ));
+    call(&app, json!({ "kind": "beginSignIn" })).await;
+    for token in ["  ", "someone.elses.token"] {
+        let answer = call(
+            &app,
+            json!({ "kind": "signInWithGoogle", "idToken": token }),
+        )
+        .await;
+        assert_eq!(answer["ok"], false, "{token:?}: {answer}");
+    }
+    assert_eq!(
+        transport.recorded.lock().expect("recorded").len(),
+        1,
+        "a blank token is refused here, not sent"
+    );
+    let session = call(&app, json!({ "kind": "isSignedIn" })).await;
+    assert_eq!(session["value"]["signedIn"], false);
+    assert_eq!(session["value"]["waitingForCallback"], true);
+}
+
 /// Any web page can open the callback scheme. Without a flow in progress there is nothing to
 /// check it against, so it is refused.
 #[tokio::test]

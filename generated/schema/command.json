@@ -9245,6 +9245,23 @@
       "type": "object"
     },
     {
+      "description": "Sign in with the ID token Google's own sheet gave the shell, instead of the browser. Ask\nGoogle for one for `auth.googleClientId` in `refreshCapabilities`; no id, no sheet (AATD-28).",
+      "properties": {
+        "idToken": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "signInWithGoogle",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "idToken"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Abandon the sign-in in progress — the user closed the browser prompt.",
       "properties": {
         "kind": {
