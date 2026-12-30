@@ -15,7 +15,7 @@ astrid-ios `main` `f70d18ef`, 2026-12-20 (ADEV-1023).
 |---|---|
 | astrid-web | **Audited in full** (groups W1–W25 below), every row with `file:line`. |
 | astrid-ios (iPhone, iPad, Mac) | **Audited** (groups AP1–AP14 below; ADEV-1023, astrid-ios `main` `f70d18ef`). The web rows' iOS cells are filled from the same read. |
-| astrid-android | **Audited** (groups AN1–AN12 below; ADEV-1044, astrid-android `main` `add85c9`, core pin `f8a0225`). |
+| astrid-android | **Audited** (groups AN1–AN13 below; ADEV-1044, astrid-android `main` `add85c9`, core pin `f8a0225`). Moved to core's rule since: `emptyState` (AN2, ADEV-1521, core pin `2c563fb`). |
 | astrid-windows | **Emitter side** (rows WN1–WN5, ADEV-1064, core `ae37d71`) and **motion, gesture, timing and size class** (WN6–WN9, ADEV-1078, astrid-windows `61dacef`) and **`surfaceHeader`** (WN18–WN22, ADEV-1098). The rest of Windows' own source: **audited** (WN5 closed, WN10–WN17; ADEV-1044, astrid-windows `main` `d5fc5f5`, core pin `ae37d71`). |
 
 A client audit adds its rows under *Rows by client* with the same columns and a verdict. Rows
@@ -186,7 +186,7 @@ Windows task already covers a row, it is named and nothing new is filed.
 |---|---|---|---|---|---|
 | WN10 | English in view models | 32 lines under `app/Astrid.App.ViewModels/`, e.g. `PublicListsViewModel.cs:65,94`, `PublicListViewModel.cs:127,134,152`, `Settings/AccountSettingsViewModel.cs:208,338,410`, `Settings/ConnectionsViewModel.cs:195,256`, `Settings/AgentSettingsViewModel.cs:243,371` | Offline and failure messages ("… needs a connection.") are typed in English, though the shell ships twelve languages of `Resources.resw` | W4, AP13 | **BUG** → the strings table |
 | WN11 | Comment Edit/Delete | `TaskDetailViewModel.cs:2434` (`CanEdit => IsBubble && IsMine`), drawn for both Edit and Delete at `Views/TaskDetailPane.xaml:1525,1532` | Author only, in C# | W7, AP2 | **MOVE** `commentAccess`: ADEV-1061 |
-| WN12 | Empty state | `Views/TaskRowsView.xaml.cs:41` (`rows.empty`) | One sentence for every kind of list | W24 | **MOVE** `emptyState`: ADEV-1059 |
+| WN12 | Empty state | `Views/TaskRowsView.xaml.cs:41` (`rows.empty`) | One sentence for every kind of list | W24 | **CLOSED** by ADEV-1059 (astrid-windows PR #119): the words are core's `emptyState`. Since ADEV-1522 (PR #157) it also sends `filtered` |
 | WN13 | Public lists | `Views/SidebarView.xaml:348-370`; `PublicListsViewModel.cs:61-75` | One flat list in a flyout. Web, iOS and Android draw two sections in the sidebar, two rows each | W9, AP4, AP11 | **MOVE** the core `sidebar`'s public sections: ADEV-1062 |
 | WN14 | Search delay | `Views/ListHeaderView.xaml.cs:67-74`; `CommandPaletteOverlay.xaml.cs:48-51`; `TaskDetailPane.xaml.cs:741-747,983-989` | No delay on any search or on comment suggestions: the code's stated reason is that search is a cache read. `timing.search-debounce-ms` is 300 and `timing.mention-filter-debounce-ms` is 100 | W14, AP9 | **MOVE** onto the two tokens. The reason holds for every client that searches the core's cache, so if it is right the *token* should change for all, not Windows alone |
 | WN15 | What a click opens | `ShellViewModel.cs:1428-1436` (`OpenOrCloseTaskAsync`) | A second click on the open task closes the pane; another row opens that one | W11, AP7: the same as iPad and Android | **MOVE** `openTask` outcome, with AP7. No divergence today |
@@ -198,7 +198,7 @@ Windows task already covers a row, it is named and nothing new is filed.
 ## Rows by client — astrid-android
 
 ADEV-1044, astrid-android `main` `add85c9`. Paths are under
-`app/src/main/java/com/gracefultools/astrid/`. Android pins core `f8a0225`, from before
+`app/src/main/java/com/gracefultools/astrid/`. At this audit Android pinned core `f8a0225`, from before
 `emptyState`, `surfaceHeader`, `viewOptions`, the composer rule and the `gesture.*`, `timing.*` and
 `layout.size-class-*` tokens. So most rows below are answers it could not yet ask for, and
 ADEV-1055 (the pin bump) is where they are adopted.
@@ -211,7 +211,7 @@ screens.
 | # | Group (biggest first) | Where (Android) | What the client decides | Web / iOS | Verdict → core name |
 |---|---|---|---|---|---|
 | AN1 | Size class | `ui/PaneLayout.kt:22-23` (600 and 840 dp), read at `ui/AppRoot.kt:184-186` | Two panes from 600, permanent sidebar and pinned messages from 840. The tokens say 744 and 1100, so the same width gets a different layout on Android than on iPad | W1, AP12 | **LANDED** (layout changed in ADEV-1093): `ui/theme/PaneSizes.kt` reads `sizeClassRegularMinWidth` and `sizeClassWideMinWidth` from the vendored tokens. Android's own window classes are a convention, not a limit, so this is not an exception |
-| AN2 | Empty state | `ui/AppRoot.kt:85-93` (`emptyMessage`) | Which sentence an empty list says, by kind of list, in Kotlin | W24, WN12 | **MOVE** `emptyState` (ADEV-945) |
+| AN2 | Empty state | `ui/AppRoot.kt:85-93` (`emptyMessage`) | Which sentence an empty list says, by kind of list, in Kotlin | W24, WN12 | **CLOSED** by ADEV-1521 (astrid-android PR #46): `emptyMessage` is deleted, and lists, My Tasks, projects and search say core's `emptyState` words, `filtered` included. An empty board column is AN13 |
 | AN3 | Comment Edit/Delete | `ui/detail/DetailComments.kt:216-221` | Author only (`isMine`) | W7, AP2, WN11 | **MOVE** `commentAccess` (`canEdit` / `canDelete` on the comment row, ADEV-1075) |
 | AN4 | Search delays | `ui/search/SearchViewModel.kt:34` (150 ms); `ui/common/WaitingConditionPrompt.kt:202` (200); `ui/detail/TaskDetailViewModel.kt:671` (300); `ui/lists/ListSettingsViewModel.kt:465` (300) | Three delays for a search | W14, AP9, WN14 | **BUG** → `timing.search-debounce-ms` (300) |
 | AN5 | Other timings | `ui/theme/Timings.kt:21` (error banner 6000 ms; its comment says iOS uses 5 s); `:24` (copied 2000); `:12` (typing stagger 150); `ui/lists/ListSettingsViewModel.kt:463-464` (autosave 500 and 400) | How long things stay or wait | W14, AP9 | Banner **BUG** → `timing.banner-dismiss-ms` (5000). Autosave **BUG** → `timing.autosave-debounce-ms` (300). Copied and stagger already match: **MOVE** onto the tokens |
@@ -222,6 +222,7 @@ screens.
 | AN10 | Row content | `ui/tasks/TaskRowView.kt:262-263` (two chips, then +N); `:267` ("waiting to send" on each unsent row) | Chip limit matches the other clients. The unsent line is Android's own | W10 | Limit **MOVE** `listChips`. Unsent line: nothing about Android forces it, so it is not an exception. **Decided, Jon 2026-12-22 (ADEV-1095): none, match iOS.** An unsent change is marked on no task row, in any app. Android removes both the "waiting to send" text and the 70% dimming of the row in ADEV-1095. Evidence: astrid-ios `main` `TaskRowView.swift` and `MacTaskRow.swift` have no unsent text and no unsent opacity |
 | AN11 | OS version branches | `platform/NotificationPermissionUi.kt:49-132`; `platform/ReminderAlarm.kt:65`; `ui/settings/SettingsPages.kt:374-406` | Asks for notifications and exact alarms, offers an app language | n/a | **EXC** X15 |
 | AN12 | Initials and membership | `ui/common/Faces.kt:78-84` (`initialsOf`), called from the sidebar, rows, list members, insights and task detail; `ui/lists/ListSettingsViewModel.kt:97-98` (`isMember`) | A face's letters, and whether someone is already on a list, in Kotlin | W24; Windows draws the core's initials | **MOVE** the core's `initials` (the row already carries `leading.initial`) and `listMembers` |
+| AN13 | Empty board column | `ui/board/BoardScreen.kt` (`empty_state_default`) | What an empty column says, in Kotlin. Split from AN2 when it closed (ADEV-1531) | not compared | **MOVE** a column answer in `emptyState`, whose `surface` is only `list` or `project` today |
 
 ## Method
 
