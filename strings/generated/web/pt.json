@@ -133,6 +133,7 @@
   "empty_personal": "Pronto para capturar seus pensamentos? Toque em adicionar tarefa para criar sua primeira tarefa!",
   "empty_project": "Ainda não há nada neste projeto! Adicione uma tarefa para começar.",
   "empty_public": "Compartilhe suas ideias com o mundo! Adicione tarefas - qualquer um pode ver esta lista pública.",
+  "empty_read_only": "Ainda não há tarefas aqui! Quando alguém adicionar uma, ela aparecerá aqui.",
   "empty_shared": "Comece a colaborar! Adicione uma tarefa para iniciar esta lista compartilhada.",
   "empty_today": "Nada agendado para hoje! Aproveite o tempo livre ou adicione algo novo.",
   "empty_state_list_with_name": "Vamos preencher \"{listName}\"! Adicione sua primeira tarefa para começar.",

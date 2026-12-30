@@ -2466,6 +2466,12 @@ Keys `empty.*` replace web's `emptyState.*`, iOS's `EmptyStateMessage.decide` wo
   iOS, iPadOS and the Mac had no line to follow: on 2026-12-30 (astrid-ios `e61f429`) a filtered list
   said the list's own empty words, and a search said "Time to get organized!" on iOS and "No results
   found" on the Mac.
+- **Nobody who may not add is asked to** (ADEV-1533): with `canAdd: false`, a line that asks for a
+  task (`today`, `assigned`, `public`, `shared`, `personal`, `default`, `default_no_name`, `project`)
+  becomes `empty.read_only`, with no `listName`. `filtered`, `featured`, `my_tasks` and `not_in_list`
+  ask for none and stay. So does `no_lists`, which asks for a list: nobody has anywhere to add there,
+  so `canAdd: false` does not mean a read-only seat. **A client has to send `canAdd`**; left out, it
+  is true and the words still ask.
 - **A project is never silent**: `empty.project` with lists, `empty.no_lists` without (and then
   nowhere to add, so no prompt). Web's dashed box and bare list are retired by adopting this.
 - **`art` is `astrid`** (the character beside a speech bubble) on every surface today.

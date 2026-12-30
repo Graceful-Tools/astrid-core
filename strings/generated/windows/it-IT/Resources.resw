@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>Condividi le tue idee con il mondo! Aggiungi attività - chiunque può vedere questa lista pubblica.</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>Ancora nessuna attività qui! Quando qualcuno ne aggiungerà una, apparirà qui.</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>Inizia a collaborare! Aggiungi un'attività per far partire questa lista condivisa.</value>
   </data>

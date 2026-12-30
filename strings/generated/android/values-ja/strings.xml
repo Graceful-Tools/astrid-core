@@ -134,6 +134,7 @@
     <string name="empty_personal">考えを記録する準備は？タスクを追加をタップして最初のタスクを作成しましょう！</string>
     <string name="empty_project">このプロジェクトにはまだ何もありません！タスクを追加して始めましょう。</string>
     <string name="empty_public">アイデアを世界と共有しましょう！タスクを追加 - 誰でもこの公開リストを見ることができます。</string>
+    <string name="empty_read_only">ここにはまだタスクがありません！誰かが追加すると、ここに表示されます。</string>
     <string name="empty_shared">コラボレーションを始めましょう！この共有リストを開始するためにタスクを追加してください。</string>
     <string name="empty_today">今日の予定はありません！自由時間を楽しむか、何か新しいことを追加しましょう。</string>
     <string name="empty_state_list_with_name">\"%1$s\"を埋めましょう！最初のタスクを追加して始めましょう。</string>

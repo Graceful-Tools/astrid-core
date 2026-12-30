@@ -134,6 +134,7 @@
     <string name="empty_personal">Prêt à capturer vos pensées ? Appuyez sur ajouter une tâche pour créer votre première tâche !</string>
     <string name="empty_project">Rien dans ce projet pour l\'instant ! Ajoutez une tâche pour le lancer.</string>
     <string name="empty_public">Partagez vos idées avec le monde ! Ajoutez des tâches - tout le monde peut voir cette liste publique.</string>
+    <string name="empty_read_only">Aucune tâche ici pour l\'instant ! Dès que quelqu\'un en ajoutera une, elle apparaîtra ici.</string>
     <string name="empty_shared">Commencez à collaborer ! Ajoutez une tâche pour lancer cette liste partagée.</string>
     <string name="empty_today">Rien de prévu aujourd\'hui ! Profitez du temps libre ou ajoutez quelque chose de nouveau.</string>
     <string name="empty_state_list_with_name">Remplissons \"%1$s\" ! Ajoutez votre première tâche pour commencer.</string>
