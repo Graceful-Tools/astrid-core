@@ -44,7 +44,73 @@ async fn setting_a_list_filter_writes_it_to_the_list() {
     assert_eq!(set["value"]["filterCompletion"], "all");
 }
 
-/// A group a list has and My Tasks does not — "in lists" — has to say so rather than look
+/// ADEV-1556: My Tasks takes every filter a list does but the assignee, names the person's lists
+/// and shows every board state again when told to.
+#[tokio::test]
+async fn adev_1556_my_tasks_takes_a_lists_other_filters() {
+    let app = app_with(StubTransport::new());
+    let made = call(&app, json!({ "kind": "createList", "name": "Work" })).await;
+    let work = made["value"]["id"].as_str().expect("an id").to_string();
+    let sheet = || {
+        call(
+            &app,
+            json!({ "kind": "filterOptions", "listId": "virtual:my-tasks" }),
+        )
+    };
+    let fields = |sheet: &serde_json::Value| -> Vec<String> {
+        sheet["value"]["groups"]
+            .as_array()
+            .expect("groups")
+            .iter()
+            .map(|group| group["field"].as_str().expect("a field").to_string())
+            .collect()
+    };
+    let offered = sheet().await;
+    assert_eq!(
+        fields(&offered),
+        [
+            "filterCompletion",
+            "filterDueDate",
+            "filterPriority",
+            "filterAssignedBy",
+            "filterHiddenStatuses",
+            "filterRepeating",
+            "filterInLists",
+            "sortBy"
+        ]
+    );
+
+    for (field, value, off) in [
+        ("filterAssignedBy", json!("current_user"), json!("all")),
+        ("filterHiddenStatuses", json!("waiting"), json!(null)),
+        ("filterRepeating", json!("daily"), json!("all")),
+        (
+            "filterInLists",
+            json!(format!("list:{work}")),
+            json!("dont_filter"),
+        ),
+    ] {
+        for (value, narrowed) in [(value, true), (off, false)] {
+            // The account is not reachable here; the choice is kept on this machine either way.
+            call(
+                &app,
+                json!({ "kind": "setFilter", "listId": "virtual:my-tasks",
+                        "field": field, "value": value }),
+            )
+            .await;
+            let after = sheet().await;
+            assert_eq!(after["value"]["isFiltered"], narrowed, "{field}: {after}");
+            let rows = call(
+                &app,
+                json!({ "kind": "rowsForList", "listId": "virtual:my-tasks", "idsOnly": true }),
+            )
+            .await;
+            assert_eq!(rows["value"]["isFiltered"], narrowed, "{field}: {rows}");
+        }
+    }
+}
+
+/// A group a list has and My Tasks does not — the assignee — has to say so rather than look
 /// like a control that quietly does nothing.
 #[tokio::test]
 async fn a_filter_my_tasks_does_not_have_says_so() {
@@ -55,13 +121,13 @@ async fn a_filter_my_tasks_does_not_have_says_so() {
         json!({
             "kind": "setFilter",
             "listId": "virtual:my-tasks",
-            "field": "filterInLists",
-            "value": "not_in_list",
+            "field": "filterAssignee",
+            "value": "unassigned",
         }),
     )
     .await;
 
-    assert_eq!(set["ok"], false);
+    assert_eq!(set["error"]["kind"], "notFound", "{set}");
 }
 
 /// The sheet offers the values the rules match on, and setting one is an ordinary list edit —

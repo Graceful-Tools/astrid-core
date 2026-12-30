@@ -1080,7 +1080,9 @@ impl AccountService {
         &self,
         preferences: &MyTasksPreferences,
     ) -> Result<MyTasksPreferences> {
-        self.remember_my_tasks_preferences(preferences)?;
+        // A filter the caller did not say stays as this machine last knew it (ADEV-1556).
+        let kept = preferences.clone().keeping(&self.my_tasks_preferences()?);
+        self.remember_my_tasks_preferences(&kept)?;
         let request = self
             .context
             .client
