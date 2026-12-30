@@ -8853,6 +8853,252 @@
       "type": "object"
     },
     {
+      "description": "The people in a project, from the cache (ADEV-1579). Answers `{ projectId, role, canManage,\ncanAdd, cannotAddKey, canLeave, currentUserId, members, invitations }`. A member is\n`{ userId, role, roleChoices, canRemove, initials, user }`. `roleChoices` is empty when the\nreader may not change that person's role; their own row never offers Remove, because that is\n`leaveProject`. `cannotAddKey` is the sentence for somebody who manages the project and still\ncannot add to it. Follow it with `refreshProjectMembers`.",
+      "properties": {
+        "kind": {
+          "const": "projectMembers",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The same answer, after asking the server. Fails offline, and the caller keeps what\n`projectMembers` gave it.",
+      "properties": {
+        "kind": {
+          "const": "refreshProjectMembers",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Add somebody to a project by account (`userId`), or invite an address (`email`). `role` is\n`member` or `admin`.\n\nEvery change to a project's people is **online only and never journalled**: it opens or\ncloses every list in the project, so it is not shown before the server agrees. Each answers\nas `projectMembers` does, with the server's `member`, `invitation` or `stillOnLists` beside\nit. A refusal fails the command with the server's `code` (`PROJECT_MEMBERS_FORBIDDEN`,\n`PROJECT_OWNER_FIXED`, `AGENTS_JOIN_LISTS`, `PROJECT_MEMBERS_ON_GITHUB`,\n`PROJECT_IS_GOALS_ONLY`).",
+      "properties": {
+        "email": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kind": {
+          "const": "inviteToProject",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "role"
+      ],
+      "type": "object"
+    },
+    {
+      "properties": {
+        "kind": {
+          "const": "setProjectMemberRole",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "userId",
+        "role"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Take somebody out of a project. They stay on lists they have a seat of their own on, which\nthe answer's `stillOnLists` names; `alsoFromLists` takes those seats too, where the reader\nmay. Show `previewProjectDeparture` first.",
+      "properties": {
+        "alsoFromLists": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "removeProjectMember",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "userId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "userId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Leave a project. The owner cannot. Answers the server's `{ stillOnLists }`; the project, and\nthe lists the reader was on only through it, go from this device.",
+      "properties": {
+        "kind": {
+          "const": "leaveProject",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Change a project invitation's role before it is accepted.",
+      "properties": {
+        "invitationId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "setProjectInvitationRole",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "invitationId",
+        "role"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Withdraw a project invitation not yet accepted.",
+      "properties": {
+        "invitationId": {
+          "type": "string"
+        },
+        "kind": {
+          "const": "cancelProjectInvitation",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId",
+        "invitationId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Who gains and who loses access if a list goes to `projectId`, or with none, to no project.\nAsked before `setListProject`. Answers `{ gains, loses, roleChanges, namesShown }`, each\nperson `{ userId, initials, user }`: name `namesShown` of them and count the rest. From the\ncache.",
+      "properties": {
+        "kind": {
+          "const": "previewListMove",
+          "type": "string"
+        },
+        "listId": {
+          "type": "string"
+        },
+        "projectId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "listId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Who loses access to a project's lists if it is deleted. Asked before `deleteProject`, and\nanswers as `previewListMove` does. From the cache.",
+      "properties": {
+        "kind": {
+          "const": "previewProjectDeletion",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What taking `userId` out of a project leaves, or with none, what leaving it means for the\nreader. Answers `{ loses, stillOnLists, alsoRemovable, notRemovable }`, each a list of\n`{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. From the cache.",
+      "properties": {
+        "kind": {
+          "const": "previewProjectDeparture",
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "projectId"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Which lists this person's multi-list board for a project draws as rows, and which could be\nadded (AWTD-1676; web AWTD-1660). Read from `GET /api/v1/projects/{id}/board-rows`; offline,\nthe last answer, with `fromCache: true`. Answers `{ projectId, savedListIds, rowListIds,\ncandidateListIds, canAddRow, view, fromCache }` — `savedListIds` is the server's (`null` for\nnothing saved), `rowListIds` the rows to draw, in order ([`crate::board_rows::resolve`]).\n`view` is the person's saved project view (web ADEV-735, ADEV-766): `{ viewMode, sortBy,\nfilter*, defaultListId }`, each `null` when unset, or `null` when the server sent none.",
       "properties": {
         "kind": {

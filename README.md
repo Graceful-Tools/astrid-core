@@ -125,7 +125,7 @@ nothing.
 ## The web binding's size is a budget
 
 The browser has to **load** `astrid-rules-wasm`, so its compressed size is a product requirement.
-CI's `wasm` job holds it to **310,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
+CI's `wasm` job holds it to **330,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
 pre-`wasm-bindgen` `wasm`-profile artifact, which is what that job already builds. **The budget
 ratchets down after each saving.** Raising it is allowed; doing either without saying what it
 bought is not.
@@ -134,6 +134,7 @@ Measured on that artifact (task `4d05306d`):
 
 | | raw | gzip | brotli | |
 |---|---:|---:|---:|---|
+| **Project people** | 1,857,913 | not measured | **to confirm on CI** | ADEV-1579: `listRoster`, `projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture` in the browser build, so web's Membership tab asks the core who is on a list, why, and what the reader may do, instead of deciding who has access a second time. `main` measured 1,767,773 raw on the same machine, so this costs 90,140 raw, mostly reading and writing the rules' JSON. Taking the flattened list out of the request saved only 3,495 raw, so it stayed. Budget **310,000 → 330,000**. The ratchet still applies |
 | **Board state filter** | 1,745,006 | 424,639 | **305,755** | ADEV-1448: Board state in Sort & Filters for a list and a project, and the `projectViewFilterOptions` rule in the browser build, so web and every app draw one list of filters from the core instead of adding a filter to each sheet by hand. `main` measured 303,598 on the same machine, 402 under the budget, so this costs 2,157. Budget **304,000 → 310,000**: about 4,200 spare, the same headroom as the row below. The ratchet still applies |
 | **Personal agents** | 1,703,790 | 414,850 | **299,420** | ADEV-1376: the five personal agent rules (`personalAgentName`, `personalAgentPicker`, `personalAgentWorkFrom`, `mayGiveWork`, `mayAddAgent`) in the browser build, so web asks the core what an agent is called and who may give it work instead of writing its own check. `main` measured 292,218 on the same machine, so this costs 7,202, mostly reading the rules' JSON. Budget **295,000 → 304,000**: about 4,600 spare, the same headroom as the row below. The ratchet still applies |
 | **Picker rows** | 1,630,178 | 401,102 | **290,308** | ADEV-1189: the `repeatOptions` and `listToggles` rules (repeat and list picker rows) in the browser build, so web stops hardcoding what the pickers offer (`dueDateOptions` stays server-side: it needs the zone table). Measured by CI on the branch, 308 over the 290,000 budget. Budget **290,000 → 295,000**: about 4,700 spare, the same headroom as the row below. The ratchet still applies |

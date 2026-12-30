@@ -499,8 +499,12 @@ impl ListService {
         permissions::can_manage_list(user_id, &access_of(list))
     }
 
-    pub fn can_manage_members(&self, user_id: &str, list: &TaskList) -> bool {
-        permissions::can_manage_members(user_id, &access_of(list))
+    /// Whether the user may change who is on the list: asked with the list's project, found in
+    /// `projects`, whose owner and admins are admins of every list in it (ADEV-1579). Its settings
+    /// ([`Self::can_manage`]) are still asked without, until the route that saves them is
+    /// (web ADEV-1580).
+    pub fn can_manage_members(&self, user_id: &str, list: &TaskList, projects: &[Project]) -> bool {
+        permissions::can_manage_members(user_id, &access_in(list, projects))
     }
 
     pub fn can_delete(&self, user_id: &str, list: &TaskList) -> bool {
@@ -1124,6 +1128,7 @@ impl ListService {
             list.invitations = Some(invitations);
             let list = super::members::with_pending_applied(&self.context.store, list);
             self.context.store.upsert_list(&list)?;
+            super::project_members::keep_list_people(&self.context.store, &list, &answer)?;
         }
         Ok((members, viewer_role))
     }
@@ -1648,8 +1653,8 @@ mod tests {
 
         assert!(fixture.service.can_delete("owner", &list));
         assert!(!fixture.service.can_delete("admin", &list));
-        assert!(fixture.service.can_manage_members("admin", &list));
-        assert!(!fixture.service.can_manage_members("member", &list));
+        assert!(fixture.service.can_manage_members("admin", &list, &[]));
+        assert!(!fixture.service.can_manage_members("member", &list, &[]));
         assert!(fixture.service.can_edit_tasks("member", &list, &[]));
         assert!(!fixture.service.can_view("stranger", &list));
     }

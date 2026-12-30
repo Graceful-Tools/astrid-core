@@ -107,6 +107,17 @@ const ARGS = {
   'repeat.ends_after': ['count'],
   'repeat.ends_on': ['date'],
   'tasks.addTaskToList': ['list'],
+  'project_people.add.whole_project_note': ['project'],
+  'project_people.delete.lose_access': ['count'],
+  'project_people.group.from_project': ['project'],
+  'project_people.leave.still_on': ['lists'],
+  'project_people.move.gain_access': ['people'],
+  'project_people.move.lose_access': ['people'],
+  'project_people.names_and_more': ['names', 'count'],
+  'project_people.remove.action': ['project'],
+  'project_people.remove.loses_lists': ['lists'],
+  'project_people.remove.not_removed': ['lists'],
+  'project_people.remove.still_on': ['lists'],
   'empty.default': ['list'],
   'filter.lists.also_in': ['list'],
 }
@@ -150,6 +161,37 @@ const AUTHORED = {
   'empty.filtered': 'No matching tasks! Try changing your filters or search.',
   // The viewer may not add a task here, so nothing asks for one (ADEV-1533). New words too.
   'empty.read_only': 'No tasks here yet! When someone adds one, it will show up here.',
+  // The people in a project (ADEV-1579), worded from astrid-web's docs/specs/PROJECT_MEMBERSHIP.md.
+  // New words. A count never picks a plural: "{names} and 4 more" and "…: 4" read the same for any.
+  'project_people.add.only_this_list': 'Only this list',
+  'project_people.add.whole_project': 'The whole project',
+  'project_people.add.whole_project_note':
+    "They'll see every list in {project}, including lists added later.",
+  'project_people.admin_on_list': 'Admin on this list',
+  'project_people.delete.lose_access': 'People who will lose access to its lists: {count}',
+  'project_people.group.from_project': 'From {project}',
+  'project_people.group.only_on_list': 'Only on this list',
+  'project_people.here_through_project':
+    'This person is here through the project. Remove them from the project instead.',
+  'project_people.leave.action': 'Leave project',
+  'project_people.leave.still_on': "You'll still be on: {lists}",
+  'project_people.move.gain_access': 'Will get access: {people}',
+  'project_people.move.lose_access': 'Will lose access: {people}',
+  'project_people.names_and_more': '{names} and {count} more',
+  'project_people.refused.agent': 'Agents join lists, not projects',
+  'project_people.refused.forbidden':
+    "Only the project's owner or an admin can change who is in it",
+  'project_people.refused.goals_only':
+    "This project only holds a list's goals, so people can't be added to it",
+  'project_people.refused.on_github': 'GitHub decides who is on this board',
+  'project_people.refused.owner_fixed':
+    "The project's owner can't be changed or removed, and can't leave",
+  'project_people.remove.action': 'Remove from {project}',
+  'project_people.remove.also_from_lists': 'Remove from those too',
+  'project_people.remove.loses_lists': "They'll lose access to: {lists}",
+  'project_people.remove.not_removed':
+    'Still on: {lists}. Only an admin of a list can remove them there.',
+  'project_people.remove.still_on': "They'll still be on: {lists}",
   // The comment bar's attach menu (ADEV-755). iOS's wording; decision and file are harvested.
   'comment_attach.camera': 'From Camera',
   'comment_attach.documents': 'From Documents',

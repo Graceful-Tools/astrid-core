@@ -528,6 +528,81 @@
       },
       "type": "object"
     },
+    "Change": {
+      "description": "One change to a project's people.",
+      "oneOf": [
+        {
+          "description": "Add an account, or invite an address. Adding somebody who is already in is allowed and\nchanges nothing, their role included.",
+          "properties": {
+            "action": {
+              "const": "add",
+              "type": "string"
+            },
+            "isAgent": {
+              "default": false,
+              "type": "boolean"
+            },
+            "role": {
+              "$ref": "#/$defs/GivenRole",
+              "default": "member"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "setRole",
+              "type": "string"
+            },
+            "personId": {
+              "type": "string"
+            },
+            "role": {
+              "$ref": "#/$defs/GivenRole"
+            }
+          },
+          "required": [
+            "action",
+            "personId",
+            "role"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Take somebody out. Naming yourself is leaving.",
+          "properties": {
+            "action": {
+              "const": "remove",
+              "type": "string"
+            },
+            "personId": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "personId"
+          ],
+          "type": "object"
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "leave",
+              "type": "string"
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "Choice": {
       "description": "What the shell knows when a list is chosen.",
       "properties": {
@@ -1195,6 +1270,14 @@
           "type": "object"
         }
       ]
+    },
+    "GivenRole": {
+      "description": "A role somebody can be given. Owner is not one: a project has exactly one, for good (R1).",
+      "enum": [
+        "member",
+        "admin"
+      ],
+      "type": "string"
     },
     "GoalDirection": {
       "description": "Which way a goal's metric is better. Serialises as web's `GoalMetric[\"direction\"]`.",
@@ -2174,6 +2257,91 @@
       ],
       "type": "object"
     },
+    "NamedList": {
+      "description": "A list, by id, as access to it is decided. Any project on it is ignored: the caller names it.",
+      "properties": {
+        "admins": {
+          "description": "Legacy denormalised admins. Server-only: no client receives it. Grants admin, after an\nadmin membership and before a plain one.",
+          "items": {
+            "$ref": "#/$defs/UserRef"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "listMembers": {
+          "items": {
+            "$ref": "#/$defs/ListMembership"
+          },
+          "type": "array"
+        },
+        "listType": {
+          "default": null,
+          "description": "`\"status\"` for a board's status list, which alone inherits access from its siblings (see\n[`ProjectAccess::lists`]). Anything else, or absent, is an ordinary list.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "members": {
+          "description": "Legacy denormalised members, the sibling of `admins`. Grants member, after list membership.",
+          "items": {
+            "$ref": "#/$defs/UserRef"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "owner": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/UserRef"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Checked as well as `owner_id`: some payloads carry the relation and a different id, and web\ntreats either as ownership. A client comparing only `owner_id` locks the real owner out."
+        },
+        "ownerId": {
+          "default": "",
+          "description": "Defaulted so a list payload missing it decodes rather than failing: an empty owner matches\nnobody, which is the safe answer.",
+          "type": "string"
+        },
+        "privacy": {
+          "default": "PRIVATE",
+          "description": "Defaulted to private for the same reason: a list whose privacy is missing is not public.",
+          "type": "string"
+        },
+        "project": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectAccess"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The project the list belongs to, with the membership that cascades from it. Server-only.\nAbsent means the caller did not load it, which can only ever under-grant."
+        },
+        "publicListType": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
     "NestingZone": {
       "description": "Where a drop happened, as the wire spells it: `{\"on\": \"<id>\"}`, `\"line\"`, `\"outdent\"` or\n`{\"indent\": [\"<id>\", …]}`. The shell's half of [`crate::rows::nesting::Zone`], which carries\nno `Deserialize` of its own because nothing else sends it.",
       "oneOf": [
@@ -2605,6 +2773,27 @@
         }
       },
       "type": "object"
+    },
+    "ProjectKind": {
+      "description": "What sort of project it is, where that decides who may be added (R11).",
+      "oneOf": [
+        {
+          "enum": [
+            "ordinary"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "goalsOnly",
+          "description": "It only holds one list's goals, so it is not a group of lists.",
+          "type": "string"
+        },
+        {
+          "const": "githubBacked",
+          "description": "GitHub decides who is on the board.",
+          "type": "string"
+        }
+      ]
     },
     "ProjectList": {
       "properties": {
@@ -7564,6 +7753,167 @@
         "kind",
         "agent",
         "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Who is on a list, in the Membership tab's two groups, and what the reader may do to each of\nthem - [`crate::project_people::roster`] (ADEV-1579). `list` carries its `project` with the\nproject's people, as [`Rule::ListAccess`] takes it. In every build, as the four below are.",
+      "properties": {
+        "kind": {
+          "const": "listRoster",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/ListAccess"
+        },
+        "projectKind": {
+          "$ref": "#/$defs/ProjectKind",
+          "default": "ordinary"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "list"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A project's people, and what the reader may do to each of them -\n[`crate::project_people::people`].",
+      "properties": {
+        "kind": {
+          "const": "projectPeople",
+          "type": "string"
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectAccess"
+        },
+        "projectKind": {
+          "$ref": "#/$defs/ProjectKind",
+          "default": "ordinary"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "project"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "May this person make one change to a project's people - [`crate::project_people::may`].\nAnswers `{ allowed, code, status, messageKey }`, the code and status being the API's.",
+      "properties": {
+        "change": {
+          "$ref": "#/$defs/Change"
+        },
+        "kind": {
+          "const": "projectPeopleChange",
+          "type": "string"
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectAccess"
+        },
+        "projectKind": {
+          "$ref": "#/$defs/ProjectKind",
+          "default": "ordinary"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "project",
+        "change"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Who gains and who loses access when lists go from one project to another, or to none -\n[`crate::project_people::access_change`]. With every list of a project and no `to`, what\ndeleting it does.",
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectAccess"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "const": "projectAccessChange",
+          "type": "string"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/$defs/NamedList"
+          },
+          "type": "array"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectAccess"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What somebody taken out of a project keeps, and what `user_id`, taking them out, may remove\nthem from as well - [`crate::project_people::departure`]. Asked before the change.",
+      "properties": {
+        "kind": {
+          "const": "projectDeparture",
+          "type": "string"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/$defs/NamedList"
+          },
+          "type": "array"
+        },
+        "personId": {
+          "type": "string"
+        },
+        "project": {
+          "$ref": "#/$defs/ProjectAccess"
+        },
+        "userId": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "project",
+        "personId"
       ],
       "type": "object"
     },

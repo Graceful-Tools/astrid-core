@@ -346,6 +346,35 @@ pub fn project(id: &str) -> String {
     format!("{PROJECTS}/{}", escaped_path_component(id))
 }
 
+/// The people in a project (web ADEV-1580): `GET` answers `{ members: [{ user, role }],
+/// invitations, canManage }`, `POST { userId | email, role }` adds an account or invites an address.
+pub fn project_members(project_id: &str) -> String {
+    format!("{}/members", project(project_id))
+}
+
+/// One person in a project: `PATCH { role }`, and `DELETE`, which takes `?alsoFromLists=true` and
+/// answers `stillOnLists`.
+pub fn project_member(project_id: &str, user_id: &str) -> String {
+    format!(
+        "{}/{}",
+        project_members(project_id),
+        escaped_path_component(user_id)
+    )
+}
+
+pub fn leave_project(project_id: &str) -> String {
+    format!("{}/leave", project(project_id))
+}
+
+/// One invitation to a project, not yet accepted: `PATCH { role }`, or `DELETE` to cancel it.
+pub fn project_invitation(project_id: &str, invitation_id: &str) -> String {
+    format!(
+        "{}/invitations/{}",
+        project(project_id),
+        escaped_path_component(invitation_id)
+    )
+}
+
 /// Which lists this person's multi-list board for a project shows as rows: `GET` answers
 /// `{ listIds: string[] | null }` (null = nothing saved), `PUT { listIds }` saves them (web
 /// AWTD-1660, AWTD-1676).

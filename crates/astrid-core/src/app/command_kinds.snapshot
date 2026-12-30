@@ -17,6 +17,7 @@ beginSignIn
 board
 cancelEditing
 cancelInvitation
+cancelProjectInvitation
 cancelSignIn
 cancelVerification
 changeEmail
@@ -92,8 +93,10 @@ hotkey
 importExternalLedger
 importJournalEntry
 inviteToList
+inviteToProject
 isSignedIn
 leaveList
+leaveProject
 linkList
 list
 listAgentOptions
@@ -125,10 +128,14 @@ passkeyRegistrationOptions
 passkeys
 postAgentResponse
 postComment
+previewListMove
+previewProjectDeletion
+previewProjectDeparture
 profileStats
 profileTasks
 projectBoardRow
 projectBoardRows
+projectMembers
 projectView
 projectViewFilterOptions
 projectViewNewTaskList
@@ -144,6 +151,7 @@ refreshComments
 refreshListMembers
 refreshMyTasks
 refreshNotifications
+refreshProjectMembers
 refreshSettings
 registerCustomAgent
 registerPasskey
@@ -155,6 +163,7 @@ remindersDue
 removeBoardStatus
 removeMember
 removeProjectConnector
+removeProjectMember
 removeTaskBlocker
 removeTaskFromList
 renameBoardStatus
@@ -200,6 +209,8 @@ setManualOrder
 setMemberRole
 setMyTasksFilters
 setProjectGoals
+setProjectInvitationRole
+setProjectMemberRole
 setProjectOrchestrationPolicy
 setProjectTradeoff
 setTaskGoalLinks

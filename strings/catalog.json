@@ -258,6 +258,74 @@
     "priority.low": {},
     "priority.medium": {},
     "priority.none": {},
+    "project_people.add.only_this_list": {},
+    "project_people.add.whole_project": {},
+    "project_people.add.whole_project_note": {
+      "args": [
+        "project"
+      ]
+    },
+    "project_people.admin_on_list": {},
+    "project_people.delete.lose_access": {
+      "args": [
+        "count"
+      ]
+    },
+    "project_people.group.from_project": {
+      "args": [
+        "project"
+      ]
+    },
+    "project_people.group.only_on_list": {},
+    "project_people.here_through_project": {},
+    "project_people.leave.action": {},
+    "project_people.leave.still_on": {
+      "args": [
+        "lists"
+      ]
+    },
+    "project_people.move.gain_access": {
+      "args": [
+        "people"
+      ]
+    },
+    "project_people.move.lose_access": {
+      "args": [
+        "people"
+      ]
+    },
+    "project_people.names_and_more": {
+      "args": [
+        "names",
+        "count"
+      ]
+    },
+    "project_people.refused.agent": {},
+    "project_people.refused.forbidden": {},
+    "project_people.refused.goals_only": {},
+    "project_people.refused.on_github": {},
+    "project_people.refused.owner_fixed": {},
+    "project_people.remove.action": {
+      "args": [
+        "project"
+      ]
+    },
+    "project_people.remove.also_from_lists": {},
+    "project_people.remove.loses_lists": {
+      "args": [
+        "lists"
+      ]
+    },
+    "project_people.remove.not_removed": {
+      "args": [
+        "lists"
+      ]
+    },
+    "project_people.remove.still_on": {
+      "args": [
+        "lists"
+      ]
+    },
     "recently_completed.description": {},
     "recently_completed.label": {},
     "recently_completed.preset.default_24h": {},

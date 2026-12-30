@@ -24,6 +24,7 @@ mod goals;
 mod list_filters;
 mod lists;
 mod network;
+mod project_people;
 mod project_settings;
 mod project_view;
 mod public_board;

@@ -37,6 +37,7 @@ pub mod orchestration_policy;
 /// from a partner build (task `86a95710`).
 #[cfg(feature = "github-project-fields")]
 pub mod project_fields;
+pub mod project_members;
 pub mod project_sources;
 pub mod search;
 pub mod share;
@@ -112,6 +113,11 @@ impl Context {
     /// A project's goals and guardrails (ADEV-187).
     pub fn goals(&self) -> goals::GoalsService {
         goals::GoalsService::new(self.clone())
+    }
+
+    /// The people in a project, and its invitations. Online-only writes (ADEV-1579).
+    pub fn project_members(&self) -> project_members::ProjectMemberService {
+        project_members::ProjectMemberService::new(self.clone())
     }
 
     /// A project's connectors to outside services. Online-only writes (ADEV-590).

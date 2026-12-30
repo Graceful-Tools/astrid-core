@@ -3367,6 +3367,75 @@
   <data name="project_board_toggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>프로젝트 보드</value>
   </data>
+  <data name="project_people_add_only_this_list" xml:space="preserve">
+    <value>이 목록만</value>
+  </data>
+  <data name="project_people_add_whole_project" xml:space="preserve">
+    <value>프로젝트 전체</value>
+  </data>
+  <data name="project_people_add_whole_project_note" xml:space="preserve">
+    <value>나중에 추가되는 목록을 포함해 {0}의 모든 목록을 볼 수 있습니다.</value>
+  </data>
+  <data name="project_people_admin_on_list" xml:space="preserve">
+    <value>이 목록의 관리자</value>
+  </data>
+  <data name="project_people_delete_lose_access" xml:space="preserve">
+    <value>목록에 접근할 수 없게 되는 사람 수: {0}</value>
+  </data>
+  <data name="project_people_group_from_project" xml:space="preserve">
+    <value>{0} 구성원</value>
+  </data>
+  <data name="project_people_group_only_on_list" xml:space="preserve">
+    <value>이 목록에만 있음</value>
+  </data>
+  <data name="project_people_here_through_project" xml:space="preserve">
+    <value>이 사람은 프로젝트를 통해 참여하고 있습니다. 프로젝트에서 제거하세요.</value>
+  </data>
+  <data name="project_people_leave_action" xml:space="preserve">
+    <value>프로젝트 나가기</value>
+  </data>
+  <data name="project_people_leave_still_on" xml:space="preserve">
+    <value>계속 참여하는 목록: {0}</value>
+  </data>
+  <data name="project_people_move_gain_access" xml:space="preserve">
+    <value>접근할 수 있게 되는 사람: {0}</value>
+  </data>
+  <data name="project_people_move_lose_access" xml:space="preserve">
+    <value>접근할 수 없게 되는 사람: {0}</value>
+  </data>
+  <data name="project_people_names_and_more" xml:space="preserve">
+    <value>{0} 외 {1}명</value>
+  </data>
+  <data name="project_people_refused_agent" xml:space="preserve">
+    <value>에이전트는 프로젝트가 아니라 목록에 참여합니다</value>
+  </data>
+  <data name="project_people_refused_forbidden" xml:space="preserve">
+    <value>프로젝트 소유자나 관리자만 구성원을 변경할 수 있습니다</value>
+  </data>
+  <data name="project_people_refused_goals_only" xml:space="preserve">
+    <value>이 프로젝트는 한 목록의 목표만 담고 있어 사람을 추가할 수 없습니다</value>
+  </data>
+  <data name="project_people_refused_on_github" xml:space="preserve">
+    <value>이 보드의 구성원은 GitHub에서 결정합니다</value>
+  </data>
+  <data name="project_people_refused_owner_fixed" xml:space="preserve">
+    <value>프로젝트 소유자는 변경하거나 제거할 수 없으며 나갈 수도 없습니다</value>
+  </data>
+  <data name="project_people_remove_action" xml:space="preserve">
+    <value>{0}에서 제거</value>
+  </data>
+  <data name="project_people_remove_also_from_lists" xml:space="preserve">
+    <value>그 목록에서도 제거</value>
+  </data>
+  <data name="project_people_remove_loses_lists" xml:space="preserve">
+    <value>접근할 수 없게 되는 목록: {0}</value>
+  </data>
+  <data name="project_people_remove_not_removed" xml:space="preserve">
+    <value>아직 참여 중인 목록: {0}. 목록 관리자만 그곳에서 제거할 수 있습니다.</value>
+  </data>
+  <data name="project_people_remove_still_on" xml:space="preserve">
+    <value>계속 참여하는 목록: {0}</value>
+  </data>
   <data name="projects.Text" xml:space="preserve">
     <value>프로젝트</value>
   </data>
