@@ -252,6 +252,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::MarkAllNotificationsRead
         | Command::BeginSignIn { .. }
         | Command::CompleteSignIn { .. }
+        | Command::SignInWithGoogle { .. }
         | Command::CancelSignIn
         | Command::SignOut) => account::run(app, command).await,
         // ── Connections and credentials ──
