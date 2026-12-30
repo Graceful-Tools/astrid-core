@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>Compartilhe suas ideias com o mundo! Adicione tarefas - qualquer um pode ver esta lista pública.</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>Ainda não há tarefas aqui! Quando alguém adicionar uma, ela aparecerá aqui.</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>Comece a colaborar! Adicione uma tarefa para iniciar esta lista compartilhada.</value>
   </data>

@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>與世界分享你的想法！新增任務 - 所有人都能看到這個公開列表。</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>這裡還沒有任務！有人新增任務後，就會顯示在這裡。</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>開始協作吧！新增一個任務來啟動這個共享列表。</value>
   </data>

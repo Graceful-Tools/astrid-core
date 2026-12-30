@@ -16,6 +16,9 @@
 //! 5. **A list** is Public, else Shared (more than one member), else Personal; a list of no
 //!    known kind says `empty.default`, or `empty.default_no_name` with no name to say.
 //!
+//! **A viewer who may not add a task** (`canAdd: false`) is never asked for one (ADEV-1533): a line
+//! above that asks for a task becomes `empty.read_only`. The lines that ask for none stay.
+//!
 //! `art` is always `astrid`: the character beside a speech bubble. It is in the answer so a
 //! surface that later draws something else (a project's dashed box is the one to retire) is a
 //! change here and not a fork in a client.
@@ -97,8 +100,9 @@ pub struct Answer {
     pub show_add_prompt: bool,
 }
 
-const ALL_KEYS: [&str; 13] = [
+const ALL_KEYS: [&str; 14] = [
     "empty.filtered",
+    "empty.read_only",
     "empty.featured",
     "empty.today",
     "empty.my_tasks",
@@ -116,6 +120,21 @@ const ALL_KEYS: [&str; 13] = [
 /// Every key the rule asks a client to say.
 pub fn keys() -> Vec<&'static str> {
     ALL_KEYS.to_vec()
+}
+
+/// Whether a line asks the reader to add a task, which a viewer who may not add cannot do.
+///
+/// `empty.no_lists` asks for a list, not a task: a project with no lists has nowhere to add for
+/// anybody, its owner included, so `canAdd: false` there does not mean a read-only seat.
+fn asks_for_a_task(message_key: &str) -> bool {
+    !matches!(
+        message_key,
+        "empty.filtered"
+            | "empty.featured"
+            | "empty.my_tasks"
+            | "empty.not_in_list"
+            | "empty.no_lists"
+    )
 }
 
 /// What an empty list or project says.
@@ -153,6 +172,12 @@ pub fn decide(input: &Input) -> Answer {
             }
             None => "empty.default_no_name",
         }
+    };
+    let message_key = if !input.can_add && asks_for_a_task(message_key) {
+        list_name = None;
+        "empty.read_only"
+    } else {
+        message_key
     };
     let nowhere_to_add = input.surface == Surface::Project && input.list_count == 0;
     Answer {
@@ -314,6 +339,96 @@ mod tests {
         };
         assert!(!decide(&input).show_add_prompt);
         assert_eq!(decide(&input).art, "astrid");
+    }
+
+    #[test]
+    fn a_read_only_viewer_is_not_asked_for_a_task_adev_1533() {
+        let shared = Input {
+            member_count: 2,
+            ..list()
+        };
+        let public = Input {
+            public: true,
+            ..list()
+        };
+        let named = Input {
+            member_count: 0,
+            list_name: Some("Groceries".to_string()),
+            ..list()
+        };
+        let nameless = Input {
+            member_count: 0,
+            ..list()
+        };
+        let today = Input {
+            system: Some(SystemList::Today),
+            ..list()
+        };
+        let assigned = Input {
+            system: Some(SystemList::Assigned),
+            ..list()
+        };
+        let public_tasks = Input {
+            system: Some(SystemList::Public),
+            ..list()
+        };
+        let project = Input {
+            surface: Surface::Project,
+            list_count: 2,
+            ..list()
+        };
+        for input in [
+            list(),
+            shared,
+            public,
+            named,
+            nameless,
+            today,
+            assigned,
+            public_tasks,
+            project,
+        ] {
+            assert_ne!(key(&input), "empty.read_only", "{input:?}");
+            let answer = decide(&Input {
+                can_add: false,
+                ..input.clone()
+            });
+            assert_eq!(answer.message_key, "empty.read_only", "{input:?}");
+            assert_eq!(answer.list_name, None);
+            assert!(!answer.show_add_prompt);
+        }
+    }
+
+    #[test]
+    fn a_line_that_asks_for_no_task_stays_for_a_read_only_viewer_adev_1533() {
+        let my_tasks = Input {
+            system: Some(SystemList::MyTasks),
+            ..list()
+        };
+        let not_in_list = Input {
+            system: Some(SystemList::NotInList),
+            ..list()
+        };
+        let featured = Input {
+            featured: true,
+            ..list()
+        };
+        let filtered = Input {
+            filtered: true,
+            ..list()
+        };
+        // Nowhere to add yet is not a read-only seat: the owner of a new project gets this too.
+        let no_lists = Input {
+            surface: Surface::Project,
+            ..list()
+        };
+        for input in [my_tasks, not_in_list, featured, filtered, no_lists] {
+            let read_only = Input {
+                can_add: false,
+                ..input.clone()
+            };
+            assert_eq!(key(&read_only), key(&input), "{input:?}");
+        }
     }
 
     #[test]

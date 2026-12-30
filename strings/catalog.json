@@ -67,6 +67,7 @@
     "empty.personal": {},
     "empty.project": {},
     "empty.public": {},
+    "empty.read_only": {},
     "empty.shared": {},
     "empty.today": {},
     "failure.cache": {},

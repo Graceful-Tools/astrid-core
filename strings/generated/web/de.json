@@ -133,6 +133,7 @@
   "empty_personal": "Bereit, deine Gedanken festzuhalten? Tippe auf Aufgabe hinzufügen, um deine erste Aufgabe zu erstellen!",
   "empty_project": "Noch nichts in diesem Projekt! Füge eine Aufgabe hinzu, um loszulegen.",
   "empty_public": "Teile deine Ideen mit der Welt! Füge Aufgaben hinzu - jeder kann diese öffentliche Liste sehen.",
+  "empty_read_only": "Hier gibt es noch keine Aufgaben! Sobald jemand eine hinzufügt, erscheint sie hier.",
   "empty_shared": "Beginne zusammenzuarbeiten! Füge eine Aufgabe hinzu, um diese geteilte Liste zu starten.",
   "empty_today": "Nichts für heute geplant! Genieße die freie Zeit oder füge etwas Neues hinzu.",
   "empty_state_list_with_name": "Füllen wir \"{listName}\"! Füge deine erste Aufgabe hinzu.",

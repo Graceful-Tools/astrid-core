@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>Поделитесь идеями с миром! Добавьте задачи - этот список видят все.</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>Здесь пока нет задач! Когда кто-нибудь добавит задачу, она появится здесь.</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>Начните сотрудничать! Добавьте задачу, чтобы запустить этот общий список.</value>
   </data>

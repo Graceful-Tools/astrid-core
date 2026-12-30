@@ -225,6 +225,7 @@
     "agents.personal.work_from.only_me",
     "agents.personal.work_from.title",
     "empty.filtered",
+    "empty.read_only",
     "failure.cache",
     "failure.not_found",
     "failure.offline",

@@ -148,6 +148,8 @@ const AUTHORED = {
   'empty.project': 'Nothing in this project yet! Add a task to get it going.',
   // Tasks are there and a filter or a search hides them all (ADEV-1518). New words: no client had any.
   'empty.filtered': 'No matching tasks! Try changing your filters or search.',
+  // The viewer may not add a task here, so nothing asks for one (ADEV-1533). New words too.
+  'empty.read_only': 'No tasks here yet! When someone adds one, it will show up here.',
   // The comment bar's attach menu (ADEV-755). iOS's wording; decision and file are harvested.
   'comment_attach.camera': 'From Camera',
   'comment_attach.documents': 'From Documents',

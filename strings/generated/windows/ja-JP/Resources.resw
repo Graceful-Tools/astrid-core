@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>アイデアを世界と共有しましょう！タスクを追加 - 誰でもこの公開リストを見ることができます。</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>ここにはまだタスクがありません！誰かが追加すると、ここに表示されます。</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>コラボレーションを始めましょう！この共有リストを開始するためにタスクを追加してください。</value>
   </data>

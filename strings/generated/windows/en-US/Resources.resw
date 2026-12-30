@@ -1381,6 +1381,9 @@
   <data name="empty_public" xml:space="preserve">
     <value>Share your ideas with the world! Add tasks - anyone can see this public list.</value>
   </data>
+  <data name="empty_read_only" xml:space="preserve">
+    <value>No tasks here yet! When someone adds one, it will show up here.</value>
+  </data>
   <data name="empty_shared" xml:space="preserve">
     <value>Start collaborating! Add a task to get this shared list going.</value>
   </data>

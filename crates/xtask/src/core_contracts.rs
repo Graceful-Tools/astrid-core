@@ -5938,7 +5938,7 @@ fn empty_state_cases() -> Vec<Case> {
             "public/a-public-list-the-viewer-cannot-add-to-has-no-prompt",
             "emptyState",
             json!({ "kind": "emptyState", "surface": "list", "public": true, "memberCount": 1, "canAdd": false }),
-            answer("empty.public", false),
+            answer("empty.read_only", false),
         ),
         case(
             "featured/browsing-a-list-to-copy-it-has-no-prompt",
@@ -6044,6 +6044,55 @@ fn empty_state_cases() -> Vec<Case> {
             "emptyState",
             json!({ "kind": "emptyState", "surface": "list", "system": "myTasks", "filtered": false }),
             answer("empty.my_tasks", true),
+        ),
+        // ── The viewer may not add here (ADEV-1533) ─────────────────────────────────────────
+        case(
+            "read-only/a-shared-list-does-not-ask-for-a-task",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "memberCount": 3, "canAdd": false }),
+            answer("empty.read_only", false),
+        ),
+        case(
+            "read-only/a-member-who-may-add-is-still-asked",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "memberCount": 3, "canAdd": true }),
+            answer("empty.shared", true),
+        ),
+        case(
+            "read-only/a-list-of-no-known-kind-does-not-say-its-name",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "listName": "Groceries", "canAdd": false }),
+            answer("empty.read_only", false),
+        ),
+        case(
+            "read-only/a-system-list-that-asks-for-a-task-stops-asking",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "today", "canAdd": false }),
+            answer("empty.read_only", false),
+        ),
+        case(
+            "read-only/my-tasks-asks-for-nothing-and-keeps-its-line",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "system": "myTasks", "canAdd": false }),
+            answer("empty.my_tasks", false),
+        ),
+        case(
+            "read-only/a-featured-list-still-offers-the-copy",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "list", "public": true, "featured": true, "memberCount": 1, "canAdd": false }),
+            answer("empty.featured", false),
+        ),
+        case(
+            "read-only/a-project-does-not-ask-for-a-task",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 2, "canAdd": false }),
+            answer("empty.read_only", false),
+        ),
+        case(
+            "read-only/a-project-with-no-lists-still-asks-for-the-first",
+            "emptyState",
+            json!({ "kind": "emptyState", "surface": "project", "listCount": 0, "canAdd": false }),
+            answer("empty.no_lists", false),
         ),
     ]
 }

@@ -134,6 +134,7 @@
     <string name="empty_personal">¿Listo para capturar tus pensamientos? ¡Toca agregar tarea para crear tu primera tarea!</string>
     <string name="empty_project">¡Aún no hay nada en este proyecto! Agrega una tarea para ponerlo en marcha.</string>
     <string name="empty_public">¡Comparte tus ideas con el mundo! Agrega tareas - todos pueden ver esta lista pública.</string>
+    <string name="empty_read_only">¡Aún no hay tareas aquí! Cuando alguien agregue una, aparecerá aquí.</string>
     <string name="empty_shared">¡Comienza a colaborar! Agrega una tarea para iniciar esta lista compartida.</string>
     <string name="empty_today">¡Nada programado para hoy! Disfruta el tiempo libre o agrega algo nuevo.</string>
     <string name="empty_state_list_with_name">¡Llenemos \"%1$s\"! Agrega tu primera tarea para comenzar.</string>

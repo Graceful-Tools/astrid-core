@@ -134,6 +134,7 @@
     <string name="empty_personal">准备记录想法了吗？点击添加任务创建你的第一个任务！</string>
     <string name="empty_project">这个项目里还没有任何内容！添加一个任务来开始吧。</string>
     <string name="empty_public">与世界分享你的想法！添加任务 - 所有人都能看到这个公开列表。</string>
+    <string name="empty_read_only">这里还没有任务！有人添加任务后，就会显示在这里。</string>
     <string name="empty_shared">开始协作吧！添加一个任务来启动这个共享列表。</string>
     <string name="empty_today">今天没有安排！享受空闲时间，或添加新任务。</string>
     <string name="empty_state_list_with_name">让我们填满 \"%1$s\"！添加您的第一个任务开始吧。</string>
