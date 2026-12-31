@@ -669,6 +669,8 @@ pub(super) fn features(app: &App) -> Response {
         "projectMode": flag("project_mode"),
         "googleTasks": flag("google_tasks"),
         "taskCost": flag("task_cost"),
+        // Whether the people screens of a project, and of a list in one, are shown (web ADEV-1581).
+        "projectMembers": flag("project_members"),
         // Web ADEV-884. Not `flag`: that reads a missing key as off, and the server reads a
         // missing `public_lists` row as ON, so an older server must leave this null ("show").
         "publicLists": account

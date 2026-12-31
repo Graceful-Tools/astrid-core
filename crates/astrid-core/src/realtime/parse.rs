@@ -17,7 +17,8 @@
 //! Pure: a frame is a string in and an [`Event`] out, so every shape can be a test rather than
 //! something you reproduce by asking a colleague to edit a task.
 
-use crate::model::{ChatMessage, Comment, Task, TaskList};
+use crate::model::{ChatMessage, Comment, Project, Task, TaskList};
+use crate::services::project_members::ProjectMembers;
 
 /// A frame as it came off the wire, already split from the stream on the blank line.
 pub type Frame<'a> = &'a str;
@@ -58,6 +59,30 @@ pub enum EventKind {
     /// A list changed — its settings, or who is on it — and is fetched rather than taken from
     /// the event, whose row is thinner than the list (no favourite, no roster, no count).
     ListTouched(String),
+    /// Who is in a project changed (web ADEV-1581), told to somebody in it, or to the person who
+    /// left. The event carries ids alone, so the projects and the people are fetched.
+    ProjectPeopleTouched {
+        project_id: String,
+        list_ids: Vec<String>,
+    },
+    /// The same, told to somebody who is only on this one list and cannot read the project: the
+    /// list's own roster is fetched.
+    ListPeopleTouched(String),
+    /// What [`EventKind::ProjectPeopleTouched`] stands for once fetched.
+    ProjectPeople {
+        project_id: String,
+        list_ids: Vec<String>,
+        projects: Vec<Project>,
+        /// Every project was read, so one that is not in `projects` is gone.
+        whole: bool,
+        /// `None` when the project is gone for this account, or when this read alone failed.
+        people: Option<ProjectMembers>,
+    },
+    /// What [`EventKind::ListPeopleTouched`] stands for once fetched: the member read's answer.
+    ListPeople {
+        list_id: String,
+        answer: serde_json::Value,
+    },
     /// A task's thread changed and the event carries only a preview (an agent's reply).
     CommentsTouched(String),
     SettingsUpdated,
@@ -171,6 +196,18 @@ fn read(kind: &str, body: serde_json::Value) -> EventKind {
         | "list_admin_role_granted" => decoded(&body, "v1List")
             .map(EventKind::ListUpdated)
             .or_else(|| id_of(&body, "listId").map(EventKind::ListTouched)),
+        // A guest on one list is told its `listId`; the project's people are told `listIds`.
+        "project_member_added" | "project_member_updated" | "project_member_removed" => {
+            match id_of(&body, "listId") {
+                Some(list_id) => Some(EventKind::ListPeopleTouched(list_id)),
+                None => {
+                    id_of(&body, "projectId").map(|project_id| EventKind::ProjectPeopleTouched {
+                        project_id,
+                        list_ids: decode(body["listIds"].clone()).unwrap_or_default(),
+                    })
+                }
+            }
+        }
         // Both spellings are in the wild; they mean the same thing.
         // The web wraps the row beside the ids (`services/comment.service.ts`, the chat routes)
         // and names deletions by `commentId` / `messageId`. A bare row is read too.

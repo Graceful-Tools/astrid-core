@@ -2656,6 +2656,32 @@ async fn task_5375ed43_the_account_settings_carry_the_users_initials() {
     );
 }
 
+/// `features` carries `project_members` from the kept flags, so an app started with no connection
+/// knows whether to draw the two groups of people. Null until the server was ever asked.
+#[tokio::test]
+async fn project_members_is_kept_with_the_other_flags_adev_1637() {
+    let app = app_with(StubTransport::new());
+    let ask = json!({ "kind": "features" });
+    let never = call(&app, ask.clone()).await;
+    assert_eq!(never["ok"], true, "{never}");
+    assert_eq!(
+        never["value"].get("projectMembers"),
+        Some(&serde_json::Value::Null)
+    );
+    // An older server sends no such key, and has no such people.
+    for (kept, expected) in [
+        (r#"{"project_members":true}"#, true),
+        (r#"{"project_members":false}"#, false),
+        (r#"{"project_mode":true}"#, false),
+    ] {
+        app.store
+            .set_metadata("account.features", kept)
+            .expect("stores");
+        let offline = call(&app, ask.clone()).await;
+        assert_eq!(offline["value"]["projectMembers"], expected, "{kept}");
+    }
+}
+
 /// Web ADEV-884's `public_lists` flag, passed through as `publicLists` (Windows ADEV-892, task
 /// 01666956). Unlike the other named flags a missing key is NOT off: the server reads a missing row
 /// as on, so an older server's answer must leave the clients showing public lists.
