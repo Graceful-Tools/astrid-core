@@ -295,12 +295,53 @@ async fn a_lists_roster_has_the_projects_people_and_its_own_adev_1579() {
     assert_eq!(roster["onlyOnList"][0]["user"]["name"], "lou Name");
     assert_eq!(roster["leave"], "project");
     assert_eq!(value["canManageMembers"], true);
-    // The settings route still finds a list by its own seats (web ADEV-1580 changes that).
-    assert_eq!(value["canManageList"], false);
+    // The settings too, as the server's own route answers (row A6, ADEV-1625).
+    assert_eq!(value["canManageList"], true);
     assert_eq!(value["canDeleteList"], false);
     assert_eq!(value["canLeave"], false);
     // The list's own seats, as before.
     assert_eq!(ids(&value["members"]), ["pam", "gus"]);
+}
+
+/// Row A6 of web's `PROJECT_MEMBERSHIP.md`: a project's owner and admins change the settings of
+/// every list in it, with no seat on the list, and its default view is one of those settings.
+/// Deleting the list and moving it out of the project stay with the list's own seats (A8, M6).
+#[tokio::test]
+async fn a_projects_owner_and_admins_change_a_lists_settings_adev_1625() {
+    for (my_role, may) in [
+        ("owner", true),
+        ("admin", true),
+        ("member", false),
+        ("none", false),
+    ] {
+        let (app, _) = app_as(my_role, StubTransport::new());
+        let answer = call(&app, json!({ "kind": "listMembers", "listId": "web" })).await;
+        assert_eq!(answer["value"]["canManageList"], may, "{my_role}: {answer}");
+        assert_eq!(answer["value"]["canDeleteList"], false, "{my_role}");
+
+        // Asked before the default view is set, which queues a change to the list.
+        let moved = call(
+            &app,
+            json!({ "kind": "setListProject", "listId": "web", "projectId": null }),
+        )
+        .await;
+        assert_eq!(
+            moved["error"]["code"], "LIST_PROJECT_MOVE_FORBIDDEN",
+            "{my_role}: {moved}"
+        );
+
+        let sheet = call(&app, json!({ "kind": "filterOptions", "listId": "web" })).await;
+        assert_eq!(
+            sheet["value"]["canSetDefaultView"], may,
+            "{my_role}: {sheet}"
+        );
+        let set = call(
+            &app,
+            json!({ "kind": "setListDefaultView", "listId": "web" }),
+        )
+        .await;
+        assert_eq!(set["ok"], may, "{my_role}: {set}");
+    }
 }
 
 /// A guest on one list cannot see the project, so its people come with the list's member read, and
