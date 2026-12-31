@@ -4055,7 +4055,7 @@
           ]
         },
         "boardStates": {
-          "description": "The board's own columns, `[{ role, name, order }]`, for a reader outside its project (web\nADEV-1334). Sent by the single-list read and the live event, and only for a public list on\na board. **`None` means the server did not say**, which is what the list collection always\nanswers; `[]` means the board has no columns of its own. Free-form like\n[`crate::model::Project::custom_states`], and read only through\n[`crate::board::custom_states_of`], where a held project wins."
+          "description": "The board's own columns, `[{ role, name, order }]`, for a reader outside its project (web\nADEV-1334). Sent by the single-list read and the live event, for any list on a board, public\nor not (web ADEV-1624). **`None` means the server did not say**, which is what the list\ncollection always answers; `[]` means the board has no columns of its own. Free-form like\n[`crate::model::Project::custom_states`], and read only through\n[`crate::board::custom_states_of`], where a held project wins."
         },
         "color": {
           "type": [

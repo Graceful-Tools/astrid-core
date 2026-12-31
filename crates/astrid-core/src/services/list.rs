@@ -795,24 +795,49 @@ impl ListService {
     /// read, and nothing else (ADEV-1335). The list collection never sends them, so for a member
     /// of the list who is not in its project this is the read that names the board's columns.
     pub async fn public_list(&self, id: &str) -> Result<TaskList> {
+        let list = self.read_one(id).await?;
+        self.keep_board_states(&list)?;
+        Ok(list)
+    }
+
+    /// Ask the server for a cached list's `boardStates` and keep them, and nothing else from the
+    /// answer (ADEV-1630). Answers whether they changed.
+    pub async fn refresh_board_states(&self, id: &str) -> Result<bool> {
+        let list = self.read_one(id).await?;
+        self.keep_board_states(&list)
+    }
+
+    /// Put the answer's `boardStates` on the cached copy of the list, if there is one and it is
+    /// still on that board. Answers whether they changed.
+    fn keep_board_states(&self, list: &TaskList) -> Result<bool> {
+        if list.board_states.is_none() {
+            return Ok(false);
+        }
+        // Read and written in one transaction: this runs behind the person's own edits.
+        let kept = self.context.store.transaction(|connection| {
+            let Some(mut cached) = crate::store::list_in(connection, &list.id)? else {
+                return Ok(false);
+            };
+            if cached.project_id != list.project_id || cached.board_states == list.board_states {
+                return Ok(false);
+            }
+            cached.board_states = list.board_states.clone();
+            crate::store::upsert_list_in(connection, &cached)?;
+            Ok(true)
+        })?;
+        Ok(kept)
+    }
+
+    /// `GET /api/v1/lists/:id`, decoded and not cached.
+    async fn read_one(&self, id: &str) -> Result<TaskList> {
         let request = self.context.client.get(endpoints::list(id));
         let answer = self.context.client.send(request).await?;
         let list = answer.get("list").cloned().unwrap_or(answer);
-        let list: TaskList = serde_json::from_value(list).map_err(|error| {
+        serde_json::from_value(list).map_err(|error| {
             ServiceError::Api(crate::api::ApiError::Decode(format!(
-                "the public list could not be read: {error}"
+                "the list could not be read: {error}"
             )))
-        })?;
-        if list.board_states.is_some() {
-            if let Some(mut cached) = self.context.store.list(&list.id)? {
-                if cached.project_id == list.project_id && cached.board_states != list.board_states
-                {
-                    cached.board_states = list.board_states.clone();
-                    self.context.store.upsert_list(&cached)?;
-                }
-            }
-        }
-        Ok(list)
+        })
     }
 
     // ─── Insights (web AWTD-1329, AWTD-1333) ──────────────────────────────────────────────────
