@@ -56,7 +56,12 @@ pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
             .current_user_id()
             .ok()
             .flatten()
-            .is_some_and(|me| app.context.lists().can_set_default_view(&me, &list));
+            .is_some_and(|me| {
+                let projects = app.store.projects().unwrap_or_default();
+                app.context
+                    .lists()
+                    .can_set_default_view(&me, &list, &projects)
+            });
     // "Also in <list>" (ADEV-736): the other lists the viewer can see.
     let others = match app.context.lists().all() {
         Ok(lists) => lists,

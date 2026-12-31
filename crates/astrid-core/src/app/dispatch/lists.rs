@@ -328,7 +328,7 @@ pub(super) fn list_members(app: &App, list_id: &str) -> Response {
     let (can_manage_members, can_manage_list, can_delete) = match me.as_deref() {
         Some(me) => (
             lists.can_manage_members(me, &list, &projects),
-            lists.can_manage(me, &list),
+            lists.can_manage(me, &list, &projects),
             lists.can_delete(me, &list),
         ),
         None => (false, false, false),
@@ -692,7 +692,12 @@ fn set_default_view(app: &App, list_id: &str) -> Response {
         Some(me) => me,
         None => return Response::failed(Failure::unauthorized()),
     };
-    if !app.context.lists().can_set_default_view(&me, &list) {
+    let projects = app.store.projects().unwrap_or_default();
+    if !app
+        .context
+        .lists()
+        .can_set_default_view(&me, &list, &projects)
+    {
         return Response::failed(
             Failure::refused(403, "Only an owner or admin can set a list's default view")
                 .with_code(DEFAULT_VIEW_FORBIDDEN),

@@ -372,11 +372,12 @@ project's owner and members edit the tasks on its lists with no seat of their ow
 list model carries only `projectId`. So `applySelection` and the copy control (`rows::copy_only`)
 ask with `permissions::access_in`, which finds the project among the cached ones; the stateless
 `rows` and `copyOnly` take them as `projects`, and a caller that sends none gets the answer it got
-before. Two questions are deliberately left without the join, because the server decides them by
-the list's own seats: changing a list's settings, and moving it between projects (D68).
+before. One question is deliberately left without the join, because the server decides it by the
+list's own seats: moving a list between projects (D68).
 **Managing a list's people is asked with the join** (ADEV-1579), because the server's member routes
-are: see *The people in a project*, below. Settings follow once `PUT /api/v1/lists/{id}` does (web
-ADEV-1580); until then a project admin with no seat is told 404 there.
+are: see *The people in a project*, below. **So are its settings** (ADEV-1625), its default view
+included, since `PUT /api/v1/lists/{id}` loads the project too (web ADEV-1580): a project's owner
+and admins change them with no seat on the list. Deleting a list stays with its owner.
 **Adding a task is asked with the join too** (ADEV-1514, once the server accepted it in web
 ADEV-1508): `composer`, which takes `projects` the same way, the rows' `canAddTasks`, and
 `publicList`'s `canAddTask`. A read-only seat with no project role is still not offered it.

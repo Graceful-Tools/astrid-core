@@ -494,15 +494,14 @@ impl ListService {
         permissions::can_edit_task(user_id, task_creator_id, &access_in(list, projects))
     }
 
-    /// Whether the user may change the list's own settings.
-    pub fn can_manage(&self, user_id: &str, list: &TaskList) -> bool {
-        permissions::can_manage_list(user_id, &access_of(list))
+    /// Whether the user may change the list's own settings: asked with the list's project, found in
+    /// `projects`, whose owner and admins are admins of every list in it (ADEV-1625).
+    pub fn can_manage(&self, user_id: &str, list: &TaskList, projects: &[Project]) -> bool {
+        permissions::can_manage_list(user_id, &access_in(list, projects))
     }
 
-    /// Whether the user may change who is on the list: asked with the list's project, found in
-    /// `projects`, whose owner and admins are admins of every list in it (ADEV-1579). Its settings
-    /// ([`Self::can_manage`]) are still asked without, until the route that saves them is
-    /// (web ADEV-1580).
+    /// Whether the user may change who is on the list: asked with its project, as
+    /// [`Self::can_manage`] is (ADEV-1579).
     pub fn can_manage_members(&self, user_id: &str, list: &TaskList, projects: &[Project]) -> bool {
         permissions::can_manage_members(user_id, &access_in(list, projects))
     }
@@ -511,9 +510,15 @@ impl ListService {
         permissions::can_delete_list(user_id, &access_of(list))
     }
 
-    /// Whether the user may make their view this list's default for everyone (ADEV-694).
-    pub fn can_set_default_view(&self, user_id: &str, list: &TaskList) -> bool {
-        permissions::can_set_list_default_view(user_id, &access_of(list))
+    /// Whether the user may make their view this list's default for everyone (ADEV-694): one of the
+    /// list's settings, so asked with its project, as [`Self::can_manage`] is (ADEV-1625).
+    pub fn can_set_default_view(
+        &self,
+        user_id: &str,
+        list: &TaskList,
+        projects: &[Project],
+    ) -> bool {
+        permissions::can_set_list_default_view(user_id, &access_in(list, projects))
     }
 
     // ─── Writes ───────────────────────────────────────────────────────────────────────────────
@@ -1359,7 +1364,7 @@ mod tests {
             .expect("reads")
             .expect("stored");
         assert!(fixture.service.can_edit_tasks("local_me", &stored, &[]));
-        assert!(fixture.service.can_manage("local_me", &stored));
+        assert!(fixture.service.can_manage("local_me", &stored, &[]));
         let entries = journal::all(&fixture.store).expect("reads");
         assert!(entries[0].payload["body"].get("ownerId").is_none());
     }
