@@ -12,7 +12,7 @@
 
 use super::parse::{Event, EventKind};
 use crate::api::{endpoints, ApiClient, ApiError};
-use crate::model::{Comment, Task, TaskList};
+use crate::model::{Comment, Project, Task, TaskList};
 
 /// The events `event` stands for once its references are fetched. An event that already carries
 /// its row is itself. A fetch the server refuses as gone (403/404/410) becomes a deletion — for a
@@ -34,6 +34,15 @@ pub async fn resolve(client: &ApiClient, event: Event) -> Vec<Event> {
             Fetched::Gone => Some(EventKind::ListDeleted(id)),
             Fetched::Unknown => None,
         },
+        EventKind::ProjectPeopleTouched {
+            project_id,
+            list_ids,
+        } => project_people(client, project_id, list_ids).await,
+        EventKind::ListPeopleTouched(list_id) => client
+            .send(client.get(endpoints::list_members(&list_id)))
+            .await
+            .ok()
+            .map(|answer| EventKind::ListPeople { list_id, answer }),
         EventKind::CommentsTouched(task_id) => {
             let request = client.get(endpoints::task_comments(&task_id));
             let Ok(comments) = client
@@ -53,6 +62,37 @@ pub async fn resolve(client: &ApiClient, event: Event) -> Vec<Event> {
         other => Some(other),
     };
     kind.map(|kind| vec![Event { kind }]).unwrap_or_default()
+}
+
+/// The projects, because access to every list in one is decided from the people they carry; then the
+/// project's own people read, which has the invitations too. Whether this account is still in the
+/// project is the projects' to say: a refused people read can also mean the feature is off.
+async fn project_people(
+    client: &ApiClient,
+    project_id: String,
+    list_ids: Vec<String>,
+) -> Option<EventKind> {
+    let request = client.get(endpoints::PROJECTS);
+    let projects = client
+        .send_collection::<Project>(request, Some(endpoints::envelope::PROJECTS))
+        .await
+        .ok()?;
+    let whole = projects.skipped.is_empty();
+    let projects = projects.into_items();
+    let people = if projects.iter().any(|project| project.id == project_id) {
+        let request = client.get(endpoints::project_members(&project_id));
+        let answer = client.send(request).await.ok();
+        answer.and_then(|answer| serde_json::from_value(answer).ok())
+    } else {
+        None
+    };
+    Some(EventKind::ProjectPeople {
+        project_id,
+        list_ids,
+        projects,
+        whole,
+        people,
+    })
 }
 
 enum Fetched {

@@ -1860,7 +1860,15 @@ a second time.
 (D31): a removal that looked done while the person could still read every list would be worse than one
 that failed. `previewListMove`, `previewProjectDeletion` and `previewProjectDeparture` say who and what
 is affected first, from the cache. `listMembers` gained `roster`; its `members` is still the list's own
-seats.
+seats. `roster.projectName` is the cached project's, or for a guest who cannot read the project, the one
+the list's member read gave (ADEV-1637).
+
+**Live** (ADEV-1637), `project_member_added`, `project_member_updated` and `project_member_removed`
+carry ids alone, so the people are fetched and cached. Somebody in the project (`listIds`) hears
+`synced` with those lists, which a shell already re-reads its screen on; a guest on one list (`listId`)
+hears `list`. Whether this account is still in the project is what the projects read says, never a
+refused people read: that can also mean the feature is off. `features` answers `projectMembers`, the
+flag that shows any of this.
 
 ### D69 — an opened list's board is that list's cards (ADEV-3)
 

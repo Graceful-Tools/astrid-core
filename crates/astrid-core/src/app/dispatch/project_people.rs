@@ -8,7 +8,9 @@ use super::*;
 use crate::model::{Project, TaskList, User};
 use crate::permissions::access_of;
 use crate::project_people::{self, NamedList, ProjectKind};
-use crate::services::project_members::{lists_of, named, people_behind, ProjectMembers};
+use crate::services::project_members::{
+    lists_of, named, people_behind, project_name_behind, ProjectMembers,
+};
 
 pub(super) async fn run(app: &App, command: Command) -> Response {
     let service = app.context.project_members();
@@ -229,11 +231,8 @@ pub(super) fn list_roster(
             })
             .collect()
     };
-    let project = projects
-        .iter()
-        .find(|project| Some(&project.id) == list.project_id.as_ref());
     serde_json::json!({
-        "projectName": project.map(|project| &project.name),
+        "projectName": project_name_behind(&app.store, list, projects),
         "fromProject": rows(&roster.from_project),
         "onlyOnList": rows(&roster.only_on_list),
         "canAddToList": roster.can_add_to_list,

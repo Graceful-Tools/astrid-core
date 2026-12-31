@@ -65,6 +65,15 @@ fn offline() -> Result<crate::api::HttpResponse, crate::api::TransportError> {
     Err(crate::api::TransportError::Unreachable("offline".into()))
 }
 
+/// The projects read. Scripted as a fallback, because its path is a prefix of the members' one.
+fn projects_answer(projects: serde_json::Value) -> crate::api::HttpResponse {
+    crate::api::HttpResponse {
+        status: 200,
+        headers: vec![("content-type".into(), "application/json".into())],
+        body: json!({ "projects": projects }).to_string().into_bytes(),
+    }
+}
+
 fn sent(transport: &StubTransport, method: &str) -> (String, serde_json::Value) {
     let request = transport
         .requests()
@@ -130,14 +139,7 @@ async fn inviting_somebody_answers_the_new_people_and_their_invitation_adev_1579
                 "invitations": [invitation], "canManage": true,
             }),
         )
-        // The projects read. Not scripted by its path, which is a prefix of the members' one.
-        .fallback(Ok(crate::api::HttpResponse {
-            status: 200,
-            headers: vec![("content-type".into(), "application/json".into())],
-            body: json!({ "projects": [project("admin")] })
-                .to_string()
-                .into_bytes(),
-        }));
+        .fallback(Ok(projects_answer(json!([project("admin")]))));
     let (app, transport) = app_as("admin", transport);
     let answer = call(
         &app,
@@ -388,6 +390,192 @@ async fn a_guest_sees_the_projects_people_without_their_addresses_adev_1579() {
     app.store.upsert_list(&list).expect("stores");
     let moved = call(&app, json!({ "kind": "listMembers", "listId": "web" })).await;
     assert_eq!(moved["value"]["roster"]["fromProject"], json!([]));
+}
+
+/// The list's member read names the project for a guest, who cannot read the project itself, so the
+/// group is headed with its name (web ADEV-1582).
+#[tokio::test]
+async fn a_guests_roster_names_the_project_adev_1637() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/lists/web/members",
+        200,
+        json!({
+            "members": [{ "id": "me", "name": "Jon", "role": "member" }],
+            "projectMembers": [{ "user": person("boss"), "projectRole": "owner", "role": "admin" }],
+            "project": { "id": "p1", "name": "Alpha", "kind": "ordinary" },
+        }),
+    );
+    let (app, _) = app_as("none", transport);
+    let fetched = call(
+        &app,
+        json!({ "kind": "refreshListMembers", "listId": "web" }),
+    )
+    .await;
+    assert_eq!(
+        fetched["value"]["roster"]["projectName"], "Alpha",
+        "{fetched}"
+    );
+    let ask = json!({ "kind": "listMembers", "listId": "web" });
+    let cached = call(&app, ask.clone()).await;
+    assert_eq!(cached["value"]["roster"]["projectName"], "Alpha");
+    // Not once the list is in another project.
+    let mut list = app.store.list("web").expect("reads").expect("cached");
+    list.project_id = Some("p2".into());
+    app.store.upsert_list(&list).expect("stores");
+    let moved = call(&app, ask).await;
+    assert_eq!(
+        moved["value"]["roster"]["projectName"],
+        serde_json::Value::Null
+    );
+}
+
+/// One frame of the live stream, taken the way `realtime::stream::run` takes it.
+async fn receive(app: &App, kind: &str, data: serde_json::Value) -> Vec<crate::realtime::Change> {
+    let frame = format!("data: {}\n\n", json!({ "type": kind, "data": data }));
+    let event = crate::realtime::parse::parse(&frame).expect("parses");
+    crate::realtime::resolve::resolve(&app.client, event)
+        .await
+        .iter()
+        .filter_map(|event| app.realtime().apply_event(event))
+        .collect()
+}
+
+fn synced(list_ids: &[&str]) -> Vec<crate::realtime::Change> {
+    vec![crate::realtime::Change::Synced {
+        task_ids: Vec::new(),
+        list_ids: list_ids.iter().map(|id| id.to_string()).collect(),
+    }]
+}
+
+/// Somebody in the project hears that its people changed: both the project's screen and the roster
+/// of every list in it draw the new people from the cache, with no sync pass.
+#[tokio::test]
+async fn a_live_change_to_a_projects_people_is_shown_at_once_adev_1637() {
+    for kind in [
+        "project_member_added",
+        "project_member_updated",
+        "project_member_removed",
+    ] {
+        let mut now = project("admin");
+        now["members"] = json!([
+            { "userId": "me", "role": "admin", "user": person("me") },
+            { "userId": "zoe", "role": "admin", "user": person("zoe") },
+        ]);
+        let invitation = json!({ "id": "i1", "email": "new@example.com", "role": "member" });
+        let transport = StubTransport::new()
+            .push_json(
+                MEMBERS,
+                200,
+                json!({
+                    "members": [
+                        { "user": person("boss"), "role": "owner" },
+                        { "user": person("me"), "role": "admin" },
+                        { "user": person("zoe"), "role": "admin" },
+                    ],
+                    "invitations": [invitation],
+                }),
+            )
+            .fallback(Ok(projects_answer(json!([now]))));
+        let (app, _) = app_as("admin", transport);
+        let heard = receive(
+            &app,
+            kind,
+            json!({ "projectId": "p1", "listIds": ["web", "app"], "userId": "zoe", "role": "admin" }),
+        )
+        .await;
+        assert_eq!(heard, synced(&["web", "app"]), "{kind}");
+
+        let people = call(&app, json!({ "kind": "projectMembers", "projectId": "p1" })).await;
+        assert_eq!(ids(&people["value"]["members"]), ["boss", "me", "zoe"]);
+        assert_eq!(people["value"]["invitations"], json!([invitation]));
+        let list = call(&app, json!({ "kind": "listMembers", "listId": "app" })).await;
+        assert_eq!(
+            ids(&list["value"]["roster"]["fromProject"]),
+            ["boss", "me", "zoe"]
+        );
+    }
+}
+
+/// The people read can fail after the projects one worked. The projects carry the people too, so an
+/// older copy of them is not what the screen goes on showing.
+#[tokio::test]
+async fn a_live_change_is_shown_when_only_the_projects_read_works_adev_1637() {
+    let mut now = project("admin");
+    now["members"] = json!([{ "userId": "me", "role": "admin", "user": person("me") }]);
+    let before = json!({ "members": [
+        { "user": person("boss"), "role": "owner" },
+        { "user": person("me"), "role": "admin" },
+        { "user": person("pam"), "role": "member" },
+    ] });
+    let transport = StubTransport::new()
+        .push_json(MEMBERS, 200, before)
+        .push(MEMBERS, offline())
+        .fallback(Ok(projects_answer(json!([now]))));
+    let (app, _) = app_as("admin", transport);
+    call(
+        &app,
+        json!({ "kind": "refreshProjectMembers", "projectId": "p1" }),
+    )
+    .await;
+    receive(
+        &app,
+        "project_member_removed",
+        json!({ "projectId": "p1", "listIds": ["web"], "userId": "pam", "role": null }),
+    )
+    .await;
+    let people = call(&app, json!({ "kind": "projectMembers", "projectId": "p1" })).await;
+    assert_eq!(ids(&people["value"]["members"]), ["boss", "me"], "{people}");
+}
+
+/// Taken out of the project: it goes from this device. The lists go with their own events. Offline,
+/// nothing is guessed.
+#[tokio::test]
+async fn being_taken_out_of_a_project_live_removes_it_adev_1637() {
+    let gone = json!({ "projectId": "p1", "listIds": [], "userId": "me", "role": null });
+    let (app, transport) = app_as(
+        "member",
+        StubTransport::new().fallback(Ok(projects_answer(json!([])))),
+    );
+    let heard = receive(&app, "project_member_removed", gone.clone()).await;
+    assert_eq!(heard, synced(&[]));
+    assert!(app.store.projects().expect("reads").is_empty());
+    assert_eq!(
+        transport.requests().len(),
+        1,
+        "its people are not asked for"
+    );
+
+    let (app, _) = app_as("member", StubTransport::new().fallback(offline()));
+    assert_eq!(receive(&app, "project_member_removed", gone).await, []);
+    assert_eq!(app.store.projects().expect("reads").len(), 1);
+}
+
+/// A guest on one list is told about that list alone, and reads its roster again: they cannot read
+/// the project.
+#[tokio::test]
+async fn a_guest_hears_that_a_projects_people_changed_adev_1637() {
+    let transport = StubTransport::new().push_json(
+        "/api/v1/lists/web/members",
+        200,
+        json!({
+            "members": [{ "id": "me", "name": "Jon", "role": "member" }],
+            "projectMembers": [{ "user": person("zoe"), "projectRole": "member", "role": "member" }],
+            "project": { "id": "p1", "name": "Alpha", "kind": "ordinary" },
+        }),
+    );
+    let (app, transport) = app_as("none", transport);
+    let heard = receive(
+        &app,
+        "project_member_added",
+        json!({ "projectId": "p1", "listId": "web", "userId": "zoe", "role": "member" }),
+    )
+    .await;
+    assert_eq!(heard, [crate::realtime::Change::List("web".into())]);
+    assert_eq!(transport.requests().len(), 1);
+    let list = call(&app, json!({ "kind": "listMembers", "listId": "web" })).await;
+    let roster = &list["value"]["roster"];
+    assert_eq!(ids(&roster["fromProject"]), ["zoe"], "{list}");
+    assert_eq!(roster["projectName"], "Alpha");
 }
 
 /// Moving a list, deleting the project and taking somebody out each say first what they will do.

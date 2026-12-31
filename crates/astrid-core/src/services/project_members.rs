@@ -130,7 +130,18 @@ impl ProjectMembers {
 struct ListProjectPeople {
     /// The project they were read for: a list that has moved since is not in it.
     project_id: Option<String>,
+    /// Its name, which the reader cannot get from the project itself. An older server sends none.
+    #[serde(default)]
+    project_name: Option<String>,
     people: Vec<ProjectPersonRow>,
+}
+
+impl ListProjectPeople {
+    /// What was kept for the project `list` is in now.
+    fn behind(store: &Store, list: &TaskList) -> Option<Self> {
+        read::<Self>(store, &list_key(&list.id))
+            .filter(|kept| kept.project_id.is_some() && kept.project_id == list.project_id)
+    }
 }
 
 fn key(project_id: &str) -> String {
@@ -156,8 +167,26 @@ fn write<T: Serialize>(store: &Store, key: &str, value: &T) -> Result<()> {
     Ok(())
 }
 
+/// Keep a project's people: as `people` was read, or when it could not be, the ones the project
+/// carries, beside the invitations already known.
+pub(crate) fn keep_people(
+    store: &Store,
+    project: &Project,
+    people: Option<&ProjectMembers>,
+) -> Result<()> {
+    let key = key(&project.id);
+    let people = people.cloned().unwrap_or_else(|| ProjectMembers {
+        invitations: read::<ProjectMembers>(store, &key)
+            .unwrap_or_default()
+            .invitations,
+        ..ProjectMembers::of(project)
+    });
+    write(store, &key, &people)
+}
+
 /// Keep the `projectMembers` of a list's member read (`[{ user, projectRole, role }]`, web
-/// ADEV-1580). An older server sends none, and then nothing is known about them here.
+/// ADEV-1580) and the `project` they are in (`{ id, name, kind }`, web ADEV-1582). An older server
+/// sends neither, and then nothing is known about them here.
 pub(crate) fn keep_list_people(store: &Store, list: &TaskList, answer: &Value) -> Result<()> {
     let people = answer
         .get("projectMembers")
@@ -171,11 +200,13 @@ pub(crate) fn keep_list_people(store: &Store, list: &TaskList, answer: &Value) -
             })
         })
         .collect();
+    let project = |field: &str| Some(answer.get("project")?.get(field)?.as_str()?.to_string());
     write(
         store,
         &list_key(&list.id),
         &ListProjectPeople {
-            project_id: list.project_id.clone(),
+            project_id: project("id").or_else(|| list.project_id.clone()),
+            project_name: project("name"),
             people,
         },
     )
@@ -194,14 +225,27 @@ pub(crate) fn people_behind(
         .find(|project| project.id == project_id && project.members.is_some())
         .map(ProjectMembers::of);
     cached.or_else(|| {
-        read::<ListProjectPeople>(store, &list_key(&list.id))
-            .filter(|kept| kept.project_id.as_deref() == Some(project_id))
+        ListProjectPeople::behind(store, list)
             .filter(|kept| !kept.people.is_empty())
             .map(|kept| ProjectMembers {
                 members: kept.people,
                 invitations: Vec::new(),
             })
     })
+}
+
+/// The name of the project `list` is in: the cached project's, or for a guest on one list, the one
+/// its member read gave.
+pub(crate) fn project_name_behind(
+    store: &Store,
+    list: &TaskList,
+    projects: &[Project],
+) -> Option<String> {
+    projects
+        .iter()
+        .find(|project| Some(&project.id) == list.project_id.as_ref())
+        .map(|project| project.name.clone())
+        .or_else(|| ListProjectPeople::behind(store, list)?.project_name)
 }
 
 /// A project's lists as the rules take them. Its board columns are left out: they are the project's

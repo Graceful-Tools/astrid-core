@@ -1683,7 +1683,8 @@ pub enum Command {
     /// Per installation rather than per account — a laptop in the evening and a desktop under an
     /// office light are different questions. See [`crate::theme`].
     /// This user's feature flags, from the cache: `projectMode`, `googleTasks`, `taskCost`,
-    /// each `true`, `false`, or null when the server has never been asked (web task AWTD-566).
+    /// `projectMembers`, each `true`, `false`, or null when the server has never been asked (web
+    /// task AWTD-566).
     /// `publicLists` (web ADEV-884) is null also when the server sent no `public_lists` key,
     /// which the server reads as on.
     Features,

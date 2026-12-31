@@ -16,6 +16,7 @@ use crate::api::endpoints;
 use crate::model::{ListMember, Privacy, Project, TaskList};
 use crate::outbox::{self, journal, kind};
 use crate::permissions::{self, access_in, access_of, ListRole};
+use crate::store::Store;
 
 /// An edit to a list. Doubly optional where clearing is possible, for the reason given on
 /// [`super::TaskChanges`].
@@ -307,6 +308,23 @@ impl ListChanges {
         }
         serde_json::Value::Object(body)
     }
+}
+
+/// Keep a list's member read on the cached list, with the project people it names. Answers the list's
+/// own members.
+pub(crate) fn keep_roster(store: &Store, list_id: &str, answer: &Value) -> Result<Vec<ListMember>> {
+    let (members, invitations) = super::members::read_roster(
+        list_id,
+        answer.get(endpoints::envelope::MEMBERS).unwrap_or(answer),
+    );
+    if let Some(mut list) = store.list(list_id)? {
+        list.list_members = Some(members.clone());
+        list.invitations = Some(invitations);
+        let list = super::members::with_pending_applied(store, list);
+        store.upsert_list(&list)?;
+        super::project_members::keep_list_people(store, &list, answer)?;
+    }
+    Ok(members)
 }
 
 pub struct ListService {
@@ -1124,17 +1142,7 @@ impl ListService {
             .get("user_role")
             .and_then(|role| role.as_str())
             .map(str::to_string);
-        let (members, invitations) = super::members::read_roster(
-            list_id,
-            answer.get(endpoints::envelope::MEMBERS).unwrap_or(&answer),
-        );
-        if let Some(mut list) = self.context.store.list(list_id)? {
-            list.list_members = Some(members.clone());
-            list.invitations = Some(invitations);
-            let list = super::members::with_pending_applied(&self.context.store, list);
-            self.context.store.upsert_list(&list)?;
-            super::project_members::keep_list_people(&self.context.store, &list, &answer)?;
-        }
+        let members = keep_roster(&self.context.store, list_id, &answer)?;
         Ok((members, viewer_role))
     }
 

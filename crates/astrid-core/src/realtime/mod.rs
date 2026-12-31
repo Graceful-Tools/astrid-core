@@ -111,6 +111,29 @@ pub fn apply(store: &Store, event: &Event) -> Option<Change> {
             store.delete_list(id).ok()?;
             Some(Change::List(id.clone()))
         }
+        // Said as `Synced`: every shell already re-reads what is on screen on it, a project's
+        // people included, and it names the lists whose rosters moved.
+        EventKind::ProjectPeople {
+            project_id,
+            list_ids,
+            projects,
+            whole,
+            people,
+        } => {
+            crate::services::board::keep_projects(store, projects, *whole).ok()?;
+            if let Some(project) = projects.iter().find(|project| project.id == *project_id) {
+                crate::services::project_members::keep_people(store, project, people.as_ref())
+                    .ok()?;
+            }
+            Some(Change::Synced {
+                task_ids: Vec::new(),
+                list_ids: list_ids.clone(),
+            })
+        }
+        EventKind::ListPeople { list_id, answer } => {
+            crate::services::list::keep_roster(store, list_id, answer).ok()?;
+            Some(Change::List(list_id.clone()))
+        }
         EventKind::CommentAdded(comment) => {
             store.upsert_comments(std::slice::from_ref(comment)).ok()?;
             Some(Change::Comments(comment.task_id.clone()))
@@ -151,9 +174,11 @@ pub fn apply(store: &Store, event: &Event) -> Option<Change> {
         // A heartbeat means the connection is alive, which is worth nothing to a reader.
         // Resolved by the stream (it has the client) into the event they stand for; nothing
         // to apply as they are.
-        EventKind::TaskTouched(_) | EventKind::ListTouched(_) | EventKind::CommentsTouched(_) => {
-            None
-        }
+        EventKind::TaskTouched(_)
+        | EventKind::ListTouched(_)
+        | EventKind::ProjectPeopleTouched { .. }
+        | EventKind::ListPeopleTouched(_)
+        | EventKind::CommentsTouched(_) => None,
         EventKind::Connected | EventKind::Ping => None,
         // An event from a newer server. Not an error: the next sync pass will carry whatever it
         // was about.

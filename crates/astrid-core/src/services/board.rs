@@ -28,6 +28,7 @@ use super::{Context, Result, ServiceError};
 use crate::api::endpoints;
 use crate::board::{self, CustomState, ReorderDirection, StateError, StateWrite};
 use crate::model::Project;
+use crate::store::Store;
 
 /// A 404 from the statuses route is the server not having it yet, and should read that way
 /// rather than as "not found" beside a column somebody can see.
@@ -94,6 +95,22 @@ fn read_board_rows(answer: &serde_json::Value) -> Result<Option<Vec<String>>> {
             .map(Some)
             .map_err(|error| crate::api::ApiError::Decode(error.to_string()).into()),
     }
+}
+
+/// Cache a projects read. When it is `whole`, a project it no longer includes goes. A read with a row
+/// that would not decode is not: that row is not a deletion, so nothing is dropped on a guess.
+pub(crate) fn keep_projects(store: &Store, projects: &[Project], whole: bool) -> Result<()> {
+    if whole {
+        let fetched: std::collections::HashSet<&str> =
+            projects.iter().map(|project| project.id.as_str()).collect();
+        for cached in store.projects()? {
+            if !fetched.contains(cached.id.as_str()) {
+                store.delete_project(&cached.id)?;
+            }
+        }
+    }
+    store.upsert_projects(projects)?;
+    Ok(())
 }
 
 pub struct BoardService {
@@ -241,21 +258,9 @@ impl BoardService {
                 Some(endpoints::envelope::PROJECTS),
             )
             .await?;
-        if !projects.skipped.is_empty() {
-            // A row that would not decode is not a deletion: keep the cache rather than guess.
-            let items = projects.into_items();
-            self.context.store.upsert_projects(&items)?;
-            return Ok(items.len());
-        }
+        let whole = projects.skipped.is_empty();
         let items = projects.into_items();
-        let fetched: std::collections::HashSet<&str> =
-            items.iter().map(|project| project.id.as_str()).collect();
-        for cached in self.context.store.projects()? {
-            if !fetched.contains(cached.id.as_str()) {
-                self.context.store.delete_project(&cached.id)?;
-            }
-        }
-        self.context.store.upsert_projects(&items)?;
+        keep_projects(&self.context.store, &items, whole)?;
         Ok(items.len())
     }
 
