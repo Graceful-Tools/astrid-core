@@ -310,8 +310,7 @@ pub fn parse_custom_states(raw: Option<&serde_json::Value>) -> Vec<CustomState> 
 }
 
 /// A board's `customStates` as this client can know them (ADEV-1335): the project's when it holds
-/// the project, even one with none, and otherwise the `boardStates` a public list on that board
-/// brought. The server sends projects only to their members, so the list is all an outsider has.
+/// the project, even one with none, and otherwise the `boardStates` a list on that board brought. The server sends projects only to their members, so the list is all an outsider has.
 ///
 /// Where several lists of the board brought them, the most recently updated list answers, so every
 /// surface that asks about one board is told the same thing.

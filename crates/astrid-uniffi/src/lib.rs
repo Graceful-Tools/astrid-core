@@ -199,9 +199,9 @@ impl CoreClient {
     /// to it.
     ///
     /// `background` starts the loops that keep the app current without being asked —
-    /// [`LoopSet::ALL`]: the sync pass, the Outbox delivery, the live stream, due reminders and the
-    /// Google mirror, the same five on every platform. A test, and a UI-test build that must never
-    /// reach the network, passes `false`.
+    /// [`LoopSet::ALL`]: the sync pass, the Outbox delivery, the live stream, due reminders, the
+    /// Google mirror and the read behind an opened list, the same on every platform. A test, and a
+    /// UI-test build that must never reach the network, passes `false`.
     #[uniffi::constructor]
     pub fn start(
         config_json: String,

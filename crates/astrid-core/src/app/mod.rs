@@ -30,6 +30,7 @@
 pub mod background;
 mod command;
 mod dispatch;
+pub mod opened_lists;
 /// The wire as a JSON Schema. Only under `schema`, which no shipped client turns on — see the
 /// module note and `crates/astrid-rules/Cargo.toml`.
 #[cfg(feature = "schema")]
@@ -173,6 +174,8 @@ pub struct App {
     /// added here took up to a minute to exist anywhere else — an offline-first design behaving,
     /// while online, like an offline one.
     pub(crate) outbox_nudge: Arc<tokio::sync::Notify>,
+    /// The lists a shell is drawing, for [`opened_lists::opened_lists_loop`] to read (ADEV-1630).
+    pub(crate) opened_lists: opened_lists::OpenedLists,
     /// The one editing session (`astrid-web/docs/PRODUCT_CONTRACT.md` §6): at most one editor open
     /// across the whole window, stepped by the `beginEditing` / `endEditing` / `cancelEditing` /
     /// `commitAllEditing` commands. Held here rather than in the shell so the rule is the core's
@@ -255,6 +258,7 @@ impl App {
             clock,
             attachment_cache,
             outbox_nudge: Arc::new(tokio::sync::Notify::new()),
+            opened_lists: Default::default(),
             editing: std::sync::Mutex::new(crate::editing::Session::IDLE),
         })
     }
@@ -356,8 +360,12 @@ impl App {
     /// is already ready.
     pub async fn run(&self, command: Command) -> Response {
         let epoch = self.store.session().epoch();
+        let drawn = opened_lists::drawn_list(&command).map(str::to_string);
         let response = dispatch::run(self, command).await;
         self.announce_new_account(epoch);
+        if let Some(list_id) = drawn {
+            self.opened_lists.note(list_id);
+        }
         // Whatever the command was, if the journal has something waiting the delivery loop
         // should hear about it now. One indexed lookup on a table that is pruned hourly; cheaper
         // than teaching every write arm to ring the bell, and impossible to forget.

@@ -1,7 +1,12 @@
-//! A public list's board for somebody outside its project (ADEV-1335): the server sends projects
-//! only to their members, so the columns come from the `boardStates` the list brings.
+//! A list's board for somebody outside its project (ADEV-1335; private lists, ADEV-1630): the
+//! server sends projects only to their members, so the columns come from the `boardStates` the
+//! list brings.
+
+use std::sync::{Arc, Mutex};
 
 use super::*;
+use crate::app::background::LoopSet;
+use crate::app::opened_lists::OPENED_LIST_FRESH;
 
 /// A public list on a board nobody here is in the project of. `extra` lands over it.
 fn outsiders_list(extra: serde_json::Value) -> crate::model::TaskList {
@@ -130,19 +135,20 @@ async fn adev_1335_a_list_without_board_states_keeps_the_cached_ones() {
     assert_eq!(column_names(&app).await, BUILT_IN);
 }
 
-/// The states are one project's, and a public list's. Neither a move to another board nor a list
-/// made private keeps them.
+/// The states are one project's, so a move to another board drops them. Who may see the list has
+/// nothing to do with it (ADEV-1630).
 #[tokio::test]
 async fn adev_1335_board_states_do_not_outlive_their_board() {
-    for change in [
-        json!({ "projectId": "p2" }),
-        json!({ "privacy": "PRIVATE" }),
+    for (change, columns) in [
+        (json!({ "projectId": "p2" }), BUILT_IN.as_slice()),
+        (json!({ "privacy": "PRIVATE" }), WITH_REVIEW.as_slice()),
+        (json!({ "privacy": "SHARED" }), WITH_REVIEW.as_slice()),
     ] {
         let app = app_with_review();
         app.store
             .upsert_list(&outsiders_list(change.clone()))
             .expect("stores");
-        assert_eq!(column_names(&app).await, BUILT_IN, "{change}");
+        assert_eq!(column_names(&app).await, columns, "{change}");
     }
 
     // Moved from this device, before the server has answered.
@@ -180,4 +186,148 @@ async fn adev_1335_opening_a_public_list_refreshes_a_cached_ones_columns() {
     assert_eq!(column_names(&app).await, WITH_REVIEW);
     let cached = app.store.list("l1").expect("reads").expect("cached");
     assert_eq!(cached.name, "Mine", "only the columns are taken");
+}
+
+// ─── Opening a list this account is on, without being in its project (ADEV-1630) ──────────────
+
+/// A signed-in app holding a private list on a board whose project it was never sent, with the
+/// loop that reads opened lists running.
+fn app_on_one_private_list(
+    transport: StubTransport,
+) -> (Arc<App>, crate::app::background::BackgroundLoops) {
+    let app = App::with_parts(
+        &Config {
+            cache_path: ":memory:".into(),
+            base_url: "https://astrid.cc".into(),
+            platform: Default::default(),
+            url_scheme: crate::app::DEFAULT_URL_SCHEME.into(),
+            handoff_client_id: None,
+            app_version: None,
+        },
+        Arc::new(crate::platform::MemorySecureStore::with(
+            crate::platform::SESSION_COOKIE_KEY,
+            "next-auth.session-token=abc",
+        )),
+        Arc::new(transport),
+        Arc::new(crate::platform::FixedClock::parsed("2026-09-07T12:00:00Z")),
+    )
+    .expect("starts");
+    app.store
+        .upsert_list(&outsiders_list(
+            json!({ "name": "Mine", "privacy": "PRIVATE" }),
+        ))
+        .expect("stores");
+    let app = Arc::new(app);
+    let loops = app.start_background(
+        &tokio::runtime::Handle::current(),
+        LoopSet {
+            opened_lists: true,
+            ..LoopSet::NONE
+        },
+    );
+    (app, loops)
+}
+
+fn private_answer(states: serde_json::Value) -> serde_json::Value {
+    json!({ "list": {
+        "id": "l1", "name": "From the server", "privacy": "PRIVATE", "ownerId": "them",
+        "projectId": "p1", "boardStates": states
+    } })
+}
+
+fn list_reads(recorded: &Mutex<Vec<crate::api::HttpRequest>>) -> usize {
+    let requests = recorded.lock().expect("lock");
+    requests
+        .iter()
+        .filter(|request| request.url.ends_with("/api/v1/lists/l1"))
+        .count()
+}
+
+/// Let the loop take its turns. No time passes.
+async fn settle() {
+    for _ in 0..32 {
+        tokio::task::yield_now().await;
+    }
+}
+
+/// Whichever read a shell draws the list with, the columns arrive behind it: the drawing waits for
+/// nothing, the shell hears which list moved, and drawing it again asks nobody.
+#[tokio::test(start_paused = true)]
+async fn adev_1630_opening_a_private_list_fetches_its_boards_columns() {
+    for open in ["board", "rowsForList", "listMembers"] {
+        let transport = StubTransport::new()
+            .push_json("/api/v1/lists/l1", 200, private_answer(review_state()))
+            .push_json("/api/v1/lists/l1", 200, private_answer(json!([])));
+        let recorded = transport.recorded.clone();
+        let (app, _loops) = app_on_one_private_list(transport);
+        let heard = Arc::new(Mutex::new(Vec::new()));
+        let listener = heard.clone();
+        app.realtime()
+            .on_change(move |change| listener.lock().expect("lock").push(change.clone()));
+
+        call(&app, json!({ "kind": open, "listId": "l1" })).await;
+        assert_eq!(list_reads(&recorded), 0, "{open}: drawing did not wait");
+        settle().await;
+        assert_eq!(list_reads(&recorded), 1, "{open}");
+        assert_eq!(
+            heard.lock().expect("lock").as_slice(),
+            &[crate::realtime::Change::Synced {
+                task_ids: Vec::new(),
+                list_ids: vec!["l1".into()],
+            }],
+            "{open}"
+        );
+        assert_eq!(column_names(&app).await, WITH_REVIEW, "{open}");
+        let cached = app.store.list("l1").expect("reads").expect("cached");
+        assert_eq!(cached.name, "Mine", "{open}: only the columns are taken");
+        settle().await;
+        assert_eq!(list_reads(&recorded), 1, "{open}: a redraw asks nobody");
+
+        // Opened again a while later, by when the columns may have changed.
+        tokio::time::sleep(OPENED_LIST_FRESH).await;
+        call(&app, json!({ "kind": open, "listId": "l1" })).await;
+        settle().await;
+        assert_eq!(list_reads(&recorded), 2, "{open}: asked again");
+        assert_eq!(column_names(&app).await, BUILT_IN, "{open}");
+    }
+}
+
+/// Somebody in the project holds the fuller answer, and a list on no board has no columns to ask
+/// for.
+#[tokio::test(start_paused = true)]
+async fn adev_1630_a_list_whose_columns_are_known_is_not_read() {
+    let transport = StubTransport::new();
+    let recorded = transport.recorded.clone();
+    let (app, _loops) = app_on_one_private_list(transport);
+    app.store
+        .upsert_projects(&[
+            serde_json::from_value(json!({ "id": "p1", "name": "Work" })).expect("a project"),
+        ])
+        .expect("stores");
+    app.store
+        .upsert_list(&crate::model::TaskList::new("plain", "No board"))
+        .expect("stores");
+    for list in ["l1", "plain", "not-here"] {
+        call(&app, json!({ "kind": "rowsForList", "listId": list })).await;
+    }
+    settle().await;
+    assert!(recorded.lock().expect("lock").is_empty());
+}
+
+/// A read that failed is not an answer: the columns stay as they were and the next drawing asks
+/// again.
+#[tokio::test(start_paused = true)]
+async fn adev_1630_a_failed_read_is_asked_again_by_the_next_drawing() {
+    let transport = StubTransport::new()
+        .push_json("/api/v1/lists/l1", 500, json!({ "error": "no" }))
+        .push_json("/api/v1/lists/l1", 200, private_answer(review_state()));
+    let recorded = transport.recorded.clone();
+    let (app, _loops) = app_on_one_private_list(transport);
+    assert_eq!(column_names(&app).await, BUILT_IN);
+    settle().await;
+    assert_eq!(list_reads(&recorded), 1);
+    assert_eq!(column_names(&app).await, BUILT_IN);
+    settle().await;
+    assert_eq!(list_reads(&recorded), 2);
+    assert_eq!(column_names(&app).await, WITH_REVIEW);
 }

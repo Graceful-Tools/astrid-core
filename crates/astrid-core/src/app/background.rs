@@ -436,6 +436,8 @@ pub struct LoopSet {
     pub external: bool,
     /// The live-update stream, kept connected.
     pub realtime: bool,
+    /// The read behind an opened list, for its board's columns (ADEV-1630).
+    pub opened_lists: bool,
 }
 
 impl LoopSet {
@@ -446,6 +448,7 @@ impl LoopSet {
         reminders: true,
         external: true,
         realtime: true,
+        opened_lists: true,
     };
 
     /// None of them, for a harness that wants an app that does nothing until it is asked.
@@ -455,6 +458,7 @@ impl LoopSet {
         reminders: false,
         external: false,
         realtime: false,
+        opened_lists: false,
     };
 
     /// How many loops this set starts.
@@ -465,6 +469,7 @@ impl LoopSet {
             self.reminders,
             self.external,
             self.realtime,
+            self.opened_lists,
         ]
         .into_iter()
         .filter(|started| *started)
@@ -549,6 +554,12 @@ pub fn start(app: &Arc<App>, handle: &tokio::runtime::Handle, loops: LoopSet) ->
     }
     if loops.external {
         handle.spawn(external_loop(app.clone(), keep_going!(), EXTERNAL_INTERVAL));
+    }
+    if loops.opened_lists {
+        handle.spawn(super::opened_lists::opened_lists_loop(
+            app.clone(),
+            keep_going!(),
+        ));
     }
     if loops.realtime {
         let app = app.clone();
@@ -1257,8 +1268,9 @@ mod tests {
     fn every_loop_is_in_the_shared_policy() {
         let all = LoopSet::ALL;
         assert!(all.sync && all.outbox && all.reminders && all.external && all.realtime);
-        assert_eq!(all.count(), 5);
-        assert_eq!(LoopSet::default().count(), 5);
+        assert!(all.opened_lists);
+        assert_eq!(all.count(), 6);
+        assert_eq!(LoopSet::default().count(), 6);
         assert_eq!(LoopSet::NONE.count(), 0);
     }
 
@@ -1270,7 +1282,7 @@ mod tests {
         let app = app_with(StubTransport::new(), Arc::new(MemorySecureStore::new()));
 
         let loops = app.start_background(&tokio::runtime::Handle::current(), LoopSet::ALL);
-        assert_eq!(loops.started(), 5);
+        assert_eq!(loops.started(), 6);
         assert!(loops.is_running());
 
         loops.stop();
