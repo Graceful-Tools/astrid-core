@@ -187,9 +187,10 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::ReminderShown { .. }
         | Command::SnoozeReminder { .. }) => reminders::run(app, command),
         // ── List filters ──
-        command @ (Command::FilterOptions { .. } | Command::SetFilter { .. }) => {
-            list_filters::run(app, command).await
-        }
+        command @ (Command::FilterOptions { .. }
+        | Command::SetFilter { .. }
+        | Command::FilteredLine { .. }
+        | Command::ClearFilters { .. }) => list_filters::run(app, command).await,
         // ── The account, its agents and its integrations ──
         command @ (Command::IsSignedIn
         | Command::CurrentUser

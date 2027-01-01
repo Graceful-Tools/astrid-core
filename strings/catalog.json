@@ -93,6 +93,61 @@
       ]
     },
     "filter.states.title": {},
+    "filtered.assigned_by.me": {},
+    "filtered.assigned_by.others": {},
+    "filtered.assigned_by.person": {
+      "args": [
+        "name"
+      ]
+    },
+    "filtered.assignee.me": {},
+    "filtered.assignee.others": {},
+    "filtered.assignee.person": {
+      "args": [
+        "name"
+      ]
+    },
+    "filtered.clear": {},
+    "filtered.clear_sentence": {},
+    "filtered.completion.all": {},
+    "filtered.due.this_month": {},
+    "filtered.due.this_week": {},
+    "filtered.due.today": {},
+    "filtered.label": {},
+    "filtered.more": {
+      "args": [
+        "first",
+        "count"
+      ]
+    },
+    "filtered.priority.high": {},
+    "filtered.priority.highest": {},
+    "filtered.priority.low": {},
+    "filtered.priority.medium": {},
+    "filtered.repeating.custom": {},
+    "filtered.sentence.more": {
+      "args": [
+        "first",
+        "count"
+      ]
+    },
+    "filtered.sentence.one": {
+      "args": [
+        "first"
+      ]
+    },
+    "filtered.sentence.two": {
+      "args": [
+        "first",
+        "second"
+      ]
+    },
+    "filtered.two": {
+      "args": [
+        "first",
+        "second"
+      ]
+    },
     "format.ordinal": {
       "args": [
         "count"

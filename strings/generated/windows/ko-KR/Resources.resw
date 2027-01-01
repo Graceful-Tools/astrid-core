@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>반복 안 함</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>내가 할당함</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>다른 사람이 할당함</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>{0}이(가) 할당함</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>나에게 할당됨</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>다른 사람에게 할당됨</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>{0}에게 할당됨</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>지우기</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>필터 지우기</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>할 일 + 완료된 모든 작업</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>이번 달 마감</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>이번 주 마감</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>오늘 마감</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>필터 적용됨:</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + {1}개 더</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>높은 우선순위</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>가장 높은 우선순위</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>낮은 우선순위</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>중간 우선순위</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>사용자 지정 반복</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>필터가 켜져 있습니다: {0} 외 {1}개.</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>필터가 켜져 있습니다: {0}.</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>필터가 켜져 있습니다: {0} 및 {1}.</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>전체</value>
   </data>

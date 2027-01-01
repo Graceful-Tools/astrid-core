@@ -27,6 +27,7 @@ chatMessages
 checkOAuthClientDraft
 clearCache
 clearContacts
+clearFilters
 clipboardPaste
 commentSuggestions
 comments
@@ -78,6 +79,7 @@ featuredRows
 features
 feedbackListId
 filterOptions
+filteredLine
 forgetChatMessage
 getListGoalLinks
 getListGoals

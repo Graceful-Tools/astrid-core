@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>繰り返さない</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>自分が割り当て</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>他の人が割り当て</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>{0}が割り当て</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>自分が担当</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>他の人が担当</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>{0}が担当</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>未完了 + すべての完了済み</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>今月が期限</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>今週が期限</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>今日が期限</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>フィルター中:</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + 他{1}件</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>優先度: 高</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>優先度: 最高</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>優先度: 低</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>優先度: 中</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>カスタムの繰り返し</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>フィルターがオンです: {0}、他{1}件。</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>フィルターがオンです: {0}。</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>フィルターがオンです: {0}と{1}。</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>すべて</value>
   </data>

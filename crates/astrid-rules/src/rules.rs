@@ -639,6 +639,23 @@ pub enum Rule {
         #[serde(default)]
         wide: bool,
     },
+    /// The "Filtered" line under a header: which filters are on, in words, and what Clear does —
+    /// [`crate::rows::filtered_line::line`] (ADEV-1706). Answers `null` where there is no line.
+    /// `list` is the list as saved for this person; for a project or My Tasks, its saved view in a
+    /// list's shape (`project-view`, `virtual:my-tasks`). `live` is the filters on screen where the
+    /// shell holds some it has not saved. `lists` and `customStates` are as for
+    /// [`Rule::ListFilterOptions`]; a project passes its own lists.
+    FilteredLine {
+        list: Box<crate::model::TaskList>,
+        #[serde(default)]
+        live: Option<Box<crate::model::TaskList>>,
+        #[serde(default)]
+        view: crate::surface_header::View,
+        #[serde(default)]
+        lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        custom_states: Option<serde_json::Value>,
+    },
     /// The board's Done-since periods, the week they count in and, given the person's local
     /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
     /// filter option sets are `listFilterOptions`.
@@ -1994,6 +2011,21 @@ pub fn run(rule: Rule) -> Response {
             &lists,
             &crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists),
             policy_stated,
+        )),
+        Rule::FilteredLine {
+            list,
+            live,
+            view,
+            lists,
+            custom_states,
+        } => Response::ok(crate::rows::filtered_line::line(
+            &crate::rows::filtered_line::Input {
+                list: &list,
+                live: live.as_deref(),
+                view,
+                lists: &lists,
+                columns: &crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists),
+            },
         )),
         Rule::ProjectViewFilterOptions {
             project_id,

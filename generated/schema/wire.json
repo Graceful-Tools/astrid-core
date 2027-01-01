@@ -685,6 +685,67 @@
       ],
       "type": "object"
     },
+    "ClearAction": {
+      "description": "What a tap on Clear does.",
+      "oneOf": [
+        {
+          "description": "Write these filters to the view and nothing else, so the sort stays. `null` clears a field.",
+          "properties": {
+            "changes": {
+              "additionalProperties": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "type": "object"
+            },
+            "kind": {
+              "const": "changes",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind",
+            "changes"
+          ],
+          "type": "object"
+        },
+        {
+          "description": "Return to the list's default view (`returnToListDefaultView`).",
+          "properties": {
+            "kind": {
+              "const": "returnToDefaultView",
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ClearFilters": {
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/ClearAction"
+        },
+        "sentenceKey": {
+          "description": "What a screen reader says for the button.",
+          "type": "string"
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "titleKey",
+        "sentenceKey",
+        "action"
+      ],
+      "type": "object"
+    },
     "Comment": {
       "properties": {
         "attachmentName": {
@@ -1807,6 +1868,46 @@
         }
       ]
     },
+    "FilterName": {
+      "description": "One filter that is on, in words.\n\nWith a `titleKey`, the shell says that key; `title` is its one argument (`{list}` or `{name}`),\nand `shown` and `total` are \"{shown} of {total} states\"' two. With no `titleKey`, `title` is the\nwords themselves: a board column's own name.",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "shown": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titleKey": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "total": {
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "field"
+      ],
+      "type": "object"
+    },
     "FilterOptions": {
       "description": "What the Sort & Filters sheet draws: whether the list is narrowed, and every group with the\nsaved choice ticked — the `listFilterOptions` rule (ADEV-1053), and what `filterOptions` answers\nbeside the list's default-view flags.",
       "properties": {
@@ -1947,6 +2048,59 @@
       "required": [
         "toggles",
         "summary"
+      ],
+      "type": "object"
+    },
+    "FilteredLine": {
+      "description": "The line.",
+      "properties": {
+        "clear": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ClearFilters"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Absent where there is nothing to clear."
+        },
+        "filters": {
+          "description": "Every filter that is on, in the sheet's order. The line names the first, or the first two.",
+          "items": {
+            "$ref": "#/$defs/FilterName"
+          },
+          "type": "array"
+        },
+        "labelKey": {
+          "description": "\"Filtered:\", drawn bold.",
+          "type": "string"
+        },
+        "moreCount": {
+          "description": "`{count}`: how many filters are not named. Only with three or more.",
+          "format": "uint",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sentenceKey": {
+          "description": "The whole sentence for a screen reader, with the same arguments.",
+          "type": "string"
+        },
+        "textKey": {
+          "description": "How the names are joined: `{first}` and `{second}`, or `{first}` and `{count}`. Absent with\none filter, whose words are the text.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "labelKey",
+        "filters",
+        "sentenceKey"
       ],
       "type": "object"
     },
@@ -5748,6 +5902,9 @@
     "filterOptions": {
       "$ref": "#/$defs/FilterOptions"
     },
+    "filteredLine": {
+      "$ref": "#/$defs/FilteredLine"
+    },
     "githubApp": {
       "$ref": "#/$defs/GithubApp"
     },
@@ -5874,6 +6031,7 @@
     "filterGroup",
     "viewState",
     "filterOptions",
+    "filteredLine",
     "listPicks",
     "listToggles",
     "listDefaultPicks",

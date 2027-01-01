@@ -18,6 +18,27 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             field,
             value,
         } => set_filter(app, &list_id, &field, value.as_deref()).await,
+        Command::FilteredLine {
+            list_id,
+            project_id,
+            view,
+        } => match Surface::of(list_id, project_id) {
+            Ok(surface) => filtered_line(app, &surface, view)
+                .map(Response::ok)
+                .unwrap_or_else(Response::failed),
+            Err(failure) => Response::failed(failure),
+        },
+        Command::ClearFilters {
+            list_id,
+            project_id,
+            view,
+        } => match Surface::of(list_id, project_id) {
+            Ok(surface) => clear_filters(app, &surface, view)
+                .await
+                .map(Response::ok)
+                .unwrap_or_else(Response::failed),
+            Err(failure) => Response::failed(failure),
+        },
         // `super::run` is one exhaustive match over every variant and the groups it routes are
         // disjoint, so the compiler has already proved nothing else reaches this arm.
         _ => misrouted("list_filters"),
@@ -30,19 +51,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
 /// — they are saved on the list and read by every client, so a value spelled differently would be
 /// a filter the others keep and this one silently ignores.
 pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
-    let list = if list_id == crate::filters::my_tasks::VIRTUAL_ID {
-        // The same groups, filled in from the account's preferences: one filter sheet, whichever
-        // of the two it is looking at.
-        match app.context.account().my_tasks_preferences() {
-            Ok(preferences) => my_tasks_shape(&preferences),
-            Err(error) => return Response::failed(error.into()),
-        }
-    } else {
-        match app.context.lists().list(list_id) {
-            Ok(Some(list)) => list,
-            Ok(None) => return Response::failed(Failure::not_found("list", list_id)),
-            Err(error) => return Response::failed(error.into()),
-        }
+    let list = match held_list(app, list_id) {
+        Ok(list) => list,
+        Err(failure) => return Response::failed(failure),
     };
     // The list's default view (ADEV-694): the one control the sheet gains, "make this the default
     // for everyone", is drawn from `canSetDefaultView`, and `followsDefaultView` tells the sheet
@@ -81,6 +92,127 @@ pub(super) async fn filter_options(app: &App, list_id: &str) -> Response {
         "canSetDefaultView": can_set_default_view,
         "followsDefaultView": is_list && list.follows_default_view(),
     }))
+}
+
+/// The list whose filters a command is about. My Tasks is the account's preferences in a list's
+/// shape, so one sheet and one line read either.
+fn held_list(app: &App, list_id: &str) -> Result<crate::model::TaskList, Failure> {
+    if list_id == crate::filters::my_tasks::VIRTUAL_ID {
+        let preferences = app.context.account().my_tasks_preferences()?;
+        return Ok(my_tasks_shape(&preferences));
+    }
+    app.context
+        .lists()
+        .list(list_id)?
+        .ok_or_else(|| Failure::not_found("list", list_id))
+}
+
+/// What a header's "Filtered" line is over (ADEV-1706): a list, My Tasks among them, or a project.
+enum Surface {
+    List(String),
+    Project(String),
+}
+
+impl Surface {
+    fn of(list_id: Option<String>, project_id: Option<String>) -> Result<Self, Failure> {
+        match (list_id, project_id) {
+            (Some(id), None) => Ok(Surface::List(id)),
+            (None, Some(id)) => Ok(Surface::Project(id)),
+            _ => Err(Failure::bad_request("send one of listId and projectId")),
+        }
+    }
+}
+
+/// The "Filtered" line over `surface`, from what the cache holds. The rule is
+/// [`rows::filtered_line`]; only where each surface keeps its filters is known here.
+fn filtered_line(
+    app: &App,
+    surface: &Surface,
+    view: astrid_rules::surface_header::View,
+) -> Result<Option<rows::filtered_line::FilteredLine>, Failure> {
+    let all = app.context.lists().all()?;
+    // A project's "Also in" names its own lists; a list's, every list.
+    let (list, project_lists, project_id) = match surface {
+        Surface::List(id) => {
+            let mut list = held_list(app, id)?;
+            if id == crate::filters::my_tasks::VIRTUAL_ID {
+                // The sheet can show one priority; the line names every one that is on.
+                let chosen = app
+                    .context
+                    .account()
+                    .my_tasks_preferences()?
+                    .filter_priority;
+                if !chosen.is_empty() {
+                    let chosen: Vec<String> = chosen.iter().map(i64::to_string).collect();
+                    list.filter_priority = Some(chosen.join(","));
+                }
+            }
+            let project_id = list.project_id.clone();
+            (list, None, project_id)
+        }
+        Surface::Project(id) => {
+            let saved = super::board::saved_project_view(app, id)?;
+            let rows: Vec<crate::model::TaskList> =
+                crate::board_rows::resolve(saved.saved_list_ids.as_deref(), id, &all)
+                    .into_iter()
+                    .cloned()
+                    .collect();
+            (saved.as_list(), Some(rows), Some(id.clone()))
+        }
+    };
+    let columns = super::board::board_columns_with_rows(app, project_id.as_deref(), &all);
+    Ok(rows::filtered_line::line(&rows::filtered_line::Input {
+        list: &list,
+        live: None,
+        view,
+        lists: project_lists.as_deref().unwrap_or(&all),
+        columns: &columns,
+    }))
+}
+
+/// Do what the line's Clear says, and answer the line that is left.
+async fn clear_filters(
+    app: &App,
+    surface: &Surface,
+    view: astrid_rules::surface_header::View,
+) -> Result<Option<rows::filtered_line::FilteredLine>, Failure> {
+    use rows::filtered_line::ClearAction;
+    let line = filtered_line(app, surface, view)?;
+    let Some(clear) = line.as_ref().and_then(|line| line.clear.as_ref()) else {
+        return Ok(line);
+    };
+    match (surface, &clear.action) {
+        (Surface::List(id), ClearAction::Changes { changes })
+            if id == crate::filters::my_tasks::VIRTUAL_ID =>
+        {
+            let account = app.context.account();
+            let mut preferences = account.my_tasks_preferences()?;
+            for (field, value) in changes {
+                set_my_tasks_filter(&mut preferences, field, value.as_deref())?;
+            }
+            account.set_my_tasks_preferences(&preferences).await?;
+        }
+        (Surface::List(id), ClearAction::Changes { changes }) => {
+            let changes = list_changes_from_json(&serde_json::json!(changes))?;
+            app.context.lists().update(id, &changes)?;
+        }
+        (Surface::List(id), ClearAction::ReturnToDefaultView) => {
+            app.context.lists().clear_to_default_view(id)?;
+        }
+        (Surface::Project(id), ClearAction::Changes { changes }) => {
+            let patch = changes
+                .iter()
+                .map(|(field, value)| ((*field).to_string(), serde_json::json!(value)))
+                .collect();
+            app.context
+                .boards()
+                .save_board_rows(id, None, Some(&patch))
+                .await?;
+        }
+        // A project has no default view, so the rule never says to return to one.
+        (Surface::Project(_), ClearAction::ReturnToDefaultView) => {}
+    }
+    filtered_line(app, surface, view)
 }
 
 /// Whether a trade-off policy is stated for the list: the cached policy answers, and with nothing
@@ -137,19 +269,32 @@ pub(super) async fn set_filter(
         };
     }
 
+    let account = app.context.account();
+    let mut preferences = match account.my_tasks_preferences() {
+        Ok(preferences) => preferences,
+        Err(error) => return Response::failed(error.into()),
+    };
+    if let Err(failure) = set_my_tasks_filter(&mut preferences, field, value) {
+        return Response::failed(failure);
+    }
+    match account.set_my_tasks_preferences(&preferences).await {
+        Ok(saved) => Response::ok(saved),
+        Err(error) => Response::failed(error.into()),
+    }
+}
+
+/// Put one filter's value into My Tasks' preferences.
+fn set_my_tasks_filter(
+    preferences: &mut crate::filters::my_tasks::Preferences,
+    field: &str,
+    value: Option<&str>,
+) -> Result<(), Failure> {
     // Every My Tasks filter has a value for its default, so there is nothing to clear, but for
     // "Board state": it is saved as hiding nothing, since leaving it out would keep what was hidden.
     let value = match (field, value) {
         ("filterHiddenStatuses", None) => "",
         (_, Some(value)) => value,
-        (_, None) => {
-            return Response::failed(Failure::bad_request(format!("{field} needs a value")))
-        }
-    };
-    let account = app.context.account();
-    let mut preferences = match account.my_tasks_preferences() {
-        Ok(preferences) => preferences,
-        Err(error) => return Response::failed(error.into()),
+        (_, None) => return Err(Failure::bad_request(format!("{field} needs a value"))),
     };
     match field {
         "filterCompletion" => preferences.filter_completion = value.to_string(),
@@ -169,12 +314,7 @@ pub(super) async fn set_filter(
         "filterInLists" => preferences.filter_in_lists = Some(value.to_string()),
         // The assignee is a list's own: My Tasks is one person's already. Quietly ignoring it
         // would look like a control that does nothing.
-        other => {
-            return Response::failed(Failure::not_found("myTasksFilter", other));
-        }
+        other => return Err(Failure::not_found("myTasksFilter", other)),
     }
-    match account.set_my_tasks_preferences(&preferences).await {
-        Ok(saved) => Response::ok(saved),
-        Err(error) => Response::failed(error.into()),
-    }
+    Ok(())
 }

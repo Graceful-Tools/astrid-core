@@ -1057,12 +1057,12 @@ fn write_manual_order(
 // the data assembly is here, the arrangement is the rule's.
 
 /// The project's lists that draw as rows, and the person's saved project view, as cached.
-struct SavedProjectView {
-    saved_list_ids: Option<Vec<String>>,
+pub(super) struct SavedProjectView {
+    pub(super) saved_list_ids: Option<Vec<String>>,
     view: Option<serde_json::Map<String, serde_json::Value>>,
 }
 
-fn saved_project_view(app: &App, project_id: &str) -> Result<SavedProjectView, Failure> {
+pub(super) fn saved_project_view(app: &App, project_id: &str) -> Result<SavedProjectView, Failure> {
     let boards = app.context.boards();
     Ok(SavedProjectView {
         saved_list_ids: boards
@@ -1081,7 +1081,7 @@ impl SavedProjectView {
 
     /// The saved sort and filters as the list the rules read them from. `viewMode` and
     /// `defaultListId` are the view's own, not a list's.
-    fn as_list(&self) -> crate::model::TaskList {
+    pub(super) fn as_list(&self) -> crate::model::TaskList {
         let mut list = serde_json::Map::new();
         list.insert("id".into(), "project-view".into());
         list.insert("name".into(), "".into());

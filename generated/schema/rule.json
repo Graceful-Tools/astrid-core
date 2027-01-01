@@ -1729,7 +1729,8 @@
           "$ref": "#/$defs/Surface4"
         },
         "view": {
-          "$ref": "#/$defs/View"
+          "$ref": "#/$defs/View",
+          "default": "list"
         },
         "width": {
           "$ref": "#/$defs/Width"
@@ -6919,6 +6920,48 @@
       "required": [
         "kind",
         "projectId"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The \"Filtered\" line under a header: which filters are on, in words, and what Clear does —\n[`crate::rows::filtered_line::line`] (ADEV-1706). Answers `null` where there is no line.\n`list` is the list as saved for this person; for a project or My Tasks, its saved view in a\nlist's shape (`project-view`, `virtual:my-tasks`). `live` is the filters on screen where the\nshell holds some it has not saved. `lists` and `customStates` are as for\n[`Rule::ListFilterOptions`]; a project passes its own lists.",
+      "properties": {
+        "customStates": {
+          "default": null
+        },
+        "kind": {
+          "const": "filteredLine",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/TaskList"
+        },
+        "lists": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "live": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "view": {
+          "$ref": "#/$defs/View",
+          "default": "list"
+        }
+      },
+      "required": [
+        "kind",
+        "list"
       ],
       "type": "object"
     },

@@ -60,6 +60,7 @@ pub const CORE_OWNED: &[&str] = &[
     "personal-agents.json",
     "status-filter.json",
     "project-people.json",
+    "filtered-line.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -7737,6 +7738,390 @@ pub fn empty_state_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `filtered-line.json` records (ADEV-1706): which filters a header's line names on each
+/// surface, and what its Clear does.
+fn filtered_line_cases() -> Vec<Case> {
+    let of = |id: &str, fields: Value| {
+        let mut list = json!({ "id": id, "name": "Work" });
+        for (key, value) in fields.as_object().expect("fields are an object") {
+            list[key] = value.clone();
+        }
+        list
+    };
+    let list = |fields: Value| of("l1", fields);
+    let project = |fields: Value| of("project-view", fields);
+    let my_tasks = |fields: Value| {
+        let mut list = of("virtual:my-tasks", fields);
+        list["isVirtual"] = json!(true);
+        list
+    };
+    let saved_filter = || {
+        list(json!({
+            "isVirtual": true, "virtualListType": "custom",
+            "filterPriority": "3", "filterDueDate": "overdue",
+        }))
+    };
+    let ask =
+        |list: Value, view: &str| json!({ "kind": "filteredLine", "list": list, "view": view });
+    let with_live = |list: Value, live: Value| json!({ "kind": "filteredLine", "list": list, "live": live, "view": "list" });
+
+    let priority = || json!({ "field": "filterPriority", "titleKey": "filtered.priority.high" });
+    let mine = || json!({ "field": "filterAssignee", "titleKey": "filtered.assignee.me" });
+    let today = || json!({ "field": "filterDueDate", "titleKey": "filtered.due.today" });
+    let by_me = || json!({ "field": "filterAssignedBy", "titleKey": "filtered.assigned_by.me" });
+    let clear = |action: Value| {
+        json!({
+            "titleKey": "filtered.clear",
+            "sentenceKey": "filtered.clear_sentence",
+            "action": action,
+        })
+    };
+    let back = || clear(json!({ "kind": "returnToDefaultView" }));
+    let changes = |changes: Value| clear(json!({ "kind": "changes", "changes": changes }));
+    let line = |filters: Vec<Value>, clear: Option<Value>| {
+        let (text, sentence) = match filters.len() {
+            1 => (None, "filtered.sentence.one"),
+            2 => (Some("filtered.two"), "filtered.sentence.two"),
+            _ => (Some("filtered.more"), "filtered.sentence.more"),
+        };
+        let mut line = json!({
+            "labelKey": "filtered.label",
+            "filters": filters,
+            "sentenceKey": sentence,
+        });
+        if let Some(text) = text {
+            line["textKey"] = json!(text);
+        }
+        if filters.len() > 2 {
+            line["moreCount"] = json!(filters.len() - 1);
+        }
+        if let Some(clear) = clear {
+            line["clear"] = clear;
+        }
+        ok(line)
+    };
+    let none = || ok(Value::Null);
+    let rule = "filteredLine";
+
+    let one = json!({ "filterPriority": "2" });
+    let two = json!({ "filterPriority": "2", "filterAssignee": "current_user" });
+    let four = json!({
+        "filterPriority": "2", "filterAssignee": "current_user",
+        "filterDueDate": "today", "filterAssignedBy": "current_user",
+    });
+    let one_off = || json!({ "filterPriority": "all" });
+    let two_off = || json!({ "filterPriority": "all", "filterAssignee": "all" });
+    let four_off = || {
+        json!({
+            "filterPriority": "all", "filterAssignee": "all",
+            "filterDueDate": "all", "filterAssignedBy": "all",
+        })
+    };
+    let two_named = || vec![mine(), priority()];
+    let four_named = || vec![mine(), today(), priority(), by_me()];
+    let following = |follows: bool, sort: Option<&str>| {
+        let mut fields = two.clone();
+        fields["followsDefaultView"] = json!(follows);
+        if let Some(sort) = sort {
+            fields["sortBy"] = json!(sort);
+        }
+        list(fields)
+    };
+
+    vec![
+        // A list.
+        case(
+            "list/no-filters-no-line",
+            rule,
+            ask(list(json!({})), "list"),
+            none(),
+        ),
+        case(
+            "list/a-sort-alone-is-not-a-filter",
+            rule,
+            ask(
+                list(json!({ "sortBy": "priority", "followsDefaultView": false })),
+                "list",
+            ),
+            none(),
+        ),
+        case(
+            "list/one-filter-is-named",
+            rule,
+            ask(list(one.clone()), "list"),
+            line(vec![priority()], Some(changes(one_off()))),
+        ),
+        case(
+            "list/two-filters-are-named-in-the-sheets-order",
+            rule,
+            ask(list(two.clone()), "list"),
+            line(two_named(), Some(changes(two_off()))),
+        ),
+        case(
+            "list/four-filters-are-the-first-and-a-count",
+            rule,
+            ask(list(four.clone()), "list"),
+            line(four_named(), Some(changes(four_off()))),
+        ),
+        case(
+            "list/the-completion-filter-counts",
+            rule,
+            ask(list(json!({ "filterCompletion": "incomplete" })), "list"),
+            line(
+                vec![json!({ "field": "filterCompletion", "titleKey": "tasks.incomplete"})],
+                Some(changes(json!({ "filterCompletion": "default" }))),
+            ),
+        ),
+        case(
+            "list/filters-on-screen-and-not-saved-are-the-ones-named",
+            rule,
+            with_live(list(json!({})), list(one.clone())),
+            line(vec![priority()], Some(changes(one_off()))),
+        ),
+        // The same list on a board.
+        case(
+            "list-board/no-filters-no-line",
+            rule,
+            ask(list(json!({})), "board"),
+            none(),
+        ),
+        case(
+            "list-board/a-board-ignores-completion-so-the-line-does",
+            rule,
+            ask(list(json!({ "filterCompletion": "incomplete" })), "board"),
+            none(),
+        ),
+        case(
+            "list-board/one-filter-beside-a-completion-filter-left-alone",
+            rule,
+            ask(
+                list(json!({ "filterCompletion": "incomplete", "filterPriority": "2" })),
+                "board",
+            ),
+            line(vec![priority()], Some(changes(one_off()))),
+        ),
+        case(
+            "list-board/two-filters",
+            rule,
+            ask(list(two.clone()), "board"),
+            line(two_named(), Some(changes(two_off()))),
+        ),
+        case(
+            "list-board/four-filters",
+            rule,
+            ask(list(four.clone()), "board"),
+            line(four_named(), Some(changes(four_off()))),
+        ),
+        // A list's default view.
+        case(
+            "default-view/following-one-that-hides-tasks-has-no-clear",
+            rule,
+            ask(following(true, None), "list"),
+            line(two_named(), None),
+        ),
+        case(
+            "default-view/following-one-on-a-board-has-no-clear",
+            rule,
+            ask(following(true, None), "board"),
+            line(two_named(), None),
+        ),
+        case(
+            "default-view/changed-from-it-with-no-sort-returns-to-it",
+            rule,
+            ask(following(false, None), "list"),
+            line(two_named(), Some(back())),
+        ),
+        case(
+            "default-view/the-automatic-sort-is-no-sort-to-keep",
+            rule,
+            ask(following(false, Some("auto")), "board"),
+            line(two_named(), Some(back())),
+        ),
+        case(
+            "default-view/changed-from-it-with-a-sort-keeps-the-sort",
+            rule,
+            ask(following(false, Some("when")), "list"),
+            line(two_named(), Some(changes(two_off()))),
+        ),
+        case(
+            "default-view/an-unsaved-change-goes-back-to-the-default",
+            rule,
+            with_live(
+                following(true, None),
+                list(json!({ "filterPriority": "2", "filterDueDate": "today" })),
+            ),
+            line(
+                vec![today(), priority()],
+                Some(changes(
+                    json!({ "filterAssignee": "current_user", "filterDueDate": "all" }),
+                )),
+            ),
+        ),
+        // A project, whose saved view is asked about as a list.
+        case(
+            "project/no-filters-no-line",
+            rule,
+            ask(project(json!({})), "list"),
+            none(),
+        ),
+        case(
+            "project/one-filter",
+            rule,
+            ask(project(one.clone()), "list"),
+            line(vec![priority()], Some(changes(one_off()))),
+        ),
+        case(
+            "project/two-filters-keep-the-sort",
+            rule,
+            ask(
+                project(
+                    json!({ "filterPriority": "2", "filterAssignee": "current_user", "sortBy": "when" }),
+                ),
+                "list",
+            ),
+            line(two_named(), Some(changes(two_off()))),
+        ),
+        case(
+            "project/four-filters",
+            rule,
+            ask(project(four.clone()), "list"),
+            line(four_named(), Some(changes(four_off()))),
+        ),
+        case(
+            "project-board/completion-alone-no-line",
+            rule,
+            ask(project(json!({ "filterCompletion": "all" })), "board"),
+            none(),
+        ),
+        case(
+            "project-board/hidden-states-say-how-many-are-shown",
+            rule,
+            ask(
+                project(json!({ "filterHiddenStatuses": "waiting" })),
+                "board",
+            ),
+            line(
+                vec![json!({
+                    "field": "filterHiddenStatuses", "titleKey": "filter.states.shown",
+                    "shown": 4, "total": 5,
+                })],
+                Some(changes(json!({ "filterHiddenStatuses": null }))),
+            ),
+        ),
+        case(
+            "project-board/four-filters",
+            rule,
+            ask(project(four.clone()), "board"),
+            line(four_named(), Some(changes(four_off()))),
+        ),
+        // My Tasks.
+        case(
+            "my-tasks/no-filters-no-line",
+            rule,
+            ask(my_tasks(json!({})), "list"),
+            none(),
+        ),
+        case(
+            "my-tasks/one-filter-is-the-persons-own",
+            rule,
+            ask(my_tasks(one.clone()), "list"),
+            line(vec![priority()], Some(changes(one_off()))),
+        ),
+        case(
+            "my-tasks/two-priorities-are-two-filters",
+            rule,
+            ask(my_tasks(json!({ "filterPriority": "3,2" })), "list"),
+            line(
+                vec![
+                    json!({ "field": "filterPriority", "titleKey": "filtered.priority.highest" }),
+                    priority(),
+                ],
+                Some(changes(one_off())),
+            ),
+        ),
+        case(
+            "my-tasks/more-than-two",
+            rule,
+            ask(
+                my_tasks(
+                    json!({ "filterPriority": "3,2", "filterDueDate": "today", "filterCompletion": "incomplete" }),
+                ),
+                "list",
+            ),
+            line(
+                vec![
+                    json!({ "field": "filterCompletion", "titleKey": "tasks.incomplete"}),
+                    today(),
+                    json!({ "field": "filterPriority", "titleKey": "filtered.priority.highest" }),
+                    priority(),
+                ],
+                Some(changes(json!({
+                    "filterCompletion": "default", "filterDueDate": "all", "filterPriority": "all",
+                }))),
+            ),
+        ),
+        case(
+            "my-tasks-board/completion-alone-no-line",
+            rule,
+            ask(
+                my_tasks(json!({ "filterCompletion": "incomplete" })),
+                "board",
+            ),
+            none(),
+        ),
+        // A saved filter: what defines it is not "filtered".
+        case(
+            "saved-filter/its-own-filters-no-line",
+            rule,
+            ask(saved_filter(), "list"),
+            none(),
+        ),
+        case(
+            "saved-filter/its-own-filters-on-a-board",
+            rule,
+            ask(saved_filter(), "board"),
+            none(),
+        ),
+        case(
+            "saved-filter/only-what-is-added-is-named-and-cleared",
+            rule,
+            with_live(
+                saved_filter(),
+                list(json!({
+                    "filterPriority": "3", "filterDueDate": "overdue", "filterAssignee": "current_user",
+                })),
+            ),
+            line(
+                vec![mine()],
+                Some(changes(json!({ "filterAssignee": "all" }))),
+            ),
+        ),
+        case(
+            "saved-filter/a-filter-changed-goes-back-to-its-own",
+            rule,
+            with_live(
+                saved_filter(),
+                list(json!({ "filterPriority": "2", "filterDueDate": "overdue" })),
+            ),
+            line(
+                vec![priority()],
+                Some(changes(json!({ "filterPriority": "3" }))),
+            ),
+        ),
+    ]
+}
+
+/// The text of `filtered-line.json` (ADEV-1706).
+pub fn filtered_line_fixture() -> Result<String, String> {
+    render(
+        filtered_line_cases(),
+        "crates/astrid-rules/src/rows/filtered_line.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/filtered_line.rs — core-first (ADEV-1706). The thin line under a header that says which filters are on and takes them off: one rule for a list, a project, My Tasks and a saved filter, in list view and on a board. Each `filters` entry is a key and its arguments; the line names the first, or the first two. docs/CONTRACTS.md, the ADEV-1706 section.",
+        }),
+    )
+}
+
 /// The cases `surface-header.json` records (ADEV-945): the controls of each surface's header, in
 /// order, and what each opens.
 fn surface_header_cases() -> Vec<Case> {
@@ -8843,6 +9228,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("comment-access.json", comment_access_fixture()?),
         ("composer.json", composer_fixture()?),
         ("empty-state.json", empty_state_fixture()?),
+        ("filtered-line.json", filtered_line_fixture()?),
         ("surface-header.json", surface_header_fixture()?),
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
