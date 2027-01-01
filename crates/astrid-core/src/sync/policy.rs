@@ -72,6 +72,8 @@ pub struct StreamHealth {
     /// two fields: a stream that dropped and reconnected *between* two ticks reads `live: true` at
     /// both of them, having delivered nothing in the gap.
     pub connections: u64,
+    /// Down because nobody is using the app (ADEV-1673), not because it failed.
+    pub paused: bool,
 }
 
 /// The pass this loop last actually ran.
@@ -89,7 +91,9 @@ pub struct LastPass {
 /// 1. **Nothing has been fetched yet.** The stream only ever reports what happens from now on, so
 ///    a cache it alone had filled would be missing everything from before the app opened.
 /// 2. **The stream is down.** Then the timer is the only floor there is, and nothing about the
-///    sleeping laptops and captive portals it was chosen for has changed.
+///    sleeping laptops and captive portals it was chosen for has changed. **Unless it is paused**:
+///    it closed because nobody is using the app, and asking five things a minute for nobody would
+///    cost more than the connection did. Coming back is a reconnect, which is the next reason.
 /// 3. **The stream reconnected since that pass.** Whatever happened during the gap arrived on
 ///    neither mechanism; this is the catch-up pass, and it is why a reconnect is counted.
 /// 4. **It has been [`LIVE_SYNC_INTERVAL_SECS`].** The guarantee, kept.
@@ -97,7 +101,7 @@ pub fn tick_fetches(stream: StreamHealth, last_pass: Option<LastPass>) -> bool {
     let Some(last_pass) = last_pass else {
         return true;
     };
-    !stream.live
+    (!stream.live && !stream.paused)
         || stream.connections != last_pass.connections
         || last_pass.age_secs >= LIVE_SYNC_INTERVAL_SECS
 }
@@ -124,6 +128,7 @@ mod tests {
         StreamHealth {
             live: true,
             connections,
+            paused: false,
         }
     }
 
@@ -181,6 +186,7 @@ mod tests {
             StreamHealth {
                 live: false,
                 connections: 1,
+                paused: false,
             },
             Some(LastPass {
                 connections: 1,

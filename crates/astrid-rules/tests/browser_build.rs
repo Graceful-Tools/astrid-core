@@ -267,6 +267,9 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "rowSwipe",
         // ADEV-1240: which view a chosen list opens in.
         "listOpening",
+        // ADEV-1673: when the page closes its live-updates connection, and what it asks on return.
+        "liveConnection",
+        "liveResume",
         // ADEV-1292: who answers a chat message as Astrid.
         "astridReply",
         // ADEV-1376: personal agents, their names and who may give them work.

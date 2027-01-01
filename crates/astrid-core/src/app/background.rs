@@ -67,6 +67,7 @@ pub async fn sync_loop(
         let stream = policy::StreamHealth {
             live: app.realtime.is_live(),
             connections: app.realtime.connections(),
+            paused: app.realtime.is_paused(),
         };
         if !policy::tick_fetches(
             stream,
@@ -411,6 +412,7 @@ pub async fn realtime_loop(app: Arc<App>, should_continue: impl Fn() -> bool + S
                 tokio::select! {
                     _ = tokio::time::sleep(default_sync_interval()) => {}
                     _ = app.realtime.woken() => {}
+                    _ = app.realtime.back_in_use() => {}
                 }
             }
         }
@@ -1045,6 +1047,50 @@ mod tests {
             lists, 1,
             "one pass to fill the cache, and then the stream carries it"
         );
+    }
+
+    /// ADEV-1673: closing the stream because nobody is using the app must not send the timer back
+    /// to five requests a minute, or the saving becomes a cost. Coming back buys a pass.
+    #[tokio::test(start_paused = true)]
+    async fn a_paused_stream_does_not_bring_back_the_minute_tick_adev_1673() {
+        let transport = StubTransport::new()
+            .push_json("/api/v1/lists", 200, serde_json::json!({ "lists": [] }))
+            .push_json("/api/v1/tasks", 200, serde_json::json!({ "tasks": [] }))
+            .fallback(Err(TransportError::Unreachable("done".into())));
+        let recorded = transport.recorded.clone();
+        let app = app_with(
+            transport,
+            Arc::new(MemorySecureStore::with(SESSION_COOKIE_KEY, "cookie=abc")),
+        );
+        let passes = || {
+            recorded
+                .lock()
+                .expect("lock")
+                .iter()
+                .filter(|request| request.url.contains("/api/v1/lists"))
+                .count()
+        };
+        app.realtime.set_live(true);
+
+        let ticks = AtomicUsize::new(0);
+        sync_loop(
+            app.clone(),
+            || {
+                match ticks.load(Ordering::SeqCst) {
+                    2 => app.realtime.set_paused(),
+                    18 => {
+                        assert_eq!(passes(), 1, "nobody is looking");
+                        app.realtime.set_live(true);
+                    }
+                    _ => {}
+                }
+                ticks.fetch_add(1, Ordering::SeqCst) < 20
+            },
+            Duration::from_secs(60),
+        )
+        .await;
+
+        assert_eq!(passes(), 2, "one more, on the way back");
     }
 
     #[tokio::test(start_paused = true)]

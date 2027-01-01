@@ -99,6 +99,60 @@ pub enum EventKind {
 /// `None` means there was nothing in it worth acting on — a comment line, a blank keep-alive, a
 /// frame with no data. Not an error: SSE is full of those by design.
 pub fn parse(frame: Frame<'_>) -> Option<Event> {
+    let (event_type, data) = split(frame)?;
+    let payload: serde_json::Value = serde_json::from_str(&data).ok()?;
+
+    // Unnamed frames carry the type inside; named ones carry it on the `event:` line. Whichever
+    // is present wins, and the inner one is preferred because a deployment that sends both agrees
+    // with itself.
+    let kind = payload
+        .get("type")
+        .and_then(serde_json::Value::as_str)
+        .map(str::to_string)
+        .or(event_type)?;
+
+    // The unnamed format nests the real payload under `data`; the named one is the payload.
+    let body = payload.get("data").cloned().unwrap_or(payload);
+
+    Some(Event {
+        kind: read(&kind, body),
+    })
+}
+
+/// When a frame was said, on the server's clock, and enough of what it said to know it again —
+/// what [`super::catch_up`] needs, whether or not this build understands the event.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Stamp {
+    pub kind: String,
+    pub at_ms: i64,
+    /// A hash of the whole payload: a replayed event is the same bytes.
+    pub says: u64,
+}
+
+/// Read a frame's [`Stamp`]. `None` for one that does not say when it was sent.
+pub(crate) fn stamp(frame: Frame<'_>) -> Option<Stamp> {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+
+    #[derive(serde::Deserialize)]
+    struct Envelope {
+        r#type: Option<String>,
+        timestamp: Option<String>,
+    }
+
+    let (event_type, data) = split(frame)?;
+    let envelope: Envelope = serde_json::from_str(&data).ok()?;
+    let at: jiff::Timestamp = envelope.timestamp?.parse().ok()?;
+    let mut says = DefaultHasher::new();
+    data.hash(&mut says);
+    Some(Stamp {
+        kind: envelope.r#type.or(event_type)?,
+        at_ms: at.as_millisecond(),
+        says: says.finish(),
+    })
+}
+
+/// A frame's `event:` line, if it has one, and its data. `None` when it carries no data.
+fn split(frame: Frame<'_>) -> Option<(Option<String>, String)> {
     let mut event_type: Option<String> = None;
     let mut data_lines: Vec<&str> = Vec::new();
 
@@ -117,24 +171,7 @@ pub fn parse(frame: Frame<'_>) -> Option<Event> {
     if data_lines.is_empty() {
         return None;
     }
-    let data = data_lines.join("\n");
-    let payload: serde_json::Value = serde_json::from_str(&data).ok()?;
-
-    // Unnamed frames carry the type inside; named ones carry it on the `event:` line. Whichever
-    // is present wins, and the inner one is preferred because a deployment that sends both agrees
-    // with itself.
-    let kind = payload
-        .get("type")
-        .and_then(serde_json::Value::as_str)
-        .map(str::to_string)
-        .or(event_type)?;
-
-    // The unnamed format nests the real payload under `data`; the named one is the payload.
-    let body = payload.get("data").cloned().unwrap_or(payload);
-
-    Some(Event {
-        kind: read(&kind, body),
-    })
+    Some((event_type, data_lines.join("\n")))
 }
 
 /// An agent starting or stopping a reply — in a list's chat, or on a task's comments.

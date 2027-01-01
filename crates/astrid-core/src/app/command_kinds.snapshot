@@ -170,6 +170,7 @@ renameBoardStatus
 renamePasskey
 reorderBoardStatus
 repeatOptions
+reportActivity
 requestAstridResponse
 resendVerification
 resolveChatChannel

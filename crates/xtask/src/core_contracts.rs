@@ -54,6 +54,7 @@ pub const CORE_OWNED: &[&str] = &[
     "selection.json",
     "row-swipe.json",
     "list-opening.json",
+    "live-updates.json",
     "astrid-reply.json",
     "personal-agents.json",
     "status-filter.json",
@@ -5774,6 +5775,131 @@ pub fn row_swipe_fixture() -> Result<String, String> {
     )
 }
 
+/// The cases `live-updates.json` records (ADEV-1673): when the live-updates connection closes, and
+/// what to ask for on return.
+fn live_updates_cases() -> Vec<Case> {
+    let presence = |on_screen: bool, changed: u64, used: Option<u64>| {
+        json!({
+            "kind": "liveConnection", "onScreen": on_screen, "changedSecsAgo": changed,
+            "usedSecsAgo": used,
+        })
+    };
+    let hidden = |changed: u64, used: Option<u64>| presence(false, changed, used);
+    let shown = |changed: u64, used: Option<u64>| presence(true, changed, used);
+    let holds = |secs: u64| ok(json!({ "connect": true, "closesInSecs": secs }));
+    let closes = || ok(json!({ "connect": false, "closesInSecs": null }));
+    // 2027-01-01T12:00:00Z.
+    let ping: i64 = 1_798_804_800_000;
+    let back_after = |secs: i64| json!({ "kind": "liveResume", "lastPingMs": ping, "nowMs": ping + secs * 1000 });
+    let resumes = |read_everything: bool| {
+        ok(json!({ "sinceMs": ping - 30_000, "readEverything": read_everything }))
+    };
+    let rows: Vec<(&'static str, Value, Value)> = vec![
+        ("hidden/just-now-holds", hidden(0, None), holds(300)),
+        ("hidden/one-second-short-holds", hidden(299, None), holds(1)),
+        ("hidden/five-minutes-closes", hidden(300, None), closes()),
+        (
+            "hidden/use-while-hidden-does-not-count",
+            hidden(300, Some(0)),
+            closes(),
+        ),
+        ("on-screen/just-shown-holds", shown(0, None), holds(1800)),
+        (
+            "on-screen/shown-counts-as-a-use",
+            shown(0, Some(7200)),
+            holds(1800),
+        ),
+        (
+            "on-screen/five-minutes-untouched-holds",
+            shown(300, Some(300)),
+            holds(1500),
+        ),
+        (
+            "on-screen/one-second-short-holds",
+            shown(7200, Some(1799)),
+            holds(1),
+        ),
+        (
+            "on-screen/thirty-minutes-untouched-closes",
+            shown(7200, Some(1800)),
+            closes(),
+        ),
+        (
+            "on-screen/never-touched-counts-from-when-it-was-shown",
+            shown(1800, None),
+            closes(),
+        ),
+        (
+            "on-screen/touched-holds-again",
+            shown(7200, Some(0)),
+            holds(1800),
+        ),
+        (
+            "return/first-connection-asks-for-nothing",
+            json!({ "kind": "liveResume", "nowMs": ping }),
+            ok(json!({ "sinceMs": null, "readEverything": false })),
+        ),
+        (
+            "return/at-once-asks-from-behind-the-ping",
+            back_after(1),
+            resumes(false),
+        ),
+        (
+            "return/ten-minutes-is-replayed",
+            back_after(600),
+            resumes(false),
+        ),
+        (
+            "return/last-moment-the-replay-covers",
+            back_after(870),
+            resumes(false),
+        ),
+        (
+            "return/just-past-the-replay-reads-everything",
+            back_after(871),
+            resumes(true),
+        ),
+        (
+            "return/sixteen-minutes-reads-everything",
+            back_after(960),
+            resumes(true),
+        ),
+        (
+            "return/a-clock-that-went-back-is-not-an-absence",
+            back_after(-60),
+            resumes(false),
+        ),
+    ];
+    rows.into_iter()
+        .map(|(name, request, expect)| {
+            let rule = if name.starts_with("return/") {
+                "liveResume"
+            } else {
+                "liveConnection"
+            };
+            case(name, rule, request, expect)
+        })
+        .collect()
+}
+
+/// The text of `live-updates.json` (ADEV-1673).
+pub fn live_updates_fixture() -> Result<String, String> {
+    use astrid_rules::live_updates as rule;
+    render(
+        live_updates_cases(),
+        "crates/astrid-rules/src/live_updates.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/live_updates.rs — core-first (ADEV-1673). When a client closes its live-updates connection because nobody is using the app, and what it asks the server for on return. docs/CONTRACTS.md, the ADEV-1673 section.",
+            "limits": {
+                "hiddenCloseSecs": rule::HIDDEN_CLOSE_SECS,
+                "untouchedCloseSecs": rule::UNTOUCHED_CLOSE_SECS,
+                "replaySecs": rule::REPLAY_SECS,
+                "overlapSecs": rule::OVERLAP_SECS,
+            },
+        }),
+    )
+}
+
 /// The cases `list-opening.json` records (ADEV-1240): which view a chosen list opens in.
 fn list_opening_cases() -> Vec<Case> {
     let request = |has_board: bool, wide: bool, touch: bool, names_task: bool| {
@@ -8042,6 +8168,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("selection.json", selection_fixture()?),
         ("row-swipe.json", row_swipe_fixture()?),
         ("list-opening.json", list_opening_fixture()?),
+        ("live-updates.json", live_updates_fixture()?),
         ("astrid-reply.json", astrid_reply_fixture()?),
         ("personal-agents.json", personal_agents_fixture()?),
         ("status-filter.json", status_filter_fixture()?),

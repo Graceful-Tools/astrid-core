@@ -282,6 +282,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::OutboxStats
         | Command::Sync
         | Command::StreamState
+        | Command::ReportActivity { .. }
         | Command::ClearCache
         | Command::NetworkRestored
         | Command::ReconnectStream

@@ -676,9 +676,25 @@ pub enum Command {
     IsSignedIn,
     /// The Outbox's state, for the "not synced yet" indicator.
     OutboxStats,
-    /// Whether the live stream is connected: `{ "live": bool }`. Its edges arrive as `stream`
-    /// changes.
+    /// Whether the live stream is connected: `{ "live": bool, "paused": bool }`. Its edges arrive
+    /// as `stream` changes. `paused` means it is down because nobody is using the app, so a shell
+    /// polls nothing.
     StreamState,
+    /// Whether anybody is using the app (ADEV-1673). The shell says only this; the core closes the
+    /// live stream after 5 minutes hidden or 30 on screen untouched, and connects again at once.
+    ///
+    /// - `active` — shown, or touched. Send it when the app comes on screen and on use, at most
+    ///   about once a minute while it stays in use. Never for something done while hidden.
+    /// - `idle` — on screen, not touched. Needed only when the app appears without anybody
+    ///   touching it; the core counts the half hour from the last `active` by itself.
+    /// - `hidden` — nothing of it is on screen: every window is closed, covered or minimised.
+    ///
+    /// A shell that never sends it keeps the connection open. After a return the core says
+    /// `{"change":"streamResumed","readEverything":bool}`: `true` means the app was away for longer
+    /// than the server keeps changes, so sync and read again whatever thread or chat is open.
+    ReportActivity {
+        activity: crate::realtime::Activity,
+    },
     /// Forget the cached rows (not the journal, not the credentials) and start the next sync
     /// from scratch. For a shell whose isolation guard caught rows that are not this account's.
     ClearCache,

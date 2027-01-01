@@ -976,6 +976,12 @@ pub enum Rule {
     /// Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers
     /// `{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.
     ListOpening(crate::list_opening::Choice),
+    /// Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]
+    /// (ADEV-1673). Answers `{ connect, closesInSecs }`. In every build: the browser holds one too.
+    LiveConnection(crate::live_updates::Presence),
+    /// What to ask the live stream for on connecting again - [`crate::live_updates::resume`]
+    /// (ADEV-1673). Answers `{ sinceMs, readEverything }`. In every build.
+    LiveResume(crate::live_updates::Absence),
     /// Who answers a chat message as Astrid - [`crate::astrid_reply::reply`] (ADEV-1292). Answers
     /// `{ responder, prompt }`: `onDevice`, `server` (ask with `requestAstridResponse`) or
     /// `nobody`. In every build: the browser asks it after each message it sends.
@@ -2388,6 +2394,8 @@ pub fn run(rule: Rule) -> Response {
         }
         Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ListOpening(choice) => Response::ok(crate::list_opening::opening(choice)),
+        Rule::LiveConnection(presence) => Response::ok(crate::live_updates::connection(&presence)),
+        Rule::LiveResume(absence) => Response::ok(crate::live_updates::resume(&absence)),
         Rule::AstridReply(message) => Response::ok(crate::astrid_reply::reply(&message)),
         Rule::PersonalAgentName { agent, people } => {
             Response::ok(crate::personal_agents::name(&agent, &people))

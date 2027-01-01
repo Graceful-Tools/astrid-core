@@ -1,5 +1,27 @@
 {
   "$defs": {
+    "Absence": {
+      "description": "The last ping heard, and now. Both on the **server's** clock when the client has it (every\n`connected` and `ping` frame carries it): a device's clock can be wrong.",
+      "properties": {
+        "lastPingMs": {
+          "default": null,
+          "description": "Milliseconds since 1970 of the last ping. Absent when this is the first connection.",
+          "format": "int64",
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "nowMs": {
+          "format": "int64",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "nowMs"
+      ],
+      "type": "object"
+    },
     "Action": {
       "description": "The action classes a policy decides.",
       "oneOf": [
@@ -2626,6 +2648,36 @@
           "type": "string"
         }
       },
+      "type": "object"
+    },
+    "Presence": {
+      "description": "Whether the app is on screen, and how long ago that and the last use were.",
+      "properties": {
+        "changedSecsAgo": {
+          "description": "Seconds since it was last shown or hidden, whichever it is now.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "onScreen": {
+          "description": "Whether any of the app is on screen.",
+          "type": "boolean"
+        },
+        "usedSecsAgo": {
+          "default": null,
+          "description": "Seconds since somebody last touched it. Absent when nobody has. Ignored while hidden.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "onScreen",
+        "changedSecsAgo"
+      ],
       "type": "object"
     },
     "Priority": {
@@ -7589,6 +7641,34 @@
       "properties": {
         "kind": {
           "const": "listOpening",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Presence",
+      "description": "Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]\n(ADEV-1673). Answers `{ connect, closesInSecs }`. In every build: the browser holds one too.",
+      "properties": {
+        "kind": {
+          "const": "liveConnection",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "$ref": "#/$defs/Absence",
+      "description": "What to ask the live stream for on connecting again - [`crate::live_updates::resume`]\n(ADEV-1673). Answers `{ sinceMs, readEverything }`. In every build.",
+      "properties": {
+        "kind": {
+          "const": "liveResume",
           "type": "string"
         }
       },

@@ -169,6 +169,9 @@ impl SecureStore for ForeignSecureStore {
 /// `{"change":"sessionRefused"}` means a background pass or the live stream was refused: ask the
 /// server about the session, and send the person to sign in if it says no (ADEV-1336).
 ///
+/// `{"change":"streamResumed","readEverything":true}` means the app was away for longer than the
+/// server keeps changes: sync, and read again whatever thread or chat is open (ADEV-1673).
+///
 /// Called on one of the core's threads, never the main one: the app hops to where it draws.
 #[uniffi::export(with_foreign)]
 pub trait ChangeListener: Send + Sync {
