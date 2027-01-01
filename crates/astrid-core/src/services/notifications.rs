@@ -205,18 +205,38 @@ impl NotificationService {
     /// Mark everything about these tasks read (ADEV-1698). The cached rows are named beside the
     /// tasks: a server older than `taskIds` reads those, and they are what is kept when offline.
     pub async fn mark_tasks_read(&self, task_ids: &[String]) -> Result<Inbox> {
+        self.mark_about("taskIds", task_ids, |row| row.task_id.as_ref())
+            .await
+    }
+
+    /// Mark every mention in these chats read (ADEV-1703), by channel. As `mark_tasks_read` does
+    /// for a task.
+    pub async fn mark_chats_read(&self, channel_ids: &[String]) -> Result<Inbox> {
+        self.mark_about("channelIds", channel_ids, |row| {
+            row.chat.as_ref().map(|chat| &chat.channel_id)
+        })
+        .await
+    }
+
+    /// Mark the rows whose `about` is one of `subjects`, which the server knows as `field`.
+    async fn mark_about(
+        &self,
+        field: &str,
+        subjects: &[String],
+        about: impl Fn(&Notification) -> Option<&String>,
+    ) -> Result<Inbox> {
         let inbox = self.inbox()?;
-        if task_ids.is_empty() {
+        if subjects.is_empty() {
             return Ok(inbox);
         }
         let marked = Pending {
             ids: unread_rows(&inbox)
-                .filter(|row| row.task_id.as_ref().is_some_and(|id| task_ids.contains(id)))
+                .filter(|row| about(row).is_some_and(|id| subjects.contains(id)))
                 .map(|row| row.id.clone())
                 .collect(),
             through: None,
         };
-        let body = json!({ "ids": marked.ids, "taskIds": task_ids });
+        let body = json!({ "ids": marked.ids, field: subjects });
         self.mark(marked, body).await
     }
 
@@ -449,6 +469,45 @@ mod tests {
             puts(&transport),
             [
                 json!({ "ids": ["n1", "n3"], "taskIds": ["t1"] }),
+                json!({ "ids": ["n1", "n3"] })
+            ]
+        );
+    }
+
+    /// Two mentions in one chat, one in another and a task's row: opening the chat clears its two
+    /// and nothing else, and offline the next refresh still sends them.
+    #[tokio::test]
+    async fn adev_1703_marking_a_chat_read_clears_every_mention_in_it() {
+        let mention = |id: &str, channel: &str| {
+            json!({ "id": id, "kind": "mentioned", "readAt": null,
+                    "chat": { "channelId": channel, "messageId": format!("m-{id}"), "listId": "l1" } })
+        };
+        let inbox = json!({
+            "notifications": [
+                mention("n1", "c1"), mention("n2", "c2"), mention("n3", "c1"),
+                { "id": "n4", "kind": "commented", "taskId": "c1", "readAt": null }
+            ],
+            "unreadCount": 4
+        });
+        let (service, transport) = service(
+            StubTransport::new()
+                .push_json(ROUTE, 200, inbox.clone())
+                .push(ROUTE, Err(TransportError::Timeout))
+                .push_json(ROUTE, 200, inbox)
+                .push_json(ROUTE, 200, json!({ "updated": 2 })),
+        );
+        service.refresh().await.expect("refreshes");
+
+        let after = service.mark_chats_read(&["c1".into()]).await.expect("kept");
+        assert_eq!(after.unread_count, 2);
+        let unread: Vec<_> = unread_rows(&after).map(|row| row.id.as_str()).collect();
+        assert_eq!(unread, ["n2", "n4"]);
+
+        assert_eq!(service.refresh().await.expect("refreshes").unread_count, 2);
+        assert_eq!(
+            puts(&transport),
+            [
+                json!({ "ids": ["n1", "n3"], "channelIds": ["c1"] }),
                 json!({ "ids": ["n1", "n3"] })
             ]
         );

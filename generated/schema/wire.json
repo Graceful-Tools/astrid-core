@@ -3130,6 +3130,17 @@
             "null"
           ]
         },
+        "chat": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/NotificationChat"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The chat message it is about, for a mention in a list's messages (ADEV-1701). Such a row has\nno task. Absent from an older server."
+        },
         "commentId": {
           "type": [
             "string",
@@ -3201,6 +3212,30 @@
       },
       "required": [
         "id"
+      ],
+      "type": "object"
+    },
+    "NotificationChat": {
+      "description": "Where a chat mention was said. Opening the row opens `list_id`'s messages and clears\n`channel_id`.",
+      "properties": {
+        "channelId": {
+          "type": "string"
+        },
+        "listId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "messageId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "channelId"
       ],
       "type": "object"
     },

@@ -50,6 +50,47 @@ async fn adev_1698_an_inbox_row_carries_the_servers_words() {
     }
 }
 
+/// A chat mention has no task. Its row says which chat to open, and clearing that chat through the
+/// door clears it. A task's row, and a server older than `chat`, name none.
+#[tokio::test]
+async fn adev_1703_a_chat_mention_opens_its_messages_and_clears_by_chat() {
+    let app = app_with(
+        StubTransport::new()
+            .push_json(
+                "/api/v1/notifications",
+                200,
+                json!({ "notifications": [
+                    { "id": "n1", "kind": "mentioned", "task": null, "taskId": null,
+                      "chat": { "channelId": "c1", "messageId": "m1", "listId": "l1" } },
+                    { "id": "n2", "kind": "commented", "taskId": "t1", "chat": null },
+                    { "id": "n3", "kind": "commented", "taskId": "t1" }
+                ], "unreadCount": 3 }),
+            )
+            .push_json("/api/v1/notifications", 200, json!({ "updated": 1 })),
+    );
+    for kind in ["refreshNotifications", "notifications"] {
+        let answer = call(&app, json!({ "kind": kind })).await;
+        let rows = &answer["value"]["notifications"];
+        assert_eq!(rows[0]["chatChannelId"], "c1", "{kind}");
+        assert_eq!(rows[0]["chatMessageId"], "m1");
+        assert_eq!(rows[0]["chatListId"], "l1");
+        assert!(rows[0]["taskId"].is_null());
+        for row in [&rows[1], &rows[2]] {
+            for key in ["chatChannelId", "chatMessageId", "chatListId"] {
+                assert_eq!(row.get(key), Some(&json!(null)), "{kind} {key}");
+            }
+        }
+    }
+
+    let answer = call(
+        &app,
+        json!({ "kind": "markChatNotificationsRead", "channelIds": ["c1"] }),
+    )
+    .await;
+    assert_eq!(answer["value"]["unreadCount"], 2);
+    assert_eq!(answer["value"]["notifications"][0]["isRead"], true);
+}
+
 /// The sign-in commands, end to end through the door the shell uses.
 #[tokio::test]
 async fn signing_in_goes_out_through_the_browser_and_comes_back_through_a_callback() {

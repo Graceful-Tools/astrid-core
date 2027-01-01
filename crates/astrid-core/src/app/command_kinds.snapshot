@@ -111,6 +111,7 @@ lists
 loadChatMessages
 loadOAuthClient
 markAllNotificationsRead
+markChatNotificationsRead
 markNotificationsRead
 markTaskNotificationsRead
 mintAccessToken
