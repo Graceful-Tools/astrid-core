@@ -2235,6 +2235,12 @@ pub enum Command {
     MarkTaskNotificationsRead {
         task_ids: Vec<String>,
     },
+    /// Mark every mention in these chats read, here and on the person's other devices (ADEV-1703).
+    /// What opening a row with a `chatChannelId` does, and tapping or dismissing a `chat_mention`
+    /// OS notification.
+    MarkChatNotificationsRead {
+        channel_ids: Vec<String>,
+    },
     /// Mark all of it read.
     MarkAllNotificationsRead,
     /// Start signing in. Answers with the URL for the shell to open in the browser.

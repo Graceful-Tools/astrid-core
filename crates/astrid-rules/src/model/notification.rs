@@ -53,6 +53,10 @@ pub struct Notification {
     /// The task it is about, as the route summarises it. Absent when the task is gone.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub task: Option<NotificationTask>,
+    /// The chat message it is about, for a mention in a list's messages (ADEV-1701). Such a row has
+    /// no task. Absent from an older server.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub chat: Option<NotificationChat>,
 }
 
 impl Notification {
@@ -84,6 +88,19 @@ pub struct NotificationTask {
     pub title: String,
     #[serde(default)]
     pub completed: bool,
+}
+
+/// Where a chat mention was said. Opening the row opens `list_id`'s messages and clears
+/// `channel_id`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct NotificationChat {
+    pub channel_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub message_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub list_id: Option<String>,
 }
 
 /// The inbox as last fetched: the rows, newest first, and the server's unread count.

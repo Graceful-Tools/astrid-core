@@ -9585,6 +9585,26 @@
       "type": "object"
     },
     {
+      "description": "Mark every mention in these chats read, here and on the person's other devices (ADEV-1703).\nWhat opening a row with a `chatChannelId` does, and tapping or dismissing a `chat_mention`\nOS notification.",
+      "properties": {
+        "channelIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "markChatNotificationsRead",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "channelIds"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Mark all of it read.",
       "properties": {
         "kind": {

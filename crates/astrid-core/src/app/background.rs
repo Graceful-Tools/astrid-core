@@ -692,10 +692,29 @@ mod tests {
     /// hears once, without waiting for the ten-minute pass.
     #[tokio::test(start_paused = true)]
     async fn adev_1698_the_live_event_refreshes_the_inbox() {
+        the_live_event_refreshes(
+            serde_json::json!({ "id": "n1", "kind": "commented", "taskId": "t1" }),
+            serde_json::json!({ "all": false, "taskIds": ["t1"], "unreadCount": 0 }),
+        )
+        .await;
+    }
+
+    /// The same when what was read elsewhere is a chat.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1703_a_chat_cleared_elsewhere_refreshes_the_inbox() {
+        the_live_event_refreshes(
+            serde_json::json!({ "id": "n1", "kind": "mentioned",
+                "chat": { "channelId": "c1", "messageId": "m1", "listId": "l1" } }),
+            serde_json::json!({ "all": false, "taskIds": [], "channelIds": ["c1"], "unreadCount": 0 }),
+        )
+        .await;
+    }
+
+    async fn the_live_event_refreshes(row: serde_json::Value, cleared: serde_json::Value) {
         let inbox = |read_at: serde_json::Value, unread: usize| {
-            serde_json::json!({ "unreadCount": unread, "notifications": [
-                { "id": "n1", "kind": "commented", "taskId": "t1", "readAt": read_at }
-            ] })
+            let mut row = row.clone();
+            row["readAt"] = read_at;
+            serde_json::json!({ "unreadCount": unread, "notifications": [row] })
         };
         let route = "/api/v1/notifications";
         let transport = StubTransport::new()
@@ -723,9 +742,10 @@ mod tests {
             let app = app.clone();
             tokio::spawn(async move { refresh_inbox_when_told(&app).await })
         };
-        app.realtime().receive(
-            "data: {\"type\":\"notifications_updated\",\"data\":{\"cleared\":{\"all\":false,\"taskIds\":[\"t1\"],\"unreadCount\":0}}}\n\n",
-        );
+        let event = serde_json::json!({
+            "type": "notifications_updated", "data": { "cleared": cleared }
+        });
+        app.realtime().receive(&format!("data: {event}\n\n"));
         for _ in 0..16 {
             tokio::task::yield_now().await;
         }
