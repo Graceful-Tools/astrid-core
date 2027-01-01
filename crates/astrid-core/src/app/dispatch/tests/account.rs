@@ -29,6 +29,27 @@ async fn adev_1407_an_inbox_row_names_who_did_it() {
     }
 }
 
+/// The server's words reach the shell as sent, and are null from a server that sends none.
+#[tokio::test]
+async fn adev_1698_an_inbox_row_carries_the_servers_words() {
+    let app = app_with(StubTransport::new().push_json(
+        "/api/v1/notifications",
+        200,
+        json!({ "notifications": [
+            { "id": "n1", "kind": "assigned", "title": "Claude is waiting on you",
+              "body": "\"Which city?\" in ADEV-1 · Ship it" },
+            { "id": "n2", "kind": "commented" }
+        ], "unreadCount": 2 }),
+    ));
+    for kind in ["refreshNotifications", "notifications"] {
+        let answer = call(&app, json!({ "kind": kind })).await;
+        let rows = &answer["value"]["notifications"];
+        assert_eq!(rows[0]["title"], "Claude is waiting on you", "{kind}");
+        assert_eq!(rows[0]["body"], "\"Which city?\" in ADEV-1 · Ship it");
+        assert!(rows[1]["title"].is_null() && rows[1]["body"].is_null());
+    }
+}
+
 /// The sign-in commands, end to end through the door the shell uses.
 #[tokio::test]
 async fn signing_in_goes_out_through_the_browser_and_comes_back_through_a_callback() {

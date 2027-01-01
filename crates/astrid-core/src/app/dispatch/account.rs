@@ -509,6 +509,9 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         Command::MarkNotificationsRead { ids } => {
             inbox_response(app.context.notifications().mark_read(&ids).await)
         }
+        Command::MarkTaskNotificationsRead { task_ids } => {
+            inbox_response(app.context.notifications().mark_tasks_read(&task_ids).await)
+        }
         Command::MarkAllNotificationsRead => {
             inbox_response(app.context.notifications().mark_all_read().await)
         }
@@ -565,6 +568,10 @@ pub(super) fn inbox_response(inbox: crate::services::Result<crate::model::Inbox>
                     .as_ref()
                     .map(|actor| actor.name.as_str())
                     .filter(|name| !name.is_empty()),
+                // The server's own words (ADEV-1698). Null from an older server, and the shell then
+                // words the kind itself.
+                "title": notification.title.as_deref().filter(|title| !title.is_empty()),
+                "body": notification.body,
                 "taskId": notification.task_id,
                 "taskTitle": notification.task.as_ref().map(|task| task.title.clone()),
                 "taskIdentifier": notification.task.as_ref().and_then(|task| task.identifier.clone()),
