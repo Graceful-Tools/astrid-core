@@ -7827,6 +7827,12 @@ fn filtered_line_cases() -> Vec<Case> {
         }
         list(fields)
     };
+    // A person's own view of a list whose default the server sent; `null` is a list with none.
+    let with_default = |sort: Option<&str>, default: Value| {
+        let mut list = following(false, sort);
+        list["listDefaultView"] = default;
+        list
+    };
 
     vec![
         // A list.
@@ -7942,6 +7948,60 @@ fn filtered_line_cases() -> Vec<Case> {
             rule,
             ask(following(false, Some("when")), "list"),
             line(two_named(), Some(changes(two_off()))),
+        ),
+        // The same, where the server says what the default is (ADEV-1713).
+        case(
+            "default-view/known-a-chosen-sort-stays-and-its-filters-come-back",
+            rule,
+            ask(
+                with_default(
+                    Some("when"),
+                    json!({ "sortBy": "priority", "filterPriority": "3" }),
+                ),
+                "list",
+            ),
+            line(
+                two_named(),
+                Some(changes(
+                    json!({ "filterPriority": "3", "filterAssignee": "all" }),
+                )),
+            ),
+        ),
+        case(
+            "default-view/known-no-sort-returns-to-it",
+            rule,
+            ask(with_default(None, json!({ "filterPriority": "3" })), "list"),
+            line(two_named(), Some(back())),
+        ),
+        case(
+            "default-view/known-the-defaults-own-sort-is-no-sort-to-keep",
+            rule,
+            ask(
+                with_default(
+                    Some("when"),
+                    json!({ "sortBy": "when", "filterPriority": "3" }),
+                ),
+                "list",
+            ),
+            line(two_named(), Some(back())),
+        ),
+        case(
+            "default-view/known-and-already-showing-its-filters-has-no-clear",
+            rule,
+            ask(with_default(Some("when"), two.clone()), "list"),
+            line(two_named(), None),
+        ),
+        case(
+            "default-view/none-on-the-list-and-a-chosen-sort-turns-filters-off",
+            rule,
+            ask(with_default(Some("when"), Value::Null), "list"),
+            line(two_named(), Some(changes(two_off()))),
+        ),
+        case(
+            "default-view/none-on-the-list-and-no-sort-returns-to-it",
+            rule,
+            ask(with_default(None, Value::Null), "list"),
+            line(two_named(), Some(back())),
         ),
         case(
             "default-view/an-unsaved-change-goes-back-to-the-default",

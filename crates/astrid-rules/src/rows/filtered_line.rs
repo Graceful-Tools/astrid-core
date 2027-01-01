@@ -18,11 +18,11 @@
 //!
 //! ## Clear and the sort
 //!
-//! Clear keeps the sort. On a list the person has changed, the way back to its default is to delete
-//! their own view, which takes the sort with it, and the server offers no other: a sort saved after
-//! that is a new view whose empty filters hide the default's. Nor does it say whether a list has a
-//! default at all. So a person with no sort of their own is returned to the default, and one who
-//! chose a sort keeps it and has the filters turned off. `docs/LIST_DEFAULT_VIEW.md` has the limit.
+//! Clear keeps the sort. Returning to a list's default deletes the person's own view, sort included,
+//! so it is only for somebody with no sort to lose: none of their own, or the default's. One who
+//! chose another sort keeps it, and the default's filters (`listDefaultView`, ADEV-1713) are written
+//! back to their view. Where the list has no default, or an older server did not say, their filters
+//! are turned off. `docs/LIST_DEFAULT_VIEW.md` has the table.
 
 use std::collections::BTreeMap;
 
@@ -314,22 +314,38 @@ fn write(field: FilterField, to: Option<&str>) -> Option<String> {
 /// What Clear does, `None` when there is nothing to clear.
 fn clear(view: &TaskList, input: &Input<'_>) -> Option<ClearAction> {
     let list = input.list;
+    let starts_here = is_saved_filter(list) || list.follows_default_view == Some(true);
+    // The list's default, for somebody who left it, where the server said what it is.
+    let default = match &list.list_default_view {
+        Some(Some(default)) if !starts_here => {
+            let mut shown = TaskList::default();
+            default.clone().show_on(&mut shown);
+            Some(shown)
+        }
+        _ => None,
+    };
     // The view this surface starts from, where that is not simply "no filters".
-    let start = (is_saved_filter(list) || list.follows_default_view == Some(true)).then_some(list);
-    let own_sort = view
-        .sort_by
-        .as_deref()
-        .is_some_and(|sort| !sort.is_empty() && sort != "auto");
-    if start.is_none() && list.follows_default_view == Some(false) && !own_sort {
-        return Some(ClearAction::ReturnToDefaultView);
-    }
+    let start = if starts_here {
+        Some(list)
+    } else {
+        default.as_ref()
+    };
     let changes: BTreeMap<_, _> = applied(input.view)
         .filter_map(|field| {
             let to = start.and_then(|start| narrowed(field, start));
             (narrowed(field, view) != to).then(|| (field.name(), write(field, to)))
         })
         .collect();
-    (!changes.is_empty()).then_some(ClearAction::Changes { changes })
+    if changes.is_empty() {
+        return None;
+    }
+    let sort_to_keep = view
+        .chosen_sort()
+        .filter(|sort| default.as_ref().and_then(TaskList::chosen_sort) != Some(*sort));
+    if !starts_here && list.follows_default_view == Some(false) && sort_to_keep.is_none() {
+        return Some(ClearAction::ReturnToDefaultView);
+    }
+    Some(ClearAction::Changes { changes })
 }
 
 /// The line, or `None` when no filter is on.

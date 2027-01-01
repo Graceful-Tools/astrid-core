@@ -13,7 +13,7 @@ use serde_json::{json, Value};
 
 use super::{Context, Result, ServiceError};
 use crate::api::endpoints;
-use crate::model::{ListMember, Privacy, Project, TaskList};
+use crate::model::{ListDefaultView, ListMember, Privacy, Project, TaskList};
 use crate::outbox::{self, journal, kind};
 use crate::permissions::{self, access_in, access_of, ListRole};
 use crate::store::Store;
@@ -687,16 +687,8 @@ impl ListService {
     pub fn set_default_view(&self, id: &str) -> Result<TaskList> {
         let now = self.context.clock.now();
         let mut list = self.require(id)?;
-        let view = json!({
-            "sortBy": list.sort_by,
-            "filterCompletion": list.filter_completion,
-            "filterDueDate": list.filter_due_date,
-            "filterAssignee": list.filter_assignee,
-            "filterAssignedBy": list.filter_assigned_by,
-            "filterRepeating": list.filter_repeating,
-            "filterPriority": list.filter_priority,
-            "filterInLists": list.filter_in_lists,
-        });
+        let view = ListDefaultView::of(&list);
+        list.list_default_view = Some(view.clone().chosen());
         list.follows_default_view = Some(true);
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;
@@ -706,18 +698,18 @@ impl ListService {
 
     /// Give up my own view and follow the list's default again (ADEV-694).
     ///
-    /// The server deletes this person's row. The cache is only marked as following: it holds no
-    /// copy of the default's values, so until the write's answer replaces the list the old view
-    /// stays on screen under the new flag. On a list with no default the answer is no sort and no
-    /// filters, which is what clearing them has always meant.
+    /// The server deletes this person's row, and the cache shows the default at once (ADEV-1713).
+    /// On a list with no default that is no sort and no filters, which is what clearing them has
+    /// always meant. A server that did not say what the default is leaves the old view on screen
+    /// until the write's answer replaces the list.
     pub fn return_to_default_view(&self, id: &str) -> Result<TaskList> {
         let list = self.require(id)?;
         self.follow_default_view(id, list)
     }
 
     /// The same, from Clear on the "Filtered" line (ADEV-1706): the filters go from the cache at
-    /// once, so the tasks come back without waiting for the write. If the default has filters of
-    /// its own, they arrive with the write's answer.
+    /// once even where the server did not say what the default is, so the tasks come back without
+    /// waiting for the write.
     pub fn clear_to_default_view(&self, id: &str) -> Result<TaskList> {
         let mut list = self.require(id)?;
         ListChanges {
@@ -737,6 +729,9 @@ impl ListService {
 
     fn follow_default_view(&self, id: &str, mut list: TaskList) -> Result<TaskList> {
         let now = self.context.clock.now();
+        if let Some(default) = list.list_default_view.clone() {
+            default.unwrap_or_default().show_on(&mut list);
+        }
         list.follows_default_view = Some(true);
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;
@@ -1605,6 +1600,74 @@ mod tests {
                     .follows_default_view(),
                 "{changes:?} gives the person a view of their own"
             );
+        }
+    }
+
+    /// ADEV-1713: returning shows the default's sort and filters at once. A list with no default
+    /// shows none; a server that did not say leaves the old view until its answer comes.
+    #[test]
+    fn adev_1713_returning_shows_the_default_before_the_server_answers() {
+        let set = json!({ "sortBy": "priority", "filterPriority": "3" });
+        for (default, sort, priority, due, hidden) in [
+            (Some(set), Some("priority"), Some("3"), None, None),
+            (Some(Value::Null), None, None, None, None),
+            (None, Some("when"), None, Some("today"), Some("waiting")),
+        ] {
+            let fixture = fixture();
+            let mut mine = json!({
+                "id": "l1", "name": "Home", "followsDefaultView": false, "sortBy": "when",
+                "filterDueDate": "today", "filterHiddenStatuses": "waiting"
+            });
+            if let Some(default) = &default {
+                mine["listDefaultView"] = default.clone();
+            }
+            fixture.store.upsert_list(&list_json(mine)).expect("stores");
+            fixture
+                .service
+                .return_to_default_view("l1")
+                .expect("returns");
+            let list = fixture.store.list("l1").unwrap().unwrap();
+            assert!(list.follows_default_view());
+            assert_eq!(list.sort_by.as_deref(), sort, "{default:?}");
+            assert_eq!(list.filter_priority.as_deref(), priority, "{default:?}");
+            assert_eq!(list.filter_due_date.as_deref(), due, "{default:?}");
+            assert_eq!(
+                list.filter_hidden_statuses.as_deref(),
+                hidden,
+                "{default:?}"
+            );
+        }
+    }
+
+    /// ADEV-1713: what an admin sets is the cached default too, so leaving it and returning works
+    /// before the server answers. A view that chooses nothing is no default, as the server says it.
+    #[test]
+    fn adev_1713_setting_the_default_updates_the_cached_one() {
+        for (sort, priority, expected) in [
+            (
+                "when",
+                "3",
+                json!({
+                    "sortBy": "when", "filterPriority": "3", "filterAssignee": null,
+                    "filterDueDate": null, "filterCompletion": null, "filterRepeating": null,
+                    "filterAssignedBy": null, "filterInLists": null
+                }),
+            ),
+            ("auto", "all", Value::Null),
+        ] {
+            let fixture = fixture();
+            fixture
+                .store
+                .upsert_list(&list_json(json!({
+                    "id": "l1", "name": "Home", "followsDefaultView": false,
+                    "sortBy": sort, "filterPriority": priority,
+                    "listDefaultView": { "sortBy": "manual" }
+                })))
+                .expect("stores");
+            fixture.service.set_default_view("l1").expect("sets");
+            let list = fixture.store.list("l1").unwrap().unwrap();
+            let cached = serde_json::to_value(&list).expect("encodes");
+            assert_eq!(cached.get("listDefaultView"), Some(&expected), "{sort}");
         }
     }
 

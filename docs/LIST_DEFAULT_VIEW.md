@@ -71,32 +71,36 @@ nothing is left saying nothing.
 - Every list payload carries `followsDefaultView` for the caller: `true` when they have no row.
 - The same on the legacy route. A non-admin cannot write the default on either (403).
 
-### Known limit
+- Every list read carries `listDefaultView` (web ADEV-1711), whatever the caller's own view is: the
+  eight values `defaultView` takes, each `null` when not set. Read-only.
 
-The core's cache holds only the view the person sees, not the default's values. After
-`returnToListDefaultView` the list is marked as following, and the old values stay on screen until
-the write's answer replaces the list. A render task that wants it instant offline needs the server
-to send the default beside the person's view; ask for that when it matters.
+### The default's values in the cache (ADEV-1713)
 
-### Clear on the "Filtered" line (ADEV-1706)
+`TaskList.listDefaultView` keeps three answers apart:
 
-Clear keeps the sort, and returning to the default cannot: `resetView` deletes the whole row. Saving
-the sort again afterwards would make a new row whose empty filters hide the default's. The server also
-sends `followsDefaultView` for every list, so core cannot tell a list with a default from one without.
-So:
+| On the wire | Means | `returnToListDefaultView` shows at once |
+|---|---|---|
+| The eight values | The list's default | Its sort and filters |
+| `null` | The list has no default: no filter set, and the sort unset or `auto` | No sort, no filters |
+| Absent | An older server did not say | The old view, until the write's answer replaces the list |
+
+`setListDefaultView` writes the cached `listDefaultView` too. Hidden board states are per person, so a
+default never has any and returning to one shows every state.
+
+### Clear on the "Filtered" line (ADEV-1706, ADEV-1713)
+
+Clear keeps the sort, and returning to the default cannot: `resetView` deletes the whole row. So a
+person is returned only when they have no sort to lose:
 
 | The person | Clear |
 |---|---|
 | Follows the default, and it hides tasks | Not offered |
-| Has their own view and no sort of their own (none, or `auto`) | Returns to the default |
-| Has their own view and chose a sort | Turns the filters off and keeps the sort |
+| Has their own view, and its filters are already the default's | Not offered |
+| Has their own view and no sort to keep (none, `auto`, or the default's own) | Returns to the default |
+| Has their own view and chose another sort | Writes the default's filters to their view and keeps the sort. With no default, or a server that did not say, turns the filters off |
 
-The last row leaves them with no filters rather than the default's. To return to the default's filters
-*and* keep the sort, the server has to send the default's values beside the person's view, the same
-addition the limit above needs.
-
-`clearFilters` takes the filters out of the cache at once. If the default has filters of its own, they
-arrive with the write's answer.
+Where the server did not say what the default is, `clearFilters` still takes the filters out of the
+cache at once, and any the default has arrive with the write's answer.
 
 ## UI budget, for the render tasks
 

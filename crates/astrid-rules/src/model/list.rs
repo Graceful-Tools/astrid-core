@@ -20,7 +20,8 @@ use jiff::Timestamp;
 use serde::{Deserialize, Deserializer, Serialize};
 
 use super::date;
-use super::task::Task;
+use super::list_default_view::ListDefaultView;
+use super::task::{present, Task};
 use super::user::User;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -421,6 +422,15 @@ pub struct TaskList {
     /// [`TaskList::follows_default_view`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub follows_default_view: Option<bool>,
+    /// The list's default view, whatever this person's own is (web ADEV-1711). Three answers, kept
+    /// apart through the cache: `Some(Some(_))` is the default, `Some(None)` is a list with none,
+    /// and **`None` means the server did not say**. Read-only: `setListDefaultView` sets it.
+    #[serde(
+        default,
+        skip_serializing_if = "Option::is_none",
+        deserialize_with = "present"
+    )]
+    pub list_default_view: Option<Option<ListDefaultView>>,
 
     // Filter settings, used by virtual lists and as the saved default of a real one.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -696,6 +706,13 @@ impl TaskList {
         self.follows_default_view.unwrap_or(false)
     }
 
+    /// The sort somebody chose. `auto` is what a list has when nobody did.
+    pub fn chosen_sort(&self) -> Option<&str> {
+        self.sort_by
+            .as_deref()
+            .filter(|sort| !sort.is_empty() && *sort != "auto")
+    }
+
     /// Whether this list splices subtasks inline. **Absent means yes** (task ba1deb9d): a list
     /// fetched before the field existed must render exactly as it did.
     pub fn shows_subtasks(&self) -> bool {
@@ -959,6 +976,32 @@ mod tests {
             .expect("encodes")
             .get("followsDefaultView")
             .is_none());
+    }
+
+    /// ADEV-1713: a default, no default and a server that did not say stay three answers through
+    /// the cache.
+    #[test]
+    fn adev_1713_the_default_view_survives_the_cache_in_all_three_forms() {
+        for (body, expected) in [
+            (r#"{"id":"l1","name":"Home"}"#, None),
+            (
+                r#"{"id":"l1","name":"Home","listDefaultView":null}"#,
+                Some(None),
+            ),
+            (
+                r#"{"id":"l1","name":"Home","listDefaultView":{"sortBy":"when","aKeyFromLater":1}}"#,
+                Some(Some(ListDefaultView {
+                    sort_by: Some("when".into()),
+                    ..ListDefaultView::default()
+                })),
+            ),
+        ] {
+            let list: TaskList = serde_json::from_str(body).expect("decodes");
+            assert_eq!(list.list_default_view, expected, "{body}");
+            let stored = serde_json::to_string(&list).expect("encodes");
+            let again: TaskList = serde_json::from_str(&stored).expect("decodes");
+            assert_eq!(again.list_default_view, expected, "{stored}");
+        }
     }
 
     #[test]

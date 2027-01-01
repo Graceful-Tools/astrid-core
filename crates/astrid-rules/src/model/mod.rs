@@ -25,6 +25,7 @@
 pub mod chat;
 pub mod date;
 pub mod list;
+pub mod list_default_view;
 pub mod notification;
 pub mod project;
 pub mod task;
@@ -35,6 +36,7 @@ pub use list::{
     DeleteTaskMode, DurationUnit, ListAgentConfig, ListInvite, ListMember, ListRemote,
     ListSupports, Privacy, RecentlyCompletedWindow, TaskList,
 };
+pub use list_default_view::ListDefaultView;
 pub use notification::{
     Inbox, Notification, NotificationActor, NotificationChat, NotificationTask,
 };

@@ -2528,7 +2528,7 @@ The answer is `{ labelKey, filters, textKey?, moreCount?, sentenceKey, clear? }`
   `first` and `count` (`moreCount`): "High priority + 2 more". `sentenceKey` takes the same arguments
   (`first` alone with one filter) and is what a screen reader says for the line.
 - **Clear.** `clear` is `{ titleKey, sentenceKey, action }`, and is absent where there is nothing to
-  clear: the person already follows a list default that hides tasks. `action` is one of:
+  clear: the list's default is what hides the tasks. `action` is one of:
   - `{ kind: "changes", changes }`: write these fields to the view and nothing else, so the sort
     stays. `null` clears a field.
   - `{ kind: "returnToDefaultView" }`: `returnToListDefaultView`.
@@ -2536,10 +2536,11 @@ The answer is `{ labelKey, filters, textKey?, moreCount?, sentenceKey, clear? }`
   The command **`clearFilters`** `{ listId | projectId, view? }` does either, wherever that surface
   keeps its filters, and answers the line that is left. On a board it leaves the completion filter.
 
-**Clear keeps the sort, so it does not always return to the list's default.** With today's server the
-only way back to a default is to delete the person's own view, sort included. A person with no sort of
-their own is returned to the default. One who chose a sort keeps it and has the filters turned off
-(`docs/LIST_DEFAULT_VIEW.md`, *Clear on the "Filtered" line*).
+**Clear goes back to the list's default filters and keeps the sort (ADEV-1713).** Send the list with the
+`listDefaultView` the server gave it, `null` included. A person with no sort to lose is returned to the
+default. One who chose a sort keeps it, and `changes` holds the default's filters. Where
+`listDefaultView` is `null` or absent, `changes` turns the filters off (`docs/LIST_DEFAULT_VIEW.md`,
+*Clear on the "Filtered" line*).
 
 **When filters hide every task** the line stays, and the empty state ("No matching tasks") has no
 Clear of its own.
