@@ -30,6 +30,12 @@ pub struct Notification {
     /// older than the name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub actor: Option<NotificationActor>,
+    /// What the row says, in the reader's language and the same as its push (ADEV-1695). Drawn as
+    /// sent. Absent from an older server.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
     #[cfg_attr(feature = "schema", schemars(with = "Option<date::Timestamp>"))]
     #[serde(
         default,

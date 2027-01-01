@@ -112,6 +112,7 @@ loadChatMessages
 loadOAuthClient
 markAllNotificationsRead
 markNotificationsRead
+markTaskNotificationsRead
 mintAccessToken
 mintTransportCredentials
 moveProjectViewCard

@@ -3124,6 +3124,12 @@
             "null"
           ]
         },
+        "body": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "commentId": {
           "type": [
             "string",
@@ -3164,6 +3170,13 @@
           "description": "The task it is about, as the route summarises it. Absent when the task is gone."
         },
         "taskId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title": {
+          "description": "What the row says, in the reader's language and the same as its push (ADEV-1695). Drawn as\nsent. Absent from an older server.",
           "type": [
             "string",
             "null"

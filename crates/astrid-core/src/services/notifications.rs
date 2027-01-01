@@ -1,8 +1,8 @@
 //! The inbox (web task ab0572cb): assigned, mentioned, replied, commented, status changed,
 //! completed.
 //!
-//! Read from the cache and refreshed from the server — on every sync pass, since the web sends
-//! no live event for it. Marking read goes straight to the server, and the cache is updated at
+//! Read from the cache and refreshed from the server — on every sync pass, and when the live event
+//! `notifications_updated` says it moved (ADEV-1698). Marking read goes straight to the server, and the cache is updated at
 //! once, so the badge clears on the click.
 //!
 //! With no connection it is remembered beside the inbox and sent by the next refresh (ADEV-1571).
@@ -200,6 +200,24 @@ impl NotificationService {
             through: None,
         };
         self.mark(marked, json!({ "ids": ids })).await
+    }
+
+    /// Mark everything about these tasks read (ADEV-1698). The cached rows are named beside the
+    /// tasks: a server older than `taskIds` reads those, and they are what is kept when offline.
+    pub async fn mark_tasks_read(&self, task_ids: &[String]) -> Result<Inbox> {
+        let inbox = self.inbox()?;
+        if task_ids.is_empty() {
+            return Ok(inbox);
+        }
+        let marked = Pending {
+            ids: unread_rows(&inbox)
+                .filter(|row| row.task_id.as_ref().is_some_and(|id| task_ids.contains(id)))
+                .map(|row| row.id.clone())
+                .collect(),
+            through: None,
+        };
+        let body = json!({ "ids": marked.ids, "taskIds": task_ids });
+        self.mark(marked, body).await
     }
 
     /// Mark everything read.
@@ -402,6 +420,38 @@ mod tests {
         let body: serde_json::Value =
             serde_json::from_slice(put.body.as_deref().unwrap_or(b"{}")).expect("json");
         assert_eq!(body, json!({ "ids": ["n1"] }));
+    }
+
+    /// Two rows about one task and one about another: opening the task clears its two, names them
+    /// for a server that does not know `taskIds`, and offline the next refresh still sends them.
+    #[tokio::test]
+    async fn adev_1698_marking_a_task_read_clears_every_row_about_it() {
+        let mut inbox = inbox_json();
+        inbox["notifications"][2]["taskId"] = json!("t1");
+        inbox["notifications"][1]["readAt"] = json!(null);
+        inbox["unreadCount"] = json!(3);
+        let (service, transport) = service(
+            StubTransport::new()
+                .push_json(ROUTE, 200, inbox.clone())
+                .push(ROUTE, Err(TransportError::Timeout))
+                .push_json(ROUTE, 200, inbox)
+                .push_json(ROUTE, 200, json!({ "updated": 2 })),
+        );
+        service.refresh().await.expect("refreshes");
+
+        let after = service.mark_tasks_read(&["t1".into()]).await.expect("kept");
+        assert_eq!(after.unread_count, 1);
+        let unread: Vec<_> = unread_rows(&after).map(|row| row.id.as_str()).collect();
+        assert_eq!(unread, ["n2"]);
+
+        assert_eq!(service.refresh().await.expect("refreshes").unread_count, 1);
+        assert_eq!(
+            puts(&transport),
+            [
+                json!({ "ids": ["n1", "n3"], "taskIds": ["t1"] }),
+                json!({ "ids": ["n1", "n3"] })
+            ]
+        );
     }
 
     #[tokio::test]

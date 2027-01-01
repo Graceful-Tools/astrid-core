@@ -2207,6 +2207,12 @@ pub enum Command {
     MarkNotificationsRead {
         ids: Vec<String>,
     },
+    /// Mark everything about these tasks read, here and on the person's other devices (ADEV-1698).
+    /// What opening a row does, and tapping or dismissing an OS notification, which stands for its
+    /// whole task. Not for a due reminder: that is not in the inbox.
+    MarkTaskNotificationsRead {
+        task_ids: Vec<String>,
+    },
     /// Mark all of it read.
     MarkAllNotificationsRead,
     /// Start signing in. Answers with the URL for the shell to open in the browser.

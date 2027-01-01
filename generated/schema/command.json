@@ -9491,6 +9491,26 @@
       "type": "object"
     },
     {
+      "description": "Mark everything about these tasks read, here and on the person's other devices (ADEV-1698).\nWhat opening a row does, and tapping or dismissing an OS notification, which stands for its\nwhole task. Not for a due reminder: that is not in the inbox.",
+      "properties": {
+        "kind": {
+          "const": "markTaskNotificationsRead",
+          "type": "string"
+        },
+        "taskIds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "kind",
+        "taskIds"
+      ],
+      "type": "object"
+    },
+    {
       "description": "Mark all of it read.",
       "properties": {
         "kind": {

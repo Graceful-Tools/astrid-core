@@ -86,6 +86,9 @@ pub enum EventKind {
     /// A task's thread changed and the event carries only a preview (an agent's reply).
     CommentsTouched(String),
     SettingsUpdated,
+    /// The inbox has a new row, or some were cleared on any device (web ADEV-1695). Only says it
+    /// moved: the inbox is fetched.
+    NotificationsTouched,
     ExternalSyncRefresh,
     Connected,
     Ping,
@@ -289,6 +292,7 @@ fn read(kind: &str, body: serde_json::Value) -> EventKind {
         "user_settings_updated" | "my_tasks_preferences_updated" | "feature_flags_updated" => {
             Some(EventKind::SettingsUpdated)
         }
+        "notifications_updated" => Some(EventKind::NotificationsTouched),
         "external_sync_refresh" => Some(EventKind::ExternalSyncRefresh),
         "connected" => Some(EventKind::Connected),
         "ping" => Some(EventKind::Ping),

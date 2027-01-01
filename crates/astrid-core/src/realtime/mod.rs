@@ -182,6 +182,8 @@ pub fn apply(store: &Store, event: &Event) -> Option<Change> {
         | EventKind::ProjectPeopleTouched { .. }
         | EventKind::ListPeopleTouched(_)
         | EventKind::CommentsTouched(_) => None,
+        // Fetched by whoever waits on `RealtimeSink::inbox_touched`, which announces it if it moved.
+        EventKind::NotificationsTouched => None,
         EventKind::Connected | EventKind::Ping => None,
         // An event from a newer server. Not an error: the next sync pass will carry whatever it
         // was about.
@@ -261,8 +263,8 @@ pub enum Change {
         touched: crate::outbox::Delivery,
         outbox: crate::outbox::Stats,
     },
-    /// The inbox moved — a sync pass fetched it and it differs from what was cached. The web
-    /// sends no live event for the inbox, so this is how the bell learns.
+    /// The inbox moved — a sync pass or the live event had it fetched, and it differs from what was
+    /// cached. Read it back with `notifications`: no network.
     Notifications,
     /// The live stream connected (`true`) or dropped (`false`). Said once per edge. What a chat
     /// panel polls on: the stream delivers messages, and polling on top of it is duplication.
@@ -372,6 +374,9 @@ pub struct RealtimeSink {
     /// How many times the stream has connected — see [`RealtimeSink::connections`].
     connections: std::sync::atomic::AtomicU64,
     wake: tokio::sync::Notify,
+    /// Rung by `notifications_updated`. A burst of them is one ring, and one is kept while the
+    /// inbox is being fetched.
+    inbox: tokio::sync::Notify,
     /// When [`Change::SessionRefused`] last went out.
     refused_at: std::sync::Mutex<Option<tokio::time::Instant>>,
 }
@@ -388,6 +393,7 @@ impl RealtimeSink {
             catch_up: std::sync::Mutex::new(catch_up::CatchUp::default()),
             connections: std::sync::atomic::AtomicU64::new(0),
             wake: tokio::sync::Notify::new(),
+            inbox: tokio::sync::Notify::new(),
             refused_at: std::sync::Mutex::new(None),
         }
     }
@@ -414,6 +420,11 @@ impl RealtimeSink {
 
     pub(crate) async fn woken(&self) {
         self.wake.notified().await;
+    }
+
+    /// Returns when the server says the inbox moved (ADEV-1698).
+    pub(crate) async fn inbox_touched(&self) {
+        self.inbox.notified().await;
     }
 
     /// The session a frame is read under — see [`crate::store::session`].
@@ -548,6 +559,9 @@ impl RealtimeSink {
 
     /// Apply one event and tell everyone what moved.
     pub fn apply_event(&self, event: &Event) -> Option<Change> {
+        if event.kind == EventKind::NotificationsTouched {
+            self.inbox.notify_one();
+        }
         let change = apply(&self.store, event)?;
         self.tell(&change);
         Some(change)

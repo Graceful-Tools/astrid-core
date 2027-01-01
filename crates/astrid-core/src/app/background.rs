@@ -111,21 +111,33 @@ pub async fn sync_loop(
                 list_ids: report.changed_list_ids,
             });
         }
-        // The inbox rides on the same tick: the web sends no live event for it. Best effort —
-        // a deployment without the route, or a pass that could not reach the server, leaves the
-        // cached inbox standing — and announced only when it differs from what was cached.
+        // The inbox rides on the same tick, for whatever the live event did not deliver.
         if report.fetched {
             // The flags too, quietly: what this person may see can change while the app is open.
             let _ = app.context.account().refresh_features().await;
-            let notifications = app.context.notifications();
-            let before = notifications.inbox().unwrap_or_default();
-            if let Ok(after) = notifications.refresh().await {
-                if after != before {
-                    app.realtime()
-                        .publish(crate::realtime::Change::Notifications);
-                }
-            }
+            refresh_inbox(&app).await;
         }
+    }
+}
+
+/// Fetch the inbox, and say so only when it differs from what was cached. Best effort: a
+/// deployment without the route, or no connection, leaves the cached inbox standing.
+async fn refresh_inbox(app: &App) {
+    let notifications = app.context.notifications();
+    let before = notifications.inbox().unwrap_or_default();
+    if let Ok(after) = notifications.refresh().await {
+        if after != before {
+            app.realtime()
+                .publish(crate::realtime::Change::Notifications);
+        }
+    }
+}
+
+/// Fetch the inbox each time the stream says it moved (ADEV-1698). Never returns.
+async fn refresh_inbox_when_told(app: &App) -> std::convert::Infallible {
+    loop {
+        app.realtime.inbox_touched().await;
+        app.as_account(refresh_inbox(app)).await;
     }
 }
 
@@ -395,8 +407,15 @@ pub async fn realtime_loop(app: Arc<App>, should_continue: impl Fn() -> bool + S
             continue;
         }
 
-        let stopped =
-            realtime::stream::run(app.client.clone(), app.realtime.clone(), should_continue).await;
+        // Beside the stream rather than in it, so fetching the inbox holds up no other event.
+        let stopped = tokio::select! {
+            stopped = realtime::stream::run(
+                app.client.clone(),
+                app.realtime.clone(),
+                should_continue,
+            ) => stopped,
+            never = refresh_inbox_when_told(&app) => match never {},
+        };
 
         match stopped {
             realtime::Stopped::Cancelled => return,
@@ -667,6 +686,62 @@ mod tests {
         .await;
 
         assert!(heard.load(Ordering::SeqCst) >= 1);
+    }
+
+    /// ADEV-1698: read on another device. The live event brings the inbox up to date and the shell
+    /// hears once, without waiting for the ten-minute pass.
+    #[tokio::test(start_paused = true)]
+    async fn adev_1698_the_live_event_refreshes_the_inbox() {
+        let inbox = |read_at: serde_json::Value, unread: usize| {
+            serde_json::json!({ "unreadCount": unread, "notifications": [
+                { "id": "n1", "kind": "commented", "taskId": "t1", "readAt": read_at }
+            ] })
+        };
+        let route = "/api/v1/notifications";
+        let transport = StubTransport::new()
+            .push_json(route, 200, inbox(serde_json::Value::Null, 1))
+            .push_json(route, 200, inbox("2026-09-07T12:00:00Z".into(), 0))
+            .fallback(Err(TransportError::Unreachable("done".into())));
+        let app = app_with(
+            transport,
+            Arc::new(MemorySecureStore::with(SESSION_COOKIE_KEY, "cookie=abc")),
+        );
+        app.context
+            .notifications()
+            .refresh()
+            .await
+            .expect("fetches");
+        let heard = Arc::new(std::sync::Mutex::new(Vec::new()));
+        {
+            let heard = heard.clone();
+            app.realtime().on_change(move |change| {
+                heard.lock().expect("lock").push(change.clone());
+            });
+        }
+
+        let listening = {
+            let app = app.clone();
+            tokio::spawn(async move { refresh_inbox_when_told(&app).await })
+        };
+        app.realtime().receive(
+            "data: {\"type\":\"notifications_updated\",\"data\":{\"cleared\":{\"all\":false,\"taskIds\":[\"t1\"],\"unreadCount\":0}}}\n\n",
+        );
+        for _ in 0..16 {
+            tokio::task::yield_now().await;
+        }
+        listening.abort();
+        assert_eq!(
+            heard.lock().expect("lock").as_slice(),
+            &[crate::realtime::Change::Notifications]
+        );
+        assert_eq!(
+            app.context
+                .notifications()
+                .inbox()
+                .expect("reads")
+                .unread_count,
+            0
+        );
     }
 
     /// Nothing due, nothing said. A loop that announced every tick would wake the shell twice a
