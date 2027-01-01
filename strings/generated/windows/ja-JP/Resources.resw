@@ -298,6 +298,9 @@
   <data name="agents_personal_setup_shared_hint" xml:space="preserve">
     <value>全員で使う1つの{0}（{1}）です。</value>
   </data>
+  <data name="agents_personal_work_from_everyone_in_project" xml:space="preserve">
+    <value>プロジェクトのリストの全員</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>このリストの全員</value>
   </data>
@@ -3397,6 +3400,9 @@
   <data name="project_people_admin_on_list" xml:space="preserve">
     <value>このリストの管理者</value>
   </data>
+  <data name="project_people_agent_here_through_project" xml:space="preserve">
+    <value>このエージェントはプロジェクトを通じて参加しています。プロジェクトから削除してください。</value>
+  </data>
   <data name="project_people_delete_lose_access" xml:space="preserve">
     <value>リストにアクセスできなくなる人数：{0}</value>
   </data>
@@ -3424,8 +3430,8 @@
   <data name="project_people_names_and_more" xml:space="preserve">
     <value>{0}、他{1}人</value>
   </data>
-  <data name="project_people_refused_agent" xml:space="preserve">
-    <value>エージェントが参加できるのはリストで、プロジェクトではありません</value>
+  <data name="project_people_refused_agent_role" xml:space="preserve">
+    <value>プロジェクトでのエージェントは常にメンバーで、管理者にはなれません</value>
   </data>
   <data name="project_people_refused_forbidden" xml:space="preserve">
     <value>プロジェクトのメンバーを変更できるのは所有者か管理者だけです</value>
@@ -3441,6 +3447,9 @@
   </data>
   <data name="project_people_remove_action" xml:space="preserve">
     <value>{0}から削除</value>
+  </data>
+  <data name="project_people_remove_agents_leave" xml:space="preserve">
+    <value>一緒に退出するエージェント：{0}</value>
   </data>
   <data name="project_people_remove_also_from_lists" xml:space="preserve">
     <value>それらのリストからも削除</value>

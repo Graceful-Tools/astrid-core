@@ -1860,6 +1860,19 @@ a second time.
   asked, then the owner is fixed, then the right to manage, then what is wrong with the request.
 - **`showsEmail`** is false for a reader on one list only, about people who are there through the
   project. The App leaves the address out.
+- **Agents are in a project the way people are** (ADEV-1682, rule R8), and reach its lists by the same
+  rule. A member row that is an agent carries `agent: { shared, ownerId }`, and so does an `add`; the
+  App reads it from the account's `isAIAgent` and `agent.owner`.
+  - A shared agent is added and removed by whoever manages the people; a personal one is added by its
+    owner alone, whatever their role in the project (`AGENT_NOT_YOURS`), and removed by them or a
+    manager. An agent with neither field is refused: nobody can say who may add it.
+  - An agent is always a member, never an admin (`AGENTS_ARE_MEMBERS`).
+  - Answers carry `agent: { ownerId, isMine }` on an agent's row and nothing on a person's,
+    `canAddOwnAgent` (`projectPeople`) and `canAddOwnAgentToProject` (`listRoster`).
+  - `projectDeparture.agents` are the agents that go out with their owner. **The server removes them in
+    the same step**; a seat an agent has of its own follows the list's rule.
+  - `listRoleChoices` is empty for an agent whose owner is not an admin of that list by a seat of their
+    own, so nobody gains a seat through their agent (ADEV-1592).
 
 **The commands** are `projectMembers`, `refreshProjectMembers`, `inviteToProject`,
 `setProjectMemberRole`, `removeProjectMember`, `leaveProject`, `setProjectInvitationRole` and
@@ -2795,8 +2808,9 @@ build too). "Jon's Claude" belongs to Jon and runs on his computer and plan, so 
 give it work, list by list (Jon, 2026-12-28). The shared built-in agents (`claude@` and the rest) have
 no owner, are not asked about here, and keep their rules.
 
-An agent is `{ id, ownerId, owner, kind, name, workFrom, isConnected }`. `workFrom` is the owner's
-choice **for the list being asked about**.
+An agent is `{ id, ownerId, owner, kind, name, workFrom, projectWorkFrom, isConnected }`. `workFrom` is
+the owner's choice **for the list being asked about**, and `projectWorkFrom` the one for the project
+that list is in (ADEV-1682).
 
 | Rule | Answers |
 |---|---|
@@ -2804,18 +2818,23 @@ choice **for the list being asked about**.
 | `mayAddAgent` (`actorId`, `agent`, `list`) | `{ allowed, reason }` |
 | `personalAgentPicker` (`actorId`, `agents`, `list`, `people`) | the rows to show, each with `canPick` and `reason` |
 | `personalAgentName` (`agent`, `people`) | `{ chosen, owner }`, or a pattern `key` with `owner` and `agent` |
-| `personalAgentWorkFrom` (`chosen`) | the owner's setting as rows |
+| `personalAgentWorkFrom` (`chosen`, `scope`) | the owner's setting as rows, for a list or, with `scope: "project"`, for a project |
 
 - **Giving it work.** The owner may, where they can edit tasks. Anyone else who can edit may only when
   the owner chose `everyoneOnList`. The list's owner and admins get **no** exception. Missing or
   unknown settings read as `onlyMe`.
+- **In a project** (ADEV-1682) the owner chooses once for all its lists. That choice counts where the
+  agent is in `list.project.members` and has no row in `listMembers`; an own seat's choice wins on its
+  list, and one with nothing chosen is `onlyMe`. The wire value stays `everyoneOnList`, and means
+  everyone who can edit the list in question, its guests included.
 - **A viewer never may**, its owner included. This asks for a real role (`has_explicit_list_role`), not
   `can_edit_tasks`, which also lets a passer-by add tasks to a public collaborative list.
 - **Another agent** handing work over is judged as itself, so it needs the owner's yes too.
 - **Adding it to a list**: its owner, on a list they can edit. Nobody adds somebody else's.
 - **A task on several lists** is asked one list at a time: the owner's yes on one says nothing about
   another.
-- **The picker** shows the ones that are on the list (as ADEV-1190 settled), mine first. One that
+- **The picker** shows the ones that are on the list, by a seat or through its project (as ADEV-1190
+  settled), mine first. One that
   can't be picked stays, with the reason. An agent known to have no connection can't be picked.
 - **The name** is the owner's first name and the kind; the full name when somebody else in `people`
   shares the first; the email address when they share both, or there is no name. `owner` comes beside a
@@ -2826,7 +2845,8 @@ choice **for the list being asked about**.
   (`kind`, `owner`, `name`, `isMine`, `canAssign`, `reason`) on each personal agent. `assigneeOptions`
   keeps it on the option's `user`, puts your own first among the agents, and answers
   `isAssignable: false` when `canAssign` is false. `registerCustomAgent` with `agentKind` makes one;
-  `updateCustomAgent` changes its name or `workFrom`, keyed by list id.
+  `updateCustomAgent` changes its name, `workFrom`, keyed by list id, or `projectWorkFrom`, keyed by
+  project id.
 
 ### Who answers a chat message as Astrid (ADEV-1292)
 

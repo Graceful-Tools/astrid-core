@@ -1594,11 +1594,13 @@ pub(super) fn assignee_options(app: &App, inputs: AssigneeInputs<'_>) -> Respons
             .map(|task| task.effective_list_ids())
             .unwrap_or_default()
     });
+    let project_agents = project_agents(app, &lists, &list_ids);
     let options = crate::rows::assignee::options(&crate::rows::assignee::AssigneeSources {
         lists: &lists,
         task_list_ids: &list_ids,
         discovered: inputs.discovered,
         agents: &agents,
+        project_agents: &project_agents,
         current_user: current_user.as_ref(),
         ..Default::default()
     });
@@ -1615,6 +1617,23 @@ pub(super) fn assignee_options(app: &App, inputs: AssigneeInputs<'_>) -> Respons
         "maximum": crate::rows::assignee::MAXIMUM_ASSIGNEES,
         "options": options,
     }))
+}
+
+/// The agents in the projects these lists are in (ADEV-1682), as far as this device knows them.
+fn project_agents(
+    app: &App,
+    lists: &[crate::model::TaskList],
+    list_ids: &[String],
+) -> Vec<crate::model::User> {
+    let projects = app.store.projects().unwrap_or_default();
+    lists
+        .iter()
+        .filter(|list| list_ids.contains(&list.id))
+        .filter_map(|list| {
+            crate::services::project_members::people_behind(&app.store, list, &projects)
+        })
+        .flat_map(|people| people.agents().cloned().collect::<Vec<_>>())
+        .collect()
 }
 
 /// Tap one person in a multi-assignee picker (AATD-51): iOS's toggle rule, written as the task's
@@ -1718,10 +1737,12 @@ pub(super) fn quick_add_defaults(
     let chosen =
         crate::rows::assignee::resolve(draft.assignee_id.as_deref(), &[known.as_slice()], None);
     let list_ids: Vec<String> = draft.list_ids.clone();
+    let project_agents = project_agents(app, &lists, &list_ids);
     let options = crate::rows::assignee::options(&crate::rows::assignee::AssigneeSources {
         lists: &lists,
         task_list_ids: &list_ids,
         agents: &agents,
+        project_agents: &project_agents,
         current_assignee: chosen.as_ref(),
         current_user: current_user.as_ref(),
         ..Default::default()

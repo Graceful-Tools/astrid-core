@@ -44,6 +44,7 @@
     <string name="agents_personal_setup_mine_hint">Named after you. Only you give it work, unless you open it to a list.</string>
     <string name="agents_personal_setup_shared">Shared %1$s</string>
     <string name="agents_personal_setup_shared_hint">One %1$s for everyone, as %2$s.</string>
+    <string name="agents_personal_work_from_everyone_in_project">Everyone on the project\'s lists</string>
     <string name="agents_personal_work_from_everyone_on_list">Everyone on this list</string>
     <string name="agents_personal_work_from_only_me">Only me</string>
     <string name="agents_personal_work_from_title">Who can give it work</string>
@@ -521,6 +522,7 @@
     <string name="project_people_add_whole_project">The whole project</string>
     <string name="project_people_add_whole_project_note">They\'ll see every list in %1$s, including lists added later.</string>
     <string name="project_people_admin_on_list">Admin on this list</string>
+    <string name="project_people_agent_here_through_project">This agent is here through the project. Remove it from the project instead.</string>
     <string name="project_people_delete_lose_access">People who will lose access to its lists: %1$s</string>
     <string name="project_people_group_from_project">From %1$s</string>
     <string name="project_people_group_only_on_list">Only on this list</string>
@@ -530,12 +532,13 @@
     <string name="project_people_move_gain_access">Will get access: %1$s</string>
     <string name="project_people_move_lose_access">Will lose access: %1$s</string>
     <string name="project_people_names_and_more">%1$s and %2$s more</string>
-    <string name="project_people_refused_agent">Agents join lists, not projects</string>
+    <string name="project_people_refused_agent_role">An agent is always a member of a project, never an admin</string>
     <string name="project_people_refused_forbidden">Only the project\'s owner or an admin can change who is in it</string>
     <string name="project_people_refused_goals_only">This project only holds a list\'s goals, so people can\'t be added to it</string>
     <string name="project_people_refused_on_github">GitHub decides who is on this board</string>
     <string name="project_people_refused_owner_fixed">The project\'s owner can\'t be changed or removed, and can\'t leave</string>
     <string name="project_people_remove_action">Remove from %1$s</string>
+    <string name="project_people_remove_agents_leave">Agents that will leave too: %1$s</string>
     <string name="project_people_remove_also_from_lists">Remove from those too</string>
     <string name="project_people_remove_loses_lists">They\'ll lose access to: %1$s</string>
     <string name="project_people_remove_not_removed">Still on: %1$s. Only an admin of a list can remove them there.</string>

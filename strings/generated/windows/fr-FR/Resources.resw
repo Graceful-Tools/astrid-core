@@ -298,6 +298,9 @@
   <data name="agents_personal_setup_shared_hint" xml:space="preserve">
     <value>Un seul {0} pour tout le monde, en tant que {1}.</value>
   </data>
+  <data name="agents_personal_work_from_everyone_in_project" xml:space="preserve">
+    <value>Tous les membres des listes du projet</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Tous les membres de cette liste</value>
   </data>
@@ -3397,6 +3400,9 @@
   <data name="project_people_admin_on_list" xml:space="preserve">
     <value>Admin de cette liste</value>
   </data>
+  <data name="project_people_agent_here_through_project" xml:space="preserve">
+    <value>Cet agent est ici grâce au projet. Retirez-le plutôt du projet.</value>
+  </data>
   <data name="project_people_delete_lose_access" xml:space="preserve">
     <value>Personnes qui perdront l'accès à ses listes : {0}</value>
   </data>
@@ -3424,8 +3430,8 @@
   <data name="project_people_names_and_more" xml:space="preserve">
     <value>{0} et {1} de plus</value>
   </data>
-  <data name="project_people_refused_agent" xml:space="preserve">
-    <value>Les agents rejoignent des listes, pas des projets</value>
+  <data name="project_people_refused_agent_role" xml:space="preserve">
+    <value>Un agent est toujours membre d'un projet, jamais admin</value>
   </data>
   <data name="project_people_refused_forbidden" xml:space="preserve">
     <value>Seuls le propriétaire et les admins du projet peuvent changer qui en fait partie</value>
@@ -3441,6 +3447,9 @@
   </data>
   <data name="project_people_remove_action" xml:space="preserve">
     <value>Retirer de {0}</value>
+  </data>
+  <data name="project_people_remove_agents_leave" xml:space="preserve">
+    <value>Agents qui partiront aussi : {0}</value>
   </data>
   <data name="project_people_remove_also_from_lists" xml:space="preserve">
     <value>Retirer aussi de celles-ci</value>
