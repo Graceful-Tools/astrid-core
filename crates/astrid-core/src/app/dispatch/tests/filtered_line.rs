@@ -79,6 +79,49 @@ async fn adev_1706_clear_returns_to_the_lists_default_view() {
     assert_eq!(queued(&app), [json!({ "resetView": true })]);
 }
 
+/// ADEV-1713: a list whose default is known. Clear puts the default's filters back and leaves the
+/// sort the person chose; the line that is left names the default and offers no Clear.
+#[tokio::test]
+async fn adev_1713_clear_restores_the_defaults_filters_and_keeps_the_sort() {
+    let app = app_with(StubTransport::new());
+    store_list(
+        &app,
+        json!({ "id": "l1", "name": "Work", "followsDefaultView": false, "sortBy": "when",
+                "filterPriority": "2", "filterAssignee": "current_user",
+                "listDefaultView": { "sortBy": "priority", "filterPriority": "3" } }),
+    );
+
+    let left = call(&app, json!({ "kind": "clearFilters", "listId": "l1" })).await;
+    assert_eq!(named(&left), ["filtered.priority.highest"]);
+    assert!(left["value"].get("clear").is_none(), "{left}");
+    let list = app.store.list("l1").unwrap().unwrap();
+    assert_eq!(list.sort_by.as_deref(), Some("when"));
+    assert_eq!(
+        queued(&app),
+        [json!({ "filterAssignee": "all", "filterPriority": "3" })]
+    );
+}
+
+/// ADEV-1713: with no sort to keep, Clear returns to the default, and the default's own sort and
+/// filters are on screen before the server answers.
+#[tokio::test]
+async fn adev_1713_clear_shows_the_default_at_once() {
+    let app = app_with(StubTransport::new());
+    store_list(
+        &app,
+        json!({ "id": "l1", "name": "Work", "followsDefaultView": false,
+                "filterDueDate": "today", "filterHiddenStatuses": "waiting",
+                "listDefaultView": { "sortBy": "priority", "filterPriority": "3" } }),
+    );
+
+    let left = call(&app, json!({ "kind": "clearFilters", "listId": "l1" })).await;
+    assert_eq!(named(&left), ["filtered.priority.highest"]);
+    assert!(left["value"].get("clear").is_none(), "{left}");
+    let list = app.store.list("l1").unwrap().unwrap();
+    assert_eq!(list.sort_by.as_deref(), Some("priority"));
+    assert_eq!(queued(&app), [json!({ "resetView": true })]);
+}
+
 /// Following a default that hides tasks: the line, no Clear, and a `clearFilters` that came anyway
 /// writes nothing.
 #[tokio::test]

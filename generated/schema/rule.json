@@ -1953,6 +1953,68 @@
       },
       "type": "object"
     },
+    "ListDefaultView": {
+      "description": "`listDefaultView` on the wire (web ADEV-1711), and the body that sets it. Every key is written,\n`null` for one not set. Board state is not here: it is per person only.",
+      "properties": {
+        "filterAssignedBy": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterAssignee": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterCompletion": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterDueDate": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterInLists": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterPriority": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "filterRepeating": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "sortBy": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
     "ListInvite": {
       "properties": {
         "createdAt": {
@@ -4391,6 +4453,17 @@
             "boolean",
             "null"
           ]
+        },
+        "listDefaultView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ListDefaultView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The list's default view, whatever this person's own is (web ADEV-1711). Three answers, kept\napart through the cache: `Some(Some(_))` is the default, `Some(None)` is a list with none,\nand **`None` means the server did not say**. Read-only: `setListDefaultView` sets it."
         },
         "listMembers": {
           "items": {

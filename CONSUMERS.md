@@ -276,3 +276,8 @@ daily: astrid-windows holds no key that can push here, and needs none.
   that asks the cache: `filteredLine` and `clearFilters`, each `{ listId | projectId, view }`. An
   `action.kind` you do not know: leave out Clear. New words: `filtered.*`. Fixture:
   `contracts/fixtures/filtered-line.json`; `docs/CONTRACTS.md`, the ADEV-1706 section.
+- **A list's default view in the cache (ADEV-1713).** `TaskList` has `listDefaultView`: the default's
+  sort and filters, `null` for a list with none, absent from an older server. Clear puts the default's
+  filters back and keeps the sort, and `returnToListDefaultView` shows the default at once. **When you
+  re-pin:** a shell that hands `filteredLine` a list passes the key through as the server sent it, and
+  does not turn an absent key into `null`. No new command and no new words.

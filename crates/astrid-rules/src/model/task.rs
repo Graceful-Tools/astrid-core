@@ -691,7 +691,7 @@ fn lenient_working<'de, D: Deserializer<'de>>(
 
 /// A key that is present, even as `null`, decodes as `Some`; serde's own `Option<Option<T>>`
 /// folds a `null` into the outer `None`, which is the distinction the field exists to keep.
-fn present<'de, D, T>(deserializer: D) -> Result<Option<Option<T>>, D::Error>
+pub(super) fn present<'de, D, T>(deserializer: D) -> Result<Option<Option<T>>, D::Error>
 where
     D: Deserializer<'de>,
     T: Deserialize<'de>,
