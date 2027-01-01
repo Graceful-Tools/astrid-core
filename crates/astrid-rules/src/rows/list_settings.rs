@@ -32,6 +32,16 @@
 //! - A **saved filter** is a query, not a place. It has no external sync and no project, so its
 //!   Admin tab drops External sync and it has no Project & Agents tab.
 //!
+//! ## A list and a project (ADEV-1686)
+//!
+//! A list and a project are two sources for one pattern: what one has, the other has, unless this
+//! table says why not (Jon, 2027-01-01; `docs/CONTRACTS.md`). So there is **one table**, [`TABLE`],
+//! asked with [`SettingsFor`], and every tab, section and row in it states a [`Serves`]: both, list
+//! only, or project only, the last two with their reason. It is a required field, so a new section
+//! cannot be added without deciding. [`PARTS`] does the same for what is inside the Members and
+//! AI agent sections: people, shared agents, the reader's own agents, and which agents are alive.
+//! [`one_sided`] lists every difference with its reason.
+//!
 //! ## Connecting a service
 //!
 //! [`source_offering`] is web's `useProjectSources` offering rule (ADEV-475) as data. It answers
@@ -54,15 +64,29 @@ pub enum ListKind {
     Status,
 }
 
+/// What the settings are for (ADEV-1686). A list and a project are two sources for one pattern.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub enum SettingsFor {
+    /// Also what a request that does not say is for, as every request before ADEV-1686.
+    #[default]
+    List,
+    Project,
+}
+
 /// Everything the layout depends on. The rules door takes it as is.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ListSettingsInput {
     #[serde(default)]
+    pub settings_for: SettingsFor,
+    /// Ignored for a project, as `in_project` is.
+    #[serde(default)]
     pub list_kind: ListKind,
     #[serde(default)]
     pub in_project: bool,
-    /// Whether the list's project shows a board. Ignored when the list is in no project.
+    /// Whether the project, or the list's project, shows a board. Ignored for a list in no project.
     #[serde(default)]
     pub has_board: bool,
     /// [`crate::permissions`]' answer for this reader. Without it there is no Admin and no
@@ -142,44 +166,104 @@ pub struct ListSettingsLayout {
     pub tabs: Vec<SettingsTab>,
 }
 
-fn row(id: &'static str, kind: RowKind, title_key: &'static str) -> SettingsRow {
-    SettingsRow {
-        id,
-        kind,
-        title_key: Some(title_key),
-        operations: Vec::new(),
-        fields: Vec::new(),
+/// Which settings an entry of the table is in: a list's, a project's, or both (ADEV-1686).
+///
+/// **Every tab, section, row and part states one.** There is no default and no `Option`, so an entry
+/// that has not decided does not compile, and an entry in only one of the two says why.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Serves {
+    Both,
+    ListOnly(&'static str),
+    ProjectOnly(&'static str),
+}
+
+impl Serves {
+    fn includes(self, settings_for: SettingsFor) -> bool {
+        match self {
+            Serves::Both => true,
+            Serves::ListOnly(_) => settings_for == SettingsFor::List,
+            Serves::ProjectOnly(_) => settings_for == SettingsFor::Project,
+        }
     }
 }
 
-fn editor(id: &'static str, operations: &[&'static str], fields: &[&'static str]) -> SettingsRow {
-    SettingsRow {
+/// When an entry is offered, past whose settings they are.
+type Gate = fn(&ListSettingsInput) -> bool;
+
+struct TabEntry {
+    id: &'static str,
+    serves: Serves,
+    when: Gate,
+    title_key: &'static str,
+    sections: &'static [SectionEntry],
+}
+
+struct SectionEntry {
+    id: &'static str,
+    serves: Serves,
+    when: Gate,
+    title_key: Option<&'static str>,
+    rows: &'static [RowEntry],
+}
+
+struct RowEntry {
+    id: &'static str,
+    serves: Serves,
+    when: Gate,
+    kind: RowKind,
+    title_key: Option<&'static str>,
+    operations: &'static [&'static str],
+    fields: &'static [&'static str],
+}
+
+fn always(_: &ListSettingsInput) -> bool {
+    true
+}
+
+fn is_a_place(input: &ListSettingsInput) -> bool {
+    input.list_kind != ListKind::SavedFilter
+}
+
+fn in_project(input: &ListSettingsInput) -> bool {
+    input.in_project
+}
+
+fn has_board(input: &ListSettingsInput) -> bool {
+    input.in_project && input.has_board
+}
+
+const fn row(
+    id: &'static str,
+    serves: Serves,
+    kind: RowKind,
+    title_key: Option<&'static str>,
+) -> RowEntry {
+    RowEntry {
         id,
+        serves,
+        when: always,
+        kind,
+        title_key,
+        operations: &[],
+        fields: &[],
+    }
+}
+
+/// An editor that fills its section, so the section's title is its label.
+const fn editor(
+    id: &'static str,
+    serves: Serves,
+    operations: &'static [&'static str],
+    fields: &'static [&'static str],
+) -> RowEntry {
+    RowEntry {
+        id,
+        serves,
+        when: always,
         kind: RowKind::Editor,
         title_key: None,
-        operations: operations.to_vec(),
-        fields: fields.to_vec(),
-    }
-}
-
-fn section(id: &'static str, title_key: &'static str, rows: Vec<SettingsRow>) -> SettingsSection {
-    SettingsSection {
-        id,
-        title_key: Some(title_key),
-        rows,
-    }
-}
-
-/// A tab that is a single editor, with no section title of its own.
-fn single_editor_tab(id: &'static str, title_key: &'static str) -> SettingsTab {
-    SettingsTab {
-        id,
-        title_key,
-        sections: vec![SettingsSection {
-            id,
-            title_key: None,
-            rows: vec![editor(id, &[], &[])],
-        }],
+        operations,
+        fields,
     }
 }
 
@@ -200,182 +284,380 @@ pub const GUARDRAIL_FIELDS: [&str; 3] = ["statement", "enforcement", "metricLimi
 /// The editors that manage an ordered collection offer these.
 const ORDERED: [&str; 4] = ["add", "rename", "reorder", "remove"];
 
-fn admin_tab(input: &ListSettingsInput) -> SettingsTab {
-    let mut sections = vec![
-        section(
-            "nameAndDescription",
-            "list_settings.section.name_and_description",
-            vec![
-                row("name", RowKind::Text, "list_settings.row.name"),
-                // Moved here from web's Agents tab, where it was "Agent instructions".
-                row(
-                    "description",
-                    RowKind::MultilineText,
-                    "list_settings.row.description",
-                ),
-            ],
+/// The one table, in the order it is drawn.
+static TABLE: &[TabEntry] = &[
+    TabEntry {
+        id: "filters",
+        serves: Serves::ListOnly(
+            "A project's sort and filters are the reader's own and open from the funnel in its \
+             header (surfaceHeader); a list has no funnel.",
         ),
-        section(
-            "appearance",
-            "list_settings.section.appearance",
-            vec![
-                row("image", RowKind::Image, "list_settings.row.image"),
-                row("color", RowKind::Color, "list_settings.row.color"),
-            ],
+        when: |input| input.filters_as_tab,
+        title_key: "list_settings.tab.filters",
+        sections: &[SectionEntry {
+            id: "filters",
+            serves: Serves::Both,
+            when: always,
+            title_key: None,
+            rows: &[editor("filters", Serves::Both, &[], &[])],
+        }],
+    },
+    TabEntry {
+        id: "members",
+        serves: Serves::Both,
+        when: always,
+        title_key: "list_settings.tab.members",
+        // What the editor holds is `PARTS`.
+        sections: &[SectionEntry {
+            id: "members",
+            serves: Serves::Both,
+            when: always,
+            title_key: None,
+            rows: &[editor("members", Serves::Both, &[], &[])],
+        }],
+    },
+    TabEntry {
+        id: "insights",
+        serves: Serves::ListOnly(
+            "Insights measure the tasks of one list; nothing measures a whole project yet.",
         ),
-        section(
-            "defaultTaskSettings",
-            "list_settings.section.default_task_settings",
-            // The pickers themselves are `listDefaultPicks`.
-            vec![editor("defaultTaskSettings", &[], &[])],
-        ),
-    ];
-    if input.list_kind != ListKind::SavedFilter {
-        sections.push(section(
-            "externalSync",
-            "list_settings.section.external_sync",
-            vec![editor("externalSync", &[], &[])],
-        ));
-    }
-    sections.extend([
-        section(
-            "recentlyCompleted",
-            "list_settings.section.recently_completed",
-            vec![SettingsRow {
-                title_key: None,
-                ..row("recentlyCompleted", RowKind::Picker, "")
-            }],
-        ),
-        section(
-            "listId",
-            "list_settings.section.list_id",
-            vec![SettingsRow {
-                title_key: None,
-                ..row("listId", RowKind::CopyValue, "")
-            }],
-        ),
-        section(
-            "dangerZone",
-            "list_settings.section.danger_zone",
-            vec![row(
-                "deleteList",
-                RowKind::DestructiveAction,
-                "list_settings.row.delete_list",
-            )],
-        ),
-    ]);
-    SettingsTab {
+        when: is_a_place,
+        title_key: "list_settings.tab.insights",
+        sections: &[SectionEntry {
+            id: "insights",
+            serves: Serves::Both,
+            when: always,
+            title_key: None,
+            rows: &[editor("insights", Serves::Both, &[], &[])],
+        }],
+    },
+    TabEntry {
         id: "admin",
+        serves: Serves::Both,
+        when: |input| input.can_edit_settings,
         title_key: "list_settings.tab.admin",
-        sections,
-    }
-}
-
-fn project_tab(input: &ListSettingsInput) -> SettingsTab {
-    let project_rows = if input.in_project {
-        vec![
-            row("project", RowKind::Picker, "list_settings.row.project"),
-            row("board", RowKind::Toggle, "list_settings.row.board"),
-            row("projectKey", RowKind::Text, "list_settings.row.project_key"),
-        ]
-    } else {
-        vec![row(
-            "createProject",
-            RowKind::Action,
-            "list_settings.row.create_project",
-        )]
-    };
-    let mut sections = vec![section(
-        "project",
-        "list_settings.section.project",
-        project_rows,
-    )];
-    if input.in_project && input.has_board {
-        sections.push(section(
-            "boardColumns",
-            "list_settings.section.board_columns",
-            vec![editor("boardColumns", &ORDERED, &[])],
-        ));
-        sections.push(section(
-            "boardRows",
-            "list_settings.section.board_rows",
-            // A swimlane is a list, named elsewhere: there is nothing to rename here.
-            vec![editor("boardRows", &["add", "reorder", "remove"], &[])],
-        ));
-    }
-    sections.push(section(
-        "goals",
-        "list_settings.section.goals",
-        vec![
-            editor("goals", &["add", "remove"], &GOAL_FIELDS),
-            editor("guardrails", &["add", "remove"], &GUARDRAIL_FIELDS),
+        sections: &[
+            SectionEntry {
+                id: "nameAndDescription",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.name_and_description"),
+                rows: &[
+                    row(
+                        "name",
+                        Serves::Both,
+                        RowKind::Text,
+                        Some("list_settings.row.name"),
+                    ),
+                    // Moved here from web's Agents tab, where it was "Agent instructions".
+                    row(
+                        "description",
+                        Serves::ListOnly(
+                            "A list's description is what its agents are told. A project's is \
+                             stored but was taken out of its settings (ADEV-477).",
+                        ),
+                        RowKind::MultilineText,
+                        Some("list_settings.row.description"),
+                    ),
+                ],
+            },
+            SectionEntry {
+                id: "appearance",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.appearance"),
+                rows: &[
+                    row(
+                        "image",
+                        Serves::ListOnly("A project has a color and no picture."),
+                        RowKind::Image,
+                        Some("list_settings.row.image"),
+                    ),
+                    row(
+                        "color",
+                        Serves::Both,
+                        RowKind::Color,
+                        Some("list_settings.row.color"),
+                    ),
+                ],
+            },
+            SectionEntry {
+                id: "defaultTaskSettings",
+                serves: Serves::ListOnly(
+                    "A new task takes its defaults from the list it is added to.",
+                ),
+                when: always,
+                title_key: Some("list_settings.section.default_task_settings"),
+                // The pickers themselves are `listDefaultPicks`.
+                rows: &[editor("defaultTaskSettings", Serves::Both, &[], &[])],
+            },
+            SectionEntry {
+                id: "externalSync",
+                serves: Serves::ListOnly("A service syncs with one list, never with a project."),
+                when: is_a_place,
+                title_key: Some("list_settings.section.external_sync"),
+                rows: &[editor("externalSync", Serves::Both, &[], &[])],
+            },
+            SectionEntry {
+                id: "recentlyCompleted",
+                serves: Serves::ListOnly(
+                    "How long finished tasks stay in view is stored on each list.",
+                ),
+                when: always,
+                title_key: Some("list_settings.section.recently_completed"),
+                rows: &[row(
+                    "recentlyCompleted",
+                    Serves::Both,
+                    RowKind::Picker,
+                    None,
+                )],
+            },
+            SectionEntry {
+                id: "listId",
+                serves: Serves::ListOnly("It is the list's own id, which agents are pointed at."),
+                when: always,
+                title_key: Some("list_settings.section.list_id"),
+                rows: &[row("listId", Serves::Both, RowKind::CopyValue, None)],
+            },
+            SectionEntry {
+                id: "projectLists",
+                serves: Serves::ProjectOnly("A project is a group of lists; a list holds none."),
+                when: always,
+                title_key: Some("list_settings.section.project_lists"),
+                rows: &[editor(
+                    "projectLists",
+                    Serves::Both,
+                    &["add", "remove"],
+                    &[],
+                )],
+            },
+            SectionEntry {
+                id: "dangerZone",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.danger_zone"),
+                rows: &[
+                    row(
+                        "deleteList",
+                        Serves::ListOnly("It deletes the list. A project has deleteProject."),
+                        RowKind::DestructiveAction,
+                        Some("list_settings.row.delete_list"),
+                    ),
+                    row(
+                        "deleteProject",
+                        Serves::ProjectOnly(
+                            "It deletes the project and keeps its lists. A list has deleteList.",
+                        ),
+                        RowKind::DestructiveAction,
+                        Some("list_settings.row.delete_project"),
+                    ),
+                ],
+            },
         ],
-    ));
-    if input.in_project {
-        sections.push(section(
-            "connectedServices",
-            "list_settings.section.connected_services",
-            vec![editor(
-                "connectedServices",
-                &["connect", "test", "remove"],
-                &[],
-            )],
-        ));
-        sections.push(section(
-            "ideas",
-            "list_settings.section.ideas",
-            vec![editor("ideas", &[], &[])],
-        ));
-    }
-    sections.push(section(
-        "aiAgent",
-        "list_settings.section.ai_agent",
-        vec![
-            row("model", RowKind::Picker, "list_settings.row.model"),
-            row(
-                "repository",
-                RowKind::Picker,
-                "list_settings.row.repository",
-            ),
-        ],
-    ));
-    sections.push(section(
-        "agentPolicy",
-        "list_settings.section.agent_policy",
-        vec![editor("agentPolicy", &[], &[])],
-    ));
-    SettingsTab {
+    },
+    TabEntry {
         id: "projectAgents",
+        serves: Serves::Both,
+        when: |input| input.can_edit_settings && is_a_place(input),
         title_key: "list_settings.tab.project_agents",
-        sections,
+        sections: &[
+            SectionEntry {
+                id: "project",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.project"),
+                rows: &[
+                    RowEntry {
+                        when: in_project,
+                        ..row(
+                            "project",
+                            Serves::ListOnly("It picks the project a list is in."),
+                            RowKind::Picker,
+                            Some("list_settings.row.project"),
+                        )
+                    },
+                    RowEntry {
+                        when: in_project,
+                        ..row(
+                            "board",
+                            Serves::ListOnly("Each list turns its own board on or off."),
+                            RowKind::Toggle,
+                            Some("list_settings.row.board"),
+                        )
+                    },
+                    RowEntry {
+                        when: in_project,
+                        ..row(
+                            "projectKey",
+                            Serves::Both,
+                            RowKind::Text,
+                            Some("list_settings.row.project_key"),
+                        )
+                    },
+                    RowEntry {
+                        when: |input| !input.in_project,
+                        ..row(
+                            "createProject",
+                            Serves::ListOnly("A project is one already."),
+                            RowKind::Action,
+                            Some("list_settings.row.create_project"),
+                        )
+                    },
+                ],
+            },
+            SectionEntry {
+                id: "boardColumns",
+                serves: Serves::Both,
+                when: has_board,
+                title_key: Some("list_settings.section.board_columns"),
+                rows: &[editor("boardColumns", Serves::Both, &ORDERED, &[])],
+            },
+            SectionEntry {
+                id: "boardRows",
+                serves: Serves::Both,
+                when: has_board,
+                title_key: Some("list_settings.section.board_rows"),
+                // A swimlane is a list, named elsewhere: there is nothing to rename here.
+                rows: &[editor(
+                    "boardRows",
+                    Serves::Both,
+                    &["add", "reorder", "remove"],
+                    &[],
+                )],
+            },
+            SectionEntry {
+                id: "goals",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.goals"),
+                rows: &[
+                    editor("goals", Serves::Both, &["add", "remove"], &GOAL_FIELDS),
+                    editor(
+                        "guardrails",
+                        Serves::Both,
+                        &["add", "remove"],
+                        &GUARDRAIL_FIELDS,
+                    ),
+                ],
+            },
+            SectionEntry {
+                id: "connectedServices",
+                serves: Serves::Both,
+                when: in_project,
+                title_key: Some("list_settings.section.connected_services"),
+                rows: &[editor(
+                    "connectedServices",
+                    Serves::Both,
+                    &["connect", "test", "remove"],
+                    &[],
+                )],
+            },
+            SectionEntry {
+                id: "ideas",
+                serves: Serves::Both,
+                when: in_project,
+                title_key: Some("list_settings.section.ideas"),
+                rows: &[editor("ideas", Serves::Both, &[], &[])],
+            },
+            SectionEntry {
+                id: "aiAgent",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.ai_agent"),
+                // Which agents are alive is drawn here too, from `PARTS`.
+                rows: &[
+                    row(
+                        "model",
+                        Serves::Both,
+                        RowKind::Picker,
+                        Some("list_settings.row.model"),
+                    ),
+                    row(
+                        "repository",
+                        Serves::Both,
+                        RowKind::Picker,
+                        Some("list_settings.row.repository"),
+                    ),
+                ],
+            },
+            SectionEntry {
+                id: "agentPolicy",
+                serves: Serves::Both,
+                when: always,
+                title_key: Some("list_settings.section.agent_policy"),
+                rows: &[editor("agentPolicy", Serves::Both, &[], &[])],
+            },
+        ],
+    },
+];
+
+/// The input as the gates read it. A project is in itself, and is never a saved filter.
+fn settled(input: ListSettingsInput) -> ListSettingsInput {
+    match input.settings_for {
+        SettingsFor::List => input,
+        SettingsFor::Project => ListSettingsInput {
+            list_kind: ListKind::Regular,
+            in_project: true,
+            ..input
+        },
     }
 }
 
-/// The tabs, sections and rows of a list's settings, in the order every client draws them.
+/// The tabs, sections and rows of a list's or a project's settings, in the order every client draws
+/// them.
 pub fn layout(input: ListSettingsInput) -> ListSettingsLayout {
-    let mut tabs = Vec::new();
-    if input.filters_as_tab {
-        tabs.push(single_editor_tab("filters", "list_settings.tab.filters"));
+    let input = settled(input);
+    let shown = |serves: Serves, when: Gate| serves.includes(input.settings_for) && when(&input);
+    let rows = |section: &SectionEntry| -> Vec<SettingsRow> {
+        section
+            .rows
+            .iter()
+            .filter(|row| shown(row.serves, row.when))
+            .map(|row| SettingsRow {
+                id: row.id,
+                kind: row.kind,
+                title_key: row.title_key,
+                operations: row.operations.to_vec(),
+                fields: row.fields.to_vec(),
+            })
+            .collect()
+    };
+    let sections = |tab: &TabEntry| -> Vec<SettingsSection> {
+        tab.sections
+            .iter()
+            .filter(|section| shown(section.serves, section.when))
+            .map(|section| SettingsSection {
+                id: section.id,
+                title_key: section.title_key,
+                rows: rows(section),
+            })
+            .collect()
+    };
+    ListSettingsLayout {
+        tabs: TABLE
+            .iter()
+            .filter(|tab| shown(tab.serves, tab.when))
+            .map(|tab| SettingsTab {
+                id: tab.id,
+                title_key: tab.title_key,
+                sections: sections(tab),
+            })
+            .collect(),
     }
-    tabs.push(single_editor_tab("members", "list_settings.tab.members"));
-    if input.list_kind != ListKind::SavedFilter {
-        tabs.push(single_editor_tab("insights", "list_settings.tab.insights"));
-    }
-    if input.can_edit_settings {
-        tabs.push(admin_tab(&input));
-        if input.list_kind != ListKind::SavedFilter {
-            tabs.push(project_tab(&input));
-        }
-    }
-    ListSettingsLayout { tabs }
 }
 
 /// Every input the layout can be asked about, for anything that needs every key it can return.
 pub fn every_input() -> Vec<ListSettingsInput> {
     let mut inputs = Vec::new();
-    for list_kind in [ListKind::Regular, ListKind::SavedFilter, ListKind::Status] {
+    for (settings_for, list_kind) in [
+        (SettingsFor::List, ListKind::Regular),
+        (SettingsFor::List, ListKind::SavedFilter),
+        (SettingsFor::List, ListKind::Status),
+        (SettingsFor::Project, ListKind::Regular),
+    ] {
         for bits in 0..16u8 {
             inputs.push(ListSettingsInput {
+                settings_for,
                 list_kind,
                 in_project: bits & 1 != 0,
                 has_board: bits & 2 != 0,
@@ -385,6 +667,148 @@ pub fn every_input() -> Vec<ListSettingsInput> {
         }
     }
     inputs
+}
+
+// ── What is inside two of the sections (ADEV-1686) ───────────────────────────────────────────
+
+/// What [`parts`] depends on.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct SettingsPartsInput {
+    pub settings_for: SettingsFor,
+    pub list_kind: ListKind,
+    pub can_edit_settings: bool,
+    /// May this reader change the tasks here? Then they may bring their own agents (ADEV-1381).
+    pub can_edit_tasks: bool,
+}
+
+/// One part of a section: a block inside it that is the same for a list and a project.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct SettingsPart {
+    /// The [`SettingsSection::id`] it is drawn in.
+    pub section: &'static str,
+    pub id: &'static str,
+    pub title_key: &'static str,
+}
+
+struct PartEntry {
+    part: SettingsPart,
+    serves: Serves,
+    when: fn(&SettingsPartsInput) -> bool,
+}
+
+/// What the Members editor holds, and the one part of AI agent that is not a row.
+///
+/// Not sections or rows of [`TABLE`], because that would change the answer clients already draw a
+/// list from.
+static PARTS: &[PartEntry] = &[
+    PartEntry {
+        // Who is in it, and what the reader may do to them: `listRoster` and `projectPeople`.
+        part: SettingsPart {
+            section: "members",
+            id: "people",
+            title_key: "list_settings.tab.members",
+        },
+        serves: Serves::Both,
+        when: |_| true,
+    },
+    PartEntry {
+        part: SettingsPart {
+            section: "members",
+            id: "sharedAgents",
+            title_key: "list_settings.part.shared_agents",
+        },
+        serves: Serves::Both,
+        when: |input| input.can_edit_settings,
+    },
+    PartEntry {
+        part: SettingsPart {
+            section: "members",
+            id: "ownAgents",
+            title_key: "list_settings.part.own_agents",
+        },
+        serves: Serves::Both,
+        when: |input| input.can_edit_tasks && input.list_kind != ListKind::SavedFilter,
+    },
+    PartEntry {
+        part: SettingsPart {
+            section: "members",
+            id: "privacy",
+            title_key: "list_settings.part.privacy",
+        },
+        serves: Serves::ListOnly("A list can be public. A project never is: it has only people."),
+        when: |input| input.can_edit_settings,
+    },
+    PartEntry {
+        part: SettingsPart {
+            section: "aiAgent",
+            id: "agentsAlive",
+            title_key: "list_settings.part.agents_alive",
+        },
+        serves: Serves::Both,
+        when: |input| input.can_edit_settings && input.list_kind != ListKind::SavedFilter,
+    },
+];
+
+/// What is inside the Members and AI agent sections, in the order it is drawn.
+pub fn parts(input: SettingsPartsInput) -> Vec<SettingsPart> {
+    let input = match input.settings_for {
+        SettingsFor::List => input,
+        SettingsFor::Project => SettingsPartsInput {
+            list_kind: ListKind::Regular,
+            ..input
+        },
+    };
+    PARTS
+        .iter()
+        .filter(|entry| entry.serves.includes(input.settings_for) && (entry.when)(&input))
+        .map(|entry| entry.part)
+        .collect()
+}
+
+/// An entry only one of the two has, and why. The fixture carries these, so a client's own test can
+/// tell an allowed difference from a forgotten one.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OneSided {
+    /// The ids down to it, such as `admin/dangerZone/deleteList`. A part is `<section>:<part>`.
+    pub path: String,
+    pub only_for: SettingsFor,
+    pub reason: &'static str,
+}
+
+/// Everything a list's settings have and a project's do not, or the other way round.
+pub fn one_sided() -> Vec<OneSided> {
+    let mut found = Vec::new();
+    let mut note = |path: String, serves: Serves| {
+        let (only_for, reason) = match serves {
+            Serves::Both => return,
+            Serves::ListOnly(reason) => (SettingsFor::List, reason),
+            Serves::ProjectOnly(reason) => (SettingsFor::Project, reason),
+        };
+        found.push(OneSided {
+            path,
+            only_for,
+            reason,
+        });
+    };
+    for tab in TABLE {
+        note(tab.id.to_string(), tab.serves);
+        for section in tab.sections {
+            note(format!("{}/{}", tab.id, section.id), section.serves);
+            for row in section.rows {
+                note(format!("{}/{}/{}", tab.id, section.id, row.id), row.serves);
+            }
+        }
+    }
+    for entry in PARTS {
+        note(
+            format!("{}:{}", entry.part.section, entry.part.id),
+            entry.serves,
+        );
+    }
+    found
 }
 
 /// The words inside the `ideas` editor, "How ideas are judged" (ADEV-591): the on/off switch and
@@ -495,6 +919,7 @@ pub fn keys() -> Vec<&'static str> {
     keys.extend(AGENT_POLICY_ACTIONS.iter().map(|(_, key)| *key));
     keys.extend(IDEAS_KEYS);
     keys.extend(SERVICES_KEYS);
+    keys.extend(PARTS.iter().map(|entry| entry.part.title_key));
     for input in every_input() {
         for tab in layout(input).tabs {
             keys.insert(tab.title_key);
@@ -637,8 +1062,195 @@ mod tests {
         assert_eq!(infer_goal_direction(5.0, Some(5.0), None), Up);
     }
 
+    fn project_input() -> ListSettingsInput {
+        ListSettingsInput {
+            settings_for: SettingsFor::Project,
+            ..editor_input()
+        }
+    }
+
+    /// Every tab, section and row drawn, by path, in order.
+    fn drawn(layout: &ListSettingsLayout) -> Vec<(String, Option<SettingsRow>)> {
+        let mut found = Vec::new();
+        for tab in &layout.tabs {
+            found.push((tab.id.to_string(), None));
+            for section in &tab.sections {
+                found.push((format!("{}/{}", tab.id, section.id), None));
+                for row in &section.rows {
+                    let path = format!("{}/{}/{}", tab.id, section.id, row.id);
+                    found.push((path, Some(row.clone())));
+                }
+            }
+        }
+        found
+    }
+
+    /// ADEV-1686: whoever reads them, a list in a project and that project draw the same settings in
+    /// the same order, but for the entries that carry a reason. Compared from the answers, so a gate
+    /// that quietly reads `settings_for` fails here too.
+    #[test]
+    fn adev_1686_a_list_and_a_project_differ_only_with_a_reason() {
+        let reasons = one_sided();
+        let excused = |path: &str, side: SettingsFor| {
+            reasons.iter().any(|entry| {
+                entry.only_for == side
+                    && (path == entry.path || path.starts_with(&format!("{}/", entry.path)))
+            })
+        };
+        for bits in 0..8u8 {
+            let list = ListSettingsInput {
+                settings_for: SettingsFor::List,
+                list_kind: ListKind::Regular,
+                in_project: true,
+                has_board: bits & 1 != 0,
+                can_edit_settings: bits & 2 != 0,
+                filters_as_tab: bits & 4 != 0,
+            };
+            let for_list = drawn(&layout(list));
+            let for_project = drawn(&layout(ListSettingsInput {
+                settings_for: SettingsFor::Project,
+                ..list
+            }));
+            let both = |mine: &[(String, Option<SettingsRow>)], side| {
+                mine.iter()
+                    .filter(|(path, _)| !excused(path, side))
+                    .cloned()
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(
+                both(&for_list, SettingsFor::List),
+                both(&for_project, SettingsFor::Project),
+                "{list:?}"
+            );
+        }
+        for bits in 0..4u8 {
+            let list = SettingsPartsInput {
+                settings_for: SettingsFor::List,
+                list_kind: ListKind::Regular,
+                can_edit_settings: bits & 1 != 0,
+                can_edit_tasks: bits & 2 != 0,
+            };
+            let project = SettingsPartsInput {
+                settings_for: SettingsFor::Project,
+                ..list
+            };
+            let both = |input: SettingsPartsInput| {
+                parts(input)
+                    .into_iter()
+                    .filter(|part| {
+                        !excused(&format!("{}:{}", part.section, part.id), input.settings_for)
+                    })
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(both(list), both(project), "{list:?}");
+        }
+    }
+
+    /// ADEV-1686: a reason says something, and every path is one of a kind.
+    #[test]
+    fn adev_1686_every_difference_says_why() {
+        let found = one_sided();
+        for entry in &found {
+            assert!(entry.reason.len() > 20, "{} says no reason", entry.path);
+        }
+        let paths: std::collections::BTreeSet<_> = found.iter().map(|e| &e.path).collect();
+        assert_eq!(paths.len(), found.len());
+    }
+
+    /// ADEV-1686: a section drawn for somebody always has something in it.
+    #[test]
+    fn adev_1686_no_section_is_drawn_empty() {
+        for input in every_input() {
+            for tab in layout(input).tabs {
+                assert!(!tab.sections.is_empty(), "{} {input:?}", tab.id);
+                for section in tab.sections {
+                    assert!(!section.rows.is_empty(), "{} {input:?}", section.id);
+                }
+            }
+        }
+    }
+
+    /// ADEV-1686: a project's Project & Agents tab is the list's, without which project the list is
+    /// in and board on or off. It needs no `inProject`, and is never a saved filter.
+    #[test]
+    fn adev_1686_a_project_has_the_agents_tab() {
+        let built = layout(ListSettingsInput {
+            in_project: false,
+            list_kind: ListKind::SavedFilter,
+            ..project_input()
+        });
+        assert_eq!(built, layout(project_input()));
+        assert_eq!(tab_ids(&built), vec!["members", "admin", "projectAgents"]);
+        assert_eq!(
+            section_ids(&built, "projectAgents"),
+            section_ids(&layout(editor_input()), "projectAgents")
+        );
+        let project = &built.tabs[2].sections[0];
+        assert_eq!(
+            project.rows.iter().map(|row| row.id).collect::<Vec<_>>(),
+            vec!["projectKey"]
+        );
+        assert_eq!(
+            section_ids(&built, "admin"),
+            vec![
+                "nameAndDescription",
+                "appearance",
+                "projectLists",
+                "dangerZone"
+            ]
+        );
+    }
+
+    /// ADEV-1686: people, shared agents and your own agents, for a list and for a project. Somebody
+    /// who may not edit the settings still brings their own.
+    #[test]
+    fn adev_1686_members_holds_agents_for_both() {
+        let ids = |settings_for, can_edit_settings| {
+            parts(SettingsPartsInput {
+                settings_for,
+                list_kind: ListKind::Regular,
+                can_edit_settings,
+                can_edit_tasks: true,
+            })
+            .iter()
+            .map(|part| part.id)
+            .collect::<Vec<_>>()
+        };
+        assert_eq!(
+            ids(SettingsFor::Project, true),
+            vec!["people", "sharedAgents", "ownAgents", "agentsAlive"]
+        );
+        assert_eq!(
+            ids(SettingsFor::List, true),
+            vec![
+                "people",
+                "sharedAgents",
+                "ownAgents",
+                "privacy",
+                "agentsAlive"
+            ]
+        );
+        for side in [SettingsFor::List, SettingsFor::Project] {
+            assert_eq!(ids(side, false), vec!["people", "ownAgents"]);
+        }
+    }
+
+    /// ADEV-1686: a part is drawn in a section the layout has.
+    #[test]
+    fn adev_1686_every_part_names_a_section() {
+        for input in [editor_input(), project_input()] {
+            let sections: Vec<&str> = layout(input)
+                .tabs
+                .iter()
+                .flat_map(|tab| tab.sections.iter().map(|section| section.id))
+                .collect();
+            assert!(PARTS.iter().all(|e| sections.contains(&e.part.section)));
+        }
+    }
+
     fn editor_input() -> ListSettingsInput {
         ListSettingsInput {
+            settings_for: SettingsFor::List,
             list_kind: ListKind::Regular,
             in_project: true,
             has_board: true,

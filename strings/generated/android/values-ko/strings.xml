@@ -258,10 +258,15 @@
     <string name="list_settings_ideas_risk_refuse_at">위험도가 다음 이상이면 하지 않기</string>
     <string name="list_settings_ideas_risk_review_at">위험도가 다음 이상이면 검토</string>
     <string name="list_settings_ideas_switch">트레이드오프 정책 지정</string>
+    <string name="list_settings_part_agents_alive">이 보드의 에이전트</string>
+    <string name="list_settings_part_own_agents">내 에이전트</string>
+    <string name="list_settings_part_privacy">목록 개인정보</string>
+    <string name="list_settings_part_shared_agents">AI 에이전트</string>
     <string name="list_settings_row_board">보드로 표시</string>
     <string name="list_settings_row_color">색상</string>
     <string name="list_settings_row_create_project">프로젝트 만들기</string>
     <string name="list_settings_row_delete_list">목록 삭제</string>
+    <string name="list_settings_row_delete_project">프로젝트 삭제</string>
     <string name="list_settings_row_description">설명</string>
     <string name="list_settings_row_image">이미지</string>
     <string name="list_settings_row_model">모델</string>
@@ -283,6 +288,7 @@
     <string name="list_settings_section_list_id">목록 ID</string>
     <string name="list_settings_section_name_and_description">이름 및 설명</string>
     <string name="list_settings_section_project">프로젝트</string>
+    <string name="list_settings_section_project_lists">목록</string>
     <string name="list_settings_section_recently_completed">최근 완료</string>
     <string name="list_settings_services_credential">키(암호화되어 저장되며 다시 표시되지 않음)</string>
     <string name="list_settings_services_custom">사용자 지정 엔드포인트</string>

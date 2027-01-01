@@ -88,6 +88,7 @@
   "tasks.addTaskToList": { "es": "Añadir una tarea a {list}", "fr": "Ajouter une tâche à {list}", "de": "Aufgabe zu {list} hinzufügen", "it": "Aggiungi un'attività a {list}", "pt": "Adicionar uma tarefa a {list}", "nl": "Taak toevoegen aan {list}", "ru": "Добавить задачу в {list}", "ja": "{list}にタスクを追加", "ko": "{list}에 작업 추가", "zh-CN": "向 {list} 添加任务", "zh-TW": "新增任務到 {list}" },
 
   "list_settings.tab.filters": { "nl": "Filters" },
+  "list_settings.part.agents_alive": { "de": "Agenten auf diesem Board" },
   "list_settings.section.name_and_description": { "de": "Name und Beschreibung", "es": "Nombre y descripción", "fr": "Nom et description", "it": "Nome e descrizione", "pt": "Nome e descrição", "nl": "Naam en beschrijving", "ru": "Название и описание", "ja": "名前と説明", "ko": "이름 및 설명", "zh-CN": "名称和描述", "zh-TW": "名稱和描述" },
   "list_settings.section.appearance": { "de": "Darstellung", "es": "Apariencia", "fr": "Apparence", "it": "Aspetto", "pt": "Aparência", "nl": "Weergave", "ru": "Оформление", "ja": "外観", "ko": "모양", "zh-CN": "外观", "zh-TW": "外觀" },
   "list_settings.section.list_id": { "de": "Listen-ID", "es": "ID de la lista", "fr": "ID de la liste", "it": "ID elenco", "pt": "ID da lista", "nl": "Lijst-ID", "ru": "ID списка", "ja": "リストID", "ko": "목록 ID", "zh-CN": "列表 ID", "zh-TW": "清單 ID" },

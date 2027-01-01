@@ -258,10 +258,15 @@
     <string name="list_settings_ideas_risk_refuse_at">风险至少达到以下值时不做</string>
     <string name="list_settings_ideas_risk_review_at">风险至少达到以下值时审核</string>
     <string name="list_settings_ideas_switch">设定权衡策略</string>
+    <string name="list_settings_part_agents_alive">此看板上的智能体</string>
+    <string name="list_settings_part_own_agents">你的智能体</string>
+    <string name="list_settings_part_privacy">列表隐私</string>
+    <string name="list_settings_part_shared_agents">AI 智能体</string>
     <string name="list_settings_row_board">以看板显示</string>
     <string name="list_settings_row_color">颜色</string>
     <string name="list_settings_row_create_project">创建项目</string>
     <string name="list_settings_row_delete_list">删除清单</string>
+    <string name="list_settings_row_delete_project">删除项目</string>
     <string name="list_settings_row_description">描述</string>
     <string name="list_settings_row_image">图片</string>
     <string name="list_settings_row_model">模型</string>
@@ -283,6 +288,7 @@
     <string name="list_settings_section_list_id">列表 ID</string>
     <string name="list_settings_section_name_and_description">名称和描述</string>
     <string name="list_settings_section_project">项目</string>
+    <string name="list_settings_section_project_lists">列表</string>
     <string name="list_settings_section_recently_completed">最近完成</string>
     <string name="list_settings_services_credential">密钥（加密存储，不再显示）</string>
     <string name="list_settings_services_custom">自定义端点</string>

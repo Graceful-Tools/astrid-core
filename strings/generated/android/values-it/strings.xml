@@ -258,10 +258,15 @@
     <string name="list_settings_ideas_risk_refuse_at">Non fare quando il rischio è almeno</string>
     <string name="list_settings_ideas_risk_review_at">Rivedere quando il rischio è almeno</string>
     <string name="list_settings_ideas_switch">Definire una policy di compromesso</string>
+    <string name="list_settings_part_agents_alive">Agenti in questa bacheca</string>
+    <string name="list_settings_part_own_agents">I tuoi agenti</string>
+    <string name="list_settings_part_privacy">Privacy lista</string>
+    <string name="list_settings_part_shared_agents">Agenti IA</string>
     <string name="list_settings_row_board">Mostra come bacheca</string>
     <string name="list_settings_row_color">Colore</string>
     <string name="list_settings_row_create_project">Crea un progetto</string>
     <string name="list_settings_row_delete_list">Elimina lista</string>
+    <string name="list_settings_row_delete_project">Elimina progetto</string>
     <string name="list_settings_row_description">Descrizione</string>
     <string name="list_settings_row_image">Immagine</string>
     <string name="list_settings_row_model">Modello</string>
@@ -283,6 +288,7 @@
     <string name="list_settings_section_list_id">ID elenco</string>
     <string name="list_settings_section_name_and_description">Nome e descrizione</string>
     <string name="list_settings_section_project">Progetto</string>
+    <string name="list_settings_section_project_lists">Liste</string>
     <string name="list_settings_section_recently_completed">Completate di recente</string>
     <string name="list_settings_services_credential">Chiave (salvata cifrata, mai più mostrata)</string>
     <string name="list_settings_services_custom">Endpoint personalizzato</string>

@@ -258,10 +258,15 @@
     <string name="list_settings_ideas_risk_refuse_at">リスクが次以上のときやらない</string>
     <string name="list_settings_ideas_risk_review_at">リスクが次以上のときレビュー</string>
     <string name="list_settings_ideas_switch">トレードオフポリシーを設定する</string>
+    <string name="list_settings_part_agents_alive">このボードのエージェント</string>
+    <string name="list_settings_part_own_agents">あなたのエージェント</string>
+    <string name="list_settings_part_privacy">リストのプライバシー</string>
+    <string name="list_settings_part_shared_agents">AIエージェント</string>
     <string name="list_settings_row_board">ボードとして表示</string>
     <string name="list_settings_row_color">色</string>
     <string name="list_settings_row_create_project">プロジェクトを作成</string>
     <string name="list_settings_row_delete_list">リストを削除</string>
+    <string name="list_settings_row_delete_project">プロジェクトを削除</string>
     <string name="list_settings_row_description">説明</string>
     <string name="list_settings_row_image">画像</string>
     <string name="list_settings_row_model">モデル</string>
@@ -283,6 +288,7 @@
     <string name="list_settings_section_list_id">リストID</string>
     <string name="list_settings_section_name_and_description">名前と説明</string>
     <string name="list_settings_section_project">プロジェクト</string>
+    <string name="list_settings_section_project_lists">リスト</string>
     <string name="list_settings_section_recently_completed">最近完了</string>
     <string name="list_settings_services_credential">キー（暗号化して保存され、再表示されません）</string>
     <string name="list_settings_services_custom">カスタムエンドポイント</string>

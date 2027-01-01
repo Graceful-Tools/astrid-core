@@ -4075,6 +4075,27 @@
       ],
       "type": "object"
     },
+    "SettingsPart": {
+      "description": "One part of a section: a block inside it that is the same for a list and a project.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "section": {
+          "description": "The [`SettingsSection::id`] it is drawn in.",
+          "type": "string"
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "section",
+        "id",
+        "titleKey"
+      ],
+      "type": "object"
+    },
     "SettingsRow": {
       "description": "One row of a section.",
       "properties": {
@@ -5774,6 +5795,9 @@
     "response": {
       "$ref": "#/$defs/Response"
     },
+    "settingsPart": {
+      "$ref": "#/$defs/SettingsPart"
+    },
     "settingsRow": {
       "$ref": "#/$defs/SettingsRow"
     },
@@ -5847,6 +5871,7 @@
     "settingsTab",
     "settingsSection",
     "settingsRow",
+    "settingsPart",
     "sourcesOffering",
     "connectFields",
     "reminderPick",

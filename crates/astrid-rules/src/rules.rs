@@ -653,7 +653,10 @@ pub enum Rule {
     /// The tabs, sections and rows of a list's settings, in the order every client draws them —
     /// [`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web
     /// draws the same layout client-side (ADEV-535).
+    /// A project's too, with `settingsFor: "project"` (ADEV-1686).
     ListSettings {
+        #[serde(default)]
+        settings_for: crate::rows::list_settings::SettingsFor,
         #[serde(default)]
         list_kind: crate::rows::list_settings::ListKind,
         #[serde(default)]
@@ -664,6 +667,19 @@ pub enum Rule {
         can_edit_settings: bool,
         #[serde(default)]
         filters_as_tab: bool,
+    },
+    /// What is inside the Members and AI agent sections of those settings: people, shared agents,
+    /// the reader's own agents, which agents are alive — [`crate::rows::list_settings::parts`]
+    /// (ADEV-1686).
+    SettingsParts {
+        #[serde(default)]
+        settings_for: crate::rows::list_settings::SettingsFor,
+        #[serde(default)]
+        list_kind: crate::rows::list_settings::ListKind,
+        #[serde(default)]
+        can_edit_settings: bool,
+        #[serde(default)]
+        can_edit_tasks: bool,
     },
     /// Which services a project may connect, by kind of source, from `/api/v1/capabilities`'
     /// `goalSignals` — [`crate::rows::list_settings::source_offering`] (ADEV-475, ADEV-528).
@@ -1999,6 +2015,7 @@ pub fn run(rule: Rule) -> Response {
             crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),
         Rule::ListSettings {
+            settings_for,
             list_kind,
             in_project,
             has_board,
@@ -2006,11 +2023,25 @@ pub fn run(rule: Rule) -> Response {
             filters_as_tab,
         } => Response::ok(crate::rows::list_settings::layout(
             crate::rows::list_settings::ListSettingsInput {
+                settings_for,
                 list_kind,
                 in_project,
                 has_board,
                 can_edit_settings,
                 filters_as_tab,
+            },
+        )),
+        Rule::SettingsParts {
+            settings_for,
+            list_kind,
+            can_edit_settings,
+            can_edit_tasks,
+        } => Response::ok(crate::rows::list_settings::parts(
+            crate::rows::list_settings::SettingsPartsInput {
+                settings_for,
+                list_kind,
+                can_edit_settings,
+                can_edit_tasks,
             },
         )),
         Rule::ProjectSourceOffering { signals } => {

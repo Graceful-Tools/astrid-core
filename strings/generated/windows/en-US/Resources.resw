@@ -2191,6 +2191,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>State a trade-off policy</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>Agents on this board</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>Your agents</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>List privacy</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>AI agents</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Show as a board</value>
   </data>
@@ -2202,6 +2214,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>Delete list</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>Delete project</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Description</value>
@@ -2265,6 +2280,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>Project</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>Lists</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Recently completed</value>
