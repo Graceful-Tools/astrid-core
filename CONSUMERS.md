@@ -270,3 +270,9 @@ daily: astrid-windows holds no key that can push here, and needs none.
   project's `customStates` to `listFilterOptions`, or custom columns are missing.
   `projectViewFilterOptions` is now also a rule on the door, in the browser build too. New words:
   `filter.states.*`.
+- **The "Filtered" line (ADEV-1706).** The rules door answers
+  `{"kind":"filteredLine","list":…,"live":…,"view":"list"|"board","lists":[…],"customStates":…}` with
+  `FilteredLine` (in `wire.json`) or `null`, in the browser build too. Two new commands for a shell
+  that asks the cache: `filteredLine` and `clearFilters`, each `{ listId | projectId, view }`. An
+  `action.kind` you do not know: leave out Clear. New words: `filtered.*`. Fixture:
+  `contracts/fixtures/filtered-line.json`; `docs/CONTRACTS.md`, the ADEV-1706 section.

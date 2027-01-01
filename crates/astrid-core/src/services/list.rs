@@ -711,8 +711,32 @@ impl ListService {
     /// stays on screen under the new flag. On a list with no default the answer is no sort and no
     /// filters, which is what clearing them has always meant.
     pub fn return_to_default_view(&self, id: &str) -> Result<TaskList> {
-        let now = self.context.clock.now();
+        let list = self.require(id)?;
+        self.follow_default_view(id, list)
+    }
+
+    /// The same, from Clear on the "Filtered" line (ADEV-1706): the filters go from the cache at
+    /// once, so the tasks come back without waiting for the write. If the default has filters of
+    /// its own, they arrive with the write's answer.
+    pub fn clear_to_default_view(&self, id: &str) -> Result<TaskList> {
         let mut list = self.require(id)?;
+        ListChanges {
+            filter_completion: Some(None),
+            filter_priority: Some(None),
+            filter_due_date: Some(None),
+            filter_assignee: Some(None),
+            filter_repeating: Some(None),
+            filter_assigned_by: Some(None),
+            filter_in_lists: Some(None),
+            filter_hidden_statuses: Some(None),
+            ..Default::default()
+        }
+        .apply(&mut list);
+        self.follow_default_view(id, list)
+    }
+
+    fn follow_default_view(&self, id: &str, mut list: TaskList) -> Result<TaskList> {
+        let now = self.context.clock.now();
         list.follows_default_view = Some(true);
         list.updated_at = Some(now);
         self.context.store.upsert_list(&list)?;

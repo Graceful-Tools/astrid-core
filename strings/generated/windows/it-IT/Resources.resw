@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Non si ripete</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>Assegnate da me</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>Assegnate da altri</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>Assegnate da {0}</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>Assegnate a me</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>Assegnate ad altri</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>Assegnate a {0}</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>Cancella</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>Cancella i filtri</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>Da fare + tutte le completate</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>In scadenza questo mese</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>In scadenza questa settimana</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>In scadenza oggi</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>Filtrato:</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + altri {1}</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>Priorità alta</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>Priorità massima</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>Priorità bassa</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>Priorità media</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>Ripetizione personalizzata</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>I filtri sono attivi: {0} e altri {1}.</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>I filtri sono attivi: {0}.</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>I filtri sono attivi: {0} e {1}.</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>Tutti</value>
   </data>

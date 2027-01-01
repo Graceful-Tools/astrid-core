@@ -147,6 +147,13 @@ pub fn keys() -> Vec<String> {
     // What an empty list or project says (ADEV-945).
     keys.extend(crate::empty_state::keys().into_iter().map(str::to_string));
 
+    // The "Filtered" line (ADEV-1706).
+    keys.extend(
+        crate::rows::filtered_line::keys()
+            .into_iter()
+            .map(str::to_string),
+    );
+
     // The Recently completed window picker's heading, description and rows (ADEV-577).
     keys.extend(
         crate::rows::recently_completed_picks::keys()

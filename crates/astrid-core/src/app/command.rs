@@ -1800,6 +1800,28 @@ pub enum Command {
         #[serde(deserialize_with = "serde::Deserialize::deserialize")]
         value: Option<String>,
     },
+    /// The "Filtered" line under a header (ADEV-1706): which filters are on, in words, and whether
+    /// Clear is offered — [`astrid_rules::rows::filtered_line`], asked of what the cache holds.
+    /// Send one of `listId` (My Tasks' included) and `projectId`. Answers `null` where there is no
+    /// line. Never touches the network.
+    FilteredLine {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        list_id: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        project_id: Option<String>,
+        #[serde(default)]
+        view: astrid_rules::surface_header::View,
+    },
+    /// A tap on that line's Clear: does what the line says it does, wherever those filters are
+    /// kept. Writes nothing where no Clear is offered. Answers the line that is left, or `null`.
+    ClearFilters {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        list_id: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        project_id: Option<String>,
+        #[serde(default)]
+        view: astrid_rules::surface_header::View,
+    },
     /// A list's chat, from the cache.
     ///
     /// Answers with the channel and the transcript projected — see [`crate::rows::chat`] for what

@@ -378,7 +378,7 @@ fn states_group(list: &TaskList, columns: &[BoardColumn]) -> FilterGroup {
 
 /// The group that sets `field`, or `None` where the view has nowhere to save it. Exhaustive, so a
 /// field added to [`FilterField`] does not compile until the sheet offers it.
-fn filter_group(
+pub(super) fn filter_group(
     field: FilterField,
     list: &TaskList,
     others: &[TaskList],

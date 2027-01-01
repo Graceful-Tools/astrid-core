@@ -2494,6 +2494,56 @@ shape `filterOptions` answers, filled from the person's saved project view (spec
   generates it into every Windows `Resources.resw` as `tasks_addTaskToList` (`{0}` = the list),
   and a Windows-section name flattening onto it would be refused by `check-strings`.
 
+### The "Filtered" line (ADEV-1706)
+
+One thin line under a header, only while filters are on, says which ones and takes them off:
+
+> **Filtered:** High priority, Assigned to me  **Clear**
+
+One rule for a list, a project, My Tasks and a saved filter, in list view and on a board
+(`astrid_rules::rows::filtered_line`; fixture `contracts/fixtures/filtered-line.json`). A tap on the
+words opens Sort & Filters. The gear and the Sort & Filters button do not change, and a search is
+not a filter. A shell draws the answer and decides nothing.
+
+Ask it in one of two ways. The answer is the same `FilteredLine` (`wire.json`), or `null` for no line:
+
+- the rule **`filteredLine`** `{ list, live?, view?, lists?, customStates? }`, in every build, for a
+  shell that holds the list. `list` is the list as saved for this person; for a project or My Tasks
+  it is the saved view in a list's shape, with the id `project-view` or `virtual:my-tasks` (several
+  My Tasks priorities are comma-separated in `filterPriority`). `live` is the filters on screen,
+  where the shell holds some it has not saved. `view` is `list` (the default) or `board`.
+- the command **`filteredLine`** `{ listId | projectId, view? }`, which reads the cache.
+
+The answer is `{ labelKey, filters, textKey?, moreCount?, sentenceKey, clear? }`.
+
+- **When it shows.** When any filter narrows the view, as `isFiltered` says, with two exceptions. A
+  board does not apply the completion filter, so on a board that one does not count. A saved filter
+  is its own filters, so only what is added on top counts, and only that is named. A sort alone
+  never shows it.
+- **The words.** `filters` holds every filter that is on, in the sheet's order, each as
+  `{ field, titleKey?, title?, shown?, total? }`: say `titleKey` with `title` as its one argument, or
+  `shown` and `total` as its two; with no `titleKey`, `title` is the words (a board column's name).
+  They are phrases, because "Me" or "High" says nothing away from its group's title. With one filter
+  its words are the text. With two, say `textKey` with `first` and `second`. With more, say it with
+  `first` and `count` (`moreCount`): "High priority + 2 more". `sentenceKey` takes the same arguments
+  (`first` alone with one filter) and is what a screen reader says for the line.
+- **Clear.** `clear` is `{ titleKey, sentenceKey, action }`, and is absent where there is nothing to
+  clear: the person already follows a list default that hides tasks. `action` is one of:
+  - `{ kind: "changes", changes }`: write these fields to the view and nothing else, so the sort
+    stays. `null` clears a field.
+  - `{ kind: "returnToDefaultView" }`: `returnToListDefaultView`.
+
+  The command **`clearFilters`** `{ listId | projectId, view? }` does either, wherever that surface
+  keeps its filters, and answers the line that is left. On a board it leaves the completion filter.
+
+**Clear keeps the sort, so it does not always return to the list's default.** With today's server the
+only way back to a default is to delete the person's own view, sort included. A person with no sort of
+their own is returned to the default. One who chose a sort keeps it and has the filters turned off
+(`docs/LIST_DEFAULT_VIEW.md`, *Clear on the "Filtered" line*).
+
+**When filters hide every task** the line stays, and the empty state ("No matching tasks") has no
+Clear of its own.
+
 ### The surface header and the empty list (ADEV-945)
 
 Two shell patterns that had no home in the core now have one. Both are answered in every build,

@@ -86,6 +86,8 @@ const browserKinds = [
   'viewOptions',
   // ADEV-1053: the list Sort & Filters sheet. ADEV-1448: a project's.
   'listFilterOptions', 'projectViewFilterOptions',
+  // ADEV-1706: the "Filtered" line under a header.
+  'filteredLine',
   // ADEV-1189: the repeat and list pickers' rows. `dueDateOptions` stays server-side: it needs the
   // zone table that the browser build leaves out.
   'repeatOptions', 'listToggles',

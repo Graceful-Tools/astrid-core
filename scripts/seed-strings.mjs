@@ -121,6 +121,13 @@ const ARGS = {
   'project_people.remove.still_on': ['lists'],
   'empty.default': ['list'],
   'filter.lists.also_in': ['list'],
+  'filtered.assigned_by.person': ['name'],
+  'filtered.assignee.person': ['name'],
+  'filtered.more': ['first', 'count'],
+  'filtered.sentence.more': ['first', 'count'],
+  'filtered.sentence.one': ['first'],
+  'filtered.sentence.two': ['first', 'second'],
+  'filtered.two': ['first', 'second'],
 }
 
 // ── English the core needs and no catalog anywhere carries ──────────────────────────────────────
@@ -256,6 +263,31 @@ const AUTHORED = {
   'list_settings.part.own_agents': 'Your agents',
   'list_settings.part.agents_alive': 'Agents on this board',
   'list_settings.part.privacy': 'List privacy',
+  // The "Filtered" line (ADEV-1706): phrases that stand alone, away from the sheet's group titles.
+  // New words but for "Clear", which every catalog has.
+  'filtered.label': 'Filtered:',
+  'filtered.two': '{first}, {second}',
+  'filtered.more': '{first} + {count} more',
+  'filtered.sentence.one': 'Filters are on: {first}.',
+  'filtered.sentence.two': 'Filters are on: {first} and {second}.',
+  'filtered.sentence.more': 'Filters are on: {first} and {count} more.',
+  'filtered.clear': 'Clear',
+  'filtered.clear_sentence': 'Clear filters',
+  'filtered.completion.all': 'To-do + all Done',
+  'filtered.assignee.me': 'Assigned to me',
+  'filtered.assignee.others': 'Assigned to others',
+  'filtered.assignee.person': 'Assigned to {name}',
+  'filtered.due.today': 'Due today',
+  'filtered.due.this_week': 'Due this week',
+  'filtered.due.this_month': 'Due this month',
+  'filtered.priority.highest': 'Highest priority',
+  'filtered.priority.high': 'High priority',
+  'filtered.priority.medium': 'Medium priority',
+  'filtered.priority.low': 'Low priority',
+  'filtered.assigned_by.me': 'Assigned by me',
+  'filtered.assigned_by.others': 'Assigned by others',
+  'filtered.assigned_by.person': 'Assigned by {name}',
+  'filtered.repeating.custom': 'Custom repeat',
 }
 
 // Translations written for this catalog rather than harvested, because no catalog on any reachable

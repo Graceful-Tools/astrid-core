@@ -27,6 +27,7 @@ pub mod credential;
 pub mod detail;
 pub mod due_picks;
 pub mod filter_picks;
+pub mod filtered_line;
 pub mod github_app;
 pub mod identifier;
 pub mod json;

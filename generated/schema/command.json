@@ -3117,6 +3117,22 @@
       },
       "type": "object"
     },
+    "View": {
+      "description": "Which way the surface is drawn.",
+      "oneOf": [
+        {
+          "enum": [
+            "list"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "board",
+          "description": "The board, of a list or of a project.",
+          "type": "string"
+        }
+      ]
+    },
     "WorkFrom": {
       "description": "Who the owner lets give the agent work on one list. Anything this build does not know reads as\nthe default: a setting that cannot be understood must not open somebody's computer to a list.",
       "enum": [
@@ -8279,6 +8295,64 @@
         "kind",
         "listId",
         "field"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "The \"Filtered\" line under a header (ADEV-1706): which filters are on, in words, and whether\nClear is offered — [`astrid_rules::rows::filtered_line`], asked of what the cache holds.\nSend one of `listId` (My Tasks' included) and `projectId`. Answers `null` where there is no\nline. Never touches the network.",
+      "properties": {
+        "kind": {
+          "const": "filteredLine",
+          "type": "string"
+        },
+        "listId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projectId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "$ref": "#/$defs/View",
+          "default": "list"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "A tap on that line's Clear: does what the line says it does, wherever those filters are\nkept. Writes nothing where no Clear is offered. Answers the line that is left, or `null`.",
+      "properties": {
+        "kind": {
+          "const": "clearFilters",
+          "type": "string"
+        },
+        "listId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projectId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "view": {
+          "$ref": "#/$defs/View",
+          "default": "list"
+        }
+      },
+      "required": [
+        "kind"
       ],
       "type": "object"
     },

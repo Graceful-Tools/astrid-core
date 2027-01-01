@@ -78,6 +78,26 @@ The core's cache holds only the view the person sees, not the default's values. 
 the write's answer replaces the list. A render task that wants it instant offline needs the server
 to send the default beside the person's view; ask for that when it matters.
 
+### Clear on the "Filtered" line (ADEV-1706)
+
+Clear keeps the sort, and returning to the default cannot: `resetView` deletes the whole row. Saving
+the sort again afterwards would make a new row whose empty filters hide the default's. The server also
+sends `followsDefaultView` for every list, so core cannot tell a list with a default from one without.
+So:
+
+| The person | Clear |
+|---|---|
+| Follows the default, and it hides tasks | Not offered |
+| Has their own view and no sort of their own (none, or `auto`) | Returns to the default |
+| Has their own view and chose a sort | Turns the filters off and keeps the sort |
+
+The last row leaves them with no filters rather than the default's. To return to the default's filters
+*and* keep the sort, the server has to send the default's values beside the person's view, the same
+addition the limit above needs.
+
+`clearFilters` takes the filters out of the cache at once. If the default has filters of its own, they
+arrive with the write's answer.
+
 ## UI budget, for the render tasks
 
 One new control in total: "make this the default for everyone", shown only when `canSetDefaultView`,

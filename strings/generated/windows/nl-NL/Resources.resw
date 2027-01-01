@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Herhaalt niet</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>Door mij toegewezen</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>Door anderen toegewezen</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>Toegewezen door {0}</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>Aan mij toegewezen</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>Aan anderen toegewezen</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>Toegewezen aan {0}</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>Wissen</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>Filters wissen</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>Te doen + alle voltooide</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>Deze maand verwacht</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>Deze week verwacht</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>Vandaag verwacht</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>Gefilterd:</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + {1} andere</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>Hoge prioriteit</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>Hoogste prioriteit</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>Lage prioriteit</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>Gemiddelde prioriteit</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>Aangepaste herhaling</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>Er zijn filters actief: {0} en {1} andere.</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>Er zijn filters actief: {0}.</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>Er zijn filters actief: {0} en {1}.</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>Alles</value>
   </data>

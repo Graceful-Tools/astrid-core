@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>Не повторяется</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>Назначено мной</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>Назначено другими</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>Кто назначил: {0}</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>Назначено мне</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>Назначено другим</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>Назначено: {0}</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>Очистить фильтры</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>К выполнению + все выполненные</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>Срок в этом месяце</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>Срок на этой неделе</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>Срок сегодня</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>Отфильтровано:</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + ещё {1}</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>Высокий приоритет</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>Наивысший приоритет</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>Низкий приоритет</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>Средний приоритет</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>Особый повтор</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>Фильтры включены: {0} и ещё {1}.</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>Фильтры включены: {0}.</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>Фильтры включены: {0} и {1}.</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>Все</value>
   </data>

@@ -1570,6 +1570,75 @@
   <data name="filter_repeat_never" xml:space="preserve">
     <value>不重复</value>
   </data>
+  <data name="filtered_assigned_by_me" xml:space="preserve">
+    <value>由我分配</value>
+  </data>
+  <data name="filtered_assigned_by_others" xml:space="preserve">
+    <value>由他人分配</value>
+  </data>
+  <data name="filtered_assigned_by_person" xml:space="preserve">
+    <value>由 {0} 分配</value>
+  </data>
+  <data name="filtered_assignee_me" xml:space="preserve">
+    <value>分配给我</value>
+  </data>
+  <data name="filtered_assignee_others" xml:space="preserve">
+    <value>分配给他人</value>
+  </data>
+  <data name="filtered_assignee_person" xml:space="preserve">
+    <value>分配给 {0}</value>
+  </data>
+  <data name="filtered_clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="filtered_clear_sentence" xml:space="preserve">
+    <value>清除筛选</value>
+  </data>
+  <data name="filtered_completion_all" xml:space="preserve">
+    <value>待办 + 全部已完成</value>
+  </data>
+  <data name="filtered_due_this_month" xml:space="preserve">
+    <value>本月到期</value>
+  </data>
+  <data name="filtered_due_this_week" xml:space="preserve">
+    <value>本周到期</value>
+  </data>
+  <data name="filtered_due_today" xml:space="preserve">
+    <value>今天到期</value>
+  </data>
+  <data name="filtered_label" xml:space="preserve">
+    <value>已筛选：</value>
+  </data>
+  <data name="filtered_more" xml:space="preserve">
+    <value>{0} + 另外 {1} 项</value>
+  </data>
+  <data name="filtered_priority_high" xml:space="preserve">
+    <value>高优先级</value>
+  </data>
+  <data name="filtered_priority_highest" xml:space="preserve">
+    <value>最高优先级</value>
+  </data>
+  <data name="filtered_priority_low" xml:space="preserve">
+    <value>低优先级</value>
+  </data>
+  <data name="filtered_priority_medium" xml:space="preserve">
+    <value>中优先级</value>
+  </data>
+  <data name="filtered_repeating_custom" xml:space="preserve">
+    <value>自定义重复</value>
+  </data>
+  <data name="filtered_sentence_more" xml:space="preserve">
+    <value>筛选已开启：{0}，另外 {1} 项。</value>
+  </data>
+  <data name="filtered_sentence_one" xml:space="preserve">
+    <value>筛选已开启：{0}。</value>
+  </data>
+  <data name="filtered_sentence_two" xml:space="preserve">
+    <value>筛选已开启：{0}和{1}。</value>
+  </data>
+  <data name="filtered_two" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
   <data name="filters_all" xml:space="preserve">
     <value>全部</value>
   </data>
