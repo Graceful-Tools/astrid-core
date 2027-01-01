@@ -512,6 +512,12 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
         Command::MarkTaskNotificationsRead { task_ids } => {
             inbox_response(app.context.notifications().mark_tasks_read(&task_ids).await)
         }
+        Command::MarkChatNotificationsRead { channel_ids } => inbox_response(
+            app.context
+                .notifications()
+                .mark_chats_read(&channel_ids)
+                .await,
+        ),
         Command::MarkAllNotificationsRead => {
             inbox_response(app.context.notifications().mark_all_read().await)
         }
@@ -576,6 +582,11 @@ pub(super) fn inbox_response(inbox: crate::services::Result<crate::model::Inbox>
                 "taskTitle": notification.task.as_ref().map(|task| task.title.clone()),
                 "taskIdentifier": notification.task.as_ref().and_then(|task| task.identifier.clone()),
                 "taskCompleted": notification.task.as_ref().map(|task| task.completed).unwrap_or(false),
+                // Set instead of the task for a chat mention (ADEV-1703): open this list's messages,
+                // then clear with `markChatNotificationsRead`.
+                "chatChannelId": notification.chat.as_ref().map(|chat| &chat.channel_id),
+                "chatMessageId": notification.chat.as_ref().and_then(|chat| chat.message_id.as_ref()),
+                "chatListId": notification.chat.as_ref().and_then(|chat| chat.list_id.as_ref()),
                 "isRead": notification.is_read(),
                 "createdAt": notification.created_at.map(crate::model::date::format),
             })

@@ -262,6 +262,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         | Command::RefreshNotifications
         | Command::MarkNotificationsRead { .. }
         | Command::MarkTaskNotificationsRead { .. }
+        | Command::MarkChatNotificationsRead { .. }
         | Command::MarkAllNotificationsRead
         | Command::BeginSignIn { .. }
         | Command::CompleteSignIn { .. }
