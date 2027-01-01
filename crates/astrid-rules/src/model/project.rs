@@ -73,6 +73,14 @@ impl Project {
             .unwrap_or("#3b82f6")
     }
 
+    /// What a project is called wherever it is listed: its name, else its key, else empty.
+    pub fn display_name(&self) -> &str {
+        Some(self.name.as_str())
+            .filter(|name| !name.is_empty())
+            .or(self.key.as_deref())
+            .unwrap_or_default()
+    }
+
     /// The board's columns, in the order the server gave them, excluding the domain lists that
     /// merely belong to the project.
     pub fn status_lists(&self) -> Vec<&TaskList> {

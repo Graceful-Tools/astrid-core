@@ -27,6 +27,7 @@ pub const CORE_OWNED: &[&str] = &[
     "view-options.json",
     "list-filter-options.json",
     "mention-candidates.json",
+    "palette.json",
     "board-rows.json",
     "task-attention.json",
     "board-view.json",
@@ -3494,6 +3495,89 @@ pub fn mention_candidates_fixture() -> Result<String, String> {
     )
 }
 
+/// What the command palette finds besides commands (ADEV-1690). No command's title matches these
+/// queries, so each answer is the whole answer and a new shortcut does not change it.
+fn palette_cases() -> Vec<Case> {
+    let rule = "palette::search";
+    let lists = json!([
+        { "id": "l1", "name": "Zephyr list" },
+        { "id": "l2", "name": "Groceries" },
+        { "id": "s1", "name": "Zephyr", "listType": "status" },
+    ]);
+    let tasks = json!([
+        { "id": "t1", "title": "Zephyr party", "listIds": ["l1"] },
+        { "id": "t2", "title": "Zephyr done", "completed": true },
+    ]);
+    let list = json!({ "kind": "list", "id": "l1", "title": "Zephyr list" });
+    let task =
+        json!({ "kind": "task", "id": "t1", "title": "Zephyr party", "subtitle": "Zephyr list" });
+    let project = |id: &str, title: &str| json!({ "kind": "project", "id": id, "title": title });
+    vec![
+        case(
+            "list/no-projects-sent-answers-lists-then-tasks",
+            rule,
+            json!({ "kind": "palette", "query": "zephyr", "lists": lists, "tasks": tasks }),
+            ok(json!([list, task])),
+        ),
+        case(
+            "project/found-by-name-after-the-lists-and-before-the-tasks",
+            rule,
+            json!({
+                "kind": "palette", "query": "zephyr", "lists": lists, "tasks": tasks,
+                "projects": [{ "id": "p1", "name": "Zephyr" }, { "id": "p2", "name": "Garden" }],
+            }),
+            ok(json!([list, project("p1", "Zephyr"), task])),
+        ),
+        case(
+            "project/an-equal-score-goes-to-the-shorter-name",
+            rule,
+            json!({
+                "kind": "palette", "query": "zephyr",
+                "projects": [{ "id": "p1", "name": "Zephyr launch" }, { "id": "p2", "name": "Zephyr" }],
+            }),
+            ok(json!([
+                project("p2", "Zephyr"),
+                project("p1", "Zephyr launch")
+            ])),
+        ),
+        case(
+            "project/without-a-name-it-goes-by-its-key",
+            rule,
+            json!({
+                "kind": "palette", "query": "zzq",
+                "projects": [{ "id": "p1", "name": "", "key": "ZZQ" }, { "id": "p2", "name": "" }],
+            }),
+            ok(json!([project("p1", "ZZQ")])),
+        ),
+        case(
+            "project/eight-at-most",
+            rule,
+            json!({
+                "kind": "palette", "query": "zephyr",
+                "projects": (0..10)
+                    .map(|i| json!({ "id": format!("p{i}"), "name": format!("Zephyr {i}") }))
+                    .collect::<Vec<_>>(),
+            }),
+            ok(Value::Array(
+                (0..8)
+                    .map(|i| project(&format!("p{i}"), &format!("Zephyr {i}")))
+                    .collect(),
+            )),
+        ),
+    ]
+}
+
+/// The text of `palette.json` (ADEV-1690).
+pub fn palette_fixture() -> Result<String, String> {
+    render(
+        palette_cases(),
+        "crates/astrid-rules/src/palette.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/palette.rs — core-first (ADEV-1690). Lists, projects and tasks the command palette finds, in that order, eight of each at most. Commands come from shortcuts.json and no query here matches one.",
+        }),
+    )
+}
+
 /// The Done-since menu and where each period starts (ADEV-1043).
 ///
 /// Written out row by row so the fixture cannot agree with the rule by sharing its table.
@@ -3666,6 +3750,26 @@ fn mention_candidates_cases() -> Vec<Case> {
     let owen = row("mention", "owen", "Owen", json!("owen@x.io"), false, false);
     let dana = row("mention", "dana", "Dana", json!("dana@x.io"), false, false);
 
+    // The same task, with its list in project `p1`: Pia owns the project, Mia is a member of it, and
+    // Dana, already on the list, is too. Nobody from project `p2` is on this list (ADEV-1690).
+    let mut through_project = people.clone();
+    through_project["lists"][0]["projectId"] = json!("p1");
+    through_project["projects"] = json!([
+        {
+            "id": "p1", "name": "Launch", "owner": person("pia", "Pia", false),
+            "members": [
+                { "userId": "dana", "role": "member", "user": person("dana", "Dana", false) },
+                { "userId": "mia", "role": "member", "user": person("mia", "Mia", false) },
+                { "userId": "me", "role": "admin", "user": person("me", "Me", false) },
+            ],
+        },
+        { "id": "p2", "name": "Elsewhere", "owner": person("eve", "Eve", false) },
+    ]);
+    let mut project_not_sent = through_project.clone();
+    project_not_sent["projects"] = json!([]);
+    let pia = row("mention", "pia", "Pia", json!("pia@x.io"), false, false);
+    let mia = row("mention", "mia", "Mia", json!("mia@x.io"), false, false);
+
     // Twelve real lists, a virtual one and a status column.
     let mut many_lists: Vec<Value> = (0..12)
         .map(|i| json!({ "id": format!("l{i}"), "name": format!("List {i}") }))
@@ -3733,6 +3837,24 @@ fn mention_candidates_cases() -> Vec<Case> {
             rule,
             ask("mention", "me", people),
             ok(json!([])),
+        ),
+        case(
+            "mention/a-list-in-a-project-offers-the-project-s-people-after-its-own-each-once",
+            rule,
+            ask("mention", "", through_project.clone()),
+            ok(json!([astrid, carol, owen, dana, pia, mia])),
+        ),
+        case(
+            "mention/what-was-typed-matches-somebody-there-through-the-project",
+            rule,
+            ask("mention", "mi", through_project),
+            ok(json!([mia])),
+        ),
+        case(
+            "mention/a-project-the-reader-was-not-sent-offers-nobody",
+            rule,
+            ask("mention", "", project_not_sent),
+            ok(json!([astrid, carol, owen, dana])),
         ),
         case(
             "list/real-lists-only-ten-at-most",
@@ -6219,8 +6341,14 @@ pub fn live_updates_fixture() -> Result<String, String> {
     )
 }
 
-/// The cases `list-opening.json` records (ADEV-1240): which view a chosen list opens in.
+/// The cases `list-opening.json` records (ADEV-1240, ADEV-1690): which view a chosen list or
+/// project opens in.
 fn list_opening_cases() -> Vec<Case> {
+    let project = |mut request: Value| {
+        request["kind"] = json!("listOpening");
+        request["openingFor"] = json!("project");
+        request
+    };
     let request = |has_board: bool, wide: bool, touch: bool, names_task: bool| {
         json!({
             "kind": "listOpening", "hasBoard": has_board, "wide": wide, "touch": touch,
@@ -6277,6 +6405,43 @@ fn list_opening_cases() -> Vec<Case> {
             json!({ "kind": "listOpening", "hasBoard": true }),
             opens("board"),
         ),
+        // A project (ADEV-1690): the answer `projectView` gives, D78.
+        case(
+            "project/nothing-saved-on-a-phone-opens-as-a-list",
+            "listOpening",
+            project(json!({ "wide": false, "touch": true })),
+            opens("list"),
+        ),
+        case(
+            "project/nothing-saved-on-a-wide-screen-opens-its-board",
+            "listOpening",
+            project(json!({ "wide": true })),
+            opens("board"),
+        ),
+        case(
+            "project/a-saved-board-wins-on-a-phone",
+            "listOpening",
+            project(json!({ "wide": false, "touch": true, "savedView": "board" })),
+            opens("board"),
+        ),
+        case(
+            "project/a-saved-list-wins-on-a-wide-screen",
+            "listOpening",
+            project(json!({ "wide": true, "savedView": "list" })),
+            opens("list"),
+        ),
+        case(
+            "project/a-link-that-names-a-task-leaves-the-view-alone",
+            "listOpening",
+            project(json!({ "wide": true, "savedView": "list", "namesTask": true })),
+            opens("keep"),
+        ),
+        case(
+            "list/a-saved-view-is-a-project-s-and-changes-nothing",
+            "listOpening",
+            json!({ "kind": "listOpening", "openingFor": "list", "hasBoard": true, "savedView": "list" }),
+            opens("board"),
+        ),
     ]
 }
 
@@ -6286,7 +6451,7 @@ pub fn list_opening_fixture() -> Result<String, String> {
         list_opening_cases(),
         "crates/astrid-rules/src/list_opening.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/list_opening.rs — core-first (ADEV-1240). On a phone or tablet a list with a board opens on its board each time it is chosen, upright or on its side (iOS TaskListView.swift, .onChange(of: selectedListId)); a wide window with a mouse keeps the view last used (the Mac app's contentMode). docs/CONTRACTS.md, the ADEV-1240 section.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/list_opening.rs — core-first (ADEV-1240). On a phone or tablet a list with a board opens on its board each time it is chosen, upright or on its side (iOS TaskListView.swift, .onChange(of: selectedListId)); a wide window with a mouse keeps the view last used (the Mac app's contentMode). A project (openingFor: project, ADEV-1690) opens in the view saved for it, else a board when wide and a list on a phone, as projectView draws it. docs/CONTRACTS.md, the ADEV-1240 section.",
         }),
     )
 }
@@ -8659,6 +8824,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("view-options.json", view_options_fixture()?),
         ("list-filter-options.json", list_filter_options_fixture()?),
         ("mention-candidates.json", mention_candidates_fixture()?),
+        ("palette.json", palette_fixture()?),
         ("callout-placement.json", callout_placement_fixture()?),
         ("empty-art.json", empty_art_fixture()?),
         ("board-column-symbol.json", board_column_symbol_fixture()?),

@@ -7301,11 +7301,15 @@
       "type": "object"
     },
     {
-      "description": "Everything one box can find: commands, lists, tasks, ranked.\n\nThe matcher is the Mac's, character for character — see [`crate::palette`]. The ranking is\nwhat a palette *is*, and two clients that rank differently are two products.",
+      "description": "Everything one box can find: commands, lists, projects, tasks, ranked.\n\nThe matcher is the Mac's, character for character — see [`crate::palette`]. The ranking is\nwhat a palette *is*, and two clients that rank differently are two products.\n\n`projects: true` says this shell can open a `project` row (ADEV-1690). Left out, none is\nanswered, so a shell that does not know the kind never draws a row it cannot act on. They\nalso need Project Mode, as the sidebar's Projects section does.",
       "properties": {
         "kind": {
           "const": "palette",
           "type": "string"
+        },
+        "projects": {
+          "default": false,
+          "type": "boolean"
         },
         "query": {
           "default": "",

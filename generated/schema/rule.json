@@ -637,10 +637,11 @@
       ]
     },
     "Choice": {
-      "description": "What the shell knows when a list is chosen.",
+      "description": "What the shell knows when a list or a project is chosen.",
       "properties": {
         "hasBoard": {
-          "description": "The list is in a project, so it has a board.",
+          "default": false,
+          "description": "The list is in a project, so it has a board. Ignored for a project, which always has one.",
           "type": "boolean"
         },
         "namesTask": {
@@ -648,9 +649,24 @@
           "description": "The choice came from a link that names a task: its details open, not the board.",
           "type": "boolean"
         },
+        "openingFor": {
+          "$ref": "#/$defs/OpeningFor",
+          "description": "A list, when left out."
+        },
+        "savedView": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SavedView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The view this person saved for the project. Ignored for a list."
+        },
         "touch": {
           "default": false,
-          "description": "The primary pointer is a finger.",
+          "description": "The primary pointer is a finger. Ignored for a project.",
           "type": "boolean"
         },
         "wide": {
@@ -659,9 +675,6 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "hasBoard"
-      ],
       "type": "object"
     },
     "ColumnKind": {
@@ -2472,6 +2485,14 @@
       ],
       "type": "object"
     },
+    "OpeningFor": {
+      "description": "What was chosen.",
+      "enum": [
+        "list",
+        "project"
+      ],
+      "type": "string"
+    },
     "Person": {
       "description": "A person, as far as naming their agent needs. A wire user decodes as one.",
       "properties": {
@@ -3376,6 +3397,14 @@
         }
       },
       "type": "object"
+    },
+    "SavedView": {
+      "description": "A view a person can save for a project.",
+      "enum": [
+        "board",
+        "list"
+      ],
+      "type": "string"
     },
     "SecureFile": {
       "description": "A file held by the server's secure-file store. The wire names differ from the field names, and\nthose aliases are the whole reason this type is hand-mapped.",
@@ -7150,7 +7179,7 @@
       "type": "object"
     },
     {
-      "description": "Who and what the popup offers for what was typed after the sigil, in order and within the\nlimits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16\nand AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,\nten at most; `!` is the open list's tasks first, unfinished before finished, newest edit\nfirst, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.\n\n`task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.\nAn empty array back is no rows, not a failure.",
+      "description": "Who and what the popup offers for what was typed after the sigil, in order and within the\nlimits — [`crate::parse::mentions::suggestions`] (ADEV-1041; `design/EXCEPTIONS.md` W16\nand AP3). `@` is the task's people and the agents, never the reader; `#` is real lists,\nten at most; `!` is the open list's tasks first, unfinished before finished, newest edit\nfirst, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.\n\n`task` is the one the comment is on. `lists`, `projects` (with their `owner` and `members`),\n`tasks` and `users` are what the cache holds. Without `projects`, somebody who is on a list\nonly through its project is not offered (ADEV-1690).\nAn empty array back is no rows, not a failure.",
       "properties": {
         "kind": {
           "const": "mentionCandidates",
@@ -7169,6 +7198,13 @@
             "string",
             "null"
           ]
+        },
+        "projects": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Project"
+          },
+          "type": "array"
         },
         "query": {
           "type": "string"
@@ -7747,7 +7783,7 @@
     },
     {
       "$ref": "#/$defs/Choice",
-      "description": "Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers\n`{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.",
+      "description": "Which view a chosen list or project opens in - [`crate::list_opening::opening`] (ADEV-1240,\nADEV-1690). Answers `{ view }`: `board`, `list`, or `keep` to leave the view as it is.\n`openingFor` left out is a list. In every build.",
       "properties": {
         "kind": {
           "const": "listOpening",
@@ -8136,7 +8172,7 @@
       "type": "object"
     },
     {
-      "description": "The whole command palette for a query - [`crate::palette::search`]: commands, lists and\ntasks, best first. [`Rule::PaletteRank`] is the scorer alone, for a palette that keeps its\nown rows.",
+      "description": "The whole command palette for a query - [`crate::palette::search`]: commands, lists,\nprojects and tasks, best first. Without `projects` there are no `project` rows, so a shell\nmeets that kind only once it sends them (ADEV-1690). [`Rule::PaletteRank`] is the scorer\nalone, for a palette that keeps its own rows.",
       "properties": {
         "kind": {
           "const": "palette",
@@ -8146,6 +8182,13 @@
           "default": [],
           "items": {
             "$ref": "#/$defs/TaskList"
+          },
+          "type": "array"
+        },
+        "projects": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Project"
           },
           "type": "array"
         },

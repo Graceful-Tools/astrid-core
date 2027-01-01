@@ -375,6 +375,446 @@
         "value": [
           {
             "completed": false,
+            "id": "ai-agent-astrid",
+            "isAgent": true,
+            "kind": "mention",
+            "label": "Astrid",
+            "secondary": "ai-agent-astrid@x.io"
+          },
+          {
+            "completed": false,
+            "id": "carol",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Carol",
+            "secondary": "carol@x.io"
+          },
+          {
+            "completed": false,
+            "id": "owen",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Owen",
+            "secondary": "owen@x.io"
+          },
+          {
+            "completed": false,
+            "id": "dana",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Dana",
+            "secondary": "dana@x.io"
+          },
+          {
+            "completed": false,
+            "id": "pia",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Pia",
+            "secondary": "pia@x.io"
+          },
+          {
+            "completed": false,
+            "id": "mia",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Mia",
+            "secondary": "mia@x.io"
+          }
+        ]
+      },
+      "name": "mention/a-list-in-a-project-offers-the-project-s-people-after-its-own-each-once",
+      "request": {
+        "kind": "mentionCandidates",
+        "lists": [
+          {
+            "admins": [
+              {
+                "email": "carol@x.io",
+                "id": "carol",
+                "isAIAgent": false,
+                "name": "Carol"
+              }
+            ],
+            "id": "l1",
+            "listMembers": [
+              {
+                "role": "member",
+                "user": {
+                  "email": "dana@x.io",
+                  "id": "dana",
+                  "isAIAgent": false,
+                  "name": "Dana"
+                },
+                "userId": "dana"
+              }
+            ],
+            "name": "Work",
+            "owner": {
+              "email": "owen@x.io",
+              "id": "owen",
+              "isAIAgent": false,
+              "name": "Owen"
+            },
+            "projectId": "p1"
+          }
+        ],
+        "me": "me",
+        "projects": [
+          {
+            "id": "p1",
+            "members": [
+              {
+                "role": "member",
+                "user": {
+                  "email": "dana@x.io",
+                  "id": "dana",
+                  "isAIAgent": false,
+                  "name": "Dana"
+                },
+                "userId": "dana"
+              },
+              {
+                "role": "member",
+                "user": {
+                  "email": "mia@x.io",
+                  "id": "mia",
+                  "isAIAgent": false,
+                  "name": "Mia"
+                },
+                "userId": "mia"
+              },
+              {
+                "role": "admin",
+                "user": {
+                  "email": "me@x.io",
+                  "id": "me",
+                  "isAIAgent": false,
+                  "name": "Me"
+                },
+                "userId": "me"
+              }
+            ],
+            "name": "Launch",
+            "owner": {
+              "email": "pia@x.io",
+              "id": "pia",
+              "isAIAgent": false,
+              "name": "Pia"
+            }
+          },
+          {
+            "id": "p2",
+            "name": "Elsewhere",
+            "owner": {
+              "email": "eve@x.io",
+              "id": "eve",
+              "isAIAgent": false,
+              "name": "Eve"
+            }
+          }
+        ],
+        "query": "",
+        "task": {
+          "assignee": {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          },
+          "creator": {
+            "email": "carol@x.io",
+            "id": "carol",
+            "isAIAgent": false,
+            "name": "Carol"
+          },
+          "id": "t1",
+          "listIds": [
+            "l1"
+          ],
+          "title": "Plan"
+        },
+        "triggerKind": "mention",
+        "users": [
+          {
+            "email": "ai-agent-astrid@x.io",
+            "id": "ai-agent-astrid",
+            "isAIAgent": true,
+            "name": "Astrid"
+          },
+          {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          }
+        ]
+      },
+      "rule": "parse::mentions::suggestions"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "completed": false,
+            "id": "mia",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Mia",
+            "secondary": "mia@x.io"
+          }
+        ]
+      },
+      "name": "mention/what-was-typed-matches-somebody-there-through-the-project",
+      "request": {
+        "kind": "mentionCandidates",
+        "lists": [
+          {
+            "admins": [
+              {
+                "email": "carol@x.io",
+                "id": "carol",
+                "isAIAgent": false,
+                "name": "Carol"
+              }
+            ],
+            "id": "l1",
+            "listMembers": [
+              {
+                "role": "member",
+                "user": {
+                  "email": "dana@x.io",
+                  "id": "dana",
+                  "isAIAgent": false,
+                  "name": "Dana"
+                },
+                "userId": "dana"
+              }
+            ],
+            "name": "Work",
+            "owner": {
+              "email": "owen@x.io",
+              "id": "owen",
+              "isAIAgent": false,
+              "name": "Owen"
+            },
+            "projectId": "p1"
+          }
+        ],
+        "me": "me",
+        "projects": [
+          {
+            "id": "p1",
+            "members": [
+              {
+                "role": "member",
+                "user": {
+                  "email": "dana@x.io",
+                  "id": "dana",
+                  "isAIAgent": false,
+                  "name": "Dana"
+                },
+                "userId": "dana"
+              },
+              {
+                "role": "member",
+                "user": {
+                  "email": "mia@x.io",
+                  "id": "mia",
+                  "isAIAgent": false,
+                  "name": "Mia"
+                },
+                "userId": "mia"
+              },
+              {
+                "role": "admin",
+                "user": {
+                  "email": "me@x.io",
+                  "id": "me",
+                  "isAIAgent": false,
+                  "name": "Me"
+                },
+                "userId": "me"
+              }
+            ],
+            "name": "Launch",
+            "owner": {
+              "email": "pia@x.io",
+              "id": "pia",
+              "isAIAgent": false,
+              "name": "Pia"
+            }
+          },
+          {
+            "id": "p2",
+            "name": "Elsewhere",
+            "owner": {
+              "email": "eve@x.io",
+              "id": "eve",
+              "isAIAgent": false,
+              "name": "Eve"
+            }
+          }
+        ],
+        "query": "mi",
+        "task": {
+          "assignee": {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          },
+          "creator": {
+            "email": "carol@x.io",
+            "id": "carol",
+            "isAIAgent": false,
+            "name": "Carol"
+          },
+          "id": "t1",
+          "listIds": [
+            "l1"
+          ],
+          "title": "Plan"
+        },
+        "triggerKind": "mention",
+        "users": [
+          {
+            "email": "ai-agent-astrid@x.io",
+            "id": "ai-agent-astrid",
+            "isAIAgent": true,
+            "name": "Astrid"
+          },
+          {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          }
+        ]
+      },
+      "rule": "parse::mentions::suggestions"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "completed": false,
+            "id": "ai-agent-astrid",
+            "isAgent": true,
+            "kind": "mention",
+            "label": "Astrid",
+            "secondary": "ai-agent-astrid@x.io"
+          },
+          {
+            "completed": false,
+            "id": "carol",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Carol",
+            "secondary": "carol@x.io"
+          },
+          {
+            "completed": false,
+            "id": "owen",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Owen",
+            "secondary": "owen@x.io"
+          },
+          {
+            "completed": false,
+            "id": "dana",
+            "isAgent": false,
+            "kind": "mention",
+            "label": "Dana",
+            "secondary": "dana@x.io"
+          }
+        ]
+      },
+      "name": "mention/a-project-the-reader-was-not-sent-offers-nobody",
+      "request": {
+        "kind": "mentionCandidates",
+        "lists": [
+          {
+            "admins": [
+              {
+                "email": "carol@x.io",
+                "id": "carol",
+                "isAIAgent": false,
+                "name": "Carol"
+              }
+            ],
+            "id": "l1",
+            "listMembers": [
+              {
+                "role": "member",
+                "user": {
+                  "email": "dana@x.io",
+                  "id": "dana",
+                  "isAIAgent": false,
+                  "name": "Dana"
+                },
+                "userId": "dana"
+              }
+            ],
+            "name": "Work",
+            "owner": {
+              "email": "owen@x.io",
+              "id": "owen",
+              "isAIAgent": false,
+              "name": "Owen"
+            },
+            "projectId": "p1"
+          }
+        ],
+        "me": "me",
+        "projects": [],
+        "query": "",
+        "task": {
+          "assignee": {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          },
+          "creator": {
+            "email": "carol@x.io",
+            "id": "carol",
+            "isAIAgent": false,
+            "name": "Carol"
+          },
+          "id": "t1",
+          "listIds": [
+            "l1"
+          ],
+          "title": "Plan"
+        },
+        "triggerKind": "mention",
+        "users": [
+          {
+            "email": "ai-agent-astrid@x.io",
+            "id": "ai-agent-astrid",
+            "isAIAgent": true,
+            "name": "Astrid"
+          },
+          {
+            "email": "me@x.io",
+            "id": "me",
+            "isAIAgent": false,
+            "name": "Me"
+          }
+        ]
+      },
+      "rule": "parse::mentions::suggestions"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "completed": false,
             "id": "l0",
             "isAgent": false,
             "kind": "list",

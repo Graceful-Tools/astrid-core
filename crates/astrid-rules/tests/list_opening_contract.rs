@@ -32,6 +32,26 @@ fn every_list_opening_case_answers_as_recorded_adev_1240() {
     common::no_failures("list-opening.json", &failures);
 }
 
+/// ADEV-1690: what a project is said to open in is what `projectView` draws, whatever is saved.
+#[test]
+fn a_project_opens_in_the_view_project_view_draws_adev_1690() {
+    for wide in [false, true] {
+        for saved in [Value::Null, json!("list"), json!("board")] {
+            let drawn = common::ask(json!({
+                "kind": "projectView", "projectId": "p1", "wide": wide, "viewMode": saved,
+                "lists": [{ "id": "l1", "name": "Web", "projectId": "p1" }], "tasks": [],
+                "view": { "id": "v", "name": "v" },
+                "now": "2026-12-08T12:00:00.000Z", "utcOffsetSeconds": 0,
+            }))["viewMode"]
+                .clone();
+            let opens = view(json!({
+                "kind": "listOpening", "openingFor": "project", "wide": wide, "savedView": saved,
+            }));
+            assert_eq!(opens, drawn, "wide {wide}, saved {saved}");
+        }
+    }
+}
+
 #[test]
 fn a_tablet_on_its_side_opens_the_board_as_it_does_upright_adev_1240() {
     for wide in [false, true] {

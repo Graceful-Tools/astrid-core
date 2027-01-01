@@ -1497,13 +1497,19 @@ pub enum Command {
     HasSeenTour,
     /// Remember that the tour has been seen.
     TourSeen,
-    /// Everything one box can find: commands, lists, tasks, ranked.
+    /// Everything one box can find: commands, lists, projects, tasks, ranked.
     ///
     /// The matcher is the Mac's, character for character — see [`crate::palette`]. The ranking is
     /// what a palette *is*, and two clients that rank differently are two products.
+    ///
+    /// `projects: true` says this shell can open a `project` row (ADEV-1690). Left out, none is
+    /// answered, so a shell that does not know the kind never draws a row it cannot act on. They
+    /// also need Project Mode, as the sidebar's Projects section does.
     Palette {
         #[serde(default)]
         query: String,
+        #[serde(default)]
+        projects: bool,
     },
     /// The three numbers on the signed-in account's profile.
     ProfileStats,

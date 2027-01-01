@@ -98,6 +98,17 @@ pub fn default_view_mode(wide: bool) -> &'static str {
     }
 }
 
+/// The mode a project opens in: the saved one, else the screen's default. A saved mode this build
+/// does not know is no saved mode. [`crate::list_opening`] asks it too, so the view a project is
+/// said to open in is the one drawn.
+pub fn view_mode(saved: Option<&str>, wide: bool) -> &'static str {
+    match saved {
+        Some("list") => "list",
+        Some("board") => "board",
+        _ => default_view_mode(wide),
+    }
+}
+
 /// The sort to open with when none is saved.
 pub fn default_sort(wide: bool) -> Option<&'static str> {
     wide.then_some(LIST_SORT)
@@ -260,11 +271,7 @@ fn section_ids(cards: &[&Task], row: &TaskList, request: &Request<'_>) -> Vec<St
 pub fn build(request: &Request<'_>) -> ProjectView {
     let rows = board_rows::resolve(request.saved_list_ids, request.project_id, request.lists);
     let cards = contents(request.tasks, &rows);
-    let view_mode = request
-        .view_mode
-        .filter(|mode| matches!(*mode, "list" | "board"))
-        .unwrap_or_else(|| default_view_mode(request.wide))
-        .to_string();
+    let view_mode = view_mode(request.view_mode, request.wide).to_string();
     let sort_by = match request.view.sort_by.as_deref() {
         Some(sort) => Some(sort.to_string()),
         None => default_sort(request.wide).map(str::to_string),

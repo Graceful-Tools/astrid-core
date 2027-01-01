@@ -15,8 +15,8 @@
 //!   trigger and what was typed after it, plus one space unless one is already there. The server
 //!   resolves exactly that form and nothing else — see `lib/markdown.ts`.
 //! - **Who and what is offered.** People: the task's creator and assignee, the owners, members
-//!   and admins of the lists it is on, and the account's agents — never the reader. Lists: real
-//!   ones, ten at most. Tasks: those in the open list first, then the rest, unfinished before
+//!   and admins of the lists it is on, the owner and members of the projects those lists are in
+//!   (ADEV-1690), and the account's agents — never the reader. Lists: real ones, ten at most. Tasks: those in the open list first, then the rest, unfinished before
 //!   finished and newest edit first, fifteen at most.
 //!
 //! Positions are UTF-16 code units, because that is what a TextBox's caret counts in and what
@@ -25,7 +25,7 @@
 
 use serde::{Deserialize, Serialize};
 
-use crate::model::{Task, TaskList, User};
+use crate::model::{Project, Task, TaskList, User};
 
 /// Which kind of thing a trigger asks for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -160,6 +160,10 @@ pub struct Sources<'a> {
     pub task: &'a Task,
     /// Every list the cache has, for the task's own and for `#`.
     pub lists: &'a [TaskList],
+    /// The projects the reader can see, with their people. Somebody who is on one of the task's
+    /// lists through its project is on that list as much as a member is, and the server notifies
+    /// them when they are mentioned (ADEV-1690).
+    pub projects: &'a [Project],
     /// Every task the cache has, for `!`.
     pub tasks: &'a [Task],
     /// Everyone the cache knows; the agents among them are offered.
@@ -258,7 +262,8 @@ pub fn suggestions(kind: TriggerKind, query: &str, sources: &Sources<'_>) -> Vec
 }
 
 /// Who can be mentioned on a task — web's `mentionableUsers`, in its order: the agents, the
-/// creator, the assignee, then each list's owner, members and admins; never the reader.
+/// creator, the assignee, then each list's owner, members and admins, followed by the owner and
+/// members of the project that list is in; never the reader.
 fn mentionable(sources: &Sources<'_>) -> Vec<User> {
     let mut people: Vec<User> = Vec::new();
     let mut note = |user: &User| {
@@ -303,6 +308,22 @@ fn mentionable(sources: &Sources<'_>) -> Vec<User> {
         }
         for admin in list.admins.iter().flatten() {
             note(admin);
+        }
+        // The project's own people only, never those of its other lists: somebody on one list of a
+        // project is not on this one.
+        let project = list
+            .project_id
+            .as_ref()
+            .and_then(|id| sources.projects.iter().find(|project| &project.id == id));
+        if let Some(project) = project {
+            if let Some(owner) = &project.owner {
+                note(owner);
+            }
+            for member in project.members.iter().flatten() {
+                if let Some(user) = &member.user {
+                    note(user);
+                }
+            }
         }
     }
     people
@@ -453,6 +474,7 @@ mod tests {
         let sources = Sources {
             task: &on_task,
             lists: std::slice::from_ref(&work),
+            projects: &[],
             tasks: &[],
             users: &[astrid.clone(), user("me", "Me", false)],
             me: Some("me"),
@@ -485,6 +507,7 @@ mod tests {
         let sources = Sources {
             task: &on_task,
             lists: &lists,
+            projects: &[],
             tasks: &[],
             users: &[],
             me: None,
@@ -523,6 +546,7 @@ mod tests {
         let sources = Sources {
             task: &on_task,
             lists: &lists,
+            projects: &[],
             tasks: &tasks,
             users: &[],
             me: None,

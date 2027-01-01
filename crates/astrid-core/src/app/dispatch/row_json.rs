@@ -479,6 +479,17 @@ fn badge_map(
     Ok(badges)
 }
 
+/// Whether this account has Project Mode, as last fetched. A flag not fetched yet reads as off:
+/// projects that appear are better than ones that flash and vanish.
+pub(super) fn project_mode(app: &App) -> bool {
+    app.context
+        .account()
+        .has_feature("project_mode")
+        .ok()
+        .flatten()
+        .unwrap_or(false)
+}
+
 /// The sidebar, whole: the places, in order, each carrying its badge (task e22621e2).
 ///
 /// Three calls and a filter in every shell before this — `lists`, `myTasksList`, `listBadges` —
@@ -508,16 +519,8 @@ fn sidebar(app: &App, current_user_id: Option<String>) -> Response {
         .into_iter()
         .filter_map(|(id, count)| count.as_i64().map(|count| (id, count)))
         .collect();
-    // The Projects section is drawn only with Project Mode (AWTD-1681). A flag not fetched yet
-    // reads as off: a section that appears is better than one that flashes and vanishes.
-    let project_mode = app
-        .context
-        .account()
-        .has_feature("project_mode")
-        .ok()
-        .flatten()
-        .unwrap_or(false);
-    let projects = if project_mode {
+    // The Projects section is drawn only with Project Mode (AWTD-1681).
+    let projects = if project_mode(app) {
         match app.store.projects() {
             Ok(projects) => Some(projects),
             Err(error) => return Response::failed(error.into()),
