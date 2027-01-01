@@ -2728,6 +2728,33 @@ trailing }`, each a list of `{ action, tone, fullSwipePerforms, labelKey }`, nea
   `gesture.swipe-commit-distance`, `gesture.swipe-commit-predicted`), and the drawer's swipe uses
   them. The fixture's `thresholds` names them.
 
+### When the live-updates connection closes, and what the return asks for (ADEV-1673)
+
+`live_updates`; rules `liveConnection` and `liveResume`; fixture
+`contracts/fixtures/live-updates.json` (generated here; in the browser build too). An open
+connection costs the server whether or not anybody is looking, and the iPhone and iPad app held 82%
+of that time (ADEV-1426, approved by Jon on 2026-12-28).
+
+- **It closes after 5 minutes hidden, or 30 minutes on screen untouched.** Being shown counts as a
+  use. A use while hidden does not.
+- **Showing or touching the app connects again at once**, also when the stream was waiting out a
+  failed attempt.
+- **A native client reports one word**, `reportActivity { activity }`: `active`, `idle` or `hidden`.
+  `astrid_core::realtime` keeps the clock, closes and connects. A client that reports nothing keeps
+  its connection as before.
+- **The return asks `since` 30 seconds before the last ping**, on every reconnection. A change made on
+  another server can arrive up to 15 seconds after a ping sent later than it. Events the overlap
+  repeats are dropped. The moment does not move on at `connected`, which is sent before the replay.
+- **The server replays 15 minutes.** When `since` is further back than that, which is 14 and a half
+  minutes after the last ping, the answer is `readEverything`. Native clients hear
+  `{"change":"streamResumed","readEverything":true}`: sync, and read the open thread or chat again.
+- **Time away is the server's clock**, read off its frames. The clock that decides when to close
+  counts the time a phone was asleep.
+- **Paused is not failed.** `stream` changes and `streamState` carry `paused`. The background pass
+  stays at 10 minutes instead of one, and a chat panel polls nothing. Otherwise closing the
+  connection would cost more requests than it saved.
+- **Push notifications and reminders do not use this connection.**
+
 ### Personal agents: their name, and who may give them work (ADEV-1376)
 
 `personal_agents`; fixture `contracts/fixtures/personal-agents.json` (generated here; in the browser

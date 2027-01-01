@@ -1,5 +1,25 @@
 {
   "$defs": {
+    "Activity": {
+      "description": "What a shell says about the person in front of it.",
+      "oneOf": [
+        {
+          "const": "active",
+          "description": "On screen, and just shown or touched.",
+          "type": "string"
+        },
+        {
+          "const": "idle",
+          "description": "On screen, and not touched. Never restarts the half hour; it says \"shown\" if it was hidden.",
+          "type": "string"
+        },
+        {
+          "const": "hidden",
+          "description": "Nothing of the app is on screen.",
+          "type": "string"
+        }
+      ]
+    },
     "AgentKind": {
       "description": "Which tool a personal agent is. A kind this build does not know reads as [`AgentKind::Custom`],\nso an older app still names and draws it.",
       "enum": [
@@ -4718,7 +4738,7 @@
       "type": "object"
     },
     {
-      "description": "Whether the live stream is connected: `{ \"live\": bool }`. Its edges arrive as `stream`\nchanges.",
+      "description": "Whether the live stream is connected: `{ \"live\": bool, \"paused\": bool }`. Its edges arrive\nas `stream` changes. `paused` means it is down because nobody is using the app, so a shell\npolls nothing.",
       "properties": {
         "kind": {
           "const": "streamState",
@@ -4727,6 +4747,23 @@
       },
       "required": [
         "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "Whether anybody is using the app (ADEV-1673). The shell says only this; the core closes the\nlive stream after 5 minutes hidden or 30 on screen untouched, and connects again at once.\n\n- `active` — shown, or touched. Send it when the app comes on screen and on use, at most\n  about once a minute while it stays in use. Never for something done while hidden.\n- `idle` — on screen, not touched. Needed only when the app appears without anybody\n  touching it; the core counts the half hour from the last `active` by itself.\n- `hidden` — nothing of it is on screen: every window is closed, covered or minimised.\n\nA shell that never sends it keeps the connection open. After a return the core says\n`{\"change\":\"streamResumed\",\"readEverything\":bool}`: `true` means the app was away for longer\nthan the server keeps changes, so sync and read again whatever thread or chat is open.",
+      "properties": {
+        "activity": {
+          "$ref": "#/$defs/Activity"
+        },
+        "kind": {
+          "const": "reportActivity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "activity"
       ],
       "type": "object"
     },

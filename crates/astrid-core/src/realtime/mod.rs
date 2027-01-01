@@ -11,12 +11,15 @@
 //! Two things here are pure, and both were bugs before they were rules: [`reconnect`] decides when
 //! to try again, and [`parse`] turns a wire frame into an [`Event`]. Neither needs a socket to test.
 
+mod catch_up;
 pub mod parse;
+mod presence;
 pub mod reconnect;
 pub mod resolve;
 pub mod stream;
 
 pub use parse::{Event, EventKind, Frame, Typing};
+pub use presence::Activity;
 pub use reconnect::ReconnectPolicy;
 pub use stream::{run, Stopped};
 
@@ -263,8 +266,18 @@ pub enum Change {
     Notifications,
     /// The live stream connected (`true`) or dropped (`false`). Said once per edge. What a chat
     /// panel polls on: the stream delivers messages, and polling on top of it is duplication.
+    ///
+    /// `paused` means it is down because nobody is using the app (ADEV-1673), not because it
+    /// failed: poll nothing. It connects by itself when [`Activity::Active`] is reported.
     Stream {
         live: bool,
+        paused: bool,
+    },
+    /// The stream is connected again and has asked for what it missed (ADEV-1673). Said once per
+    /// reconnection. `read_everything` means it was away for longer than the server keeps changes,
+    /// so some are gone for good: sync, and read again whatever thread or chat is open.
+    StreamResumed {
+        read_everything: bool,
     },
     /// The server refused this session on a pass nobody asked for, or on the live stream
     /// (ADEV-1336). Not proof that it is over — one endpoint can refuse — so a shell asks the
@@ -329,7 +342,12 @@ impl Change {
                 "failed": outbox.failed,
             }),
             Change::Notifications => serde_json::json!({ "change": "notifications" }),
-            Change::Stream { live } => serde_json::json!({ "change": "stream", "live": live }),
+            Change::Stream { live, paused } => {
+                serde_json::json!({ "change": "stream", "live": live, "paused": paused })
+            }
+            Change::StreamResumed { read_everything } => serde_json::json!({
+                "change": "streamResumed", "readEverything": read_everything
+            }),
             Change::SessionRefused => serde_json::json!({ "change": "sessionRefused" }),
         };
         value.to_string()
@@ -344,6 +362,13 @@ pub struct RealtimeSink {
     store: Arc<Store>,
     listeners: std::sync::Mutex<Vec<ChangeListener>>,
     live: std::sync::atomic::AtomicBool,
+    /// Closed because nobody is using the app — see [`RealtimeSink::is_paused`].
+    paused: std::sync::atomic::AtomicBool,
+    presence: presence::Watch,
+    /// Rung when the app is shown or touched again. Never remembered: a stream that is not waiting
+    /// has nothing to hurry, and a ring kept for later would drop the connection just made.
+    back: tokio::sync::Notify,
+    catch_up: std::sync::Mutex<catch_up::CatchUp>,
     /// How many times the stream has connected — see [`RealtimeSink::connections`].
     connections: std::sync::atomic::AtomicU64,
     wake: tokio::sync::Notify,
@@ -357,6 +382,10 @@ impl RealtimeSink {
             store,
             listeners: std::sync::Mutex::new(Vec::new()),
             live: std::sync::atomic::AtomicBool::new(false),
+            paused: std::sync::atomic::AtomicBool::new(false),
+            presence: presence::Watch::default(),
+            back: tokio::sync::Notify::new(),
+            catch_up: std::sync::Mutex::new(catch_up::CatchUp::default()),
             connections: std::sync::atomic::AtomicU64::new(0),
             wake: tokio::sync::Notify::new(),
             refused_at: std::sync::Mutex::new(None),
@@ -409,14 +438,81 @@ impl RealtimeSink {
         self.connections.load(std::sync::atomic::Ordering::SeqCst)
     }
 
+    /// Whether the stream is down on purpose, because nobody is using the app (ADEV-1673).
+    pub fn is_paused(&self) -> bool {
+        self.paused.load(std::sync::atomic::Ordering::SeqCst)
+    }
+
     /// Record the stream connecting or dropping, announcing only a change.
     pub(crate) fn set_live(&self, live: bool) {
-        if self.live.swap(live, std::sync::atomic::Ordering::SeqCst) != live {
-            if live {
-                self.connections
-                    .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        self.set_stream(live, false);
+    }
+
+    /// Record the stream closing because nobody is using the app.
+    pub(crate) fn set_paused(&self) {
+        self.set_stream(false, true);
+    }
+
+    fn set_stream(&self, live: bool, paused: bool) {
+        use std::sync::atomic::Ordering::SeqCst;
+        // Before `live`, so a reader that sees the stream down also sees why.
+        let was_paused = self.paused.swap(paused, SeqCst);
+        let was_live = self.live.swap(live, SeqCst);
+        if live && !was_live {
+            self.connections.fetch_add(1, SeqCst);
+        }
+        if (was_live, was_paused) != (live, paused) {
+            self.publish(Change::Stream { live, paused });
+        }
+    }
+
+    /// The shell says whether anybody is using the app (ADEV-1673). The stream closes after
+    /// [`astrid_rules::live_updates`]'s waits and connects again at once on the way back. A shell
+    /// that never calls this keeps its connection.
+    pub fn report_activity(&self, activity: Activity) {
+        if self.presence.report(activity) {
+            self.back.notify_waiters();
+        }
+    }
+
+    /// Whether anybody has used the app recently enough to hold the connection.
+    pub(crate) fn wants_stream(&self) -> bool {
+        self.presence.wants_stream()
+    }
+
+    /// Returns once nobody has used the app for long enough that the stream should close.
+    pub(crate) async fn unused(&self) {
+        self.presence.unused().await;
+    }
+
+    /// Returns when the app is shown or touched again. Counts from when it is called.
+    pub(crate) fn back_in_use(&self) -> tokio::sync::futures::Notified<'_> {
+        self.back.notified()
+    }
+
+    /// The stream is about to connect: what moment to ask the server from, if any.
+    pub(crate) fn missed_since(&self) -> Option<i64> {
+        let epoch = self.session_epoch();
+        self.catch_up
+            .lock()
+            .expect("catch-up lock")
+            .connecting(epoch)
+    }
+
+    /// Whether a frame is worth acting on: not one the server is repeating. Announces
+    /// [`Change::StreamResumed`] when this frame is what says how long the stream was away.
+    pub(crate) fn is_news(&self, frame: &str) -> bool {
+        let Some(stamp) = parse::stamp(frame) else {
+            return true;
+        };
+        let heard = self.catch_up.lock().expect("catch-up lock").hear(&stamp);
+        match heard {
+            catch_up::Heard::New => true,
+            catch_up::Heard::Repeat => false,
+            catch_up::Heard::Resumed { read_everything } => {
+                self.publish(Change::StreamResumed { read_everything });
+                true
             }
-            self.publish(Change::Stream { live });
         }
     }
 

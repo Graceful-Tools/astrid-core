@@ -182,8 +182,13 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 "pushesFailed": report.pushes_failed,
             }))
         }
-        Command::StreamState => {
-            Response::ok(serde_json::json!({ "live": app.realtime().is_live() }))
+        Command::StreamState => Response::ok(serde_json::json!({
+            "live": app.realtime().is_live(),
+            "paused": app.realtime().is_paused(),
+        })),
+        Command::ReportActivity { activity } => {
+            app.realtime().report_activity(activity);
+            Response::done()
         }
         Command::ClearCache => match app.store.clear_rows(crate::sync::LAST_SYNC_KEY) {
             Ok(()) => {

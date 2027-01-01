@@ -19,7 +19,8 @@ list settings draw their layout client-side, so they are in no group), `manualOr
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
 `selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `rowSwipe` (ADEV-1100:
 a phone or tablet row asks its swipe actions), `listOpening` (ADEV-1240: which view a chosen list
-opens in), `astridReply` (ADEV-1292: who answers a chat message as Astrid),
+opens in), `liveConnection` and `liveResume` (ADEV-1673: when the page closes its live-updates
+connection, and what it asks on return), `astridReply` (ADEV-1292: who answers a chat message as Astrid),
 `personalAgentName`, `personalAgentPicker`, `personalAgentWorkFrom`, `mayGiveWork` and `mayAddAgent`
 (ADEV-1376: the "who" picker and a personal agent's settings ask them client-side), `listRoster`,
 `projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture` (ADEV-1579: the

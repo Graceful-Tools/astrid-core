@@ -91,6 +91,8 @@ const browserKinds = [
   'repeatOptions', 'listToggles',
   // ADEV-1240: which view a chosen list opens in.
   'listOpening',
+  // ADEV-1673: when the page closes its live-updates connection, and what it asks on return.
+  'liveConnection', 'liveResume',
   // ADEV-1292: who answers a chat message as Astrid.
   'astridReply',
   // ADEV-1376: personal agents, their names and who may give them work.
