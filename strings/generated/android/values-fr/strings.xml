@@ -44,6 +44,7 @@
     <string name="agents_personal_setup_mine_hint">Il porte votre nom. Vous seul lui confiez du travail, sauf si vous l\'ouvrez à une liste.</string>
     <string name="agents_personal_setup_shared">%1$s partagé</string>
     <string name="agents_personal_setup_shared_hint">Un seul %1$s pour tout le monde, en tant que %2$s.</string>
+    <string name="agents_personal_work_from_everyone_in_project">Tous les membres des listes du projet</string>
     <string name="agents_personal_work_from_everyone_on_list">Tous les membres de cette liste</string>
     <string name="agents_personal_work_from_only_me">Moi uniquement</string>
     <string name="agents_personal_work_from_title">Qui peut lui confier du travail</string>
@@ -513,6 +514,7 @@
     <string name="project_people_add_whole_project">Tout le projet</string>
     <string name="project_people_add_whole_project_note">Cette personne verra toutes les listes de %1$s, y compris celles ajoutées plus tard.</string>
     <string name="project_people_admin_on_list">Admin de cette liste</string>
+    <string name="project_people_agent_here_through_project">Cet agent est ici grâce au projet. Retirez-le plutôt du projet.</string>
     <string name="project_people_delete_lose_access">Personnes qui perdront l\'accès à ses listes : %1$s</string>
     <string name="project_people_group_from_project">De %1$s</string>
     <string name="project_people_group_only_on_list">Sur cette liste seulement</string>
@@ -522,12 +524,13 @@
     <string name="project_people_move_gain_access">Auront accès : %1$s</string>
     <string name="project_people_move_lose_access">Perdront l\'accès : %1$s</string>
     <string name="project_people_names_and_more">%1$s et %2$s de plus</string>
-    <string name="project_people_refused_agent">Les agents rejoignent des listes, pas des projets</string>
+    <string name="project_people_refused_agent_role">Un agent est toujours membre d\'un projet, jamais admin</string>
     <string name="project_people_refused_forbidden">Seuls le propriétaire et les admins du projet peuvent changer qui en fait partie</string>
     <string name="project_people_refused_goals_only">Ce projet ne contient que les objectifs d\'une liste : on ne peut pas y ajouter de personnes</string>
     <string name="project_people_refused_on_github">GitHub décide qui est sur ce tableau</string>
     <string name="project_people_refused_owner_fixed">Le propriétaire du projet ne peut être ni changé ni retiré, et ne peut pas le quitter</string>
     <string name="project_people_remove_action">Retirer de %1$s</string>
+    <string name="project_people_remove_agents_leave">Agents qui partiront aussi : %1$s</string>
     <string name="project_people_remove_also_from_lists">Retirer aussi de celles-ci</string>
     <string name="project_people_remove_loses_lists">Perdra l\'accès à : %1$s</string>
     <string name="project_people_remove_not_removed">Toujours sur : %1$s. Seul un admin d\'une liste peut l\'en retirer.</string>

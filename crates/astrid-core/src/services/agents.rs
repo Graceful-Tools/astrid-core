@@ -255,12 +255,14 @@ impl AgentService {
     }
 
     /// Change what your own agent is called, or who may give it work on each list named
-    /// (ADEV-1382). What is absent is left alone; a blank name goes back to the rule's own.
+    /// (ADEV-1382) or in each project (ADEV-1682). What is absent is left alone; a blank name goes
+    /// back to the rule's own.
     pub async fn update_custom_agent(
         &self,
         id: &str,
         name: Option<&str>,
         work_from: Option<&BTreeMap<String, WorkFrom>>,
+        project_work_from: Option<&BTreeMap<String, WorkFrom>>,
     ) -> Result<serde_json::Value> {
         let mut body = json!({});
         if let Some(name) = name {
@@ -268,6 +270,9 @@ impl AgentService {
         }
         if let Some(work_from) = work_from {
             body["workFrom"] = json!(work_from);
+        }
+        if let Some(project_work_from) = project_work_from {
+            body["projectWorkFrom"] = json!(project_work_from);
         }
         let request = self
             .context

@@ -115,6 +115,7 @@ const ARGS = {
   'project_people.move.lose_access': ['people'],
   'project_people.names_and_more': ['names', 'count'],
   'project_people.remove.action': ['project'],
+  'project_people.remove.agents_leave': ['agents'],
   'project_people.remove.loses_lists': ['lists'],
   'project_people.remove.not_removed': ['lists'],
   'project_people.remove.still_on': ['lists'],
@@ -178,7 +179,12 @@ const AUTHORED = {
   'project_people.move.gain_access': 'Will get access: {people}',
   'project_people.move.lose_access': 'Will lose access: {people}',
   'project_people.names_and_more': '{names} and {count} more',
-  'project_people.refused.agent': 'Agents join lists, not projects',
+  // Agents in a project (ADEV-1682).
+  'agents.personal.work_from.everyone_in_project': "Everyone on the project's lists",
+  'project_people.agent_here_through_project':
+    'This agent is here through the project. Remove it from the project instead.',
+  'project_people.remove.agents_leave': 'Agents that will leave too: {agents}',
+  'project_people.refused.agent_role': 'An agent is always a member of a project, never an admin',
   'project_people.refused.forbidden':
     "Only the project's owner or an admin can change who is in it",
   'project_people.refused.goals_only':

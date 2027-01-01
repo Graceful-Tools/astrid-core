@@ -625,6 +625,77 @@ async fn the_previews_name_who_and_what_is_affected_adev_1579() {
             "stillOnLists": [{ "id": "web", "name": "Web" }],
             "alsoRemovable": [{ "id": "web", "name": "Web" }],
             "notRemovable": [],
+            "agents": [],
         })
     );
+}
+
+/// Agents in a project draw as agents, say whose they are, are offered on its lists, and are named
+/// before their owner goes (ADEV-1682).
+#[tokio::test]
+async fn a_projects_agents_are_on_its_lists_and_leave_with_their_owner_adev_1682() {
+    let (app, _) = app_as("member", StubTransport::new());
+    let mut with_agents = project("member");
+    with_agents["members"]
+        .as_array_mut()
+        .expect("members")
+        .extend([
+            json!({ "userId": "claude", "role": "member",
+                    "user": { "id": "claude", "name": "Claude", "isAIAgent": true } }),
+            json!({ "userId": "pams", "role": "member",
+                    "user": { "id": "pams", "name": "Pam's Claude", "isAIAgent": true,
+                              "agent": { "kind": "claude", "owner": person("pam") } } }),
+            json!({ "userId": "mine-ai", "role": "member",
+                    "user": { "id": "mine-ai", "name": "Jon's Claude", "isAIAgent": true,
+                              "agent": { "kind": "claude", "owner": person("me"), "isMine": true } } }),
+        ]);
+    app.store
+        .upsert_projects(&[serde_json::from_value(with_agents).expect("a project")])
+        .expect("stores");
+
+    let people = call(&app, json!({ "kind": "projectMembers", "projectId": "p1" })).await;
+    let value = &people["value"];
+    assert_eq!(value["canAdd"], false, "{people}");
+    assert_eq!(value["canAddOwnAgent"], true);
+    let row = |id: &str| {
+        let rows = value["members"].as_array().expect("members");
+        rows.iter().find(|row| row["userId"] == id).expect("a row")
+    };
+    assert!(row("pam").get("agent").is_none());
+    assert_eq!(
+        row("claude")["agent"],
+        json!({ "ownerId": null, "isMine": false })
+    );
+    assert_eq!(
+        row("pams")["agent"],
+        json!({ "ownerId": "pam", "isMine": false })
+    );
+    assert_eq!(row("pams")["canRemove"], false);
+    assert_eq!(
+        row("mine-ai")["agent"],
+        json!({ "ownerId": "me", "isMine": true })
+    );
+    assert_eq!(row("mine-ai")["canRemove"], true);
+
+    let options = call(
+        &app,
+        json!({ "kind": "assigneeOptions", "listIds": ["app"] }),
+    )
+    .await;
+    for agent in ["claude", "pams", "mine-ai"] {
+        assert!(
+            options["value"]
+                .to_string()
+                .contains(&format!("\"{agent}\"")),
+            "{agent} is not offered: {options}"
+        );
+    }
+
+    let going = call(
+        &app,
+        json!({ "kind": "previewProjectDeparture", "projectId": "p1", "userId": "pam" }),
+    )
+    .await;
+    assert_eq!(ids(&going["value"]["agents"]), ["pams"], "{going}");
+    assert_eq!(going["value"]["agents"][0]["user"]["name"], "Pam's Claude");
 }

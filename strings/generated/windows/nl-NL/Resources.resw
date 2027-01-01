@@ -298,6 +298,9 @@
   <data name="agents_personal_setup_shared_hint" xml:space="preserve">
     <value>Eén {0} voor iedereen, als {1}.</value>
   </data>
+  <data name="agents_personal_work_from_everyone_in_project" xml:space="preserve">
+    <value>Iedereen in de lijsten van het project</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>Iedereen in deze lijst</value>
   </data>
@@ -3379,6 +3382,9 @@
   <data name="project_people_admin_on_list" xml:space="preserve">
     <value>Beheerder van deze lijst</value>
   </data>
+  <data name="project_people_agent_here_through_project" xml:space="preserve">
+    <value>Deze agent is hier via het project. Verwijder de agent uit het project.</value>
+  </data>
   <data name="project_people_delete_lose_access" xml:space="preserve">
     <value>Mensen die toegang tot de lijsten verliezen: {0}</value>
   </data>
@@ -3406,8 +3412,8 @@
   <data name="project_people_names_and_more" xml:space="preserve">
     <value>{0} en nog {1}</value>
   </data>
-  <data name="project_people_refused_agent" xml:space="preserve">
-    <value>Agents worden lid van lijsten, niet van projecten</value>
+  <data name="project_people_refused_agent_role" xml:space="preserve">
+    <value>Een agent is altijd lid van een project, nooit beheerder</value>
   </data>
   <data name="project_people_refused_forbidden" xml:space="preserve">
     <value>Alleen de eigenaar of een beheerder van het project kan wijzigen wie erin zit</value>
@@ -3423,6 +3429,9 @@
   </data>
   <data name="project_people_remove_action" xml:space="preserve">
     <value>Verwijderen uit {0}</value>
+  </data>
+  <data name="project_people_remove_agents_leave" xml:space="preserve">
+    <value>Agents die ook weggaan: {0}</value>
   </data>
   <data name="project_people_remove_also_from_lists" xml:space="preserve">
     <value>Ook daaruit verwijderen</value>

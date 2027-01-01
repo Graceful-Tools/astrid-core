@@ -589,6 +589,29 @@ async fn adev_1382_a_personal_agent_is_made_by_kind_and_its_owner_says_who_gives
     assert_eq!(body(3), json!({ "name": null }), "back to the usual name");
 }
 
+/// Who may give it work on a project's lists is chosen once, by project (ADEV-1682).
+#[tokio::test]
+async fn adev_1682_an_agents_owner_says_who_gives_it_work_for_a_whole_project() {
+    let (app, transport) = app_and_transport(StubTransport::new().push_json(
+        "custom-agents/agents/a1",
+        200,
+        json!({ "success": true }),
+    ));
+    let answered = call(
+        &app,
+        json!({ "kind": "updateCustomAgent", "agentId": "a1", "projectWorkFrom": { "p1": "everyoneOnList" } }),
+    )
+    .await;
+    assert_eq!(answered["ok"], true, "{answered}");
+    let sent = transport.requests();
+    let body: serde_json::Value =
+        serde_json::from_slice(sent[0].body.as_deref().expect("a body")).expect("json");
+    assert_eq!(
+        body,
+        json!({ "projectWorkFrom": { "p1": "everyoneOnList" } })
+    );
+}
+
 /// The route describes agents as mailbox rows (`{ mailbox, email, mode, locked }`), and the
 /// shell was reading `id` and `name` off them: every agent drew nameless and, joined on an empty
 /// id, off. The hub answers with named rows, each saying which modes it may be offered — a locked
