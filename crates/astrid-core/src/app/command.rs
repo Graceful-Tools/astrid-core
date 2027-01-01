@@ -1335,13 +1335,17 @@ pub enum Command {
     },
     /// Change what your own agent is called, or who may give it work, list by list (ADEV-1382).
     /// What is absent is left alone; a blank `name` goes back to the usual one. `workFrom` is keyed
-    /// by list id. Online only, and refused for anybody but its owner.
+    /// by list id, and `projectWorkFrom` by project id (ADEV-1682). Online only, and refused for
+    /// anybody but its owner.
     UpdateCustomAgent {
         agent_id: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         name: Option<String>,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         work_from:
+            Option<std::collections::BTreeMap<String, astrid_rules::personal_agents::WorkFrom>>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        project_work_from:
             Option<std::collections::BTreeMap<String, astrid_rules::personal_agents::WorkFrom>>,
     },
     DeleteCustomAgent {
@@ -1987,8 +1991,9 @@ pub enum Command {
         project_id: String,
     },
     /// The people in a project, from the cache (ADEV-1579). Answers `{ projectId, role, canManage,
-    /// canAdd, cannotAddKey, canLeave, currentUserId, members, invitations }`. A member is
-    /// `{ userId, role, roleChoices, canRemove, initials, user }`. `roleChoices` is empty when the
+    /// canAdd, cannotAddKey, canAddOwnAgent, canLeave, currentUserId, members, invitations }`. A
+    /// member is `{ userId, role, roleChoices, canRemove, initials, user }`, and for an agent also
+    /// `agent: { ownerId, isMine }` (ADEV-1682). `roleChoices` is empty when the
     /// reader may not change that person's role; their own row never offers Remove, because that is
     /// `leaveProject`. `cannotAddKey` is the sentence for somebody who manages the project and still
     /// cannot add to it. Follow it with `refreshProjectMembers`.
@@ -2001,13 +2006,13 @@ pub enum Command {
         project_id: String,
     },
     /// Add somebody to a project by account (`userId`), or invite an address (`email`). `role` is
-    /// `member` or `admin`.
+    /// `member` or `admin`, and for an agent always `member`.
     ///
     /// Every change to a project's people is **online only and never journalled**: it opens or
     /// closes every list in the project, so it is not shown before the server agrees. Each answers
     /// as `projectMembers` does, with the server's `member`, `invitation` or `stillOnLists` beside
     /// it. A refusal fails the command with the server's `code` (`PROJECT_MEMBERS_FORBIDDEN`,
-    /// `PROJECT_OWNER_FIXED`, `AGENTS_JOIN_LISTS`, `PROJECT_MEMBERS_ON_GITHUB`,
+    /// `PROJECT_OWNER_FIXED`, `AGENT_NOT_YOURS`, `AGENTS_ARE_MEMBERS`, `PROJECT_MEMBERS_ON_GITHUB`,
     /// `PROJECT_IS_GOALS_ONLY`).
     InviteToProject {
         project_id: String,
@@ -2063,7 +2068,9 @@ pub enum Command {
     },
     /// What taking `userId` out of a project leaves, or with none, what leaving it means for the
     /// reader. Answers `{ loses, stillOnLists, alsoRemovable, notRemovable }`, each a list of
-    /// `{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. From the cache.
+    /// `{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. `agents` are their
+    /// own agents, which go out of the project with them: `{ userId, initials, user }`. From the
+    /// cache.
     PreviewProjectDeparture {
         project_id: String,
         #[serde(default)]

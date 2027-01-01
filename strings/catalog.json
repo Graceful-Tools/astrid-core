@@ -27,6 +27,7 @@
       ]
     },
     "agents.personal.only_owner_no_name": {},
+    "agents.personal.work_from.everyone_in_project": {},
     "agents.personal.work_from.everyone_on_list": {},
     "agents.personal.work_from.only_me": {},
     "agents.personal.work_from.title": {},
@@ -266,6 +267,7 @@
       ]
     },
     "project_people.admin_on_list": {},
+    "project_people.agent_here_through_project": {},
     "project_people.delete.lose_access": {
       "args": [
         "count"
@@ -300,7 +302,7 @@
         "count"
       ]
     },
-    "project_people.refused.agent": {},
+    "project_people.refused.agent_role": {},
     "project_people.refused.forbidden": {},
     "project_people.refused.goals_only": {},
     "project_people.refused.on_github": {},
@@ -308,6 +310,11 @@
     "project_people.remove.action": {
       "args": [
         "project"
+      ]
+    },
+    "project_people.remove.agents_leave": {
+      "args": [
+        "agents"
       ]
     },
     "project_people.remove.also_from_lists": {},

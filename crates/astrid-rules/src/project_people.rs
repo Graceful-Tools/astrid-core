@@ -16,6 +16,11 @@
 //! passes, so a project it did not load can only under-grant. A project role is read as
 //! `permissions` reads it: the owner is `ownerId`, `admin` in any case is an admin, and any other row
 //! is a member, because presence is membership.
+//!
+//! **Agents are in a project the way people are** (ADEV-1682, R8), and reach its lists by the same
+//! rule. What differs is who may put one in: a shared agent, whoever manages the people; a personal
+//! one, its owner alone. An agent is never an admin of a project, because whoever holds its key would
+//! be one too. It goes when its owner goes ([`Departure::agents`]).
 
 use std::collections::BTreeSet;
 
@@ -24,7 +29,7 @@ use serde::{Deserialize, Serialize};
 use crate::list_project_moves::ProjectRole;
 use crate::permissions::{
     can_manage_list, can_view_list, has_explicit_list_role, role_in_list, ListAccess, ListRole,
-    ProjectAccess,
+    ProjectAccess, ProjectAgent, ProjectMembership,
 };
 
 /// How many people a move names before it counts the rest ("Ann, Bob, Cy and 4 more").
@@ -71,6 +76,9 @@ pub enum Change {
         role: GivenRole,
         #[serde(default)]
         is_agent: bool,
+        /// Whose agent it is. `isAgent` without it is refused: nobody can say who may add it.
+        #[serde(default)]
+        agent: Option<ProjectAgent>,
     },
     SetRole {
         person_id: String,
@@ -93,14 +101,17 @@ pub enum Refusal {
     OwnerFixed,
     /// The person named is not in the project.
     PersonNotFound,
-    Agent,
+    /// A personal agent is added by its owner alone, as on a list.
+    NotYourAgent,
+    /// An agent is a member of a project and nothing more.
+    AgentRole,
     OnGithub,
     GoalsOnly,
 }
 
 const FORBIDDEN: &str = "project_people.refused.forbidden";
 const OWNER_FIXED: &str = "project_people.refused.owner_fixed";
-const AGENT: &str = "project_people.refused.agent";
+const AGENT_ROLE: &str = "project_people.refused.agent_role";
 const ON_GITHUB: &str = "project_people.refused.on_github";
 const GOALS_ONLY: &str = "project_people.refused.goals_only";
 
@@ -111,7 +122,8 @@ impl Refusal {
             Refusal::Forbidden => "PROJECT_MEMBERS_FORBIDDEN",
             Refusal::OwnerFixed => "PROJECT_OWNER_FIXED",
             Refusal::PersonNotFound => "PROJECT_MEMBER_NOT_FOUND",
-            Refusal::Agent => "AGENTS_JOIN_LISTS",
+            Refusal::NotYourAgent => "AGENT_NOT_YOURS",
+            Refusal::AgentRole => "AGENTS_ARE_MEMBERS",
             Refusal::OnGithub => "PROJECT_MEMBERS_ON_GITHUB",
             Refusal::GoalsOnly => "PROJECT_IS_GOALS_ONLY",
         }
@@ -120,8 +132,8 @@ impl Refusal {
     pub fn status(self) -> u16 {
         match self {
             Refusal::ProjectNotFound | Refusal::PersonNotFound => 404,
-            Refusal::Forbidden => 403,
-            Refusal::Agent => 400,
+            Refusal::Forbidden | Refusal::NotYourAgent => 403,
+            Refusal::AgentRole => 400,
             Refusal::OwnerFixed | Refusal::OnGithub | Refusal::GoalsOnly => 409,
         }
     }
@@ -133,7 +145,8 @@ impl Refusal {
             Refusal::ProjectNotFound | Refusal::PersonNotFound => None,
             Refusal::Forbidden => Some(FORBIDDEN),
             Refusal::OwnerFixed => Some(OWNER_FIXED),
-            Refusal::Agent => Some(AGENT),
+            Refusal::NotYourAgent => Some(crate::personal_agents::NOT_YOUR_AGENT),
+            Refusal::AgentRole => Some(AGENT_ROLE),
             Refusal::OnGithub => Some(ON_GITHUB),
             Refusal::GoalsOnly => Some(GOALS_ONLY),
         }
@@ -187,7 +200,22 @@ pub fn role_in_project(user_id: &str, project: &ProjectAccess) -> Option<Project
     })
 }
 
-/// May `actor` make this change to the project's people (R3)?
+/// The agent this id is in the project, or `None` for a person and for anybody not in it.
+fn agent_in<'a>(id: &str, project: &'a ProjectAccess) -> Option<&'a ProjectAgent> {
+    project
+        .members
+        .iter()
+        .flatten()
+        .find(|member| member.user_id == id)?
+        .agent
+        .as_ref()
+}
+
+fn is_mine(actor: &str, agent: &ProjectAgent) -> bool {
+    !actor.is_empty() && agent.owner() == Some(actor)
+}
+
+/// May `actor` make this change to the project's people (R3, and R8 for agents)?
 ///
 /// In the order the API answers: a stranger is told the project does not exist, whatever they
 /// asked; then the owner is fixed, whoever asks; then the right to manage; then what is wrong with
@@ -218,26 +246,70 @@ pub fn may(
     if leaving {
         return Ok(());
     }
-    if mine < ProjectRole::Admin {
-        return Err(Refusal::Forbidden);
-    }
-    if theirs == Some(None) {
-        return Err(Refusal::PersonNotFound);
-    }
-    match (change, kind) {
-        (Change::Add { is_agent: true, .. }, _) => Err(Refusal::Agent),
-        (Change::Add { .. }, ProjectKind::GithubBacked) => Err(Refusal::OnGithub),
-        (Change::Add { .. }, ProjectKind::GoalsOnly) => Err(Refusal::GoalsOnly),
+    let manages = mine >= ProjectRole::Admin;
+    match change {
+        Change::Add {
+            role,
+            is_agent,
+            agent,
+        } => {
+            let agent = agent
+                .clone()
+                .or_else(|| is_agent.then(ProjectAgent::default));
+            match &agent {
+                // Anybody in the project may bring their own, and nobody else may bring it.
+                Some(agent) if agent.owner().is_some() || !agent.shared => {
+                    if !is_mine(actor, agent) {
+                        return Err(Refusal::NotYourAgent);
+                    }
+                }
+                _ if !manages => return Err(Refusal::Forbidden),
+                _ => {}
+            }
+            if agent.is_some() && *role != GivenRole::Member {
+                return Err(Refusal::AgentRole);
+            }
+            match kind {
+                ProjectKind::GithubBacked => Err(Refusal::OnGithub),
+                ProjectKind::GoalsOnly => Err(Refusal::GoalsOnly),
+                ProjectKind::Ordinary => Ok(()),
+            }
+        }
+        // Their own agent, whatever they are in the project.
+        Change::Remove { person_id }
+            if agent_in(person_id, project).is_some_and(|agent| is_mine(actor, agent)) =>
+        {
+            Ok(())
+        }
+        _ if !manages => Err(Refusal::Forbidden),
+        _ if theirs == Some(None) => Err(Refusal::PersonNotFound),
+        Change::SetRole {
+            person_id,
+            role: GivenRole::Admin,
+        } if agent_in(person_id, project).is_some() => Err(Refusal::AgentRole),
         _ => Ok(()),
     }
 }
 
-fn may_set_role(actor: &str, project: &ProjectAccess, kind: ProjectKind, person: &str) -> bool {
-    let change = Change::SetRole {
-        person_id: person.to_string(),
-        role: GivenRole::Member,
+/// The roles `actor` may give somebody in the project. None for an agent: it has only one.
+fn role_choices(
+    actor: &str,
+    project: &ProjectAccess,
+    kind: ProjectKind,
+    person: &str,
+) -> Vec<GivenRole> {
+    let may_give = |role: GivenRole| {
+        let change = Change::SetRole {
+            person_id: person.to_string(),
+            role,
+        };
+        may(actor, project, kind, &change).is_ok()
     };
-    may(actor, project, kind, &change).is_ok()
+    if GIVEN_ROLES.into_iter().all(may_give) {
+        GIVEN_ROLES.to_vec()
+    } else {
+        Vec::new()
+    }
 }
 
 fn may_take_out(actor: &str, project: &ProjectAccess, kind: ProjectKind, person: &str) -> bool {
@@ -252,8 +324,40 @@ fn may_add(actor: &str, project: &ProjectAccess, kind: ProjectKind) -> Result<()
     let change = Change::Add {
         role: GivenRole::Member,
         is_agent: false,
+        agent: None,
     };
     may(actor, project, kind, &change)
+}
+
+/// May `actor` bring an agent of their own into the project?
+fn may_add_own_agent(actor: &str, project: &ProjectAccess, kind: ProjectKind) -> bool {
+    let change = Change::Add {
+        role: GivenRole::Member,
+        is_agent: true,
+        agent: Some(ProjectAgent {
+            shared: false,
+            owner_id: Some(actor.to_string()),
+        }),
+    };
+    may(actor, project, kind, &change).is_ok()
+}
+
+/// What a row says of an agent in the project, so that a screen draws it as one.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AgentRow {
+    /// Whose it is; `null` for a shared one.
+    pub owner_id: Option<String>,
+    /// The reader's own. They alone choose who gives it work.
+    pub is_mine: bool,
+}
+
+fn agent_row(reader: &str, id: &str, project: &ProjectAccess) -> Option<AgentRow> {
+    let agent = agent_in(id, project)?;
+    Some(AgentRow {
+        owner_id: agent.owner().map(str::to_string),
+        is_mine: is_mine(reader, agent),
+    })
 }
 
 /// Everybody in the project, once each, the owner first.
@@ -349,6 +453,10 @@ pub struct RosterPerson {
     pub can_remove_seat: bool,
     pub project_role_choices: Vec<GivenRole>,
     pub can_remove_from_project: bool,
+    /// Set for an agent that is here through the project. Absent for a person, and for an agent with
+    /// only a seat of its own, which the caller's record of it describes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agent: Option<AgentRow>,
 }
 
 /// What "Leave" means for the reader on this list.
@@ -370,6 +478,8 @@ pub struct Roster {
     /// May the reader add somebody to this list, and to the whole project?
     pub can_add_to_list: bool,
     pub can_add_to_project: bool,
+    /// May the reader bring their own agent into the whole project? Anybody in it may.
+    pub can_add_own_agent_to_project: bool,
     pub leave: Option<Leave>,
 }
 
@@ -391,8 +501,14 @@ pub fn roster(viewer: &str, list: &ListAccess, kind: ProjectKind) -> Roster {
         let project_role = project.and_then(|project| role_in_project(id, project));
         let list_role = role_in_list(id, &alone);
         let owns_list = list_role == Some(ListRole::Owner);
+        let agent = project.and_then(|project| agent_in(id, project));
+        // An admin seat for somebody's agent is an admin seat for them. So it is offered only where
+        // its owner is an admin by a seat of their own, and not through the project (ADEV-1592).
+        let owner_may_not = agent
+            .and_then(ProjectAgent::owner)
+            .is_some_and(|owner| !can_manage_list(owner, &alone));
         let list_role_choices = match project_role {
-            _ if !manages || owns_list => Vec::new(),
+            _ if !manages || owns_list || owner_may_not => Vec::new(),
             // Already an admin of every list, which no seat can lower.
             Some(ProjectRole::Owner | ProjectRole::Admin) => Vec::new(),
             Some(_) => GIVEN_ROLES
@@ -420,12 +536,12 @@ pub fn roster(viewer: &str, list: &ListAccess, kind: ProjectKind) -> Roster {
             list_role_choices,
             can_remove: can_remove_seat && project_role.is_none() && id != viewer,
             can_remove_seat,
-            project_role_choices: match project {
-                Some(project) if may_set_role(viewer, project, kind, id) => GIVEN_ROLES.to_vec(),
-                _ => Vec::new(),
-            },
+            project_role_choices: project
+                .map(|project| role_choices(viewer, project, kind, id))
+                .unwrap_or_default(),
             can_remove_from_project: project
                 .is_some_and(|project| may_take_out(viewer, project, kind, id)),
+            agent: project.and_then(|project| agent_row(viewer, id, project)),
         }
     };
 
@@ -458,6 +574,8 @@ pub fn roster(viewer: &str, list: &ListAccess, kind: ProjectKind) -> Roster {
         only_on_list,
         can_add_to_list: manages,
         can_add_to_project: project.is_some_and(|project| may_add(viewer, project, kind).is_ok()),
+        can_add_own_agent_to_project: project
+            .is_some_and(|project| may_add_own_agent(viewer, project, kind)),
         leave,
     }
 }
@@ -483,6 +601,9 @@ pub struct ProjectPerson {
     pub role: Option<ProjectRole>,
     pub role_choices: Vec<GivenRole>,
     pub can_remove: bool,
+    /// Set for an agent, and absent for a person.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub agent: Option<AgentRow>,
 }
 
 /// A project's people, for one reader (R3). All of it is empty for somebody outside the project.
@@ -495,6 +616,8 @@ pub struct ProjectPeople {
     pub can_add: bool,
     /// Why somebody who manages the project still can't add to it, as a string key.
     pub cannot_add_key: Option<&'static str>,
+    /// May the reader bring their own agent in? Anybody in the project may.
+    pub can_add_own_agent: bool,
     pub can_leave: bool,
     pub people: Vec<ProjectPerson>,
 }
@@ -510,12 +633,9 @@ pub fn people(viewer: &str, project: &ProjectAccess, kind: ProjectKind) -> Proje
         .map(|id| ProjectPerson {
             user_id: id.to_string(),
             role: role_in_project(id, project),
-            role_choices: if may_set_role(viewer, project, kind, id) {
-                GIVEN_ROLES.to_vec()
-            } else {
-                Vec::new()
-            },
+            role_choices: role_choices(viewer, project, kind, id),
             can_remove: may_take_out(viewer, project, kind, id),
+            agent: agent_row(viewer, id, project),
         })
         .collect();
     people.sort_by_key(|person| std::cmp::Reverse(person.role));
@@ -527,6 +647,7 @@ pub fn people(viewer: &str, project: &ProjectAccess, kind: ProjectKind) -> Proje
             .err()
             .filter(|_| can_manage)
             .and_then(Refusal::message_key),
+        can_add_own_agent: may_add_own_agent(viewer, project, kind),
         can_leave: may(viewer, project, kind, &Change::Leave).is_ok(),
         people,
     }
@@ -614,6 +735,9 @@ pub struct Departure {
     pub also_removable: Vec<String>,
     /// And the ones it does not, to be named in the answer.
     pub not_removable: Vec<String>,
+    /// Their own agents in the project, by user id. They go out of it in the same step, so that an
+    /// agent's access never outlives its owner's (R8). A seat of its own follows the list's rule.
+    pub agents: Vec<String>,
 }
 
 /// `lists` are the project's. Asked before the change, with the project as it still is: an admin's
@@ -624,7 +748,22 @@ pub fn departure(
     project: &ProjectAccess,
     lists: &[NamedList],
 ) -> Departure {
-    let mut answer = Departure::default();
+    let owned = |member: &&ProjectMembership| {
+        let agent = member.agent.as_ref();
+        member.user_id != person && agent.is_some_and(|agent| is_mine(person, agent))
+    };
+    let mut answer = Departure {
+        agents: project
+            .members
+            .iter()
+            .flatten()
+            .filter(owned)
+            .map(|member| member.user_id.clone())
+            .collect(),
+        ..Departure::default()
+    };
+    // An owner takes their own agent off any list, as they put it on.
+    let own_agent = agent_in(person, project).is_some_and(|agent| is_mine(actor, agent));
     let without = ProjectAccess {
         owner_id: project.owner_id.clone().filter(|owner| owner != person),
         members: project.members.as_ref().map(|members| {
@@ -641,7 +780,8 @@ pub fn departure(
         let own = role_in_list(person, &on_its_own(&list.access));
         if let Some(own) = own {
             answer.still_on_lists.push(list.id.clone());
-            if own != ListRole::Owner && actor != person && can_manage_list(actor, &now) {
+            let may_take_seat = own_agent || can_manage_list(actor, &now);
+            if own != ListRole::Owner && actor != person && may_take_seat {
                 answer.also_removable.push(list.id.clone());
             } else {
                 answer.not_removable.push(list.id.clone());
@@ -658,11 +798,12 @@ pub fn departure(
 // ─── Words ────────────────────────────────────────────────────────────────────────────────────
 
 /// What the screens say around these answers, for every client (rule 10: keys, never English).
-const WORDS: [&str; 18] = [
+const WORDS: [&str; 20] = [
     "project_people.add.only_this_list",
     "project_people.add.whole_project",
     "project_people.add.whole_project_note",
     "project_people.admin_on_list",
+    "project_people.agent_here_through_project",
     "project_people.delete.lose_access",
     "project_people.group.from_project",
     "project_people.group.only_on_list",
@@ -673,6 +814,7 @@ const WORDS: [&str; 18] = [
     "project_people.move.lose_access",
     "project_people.names_and_more",
     "project_people.remove.action",
+    "project_people.remove.agents_leave",
     "project_people.remove.also_from_lists",
     "project_people.remove.loses_lists",
     "project_people.remove.not_removed",
@@ -682,6 +824,6 @@ const WORDS: [&str; 18] = [
 /// Every string key this module emits or names, for [`crate::copy::keys`].
 pub fn keys() -> Vec<&'static str> {
     let mut keys = WORDS.to_vec();
-    keys.extend([FORBIDDEN, OWNER_FIXED, AGENT, ON_GITHUB, GOALS_ONLY]);
+    keys.extend([FORBIDDEN, OWNER_FIXED, AGENT_ROLE, ON_GITHUB, GOALS_ONLY]);
     keys
 }

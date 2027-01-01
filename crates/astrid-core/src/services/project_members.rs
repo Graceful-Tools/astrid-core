@@ -19,7 +19,7 @@ use serde_json::{json, Value};
 use super::{Context, Result, ServiceError};
 use crate::api::{endpoints, ApiError, Request};
 use crate::model::{Project, TaskList, User};
-use crate::permissions::{ProjectAccess, ProjectMembership};
+use crate::permissions::{ProjectAccess, ProjectAgent, ProjectMembership};
 use crate::project_people::{self, NamedList};
 use crate::store::Store;
 
@@ -76,6 +76,7 @@ impl ProjectMembers {
                     .map(|row| ProjectMembership {
                         user_id: row.user.id.clone(),
                         role: Some(row.role.clone()),
+                        agent: ProjectAgent::of(&row.user),
                     })
                     .collect(),
             ),
@@ -88,6 +89,14 @@ impl ProjectMembers {
             .iter()
             .map(|row| &row.user)
             .find(|user| user.id == id)
+    }
+
+    /// The agents among them (ADEV-1682).
+    pub(crate) fn agents(&self) -> impl Iterator<Item = &User> {
+        self.members
+            .iter()
+            .map(|row| &row.user)
+            .filter(|user| user.is_agent())
     }
 
     /// The people a cached project carries.

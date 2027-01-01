@@ -150,6 +150,7 @@ fn members(app: &App, project_id: &str, answered: Option<serde_json::Value>) -> 
         "canManage": ruled.can_manage,
         "canAdd": ruled.can_add,
         "cannotAddKey": ruled.cannot_add_key,
+        "canAddOwnAgent": ruled.can_add_own_agent,
         "canLeave": ruled.can_leave,
         "currentUserId": me,
         "members": rows,
@@ -237,6 +238,7 @@ pub(super) fn list_roster(
         "onlyOnList": rows(&roster.only_on_list),
         "canAddToList": roster.can_add_to_list,
         "canAddToProject": roster.can_add_to_project,
+        "canAddOwnAgentToProject": roster.can_add_own_agent_to_project,
         "leave": roster.leave,
     })
 }
@@ -322,7 +324,8 @@ fn preview_departure(
     let project = find(&projects, project_id)?;
     let lists = lists_of(&app.store, project_id)?;
     let person = user_id.unwrap_or_else(|| me.clone());
-    let access = ProjectMembers::of(project).access();
+    let people = ProjectMembers::of(project);
+    let access = people.access();
     let going = project_people::departure(&me, &person, &access, &named(&lists));
     let names = |ids: &[String]| -> Vec<serde_json::Value> {
         lists
@@ -336,5 +339,10 @@ fn preview_departure(
         "stillOnLists": names(&going.still_on_lists),
         "alsoRemovable": names(&going.also_removable),
         "notRemovable": names(&going.not_removable),
+        "agents": going
+            .agents
+            .iter()
+            .map(|id| with_user(&serde_json::json!({ "userId": id }), id, people.user(id), false))
+            .collect::<Vec<_>>(),
     }))
 }

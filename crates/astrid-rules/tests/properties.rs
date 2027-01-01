@@ -26,8 +26,8 @@ use astrid_rules::model::Task;
 use astrid_rules::permissions::{
     can_delete_list, can_edit_task, can_edit_tasks, can_manage_list, can_manage_members,
     can_set_list_default_view, can_view_list, has_explicit_list_role, role_in_list, Access,
-    ListAccess, ListMembership, ListRole, ProjectAccess, ProjectList, ProjectListMember,
-    ProjectMembership, UserRef,
+    ListAccess, ListMembership, ListRole, ProjectAccess, ProjectAgent, ProjectList,
+    ProjectListMember, ProjectMembership, UserRef,
 };
 use astrid_rules::personal_agents::{may_add, may_give_work, picker, PersonalAgent, WorkFrom};
 use astrid_rules::project_people::{
@@ -520,7 +520,11 @@ fn project() -> impl Strategy<Value = ProjectAccess> {
     (
         prop::option::of(person()),
         prop::option::of(prop::collection::vec(
-            (person(), role_text()).prop_map(|(user_id, role)| ProjectMembership { user_id, role }),
+            (person(), role_text()).prop_map(|(user_id, role)| ProjectMembership {
+                user_id,
+                role,
+                agent: None,
+            }),
             0..3,
         )),
         prop::option::of(prop::collection::vec(
@@ -797,6 +801,27 @@ fn with(project: &ProjectAccess, person: &str, role: Option<String>) -> ProjectA
         .push(ProjectMembership {
             user_id: person.into(),
             role,
+            agent: None,
+        });
+    project
+}
+
+/// An agent as the project describes it: a shared one, somebody's, or one nobody can account for.
+fn project_agent() -> impl Strategy<Value = ProjectAgent> {
+    (any::<bool>(), prop::option::of(person()))
+        .prop_map(|(shared, owner_id)| ProjectAgent { shared, owner_id })
+}
+
+/// `project` with the agent `id` in it, as an ordinary member.
+fn with_agent(project: &ProjectAccess, id: &str, agent: &ProjectAgent) -> ProjectAccess {
+    let mut project = without(project, id);
+    project
+        .members
+        .get_or_insert_default()
+        .push(ProjectMembership {
+            user_id: id.into(),
+            role: Some("member".into()),
+            agent: Some(agent.clone()),
         });
     project
 }
@@ -1026,6 +1051,216 @@ fn project_people_the_owner_stays_and_only_managers_change_anybody() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Agents in a project (ADEV-1682)
+// ---------------------------------------------------------------------------------------------
+
+#[test]
+fn project_agents_only_the_owner_adds_one_and_never_as_an_admin() {
+    check(
+        "project agents: a personal agent is added by its owner, a shared one by a manager, as a member",
+        (
+            project(),
+            project_kind(),
+            project_agent(),
+            prop::sample::select(vec![GivenRole::Member, GivenRole::Admin]),
+        ),
+        |(project, kind, agent, role)| {
+            let mine = role_in_project(ME, &project);
+            let change = Change::Add {
+                role,
+                is_agent: true,
+                agent: Some(agent.clone()),
+            };
+            let may_bring = match agent.owner() {
+                Some(owner) => owner == ME && mine.is_some(),
+                None => agent.shared && mine >= Some(ProjectRole::Admin),
+            };
+            let expected =
+                may_bring && role == GivenRole::Member && kind == ProjectKind::Ordinary;
+            prop_assert_eq!(may(ME, &project, kind, &change).is_ok(), expected);
+
+            let joined = with_agent(&project, "agent", &agent);
+            let raise = Change::SetRole {
+                person_id: "agent".into(),
+                role: GivenRole::Admin,
+            };
+            prop_assert!(may(ME, &joined, kind, &raise).is_err(), "made an admin");
+            let remove = Change::Remove {
+                person_id: "agent".into(),
+            };
+            prop_assert_eq!(
+                may(ME, &joined, kind, &remove).is_ok(),
+                mine >= Some(ProjectRole::Admin) || (mine.is_some() && agent.owner() == Some(ME))
+            );
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_agents_none_reaches_a_list_its_owner_cannot() {
+    check(
+        "project agents: no agent reaches a list its owner cannot, before or after anybody leaves",
+        (
+            prop::collection::vec(list_access(), 0..4),
+            project(),
+            prop::collection::vec(person(), 0..4),
+            person(),
+        ),
+        |(lists, mut project, owners, leaver)| {
+            // Agents get in only the way the rule lets them in: each is brought by its owner.
+            let mut agents = Vec::new();
+            for (index, owner) in owners.into_iter().enumerate() {
+                let agent = ProjectAgent {
+                    shared: false,
+                    owner_id: Some(owner.clone()),
+                };
+                let change = Change::Add {
+                    role: GivenRole::Member,
+                    is_agent: true,
+                    agent: Some(agent.clone()),
+                };
+                if may(&owner, &project, ProjectKind::Ordinary, &change).is_ok() {
+                    let id = format!("agent-{index}");
+                    project = with_agent(&project, &id, &agent);
+                    agents.push((id, owner));
+                }
+            }
+            let lists = named(lists);
+            let going = departure(ME, &leaver, &project, &lists);
+            let mut after = without(&project, &leaver);
+            for agent in &going.agents {
+                after = without(&after, agent);
+            }
+            for project in [&project, &after] {
+                for list in &lists {
+                    let list = in_project(&list.access, Some(project));
+                    for (agent, owner) in &agents {
+                        let reach = |who: &str| {
+                            (
+                                can_view_list(who, &list),
+                                has_explicit_list_role(who, &list),
+                                can_manage_list(who, &list),
+                            )
+                        };
+                        let (agents, owners) = (reach(agent), reach(owner));
+                        prop_assert!(!agents.0 || owners.0, "{} opens more than {}", agent, owner);
+                        prop_assert!(!agents.1 || owners.1, "{} edits more than {}", agent, owner);
+                        prop_assert!(!agents.2, "{} manages a list", agent);
+                    }
+                }
+            }
+            // Exactly the leaver's agents go, and nobody else's.
+            for (agent, owner) in &agents {
+                prop_assert_eq!(going.agents.contains(agent), *owner == leaver);
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_agents_are_offered_no_more_on_a_list_than_their_owner_has() {
+    check(
+        "project agents: admin of a list is offered for an agent only where its owner has it by a seat",
+        (ordinary_list(), project(), project_agent(), project_kind()),
+        |(list, project, agent, kind)| {
+            let project = with_agent(&project, "agent", &agent);
+            let said = roster(ME, &in_project(&list, Some(&project)), kind);
+            for row in said.from_project.iter().filter(|row| row.agent.is_some()) {
+                prop_assert!(row.project_role_choices.is_empty());
+                prop_assert!(!row.can_remove, "taken off one list");
+                if let (Some(owner), false) = (agent.owner(), row.list_role_choices.is_empty()) {
+                    prop_assert!(can_manage_list(owner, &private(&in_project(&list, None))));
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_agents_only_me_means_nobody_but_the_owner() {
+    check(
+        "project agents: under \"only me\" for the project nobody but the owner gives it work",
+        (
+            list_access(),
+            project(),
+            personal_agent(),
+            any::<bool>(),
+            role_text(),
+        ),
+        |(list, project, mut agent, unset, my_role)| {
+            agent.project_work_from = (!unset).then_some(WorkFrom::OnlyMe);
+            if agent.owner_id == ME {
+                agent.owner_id = STRANGER.into();
+            }
+            let described = ProjectAgent {
+                shared: false,
+                owner_id: Some(agent.owner_id.clone()),
+            };
+            // With me in every role on the list, and in the project in any role, its owner included.
+            let joined = with(&with_agent(&project, &agent.id, &described), ME, my_role);
+            let mut owned = joined.clone();
+            owned.owner_id = Some(ME.into());
+            for project in [&joined, &owned] {
+                for (role, owner) in [
+                    (None, false),
+                    (Some("viewer"), false),
+                    (Some("member"), false),
+                    (Some("admin"), false),
+                    (None, true),
+                ] {
+                    let list = in_project(&as_role(&list, role, owner), Some(project));
+                    prop_assert!(
+                        !may_give_work(ME, &agent, &list, &[]).allowed,
+                        "allowed as {role:?}"
+                    );
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn project_agents_a_seat_of_its_own_decides_on_its_list() {
+    check(
+        "project agents: the project's choice counts unless the agent has its own seat on the list",
+        (list_access(), project(), personal_agent(), any::<bool>()),
+        |(mut list, project, agent, seated)| {
+            let described = ProjectAgent {
+                shared: false,
+                owner_id: Some(agent.owner_id.clone()),
+            };
+            if seated {
+                list.list_members.push(ListMembership {
+                    user_id: agent.id.clone(),
+                    role: Some("member".into()),
+                    user: None,
+                });
+            }
+            let list = in_project(&list, Some(&with_agent(&project, &agent.id, &described)));
+            let counts = if seated {
+                agent.work_from
+            } else {
+                agent.project_work_from
+            };
+            let agreed = agent.owner_id == ME || counts == Some(WorkFrom::EveryoneOnList);
+            let allowed = may_give_work(ME, &agent, &list, &[]).allowed;
+            prop_assert_eq!(allowed, has_explicit_list_role(ME, &list) && agreed);
+            let rows = picker(ME, std::slice::from_ref(&agent), &list, &[]);
+            prop_assert_eq!(rows.len(), 1);
+            prop_assert_eq!(
+                rows[0].can_pick,
+                allowed && agent.is_connected != Some(false)
+            );
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
 // Personal agents (ADEV-1376)
 // ---------------------------------------------------------------------------------------------
 
@@ -1042,15 +1277,19 @@ fn personal_agent() -> impl Strategy<Value = PersonalAgent> {
     (
         prop::sample::select(vec!["me", "ann", "bob", "stranger", ""]),
         work_from(),
+        work_from(),
         prop::sample::select(vec![None, Some(true), Some(false)]),
     )
-        .prop_map(|(owner_id, work_from, is_connected)| PersonalAgent {
-            id: "agent".into(),
-            owner_id: owner_id.into(),
-            work_from,
-            is_connected,
-            ..PersonalAgent::default()
-        })
+        .prop_map(
+            |(owner_id, work_from, project_work_from, is_connected)| PersonalAgent {
+                id: "agent".into(),
+                owner_id: owner_id.into(),
+                work_from,
+                project_work_from,
+                is_connected,
+                ..PersonalAgent::default()
+            },
+        )
 }
 
 #[test]
