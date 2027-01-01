@@ -2895,7 +2895,9 @@ pointer is a finger) and `namesTask`; absent is no. Answer: `{ view }`, one of `
 - **They hear about it.** astrid-web notifies whoever a comment mentions by id, in the app and by
   push (`lib/comments/post-comment-side-effects.ts`), however they reach the list.
 - **The app command `commentSuggestions`** reads the cached projects, so a native shell that uses it
-  offers them on its next re-pin with nothing new to send.
+  offers them on its next re-pin with nothing new to send. A guest on one list cannot see the
+  project, so for them it takes the people the list's member read named, without addresses (R9). A
+  client that calls the rule itself does the same.
 
 ### Headers
 

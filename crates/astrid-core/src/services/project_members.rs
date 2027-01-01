@@ -18,7 +18,7 @@ use serde_json::{json, Value};
 
 use super::{Context, Result, ServiceError};
 use crate::api::{endpoints, ApiError, Request};
-use crate::model::{Project, TaskList, User};
+use crate::model::{Project, ProjectMember, TaskList, User};
 use crate::permissions::{ProjectAccess, ProjectAgent, ProjectMembership};
 use crate::project_people::{self, NamedList};
 use crate::store::Store;
@@ -241,6 +241,57 @@ pub(crate) fn people_behind(
                 invitations: Vec::new(),
             })
     })
+}
+
+/// The cached projects, after one for each of `lists` whose project this reader cannot see: a guest
+/// on one list, who knows only the people its member read named (ADEV-1690). Those carry no address,
+/// because a guest is not shown them (R9).
+pub(crate) fn projects_behind<'a>(
+    store: &Store,
+    lists: impl Iterator<Item = &'a TaskList>,
+    projects: Vec<Project>,
+) -> Vec<Project> {
+    let unseen: Vec<Project> = lists
+        .filter(|list| {
+            !projects.iter().any(|project| {
+                Some(&project.id) == list.project_id.as_ref() && project.members.is_some()
+            })
+        })
+        .filter_map(|list| {
+            let members = people_behind(store, list, &projects)?
+                .members
+                .into_iter()
+                .map(|row| ProjectMember {
+                    id: None,
+                    project_id: None,
+                    user_id: row.user.id.clone(),
+                    role: row.role,
+                    created_at: None,
+                    updated_at: None,
+                    user: Some(User {
+                        email: None,
+                        ..row.user
+                    }),
+                })
+                .collect();
+            Some(Project {
+                id: list.project_id.clone()?,
+                name: String::new(),
+                description: None,
+                color: None,
+                image_url: None,
+                key: None,
+                owner_id: None,
+                owner: None,
+                members: Some(members),
+                lists: None,
+                custom_states: None,
+                created_at: None,
+                updated_at: None,
+            })
+        })
+        .collect();
+    unseen.into_iter().chain(projects).collect()
 }
 
 /// The name of the project `list` is in: the cached project's, or for a guest on one list, the one

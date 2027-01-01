@@ -148,6 +148,38 @@ async fn adev_1690_the_comment_box_offers_the_people_of_the_lists_project() {
     assert_eq!(offered["value"]["items"][0]["id"], "mia", "{offered}");
 }
 
+/// ADEV-1690: a guest on one list cannot see the project, so its people are the ones the list's own
+/// member read named. They are offered by name, without the address a guest is not shown (R9).
+#[tokio::test]
+async fn adev_1690_a_guest_on_one_list_is_offered_the_projects_people_without_addresses() {
+    let app = comment_access_app(Some("owner"), StubTransport::new());
+    app.store
+        .upsert_lists(&[serde_json::from_value(
+            json!({ "id": "l1", "name": "Shared", "projectId": "p1" }),
+        )
+        .expect("a list")])
+        .expect("stores");
+    app.store
+        .set_metadata(
+            "listProjectMembers:l1",
+            &json!({ "projectId": "p1", "projectName": "Launch", "people": [
+                { "user": { "id": "mia", "name": "Mia", "email": "mia@x.io" }, "role": "member" }
+            ] })
+            .to_string(),
+        )
+        .expect("stores");
+    let offered = call(
+        &app,
+        json!({ "kind": "commentSuggestions", "taskId": "t1", "text": "@mi", "caret": 3 }),
+    )
+    .await;
+    assert_eq!(offered["value"]["items"][0]["id"], "mia", "{offered}");
+    assert!(
+        offered["value"]["items"][0]["secondary"].is_null(),
+        "{offered}"
+    );
+}
+
 /// `@` in the comment box offers the task's people and the agent, and choosing one puts the
 /// reference the server resolves into the text (task 3271a0c5).
 #[tokio::test]
