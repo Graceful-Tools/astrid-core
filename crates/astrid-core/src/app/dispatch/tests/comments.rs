@@ -122,6 +122,32 @@ async fn adev_1075_signed_out_rows_allow_nothing() {
     assert_eq!(access_of_row(rows, "note"), (false, false));
 }
 
+/// ADEV-1690: somebody who is on the task's list only through its project is offered too.
+#[tokio::test]
+async fn adev_1690_the_comment_box_offers_the_people_of_the_lists_project() {
+    let app = comment_access_app(Some("owner"), StubTransport::new());
+    app.store
+        .upsert_lists(&[serde_json::from_value(
+            json!({ "id": "l1", "name": "Shared", "projectId": "p1" }),
+        )
+        .expect("a list")])
+        .expect("stores");
+    app.store
+        .upsert_projects(&[serde_json::from_value(json!({
+            "id": "p1", "name": "Launch",
+            "members": [{ "userId": "mia", "role": "member",
+                          "user": { "id": "mia", "name": "Mia", "email": "mia@x.io" } }],
+        }))
+        .expect("a project")])
+        .expect("stores");
+    let offered = call(
+        &app,
+        json!({ "kind": "commentSuggestions", "taskId": "t1", "text": "@mi", "caret": 3 }),
+    )
+    .await;
+    assert_eq!(offered["value"]["items"][0]["id"], "mia", "{offered}");
+}
+
 /// `@` in the comment box offers the task's people and the agent, and choosing one puts the
 /// reference the server resolves into the text (task 3271a0c5).
 #[tokio::test]

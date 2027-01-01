@@ -227,6 +227,43 @@ async fn the_palette_finds_commands_lists_and_tasks() {
         .any(|row| row["title"] == "Home"));
 }
 
+/// ADEV-1690: the palette finds a project by name for a shell that says it can open one, and only
+/// with Project Mode. A shell that does not say so gets the answer it always had.
+#[tokio::test]
+async fn adev_1690_the_palette_finds_projects_for_a_shell_that_can_open_them() {
+    let app = app_with(StubTransport::new());
+    app.store
+        .upsert_projects(&[
+            serde_json::from_value(json!({ "id": "p1", "name": "Launch" })).expect("a project"),
+        ])
+        .expect("stores");
+    async fn projects(app: &App, request: serde_json::Value) -> Vec<String> {
+        call(app, request).await["value"]["rows"]
+            .as_array()
+            .expect("rows")
+            .iter()
+            .filter(|row| row["kind"] == "project")
+            .map(|row| row["id"].as_str().expect("an id").to_string())
+            .collect()
+    }
+    let asks = json!({ "kind": "palette", "query": "launch", "projects": true });
+    assert!(
+        projects(&app, asks.clone()).await.is_empty(),
+        "no Project Mode"
+    );
+
+    app.store
+        .set_metadata("account.features", r#"{"project_mode":true}"#)
+        .expect("stores");
+    assert_eq!(projects(&app, asks).await, ["p1"]);
+    assert!(
+        projects(&app, json!({ "kind": "palette", "query": "launch" }))
+            .await
+            .is_empty(),
+        "a shell that did not ask"
+    );
+}
+
 /// Task `56bf4598`: typing a task's id into the palette finds that task. It used to match titles
 /// only, so an id — which shares no letters with the title — found nothing, while the search box
 /// right next to it resolved the same text.

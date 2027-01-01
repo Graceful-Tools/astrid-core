@@ -1,4 +1,4 @@
-//! Everything one box can find: commands, lists, tasks.
+//! Everything one box can find: commands, lists, projects, tasks.
 //!
 //! Ports `astrid-ios/Astrid Mac/Commands/FuzzyMatch.swift` and what
 //! `CommandPaletteView` searches with it.
@@ -11,16 +11,16 @@
 //! "Today" first is the difference between a palette and a list of everything. Somebody moving
 //! between the Mac and this app types the same three letters and expects the same first row.
 //!
-//! ## Three kinds of answer, in one order
+//! ## Four kinds of answer, in one order
 //!
-//! Commands first, then lists, then tasks. A palette that ranked a task above the command that
+//! Commands first, then lists, then projects (ADEV-1690), then tasks. A palette that ranked a task above the command that
 //! creates one would make the keyboard shortcut for "new task" unreachable by the very box that
 //! exists to reach it.
 
 use serde::Serialize;
 
 use crate::keyboard;
-use crate::model::{Task, TaskList};
+use crate::model::{Project, Task, TaskList};
 
 /// How well `query` matches `text`, or `None` when it does not match at all.
 ///
@@ -92,6 +92,8 @@ pub enum RowKind {
     /// A keyboard action, from the shared scheme.
     Command,
     List,
+    /// Choosing it opens the project, in the view [`crate::list_opening`] answers.
+    Project,
     Task,
 }
 
@@ -100,7 +102,7 @@ pub enum RowKind {
 #[serde(rename_all = "camelCase")]
 pub struct PaletteRow {
     pub kind: RowKind,
-    /// The list id, the task id, or — for a command — the action name from the shared keyboard
+    /// The list id, the project id, the task id, or — for a command — the action name from the shared keyboard
     /// table, which is exactly what the shell's shortcut dispatcher already carries out.
     pub id: String,
     /// What to show. For a command it is the title the shared keyboard table carries, which is
@@ -141,7 +143,15 @@ const PER_KIND: usize = 8;
 ///
 /// An empty query answers with the first few of each kind rather than with nothing: an empty
 /// palette teaches nobody what it can do.
-pub fn search(query: &str, lists: &[TaskList], tasks: &[Task]) -> Vec<PaletteRow> {
+///
+/// `projects` are the ones the reader can see, and none when they do not have Project Mode. Given
+/// none, the answer holds no project rows.
+pub fn search(
+    query: &str,
+    lists: &[TaskList],
+    projects: &[Project],
+    tasks: &[Task],
+) -> Vec<PaletteRow> {
     let mut rows = Vec::new();
 
     let mut commands: Vec<(i32, PaletteRow)> = keyboard::ALL
@@ -186,6 +196,33 @@ pub fn search(query: &str, lists: &[TaskList], tasks: &[Task]) -> Vec<PaletteRow
         .collect();
     best_first(&mut matched_lists);
     rows.extend(matched_lists.into_iter().take(PER_KIND).map(|(_, row)| row));
+
+    let mut matched_projects: Vec<(i32, PaletteRow)> = projects
+        .iter()
+        // One with neither a name nor a key has nothing to show or to match.
+        .filter(|project| !project.display_name().is_empty())
+        .filter_map(|project| {
+            score(query, project.display_name()).map(|score| {
+                (
+                    score,
+                    PaletteRow {
+                        kind: RowKind::Project,
+                        id: project.id.clone(),
+                        title: project.display_name().to_string(),
+                        keys: None,
+                        subtitle: None,
+                    },
+                )
+            })
+        })
+        .collect();
+    best_first(&mut matched_projects);
+    rows.extend(
+        matched_projects
+            .into_iter()
+            .take(PER_KIND)
+            .map(|(_, row)| row),
+    );
 
     let row_for = |task: &Task| {
         let list = task
@@ -255,6 +292,54 @@ mod tests {
 
     fn task(id: &str, title: &str) -> Task {
         Task::new(id, title)
+    }
+
+    fn project(id: &str, name: &str) -> Project {
+        serde_json::from_value(serde_json::json!({ "id": id, "name": name })).expect("decodes")
+    }
+
+    /// The palette of somebody with no projects, which is what most of these ask about.
+    fn search(query: &str, lists: &[TaskList], tasks: &[Task]) -> Vec<PaletteRow> {
+        super::search(query, lists, &[], tasks)
+    }
+
+    /// ADEV-1690: a project is found by its name, after the lists and before the tasks.
+    #[test]
+    fn adev_1690_a_project_is_found_by_its_name() {
+        let rows = super::search(
+            "launch",
+            &[list("l1", "Launch list")],
+            &[project("p1", "Launch"), project("p2", "Garden")],
+            &[task("t1", "Launch party")],
+        );
+        let found: Vec<(RowKind, &str)> = rows
+            .iter()
+            .filter(|row| row.kind != RowKind::Command)
+            .map(|row| (row.kind, row.id.as_str()))
+            .collect();
+        assert_eq!(
+            found,
+            vec![
+                (RowKind::List, "l1"),
+                (RowKind::Project, "p1"),
+                (RowKind::Task, "t1"),
+            ]
+        );
+    }
+
+    /// ADEV-1690: a project with no name goes by its key, as in the sidebar; one with neither has
+    /// nothing to show.
+    #[test]
+    fn adev_1690_a_project_without_a_name_goes_by_its_key() {
+        let mut keyed = project("p1", "");
+        keyed.key = Some("ADEV".into());
+        let rows = super::search("", &[], &[keyed, project("p2", "")], &[]);
+        let projects: Vec<&str> = rows
+            .iter()
+            .filter(|row| row.kind == RowKind::Project)
+            .map(|row| row.title.as_str())
+            .collect();
+        assert_eq!(projects, vec!["ADEV"]);
     }
 
     /// The Mac breaks an equal score by the shorter title — the closer fit for the same letters —

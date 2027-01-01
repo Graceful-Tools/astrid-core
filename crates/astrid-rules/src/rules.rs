@@ -719,7 +719,9 @@ pub enum Rule {
     /// ten at most; `!` is the open list's tasks first, unfinished before finished, newest edit
     /// first, fifteen at most. `triggerKind` is the trigger's: `mention`, `list` or `task`.
     ///
-    /// `task` is the one the comment is on. `lists`, `tasks` and `users` are what the cache holds.
+    /// `task` is the one the comment is on. `lists`, `projects` (with their `owner` and `members`),
+    /// `tasks` and `users` are what the cache holds. Without `projects`, somebody who is on a list
+    /// only through its project is not offered (ADEV-1690).
     /// An empty array back is no rows, not a failure.
     #[cfg(feature = "rules-shell")]
     MentionCandidates {
@@ -728,6 +730,8 @@ pub enum Rule {
         task: Box<Task>,
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        projects: Vec<crate::model::Project>,
         #[serde(default)]
         tasks: Vec<Task>,
         #[serde(default)]
@@ -973,8 +977,9 @@ pub enum Rule {
         #[serde(default)]
         surface: crate::row_swipe::Surface,
     },
-    /// Which view a chosen list opens in - [`crate::list_opening::opening`] (ADEV-1240). Answers
-    /// `{ view }`: `board`, `list`, or `keep` to leave the view as it is. In every build.
+    /// Which view a chosen list or project opens in - [`crate::list_opening::opening`] (ADEV-1240,
+    /// ADEV-1690). Answers `{ view }`: `board`, `list`, or `keep` to leave the view as it is.
+    /// `openingFor` left out is a list. In every build.
     ListOpening(crate::list_opening::Choice),
     /// Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]
     /// (ADEV-1673). Answers `{ connect, closesInSecs }`. In every build: the browser holds one too.
@@ -1088,13 +1093,16 @@ pub enum Rule {
         now: Timestamp,
         minutes: i64,
     },
-    /// The whole command palette for a query - [`crate::palette::search`]: commands, lists and
-    /// tasks, best first. [`Rule::PaletteRank`] is the scorer alone, for a palette that keeps its
-    /// own rows.
+    /// The whole command palette for a query - [`crate::palette::search`]: commands, lists,
+    /// projects and tasks, best first. Without `projects` there are no `project` rows, so a shell
+    /// meets that kind only once it sends them (ADEV-1690). [`Rule::PaletteRank`] is the scorer
+    /// alone, for a palette that keeps its own rows.
     Palette {
         query: String,
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
+        #[serde(default)]
+        projects: Vec<crate::model::Project>,
         #[serde(default)]
         tasks: Vec<Task>,
     },
@@ -2060,6 +2068,7 @@ pub fn run(rule: Rule) -> Response {
             query,
             task,
             lists,
+            projects,
             tasks,
             users,
             me,
@@ -2070,6 +2079,7 @@ pub fn run(rule: Rule) -> Response {
             &crate::parse::mentions::Sources {
                 task: &task,
                 lists: &lists,
+                projects: &projects,
                 tasks: &tasks,
                 users: &users,
                 me: me.as_deref(),
@@ -2485,8 +2495,9 @@ pub fn run(rule: Rule) -> Response {
         Rule::Palette {
             query,
             lists,
+            projects,
             tasks,
-        } => Response::ok(crate::palette::search(&query, &lists, &tasks)),
+        } => Response::ok(crate::palette::search(&query, &lists, &projects, &tasks)),
         Rule::IdentifierLinks { text, context } => {
             Response::ok(crate::identifier::find_links(&text, &context))
         }

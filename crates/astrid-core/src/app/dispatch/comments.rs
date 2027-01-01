@@ -128,6 +128,7 @@ pub(super) fn comment_suggestions(app: &App, task_id: &str, text: &str, caret: u
         Err(error) => return Response::failed(error.into()),
     };
     let lists = app.store.lists().unwrap_or_default();
+    let projects = app.store.projects().unwrap_or_default();
     let tasks = app.store.tasks().unwrap_or_default();
     let users = app.store.users().unwrap_or_default();
     let me = app.context.account().current_user_id().ok().flatten();
@@ -144,6 +145,7 @@ pub(super) fn comment_suggestions(app: &App, task_id: &str, text: &str, caret: u
         &crate::parse::mentions::Sources {
             task: &task,
             lists: &lists,
+            projects: &projects,
             tasks: &tasks,
             users: &users,
             me: me.as_deref(),

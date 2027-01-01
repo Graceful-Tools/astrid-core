@@ -2836,7 +2836,7 @@ no. Answer: `{ responder, prompt }`.
   that back for every client. In My Tasks, web
   stayed quiet when another agent was mentioned, where iOS still asks her.
 
-### Which view a chosen list opens in (ADEV-1240)
+### Which view a chosen list or project opens in (ADEV-1240, ADEV-1690)
 
 `list_opening`; rule `listOpening`; fixture `contracts/fixtures/list-opening.json` (generated here;
 in the browser build too). Input: `hasBoard`, `wide` (the wide size class), `touch` (the primary
@@ -2852,6 +2852,30 @@ pointer is a finger) and `namesTask`; absent is no. Answer: `{ view }`, one of `
 - **A list with no board** opens as rows, and **a link that names a task** opens that task's
   details and leaves the view alone.
 - It answers only the moment of choosing. Within the list the person switches freely.
+- **A project** (ADEV-1690) is asked about with `openingFor: "project"`, `wide` and `savedView`
+  (`board`, `list` or absent: what this person saved for it). It opens in the saved view, else a
+  board on a wide screen and a list on a phone. That is D78's answer, from the same function
+  `projectView` draws with, so the two cannot disagree. It differs from a list because a project's
+  view is saved per project; `hasBoard` and `touch` are ignored. A link that names a task is `keep`,
+  as for a list. `openingFor` left out is a list, which ignores `savedView`.
+
+### Projects in the command palette and the `@` list (ADEV-1690)
+
+- **Palette.** Rule `palette`; fixture `contracts/fixtures/palette.json` (generated here; in the
+  browser build too). `projects` are matched on their name, or their key when they have no name, and
+  ranked as every other kind is. Rows have `kind: "project"` and come after the lists and before the
+  tasks, eight at most. Choosing one opens the project in the view `listOpening` answers.
+- **A caller that sends no `projects` gets no `project` rows**, so a client meets the kind only when
+  it is ready to open one. The app command `palette` takes `projects: true` for the same reason, and
+  answers them only with Project Mode. A client that calls the rule sends none without Project Mode.
+- **`@`.** Rule `mentionCandidates`; fixture `contracts/fixtures/mention-candidates.json`. `projects`
+  carry their `owner` and `members` with each `user`. After a list's own people come the owner and
+  members of the project that list is in, each person once. Nobody from the project's other lists is
+  offered: they are not on this one.
+- **They hear about it.** astrid-web notifies whoever a comment mentions by id, in the app and by
+  push (`lib/comments/post-comment-side-effects.ts`), however they reach the list.
+- **The app command `commentSuggestions`** reads the cached projects, so a native shell that uses it
+  offers them on its next re-pin with nothing new to send.
 
 ### Headers
 

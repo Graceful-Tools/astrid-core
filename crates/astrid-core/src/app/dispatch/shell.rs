@@ -189,13 +189,18 @@ pub(super) fn run(app: &App, command: Command) -> Response {
             Ok(()) => Response::done(),
             Err(error) => Response::failed(error.into()),
         },
-        Command::Palette { query } => {
+        Command::Palette { query, projects } => {
             let lists = app.store.lists().unwrap_or_default();
+            let projects = if projects && super::row_json::project_mode(app) {
+                app.store.projects().unwrap_or_default()
+            } else {
+                Vec::new()
+            };
             // Bounded: both of the palette's passes drop finished tasks first, so the
             // `completed` column keeps exactly what the matcher would (task `3845b8a6`).
             let tasks = app.store.tasks_incomplete().unwrap_or_default();
             Response::ok(serde_json::json!({
-                "rows": crate::palette::search(&query, &lists, &tasks),
+                "rows": crate::palette::search(&query, &lists, &projects, &tasks),
             }))
         }
         // `super::run` is one exhaustive match over every variant and the groups it routes are

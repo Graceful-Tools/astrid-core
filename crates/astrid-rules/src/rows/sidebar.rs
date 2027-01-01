@@ -247,14 +247,9 @@ fn project_section(projects: &[Project], places: &[TaskList]) -> Option<Vec<Side
                     .cmp(&b.name.to_lowercase())
                     .then_with(|| a.id.cmp(&b.id))
             });
-            let name = Some(project.name.as_str())
-                .filter(|name| !name.is_empty())
-                .or(project.key.as_deref())
-                .unwrap_or_default()
-                .to_string();
             SidebarProject {
                 id: project.id.clone(),
-                name,
+                name: project.display_name().to_string(),
                 color: project.display_color().to_string(),
                 lists,
             }
