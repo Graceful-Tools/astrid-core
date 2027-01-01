@@ -132,6 +132,45 @@ pub struct ProjectMembership {
     /// Optional for the same reason as [`ListMembership::role`]: membership is presence.
     #[serde(default)]
     pub role: Option<String>,
+    /// Set when this row is an agent (ADEV-1682). Access is the same with or without it: an agent
+    /// reaches the project's lists as a person does. [`crate::project_people`] reads it to say who
+    /// may add it, change it and take it out.
+    #[serde(default)]
+    pub agent: Option<ProjectAgent>,
+}
+
+/// Whose an agent in a project is (ADEV-1682). With neither field nobody can say, and then nobody
+/// may add it.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct ProjectAgent {
+    /// One of the built-in agents, which belong to nobody.
+    #[serde(default)]
+    pub shared: bool,
+    /// The person a personal agent belongs to. It wins over `shared`.
+    #[serde(default)]
+    pub owner_id: Option<String>,
+}
+
+impl ProjectAgent {
+    /// What the server's record of an account says: nothing for a person, and for an agent, whose it
+    /// is. Only a personal agent's record carries `agent`.
+    pub fn of(user: &crate::model::User) -> Option<Self> {
+        user.is_agent().then(|| ProjectAgent {
+            shared: user.agent.is_none(),
+            owner_id: user
+                .agent
+                .as_ref()
+                .and_then(|agent| agent.owner.as_ref())
+                .map(|owner| owner.id.clone()),
+        })
+    }
+
+    /// The person it belongs to, when it is a personal agent and we know whose.
+    pub fn owner(&self) -> Option<&str> {
+        self.owner_id.as_deref().filter(|owner| !owner.is_empty())
+    }
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
@@ -274,6 +313,7 @@ pub fn access_in(list: &crate::model::TaskList, projects: &[crate::model::Projec
                     .map(|member| ProjectMembership {
                         user_id: member.user_id.clone(),
                         role: Some(member.role.clone()),
+                        agent: member.user.as_ref().and_then(ProjectAgent::of),
                     })
                     .collect()
             }),

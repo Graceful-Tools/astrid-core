@@ -69,10 +69,16 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
             agent_id,
             name,
             work_from,
+            project_work_from,
         } => answer(
             app.context
                 .agents()
-                .update_custom_agent(&agent_id, name.as_deref(), work_from.as_ref())
+                .update_custom_agent(
+                    &agent_id,
+                    name.as_deref(),
+                    work_from.as_ref(),
+                    project_work_from.as_ref(),
+                )
                 .await,
         ),
         Command::DeleteCustomAgent { agent_id } => {

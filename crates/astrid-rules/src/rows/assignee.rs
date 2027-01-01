@@ -102,6 +102,9 @@ pub struct AssigneeSources<'a> {
     pub discovered: &'a [User],
     /// The account's AI agents. Not list members; see the module note.
     pub agents: &'a [User],
+    /// The agents in the projects the task's lists are in. They are on those lists as much as an agent
+    /// with a seat is (ADEV-1682).
+    pub project_agents: &'a [User],
     /// Who holds the task now, when that is someone the lists do not carry. Without this the
     /// picker cannot represent its own current value.
     pub current_assignee: Option<&'a User>,
@@ -118,7 +121,8 @@ pub struct AssigneeSources<'a> {
 /// - names sort as written (`name`, else email), capitals before lower case, the id breaking ties;
 /// - who holds the task now is offered only when a caller passes [`AssigneeSources::current_assignee`]
 ///   — the task pickers do not, as iOS's do not;
-/// - an agent is offered only when it is on one of the task's lists (ADEV-1190). Where no list's
+/// - an agent is offered only when it is on one of the task's lists (ADEV-1190), by a seat or through
+///   the list's project (ADEV-1682). Where no list's
 ///   members are known, the account's connected agents are.
 pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
     let mut people: Vec<User> = Vec::new();
@@ -171,7 +175,7 @@ pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
             note(me);
         }
     }
-    for agent in sources.agents {
+    for agent in sources.agents.iter().chain(sources.project_agents) {
         note(agent);
     }
     if let Some(assignee) = sources.current_assignee {
@@ -213,6 +217,10 @@ pub fn options(sources: &AssigneeSources<'_>) -> Vec<AssigneeOption> {
         };
         offered_anyway
             || on_the_lists(&user.id)
+            || sources
+                .project_agents
+                .iter()
+                .any(|agent| agent.id == user.id)
             || sources
                 .current_assignee
                 .is_some_and(|held| held.id == user.id)
@@ -626,6 +634,28 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(ids(&found), vec!["codex", "neo"]);
+    }
+
+    /// An agent in the project is on every list in it, so its pickers offer it, connected or not.
+    #[test]
+    fn adev_1682_an_agent_in_the_lists_project_is_offered() {
+        let me = user("me", "Jon");
+        let lists = vec![list("l", Some(&me), &[])];
+        let list_ids = vec!["l".to_string()];
+        let project_agents = vec![agent("claude", "Claude")];
+        let account = vec![User {
+            is_connected: Some(true),
+            ..agent("codex", "Codex")
+        }];
+        let found = options(&AssigneeSources {
+            lists: &lists,
+            task_list_ids: &list_ids,
+            agents: &account,
+            project_agents: &project_agents,
+            current_user: Some(&me),
+            ..Default::default()
+        });
+        assert_eq!(ids(&found), vec!["claude", "me"]);
     }
 
     /// ADEV-1190, Jon's second report: Codex and Custom Agent are connected but nobody put them on

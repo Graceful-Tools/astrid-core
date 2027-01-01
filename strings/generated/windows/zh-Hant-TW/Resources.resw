@@ -298,6 +298,9 @@
   <data name="agents_personal_setup_shared_hint" xml:space="preserve">
     <value>所有人共用一個 {0}，身分為 {1}。</value>
   </data>
+  <data name="agents_personal_work_from_everyone_in_project" xml:space="preserve">
+    <value>專案各清單中的所有人</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>此清單中的所有人</value>
   </data>
@@ -3379,6 +3382,9 @@
   <data name="project_people_admin_on_list" xml:space="preserve">
     <value>此列表的管理員</value>
   </data>
+  <data name="project_people_agent_here_through_project" xml:space="preserve">
+    <value>此代理程式是透過專案加入的。請改為從專案中移除。</value>
+  </data>
   <data name="project_people_delete_lose_access" xml:space="preserve">
     <value>將失去其列表存取權的人數：{0}</value>
   </data>
@@ -3406,8 +3412,8 @@
   <data name="project_people_names_and_more" xml:space="preserve">
     <value>{0}等另外{1}人</value>
   </data>
-  <data name="project_people_refused_agent" xml:space="preserve">
-    <value>代理程式只能加入列表，不能加入專案</value>
+  <data name="project_people_refused_agent_role" xml:space="preserve">
+    <value>代理程式在專案中一律是成員，不能成為管理員</value>
   </data>
   <data name="project_people_refused_forbidden" xml:space="preserve">
     <value>只有專案擁有者或管理員可以變更專案成員</value>
@@ -3423,6 +3429,9 @@
   </data>
   <data name="project_people_remove_action" xml:space="preserve">
     <value>從{0}中移除</value>
+  </data>
+  <data name="project_people_remove_agents_leave" xml:space="preserve">
+    <value>將一併退出的代理程式：{0}</value>
   </data>
   <data name="project_people_remove_also_from_lists" xml:space="preserve">
     <value>同時從這些列表中移除</value>

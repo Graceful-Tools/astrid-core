@@ -1787,18 +1787,43 @@ fn access_row(
         .collect()
 }
 
+/// The same project with agents in it (ADEV-1682): `cl` is a shared one, `pmag` is `pm`'s and
+/// `pmlaag` is `pmla`'s.
+fn agents_project() -> Value {
+    let mut project = people_project();
+    if let Some(members) = project["members"].as_array_mut() {
+        members.extend([
+            json!({ "userId": "cl", "role": "member", "agent": { "shared": true } }),
+            json!({ "userId": "pmag", "role": "member", "agent": { "ownerId": "pm" } }),
+            json!({ "userId": "pmlaag", "role": "member", "agent": { "ownerId": "pmla" } }),
+        ]);
+    }
+    project
+}
+
 fn change_case(name: String, actor: &str, kind: &str, change: Value, code: Option<&str>) -> Case {
+    change_case_in(people_project(), name, actor, kind, change, code)
+}
+
+fn change_case_in(
+    project: Value,
+    name: String,
+    actor: &str,
+    kind: &str,
+    change: Value,
+    code: Option<&str>,
+) -> Case {
     let status = code.map(|code| match code {
         "PROJECT_NOT_FOUND" | "PROJECT_MEMBER_NOT_FOUND" => 404,
-        "PROJECT_MEMBERS_FORBIDDEN" => 403,
-        "AGENTS_JOIN_LISTS" => 400,
+        "PROJECT_MEMBERS_FORBIDDEN" | "AGENT_NOT_YOURS" => 403,
+        "AGENTS_ARE_MEMBERS" => 400,
         _ => 409,
     });
     case(
         named(name),
         "projectPeopleChange",
         json!({
-            "kind": "projectPeopleChange", "userId": actor, "project": people_project(),
+            "kind": "projectPeopleChange", "userId": actor, "project": project,
             "projectKind": kind, "change": change,
         }),
         ok(json!({ "allowed": code.is_none(), "code": code, "status": status })),
@@ -1891,13 +1916,6 @@ fn project_change_cases() -> Vec<Case> {
             Some("PROJECT_MEMBER_NOT_FOUND"),
         ),
         change_case(
-            "B6/an-agent-is-never-added".into(),
-            "po",
-            "ordinary",
-            json!({ "action": "add", "isAgent": true }),
-            Some("AGENTS_JOIN_LISTS"),
-        ),
-        change_case(
             "B7/nobody-is-added-to-a-github-backed-board".into(),
             "po",
             "githubBacked",
@@ -1928,6 +1946,135 @@ fn project_change_cases() -> Vec<Case> {
             ok(json!({ "allowed": false, "code": "PROJECT_NOT_FOUND" })),
         ),
     ]);
+    cases.extend(agent_change_cases());
+    cases
+}
+
+/// Who puts an agent in a project, and who takes it out (B6, ADEV-1682).
+fn agent_change_cases() -> Vec<Case> {
+    let forbidden = Some("PROJECT_MEMBERS_FORBIDDEN");
+    let hidden = Some("PROJECT_NOT_FOUND");
+    let not_yours = Some("AGENT_NOT_YOURS");
+    let only_member = Some("AGENTS_ARE_MEMBERS");
+    let add = |agent: Value| json!({ "action": "add", "isAgent": true, "agent": agent });
+    let own = |owner: &str| add(json!({ "ownerId": owner }));
+    let mut cases = Vec::new();
+    for actor in MATRIX_PEOPLE {
+        let (in_project, manages) = match actor {
+            "po" | "pa" => (true, true),
+            "pm" | "pmla" | "pmlv" => (true, false),
+            _ => (false, false),
+        };
+        // `None` is allowed. A stranger to the project hears only that there is none.
+        let unless_hidden = |refusal| if in_project { refusal } else { hidden };
+        let as_manager = unless_hidden(if manages { None } else { forbidden });
+        let mut push = |what: &str, change: Value, code| {
+            cases.push(change_case_in(
+                agents_project(),
+                format!("B6/{actor}-{what}"),
+                actor,
+                "ordinary",
+                change,
+                code,
+            ));
+        };
+        push(
+            "adds-a-shared-agent",
+            add(json!({ "shared": true })),
+            as_manager,
+        );
+        push("adds-their-own-agent", own(actor), unless_hidden(None));
+        push(
+            "adds-somebody-elses-agent",
+            own("somebody"),
+            unless_hidden(not_yours),
+        );
+        push(
+            "removes-a-shared-agent",
+            json!({ "action": "remove", "personId": "cl" }),
+            as_manager,
+        );
+        push(
+            "removes-pms-agent",
+            json!({ "action": "remove", "personId": "pmag" }),
+            if actor == "pm" { None } else { as_manager },
+        );
+    }
+    let mut one = |name: &str, actor: &str, kind: &str, change: Value, code| {
+        cases.push(change_case_in(
+            agents_project(),
+            format!("B6/{name}"),
+            actor,
+            kind,
+            change,
+            code,
+        ));
+    };
+    one(
+        "an-agent-nobody-describes-is-not-added",
+        "po",
+        "ordinary",
+        json!({ "action": "add", "isAgent": true }),
+        not_yours,
+    );
+    one(
+        "an-agent-with-an-owner-is-theirs-even-when-called-shared",
+        "po",
+        "ordinary",
+        add(json!({ "shared": true, "ownerId": "pm" })),
+        not_yours,
+    );
+    one(
+        "a-shared-agent-is-never-an-admin",
+        "po",
+        "ordinary",
+        json!({ "action": "add", "role": "admin", "isAgent": true, "agent": { "shared": true } }),
+        only_member,
+    );
+    one(
+        "your-own-agent-is-never-an-admin",
+        "pa",
+        "ordinary",
+        json!({ "action": "add", "role": "admin", "isAgent": true, "agent": { "ownerId": "pa" } }),
+        only_member,
+    );
+    one(
+        "an-agent-in-the-project-is-not-made-an-admin",
+        "po",
+        "ordinary",
+        json!({ "action": "setRole", "personId": "cl", "role": "admin" }),
+        only_member,
+    );
+    one(
+        "an-owner-who-manages-nothing-does-not-change-their-agents-role",
+        "pm",
+        "ordinary",
+        json!({ "action": "setRole", "personId": "pmag", "role": "admin" }),
+        forbidden,
+    );
+    for (kind, project, code) in [
+        (
+            "githubBacked",
+            "a-github-backed-board",
+            "PROJECT_MEMBERS_ON_GITHUB",
+        ),
+        ("goalsOnly", "a-goals-only-project", "PROJECT_IS_GOALS_ONLY"),
+    ] {
+        one(
+            &format!("no-shared-agent-joins-{project}"),
+            "po",
+            kind,
+            add(json!({ "shared": true })),
+            Some(code),
+        );
+        one(
+            &format!("nobodys-own-agent-joins-{project}"),
+            "pm",
+            kind,
+            own("pm"),
+            Some(code),
+        );
+    }
     cases
 }
 
@@ -2001,6 +2148,177 @@ fn project_people_list_cases() -> Vec<Case> {
             ok(
                 json!({ "canManage": true, "canAdd": false, "cannotAddKey": "project_people.refused.on_github" }),
             ),
+        ),
+    ]
+}
+
+/// Agents that are in the project, wherever its people are shown (H1, H2, L5, L6; ADEV-1682).
+fn agents_in_project_cases() -> Vec<Case> {
+    let with_agents = |mut list: Value| {
+        list["project"] = agents_project();
+        list
+    };
+    let l1 = || with_agents(l1());
+    let l2 = || with_agents(sibling("L2", json!({})));
+    let access = |name: &'static str, agent: &str, list: Value, expect: Value| {
+        case(
+            name,
+            "listAccess",
+            json!({ "kind": "listAccess", "userId": agent, "list": list }),
+            ok(expect),
+        )
+    };
+    let member =
+        || json!({ "canView": true, "canEditTasks": true, "canManage": false, "canDelete": false });
+    let people = |viewer: &str| json!({ "kind": "projectPeople", "userId": viewer, "project": agents_project() });
+    let agent = |id: &str, owner: Option<&str>, is_mine: bool, can_remove: bool| {
+        json!({
+            "userId": id, "role": "member", "roleChoices": [], "canRemove": can_remove,
+            "agent": { "ownerId": owner, "isMine": is_mine },
+        })
+    };
+    let both = json!([{ "role": "member", "seat": null }, { "role": "admin", "seat": "admin" }]);
+    let departure = |actor: &str, person: &str, first: Value| {
+        json!({
+            "kind": "projectDeparture", "userId": actor, "personId": person,
+            "project": agents_project(), "lists": [first, l2()],
+        })
+    };
+    let seated = |id: &str| {
+        let mut list = l1();
+        if let Some(seats) = list["listMembers"].as_array_mut() {
+            seats.push(seat(id, "member"));
+        }
+        list
+    };
+    vec![
+        access(
+            "H1/a-shared-agent-works-on-a-list-of-the-project",
+            "cl",
+            l1(),
+            member(),
+        ),
+        access(
+            "H1/a-personal-agent-works-on-a-list-of-the-project",
+            "pmag",
+            l1(),
+            member(),
+        ),
+        access("H1/and-on-a-list-added-later", "pmag", l2(), member()),
+        access(
+            "H1/and-on-none-outside-it",
+            "pmag",
+            without_project(sibling("L9", json!({}))),
+            json!({ "canView": false }),
+        ),
+        case(
+            "H2/the-owner-sees-whose-each-agent-is-and-can-give-none-a-role",
+            "projectPeople",
+            people("po"),
+            ok(json!({
+                "canAdd": true, "canAddOwnAgent": true,
+                "people": [
+                    {}, {}, {}, {}, {},
+                    agent("cl", None, false, true),
+                    agent("pmag", Some("pm"), false, true),
+                    agent("pmlaag", Some("pmla"), false, true),
+                ],
+            })),
+        ),
+        case(
+            "H2/a-member-adds-and-removes-only-their-own-agent",
+            "projectPeople",
+            people("pm"),
+            ok(json!({
+                "canAdd": false, "canAddOwnAgent": true,
+                "people": [
+                    {}, {}, {}, {}, {},
+                    agent("cl", None, false, false),
+                    agent("pmag", Some("pm"), true, true),
+                    agent("pmlaag", Some("pmla"), false, false),
+                ],
+            })),
+        ),
+        case(
+            "H2/a-goals-only-project-takes-no-agents",
+            "projectPeople",
+            json!({
+                "kind": "projectPeople", "userId": "po", "project": agents_project(),
+                "projectKind": "goalsOnly",
+            }),
+            ok(json!({ "canAdd": false, "canAddOwnAgent": false })),
+        ),
+        case(
+            "H2/a-guest-adds-no-agent-to-the-project",
+            "listRoster",
+            roster_request("lm", l1()),
+            ok(json!({ "canAddToProject": false, "canAddOwnAgentToProject": false })),
+        ),
+        case(
+            "H2/an-agent-in-the-project-is-not-taken-off-one-list",
+            "listRoster",
+            roster_request("la", l1()),
+            ok(json!({
+                "fromProject": [
+                    {}, {}, {}, {}, {},
+                    { "userId": "cl", "role": "member", "projectRole": "member", "listRoleChoices": both,
+                      "canRemove": false, "canRemoveSeat": false, "canRemoveFromProject": false,
+                      "agent": { "ownerId": null, "isMine": false } },
+                    // Its owner is a member here, so it is never offered more than they have.
+                    { "userId": "pmag", "listRoleChoices": [], "canRemove": false,
+                      "agent": { "ownerId": "pm", "isMine": false } },
+                    // Its owner is an admin by a seat of their own.
+                    { "userId": "pmlaag", "listRoleChoices": both, "canRemove": false },
+                ],
+            })),
+        ),
+        case(
+            "H2/nobody-makes-their-own-agent-an-admin-through-the-project",
+            "listRoster",
+            roster_request("pa", {
+                let mut list = l1();
+                if let Some(members) = list["project"]["members"].as_array_mut() {
+                    members.push(json!({
+                        "userId": "paag", "role": "member", "agent": { "ownerId": "pa" },
+                    }));
+                }
+                list
+            }),
+            ok(json!({
+                "canAddOwnAgentToProject": true,
+                "fromProject": [
+                    {}, {}, {}, {}, {}, {}, {}, {},
+                    { "userId": "paag", "listRoleChoices": [], "projectRoleChoices": [],
+                      "canRemoveFromProject": true, "agent": { "ownerId": "pa", "isMine": true } },
+                ],
+            })),
+        ),
+        case(
+            "L5/an-agent-leaves-the-project-with-its-owner",
+            "projectDeparture",
+            departure("pa", "pm", l1()),
+            ok(json!({ "loses": ["L1", "L2"], "stillOnLists": [], "agents": ["pmag"] })),
+        ),
+        case(
+            "L6/the-owner-keeps-a-list-and-the-agent-still-leaves-the-project",
+            "projectDeparture",
+            departure("pa", "pmla", seated("pmlaag")),
+            ok(json!({ "loses": ["L2"], "stillOnLists": ["L1"], "agents": ["pmlaag"] })),
+        ),
+        case(
+            "L6/removing-an-agent-leaves-its-own-seat-and-offers-it-to-its-owner",
+            "projectDeparture",
+            departure("pm", "pmag", seated("pmag")),
+            ok(json!({
+                "loses": ["L2"], "stillOnLists": ["L1"], "alsoRemovable": ["L1"],
+                "notRemovable": [], "agents": [],
+            })),
+        ),
+        case(
+            "L6/somebody-with-no-agents-takes-none",
+            "projectDeparture",
+            departure("pa", "pmlv", l1()),
+            ok(json!({ "agents": [] })),
         ),
     ]
 }
@@ -2418,6 +2736,7 @@ fn project_people_cases() -> Vec<Case> {
     cases.extend(roster_cases());
     cases.extend(access_change_cases());
     cases.extend(departure_cases());
+    cases.extend(agents_in_project_cases());
     cases
 }
 
@@ -6463,6 +6782,30 @@ fn personal_agents_cases() -> Vec<Case> {
     let cannot_edit = || no("cannotEditList", "agents.personal.cannot_edit_list");
     let public =
         |kind: &str| json!({ "ownerId": "dana", "privacy": "PUBLIC", "publicListType": kind });
+    // The same people on a list of a project Jon's Claude is in, with no seat of its own (ADEV-1682).
+    let in_project = json!({
+        "ownerId": "dana", "privacy": "PRIVATE",
+        "project": { "ownerId": "pat", "members": [
+            { "userId": "jon", "role": "member" },
+            { "userId": "jons-claude", "role": "member", "agent": { "ownerId": "jon" } },
+        ] },
+        "listMembers": [
+            { "userId": "cathy", "role": "member" },
+            { "userId": "vic", "role": "viewer" },
+        ],
+    });
+    let seated = {
+        let mut list = in_project.clone();
+        list["listMembers"] = json!([
+            { "userId": "cathy", "role": "member" },
+            { "userId": "jons-claude", "role": "member" },
+        ]);
+        list
+    };
+    let project_open = with(
+        claude.clone(),
+        json!({ "projectWorkFrom": "everyoneOnList" }),
+    );
 
     let name = "personalAgentName";
     let work = "mayGiveWork";
@@ -6656,6 +6999,71 @@ fn personal_agents_cases() -> Vec<Case> {
             give(None, &json!({ "id": "a", "ownerId": "" }), &json!({})),
             cannot_edit(),
         ),
+        // ── In a project (ADEV-1682) ────────────────────────────────────────────────────────
+        case(
+            "project/its-owner",
+            work,
+            give(Some("jon"), &claude, &in_project),
+            yes(),
+        ),
+        case(
+            "project/only-me-is-the-default",
+            work,
+            give(Some("cathy"), &claude, &in_project),
+            only_jon(),
+        ),
+        case(
+            "project/only-me/the-projects-owner-gets-no-exception",
+            work,
+            give(Some("pat"), &claude, &in_project),
+            only_jon(),
+        ),
+        case(
+            "project/everyone/somebody-on-this-list-only",
+            work,
+            give(Some("cathy"), &project_open, &in_project),
+            yes(),
+        ),
+        case(
+            "project/everyone/a-viewer-never",
+            work,
+            give(Some("vic"), &project_open, &in_project),
+            cannot_edit(),
+        ),
+        case(
+            "project/a-choice-for-a-list-it-has-no-seat-on-does-not-count",
+            work,
+            give(Some("cathy"), &shared, &in_project),
+            only_jon(),
+        ),
+        case(
+            "project/its-own-seats-only-me-wins-there",
+            work,
+            give(
+                Some("cathy"),
+                &with(project_open.clone(), json!({ "workFrom": "onlyMe" })),
+                &seated,
+            ),
+            only_jon(),
+        ),
+        case(
+            "project/its-own-seat-with-nothing-chosen-is-only-me",
+            work,
+            give(Some("cathy"), &project_open, &seated),
+            only_jon(),
+        ),
+        case(
+            "project/its-own-seats-everyone-wins-there",
+            work,
+            give(Some("cathy"), &shared, &seated),
+            yes(),
+        ),
+        case(
+            "project/a-projects-choice-says-nothing-where-the-agent-is-not-in-it",
+            work,
+            give(Some("cathy"), &project_open, &list),
+            only_jon(),
+        ),
         // ── Who may add it ──────────────────────────────────────────────────────────────────
         case(
             "add/their-own-as-an-ordinary-member",
@@ -6738,7 +7146,28 @@ fn personal_agents_cases() -> Vec<Case> {
                 { "id": "cathys-copilot", "name": { "owner": "Jon Smith" }, "reason": { "owner": "Jon Smith" } },
             ])),
         ),
+        case(
+            "picker/one-that-is-here-through-the-project",
+            picks,
+            json!({
+                "kind": picks, "actorId": "cathy", "list": in_project, "people": team,
+                "agents": [project_open, copilot],
+            }),
+            ok(json!([{ "id": "jons-claude", "isMine": false, "canPick": true }])),
+        ),
         // ── The owner's setting ─────────────────────────────────────────────────────────────
+        case(
+            "setting/for-a-project",
+            "personalAgentWorkFrom",
+            json!({ "kind": "personalAgentWorkFrom", "scope": "project" }),
+            ok(json!({
+                "titleKey": "agents.personal.work_from.title",
+                "choices": [
+                    { "value": "onlyMe", "titleKey": "agents.personal.work_from.only_me", "isSelected": true },
+                    { "value": "everyoneOnList", "titleKey": "agents.personal.work_from.everyone_in_project", "isSelected": false },
+                ],
+            })),
+        ),
         case(
             "setting/only-me-unless-chosen",
             "personalAgentWorkFrom",
@@ -6766,7 +7195,7 @@ pub fn personal_agents_fixture() -> Result<String, String> {
         personal_agents_cases(),
         "crates/astrid-rules/src/personal_agents.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/personal_agents.rs — core-first (ADEV-1376). A personal agent belongs to one person. Its owner may give it work where they can edit tasks; anyone else who can edit may only when the owner chose everyone on this list, and a list's owner and admins get no exception. docs/CONTRACTS.md, the ADEV-1376 section.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/personal_agents.rs — core-first (ADEV-1376). A personal agent belongs to one person. Its owner may give it work where they can edit tasks; anyone else who can edit may only when the owner chose everyone on this list, and a list's owner and admins get no exception. In a project that choice is made once for all its lists, and a seat of the agent's own on a list keeps its own choice there (ADEV-1682). docs/CONTRACTS.md, the ADEV-1376 section.",
         }),
     )
 }

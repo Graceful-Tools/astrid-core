@@ -560,6 +560,17 @@
               "const": "add",
               "type": "string"
             },
+            "agent": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ProjectAgent"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Whose agent it is. `isAgent` without it is refused: nobody can say who may add it."
+            },
             "isAgent": {
               "default": false,
               "type": "boolean"
@@ -2553,6 +2564,18 @@
         "ownerId": {
           "type": "string"
         },
+        "projectWorkFrom": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WorkFrom"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The owner's choice for the project the list is in. It counts where the agent is in the project\nand has no seat of its own on the list. Absent is [`WorkFrom::OnlyMe`]."
+        },
         "workFrom": {
           "anyOf": [
             {
@@ -2847,6 +2870,25 @@
       },
       "type": "object"
     },
+    "ProjectAgent": {
+      "description": "Whose an agent in a project is (ADEV-1682). With neither field nobody can say, and then nobody\nmay add it.",
+      "properties": {
+        "ownerId": {
+          "default": null,
+          "description": "The person a personal agent belongs to. It wins over `shared`.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shared": {
+          "default": false,
+          "description": "One of the built-in agents, which belong to nobody.",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
     "ProjectKind": {
       "description": "What sort of project it is, where that decides who may be added (R11).",
       "oneOf": [
@@ -2947,6 +2989,17 @@
     },
     "ProjectMembership": {
       "properties": {
+        "agent": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProjectAgent"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Set when this row is an agent (ADEV-1682). Access is the same with or without it: an agent\nreaches the project's lists as a person does. [`crate::project_people`] reads it to say who\nmay add it, change it and take it out."
+        },
         "role": {
           "default": null,
           "description": "Optional for the same reason as [`ListMembership::role`]: membership is presence.",
@@ -4940,6 +4993,14 @@
       "enum": [
         "everyoneOnList",
         "onlyMe"
+      ],
+      "type": "string"
+    },
+    "WorkFromScope": {
+      "description": "Where the setting is: on one list, or on a project for all its lists.",
+      "enum": [
+        "list",
+        "project"
       ],
       "type": "string"
     },
@@ -7803,6 +7864,11 @@
         "kind": {
           "const": "personalAgentWorkFrom",
           "type": "string"
+        },
+        "scope": {
+          "$ref": "#/$defs/WorkFromScope",
+          "default": "list",
+          "description": "`list` unless it says `project` (ADEV-1682)."
         }
       },
       "required": [

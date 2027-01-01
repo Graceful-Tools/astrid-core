@@ -1016,6 +1016,9 @@ pub enum Rule {
     PersonalAgentWorkFrom {
         #[serde(default)]
         chosen: Option<crate::personal_agents::WorkFrom>,
+        /// `list` unless it says `project` (ADEV-1682).
+        #[serde(default)]
+        scope: crate::personal_agents::WorkFromScope,
     },
     /// May this person give a personal agent work on this list -
     /// [`crate::personal_agents::may_give_work`]. Answers `{ allowed, reason }`. Nobody signed in
@@ -2421,8 +2424,8 @@ pub fn run(rule: Rule) -> Response {
             &list,
             &people,
         )),
-        Rule::PersonalAgentWorkFrom { chosen } => {
-            Response::ok(crate::personal_agents::work_from_setting(chosen))
+        Rule::PersonalAgentWorkFrom { chosen, scope } => {
+            Response::ok(crate::personal_agents::work_from_setting(chosen, scope))
         }
         Rule::MayGiveWork {
             agent,

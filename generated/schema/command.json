@@ -6798,7 +6798,7 @@
       "type": "object"
     },
     {
-      "description": "Change what your own agent is called, or who may give it work, list by list (ADEV-1382).\nWhat is absent is left alone; a blank `name` goes back to the usual one. `workFrom` is keyed\nby list id. Online only, and refused for anybody but its owner.",
+      "description": "Change what your own agent is called, or who may give it work, list by list (ADEV-1382).\nWhat is absent is left alone; a blank `name` goes back to the usual one. `workFrom` is keyed\nby list id, and `projectWorkFrom` by project id (ADEV-1682). Online only, and refused for\nanybody but its owner.",
       "properties": {
         "agentId": {
           "type": "string"
@@ -6810,6 +6810,15 @@
         "name": {
           "type": [
             "string",
+            "null"
+          ]
+        },
+        "projectWorkFrom": {
+          "additionalProperties": {
+            "$ref": "#/$defs/WorkFrom"
+          },
+          "type": [
+            "object",
             "null"
           ]
         },
@@ -8894,7 +8903,7 @@
       "type": "object"
     },
     {
-      "description": "The people in a project, from the cache (ADEV-1579). Answers `{ projectId, role, canManage,\ncanAdd, cannotAddKey, canLeave, currentUserId, members, invitations }`. A member is\n`{ userId, role, roleChoices, canRemove, initials, user }`. `roleChoices` is empty when the\nreader may not change that person's role; their own row never offers Remove, because that is\n`leaveProject`. `cannotAddKey` is the sentence for somebody who manages the project and still\ncannot add to it. Follow it with `refreshProjectMembers`.",
+      "description": "The people in a project, from the cache (ADEV-1579). Answers `{ projectId, role, canManage,\ncanAdd, cannotAddKey, canAddOwnAgent, canLeave, currentUserId, members, invitations }`. A\nmember is `{ userId, role, roleChoices, canRemove, initials, user }`, and for an agent also\n`agent: { ownerId, isMine }` (ADEV-1682). `roleChoices` is empty when the\nreader may not change that person's role; their own row never offers Remove, because that is\n`leaveProject`. `cannotAddKey` is the sentence for somebody who manages the project and still\ncannot add to it. Follow it with `refreshProjectMembers`.",
       "properties": {
         "kind": {
           "const": "projectMembers",
@@ -8928,7 +8937,7 @@
       "type": "object"
     },
     {
-      "description": "Add somebody to a project by account (`userId`), or invite an address (`email`). `role` is\n`member` or `admin`.\n\nEvery change to a project's people is **online only and never journalled**: it opens or\ncloses every list in the project, so it is not shown before the server agrees. Each answers\nas `projectMembers` does, with the server's `member`, `invitation` or `stillOnLists` beside\nit. A refusal fails the command with the server's `code` (`PROJECT_MEMBERS_FORBIDDEN`,\n`PROJECT_OWNER_FIXED`, `AGENTS_JOIN_LISTS`, `PROJECT_MEMBERS_ON_GITHUB`,\n`PROJECT_IS_GOALS_ONLY`).",
+      "description": "Add somebody to a project by account (`userId`), or invite an address (`email`). `role` is\n`member` or `admin`, and for an agent always `member`.\n\nEvery change to a project's people is **online only and never journalled**: it opens or\ncloses every list in the project, so it is not shown before the server agrees. Each answers\nas `projectMembers` does, with the server's `member`, `invitation` or `stillOnLists` beside\nit. A refusal fails the command with the server's `code` (`PROJECT_MEMBERS_FORBIDDEN`,\n`PROJECT_OWNER_FIXED`, `AGENT_NOT_YOURS`, `AGENTS_ARE_MEMBERS`, `PROJECT_MEMBERS_ON_GITHUB`,\n`PROJECT_IS_GOALS_ONLY`).",
       "properties": {
         "email": {
           "default": null,
@@ -9116,7 +9125,7 @@
       "type": "object"
     },
     {
-      "description": "What taking `userId` out of a project leaves, or with none, what leaving it means for the\nreader. Answers `{ loses, stillOnLists, alsoRemovable, notRemovable }`, each a list of\n`{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. From the cache.",
+      "description": "What taking `userId` out of a project leaves, or with none, what leaving it means for the\nreader. Answers `{ loses, stillOnLists, alsoRemovable, notRemovable }`, each a list of\n`{ id, name }`. `alsoRemovable` is what `alsoFromLists` would cover. `agents` are their\nown agents, which go out of the project with them: `{ userId, initials, user }`. From the\ncache.",
       "properties": {
         "kind": {
           "const": "previewProjectDeparture",

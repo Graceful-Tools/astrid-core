@@ -44,6 +44,7 @@
     <string name="agents_personal_setup_mine_hint">あなたの名前が付きます。リストに開放しない限り、作業を依頼できるのは自分だけです。</string>
     <string name="agents_personal_setup_shared">共有の%1$s</string>
     <string name="agents_personal_setup_shared_hint">全員で使う1つの%1$s（%2$s）です。</string>
+    <string name="agents_personal_work_from_everyone_in_project">プロジェクトのリストの全員</string>
     <string name="agents_personal_work_from_everyone_on_list">このリストの全員</string>
     <string name="agents_personal_work_from_only_me">自分のみ</string>
     <string name="agents_personal_work_from_title">作業を依頼できる人</string>
@@ -512,6 +513,7 @@
     <string name="project_people_add_whole_project">プロジェクト全体</string>
     <string name="project_people_add_whole_project_note">後から追加されるものも含め、%1$sのすべてのリストが表示されます。</string>
     <string name="project_people_admin_on_list">このリストの管理者</string>
+    <string name="project_people_agent_here_through_project">このエージェントはプロジェクトを通じて参加しています。プロジェクトから削除してください。</string>
     <string name="project_people_delete_lose_access">リストにアクセスできなくなる人数：%1$s</string>
     <string name="project_people_group_from_project">%1$sのメンバー</string>
     <string name="project_people_group_only_on_list">このリストのみ</string>
@@ -521,12 +523,13 @@
     <string name="project_people_move_gain_access">アクセスできるようになる人：%1$s</string>
     <string name="project_people_move_lose_access">アクセスできなくなる人：%1$s</string>
     <string name="project_people_names_and_more">%1$s、他%2$s人</string>
-    <string name="project_people_refused_agent">エージェントが参加できるのはリストで、プロジェクトではありません</string>
+    <string name="project_people_refused_agent_role">プロジェクトでのエージェントは常にメンバーで、管理者にはなれません</string>
     <string name="project_people_refused_forbidden">プロジェクトのメンバーを変更できるのは所有者か管理者だけです</string>
     <string name="project_people_refused_goals_only">このプロジェクトは1つのリストの目標だけを保持するため、メンバーを追加できません</string>
     <string name="project_people_refused_on_github">このボードのメンバーはGitHubが決めます</string>
     <string name="project_people_refused_owner_fixed">プロジェクトの所有者は変更も削除もできず、退出もできません</string>
     <string name="project_people_remove_action">%1$sから削除</string>
+    <string name="project_people_remove_agents_leave">一緒に退出するエージェント：%1$s</string>
     <string name="project_people_remove_also_from_lists">それらのリストからも削除</string>
     <string name="project_people_remove_loses_lists">アクセスできなくなるリスト：%1$s</string>
     <string name="project_people_remove_not_removed">まだ参加しているリスト：%1$s。そこから削除できるのはリストの管理者だけです。</string>

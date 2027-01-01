@@ -298,6 +298,9 @@
   <data name="agents_personal_setup_shared_hint" xml:space="preserve">
     <value>所有人共用一个 {0}，身份为 {1}。</value>
   </data>
+  <data name="agents_personal_work_from_everyone_in_project" xml:space="preserve">
+    <value>项目各列表中的所有人</value>
+  </data>
   <data name="agents_personal_work_from_everyone_on_list" xml:space="preserve">
     <value>此列表中的所有人</value>
   </data>
@@ -3379,6 +3382,9 @@
   <data name="project_people_admin_on_list" xml:space="preserve">
     <value>此列表的管理员</value>
   </data>
+  <data name="project_people_agent_here_through_project" xml:space="preserve">
+    <value>此智能体通过项目加入。请改为从项目中移除。</value>
+  </data>
   <data name="project_people_delete_lose_access" xml:space="preserve">
     <value>将失去其列表访问权限的人数：{0}</value>
   </data>
@@ -3406,8 +3412,8 @@
   <data name="project_people_names_and_more" xml:space="preserve">
     <value>{0}等另外{1}人</value>
   </data>
-  <data name="project_people_refused_agent" xml:space="preserve">
-    <value>智能体只能加入列表，不能加入项目</value>
+  <data name="project_people_refused_agent_role" xml:space="preserve">
+    <value>智能体在项目中始终是成员，不能成为管理员</value>
   </data>
   <data name="project_people_refused_forbidden" xml:space="preserve">
     <value>只有项目所有者或管理员可以更改项目成员</value>
@@ -3423,6 +3429,9 @@
   </data>
   <data name="project_people_remove_action" xml:space="preserve">
     <value>从{0}中移除</value>
+  </data>
+  <data name="project_people_remove_agents_leave" xml:space="preserve">
+    <value>将一并退出的智能体：{0}</value>
   </data>
   <data name="project_people_remove_also_from_lists" xml:space="preserve">
     <value>同时从这些列表中移除</value>
