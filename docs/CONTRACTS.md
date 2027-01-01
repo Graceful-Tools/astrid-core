@@ -22,6 +22,13 @@ client together, and the entry says which behaviour this crate currently follows
 > [`docs/FIXALL_WORKFLOW.md`](https://github.com/Graceful-Tools/astrid-web/blob/main/docs/FIXALL_WORKFLOW.md)
 > → *One fix, every client*.
 
+> **A list and a project are two sources for one pattern** (Jon, 2027-01-01, ADEV-1686). What one
+> has, the other has, unless core says why not. A rule that answers for a list takes what it is for,
+> a list or a project, and answers for both from one table; it never grows a second rule for
+> projects, and a client never fills the gap with a guess. Each entry states its answer as a
+> required field with no default: both, list only or project only, the last two with the reason.
+> The worked example is *The settings of a list and of a project*, below.
+
 > **On disagreement, follow iOS** (Jon, 2026-10-03). Where this crate's behaviour differs from the
 > iOS app's, the crate changes to iOS's behaviour, and the web adopts it as it moves onto the core.
 > This overrides "web is canonical" for *disputed* behaviour only: a rule the clients agree on
@@ -2561,6 +2568,32 @@ and the bubble together, with the empty state's side margins already taken off. 
 against iOS**: no iOS checkout was available when they were added. They follow the existing row
 and hit-target tokens (44 comfortable; the Mac's compact density smaller), and the first client
 task to adopt them confirms or corrects them against `astrid-ios`.
+
+### The settings of a list and of a project (ADEV-1686)
+
+Rules `listSettings` and `settingsParts`, in every build; fixture `contracts/fixtures/list-settings.json`.
+
+- **One table, asked with `settingsFor`**: `list`, the default, or `project`. Same tabs, same order,
+  same section ids and strings. A request that does not say is for a list and answers as it did
+  before, so a client moves when it re-pins.
+- **Every tab, section and row states `Serves`**: `Both`, `ListOnly(reason)` or
+  `ProjectOnly(reason)`. It is a required field, so a new section that has not decided does not
+  compile. `adev_1686_a_list_and_a_project_differ_only_with_a_reason` compares the two answers, and
+  the fixture's `oneSided` lists the allowed differences for a client's own test.
+- **A project's tabs** are Members, Admin, and Project & Agents. Filters is a list's (a project's
+  funnel is in its header) and so is Insights (it measures one list). The list's order holds: Project
+  & Agents is last.
+- **Project & Agents** leaves out which project the list is in, board on or off, and "Create a
+  project". The project key, board columns and rows, goals and guardrails, connected services, how
+  ideas are judged, AI agent and agent policy are the same for both.
+- **Admin** has the name, the color, which lists are in the project, and "Delete project".
+- **`settingsParts`** says what is inside two of those sections, in order: `people`, `sharedAgents`,
+  `ownAgents` and, on a list, `privacy` in Members; `agentsAlive` in AI agent. It is a rule of its own
+  because adding them to the layout would change the answer a list already gets. In: `settingsFor`,
+  `listKind`, `canEditSettings`, `canEditTasks`.
+- **Ignored for a project**: `inProject` (it is in itself) and `listKind`.
+- **The layout says what is offered, not who may press it.** Only the owner may delete a project, and
+  who may add people or agents is `projectPeople`'s and the agent rules' answer.
 
 ## Interaction and motion, read from the iPhone and iPad apps (ADEV-1015, 2026-12-20)
 

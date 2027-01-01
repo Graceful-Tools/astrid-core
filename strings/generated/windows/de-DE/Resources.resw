@@ -2188,6 +2188,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>Eine Abwägungsrichtlinie festlegen</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>Agenten auf diesem Board</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>Deine Agenten</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>Listenschutz</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>KI-Agenten</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Als Board anzeigen</value>
   </data>
@@ -2199,6 +2211,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>Liste löschen</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>Projekt löschen</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Beschreibung</value>
@@ -2262,6 +2277,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>Projekt</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>Listen</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Kürzlich erledigt</value>

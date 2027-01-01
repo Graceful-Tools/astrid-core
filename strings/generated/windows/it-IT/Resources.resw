@@ -2188,6 +2188,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>Definire una policy di compromesso</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>Agenti in questa bacheca</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>I tuoi agenti</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>Privacy lista</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>Agenti IA</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Mostra come bacheca</value>
   </data>
@@ -2199,6 +2211,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>Elimina lista</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>Elimina progetto</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Descrizione</value>
@@ -2262,6 +2277,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>Progetto</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>Liste</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Completate di recente</value>

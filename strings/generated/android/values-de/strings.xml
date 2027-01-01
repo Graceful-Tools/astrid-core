@@ -257,10 +257,15 @@
     <string name="list_settings_ideas_risk_refuse_at">Nicht tun bei einem Risiko von mindestens</string>
     <string name="list_settings_ideas_risk_review_at">Prüfen bei einem Risiko von mindestens</string>
     <string name="list_settings_ideas_switch">Eine Abwägungsrichtlinie festlegen</string>
+    <string name="list_settings_part_agents_alive">Agenten auf diesem Board</string>
+    <string name="list_settings_part_own_agents">Deine Agenten</string>
+    <string name="list_settings_part_privacy">Listenschutz</string>
+    <string name="list_settings_part_shared_agents">KI-Agenten</string>
     <string name="list_settings_row_board">Als Board anzeigen</string>
     <string name="list_settings_row_color">Farbe</string>
     <string name="list_settings_row_create_project">Projekt erstellen</string>
     <string name="list_settings_row_delete_list">Liste löschen</string>
+    <string name="list_settings_row_delete_project">Projekt löschen</string>
     <string name="list_settings_row_description">Beschreibung</string>
     <string name="list_settings_row_image">Bild</string>
     <string name="list_settings_row_model">Modell</string>
@@ -282,6 +287,7 @@
     <string name="list_settings_section_list_id">Listen-ID</string>
     <string name="list_settings_section_name_and_description">Name und Beschreibung</string>
     <string name="list_settings_section_project">Projekt</string>
+    <string name="list_settings_section_project_lists">Listen</string>
     <string name="list_settings_section_recently_completed">Kürzlich erledigt</string>
     <string name="list_settings_services_credential">Schlüssel (verschlüsselt gespeichert, wird nie wieder angezeigt)</string>
     <string name="list_settings_services_custom">Benutzerdefinierter Endpunkt</string>

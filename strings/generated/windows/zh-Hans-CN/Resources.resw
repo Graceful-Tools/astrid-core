@@ -2188,6 +2188,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>设定权衡策略</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>此看板上的智能体</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>你的智能体</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>列表隐私</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>AI 智能体</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>以看板显示</value>
   </data>
@@ -2199,6 +2211,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>删除清单</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>删除项目</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>描述</value>
@@ -2262,6 +2277,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>项目</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>列表</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>最近完成</value>

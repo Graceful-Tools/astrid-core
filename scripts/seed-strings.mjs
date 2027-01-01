@@ -242,6 +242,14 @@ const AUTHORED = {
   'list_settings.row.create_project': 'Create a project',
   'list_settings.row.model': 'Model',
   'list_settings.row.repository': 'Repository',
+  // The same layout for a project, and what the Members and AI agent sections hold (ADEV-1686).
+  // Web's words, so the twelve languages are harvested from web.
+  'list_settings.section.project_lists': 'Lists',
+  'list_settings.row.delete_project': 'Delete project',
+  'list_settings.part.shared_agents': 'AI agents',
+  'list_settings.part.own_agents': 'Your agents',
+  'list_settings.part.agents_alive': 'Agents on this board',
+  'list_settings.part.privacy': 'List privacy',
 }
 
 // Translations written for this catalog rather than harvested, because no catalog on any reachable

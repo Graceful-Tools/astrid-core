@@ -258,10 +258,15 @@
     <string name="list_settings_ideas_risk_refuse_at">Ne pas faire quand le risque est d\'au moins</string>
     <string name="list_settings_ideas_risk_review_at">Examiner quand le risque est d\'au moins</string>
     <string name="list_settings_ideas_switch">Définir une politique d\'arbitrage</string>
+    <string name="list_settings_part_agents_alive">Agents sur ce tableau</string>
+    <string name="list_settings_part_own_agents">Vos agents</string>
+    <string name="list_settings_part_privacy">Confidentialité de la liste</string>
+    <string name="list_settings_part_shared_agents">Agents IA</string>
     <string name="list_settings_row_board">Afficher en tableau</string>
     <string name="list_settings_row_color">Couleur</string>
     <string name="list_settings_row_create_project">Créer un projet</string>
     <string name="list_settings_row_delete_list">Supprimer la liste</string>
+    <string name="list_settings_row_delete_project">Supprimer le projet</string>
     <string name="list_settings_row_description">Description</string>
     <string name="list_settings_row_image">Image</string>
     <string name="list_settings_row_model">Modèle</string>
@@ -283,6 +288,7 @@
     <string name="list_settings_section_list_id">ID de la liste</string>
     <string name="list_settings_section_name_and_description">Nom et description</string>
     <string name="list_settings_section_project">Projet</string>
+    <string name="list_settings_section_project_lists">Listes</string>
     <string name="list_settings_section_recently_completed">Terminées récemment</string>
     <string name="list_settings_services_credential">Clé (stockée chiffrée, jamais réaffichée)</string>
     <string name="list_settings_services_custom">Point de terminaison personnalisé</string>

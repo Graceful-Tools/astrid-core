@@ -4,6 +4,7 @@
     "reminders.snooze_": "A snooze duration is \"1 week\" in English but a week LATER elsewhere (ko \"1주일 후\", ru \"На 1 неделю\"). It was matched to smart.offset.1_week, which is just a length."
   },
   "authoredOnPurpose": {
+    "list_settings.part.agents_alive": "Web's German says \"in dieser Liste\" (in this list), and a project's settings say it too (ADEV-1686). Every other language says board, as the English does.",
     "list_settings.section.appearance": "The other apps' \"Appearance\" is the app's theme setting, and Korean says \"테마\" (Theme). This section holds a list's image and color."
   }
 }

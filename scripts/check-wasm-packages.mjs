@@ -89,6 +89,8 @@ const browserKinds = [
   // ADEV-1189: the repeat and list pickers' rows. `dueDateOptions` stays server-side: it needs the
   // zone table that the browser build leaves out.
   'repeatOptions', 'listToggles',
+  // ADEV-1686: what the Members and AI agent sections hold, for a list and a project.
+  'settingsParts',
   // ADEV-1240: which view a chosen list opens in.
   'listOpening',
   // ADEV-1673: when the page closes its live-updates connection, and what it asks on return.

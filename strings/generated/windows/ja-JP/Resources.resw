@@ -2188,6 +2188,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>トレードオフポリシーを設定する</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>このボードのエージェント</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>あなたのエージェント</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>リストのプライバシー</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>AIエージェント</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>ボードとして表示</value>
   </data>
@@ -2199,6 +2211,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>リストを削除</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>プロジェクトを削除</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>説明</value>
@@ -2262,6 +2277,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>プロジェクト</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>リスト</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>最近完了</value>

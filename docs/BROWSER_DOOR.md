@@ -15,7 +15,8 @@ client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: t
 headers ask it client-side), `boardMove`,
 `boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `emptyState` and `surfaceHeader` (ADEV-945), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `projectViewFilterOptions` (ADEV-1448), `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
-list settings draw their layout client-side, so they are in no group), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
+list settings draw their layout client-side, so they are in no group), `settingsParts` (ADEV-1686: what
+two of its sections hold), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
 composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
 `selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `rowSwipe` (ADEV-1100:
 a phone or tablet row asks its swipe actions), `listOpening` (ADEV-1240: which view a chosen list

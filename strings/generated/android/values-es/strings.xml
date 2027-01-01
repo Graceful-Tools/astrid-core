@@ -257,10 +257,15 @@
     <string name="list_settings_ideas_risk_refuse_at">No hacer cuando el riesgo sea como mínimo</string>
     <string name="list_settings_ideas_risk_review_at">Revisar cuando el riesgo sea como mínimo</string>
     <string name="list_settings_ideas_switch">Definir una política de equilibrio</string>
+    <string name="list_settings_part_agents_alive">Agentes en este tablero</string>
+    <string name="list_settings_part_own_agents">Tus agentes</string>
+    <string name="list_settings_part_privacy">Privacidad de lista</string>
+    <string name="list_settings_part_shared_agents">Agentes de IA</string>
     <string name="list_settings_row_board">Mostrar como tablero</string>
     <string name="list_settings_row_color">Color</string>
     <string name="list_settings_row_create_project">Crear un proyecto</string>
     <string name="list_settings_row_delete_list">Eliminar lista</string>
+    <string name="list_settings_row_delete_project">Eliminar proyecto</string>
     <string name="list_settings_row_description">Descripción</string>
     <string name="list_settings_row_image">Imagen</string>
     <string name="list_settings_row_model">Modelo</string>
@@ -282,6 +287,7 @@
     <string name="list_settings_section_list_id">ID de la lista</string>
     <string name="list_settings_section_name_and_description">Nombre y descripción</string>
     <string name="list_settings_section_project">Proyecto</string>
+    <string name="list_settings_section_project_lists">Listas</string>
     <string name="list_settings_section_recently_completed">Completadas recientemente</string>
     <string name="list_settings_services_credential">Clave (guardada cifrada, no se vuelve a mostrar)</string>
     <string name="list_settings_services_custom">Endpoint personalizado</string>

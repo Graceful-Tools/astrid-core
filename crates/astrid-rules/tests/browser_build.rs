@@ -239,6 +239,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "connectionCatalog",
         // ADEV-535: list settings' layout and the project-source offering, drawn client-side.
         "listSettings",
+        // ADEV-1686: what the Members and AI agent sections hold, for a list and a project.
+        "settingsParts",
         "projectSourceOffering",
         "projectSourceConnectFields",
         // ADEV-709: the project view, drawn client-side beside the board rows.

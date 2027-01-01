@@ -3379,6 +3379,22 @@
       },
       "type": "object"
     },
+    "SettingsFor": {
+      "description": "What the settings are for (ADEV-1686). A list and a project are two sources for one pattern.",
+      "oneOf": [
+        {
+          "enum": [
+            "project"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "list",
+          "description": "Also what a request that does not say is for, as every request before ADEV-1686.",
+          "type": "string"
+        }
+      ]
+    },
     "SourceService": {
       "description": "A service a source may be connected to, as `/api/v1/capabilities` lists it.",
       "properties": {
@@ -6846,7 +6862,7 @@
       "type": "object"
     },
     {
-      "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).",
+      "description": "The tabs, sections and rows of a list's settings, in the order every client draws them —\n[`crate::rows::list_settings::layout`] (ADEV-528). In every build, the browser's too, so web\ndraws the same layout client-side (ADEV-535).\nA project's too, with `settingsFor: \"project\"` (ADEV-1686).",
       "properties": {
         "canEditSettings": {
           "default": false,
@@ -6871,6 +6887,39 @@
         "listKind": {
           "$ref": "#/$defs/ListKind",
           "default": "regular"
+        },
+        "settingsFor": {
+          "$ref": "#/$defs/SettingsFor",
+          "default": "list"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "description": "What is inside the Members and AI agent sections of those settings: people, shared agents,\nthe reader's own agents, which agents are alive — [`crate::rows::list_settings::parts`]\n(ADEV-1686).",
+      "properties": {
+        "canEditSettings": {
+          "default": false,
+          "type": "boolean"
+        },
+        "canEditTasks": {
+          "default": false,
+          "type": "boolean"
+        },
+        "kind": {
+          "const": "settingsParts",
+          "type": "string"
+        },
+        "listKind": {
+          "$ref": "#/$defs/ListKind",
+          "default": "regular"
+        },
+        "settingsFor": {
+          "$ref": "#/$defs/SettingsFor",
+          "default": "list"
         }
       },
       "required": [

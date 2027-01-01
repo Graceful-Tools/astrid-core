@@ -127,6 +127,7 @@ pub struct WireModels {
     settings_tab: astrid_rules::rows::list_settings::SettingsTab,
     settings_section: astrid_rules::rows::list_settings::SettingsSection,
     settings_row: astrid_rules::rows::list_settings::SettingsRow,
+    settings_part: astrid_rules::rows::list_settings::SettingsPart,
     sources_offering: astrid_rules::rows::list_settings::SourcesOffering,
     connect_fields: astrid_rules::rows::list_settings::ConnectFields,
     reminder_pick: astrid_rules::rows::reminder_picks::ReminderPick,
@@ -291,6 +292,7 @@ mod tests {
             "SettingsTab",
             "SettingsSection",
             "SettingsRow",
+            "SettingsPart",
             "SourcesOffering",
             "ConnectFields",
         ] {

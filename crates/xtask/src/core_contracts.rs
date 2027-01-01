@@ -7932,6 +7932,7 @@ fn sections(ids: &[&str]) -> Value {
 /// The list-settings layout every client draws (ADEV-528).
 fn list_settings_cases() -> Vec<Case> {
     let rule = "rows::list_settings";
+    let parts_rule = "rows::list_settings::parts";
     let all_tabs = ["filters", "members", "insights", "admin", "projectAgents"];
     let admin = [
         "nameAndDescription",
@@ -8050,6 +8051,92 @@ fn list_settings_cases() -> Vec<Case> {
                 { "id": "goals" }, { "id": "aiAgent" }, { "id": "agentPolicy" },
             ] }] })),
         ),
+        // ── The same layout for a project (ADEV-1686) ───────────────────────────────────────
+        case(
+            "for-a-project/the-lists-tabs-without-filters-and-insights",
+            rule,
+            settings(json!({ "settingsFor": "project" })),
+            ok(json!({ "tabs": [
+                { "id": "members", "titleKey": "list_settings.tab.members" },
+                { "id": "admin", "titleKey": "list_settings.tab.admin", "sections": [
+                    { "id": "nameAndDescription", "rows": [{ "id": "name" }] },
+                    { "id": "appearance", "rows": [{ "id": "color" }] },
+                    { "id": "projectLists", "rows": [{ "id": "projectLists", "operations": ["add", "remove"] }] },
+                    { "id": "dangerZone", "rows": [{ "id": "deleteProject", "kind": "destructiveAction" }] },
+                ] },
+                { "id": "projectAgents", "titleKey": "list_settings.tab.project_agents", "sections": [
+                    { "id": "project", "rows": [{ "id": "projectKey" }] },
+                    { "id": "boardColumns" }, { "id": "boardRows" },
+                    { "id": "goals", "rows": [{ "id": "goals" }, { "id": "guardrails" }] },
+                    { "id": "connectedServices" }, { "id": "ideas" },
+                    { "id": "aiAgent", "rows": [{ "id": "model" }, { "id": "repository" }] },
+                    { "id": "agentPolicy" },
+                ] },
+            ] })),
+        ),
+        case(
+            "for-a-project/no-board-no-board-columns-or-rows",
+            rule,
+            settings(json!({ "settingsFor": "project", "hasBoard": false })),
+            ok(json!({ "tabs": [{}, {}, { "sections": sections(&[
+                "project", "goals", "connectedServices", "ideas", "aiAgent", "agentPolicy",
+            ]) }] })),
+        ),
+        case(
+            "for-a-project/somebody-who-cannot-edit-sees-members",
+            rule,
+            settings(json!({ "settingsFor": "project", "canEditSettings": false })),
+            tabs(&["members"]),
+        ),
+        case(
+            "for-a-project/it-is-in-itself-and-never-a-saved-filter",
+            rule,
+            settings(
+                json!({ "settingsFor": "project", "inProject": false, "listKind": "savedFilter" }),
+            ),
+            tabs(&["members", "admin", "projectAgents"]),
+        ),
+        case(
+            "for-a-list/saying-so-changes-nothing",
+            rule,
+            settings(json!({ "settingsFor": "list" })),
+            tabs(&all_tabs),
+        ),
+        case(
+            "parts/a-project-has-people-shared-agents-and-your-own",
+            parts_rule,
+            json!({ "kind": "settingsParts", "settingsFor": "project",
+                "canEditSettings": true, "canEditTasks": true }),
+            ok(json!([
+                { "section": "members", "id": "people", "titleKey": "list_settings.tab.members" },
+                { "section": "members", "id": "sharedAgents", "titleKey": "list_settings.part.shared_agents" },
+                { "section": "members", "id": "ownAgents", "titleKey": "list_settings.part.own_agents" },
+                { "section": "aiAgent", "id": "agentsAlive", "titleKey": "list_settings.part.agents_alive" },
+            ])),
+        ),
+        case(
+            "parts/a-list-has-the-same-and-privacy",
+            parts_rule,
+            json!({ "kind": "settingsParts", "settingsFor": "list",
+                "canEditSettings": true, "canEditTasks": true }),
+            ok(json!([
+                { "id": "people" }, { "id": "sharedAgents" }, { "id": "ownAgents" },
+                { "id": "privacy" }, { "id": "agentsAlive" },
+            ])),
+        ),
+        case(
+            "parts/a-member-of-a-project-brings-their-own-agents",
+            parts_rule,
+            json!({ "kind": "settingsParts", "settingsFor": "project", "canEditTasks": true }),
+            ok(json!([{ "id": "people" }, { "id": "ownAgents" }])),
+        ),
+        case(
+            "parts/a-saved-filter-takes-no-agents-of-your-own",
+            parts_rule,
+            json!({ "kind": "settingsParts", "listKind": "savedFilter",
+                "canEditSettings": true, "canEditTasks": true }),
+            ok(json!([{ "id": "people" }, { "id": "sharedAgents" }, { "id": "privacy" }])),
+        ),
         case(
             "sources/builtin-estimator-is-never-offered-adev-475",
             "rows::list_settings::source_offering",
@@ -8124,7 +8211,8 @@ pub fn list_settings_fixture() -> Result<String, String> {
         list_settings_cases(),
         "crates/astrid-rules/src/rows/list_settings.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/list_settings.rs — core-first (ADEV-528). The tabs, sections and rows of a list's settings, in iOS's order, with keys and kinds rather than English; each client draws them natively. Web asks with filtersAsTab false (its toolbar popover). The source offering is astrid-web hooks/use-project-sources.ts (ADEV-475) as data.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/list_settings.rs — core-first (ADEV-528). The tabs, sections and rows of a list's settings, in iOS's order, with keys and kinds rather than English; each client draws them natively. Web asks with filtersAsTab false (its toolbar popover). The source offering is astrid-web hooks/use-project-sources.ts (ADEV-475) as data. With settingsFor \"project\" the same table answers for a project (ADEV-1686); oneSided is every tab, section, row and part only one of the two has, with the reason.",
+            "oneSided": astrid_rules::rows::list_settings::one_sided(),
         }),
     )
 }

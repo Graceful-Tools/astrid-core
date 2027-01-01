@@ -2188,6 +2188,18 @@
   <data name="list_settings_ideas_switch" xml:space="preserve">
     <value>Definir una política de equilibrio</value>
   </data>
+  <data name="list_settings_part_agents_alive" xml:space="preserve">
+    <value>Agentes en este tablero</value>
+  </data>
+  <data name="list_settings_part_own_agents" xml:space="preserve">
+    <value>Tus agentes</value>
+  </data>
+  <data name="list_settings_part_privacy" xml:space="preserve">
+    <value>Privacidad de lista</value>
+  </data>
+  <data name="list_settings_part_shared_agents" xml:space="preserve">
+    <value>Agentes de IA</value>
+  </data>
   <data name="list_settings_row_board" xml:space="preserve">
     <value>Mostrar como tablero</value>
   </data>
@@ -2199,6 +2211,9 @@
   </data>
   <data name="list_settings_row_delete_list" xml:space="preserve">
     <value>Eliminar lista</value>
+  </data>
+  <data name="list_settings_row_delete_project" xml:space="preserve">
+    <value>Eliminar proyecto</value>
   </data>
   <data name="list_settings_row_description" xml:space="preserve">
     <value>Descripción</value>
@@ -2262,6 +2277,9 @@
   </data>
   <data name="list_settings_section_project" xml:space="preserve">
     <value>Proyecto</value>
+  </data>
+  <data name="list_settings_section_project_lists" xml:space="preserve">
+    <value>Listas</value>
   </data>
   <data name="list_settings_section_recently_completed" xml:space="preserve">
     <value>Completadas recientemente</value>
