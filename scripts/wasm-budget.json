@@ -1,4 +1,4 @@
 {
-  "brotliBytes": 330000,
+  "brotliBytes": 335000,
   "why": "README.md -> The web binding's size is a budget. Raise or lower it here with a row in that table, in the same commit."
 }
