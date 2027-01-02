@@ -9,26 +9,25 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser's rules are `agentIdentity`, `agentNotConnected`, `agentRowStatus`, `agentRows`,
-`agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
-client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: the board's column
-headers ask it client-side), `boardMove`,
-`boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `emptyState` and `surfaceHeader` (ADEV-945), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `projectViewFilterOptions` (ADEV-1448), `filteredLine` (ADEV-1706) and `filteredLineHidden` (ADEV-1751), `identifierFormat`, `identifierLinks`, `identifierParse`,
-`listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
-list settings draw their layout client-side, so they are in no group), `settingsParts` (ADEV-1686: what
-two of its sections hold), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment
-composer asks it client-side, so it is in no group), `rows`, `searchParse`, `selection` and
-`selectionPlan` (ADEV-696: bulk selection extends and plans client-side), `rowSwipe` (ADEV-1100:
-a phone or tablet row asks its swipe actions), `listOpening` (ADEV-1240: which view a chosen list
-opens in), `liveConnection` and `liveResume` (ADEV-1673: when the page closes its live-updates
-connection, and what it asks on return), `astridReply` (ADEV-1292: who answers a chat message as Astrid),
-`personalAgentName`, `personalAgentPicker`, `personalAgentWorkFrom`, `mayGiveWork` and `mayAddAgent`
-(ADEV-1376: the "who" picker and a personal agent's settings ask them client-side), `listRoster`,
-`projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture` (ADEV-1579: the
-Membership tab draws them client-side), `smartParse` and
-`theme`. `rules::kinds()` lists a build's vocabulary and the binding exports it as `kinds()`;
-`check-wasm-packages.mjs` asserts both packages' lists. A rule can join the browser later by naming
-its group in `astrid-rules-wasm`'s features, at the cost in §2.
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser answers 37 rules, the ones web's
+client-side code asks (ADEV-1794): `agentIdentity`, `agentRowStatus`, `agentRows`, `agentSection` and
+`connectionCatalog` (ADEV-441: the Agents & Connections page), `astridReply` (ADEV-1292), `board`,
+`boardColumnSymbol` (ADEV-512), `commentAttachMenu` (ADEV-755), `composer` (ADEV-943), `copyOnly` and
+`quickAddDefaults` (ADEV-944), `emptyState` and `surfaceHeader` (ADEV-945), `filteredLine` (ADEV-1706)
+and `filteredLineHidden` (ADEV-1751), `listAccess`, `listFilterOptions` (ADEV-1053), `listOpening`
+(ADEV-1240), `listRoster`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture`
+(ADEV-1579: the Membership tab), `listSettings`, `projectSourceOffering` and
+`projectSourceConnectFields` (ADEV-535), `listToggles` and `repeatOptions` (ADEV-1189),
+`projectView` and `projectViewNewTask` (ADEV-709), `projectViewFilterOptions` (ADEV-1448),
+`replyHandBack` (ADEV-399), `rows`, `selection` and `selectionPlan` (ADEV-696), `settingsParts`
+(ADEV-1686) and `smartParse`. `rules::kinds()` lists a build's vocabulary and the binding exports it
+as `kinds()`; `tests/browser_build.rs` and `check-wasm-packages.mjs` assert the lists.
+
+**A rule joins the browser build in the change that gives it a caller in web's client, not before.**
+Move its gate in `rules.rs` from `rules-shell` to `rules-browser-shell`, add it to the two lists, and
+record its cost in the README's size table. 35 rules had joined ahead of a caller that never came, or
+kept their place after web went another way, and every page load paid 53,403 bytes for them
+(ADEV-1794). They still answer in the native clients and the Node package.
 
 ## 1. What the door is, and who reads it
 
@@ -183,3 +182,40 @@ the browser.**
    the browser answers 43 rules. Cost: +21,201 brotli (249,735 → 270,936), +149,919 raw; the
    budget moved 252,000 → 275,000 (README → size table). The other `rules-shell` rules stay out.
 4. ~~`rows` (§4.1), then whatever else the 150,000 still needs.~~ Not taken: Jon accepted ~187 KB on 2026-11-17 so `rows` stays for web's list pipeline.
+6. **Only what web asks (ADEV-1794).** 334,409 → 268,155 brotli. `projectView` had brought the second
+   `TaskList` decoder of slice 1 back (−12,851), and 35 rules nothing in web's client asks moved to
+   `rules-shell` (−53,403), seven of them from slice 5. Budget 335,000 → 273,000.
+
+## 7. One file or two (ADEV-1794)
+
+Web's app shell shows its loading state until `listAccess` can answer, so the question is whether to
+send permissions first and the other 36 rules after. **Decision, 2027-01-02: one file for now.**
+
+Measured on astrid-web's production build in Chromium, signed in, at 1.6 Mbit/s with 150 ms round trips
+and a CPU slowed 4×, the module served as brotli; median of three, navigation → shell drawn:
+
+| | first visit | repeat visit |
+|---|---:|---:|
+| the module web ships today (330,441 bytes) | 5,878 ms | 1,115 ms |
+| the same, 62,286 bytes larger | 6,178 ms | 1,148 ms |
+| the same, 209,941 bytes larger | 6,882 ms | 1,104 ms |
+| the same, its download started with the HTML | 5,528 ms | 1,096 ms |
+
+So each kilobyte costs a slow first visit about 4.8 ms, and a repeat visit nothing: the module comes
+from the browser's cache. This trim is worth about 0.3 s. Those are estimates from the slope. The
+trimmed module itself is measured when web pins it.
+
+A permissions-only build is **58,214 bytes** brotli (197,033 raw), so a split would draw the shell
+about 1.0 s sooner on such a first visit. Against it:
+
+- It helps only a first visit, or the first after web pins a new core. Repeat visits gain nothing.
+- Everybody downloads 58 KB more in total, and runs two modules with two memories.
+- The shell would draw before its other rules can answer. Most have a TypeScript copy to use meanwhile,
+  but those copies are being retired, and a split would need them for good. The add-task bar has none,
+  so it would be drawn plain and then change.
+- Cheaper time is still on the table, in web alone: about 0.35 s by starting the download with the
+  HTML, and up to 0.55 s between the module compiling and the shell drawing, when web's loader fetches
+  its adapters one after another instead of beside the module.
+
+Ask again once web has done those and the first visit is still too slow; the numbers above are then the
+case for it.

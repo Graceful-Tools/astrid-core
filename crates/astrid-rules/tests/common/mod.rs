@@ -67,6 +67,16 @@ pub fn no_failures(fixture: &str, failures: &[String]) {
     );
 }
 
+/// Whether the build under test carries the rule `request` asks for. The full build carries every
+/// rule, so there a missing one still fails its case; the browser build leaves out the rules web's
+/// client never asks (ADEV-1794), and a fixture that mixes both skips only those cases.
+pub fn in_this_build(request: &serde_json::Value) -> bool {
+    cfg!(feature = "rules-shell")
+        || astrid_rules::rules::kinds()
+            .iter()
+            .any(|kind| request["kind"] == *kind)
+}
+
 /// Ask the stateless door, and insist it answered.
 ///
 /// Every contract fixture whose rule the door exposes is driven through here rather than through

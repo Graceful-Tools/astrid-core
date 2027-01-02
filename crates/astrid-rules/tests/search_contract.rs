@@ -52,6 +52,7 @@ fn every_query_parses_as_web_parses_it() {
 /// The rules door (`searchParse`) — what astrid-web's server calls through WebAssembly — answers
 /// every fixture query exactly as web does: the parse field for field, and `isEmpty` beside it.
 #[test]
+#[cfg(feature = "rules-shell")]
 fn the_rules_door_answers_every_query_as_web_does() {
     let fixture: serde_json::Value = serde_json::from_str(FIXTURE).expect("the fixture parses");
     let queries = fixture["queries"].as_array().expect("queries");

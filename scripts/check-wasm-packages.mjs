@@ -69,21 +69,14 @@ for (const [name, pkg] of [['node', nodePkg], ['web', webPkg]]) {
 // code calls, and says which through kinds(). The node package keeps every rule, since astrid-web's
 // server answers all of them.
 const browserKinds = [
-  'agentIdentity', 'agentNotConnected', 'agentRowStatus', 'agentRows', 'agentSection',
-  'commentAccess', 'commentAttachMenu', 'emptyState', 'surfaceHeader', 'connectionCatalog', 'board', 'boardColumnSymbol', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'identifierFormat',
-  'identifierLinks', 'identifierParse', 'listAccess', 'listSettings', 'manualOrder', 'palette',
-  'projectGoalDirection', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
-  'projectViewDrop', 'projectViewNewTask', 'reminderSnooze',
-  'replyHandBack', 'rowSwipe', 'rows', 'searchParse', 'selection', 'selectionPlan', 'smartParse', 'theme',
-  // ADEV-955: a card's attention and a row's board status pill, asked while they draw.
-  'taskAttention', 'boardStatus',
-  // ADEV-944: the shell rules web used to re-decide in TypeScript (`rules-browser-shell`).
-  'copyOnly', 'detailLayout', 'leadingPicker', 'listChips', 'listDefaultPicks', 'nesting',
-  'quickAddDefaults', 'shortcut', 'sidebar',
+  'agentIdentity', 'agentRowStatus', 'agentRows', 'agentSection',
+  'commentAttachMenu', 'emptyState', 'surfaceHeader', 'connectionCatalog', 'board', 'boardColumnSymbol',
+  'listAccess', 'listSettings', 'projectSourceConnectFields', 'projectSourceOffering', 'projectView',
+  'projectViewNewTask', 'replyHandBack', 'rows', 'selection', 'selectionPlan', 'smartParse',
+  // ADEV-944: shell rules the page asks too (`rules-browser-shell`).
+  'copyOnly', 'quickAddDefaults',
   // ADEV-943: what the add-task input shows and does on each surface.
   'composer',
-  // ADEV-1043: which Done-since periods a picker offers, the week start and the period starts.
-  'viewOptions',
   // ADEV-1053: the list Sort & Filters sheet. ADEV-1448: a project's.
   'listFilterOptions', 'projectViewFilterOptions',
   // ADEV-1706: the "Filtered" line under a header. ADEV-1751: whether a hidden one still is.
@@ -95,16 +88,21 @@ const browserKinds = [
   'settingsParts',
   // ADEV-1240: which view a chosen list opens in.
   'listOpening',
-  // ADEV-1673: when the page closes its live-updates connection, and what it asks on return.
-  'liveConnection', 'liveResume',
   // ADEV-1292: who answers a chat message as Astrid.
   'astridReply',
-  // ADEV-1376: personal agents, their names and who may give them work.
-  'personalAgentName', 'personalAgentPicker', 'personalAgentWorkFrom', 'mayGiveWork', 'mayAddAgent',
   // ADEV-1579: the people in a project, drawn client-side in the Membership tab.
-  'listRoster', 'projectPeople', 'projectPeopleChange', 'projectAccessChange', 'projectDeparture',
+  'listRoster', 'projectPeopleChange', 'projectAccessChange', 'projectDeparture',
 ]
-const serverOnly = ['completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions']
+const serverOnly = [
+  'completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions',
+  // ADEV-1794: in the browser build until nothing in web's client was found to ask them.
+  'agentNotConnected', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'boardStatus', 'commentAccess',
+  'detailLayout', 'identifierFormat', 'identifierLinks', 'identifierParse', 'leadingPicker', 'listChips',
+  'listDefaultPicks', 'liveConnection', 'liveResume', 'manualOrder', 'mayAddAgent', 'mayGiveWork', 'nesting',
+  'palette', 'personalAgentName', 'personalAgentPicker', 'personalAgentWorkFrom', 'projectGoalDirection',
+  'projectPeople', 'projectViewDrop', 'reminderSnooze', 'rowSwipe', 'searchParse', 'shortcut', 'sidebar',
+  'taskAttention', 'theme', 'viewOptions',
+]
 const webKinds = [...webPkg.kinds()]
 expect(JSON.stringify(webKinds) === JSON.stringify([...browserKinds].sort()),
   `web/ must list exactly the browser's rules: ${JSON.stringify(webKinds)}`)

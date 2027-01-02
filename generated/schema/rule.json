@@ -6263,7 +6263,7 @@
       "type": "object"
     },
     {
-      "description": "What one person may do with one comment — [`crate::comment_permissions::access`]\n(ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system\ncomment. In every build: the browser's comment menu asks it.",
+      "description": "What one person may do with one comment — [`crate::comment_permissions::access`]\n(ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system\ncomment. Not in the browser build.",
       "properties": {
         "commentAuthorId": {
           "default": null,
@@ -6332,7 +6332,7 @@
       "type": "object"
     },
     {
-      "description": "Why a card is in front of a person — [`crate::attention::task_attention`] (ADEV-955).\nAnswers `{ reason, at }` (`at` an instant or `null`), or `null` when the card carries none.\nIn every build: a card asks it while it draws.",
+      "description": "Why a card is in front of a person — [`crate::attention::task_attention`] (ADEV-955).\nAnswers `{ reason, at }` (`at` an instant or `null`), or `null` when the card carries none.\nNot in the browser build.",
       "properties": {
         "kind": {
           "const": "taskAttention",
@@ -6350,7 +6350,7 @@
     },
     {
       "$ref": "#/$defs/Input4",
-      "description": "The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).\nAnswers `{ kind, name? }`, or `null` when the row draws none. In every build: a row asks it\nwhile it draws.",
+      "description": "The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).\nAnswers `{ kind, name? }`, or `null` when the row draws none. Not in the browser\nbuild.",
       "properties": {
         "kind": {
           "const": "boardStatus",
@@ -7927,7 +7927,7 @@
       "type": "object"
     },
     {
-      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). In every\nbuild: the browser's phone and tablet rows ask it.",
+      "description": "A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers\n`{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). Not in\nthe browser build.",
       "properties": {
         "kind": {
           "const": "rowSwipe",
@@ -7962,7 +7962,7 @@
     },
     {
       "$ref": "#/$defs/Presence",
-      "description": "Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]\n(ADEV-1673). Answers `{ connect, closesInSecs }`. In every build: the browser holds one too.",
+      "description": "Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]\n(ADEV-1673). Answers `{ connect, closesInSecs }`. Not in the browser build.",
       "properties": {
         "kind": {
           "const": "liveConnection",
@@ -7976,7 +7976,7 @@
     },
     {
       "$ref": "#/$defs/Absence",
-      "description": "What to ask the live stream for on connecting again - [`crate::live_updates::resume`]\n(ADEV-1673). Answers `{ sinceMs, readEverything }`. In every build.",
+      "description": "What to ask the live stream for on connecting again - [`crate::live_updates::resume`]\n(ADEV-1673). Answers `{ sinceMs, readEverything }`. Not in the browser build.",
       "properties": {
         "kind": {
           "const": "liveResume",
@@ -8003,7 +8003,7 @@
       "type": "object"
     },
     {
-      "description": "What to call a personal agent - [`crate::personal_agents::name`] (ADEV-1376). Answers\n`{ chosen }`, or a pattern `key` with `owner` and `agent` as its arguments. `people` are the\npeople on the list it is shown on, so two Jons are told apart. In every build, as the four\nrules below are.",
+      "description": "What to call a personal agent - [`crate::personal_agents::name`] (ADEV-1376). Answers\n`{ chosen }`, or a pattern `key` with `owner` and `agent` as its arguments. `people` are the\npeople on the list it is shown on, so two Jons are told apart. Not in the browser build, and\nneither are the four rules below.",
       "properties": {
         "agent": {
           "$ref": "#/$defs/PersonalAgent"
@@ -8153,7 +8153,7 @@
       "type": "object"
     },
     {
-      "description": "Who is on a list, in the Membership tab's two groups, and what the reader may do to each of\nthem - [`crate::project_people::roster`] (ADEV-1579). `list` carries its `project` with the\nproject's people, as [`Rule::ListAccess`] takes it. In every build, as the four below are.",
+      "description": "Who is on a list, in the Membership tab's two groups, and what the reader may do to each of\nthem - [`crate::project_people::roster`] (ADEV-1579). `list` carries its `project` with the\nproject's people, as [`Rule::ListAccess`] takes it. In every build.",
       "properties": {
         "kind": {
           "const": "listRoster",
