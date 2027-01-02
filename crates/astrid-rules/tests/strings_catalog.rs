@@ -307,6 +307,42 @@ fn the_copilot_step_signs_in_with_githubs_command_line_adev1435() {
     }
 }
 
+/// ADEV-1762: picking another agent changes only the command, so a line says which agent the
+/// computer still answers with. The name is an argument, as in the setup steps.
+#[test]
+fn the_still_answers_line_names_the_computers_agent_adev1762() {
+    let json = |name: &str| -> serde_json::Value {
+        serde_json::from_str(&read(&root().join("strings/shared").join(name)))
+            .unwrap_or_else(|err| panic!("strings/shared/{name}: {err}"))
+    };
+    let key = "chat.computer.still_answers";
+    assert_eq!(
+        json("sources.json")["keys"][key]["web"],
+        serde_json::json!(["chat.computer.stillAnswers"])
+    );
+    assert_eq!(
+        json("catalog.json")["keys"][key]["args"],
+        serde_json::json!(["agent"])
+    );
+    let english = json("en.json");
+    assert_eq!(
+        english[key],
+        "Your computer still answers with {agent}. To change that, run the command below on it."
+    );
+    for locale in locales() {
+        let words = json(&format!("{locale}.json"));
+        let word = words[key].as_str().unwrap_or_default();
+        assert!(word.contains("{agent}"), "{locale}: {word:?}");
+        assert!(
+            locale == "en" || word != english[key],
+            "{locale} still says {key} in English"
+        );
+        for agent in ["Claude", "Copilot", "Codex"] {
+            assert!(!word.contains(agent), "{locale} fixes {agent}: {word:?}");
+        }
+    }
+}
+
 /// ADEV-1388: a server whose organization runs the assistant for everyone. The words name the
 /// assistant, which a branded server renames, and nobody's computer or model provider.
 #[test]

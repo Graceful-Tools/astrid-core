@@ -601,6 +601,7 @@
     "chat.computer.install_agent",
     "chat.computer.install_copilot",
     "chat.computer.model_note",
+    "chat.computer.still_answers",
     "chat.computer.which_agent",
     "chat.messages_service.note",
     "chat.messages_service.offline",

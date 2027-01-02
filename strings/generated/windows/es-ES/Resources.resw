@@ -667,6 +667,9 @@
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>Comprueba que tu ordenador está conectado.</value>
   </data>
+  <data name="chat_computer_still_answers" xml:space="preserve">
+    <value>Tu ordenador sigue respondiendo con {0}. Para cambiarlo, ejecuta en él el comando de abajo.</value>
+  </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>Esperando a tu ordenador…</value>
   </data>

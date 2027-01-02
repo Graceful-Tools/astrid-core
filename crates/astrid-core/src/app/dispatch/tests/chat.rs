@@ -607,8 +607,8 @@ async fn adev_1286_the_computers_state_is_one_line_per_conversation() {
             json!({ "state": "offline", "agentName": null }),
         ),
     ] {
-        let computer =
-            json!({ "online": true, "lastSeenAt": "2026-12-27T00:00:00.000Z", "name": "Mac" });
+        let computer = json!({ "online": true, "lastSeenAt": "2026-12-27T00:00:00.000Z",
+                               "name": "Mac", "harness": "claude" });
         let (app, transport) = app_and_transport(StubTransport::new().push_json(
             "/api/v1/chat/computer",
             200,
@@ -644,6 +644,40 @@ async fn adev_1388_the_answer_says_when_the_organizations_service_answers() {
     assert_eq!(answer["value"]["answeredBy"], "service", "{answer}");
     assert_eq!(answer["value"]["enabled"], false);
     assert_eq!(answer["value"]["status"]["state"], "waiting");
+}
+
+/// The agent the computer answers with reaches the shell, so the "Which agent" picker can start
+/// on it. Null until a computer has said one, and on a server from before the field.
+#[tokio::test]
+async fn adev_1762_the_answer_names_the_agent_the_computer_answers_with() {
+    for (computer, harness) in [
+        (
+            json!({ "online": true, "lastSeenAt": "2027-01-02T00:00:00.000Z", "name": "Mac",
+                    "harness": "codex" }),
+            json!("codex"),
+        ),
+        (
+            json!({ "online": false, "lastSeenAt": null, "name": null, "harness": null }),
+            json!(null),
+        ),
+        (
+            json!({ "online": true, "lastSeenAt": "2027-01-02T00:00:00.000Z", "name": "Mac" }),
+            json!(null),
+        ),
+    ] {
+        let app = app_with(StubTransport::new().push_json(
+            "/api/v1/chat/computer",
+            200,
+            json!({ "enabled": true, "computer": computer, "requests": [] }),
+        ));
+        let answer = call(&app, json!({ "kind": "chatComputer" })).await;
+        assert_eq!(answer["ok"], true, "{answer}");
+        assert_eq!(
+            answer["value"]["computer"].get("harness"),
+            Some(&harness),
+            "{answer}"
+        );
+    }
 }
 
 /// A server from before the choice has no such route, which is nobody's computer rather than an

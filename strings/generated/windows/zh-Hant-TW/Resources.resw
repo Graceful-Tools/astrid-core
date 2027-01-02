@@ -667,6 +667,9 @@
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>檢查你的電腦是否已連線。</value>
   </data>
+  <data name="chat_computer_still_answers" xml:space="preserve">
+    <value>你的電腦仍在使用 {0} 回覆。要變更，請在那台電腦上執行下面的指令。</value>
+  </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>正在等待你的電腦…</value>
   </data>

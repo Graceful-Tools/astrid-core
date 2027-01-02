@@ -1920,8 +1920,10 @@ pub enum Command {
         message_id: Option<String>,
         content: String,
     },
-    /// "I run it" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name },
-    /// status }`. `status` is the one line a conversation shows — `{ state, agentName }`, where
+    /// "I run it" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name,
+    /// harness }, status }`. `harness` is the agent that computer answers with (`claude`, `copilot`
+    /// or `codex`), or null while unknown: start the "Which agent" picker on it, and on `claude`
+    /// for null (ADEV-1762). `status` is the one line a conversation shows — `{ state, agentName }`, where
     /// `state` is `waiting`, `working` or `offline` — or null when this person's computer has
     /// nothing open. With `channelId`, that channel's; without, any. Read it when a conversation
     /// opens, on a `chatComputer` change, after a reconnect, and about every 20 seconds while

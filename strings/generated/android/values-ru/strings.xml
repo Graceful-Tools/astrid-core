@@ -89,6 +89,7 @@
     <string name="chat_computer_server_note">Отвечает за секунды. Использует ваш API-ключ.</string>
     <string name="chat_computer_step_run">Создайте учётные данные, затем запустите эту команду на том компьютере и вставьте их, когда она попросит.</string>
     <string name="chat_computer_step_test">Проверьте, что компьютер подключён.</string>
+    <string name="chat_computer_still_answers">Ваш компьютер пока отвечает через %1$s. Чтобы изменить это, запустите на нём команду ниже.</string>
     <string name="chat_computer_waiting">Ожидаем ваш компьютер…</string>
     <string name="chat_computer_which_agent">Какой агент</string>
     <string name="chat_hide_messages">Скрыть сообщения</string>

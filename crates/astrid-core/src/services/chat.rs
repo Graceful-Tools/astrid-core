@@ -495,6 +495,9 @@ pub struct Computer {
     pub online: bool,
     pub last_seen_at: Option<String>,
     pub name: Option<String>,
+    /// The agent it answers with: `claude`, `copilot` or `codex`. Null until it has said one, and
+    /// on a server from before the field (ADEV-1762).
+    pub harness: Option<String>,
 }
 
 /// Where a message is while the sender's own computer answers it.

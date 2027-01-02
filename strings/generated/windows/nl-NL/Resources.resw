@@ -667,6 +667,9 @@
   <data name="chat_computer_step_test" xml:space="preserve">
     <value>Controleer of je computer verbonden is.</value>
   </data>
+  <data name="chat_computer_still_answers" xml:space="preserve">
+    <value>Je computer antwoordt nog met {0}. Voer daar de opdracht hieronder uit om dat te wijzigen.</value>
+  </data>
   <data name="chat_computer_waiting" xml:space="preserve">
     <value>Wachten op je computer…</value>
   </data>
