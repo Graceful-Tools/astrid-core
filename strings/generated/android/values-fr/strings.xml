@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">À échéance ce mois-ci</string>
     <string name="filtered_due_this_week">À échéance cette semaine</string>
     <string name="filtered_due_today">À échéance aujourd’hui</string>
+    <string name="filtered_hide">Masquer</string>
+    <string name="filtered_hide_sentence">Masquer la ligne des filtres</string>
     <string name="filtered_label">Filtré :</string>
     <string name="filtered_more">%1$s + %2$s autres</string>
     <string name="filtered_priority_high">Priorité haute</string>

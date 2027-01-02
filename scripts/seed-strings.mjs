@@ -269,7 +269,7 @@ const AUTHORED = {
   'list_settings.part.agents_alive': 'Agents on this board',
   'list_settings.part.privacy': 'List privacy',
   // The "Filtered" line (ADEV-1706): phrases that stand alone, away from the sheet's group titles.
-  // New words but for "Clear", which every catalog has.
+  // New words but for "Clear" and "Hide", which web has.
   'filtered.label': 'Filtered:',
   'filtered.two': '{first}, {second}',
   'filtered.more': '{first} + {count} more',
@@ -278,6 +278,8 @@ const AUTHORED = {
   'filtered.sentence.more': 'Filters are on: {first} and {count} more.',
   'filtered.clear': 'Clear',
   'filtered.clear_sentence': 'Clear filters',
+  'filtered.hide': 'Hide',
+  'filtered.hide_sentence': 'Hide the filter line',
   'filtered.completion.all': 'To-do + all Done',
   'filtered.assignee.me': 'Assigned to me',
   'filtered.assignee.others': 'Assigned to others',

@@ -2072,6 +2072,9 @@
           },
           "type": "array"
         },
+        "hide": {
+          "$ref": "#/$defs/HideLine"
+        },
         "labelKey": {
           "description": "\"Filtered:\", drawn bold.",
           "type": "string"
@@ -2100,7 +2103,8 @@
       "required": [
         "labelKey",
         "filters",
-        "sentenceKey"
+        "sentenceKey",
+        "hide"
       ],
       "type": "object"
     },
@@ -2417,6 +2421,51 @@
       "required": [
         "reviewAtBreachProbability",
         "refuseAtBreachProbability"
+      ],
+      "type": "object"
+    },
+    "HiddenLine": {
+      "description": "Whether a line that was hidden still is.",
+      "properties": {
+        "hidden": {
+          "type": "boolean"
+        },
+        "remember": {
+          "description": "What to keep for this view from now on, in place of what was handed in. Empty: keep nothing.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "hidden",
+        "remember"
+      ],
+      "type": "object"
+    },
+    "HideLine": {
+      "description": "The line's Hide.",
+      "properties": {
+        "remember": {
+          "description": "What the shell keeps for this view after a tap, and hands back as `hidden`. Each is one\nfilter and its value; a shell stores them and reads nothing in them.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sentenceKey": {
+          "description": "What a screen reader says for the button.",
+          "type": "string"
+        },
+        "titleKey": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "titleKey",
+        "sentenceKey",
+        "remember"
       ],
       "type": "object"
     },
@@ -6023,6 +6072,9 @@
     "githubApp": {
       "$ref": "#/$defs/GithubApp"
     },
+    "hiddenLine": {
+      "$ref": "#/$defs/HiddenLine"
+    },
     "listDefaultPicks": {
       "$ref": "#/$defs/ListDefaultPicks"
     },
@@ -6147,6 +6199,7 @@
     "viewState",
     "filterOptions",
     "filteredLine",
+    "hiddenLine",
     "listPicks",
     "listToggles",
     "listDefaultPicks",

@@ -7053,6 +7053,41 @@
       "type": "object"
     },
     {
+      "description": "Whether a \"Filtered\" line somebody hid stays hidden, and what to remember now —\n[`crate::rows::filtered_line::hidden`] (ADEV-1751). `hidden` is what the shell kept from the\nline's `hide.remember`, or from this rule's last answer. `list` and `live` are as for\n[`Rule::FilteredLine`]. It takes no view, because one Hide is for the list and its board.",
+      "properties": {
+        "hidden": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "filteredLineHidden",
+          "type": "string"
+        },
+        "list": {
+          "$ref": "#/$defs/TaskList"
+        },
+        "live": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TaskList"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "kind",
+        "list",
+        "hidden"
+      ],
+      "type": "object"
+    },
+    {
       "description": "The board's Done-since periods, the week they count in and, given the person's local\n`today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and\nfilter option sets are `listFilterOptions`.",
       "properties": {
         "doneSince": {

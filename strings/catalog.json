@@ -117,6 +117,8 @@
     "filtered.due.this_month": {},
     "filtered.due.this_week": {},
     "filtered.due.today": {},
+    "filtered.hide": {},
+    "filtered.hide_sentence": {},
     "filtered.label": {},
     "filtered.more": {
       "args": [

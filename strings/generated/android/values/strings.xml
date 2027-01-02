@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">Due this month</string>
     <string name="filtered_due_this_week">Due this week</string>
     <string name="filtered_due_today">Due today</string>
+    <string name="filtered_hide">Hide</string>
+    <string name="filtered_hide_sentence">Hide the filter line</string>
     <string name="filtered_label">Filtered:</string>
     <string name="filtered_more">%1$s + %2$s more</string>
     <string name="filtered_priority_high">High priority</string>

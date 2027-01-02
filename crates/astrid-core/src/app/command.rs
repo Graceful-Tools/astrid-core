@@ -1812,6 +1812,16 @@ pub enum Command {
         #[serde(default)]
         view: astrid_rules::surface_header::View,
     },
+    /// Whether a "Filtered" line somebody hid stays hidden, and what to remember now (ADEV-1751) —
+    /// the `filteredLineHidden` rule, asked of what the cache holds. `hidden` is what the shell kept
+    /// from the line's `hide.remember`, or from this command's last answer.
+    FilteredLineHidden {
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        list_id: Option<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        project_id: Option<String>,
+        hidden: Vec<String>,
+    },
     /// A tap on that line's Clear: does what the line says it does, wherever those filters are
     /// kept. Writes nothing where no Clear is offered. Answers the line that is left, or `null`.
     ClearFilters {

@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">In scadenza questo mese</string>
     <string name="filtered_due_this_week">In scadenza questa settimana</string>
     <string name="filtered_due_today">In scadenza oggi</string>
+    <string name="filtered_hide">Nascondi</string>
+    <string name="filtered_hide_sentence">Nascondi la riga dei filtri</string>
     <string name="filtered_label">Filtrato:</string>
     <string name="filtered_more">%1$s + altri %2$s</string>
     <string name="filtered_priority_high">Priorità alta</string>

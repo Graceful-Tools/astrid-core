@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">이번 달 마감</string>
     <string name="filtered_due_this_week">이번 주 마감</string>
     <string name="filtered_due_today">오늘 마감</string>
+    <string name="filtered_hide">숨기기</string>
+    <string name="filtered_hide_sentence">필터 줄 숨기기</string>
     <string name="filtered_label">필터 적용됨:</string>
     <string name="filtered_more">%1$s + %2$s개 더</string>
     <string name="filtered_priority_high">높은 우선순위</string>

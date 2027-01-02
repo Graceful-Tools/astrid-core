@@ -298,6 +298,8 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         "projectViewFilterOptions",
         // ADEV-1706: the "Filtered" line, drawn beside it.
         "filteredLine",
+        // ADEV-1751: whether one that was hidden still is.
+        "filteredLineHidden",
     ];
     // ADEV-944: the shell rules web re-decided in TypeScript. `astrid-rules-wasm` turns the
     // feature on for the browser; a build of this crate without it refuses all nine by name.

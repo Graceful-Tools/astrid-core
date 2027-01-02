@@ -656,6 +656,16 @@ pub enum Rule {
         #[serde(default)]
         custom_states: Option<serde_json::Value>,
     },
+    /// Whether a "Filtered" line somebody hid stays hidden, and what to remember now —
+    /// [`crate::rows::filtered_line::hidden`] (ADEV-1751). `hidden` is what the shell kept from the
+    /// line's `hide.remember`, or from this rule's last answer. `list` and `live` are as for
+    /// [`Rule::FilteredLine`]. It takes no view, because one Hide is for the list and its board.
+    FilteredLineHidden {
+        list: Box<crate::model::TaskList>,
+        #[serde(default)]
+        live: Option<Box<crate::model::TaskList>>,
+        hidden: Vec<String>,
+    },
     /// The board's Done-since periods, the week they count in and, given the person's local
     /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
     /// filter option sets are `listFilterOptions`.
@@ -2027,6 +2037,9 @@ pub fn run(rule: Rule) -> Response {
                 columns: &crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists),
             },
         )),
+        Rule::FilteredLineHidden { list, live, hidden } => Response::ok(
+            crate::rows::filtered_line::hidden(&list, live.as_deref(), &hidden),
+        ),
         Rule::ProjectViewFilterOptions {
             project_id,
             saved_list_ids,

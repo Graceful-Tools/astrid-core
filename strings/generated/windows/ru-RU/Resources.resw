@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>Срок сегодня</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>Скрыть строку фильтров</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>Отфильтровано:</value>
   </data>

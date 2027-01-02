@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">本月到期</string>
     <string name="filtered_due_this_week">本周到期</string>
     <string name="filtered_due_today">今天到期</string>
+    <string name="filtered_hide">隐藏</string>
+    <string name="filtered_hide_sentence">隐藏筛选栏</string>
     <string name="filtered_label">已筛选：</string>
     <string name="filtered_more">%1$s + 另外 %2$s 项</string>
     <string name="filtered_priority_high">高优先级</string>

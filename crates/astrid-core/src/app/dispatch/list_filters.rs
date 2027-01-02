@@ -28,6 +28,14 @@ pub(super) async fn run(app: &App, command: Command) -> Response {
                 .unwrap_or_else(Response::failed),
             Err(failure) => Response::failed(failure),
         },
+        Command::FilteredLineHidden {
+            list_id,
+            project_id,
+            hidden,
+        } => match Surface::of(list_id, project_id).and_then(|surface| saved_view(app, &surface)) {
+            Ok(view) => Response::ok(rows::filtered_line::hidden(&view, None, &hidden)),
+            Err(failure) => Response::failed(failure),
+        },
         Command::ClearFilters {
             list_id,
             project_id,
@@ -123,6 +131,28 @@ impl Surface {
     }
 }
 
+/// The view `surface` is saved with, in a list's shape, as the "Filtered" line reads it.
+fn saved_view(app: &App, surface: &Surface) -> Result<crate::model::TaskList, Failure> {
+    let id = match surface {
+        Surface::List(id) => id,
+        Surface::Project(id) => return Ok(super::board::saved_project_view(app, id)?.as_list()),
+    };
+    let mut list = held_list(app, id)?;
+    if id == crate::filters::my_tasks::VIRTUAL_ID {
+        // The sheet can show one priority; the line names every one that is on.
+        let chosen = app
+            .context
+            .account()
+            .my_tasks_preferences()?
+            .filter_priority;
+        if !chosen.is_empty() {
+            let chosen: Vec<String> = chosen.iter().map(i64::to_string).collect();
+            list.filter_priority = Some(chosen.join(","));
+        }
+    }
+    Ok(list)
+}
+
 /// The "Filtered" line over `surface`, from what the cache holds. The rule is
 /// [`rows::filtered_line`]; only where each surface keeps its filters is known here.
 fn filtered_line(
@@ -132,24 +162,9 @@ fn filtered_line(
 ) -> Result<Option<rows::filtered_line::FilteredLine>, Failure> {
     let all = app.context.lists().all()?;
     // A project's "Also in" names its own lists; a list's, every list.
-    let (list, project_lists, project_id) = match surface {
-        Surface::List(id) => {
-            let mut list = held_list(app, id)?;
-            if id == crate::filters::my_tasks::VIRTUAL_ID {
-                // The sheet can show one priority; the line names every one that is on.
-                let chosen = app
-                    .context
-                    .account()
-                    .my_tasks_preferences()?
-                    .filter_priority;
-                if !chosen.is_empty() {
-                    let chosen: Vec<String> = chosen.iter().map(i64::to_string).collect();
-                    list.filter_priority = Some(chosen.join(","));
-                }
-            }
-            let project_id = list.project_id.clone();
-            (list, None, project_id)
-        }
+    let list = saved_view(app, surface)?;
+    let (project_lists, project_id) = match surface {
+        Surface::List(_) => (None, list.project_id.clone()),
         Surface::Project(id) => {
             let saved = super::board::saved_project_view(app, id)?;
             let rows: Vec<crate::model::TaskList> =
@@ -157,7 +172,7 @@ fn filtered_line(
                     .into_iter()
                     .cloned()
                     .collect();
-            (saved.as_list(), Some(rows), Some(id.clone()))
+            (Some(rows), Some(id.clone()))
         }
     };
     let columns = super::board::board_columns_with_rows(app, project_id.as_deref(), &all);

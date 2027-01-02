@@ -218,11 +218,61 @@ async fn adev_1706_clear_on_a_project_patches_its_saved_view() {
     assert_eq!(sent, [json!({ "filterPriority": "all" })]);
 }
 
+/// ADEV-1751: what a shell kept from the line's Hide is asked about where each surface keeps its
+/// filters: a list, My Tasks with every priority it holds, and a project.
+#[tokio::test]
+async fn adev_1751_a_hidden_line_is_asked_about_on_every_surface() {
+    let app = app_with(StubTransport::new());
+    store_list(
+        &app,
+        json!({ "id": "l1", "name": "Work", "filterPriority": "2" }),
+    );
+    call(
+        &app,
+        json!({ "kind": "setMyTasksFilters", "filterPriority": [2, 3] }),
+    )
+    .await;
+    app.store
+        .set_metadata(
+            "project-board-view.p1",
+            &json!({ "sortBy": "when", "filterDueDate": "today" }).to_string(),
+        )
+        .expect("keeps");
+
+    for (id, surface) in [
+        ("listId", "l1"),
+        ("listId", "virtual:my-tasks"),
+        ("projectId", "p1"),
+    ] {
+        let line = call(&app, json!({ "kind": "filteredLine", id: surface })).await;
+        let remember = line["value"]["hide"]["remember"].clone();
+        let filters = line["value"]["filters"].as_array().expect("filters").len();
+        assert_eq!(remember.as_array().expect("a list").len(), filters);
+
+        let ask = |hidden: serde_json::Value| {
+            call(
+                &app,
+                json!({ "kind": "filteredLineHidden", id: surface, "hidden": hidden }),
+            )
+        };
+        assert_eq!(
+            ask(remember.clone()).await["value"],
+            json!({ "hidden": true, "remember": remember }),
+            "{surface}"
+        );
+        assert_eq!(
+            ask(json!(["filterRepeating=daily"])).await["value"],
+            json!({ "hidden": false, "remember": [] }),
+            "{surface}"
+        );
+    }
+}
+
 /// Both ids, or neither, is a mistake in the shell, and a list that is gone says so.
 #[tokio::test]
 async fn adev_1706_the_surface_is_one_list_or_one_project() {
     let app = app_with(StubTransport::new());
-    for kind in ["filteredLine", "clearFilters"] {
+    for kind in ["filteredLine", "filteredLineHidden", "clearFilters"] {
         for (fields, error) in [
             (json!({}), "badRequest"),
             (json!({ "listId": "l1", "projectId": "p1" }), "badRequest"),
@@ -230,6 +280,9 @@ async fn adev_1706_the_surface_is_one_list_or_one_project() {
         ] {
             let mut request = fields;
             request["kind"] = json!(kind);
+            if kind == "filteredLineHidden" {
+                request["hidden"] = json!([]);
+            }
             let answer = call(&app, request).await;
             assert_eq!(answer["error"]["kind"], error, "{answer}");
         }

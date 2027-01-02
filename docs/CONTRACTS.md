@@ -2539,7 +2539,7 @@ Ask it in one of two ways. The answer is the same `FilteredLine` (`wire.json`), 
   where the shell holds some it has not saved. `view` is `list` (the default) or `board`.
 - the command **`filteredLine`** `{ listId | projectId, view? }`, which reads the cache.
 
-The answer is `{ labelKey, filters, textKey?, moreCount?, sentenceKey, clear? }`.
+The answer is `{ labelKey, filters, textKey?, moreCount?, sentenceKey, hide, clear? }`.
 
 - **When it shows.** When any filter narrows the view, as `isFiltered` says, with two exceptions. A
   board does not apply the completion filter, so on a board that one does not count. A saved filter
@@ -2569,6 +2569,30 @@ default. One who chose a sort keeps it, and `changes` holds the default's filter
 
 **When filters hide every task** the line stays, and the empty state ("No matching tasks") has no
 Clear of its own.
+
+**Hide (ADEV-1751).** Every line has `hide`, `{ titleKey, sentenceKey, remember }`. A tap puts the line
+away and leaves the filters on. The shell keeps `remember` for that list, project or My Tasks, on that
+device. While it keeps something for a view, it asks the rule **`filteredLineHidden`**
+`{ list, live?, hidden }` (`list` and `live` as above, `hidden` what it kept), or the command
+**`filteredLineHidden`** `{ listId | projectId, hidden }`. The answer is `{ hidden, remember }`
+(`HiddenLine` in `wire.json`): whether to leave the line out, and what to keep from now on in place of
+what was kept. An empty `remember` means keep nothing.
+
+- **It stays hidden while every filter that is on is one of those remembered.** An added or changed
+  filter brings it back, whoever changed it. A sort never does.
+- **A filter taken off is forgotten**, so adding it again brings the line back. A shell therefore stores
+  `remember` each time it differs from what it kept.
+- **One Hide is for the list view and the board.** The rule takes no `view`, and the completion filter
+  counts on a board though the line does not name it there.
+- **A filter that holds several values** (My Tasks' priorities, board states) is remembered value by
+  value, so taking one value off does not bring the line back.
+- **Left to the shell:** the storage, and showing a hidden line for 8 seconds after a refresh. Ask only
+  once the view's filters have loaded: filters not read yet look like filters taken off, and would be
+  forgotten.
+
+Web (ADEV-1750) and the Apple apps (ADEV-1740) each had this rule first. They differed in two places:
+Apple never forgot a filter taken off, and compared board states as one value. Both follow web here
+(agent, 2027-01-02; Jon can override).
 
 ### The surface header and the empty list (ADEV-945)
 

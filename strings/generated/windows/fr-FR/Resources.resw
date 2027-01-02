@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>À échéance aujourd’hui</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>Masquer la ligne des filtres</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>Filtré :</value>
   </data>

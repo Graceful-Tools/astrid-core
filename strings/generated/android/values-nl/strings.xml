@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">Deze maand verwacht</string>
     <string name="filtered_due_this_week">Deze week verwacht</string>
     <string name="filtered_due_today">Vandaag verwacht</string>
+    <string name="filtered_hide">Verbergen</string>
+    <string name="filtered_hide_sentence">Filterregel verbergen</string>
     <string name="filtered_label">Gefilterd:</string>
     <string name="filtered_more">%1$s + %2$s andere</string>
     <string name="filtered_priority_high">Hoge prioriteit</string>
