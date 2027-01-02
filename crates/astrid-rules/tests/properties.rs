@@ -22,12 +22,12 @@ use std::cell::Cell;
 use std::sync::OnceLock;
 
 use astrid_rules::list_project_moves::ProjectRole;
-use astrid_rules::model::Task;
+use astrid_rules::model::{ListMember, Privacy, Project, ProjectMember, Task, TaskList, User};
 use astrid_rules::permissions::{
-    can_delete_list, can_edit_task, can_edit_tasks, can_manage_list, can_manage_members,
-    can_set_list_default_view, can_view_list, has_explicit_list_role, role_in_list, Access,
-    ListAccess, ListMembership, ListRole, ProjectAccess, ProjectAgent, ProjectList,
-    ProjectListMember, ProjectMembership, UserRef,
+    access_in, access_of, can_delete_list, can_edit_task, can_edit_tasks, can_manage_list,
+    can_manage_members, can_set_list_default_view, can_view_list, has_explicit_list_role,
+    role_in_list, Access, ListAccess, ListMembership, ListRole, ProjectAccess, ProjectAgent,
+    ProjectList, ProjectListMember, ProjectMembership, UserRef,
 };
 use astrid_rules::personal_agents::{may_add, may_give_work, picker, PersonalAgent, WorkFrom};
 use astrid_rules::project_people::{
@@ -738,6 +738,264 @@ fn permissions_raising_a_role_never_removes_an_ability() {
                         pair[1].0
                     );
                 }
+            }
+            Ok(())
+        },
+    );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Joining a list's project (ADEV-1738): `access_in`, from the records a client holds
+// ---------------------------------------------------------------------------------------------
+
+const PROJECTS: [&str; 3] = ["p1", "p2", "p3"];
+
+fn user() -> impl Strategy<Value = User> {
+    (person(), prop::option::of(any::<bool>())).prop_map(|(id, is_ai_agent)| User {
+        is_ai_agent,
+        ..User::new(id)
+    })
+}
+
+/// An owner id as a client holds one: somebody's, empty, or not sent.
+fn owner_id() -> impl Strategy<Value = Option<String>> {
+    prop::sample::select(vec![None, Some("me"), Some("ann"), Some("bob"), Some("")])
+        .prop_map(|id| id.map(str::to_string))
+}
+
+fn list_member() -> impl Strategy<Value = ListMember> {
+    (person(), role_text(), prop::option::of(user())).prop_map(|(user_id, role, user)| ListMember {
+        id: None,
+        list_id: None,
+        user_id,
+        role: role.unwrap_or_default(),
+        created_at: None,
+        updated_at: None,
+        user,
+    })
+}
+
+/// Any list as a client holds it, in one of [`PROJECTS`] or in none.
+fn task_list() -> impl Strategy<Value = TaskList> {
+    (
+        (
+            owner_id(),
+            prop::option::of(user()),
+            prop::sample::select(vec![
+                None,
+                Some(Privacy::Private),
+                Some(Privacy::Shared),
+                Some(Privacy::Public),
+            ]),
+            prop::sample::select(vec![None, Some("collaborative"), Some("copy_only")]),
+            prop::option::of(prop::collection::vec(list_member(), 0..4)),
+        ),
+        (
+            prop::option::of(prop::collection::vec(user(), 0..3)),
+            prop::option::of(prop::collection::vec(user(), 0..3)),
+            prop::sample::select(vec![None, Some("regular"), Some("status")]),
+            prop::option::of(prop::sample::select(PROJECTS.to_vec())),
+        ),
+    )
+        .prop_map(
+            |(
+                (owner_id, owner, privacy, public_type, list_members),
+                (admins, members, list_type, project_id),
+            )| TaskList {
+                owner_id,
+                owner,
+                privacy,
+                public_list_type: public_type.map(str::to_string),
+                list_members,
+                admins,
+                members,
+                list_type: list_type.map(str::to_string),
+                project_id: project_id.map(str::to_string),
+                ..TaskList::new("l", "L")
+            },
+        )
+}
+
+/// The project `id`, with people of its own and lists that have people of theirs.
+fn project_record(id: String) -> impl Strategy<Value = Project> {
+    (
+        owner_id(),
+        prop::option::of(user()),
+        prop::option::of(prop::collection::vec(
+            (person(), role_text(), prop::option::of(user())).prop_map(|(user_id, role, user)| {
+                ProjectMember {
+                    id: None,
+                    project_id: None,
+                    user_id,
+                    role: role.unwrap_or_default(),
+                    created_at: None,
+                    updated_at: None,
+                    user,
+                }
+            }),
+            0..3,
+        )),
+        prop::option::of(prop::collection::vec(task_list(), 0..3)),
+    )
+        .prop_map(move |(owner_id, owner, members, lists)| Project {
+            id: id.clone(),
+            name: "P".into(),
+            description: None,
+            color: None,
+            image_url: None,
+            key: None,
+            owner_id,
+            owner,
+            members,
+            lists: lists.map(|lists| {
+                lists
+                    .into_iter()
+                    .enumerate()
+                    .map(|(index, list)| TaskList {
+                        id: format!("sibling-{index}"),
+                        project_id: Some(id.clone()),
+                        ..list
+                    })
+                    .collect()
+            }),
+            custom_states: None,
+            created_at: None,
+            updated_at: None,
+        })
+}
+
+/// The projects a client holds: any of [`PROJECTS`], each at most once, in any order.
+fn project_records() -> impl Strategy<Value = Vec<Project>> {
+    prop::sample::subsequence(PROJECTS.to_vec(), 0..=PROJECTS.len())
+        .prop_shuffle()
+        .prop_flat_map(|ids| {
+            ids.into_iter()
+                .map(|id| project_record(id.to_string()))
+                .collect::<Vec<_>>()
+        })
+}
+
+/// A list with its own project, and the other projects held beside it.
+fn list_in_its_project() -> impl Strategy<Value = (TaskList, Project, Vec<Project>)> {
+    (
+        task_list(),
+        prop::sample::select(PROJECTS.to_vec()),
+        project_records(),
+    )
+        .prop_flat_map(|(mut list, id, mut others)| {
+            list.project_id = Some(id.to_string());
+            others.retain(|project| project.id != id);
+            (Just(list), project_record(id.to_string()), Just(others))
+        })
+}
+
+fn everybody() -> impl Iterator<Item = &'static str> {
+    PEOPLE.into_iter().chain([STRANGER])
+}
+
+#[test]
+fn permissions_a_project_not_held_leaves_the_lists_own_answer() {
+    check(
+        "permissions: access_in without the list's project answers as the list alone does",
+        (task_list(), project_records(), creator()),
+        |(list, mut projects, creator)| {
+            projects.retain(|project| Some(&project.id) != list.project_id.as_ref());
+            let creator = creator.as_deref();
+            for person in everybody() {
+                prop_assert_eq!(
+                    Access::of(person, creator, &access_in(&list, &projects)),
+                    Access::of(person, creator, &access_of(&list)),
+                    "{}",
+                    person
+                );
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn permissions_other_projects_change_nothing() {
+    check(
+        "permissions: access_in gives nobody anything from a project the list is not in",
+        (list_in_its_project(), any::<prop::sample::Index>()),
+        |((list, own, others), at)| {
+            let alone = access_in(&list, std::slice::from_ref(&own));
+            // Wherever the list's own project sits among them.
+            let mut projects = others;
+            projects.insert(at.index(projects.len() + 1), own);
+            let among = access_in(&list, &projects);
+            for person in everybody() {
+                for creator in everybody().map(Some).chain([None]) {
+                    prop_assert_eq!(
+                        Access::of(person, creator, &among),
+                        Access::of(person, creator, &alone),
+                        "{}",
+                        person
+                    );
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn permissions_joining_the_lists_project_never_removes_an_ability() {
+    check(
+        "permissions: access_in with the list's own project never removes an ability",
+        (list_in_its_project(), creator()),
+        |((list, own, _), creator)| {
+            let creator = creator.as_deref();
+            let joined = access_in(&list, &[own]);
+            for person in everybody() {
+                let before = abilities(person, creator, &access_of(&list));
+                let after = abilities(person, creator, &joined);
+                for (index, (had, has)) in before.iter().zip(after.iter()).enumerate() {
+                    prop_assert!(!had || *has, "{person} lost ability #{index}");
+                }
+            }
+            Ok(())
+        },
+    );
+}
+
+#[test]
+fn permissions_a_seat_on_a_sibling_list_gives_nothing_through_the_join() {
+    check(
+        "permissions: access_in gives nothing to somebody seated only on a sibling list, column or not",
+        (
+            list_in_its_project(),
+            task_list(),
+            list_member(),
+            creator(),
+        ),
+        |((list, mut own, mut projects), mut sibling, seat, creator)| {
+            // `STRANGER` is named nowhere else, so this seat is all they have.
+            sibling.id = "sibling-seated".into();
+            sibling.project_id = list.project_id.clone();
+            sibling
+                .list_members
+                .get_or_insert_default()
+                .push(ListMember {
+                    user_id: STRANGER.into(),
+                    user: seat.user.map(|_| User::new(STRANGER)),
+                    ..seat
+                });
+            own.lists.get_or_insert_default().push(sibling);
+            projects.push(own);
+            let creator = creator.as_deref();
+            for list_type in ["regular", "status"] {
+                let list = TaskList {
+                    list_type: Some(list_type.into()),
+                    ..list.clone()
+                };
+                prop_assert_eq!(
+                    Access::of(STRANGER, creator, &access_in(&list, &projects)),
+                    Access::of(STRANGER, creator, &access_of(&list)),
+                    "{}",
+                    list_type
+                );
             }
             Ok(())
         },
