@@ -1426,7 +1426,7 @@ fn cell(id: &str, task_ids: Value) -> Value {
 
 /// What the multi-list project board draws (AWTD-1676; web AWTD-1660).
 ///
-/// Web's TypeScript is canonical, so every `expect` here is one of web's own test assertions
+/// The rule came from web's TypeScript, so every `expect` here is one of web's own test assertions
 /// (`tests/lib/project-board-rows-awtd-1660.test.ts`) or the Mac's (`ProjectBoardRowsTests`),
 /// written out rather than computed. The last two cases are D67: a list with no board, and a role
 /// the project has no column for. The `rows/default-order-*` cases are ADEV-1278: one default
