@@ -1,6 +1,8 @@
 //! A task row's swipe actions (ADEV-1100, ADEV-1262): replays `contracts/fixtures/row-swipe.json`,
-//! generated here by `cargo xtask gen-core-contracts`, through the stateless door. In every build,
-//! the browser's included: web's phone and tablet rows ask it (ADEV-1089).
+//! generated here by `cargo xtask gen-core-contracts`, through the stateless door. Not in the
+//! browser build: web has no caller (ADEV-1264, ADEV-1794).
+
+#![cfg(feature = "rules-shell")]
 
 mod common;
 

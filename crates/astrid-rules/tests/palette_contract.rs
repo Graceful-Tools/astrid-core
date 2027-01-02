@@ -1,6 +1,8 @@
 //! What the command palette finds besides commands (ADEV-1690): replays
 //! `contracts/fixtures/palette.json`, generated here by `cargo xtask gen-core-contracts`, through
-//! the stateless door. In every build, the browser's included.
+//! the stateless door. Not in the browser build (ADEV-1794).
+
+#![cfg(feature = "rules-shell")]
 
 mod common;
 

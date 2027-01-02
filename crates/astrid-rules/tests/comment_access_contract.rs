@@ -1,7 +1,9 @@
 //! Replays `contracts/fixtures/comment-access.json` through the rules door (ADEV-1022).
 //!
 //! A **core-first** fixture, generated here (`cargo xtask gen-core-contracts`): who may edit and
-//! delete a comment. In every build, the browser's included.
+//! delete a comment. Not in the browser build (ADEV-1794).
+
+#![cfg(feature = "rules-shell")]
 
 use serde::Deserialize;
 

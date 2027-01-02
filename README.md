@@ -126,7 +126,7 @@ nothing.
 ## The web binding's size is a budget
 
 The browser has to **load** `astrid-rules-wasm`, so its compressed size is a product requirement.
-CI's `wasm` job holds it to **335,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
+CI's `wasm` job holds it to **273,000 brotli bytes** (`scripts/wasm-size.mjs`, reading the number from `scripts/wasm-budget.json`), measured on the
 pre-`wasm-bindgen` `wasm`-profile artifact, which is what that job already builds. **The budget
 ratchets down after each saving.** Raising it is allowed; doing either without saying what it
 bought is not.
@@ -135,6 +135,7 @@ Measured on that artifact (task `4d05306d`):
 
 | | raw | gzip | brotli | |
 |---|---:|---:|---:|---|
+| **Only what web asks** | 1,420,619 | 360,310 | **268,155** | ADEV-1794: −66,254 brotli (`main` measured 334,409 on the same machine). Two savings. `projectView` built its stand-in list with `serde_json::from_value`, which compiled a second complete `TaskList` decoder (−12,851). And 35 rules that nothing in web's client-side code asks moved to `rules-shell` (−53,403); native clients and the Node package still answer them. Budget **335,000 → 273,000**: about 4,800 spare, the same headroom as the rows below. Why it is not split in two: [`docs/BROWSER_DOOR.md` §7](docs/BROWSER_DOOR.md). The ratchet still applies |
 | **Filtered line** | 1,922,757 | 460,245 | **330,226** | ADEV-1706: the `filteredLine` rule in the browser build, so web asks the core which filters a header names and what Clear does, instead of deciding it for each surface. CI measured 330,226 on the branch merged with main, 226 over the 330,000 budget; `main` was already close to it, and its own number was not measured, so this rule's share is not known. Budget **330,000 → 335,000**: about 4,800 spare, the same headroom as the rows below. The ratchet still applies |
 | **Project people** | 1,857,913 | not measured | **to confirm on CI** | ADEV-1579: `listRoster`, `projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture` in the browser build, so web's Membership tab asks the core who is on a list, why, and what the reader may do, instead of deciding who has access a second time. `main` measured 1,767,773 raw on the same machine, so this costs 90,140 raw, mostly reading and writing the rules' JSON. Taking the flattened list out of the request saved only 3,495 raw, so it stayed. Budget **310,000 → 330,000**. The ratchet still applies |
 | **Board state filter** | 1,745,006 | 424,639 | **305,755** | ADEV-1448: Board state in Sort & Filters for a list and a project, and the `projectViewFilterOptions` rule in the browser build, so web and every app draw one list of filters from the core instead of adding a filter to each sheet by hand. `main` measured 303,598 on the same machine, 402 under the budget, so this costs 2,157. Budget **304,000 → 310,000**: about 4,200 spare, the same headroom as the row below. The ratchet still applies |
