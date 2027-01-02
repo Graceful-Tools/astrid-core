@@ -590,6 +590,10 @@
         "size": 11,
         "weight": 400
       },
+      "count": {
+        "size": 16,
+        "weight": 400
+      },
       "footnote": {
         "size": 13,
         "weight": 400
@@ -640,6 +644,10 @@
       }
     },
     "compact": {
+      "count": {
+        "size": 11,
+        "weight": 400
+      },
       "detail-body": {
         "size": 13,
         "weight": 400

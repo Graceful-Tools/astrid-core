@@ -3206,6 +3206,21 @@ mod tests {
         );
     }
 
+    /// ADEV-1787: a board column header's count is the size of a list's count in the sidebar, so
+    /// both read one step: iOS's callout on touch, the Mac sidebar's 11 on pointer layouts.
+    #[test]
+    fn a_count_has_one_size_in_the_sidebar_and_the_board_header_adev_1787() {
+        let root = crate::repo_root();
+        let source = std::fs::read_to_string(root.join(SOURCE)).expect("design/tokens.json");
+        let tokens = parse(&source, &core_theme_names()).expect("design/tokens.json is valid");
+        for (density, size) in [("comfortable", 16.0), ("compact", 11.0)] {
+            let count = &tokens.raw["type"][density]["count"];
+            assert_eq!(count["size"].as_f64(), Some(size), "type.{density}.count");
+            assert_eq!(count["weight"].as_f64(), Some(400.0));
+        }
+        assert!(web_css(&tokens).contains("  --astrid-type-comfortable-count-size: 16px;"));
+    }
+
     /// ADEV-839 (task acaf1175): the values the UI convergence audit (ADEV-824) found typed out on
     /// web because the core had no token for them, at the numbers iOS draws (the Mac's for compact).
     #[test]
@@ -3491,7 +3506,16 @@ mod tests {
     fn a_copy_with_no_revision_is_compared_by_content_adev_162() {
         let root = crate::repo_root();
         let (generated, vendored) = ios().files[0];
-        let committed = git_output(&root, &["show", &format!("HEAD:{GENERATED}/{generated}")])
+        // Main's copy, not HEAD's: a branch that changes a token is not on main yet, and failed
+        // here until it merged (ADEV-1787). The order is `compare_anywhere_on_main`'s.
+        let committed = ["origin/main", "main", "HEAD"]
+            .iter()
+            .find_map(|branch| {
+                git_output(
+                    &root,
+                    &["show", &format!("{branch}:{GENERATED}/{generated}")],
+                )
+            })
             .expect("the generated Swift file is committed");
 
         let clean = scratch_client("clean", vendored, &committed);
