@@ -6,6 +6,8 @@
 //! route's. There is no limit on how often: web refused a sixth snooze (D37) until AWTD-1583, so
 //! the sixth step is an ordinary case now.
 
+#![cfg(feature = "rules-shell")]
+
 mod common;
 
 use astrid_rules::model::date;

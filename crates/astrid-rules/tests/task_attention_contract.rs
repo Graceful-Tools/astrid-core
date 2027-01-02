@@ -5,6 +5,8 @@
 //! `floatAttentionFirst`), so web can replay the same file against its TypeScript and the native
 //! clients against the same door.
 
+#![cfg(feature = "rules-shell")]
+
 use serde::Deserialize;
 
 const FIXTURE: &str = include_str!("../../../contracts/fixtures/task-attention.json");

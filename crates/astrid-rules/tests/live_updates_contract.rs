@@ -1,6 +1,8 @@
 //! When the live-updates connection closes, and what is asked on return (ADEV-1673): replays
 //! `contracts/fixtures/live-updates.json`, generated here by `cargo xtask gen-core-contracts`,
-//! through the stateless door. In every build, the browser's included.
+//! through the stateless door. Not in the browser build (ADEV-1794).
+
+#![cfg(feature = "rules-shell")]
 
 mod common;
 

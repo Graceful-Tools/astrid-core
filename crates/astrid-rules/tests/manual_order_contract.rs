@@ -5,6 +5,8 @@
 //! Tasks an arrangement does not name come newest first, as on iOS; that was D33's dispute until
 //! astrid-web adopted it (AWTD-1583), and those cases are ordinary ones now.
 
+#![cfg(feature = "rules-shell")]
+
 mod common;
 
 use serde_json::Value;

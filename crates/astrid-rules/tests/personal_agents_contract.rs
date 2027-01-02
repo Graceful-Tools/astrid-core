@@ -1,6 +1,8 @@
 //! Personal agents (ADEV-1376): replays `contracts/fixtures/personal-agents.json`, generated here by
-//! `cargo xtask gen-core-contracts`, through the stateless door. In every build, the browser's
-//! included. What must hold for any list and any person is in `properties.rs`.
+//! `cargo xtask gen-core-contracts`, through the stateless door. Not in the browser build
+//! (ADEV-1794). What must hold for any list and any person is in `properties.rs`.
+
+#![cfg(feature = "rules-shell")]
 
 mod common;
 

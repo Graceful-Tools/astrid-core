@@ -3,6 +3,8 @@
 //! A **core-first** fixture, generated here (`cargo xtask gen-core-contracts`): a project opens like
 //! a list whose tasks are the tasks of its lists. Every platform replays the same file.
 
+mod common;
+
 use serde::Deserialize;
 
 const FIXTURE: &str = include_str!("../../../contracts/fixtures/project-view.json");
@@ -24,6 +26,9 @@ fn every_project_view_case_answers_as_recorded_adev_709() {
     let fixture: Fixture = serde_json::from_str(FIXTURE).expect("the fixture parses");
     assert!(fixture.cases.len() >= 10, "the fixture lost its cases");
     for case in fixture.cases {
+        if !common::in_this_build(&case.request) {
+            continue;
+        }
         let answer: serde_json::Value =
             serde_json::from_str(&astrid_rules::rules::run_json(&case.request.to_string()))
                 .expect("the door answers JSON");
