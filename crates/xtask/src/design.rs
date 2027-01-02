@@ -3506,7 +3506,16 @@ mod tests {
     fn a_copy_with_no_revision_is_compared_by_content_adev_162() {
         let root = crate::repo_root();
         let (generated, vendored) = ios().files[0];
-        let committed = git_output(&root, &["show", &format!("HEAD:{GENERATED}/{generated}")])
+        // Main's copy, not HEAD's: a branch that changes a token is not on main yet, and failed
+        // here until it merged (ADEV-1787). The order is `compare_anywhere_on_main`'s.
+        let committed = ["origin/main", "main", "HEAD"]
+            .iter()
+            .find_map(|branch| {
+                git_output(
+                    &root,
+                    &["show", &format!("{branch}:{GENERATED}/{generated}")],
+                )
+            })
             .expect("the generated Swift file is committed");
 
         let clean = scratch_client("clean", vendored, &committed);
