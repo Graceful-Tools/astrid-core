@@ -164,10 +164,11 @@ fn usage() {
 
 /// Compares `contracts/fixtures` against a local astrid-web checkout's and fails if they differ.
 ///
-/// The fixtures are GENERATED IN astrid-web, by `scripts/export-contract-fixtures.ts`, and its own
-/// predeploy fails when they are stale. So the question here is not "are these still what web
-/// defines" — web answers that — but "are our copies still web's". That is a comparison, and it
-/// needs no Node.
+/// The fixtures compared are the ones still GENERATED IN astrid-web, by
+/// `scripts/export-contract-fixtures.ts` (the wire, and the rule fixtures not moved here yet), and
+/// its own predeploy fails when they are stale. So the only question here is "are our copies still
+/// web's". That is a comparison, and it needs no Node. It says where a file is made, not who owns
+/// the rule: that is this crate (ADEV-1797).
 ///
 /// This used to run a second exporter that lived in THIS repo, which meant core was checked
 /// against a retired generator while the two copies quietly drifted apart (AWTD-1186).

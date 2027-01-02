@@ -14,9 +14,9 @@ Who uses it, and how:
 | [astrid-windows](https://github.com/Graceful-Tools/astrid-windows) (the first consumer) | the whole core | a C ABI (`crates/astrid-ffi`), pinned by revision |
 | [astrid-android](https://github.com/Graceful-Tools/astrid-android) | the whole core | UniFFI (`core/`, moving onto `crates/astrid-uniffi`), pinned by revision |
 
-astrid-web is also where the rules are **defined**: its TypeScript is canonical and generates the
-fixtures this crate is tested against. The one exception is a case where web disagrees with iOS
-(rule 6).
+**The shared rules are defined here.** A shared rule changes in astrid-core first, then each client
+re-pins (rule 6). astrid-web still generates some of the fixtures this crate is tested against,
+until their generators move here; that is where a file is made, not who owns the rule.
 
 ## How it fits
 
@@ -28,7 +28,7 @@ astrid-android   app/ (Kotlin, Compose)  ──  crates/astrid-uniffi (UniFFI)  
                                                         HTTPS /api/v1/*  ◄─────────┘
                                                         astrid-web (astrid.cc)
                                                           └─ runs astrid-rules as wasm (packages/astrid-rules)
-                                                          └─ generates contracts/fixtures ──▶ here
+                                                          └─ generates the wire fixtures, and for now some rule fixtures ──▶ here
 ```
 
 The core has no platform dependency. A shell hands it two things through traits — a secure
@@ -53,17 +53,16 @@ other: two sites called the `/api/v1`-only rule rule 5 and a third called it rul
 5. **Preserve offline behaviour.** Task, list, comment, chat, attachment and account-settings
    writes journal through the Outbox. A write that is online-only on purpose says so in its
    service's doc comment.
-6. **Shared behaviour changes on web first; on disagreement, follow iOS.** Anything covered by a
-   fixture in `contracts/fixtures/` is a cross-repo change: web, then regenerate, then here, then
-   the clients. The fixtures are generated, never hand-edited. Where this crate and the iOS app
-   disagree, this crate takes iOS's behaviour and web adopts it later (Jon, 2026-10-03; see
-   [docs/CONTRACTS.md](./docs/CONTRACTS.md)). **The exception is a core-first rule** — the
-   Waiting lane (`astrid_rules::waiting`, Jon 2026-11-12): canonical here from day one, its
-   fixture generated here (`cargo xtask gen-core-contracts`) and copied by web, whose TypeScript
-   mirrors it ([contracts/README.md](./contracts/README.md) "Core-first fixtures"). The list rules
-   (filters, manual order, My Tasks, reminders, repeating) are core-first too, since ADEV-1798, and
-   so are the board and control rules (board, statuses, leading control, editing, shortcuts, empathy
-   art), since ADEV-1799.
+6. **A shared rule changes here first, then each client re-pins; on disagreement, follow iOS**
+   (Jon, 2027-01-02, astrid-web ADEV-1792). No client's code defines a shared rule, web's
+   TypeScript included. The fixtures in `contracts/fixtures/` are generated
+   (`cargo xtask gen-core-contracts`), never hand-edited. Where a rule's fixture is still
+   generated in astrid-web, its generator moves here as part of the change
+   ([contracts/README.md](./contracts/README.md)). Where this crate and the iOS app disagree, this
+   crate takes iOS's behaviour and the other clients adopt it as they re-pin (Jon, 2026-10-03; see
+   [docs/CONTRACTS.md](./docs/CONTRACTS.md)): that decides what the behaviour is, not where it is
+   written. Two things are not shared rules: the wire, which web's server defines, and pure layout
+   or platform-only drawing, which stays in the client.
 7. **Port from Swift test-first.** The Swift tests are the specification: write the Rust tests
    red, port green, refactor. Do not improve behaviour while porting — a divergence found on the
    way goes in [docs/CONTRACTS.md](./docs/CONTRACTS.md), not into the code.
@@ -86,13 +85,14 @@ hashes and owners, and is generated the same way. Nothing from either is linked 
 cargo test --workspace          # the inner loop
 cargo clippy --all-targets --all-features -- -D warnings
 cargo xtask check-contracts     # our fixtures still say what ../astrid-web's do
-cargo xtask check-core-contracts  # the core-first fixtures (waiting.json) are what the rules answer
+cargo xtask check-core-contracts  # the fixtures generated here are what the rules answer
 cargo xtask check-design        # design/generated is what design/tokens.json and design/assets produce
 cargo xtask check-schema        # generated/schema is what the wire types produce (gen-schema writes it)
 cargo xtask check-deny          # supply-chain/deny.<repo>.toml is what deny.toml renders (gen-deny writes it)
 cargo build -p astrid-rules --target wasm32-unknown-unknown   # the pure rules stay I/O-free
 cargo deny check                # advisories, licences, wildcards, where the crates came from
-# the fixtures are GENERATED in astrid-web: npm run export:contract-fixtures there, then copy
+cargo xtask gen-core-contracts  # regenerate this crate's rule fixtures after changing a rule
+# the wire fixtures, and the rule fixtures not moved here yet, come from astrid-web (contracts/README.md)
 ```
 
 The toolchain is pinned in `rust-toolchain.toml`. The core builds and tests on Windows, macOS and
@@ -280,7 +280,7 @@ crates/astrid-core/src/
   sync/ realtime/   the delta pull and the live stream
   app/          the command layer, the one door a shell uses
 crates/xtask/   cargo xtask check-contracts
-contracts/      the fixtures generated from astrid-web, and the exporter (see contracts/README.md)
+contracts/      the contract fixtures, and where each is generated (see contracts/README.md)
 docs/CONTRACTS.md   the decisions and known divergences between clients
 docs/ORCHESTRATION_POLICY.md   who takes a task, what an agent may do alone, who it asks (AWTD-1685)
 docs/GOAL_SIGNALS.md   decided, not built: the trade-off policy, the Pending results lane, the policy sort (ADEV-269)

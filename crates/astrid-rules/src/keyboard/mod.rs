@@ -1,9 +1,10 @@
 //! The keyboard scheme — a cross-platform contract, not a Windows convention.
 //!
-//! Ported from `astrid-ios/Astrid Mac/Keyboard/KeyboardShortcuts.swift`, which mirrored
-//! `astrid-web/hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`). Canonical here since
-//! ADEV-1799. The scheme is single-key and modifier-less (Gmail-style) so muscle memory transfers 1:1 between web,
-//! Mac and Windows. Changing a binding means changing every platform in the same change.
+//! Canonical here (README rule 6). Ported from
+//! `astrid-ios/Astrid Mac/Keyboard/KeyboardShortcuts.swift`, which itself mirrored web's set in
+//! `astrid-web/hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`). The scheme
+//! is single-key and modifier-less (Gmail-style) so muscle memory transfers 1:1 between web, Mac
+//! and Windows. Changing a binding means changing every platform in the same change.
 //!
 //! Ctrl-menu equivalents, Ctrl+K for the command palette and Ctrl+1..9 for list jumps are ADDITIVE
 //! shell concerns and deliberately not in this table: a bare key here must never be shadowed by a
