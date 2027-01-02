@@ -1,13 +1,20 @@
 # Cross-platform contract fixtures
 
-The JSON in `fixtures/` is **generated in astrid-web**, by its
-`scripts/export-contract-fixtures.ts`, and copied here — all of it except the **core-first**
-fixtures, which are generated here and copied the other way (below). Never hand-edit it — a rule that is retyped
-is a rule that drifts, which is the failure this whole mechanism exists to prevent. The files here
-are copies: to change one, change the rule in astrid-web and regenerate there.
+**The shared rules are defined in astrid-core. A shared rule changes here first, then each client
+re-pins** (Jon, 2027-01-02, astrid-web ADEV-1792). The JSON in `fixtures/` records what the rules
+answer. Never hand-edit it — a rule that is retyped is a rule that drifts, which is the failure this
+whole mechanism exists to prevent. Each file is made in one of three ways:
+
+- **Core-first fixtures** are generated here (`cargo xtask gen-core-contracts`) and copied by the
+  clients (below). This is where every rule fixture is going.
+- **Rule fixtures not moved yet** are still generated in astrid-web, by its
+  `scripts/export-contract-fixtures.ts`, and copied here. That is where the file is made, not who
+  owns the rule: a change to one of these rules moves its generator here as part of the change.
+- **Wire fixtures** (`wire-shapes`, `sync-existence`, `agent-queue`, `agent-modes`, `fixall-claim`,
+  `agent-registry`) record what web's server sends. They are not rules, and stay generated in web.
 
 ```bash
-# in astrid-web
+# in astrid-web, for the fixtures it still generates
 npm run export:contract-fixtures             # regenerate
 npm run check:contract-fixtures              # fail if stale (its predeploy runs this)
 
@@ -22,15 +29,18 @@ implementation of the comparison and not a shell `diff` beside it (f1c7b53f).
 
 The exporter used to exist **twice** — once there and once here as `export-from-web.mjs` — and the
 two copies drifted: `permissions.json` alone differed by 1800 lines, and this repo's CI was
-checking core against the retired generator. There is one exporter now, in astrid-web, and the
-check here is a comparison rather than a second generation (AWTD-1186).
+checking core against the retired generator. Each fixture has one generator now, and for those
+astrid-web still makes, the check here is a comparison rather than a second generation (AWTD-1186).
 
 The Rust tests compile these files in with `include_str!`, so a stale fixture fails the test suite
 rather than going unnoticed at runtime.
 
 ## What is covered so far
 
-| Fixture | Canonical source | Consumed by |
+A path in the second column names the code that generates the file, not the owner of the rule. Paths
+without a crate are astrid-web's, and those rows are the rule fixtures still to move and the wire.
+
+| Fixture | Generated from | Consumed by |
 |---|---|---|
 | `shortcuts.json` | `hooks/useKeyboardShortcuts.ts` — the `KEYBOARD_SHORTCUTS` table plus the `if (selectedTask)` guard read from the dispatch switch | `astrid_core::keyboard` |
 | `repeating.json` | `types/repeating.ts` — **executed**, not parsed: every case is run through web's own calculator and the results recorded; `completions` (43) and `zonedProgressions` (4) are whole `nextOccurrence` requests with the person's zone, what astrid-web's server sends (AWTD-1063) | `astrid_core::repeating`, and the rules door's `nextOccurrence` |
@@ -62,7 +72,7 @@ rather than going unnoticed at runtime.
 | `palette.json` | **core-first** (ADEV-1690): astrid-core `crates/astrid-rules/src/palette.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 5 cases — lists, projects and tasks in that order; no projects sent, no project rows; an equal score goes to the shorter name; a project with no name goes by its key; eight at most. Commands are `shortcuts.json`'s, and no query here matches one | `astrid_rules::palette::search`, and the rules door's `palette`; in the browser build |
 | `recently-completed-picks.json` | **core-first** (ADEV-577): astrid-core `crates/astrid-rules/src/rows/recently_completed_picks.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 9 cases — web's `RECENTLY_COMPLETED_PRESETS` written out in its order, and the row each stored window ticks (none → the 24-hour default, 7 and 30 days, since Sunday and Monday, the 1st, any date → the specific-date row, and windows no row offers, which tick nothing). Web's table is data but no exporter driver reads it yet, so web's copy is compared by hand | `astrid_rules::rows::recently_completed_picks`, and the rules door's `recentlyCompletedPicks`; Windows' list settings |
 | `list-settings.json` | **core-first**: astrid-core `crates/astrid-rules/src/rows/list_settings.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`. `oneSided` lists every tab, section, row and part that only a list or only a project has, with its reason (ADEV-1686). The cases cover the same layout for a project, what the Members and AI agent sections hold for both, the list-settings tabs in iOS's order (Filters only where the platform asks for a tab; Admin and Project & Agents for editors only; a saved filter has no Insights, no sync and no project), Admin's and Project & Agents' sections with their gates (board columns and rows need a board; no project offers to create one, ADEV-476), and web's `use-project-sources` offering (ADEV-475) as data | `astrid_rules::rows::list_settings`, and the rules door's `listSettings`, `settingsParts`, `projectSourceOffering` and `projectSourceConnectFields`; every client's list settings (ADEV-528) |
-| `board-rows.json` | **core-first**: astrid-core `crates/astrid-rules/src/board_rows.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 13 cases. The expectations are astrid-web's own test cases for `lib/project-board-rows.ts` (`tests/lib/project-board-rows-awtd-1660.test.ts`) and the Mac's `ProjectBoardRowsTests`, written out: the default rows, oldest first however the lists arrive (ADEV-1278), the saved order, an emptied board, dropped ids, *Add list*'s candidates, and one row's cards under the project's columns, including a list with no board and a role the project lacks (D67). Generated here until web's exporter takes it over | `astrid_rules::board_rows`, and the rules door's `boardRows` and `boardRow`; the commands `projectBoardRows`, `saveProjectBoardRows` and `projectBoardRow` (AWTD-1676) |
+| `board-rows.json` | **core-first**: astrid-core `crates/astrid-rules/src/board_rows.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 13 cases. The expectations are astrid-web's own test cases for `lib/project-board-rows.ts` (`tests/lib/project-board-rows-awtd-1660.test.ts`) and the Mac's `ProjectBoardRowsTests`, written out: the default rows, oldest first however the lists arrive (ADEV-1278), the saved order, an emptied board, dropped ids, *Add list*'s candidates, and one row's cards under the project's columns, including a list with no board and a role the project lacks (D67). Generated here | `astrid_rules::board_rows`, and the rules door's `boardRows` and `boardRow`; the commands `projectBoardRows`, `saveProjectBoardRows` and `projectBoardRow` (AWTD-1676) |
 | `list-project-moves.json` | **core-first**: astrid-core `crates/astrid-rules/src/list_project_moves.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 16 cases — owner, admin, member and viewer of a list by owner, admin, member, viewer and stranger of a project: where a list may move, whether it may leave (a list's owner always may, ADEV-1579), and where a new list may be made. The expectations are D68's table written out; astrid-web's list routes enforce the same table (AWTD-1702) | `astrid_rules::list_project_moves`, the rules door's `listProjectMoves`; the commands `setListProject`, `listProjectMoves` and `createList`'s `projectId` (astrid-ios AITD-680) |
 | `sidebar-projects.json` | **core-first**: astrid-core `crates/astrid-rules/src/rows/sidebar.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 8 cases — the sidebar's Projects section: absent without Project Mode or with no projects, every visible project by name with its own lists, a project with no lists, a list claimed by a stale nested copy and repeated, a favourite inside a project, the Lists section beside it, and badges. The behaviour is astrid-web's `ProjectsSection.tsx` (AWTD-1660); the decisions are D70, also stated in the fixture's `decisions` | `astrid_rules::rows::sidebar::sections`, the rules door's `sidebar`, and the `sidebar` command (AWTD-1681) |
 | `orchestration.json` | **core-first**: astrid-core `crates/astrid-rules/src/orchestration.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 28 cases. They cover resolving (nothing stored is today's behaviour, Astrid's fixall Autonomy as a project policy, a list overriding one field, a list with no project, a `null` routing field), `may` for every action class, including the migration floors and an agent the list does not admit, routing to a named agent or an admitted set, escalation to the owner, the creator or named people, and a refused autonomy word. The fixture's `astridPolicy` is astrid-web `docs/FIXALL_WORKFLOW.md` → *Autonomy* as stored data (D71) | `astrid_rules::orchestration`, the rules door's `orchestrationPolicy`, `orchestrationRoute`, `orchestrationMay` and `orchestrationEscalate`. Web's server reads it through the Node package (AWTD-1693). The browser build does not carry it |
@@ -86,12 +96,12 @@ rather than going unnoticed at runtime.
 | `assigned-by-filter.json` | **core-first** (ADEV-1742): astrid-core `crates/astrid-rules/src/model/task.rs` (`Task::giver_id`), **executed** through the rules door by `cargo xtask gen-core-contracts`: 7 cases — a list's `filterAssignedBy` reads who gave the task to its assignee (`assignedBy`, else the creator; taking a task yourself is not giving it), over the list view's `rows` and the `board` | `astrid_rules::filters::keeps` and `keeps_except_completion`, so `rowsForList`, `rows` and the board's cards; every client that draws a list from the core |
 | `project-people.json` | **core-first** (ADEV-1579): astrid-core `crates/astrid-rules/src/project_people.rs`, and `permissions` through `listAccess`, **executed** through the rules door by `cargo xtask gen-core-contracts`: 330 cases — the access test matrix of astrid-web's `docs/specs/PROJECT_MEMBERSHIP.md`, for every row a pure rule decides. Each name starts with its row there (`A1/pm-yes`): what each of ten people may open and change, who may change a project's people, who is on a list and in which group, who gains and loses access when a list moves, what somebody leaving a project keeps, and the agents in it: who adds one, what it reaches and that it goes with its owner (B6, H1, H2, L5, L6; ADEV-1682). Rows M4 to M7 are in `list-project-moves.json` | `astrid_rules::project_people`, the rules door's `listRoster`, `projectPeople`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture`; the commands `projectMembers`, `previewListMove`, `previewProjectDeletion` and `previewProjectDeparture`, and `listMembers`' `roster` |
 | `filtered-line.json` | **core-first** (ADEV-1706): astrid-core `crates/astrid-rules/src/rows/filtered_line.rs`, **executed** through the rules door by `cargo xtask gen-core-contracts` — the "Filtered" line under a header: which filters it names, in words, what its Clear does and what its Hide remembers, for a list, a project, My Tasks and a saved filter, in list view and on a board, and for somebody following, changed from and without a list's default view; and whether a hidden line stays hidden (ADEV-1751) | `astrid_rules::rows::filtered_line`, the rules door's `filteredLine` and `filteredLineHidden`; the commands `filteredLine`, `filteredLineHidden` and `clearFilters` |
-| `task-attention.json` | astrid-web `lib/task-attention.ts` (`taskAttention`, `floatAttentionFirst`) and `docs/specs/STUCK_TASK_ESCALATION.md`, generated here core-first (ADEV-514): which tasks need a person and the float of those to the top of a column; the expectations are the web functions' own cases | `astrid_rules::attention`, `board_cards::column_cards` |
+| `task-attention.json` | **core-first** (ADEV-514): astrid-core `crates/astrid-rules/src/attention.rs`, ported from astrid-web `lib/task-attention.ts` (`taskAttention`, `floatAttentionFirst`) and `docs/specs/STUCK_TASK_ESCALATION.md`: which tasks need a person and the float of those to the top of a column; the expectations are the web functions' own cases | `astrid_rules::attention`, `board_cards::column_cards` |
 
 ## Core-first fixtures
 
-A rule that is **canonical in astrid-core from its first day** has no web implementation to
-execute, so its fixture is generated here. The first is `waiting.json` (the Waiting lane, Jon
+Every shared rule is canonical in astrid-core, and these are the ones whose fixture is generated
+here too. The first is `waiting.json` (the Waiting lane, Jon
 2026-11-12); `list-default-picks.json` is the second, and shows the other way a rule becomes
 core-first — web *has* the options, but as inline JSX rather than as a table an exporter can read,
 so there is no function to execute. A third way is retirement: `permissions.json` was web-generated
@@ -126,8 +136,9 @@ cargo xtask check-core-contracts   # fail if stale; `cargo test --workspace` che
 ## Two kinds of export
 
 Some contracts are **tables**, and the exporter reads them out of the source. Others are
-**arithmetic**, and the only honest way to lock those is to run the canonical implementation and
-record what it returns. The drivers that do that now live in astrid-web, under
+**arithmetic**, and the only honest way to lock those is to run the implementation and
+record what it returns. Here `gen-core-contracts` does that through the rules door. For the fixtures
+not moved yet, the drivers live in astrid-web, under
 `scripts/contract-fixtures/drivers/`, and that README section is theirs; the short version is that
 each driver imports astrid-web's own module and executes it, with a resolve hook for the `@/…`
 alias, stubs for the logger, prisma and the server plumbing imported beside a pure function, and
@@ -159,17 +170,20 @@ because astrid-web's server decides through this crate with those fields loaded 
 
 ## Changing a contract
 
-A contract change is a cross-repo change, always in this order:
+A shared rule changes here first, always in this order:
 
-1. Change the canonical implementation in astrid-web, with its tests.
-2. Regenerate the fixtures there, and copy them here.
-3. Update this crate until its tests pass again, then the clients that pin it.
-4. Bump astrid-ios's pinned revision (`core/Cargo.toml`); mirror only what Swift still owns.
+1. Change the rule in astrid-core, test-first, and its case's `expect` with it.
+2. Run `cargo xtask gen-core-contracts`. If the fixture is still generated in astrid-web, move its
+   generator here as part of the change: take web's last export as the cases, keep the file name and
+   keys, and add the name to `core_contracts::CORE_OWNED`.
+3. Each client re-pins: astrid-web (`packages/astrid-rules/REVISION`, which copies the fixtures),
+   astrid-ios (`core/Cargo.toml`, iOS and Mac), astrid-windows and astrid-android. A copy of the rule
+   a client still keeps follows the core, or is deleted.
 
-Deploy web first — the wire is the one thing every client shares.
+**The wire is different.** What `/api/v1` sends is web's server's to define: change it in astrid-web,
+regenerate its wire fixture there, deploy it, then copy the fixture here and teach the core to read it.
 
-## Where this script lives
+## Where the generators live
 
-In astrid-web, as `scripts/export-contract-fixtures.ts` — the canonical repo owns the export, so a
-change to a shared rule fails `--check` in the pull request that made it rather than as a red build
-here afterwards (plan §5.3). The move finished in AWTD-1186; the output format did not change.
+Here, in `crates/xtask/src/core_contracts.rs`, for every core-first fixture. In astrid-web, as
+`scripts/export-contract-fixtures.ts`, for the wire fixtures and the rule fixtures not moved yet.
