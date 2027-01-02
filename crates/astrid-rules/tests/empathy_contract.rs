@@ -1,5 +1,5 @@
-//! Replays `contracts/fixtures/empathy-art.json` — generated from astrid-web's
-//! `lib/empathy-art/rules.ts` — against this crate's port (ADEV-221).
+//! Replays `contracts/fixtures/empathy-art.json` against this crate's rule (ADEV-221). The answers
+//! are astrid-web's from `lib/empathy-art/rules.ts`; the file is generated here since ADEV-1799.
 
 use astrid_rules::empathy;
 use serde::Deserialize;

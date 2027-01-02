@@ -1,0 +1,278 @@
+{
+  "$comment": "Cases for contracts/fixtures/leading-control.json (ADEV-1799): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "cases": [
+    {
+      "assigneeId": null,
+      "completed": false,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "unassigned",
+        "kindBySurface": {
+          "boardCard": "unassigned",
+          "listRow": "unassigned"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": null,
+      "completed": true,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": null,
+      "completed": false,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "unassigned",
+        "kindBySurface": {
+          "boardCard": "unassigned",
+          "listRow": "unassigned"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": null,
+      "completed": true,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": "",
+      "completed": false,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "unassigned",
+        "kindBySurface": {
+          "boardCard": "unassigned",
+          "listRow": "unassigned"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "",
+      "completed": true,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": "",
+      "completed": false,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "unassigned",
+        "kindBySurface": {
+          "boardCard": "unassigned",
+          "listRow": "unassigned"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "",
+      "completed": true,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": "me",
+      "completed": false,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "avatar",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": "me",
+      "completed": true,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": false
+        }
+      }
+    },
+    {
+      "assigneeId": "me",
+      "completed": false,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "avatar",
+        "kindBySurface": {
+          "boardCard": "avatar",
+          "listRow": "avatar"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "me",
+      "completed": true,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "other",
+      "completed": false,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "avatar",
+        "kindBySurface": {
+          "boardCard": "avatar",
+          "listRow": "avatar"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "other",
+      "completed": true,
+      "currentUserId": "me",
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "other",
+      "completed": false,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": true,
+        "kind": "avatar",
+        "kindBySurface": {
+          "boardCard": "avatar",
+          "listRow": "avatar"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    },
+    {
+      "assigneeId": "other",
+      "completed": true,
+      "currentUserId": null,
+      "expect": {
+        "asksBeforeCompleting": false,
+        "kind": "checkbox",
+        "kindBySurface": {
+          "boardCard": "checkbox",
+          "listRow": "checkbox"
+        },
+        "opensPicker": {
+          "boardCard": true,
+          "listRow": true
+        }
+      }
+    }
+  ],
+  "rule": "completed → checkbox; else unassigned → unassigned; else someone else's (or no reader) → avatar; else checkbox; except on a board card an open task of the reader's is an avatar (ADEV-457). A tap opens the picker on a board card, on someone else's task, and on any mark that is not a checkbox; otherwise it completes (or reopens). asksBeforeCompleting: completed → false; no reader → true; otherwise assignee ≠ reader (ADEV-255)."
+}

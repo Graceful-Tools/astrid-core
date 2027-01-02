@@ -1,6 +1,6 @@
 //! Empathy-state art: which frame a board column shows (ADEV-221, for web's ADEV-142).
 //!
-//! Ported from `astrid-web/lib/empathy-art/rules.ts` and locked by
+//! Ported from `astrid-web/lib/empathy-art/rules.ts`, canonical here since ADEV-1799, and locked by
 //! `contracts/fixtures/empathy-art.json`. Every client must pick the same frame for the same list
 //! on the same day, so the rule is one rule: FNV-1a over the list id, plus whole UTC days since
 //! the epoch, modulo the metaphors. Pure: "now" is an argument.

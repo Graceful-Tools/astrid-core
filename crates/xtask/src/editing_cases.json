@@ -1,0 +1,267 @@
+{
+  "$comment": "Cases for contracts/fixtures/editing.json (ADEV-1799): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "sequences": [
+    {
+      "name": "open one editor",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        }
+      ]
+    },
+    {
+      "name": "re-opening the open editor is a no-op",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        }
+      ]
+    },
+    {
+      "name": "opening a second editor commits the first",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "description",
+          "expect": {
+            "active": "description",
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "begin"
+        }
+      ]
+    },
+    {
+      "name": "ending the open editor commits it",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": null,
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "end"
+        }
+      ]
+    },
+    {
+      "name": "a stale end after a hand-off is ignored",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "lists",
+          "expect": {
+            "active": "lists",
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": "lists",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "end"
+        }
+      ]
+    },
+    {
+      "name": "ending with nothing open does nothing",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": null,
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "end"
+        }
+      ]
+    },
+    {
+      "name": "cancelling the open editor reverts it",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": null,
+            "cancel": "title",
+            "commit": null
+          },
+          "operation": "cancel"
+        }
+      ]
+    },
+    {
+      "name": "a stale cancel is ignored",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "lists",
+          "expect": {
+            "active": "lists",
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": "lists",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "cancel"
+        }
+      ]
+    },
+    {
+      "name": "navigating away commits whatever was open",
+      "steps": [
+        {
+          "editor": "description",
+          "expect": {
+            "active": "description",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": null,
+          "expect": {
+            "active": null,
+            "cancel": null,
+            "commit": "description"
+          },
+          "operation": "commitAll"
+        }
+      ]
+    },
+    {
+      "name": "navigating away with nothing open commits nothing",
+      "steps": [
+        {
+          "editor": null,
+          "expect": {
+            "active": null,
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "commitAll"
+        }
+      ]
+    },
+    {
+      "name": "a full round: open, switch, switch back, end",
+      "steps": [
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": null
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "assignee",
+          "expect": {
+            "active": "assignee",
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": "title",
+            "cancel": null,
+            "commit": "assignee"
+          },
+          "operation": "begin"
+        },
+        {
+          "editor": "title",
+          "expect": {
+            "active": null,
+            "cancel": null,
+            "commit": "title"
+          },
+          "operation": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -60,7 +60,7 @@ other: two sites called the `/api/v1`-only rule rule 5 and a third called it rul
    [docs/CONTRACTS.md](./docs/CONTRACTS.md)). **The exception is a core-first rule** — the
    Waiting lane (`astrid_rules::waiting`, Jon 2026-11-12): canonical here from day one, its
    fixture generated here (`cargo xtask gen-core-contracts`) and copied by web, whose TypeScript
-   mirrors it ([contracts/README.md](./contracts/README.md) "Core-first fixtures").
+   mirrors it, and the rules that moved here since, such as the board (ADEV-1799) ([contracts/README.md](./contracts/README.md) "Core-first fixtures").
 7. **Port from Swift test-first.** The Swift tests are the specification: write the Rust tests
    red, port green, refactor. Do not improve behaviour while porting — a divergence found on the
    way goes in [docs/CONTRACTS.md](./docs/CONTRACTS.md), not into the code.

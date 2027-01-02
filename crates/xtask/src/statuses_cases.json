@@ -1,0 +1,722 @@
+{
+  "$comment": "Cases for contracts/fixtures/statuses.json (ADEV-1799): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "boards": {
+    "configured": [
+      {
+        "name": "In progress",
+        "order": 1,
+        "role": "doing"
+      },
+      {
+        "name": "Review",
+        "order": 5,
+        "role": "custom-review"
+      },
+      {
+        "name": "Blocked",
+        "order": 6,
+        "role": "custom-blocked"
+      }
+    ],
+    "crowded": [
+      {
+        "name": "QA",
+        "order": 0,
+        "role": "custom-qa"
+      },
+      {
+        "name": "Q.A.",
+        "order": 1,
+        "role": "custom-qa-2"
+      }
+    ],
+    "empty": null,
+    "junk": [
+      {
+        "name": "Review",
+        "order": 0,
+        "role": "custom-review"
+      },
+      {
+        "name": "Duplicate",
+        "order": 1,
+        "role": "custom-review"
+      },
+      {
+        "name": "No role",
+        "order": 2,
+        "role": ""
+      },
+      {
+        "order": 3,
+        "role": "nameless"
+      },
+      "not an object"
+    ]
+  },
+  "cases": [
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 0,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "Review",
+              "order": 0,
+              "role": "custom-review"
+            }
+          ]
+        }
+      },
+      "name": "Review",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Needs   Info!",
+            "order": 0,
+            "role": "custom-needs-info"
+          },
+          "states": [
+            {
+              "name": "Needs   Info!",
+              "order": 0,
+              "role": "custom-needs-info"
+            }
+          ]
+        }
+      },
+      "name": "  Needs   Info!  ",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "invalid",
+          "message": "Status name cannot be empty"
+        }
+      },
+      "name": "",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "invalid",
+          "message": "Status name cannot be empty"
+        }
+      },
+      "name": "   ",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "invalid",
+          "message": "Status name is too long (40 characters max)"
+        }
+      },
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "\"ready\" is a built-in status"
+        }
+      },
+      "name": "ready",
+      "op": "add"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "\"Waiting\" is a built-in status"
+        }
+      },
+      "name": "Waiting",
+      "op": "add"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "duplicate",
+          "message": "A status with that name already exists"
+        }
+      },
+      "name": "review",
+      "op": "add"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "duplicate",
+          "message": "A status with that name already exists"
+        }
+      },
+      "name": "In progress",
+      "op": "add"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Testing",
+            "order": 7,
+            "role": "custom-testing"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            },
+            {
+              "name": "Testing",
+              "order": 7,
+              "role": "custom-testing"
+            }
+          ]
+        }
+      },
+      "name": "Testing",
+      "op": "add"
+    },
+    {
+      "board": "crowded",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "QA?",
+            "order": 2,
+            "role": "custom-qa-3"
+          },
+          "states": [
+            {
+              "name": "QA",
+              "order": 0,
+              "role": "custom-qa"
+            },
+            {
+              "name": "Q.A.",
+              "order": 1,
+              "role": "custom-qa-2"
+            },
+            {
+              "name": "QA?",
+              "order": 2,
+              "role": "custom-qa-3"
+            }
+          ]
+        }
+      },
+      "name": "QA?",
+      "op": "add"
+    },
+    {
+      "board": "crowded",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "!!!",
+            "order": 2,
+            "role": "custom-status"
+          },
+          "states": [
+            {
+              "name": "QA",
+              "order": 0,
+              "role": "custom-qa"
+            },
+            {
+              "name": "Q.A.",
+              "order": 1,
+              "role": "custom-qa-2"
+            },
+            {
+              "name": "!!!",
+              "order": 2,
+              "role": "custom-status"
+            }
+          ]
+        }
+      },
+      "name": "!!!",
+      "op": "add"
+    },
+    {
+      "board": "junk",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Later",
+            "order": 1,
+            "role": "custom-later"
+          },
+          "states": [
+            {
+              "name": "Review",
+              "order": 0,
+              "role": "custom-review"
+            },
+            {
+              "name": "Later",
+              "order": 1,
+              "role": "custom-later"
+            }
+          ]
+        }
+      },
+      "name": "Later",
+      "op": "add"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "In review",
+            "order": 5,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "In review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "name": "In review",
+      "op": "rename",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 5,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "name": "Review",
+      "op": "rename",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "duplicate",
+          "message": "A status with that name already exists"
+        }
+      },
+      "name": "blocked",
+      "op": "rename",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "\"Doing\" is a built-in status"
+        }
+      },
+      "name": "Doing",
+      "op": "rename",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "invalid",
+          "message": "Status name cannot be empty"
+        }
+      },
+      "name": "",
+      "op": "rename",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "not-found",
+          "message": "That status does not exist on this board"
+        }
+      },
+      "name": "Gone",
+      "op": "rename",
+      "role": "custom-nowhere"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Up next",
+            "order": 0,
+            "role": "ready"
+          },
+          "states": [
+            {
+              "name": "Up next",
+              "order": 0,
+              "role": "ready"
+            }
+          ]
+        }
+      },
+      "name": "Up next",
+      "op": "rename",
+      "role": "ready"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Doing",
+            "order": 1,
+            "role": "doing"
+          },
+          "states": [
+            {
+              "name": "Review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            },
+            {
+              "name": "Doing",
+              "order": 1,
+              "role": "doing"
+            }
+          ]
+        }
+      },
+      "name": "Doing",
+      "op": "rename",
+      "role": "doing"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "\"Waiting\" is a built-in status"
+        }
+      },
+      "name": "Waiting",
+      "op": "rename",
+      "role": "ready"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "duplicate",
+          "message": "A status with that name already exists"
+        }
+      },
+      "name": "Review",
+      "op": "rename",
+      "role": "ready"
+    },
+    {
+      "board": "empty",
+      "expect": {
+        "result": {
+          "error": "invalid",
+          "message": "Status name is too long (40 characters max)"
+        }
+      },
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "op": "rename",
+      "role": "waiting"
+    },
+    {
+      "board": "configured",
+      "direction": "up",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Blocked",
+            "order": 5,
+            "role": "custom-blocked"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 6,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 5,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "op": "reorder",
+      "role": "custom-blocked"
+    },
+    {
+      "board": "configured",
+      "direction": "up",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 5,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "op": "reorder",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "direction": "down",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 6,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 6,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 5,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "op": "reorder",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "direction": "down",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Blocked",
+            "order": 6,
+            "role": "custom-blocked"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Review",
+              "order": 5,
+              "role": "custom-review"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "op": "reorder",
+      "role": "custom-blocked"
+    },
+    {
+      "board": "configured",
+      "direction": "down",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "Built-in status order cannot be changed"
+        }
+      },
+      "op": "reorder",
+      "role": "doing"
+    },
+    {
+      "board": "configured",
+      "direction": "up",
+      "expect": {
+        "result": {
+          "error": "not-found",
+          "message": "That status does not exist on this board"
+        }
+      },
+      "op": "reorder",
+      "role": "custom-nowhere"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 5,
+            "role": "custom-review"
+          },
+          "states": [
+            {
+              "name": "In progress",
+              "order": 1,
+              "role": "doing"
+            },
+            {
+              "name": "Blocked",
+              "order": 6,
+              "role": "custom-blocked"
+            }
+          ]
+        }
+      },
+      "op": "remove",
+      "role": "custom-review"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "reserved",
+          "message": "Built-in statuses cannot be removed"
+        }
+      },
+      "op": "remove",
+      "role": "doing"
+    },
+    {
+      "board": "configured",
+      "expect": {
+        "result": {
+          "error": "not-found",
+          "message": "That status does not exist on this board"
+        }
+      },
+      "op": "remove",
+      "role": "custom-nowhere"
+    },
+    {
+      "board": "junk",
+      "expect": {
+        "result": {
+          "state": {
+            "name": "Review",
+            "order": 0,
+            "role": "custom-review"
+          },
+          "states": []
+        }
+      },
+      "op": "remove",
+      "role": "custom-review"
+    }
+  ],
+  "expect": {
+    "maxStatusNameLength": 40
+  }
+}
