@@ -9,8 +9,8 @@
 //! - `all`: the same with no time limit.
 //! - unset, `none`, or a value from a newer build: adds nothing.
 //!
-//! **Who gave it** is who last assigned it (`assignedBy`), so a task the reader made and an agent
-//! handed back counts. The server names no assigner for a task born assigned; its creator gave that
+//! **Who gave it** is [`Task::giver_id`], as the "Assigned by" filter reads it: who last assigned it
+//! (`assignedBy`), so a task the reader made and an agent handed back counts. The server names no assigner for a task born assigned; its creator gave that
 //! one, when it was created.
 
 use jiff::tz::Offset;
@@ -42,16 +42,19 @@ pub(super) fn keeps(
     if !is_on(list) {
         return false;
     }
-    let (giver, given_at) = match &task.assigned_by {
-        Some(user) => (Some(user.id.as_str()), task.assigned_at),
-        None => (task.effective_creator_id(), task.created_at),
-    };
-    let (Some(reader), Some(giver)) = (current_user_id, giver) else {
+    let (Some(reader), Some(giver)) = (current_user_id, task.giver_id()) else {
         return false;
     };
-    if giver == reader {
+    // The reader gave it, or took it: nobody put a task the reader took in front of them, whoever
+    // made it.
+    let assigner = task.assigned_by.as_ref().map(|user| user.id.as_str());
+    if giver == reader || assigner == Some(reader) {
         return false;
     }
+    let given_at = match assigner {
+        Some(_) => task.assigned_at,
+        None => task.created_at,
+    };
     list.include_assigned.as_deref() == Some(ALL)
         || given_at.is_some_and(|at| {
             at >= recently_completed::cutoff(list.recently_completed_window.as_ref(), now, offset)

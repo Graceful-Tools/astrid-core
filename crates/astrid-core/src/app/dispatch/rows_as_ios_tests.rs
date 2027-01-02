@@ -150,6 +150,49 @@ async fn aitd460_ties_fall_in_ios_store_order() {
     assert_eq!(rows, ["z-newer", "m-middle", "a-older"]);
 }
 
+/// ADEV-1742: "Assigned by" reads who gave the task. That is not one of the cache's columns, so
+/// this fails if the answer comes from them. Giving the task to somebody else counts at once,
+/// before the server has named the new giver.
+#[tokio::test]
+async fn adev_1742_assigned_by_reads_the_giver_from_the_cache() {
+    let app = seeded(json!([
+        task("own", json!({ "assigneeId": "me", "creatorId": "me" })),
+        task(
+            "handed-back",
+            json!({ "assigneeId": "me", "creatorId": "me",
+                    "assignedBy": { "id": "ai-agent-claude", "isAIAgent": true },
+                    "assignedAt": "2026-08-01T00:00:00Z" })
+        ),
+    ]))
+    .await;
+    let by =
+        |who: &str| json!({ "listId": "l1", "list": list(json!({ "filterAssignedBy": who })) });
+    assert_eq!(
+        ids(&app, by("not_current_user")).await,
+        ["handed-back"],
+        "an agent gave it"
+    );
+    assert_eq!(ids(&app, by("current_user")).await, ["own"]);
+
+    let mut held = app
+        .store
+        .task("handed-back")
+        .expect("reads")
+        .expect("is held");
+    let given_to = |who: &str| crate::services::task::TaskChanges {
+        assignee_id: Some(Some(who.into())),
+        ..Default::default()
+    };
+    given_to("me").apply(&mut held);
+    assert!(held.assigned_by.is_some(), "nobody new, so the same giver");
+    given_to("ann").apply(&mut held);
+    app.store.upsert_task(&held).expect("stores");
+    assert_eq!(
+        ids(&app, by("not_current_user")).await,
+        Vec::<String>::new()
+    );
+}
+
 /// ADEV-1731: "Assigned to me by others" chosen on the sheet adds back, from the cache, what an
 /// agent handed over and the date filter hides. Who assigned a task is not one of the cache's
 /// columns, so this fails if the answer comes from them.

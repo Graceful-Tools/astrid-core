@@ -814,6 +814,23 @@ impl Task {
         self.effective_creator_id() == Some(user_id)
     }
 
+    /// Who gave the task to whoever holds it (ADEV-1742): who last assigned it, else who made it.
+    ///
+    /// Taking a task is not giving it, so somebody who assigned it to themselves leaves the creator
+    /// as the giver. Without that, a task you made would leave "I've Assigned" the moment an agent
+    /// picked it up. The server names no assigner for a task born assigned, or one nobody holds.
+    pub fn giver_id(&self) -> Option<&str> {
+        let holder = self
+            .assignee_id
+            .as_deref()
+            .or(self.assignee.as_ref().map(|user| user.id.as_str()));
+        self.assigned_by
+            .as_ref()
+            .map(|user| user.id.as_str())
+            .filter(|assigner| Some(*assigner) != holder)
+            .or_else(|| self.effective_creator_id())
+    }
+
     /// The ids of the lists this task is in, from whichever of the two shapes the response used.
     pub fn effective_list_ids(&self) -> Vec<String> {
         if let Some(ids) = &self.list_ids {

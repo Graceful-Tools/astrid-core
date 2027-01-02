@@ -489,6 +489,22 @@ These values are stored on the server and synced between clients, so a build fro
 will meet values it has never heard of, and treating one as "matches nothing" empties somebody's
 list on their screen for no visible reason.
 
+### ADEV-1742 — "Assigned by" reads who gave the task, not who created it
+
+`filterAssignedBy` read the creator, so "Not me" missed a task the reader made and an agent handed
+back. It now reads `Task::giver_id`: `assignedBy` when the server sent it, else the creator.
+
+- **Taking a task is not giving it.** When the assigner is the assignee, the creator is still the
+  giver. So "I've Assigned" (assigned by me, to somebody else) keeps a task an agent picked up.
+- **A shell that hands the rules door its own tasks must ask the server for `assignedBy`**
+  (`?include=assignedBy`). Without it the filter reads the creator, as before.
+- Reassigning a task here clears the cached `assignedBy` until the server names the new one.
+- Who assigned a task is not a cache column, so `rowsForList` reads whole tasks while this filter is
+  on.
+
+Fixture: the core-first `contracts/fixtures/assigned-by-filter.json`. Web's `applyVirtualListFilter`
+still reads the creator until it follows.
+
 ### D7 — an unrecognised due-date filter hides undated tasks
 
 **Closed 2026-11-12: astrid-web now answers as iOS and this crate do** (AWTD-1583): an unknown due-date filter keeps dated tasks and drops undated ones. `filters.json` no longer disputes it. The paragraphs below are the history.
