@@ -20,7 +20,7 @@
 //!
 //! Every answer here is exactly the web's, in any zone: since AWTD-1063 web's `types/repeating.ts`
 //! steps in the zone its request names, as this does, and its server asks this crate first. The
-//! contract fixture records zoned cases from web's own calculator. The zone rule itself is the
+//! contract fixture, generated here since ADEV-1798, holds the zoned cases. The zone rule itself is the
 //! Apple apps', which always calculated in the device's calendar — see `docs/CONTRACTS.md` D1, D3.
 //!
 //! ## Adding a field to `CustomRepeatingPattern`
