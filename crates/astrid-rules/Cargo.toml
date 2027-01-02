@@ -39,19 +39,19 @@ rules-waiting = []
 # `decision`, `decisionReply`, `decisionChoice`, `tradeoffGrid`, `ratingKey`: read by the comment views that draw a Decision card.
 rules-decisions = []
 # The native shells' presentation rules: `repeatSummary`, `customAgentName`, `brandColors`,
-# `listProjectMoves`, `sidebar`, `listDefaultPicks`, `nesting`, `mentionTrigger`, `mentionCandidates`, `mentionInsert`,
+# `listProjectMoves`, `sidebar`, `listDefaultPicks`, `mentionTrigger`, `mentionCandidates`, `mentionInsert`,
 # `copyOnly`, `commentVisibility`, `capabilities`, `paletteRank`, `shortcut`, `quickAddDefaults`,
 # `reminderTriage`, `pluralCategory`, `calloutPlacement`, `detailLayout`, `leadingPicker`,
 # `listChips`, `dayOffset`, `emptyArt`. Web has its own component for each. (`listSettings`,
 # `projectSourceOffering` and `projectSourceConnectFields` are in every build since ADEV-535.)
 # And every rule web's client-side code never asks (ADEV-1794), though its server may: the
 # identifier, live-updates, personal-agent and board-row rules, `agentNotConnected`, `boardMove`,
-# `boardPresets`, `boardStatus`, `commentAccess`, `manualOrder`, `palette`, `projectGoalDirection`,
+# `boardPresets`, `commentAccess`, `manualOrder`, `palette`, `projectGoalDirection`,
 # `projectPeople`, `projectViewDrop`, `reminderSnooze`, `rowSwipe`, `searchParse`, `taskAttention`,
 # `theme`, `viewOptions`.
 rules-shell = ["rules-browser-shell"]
 # The slice of `rules-shell` the browser asks (ADEV-944): `quickAddDefaults`, `copyOnly`,
-# `repeatOptions`, `listToggles`. `rules-shell` turns it on, so every native client and the Node
+# `repeatOptions`, `listToggles`, `nesting` and `boardStatus` (ADEV-1829). `rules-shell` turns it on, so every native client and the Node
 # package are unchanged. A rule moves here in the change that gives it a caller in web's client, not
 # before: seven waited here unasked, and every page load paid for them (ADEV-1794).
 # `tests/browser_build.rs` holds the browser's list.

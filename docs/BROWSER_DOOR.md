@@ -9,7 +9,7 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 **What shipped, in the note's own terms.** The groups are `rules-repeating` (`completion`,
 `nextOccurrence`), `rules-waiting` (the five waiting rules), `rules-decisions` (`decision`,
 `tradeoffGrid`, `ratingKey`) and `rules-shell` (the presentation rules, plus `repeatSummary`,
-`listProjectMoves`, `sidebar` and `paletteRank`). The browser answers 37 rules, the ones web's
+`listProjectMoves`, `sidebar` and `paletteRank`). The browser answers 39 rules, the ones web's
 client-side code asks (ADEV-1794): `agentIdentity`, `agentRowStatus`, `agentRows`, `agentSection` and
 `connectionCatalog` (ADEV-441: the Agents & Connections page), `astridReply` (ADEV-1292), `board`,
 `boardColumnSymbol` (ADEV-512), `commentAttachMenu` (ADEV-755), `composer` (ADEV-943), `copyOnly` and
@@ -18,6 +18,7 @@ and `filteredLineHidden` (ADEV-1751), `listAccess`, `listFilterOptions` (ADEV-10
 (ADEV-1240), `listRoster`, `projectPeopleChange`, `projectAccessChange` and `projectDeparture`
 (ADEV-1579: the Membership tab), `listSettings`, `projectSourceOffering` and
 `projectSourceConnectFields` (ADEV-535), `listToggles` and `repeatOptions` (ADEV-1189),
+`nesting` and `boardStatus` (ADEV-1829: the `]` and `[` keys, and a list row's board state),
 `projectView` and `projectViewNewTask` (ADEV-709), `projectViewFilterOptions` (ADEV-1448),
 `replyHandBack` (ADEV-399), `rows`, `selection` and `selectionPlan` (ADEV-696), `settingsParts`
 (ADEV-1686) and `smartParse`. `rules::kinds()` lists a build's vocabulary and the binding exports it
@@ -185,6 +186,8 @@ the browser.**
 6. **Only what web asks (ADEV-1794).** 334,409 → 268,155 brotli. `projectView` had brought the second
    `TaskList` decoder of slice 1 back (−12,851), and 35 rules nothing in web's client asks moved to
    `rules-shell` (−53,403), seven of them from slice 5. Budget 335,000 → 273,000.
+7. **Two rules back, with their callers (ADEV-1829).** `nesting` and `boardStatus`, which web asks
+   since ADEV-1801: 268,931 → 272,281 brotli, budget unchanged.
 
 ## 7. One file or two (ADEV-1794)
 

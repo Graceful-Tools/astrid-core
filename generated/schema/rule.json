@@ -6350,7 +6350,7 @@
     },
     {
       "$ref": "#/$defs/Input4",
-      "description": "The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).\nAnswers `{ kind, name? }`, or `null` when the row draws none. Not in the browser\nbuild.",
+      "description": "The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).\nAnswers `{ kind, name? }`, or `null` when the row draws none. In the browser build too:\nweb's rows ask it (ADEV-1829).",
       "properties": {
         "kind": {
           "const": "boardStatus",
@@ -7293,7 +7293,7 @@
       "type": "object"
     },
     {
-      "description": "What a dragged or indented row's drop means — [`crate::rows::nesting::outcome`]. iOS's\n`Filters/DragNesting.swift` and `SubtaskPromotion.swift` (task `75a27f7f`), called from a\ndrag-hover zone while the drag is in flight.\n\n`tasks` is the rows as drawn, and must include `dragged_id` — the whole answer turns on\nthe dragged row's own parent, so a missing one is refused rather than answered `none`.",
+      "description": "What a dragged or indented row's drop means — [`crate::rows::nesting::outcome`]. iOS's\n`Filters/DragNesting.swift` and `SubtaskPromotion.swift` (task `75a27f7f`), called from a\ndrag-hover zone while the drag is in flight.\n\n`tasks` is the rows as drawn, and must include `dragged_id` — the whole answer turns on\nthe dragged row's own parent, so a missing one is refused rather than answered `none`.\n\nIn the browser build too: web's `]` and `[` keys ask it (ADEV-1829).",
       "properties": {
         "draggedId": {
           "type": "string"
