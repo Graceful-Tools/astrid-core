@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">Vencen este mes</string>
     <string name="filtered_due_this_week">Vencen esta semana</string>
     <string name="filtered_due_today">Vencen hoy</string>
+    <string name="filtered_hide">Ocultar</string>
+    <string name="filtered_hide_sentence">Ocultar la línea de filtros</string>
     <string name="filtered_label">Filtrado:</string>
     <string name="filtered_more">%1$s + %2$s más</string>
     <string name="filtered_priority_high">Prioridad alta</string>

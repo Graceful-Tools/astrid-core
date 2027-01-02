@@ -7994,10 +7994,29 @@ fn filtered_line_cases() -> Vec<Case> {
             2 => (Some("filtered.two"), "filtered.sentence.two"),
             _ => (Some("filtered.more"), "filtered.sentence.more"),
         };
+        // Hide remembers every filter that is on, with its value (ADEV-1751).
+        let remember: Vec<&str> = filters
+            .iter()
+            .map(|name| match name["titleKey"].as_str() {
+                Some("filtered.priority.highest") => "filterPriority=3",
+                Some("filtered.priority.high") => "filterPriority=2",
+                Some("filtered.assignee.me") => "filterAssignee=current_user",
+                Some("filtered.due.today") => "filterDueDate=today",
+                Some("filtered.assigned_by.me") => "filterAssignedBy=current_user",
+                Some("tasks.incomplete") => "filterCompletion=incomplete",
+                Some("filter.states.shown") => "filterHiddenStatuses=waiting",
+                other => panic!("what does Hide remember for {other:?}?"),
+            })
+            .collect();
         let mut line = json!({
             "labelKey": "filtered.label",
             "filters": filters,
             "sentenceKey": sentence,
+            "hide": {
+                "titleKey": "filtered.hide",
+                "sentenceKey": "filtered.hide_sentence",
+                "remember": remember,
+            },
         });
         if let Some(text) = text {
             line["textKey"] = json!(text);
@@ -8012,6 +8031,13 @@ fn filtered_line_cases() -> Vec<Case> {
     };
     let none = || ok(Value::Null);
     let rule = "filteredLine";
+
+    const HIGH: &str = "filterPriority=2";
+    const MINE: &str = "filterAssignee=current_user";
+    let hidden_rule = "filteredLineHidden";
+    let hidden = |list: Value, remembered: &[&str]| json!({ "kind": "filteredLineHidden", "list": list, "hidden": remembered });
+    let still =
+        |hidden: bool, remember: &[&str]| ok(json!({ "hidden": hidden, "remember": remember }));
 
     let one = json!({ "filterPriority": "2" });
     let two = json!({ "filterPriority": "2", "filterAssignee": "current_user" });
@@ -8114,7 +8140,13 @@ fn filtered_line_cases() -> Vec<Case> {
                 list(json!({ "filterCompletion": "incomplete", "filterPriority": "2" })),
                 "board",
             ),
-            line(vec![priority()], Some(changes(one_off()))),
+            {
+                // Hide is for the list view too, where the completion filter is on.
+                let mut line = line(vec![priority()], Some(changes(one_off())));
+                line["value"]["hide"]["remember"] =
+                    json!(["filterCompletion=incomplete", "filterPriority=2"]);
+                line
+            },
         ),
         case(
             "list-board/two-filters",
@@ -8378,6 +8410,113 @@ fn filtered_line_cases() -> Vec<Case> {
                 Some(changes(json!({ "filterPriority": "3" }))),
             ),
         ),
+        // Whether a line that was hidden still is (ADEV-1751).
+        case(
+            "hidden/the-same-filters-stay-hidden-in-any-order",
+            hidden_rule,
+            hidden(list(two.clone()), &[HIGH, MINE]),
+            still(true, &[MINE, HIGH]),
+        ),
+        case(
+            "hidden/a-sort-does-not-bring-it-back",
+            hidden_rule,
+            hidden(
+                list(json!({ "filterPriority": "2", "sortBy": "when" })),
+                &[HIGH],
+            ),
+            still(true, &[HIGH]),
+        ),
+        case(
+            "hidden/an-added-filter-brings-it-back",
+            hidden_rule,
+            hidden(list(two.clone()), &[HIGH]),
+            still(false, &[HIGH]),
+        ),
+        case(
+            "hidden/a-changed-filter-brings-it-back",
+            hidden_rule,
+            hidden(list(json!({ "filterPriority": "3" })), &[HIGH]),
+            still(false, &[]),
+        ),
+        case(
+            "hidden/one-taken-off-stays-hidden-and-is-forgotten",
+            hidden_rule,
+            hidden(list(one.clone()), &[MINE, HIGH]),
+            still(true, &[HIGH]),
+        ),
+        case(
+            "hidden/no-filter-left-forgets-them-all",
+            hidden_rule,
+            hidden(list(json!({})), &[MINE, HIGH]),
+            still(false, &[]),
+        ),
+        case(
+            "hidden/nothing-remembered-is-not-hidden",
+            hidden_rule,
+            hidden(list(one.clone()), &[]),
+            still(false, &[]),
+        ),
+        case(
+            "hidden/show-tasks-counts-with-no-view-to-ask-about",
+            hidden_rule,
+            hidden(
+                project(json!({ "filterPriority": "2", "filterCompletion": "all" })),
+                &[HIGH],
+            ),
+            still(false, &[HIGH]),
+        ),
+        case(
+            "hidden/filters-on-screen-and-not-saved-are-the-ones-that-count",
+            hidden_rule,
+            {
+                let mut request = hidden(list(one.clone()), &[HIGH]);
+                request["live"] = list(two.clone());
+                request
+            },
+            still(false, &[HIGH]),
+        ),
+        case(
+            "hidden/my-tasks-one-of-two-priorities-taken-off",
+            hidden_rule,
+            hidden(
+                my_tasks(json!({ "filterPriority": "2" })),
+                &["filterPriority=3", HIGH],
+            ),
+            still(true, &[HIGH]),
+        ),
+        case(
+            "hidden/a-board-state-shown-again-stays-hidden",
+            hidden_rule,
+            hidden(
+                project(json!({ "filterHiddenStatuses": "waiting" })),
+                &[
+                    "filterHiddenStatuses=waiting",
+                    "filterHiddenStatuses=testing",
+                ],
+            ),
+            still(true, &["filterHiddenStatuses=waiting"]),
+        ),
+        case(
+            "hidden/another-board-state-put-away-brings-it-back",
+            hidden_rule,
+            hidden(
+                project(json!({ "filterHiddenStatuses": "waiting,testing" })),
+                &["filterHiddenStatuses=waiting"],
+            ),
+            still(false, &["filterHiddenStatuses=waiting"]),
+        ),
+        case(
+            "hidden/a-saved-filters-own-filters-do-not-count",
+            hidden_rule,
+            {
+                let mut request = hidden(saved_filter(), &[MINE]);
+                request["live"] = list(json!({
+                    "filterPriority": "3", "filterDueDate": "overdue", "filterAssignee": "current_user",
+                }));
+                request
+            },
+            still(true, &[MINE]),
+        ),
     ]
 }
 
@@ -8387,7 +8526,7 @@ pub fn filtered_line_fixture() -> Result<String, String> {
         filtered_line_cases(),
         "crates/astrid-rules/src/rows/filtered_line.rs",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/filtered_line.rs — core-first (ADEV-1706). The thin line under a header that says which filters are on and takes them off: one rule for a list, a project, My Tasks and a saved filter, in list view and on a board. Each `filters` entry is a key and its arguments; the line names the first, or the first two. docs/CONTRACTS.md, the ADEV-1706 section.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/rows/filtered_line.rs — core-first (ADEV-1706). The thin line under a header that says which filters are on and takes them off: one rule for a list, a project, My Tasks and a saved filter, in list view and on a board. Each `filters` entry is a key and its arguments; the line names the first, or the first two. The `hidden/` cases are `filteredLineHidden` (ADEV-1751): whether a line somebody hid stays hidden, and what to remember. docs/CONTRACTS.md, the ADEV-1706 section.",
         }),
     )
 }

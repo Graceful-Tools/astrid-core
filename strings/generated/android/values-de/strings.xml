@@ -173,6 +173,8 @@
     <string name="filtered_due_this_month">Diesen Monat fällig</string>
     <string name="filtered_due_this_week">Diese Woche fällig</string>
     <string name="filtered_due_today">Heute fällig</string>
+    <string name="filtered_hide">Ausblenden</string>
+    <string name="filtered_hide_sentence">Filterzeile ausblenden</string>
     <string name="filtered_label">Gefiltert:</string>
     <string name="filtered_more">%1$s + %2$s weitere</string>
     <string name="filtered_priority_high">Hohe Priorität</string>

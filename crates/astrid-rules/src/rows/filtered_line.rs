@@ -23,6 +23,15 @@
 //! chose another sort keeps it, and the default's filters (`listDefaultView`, ADEV-1713) are written
 //! back to their view. Where the list has no default, or an older server did not say, their filters
 //! are turned off. `docs/LIST_DEFAULT_VIEW.md` has the table.
+//!
+//! ## Hide
+//!
+//! Hide puts the line away and leaves the filters on (ADEV-1751). The shell keeps what
+//! [`HideLine::remember`] holds, for that view and on that device, and [`hidden`] says whether the
+//! line stays away: while every filter that is on is one of those remembered. An added or changed
+//! filter brings it back, whoever changed it; a sort never does. One taken off is forgotten, so
+//! adding it again is adding one. A view hides in list view and on a board at once, so the
+//! completion filter counts on a board too.
 
 use std::collections::BTreeMap;
 
@@ -42,6 +51,8 @@ const SENTENCE_TWO_KEY: &str = "filtered.sentence.two";
 const SENTENCE_MORE_KEY: &str = "filtered.sentence.more";
 const CLEAR_KEY: &str = "filtered.clear";
 const CLEAR_SENTENCE_KEY: &str = "filtered.clear_sentence";
+const HIDE_KEY: &str = "filtered.hide";
+const HIDE_SENTENCE_KEY: &str = "filtered.hide_sentence";
 const ASSIGNED_TO_KEY: &str = "filtered.assignee.person";
 const ASSIGNED_BY_KEY: &str = "filtered.assigned_by.person";
 
@@ -98,6 +109,8 @@ pub fn keys() -> Vec<&'static str> {
         SENTENCE_MORE_KEY,
         CLEAR_KEY,
         CLEAR_SENTENCE_KEY,
+        HIDE_KEY,
+        HIDE_SENTENCE_KEY,
         ASSIGNED_TO_KEY,
         ASSIGNED_BY_KEY,
     ];
@@ -167,6 +180,29 @@ pub struct ClearFilters {
     pub action: ClearAction,
 }
 
+/// The line's Hide.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct HideLine {
+    pub title_key: &'static str,
+    /// What a screen reader says for the button.
+    pub sentence_key: &'static str,
+    /// What the shell keeps for this view after a tap, and hands back as `hidden`. Each is one
+    /// filter and its value; a shell stores them and reads nothing in them.
+    pub remember: Vec<String>,
+}
+
+/// Whether a line that was hidden still is.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
+#[serde(rename_all = "camelCase")]
+pub struct HiddenLine {
+    pub hidden: bool,
+    /// What to keep for this view from now on, in place of what was handed in. Empty: keep nothing.
+    pub remember: Vec<String>,
+}
+
 /// The line.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 #[cfg_attr(feature = "schema", derive(schemars::JsonSchema))]
@@ -185,6 +221,7 @@ pub struct FilteredLine {
     pub more_count: Option<usize>,
     /// The whole sentence for a screen reader, with the same arguments.
     pub sentence_key: &'static str,
+    pub hide: HideLine,
     /// Absent where there is nothing to clear.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub clear: Option<ClearFilters>,
@@ -348,14 +385,52 @@ fn clear(view: &TaskList, input: &Input<'_>) -> Option<ClearAction> {
     Some(ClearAction::Changes { changes })
 }
 
+/// Whether `field` is one of the filters that say what a saved filter is, unchanged in `shown`.
+fn defines_it(field: FilterField, list: &TaskList, shown: &TaskList) -> bool {
+    is_saved_filter(list) && narrowed(field, shown) == narrowed(field, list)
+}
+
+/// Each filter that is on, with its value: one for each value of a filter that holds several, so
+/// taking one of them off adds nothing. Show Tasks counts whichever way the view is drawn.
+fn filters_on(list: &TaskList, live: Option<&TaskList>) -> Vec<String> {
+    let shown = live.unwrap_or(list);
+    let mut on = Vec::new();
+    for field in applied(View::List).filter(|field| !defines_it(*field, list, shown)) {
+        // A filter the sheet does not offer here is one nothing applies, as in [`names`].
+        if filter_picks::filter_group(field, shown, &[], &[]).is_none() {
+            continue;
+        }
+        let values = narrowed(field, shown).unwrap_or_default().split(',');
+        for value in values.map(str::trim).filter(|value| !value.is_empty()) {
+            let filter = format!("{}={value}", field.name());
+            if !on.contains(&filter) {
+                on.push(filter);
+            }
+        }
+    }
+    on
+}
+
+/// Whether the line over `list` stays hidden, given what was `remembered` when it was, and what to
+/// remember now. `live` is as for [`Input`].
+pub fn hidden(list: &TaskList, live: Option<&TaskList>, remembered: &[String]) -> HiddenLine {
+    let on = filters_on(list, live);
+    let count = on.len();
+    let remember: Vec<String> = on
+        .into_iter()
+        .filter(|filter| remembered.contains(filter))
+        .collect();
+    HiddenLine {
+        hidden: count > 0 && remember.len() == count,
+        remember,
+    }
+}
+
 /// The line, or `None` when no filter is on.
 pub fn line(input: &Input<'_>) -> Option<FilteredLine> {
     let view = input.live.unwrap_or(input.list);
-    let defines_it = |field: &FilterField| {
-        is_saved_filter(input.list) && narrowed(*field, view) == narrowed(*field, input.list)
-    };
     let filters: Vec<FilterName> = applied(input.view)
-        .filter(|field| !defines_it(field))
+        .filter(|field| !defines_it(*field, input.list, view))
         .flat_map(|field| names(field, view, input))
         .collect();
     let (text_key, more_count, sentence_key) = match filters.len() {
@@ -370,6 +445,11 @@ pub fn line(input: &Input<'_>) -> Option<FilteredLine> {
         text_key,
         more_count,
         sentence_key,
+        hide: HideLine {
+            title_key: HIDE_KEY,
+            sentence_key: HIDE_SENTENCE_KEY,
+            remember: filters_on(input.list, input.live),
+        },
         clear: clear(view, input).map(|action| ClearFilters {
             title_key: CLEAR_KEY,
             sentence_key: CLEAR_SENTENCE_KEY,
@@ -437,6 +517,23 @@ mod tests {
                 assert_eq!(changes.len(), 1, "{name}");
                 assert_eq!(ask(&cleared, None, view), None, "{name} is still on");
             }
+        }
+    }
+
+    /// Every filter there is counts for Hide, in list view and on a board: on, it stays hidden;
+    /// with another value, or added to a hidden line, it brings the line back.
+    #[test]
+    fn adev_1751_every_filter_hides_and_returns() {
+        for field in FilterField::ALL {
+            let name = field.name();
+            let on = list(json!({ name: "waiting" }));
+            let remember = ask(&on, None, View::List).expect("a line").hide.remember;
+            assert_eq!(remember, [format!("{name}=waiting")]);
+            assert!(hidden(&on, None, &remember).hidden, "{name}");
+
+            let changed = hidden(&list(json!({ name: "doing" })), None, &remember);
+            assert!(!changed.hidden && changed.remember.is_empty(), "{name}");
+            assert!(!hidden(&on, None, &[]).hidden, "{name} was added");
         }
     }
 

@@ -13,7 +13,7 @@ decision of 2026-11-15, Jon can override): four feature groups, all on by defaul
 `agentSection` and `connectionCatalog` (ADEV-441: the Agents & Connections page asks them
 client-side, so they are in no group), `board`, `boardColumnSymbol` (ADEV-512: the board's column
 headers ask it client-side), `boardMove`,
-`boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `emptyState` and `surfaceHeader` (ADEV-945), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `projectViewFilterOptions` (ADEV-1448), `filteredLine` (ADEV-1706), `identifierFormat`, `identifierLinks`, `identifierParse`,
+`boardPresets`, `boardRow`, `boardRows`, `commentAttachMenu` (ADEV-755), `emptyState` and `surfaceHeader` (ADEV-945), `projectView`, `projectViewNewTask`, `projectViewDrop` (ADEV-709), `projectViewFilterOptions` (ADEV-1448), `filteredLine` (ADEV-1706) and `filteredLineHidden` (ADEV-1751), `identifierFormat`, `identifierLinks`, `identifierParse`,
 `listAccess`, `listSettings`, `projectSourceOffering` and `projectSourceConnectFields` (ADEV-535:
 list settings draw their layout client-side, so they are in no group), `settingsParts` (ADEV-1686: what
 two of its sections hold), `manualOrder`, `palette`, `projectGoalDirection`, `reminderSnooze`, `replyHandBack` (ADEV-399: the comment

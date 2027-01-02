@@ -8422,6 +8422,38 @@
       "type": "object"
     },
     {
+      "description": "Whether a \"Filtered\" line somebody hid stays hidden, and what to remember now (ADEV-1751) —\nthe `filteredLineHidden` rule, asked of what the cache holds. `hidden` is what the shell kept\nfrom the line's `hide.remember`, or from this command's last answer.",
+      "properties": {
+        "hidden": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "filteredLineHidden",
+          "type": "string"
+        },
+        "listId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "projectId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "hidden"
+      ],
+      "type": "object"
+    },
+    {
       "description": "A tap on that line's Clear: does what the line says it does, wherever those filters are\nkept. Writes nothing where no Clear is offered. Answers the line that is left, or `null`.",
       "properties": {
         "kind": {

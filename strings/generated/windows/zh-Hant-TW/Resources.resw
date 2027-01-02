@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>今天到期</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>隱藏</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>隱藏篩選列</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>已篩選：</value>
   </data>

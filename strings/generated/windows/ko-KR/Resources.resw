@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>오늘 마감</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>필터 줄 숨기기</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>필터 적용됨:</value>
   </data>

@@ -190,6 +190,7 @@ pub(crate) async fn run(app: &App, command: Command) -> Response {
         command @ (Command::FilterOptions { .. }
         | Command::SetFilter { .. }
         | Command::FilteredLine { .. }
+        | Command::FilteredLineHidden { .. }
         | Command::ClearFilters { .. }) => list_filters::run(app, command).await,
         // ── The account, its agents and its integrations ──
         command @ (Command::IsSignedIn

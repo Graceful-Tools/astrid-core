@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>今日が期限</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>非表示</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>フィルターの行を非表示</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>フィルター中:</value>
   </data>

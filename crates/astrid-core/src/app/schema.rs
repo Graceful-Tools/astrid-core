@@ -118,6 +118,7 @@ pub struct WireModels {
     view_state: astrid_rules::rows::filter_picks::ViewState,
     filter_options: astrid_rules::rows::filter_picks::FilterOptions,
     filtered_line: astrid_rules::rows::filtered_line::FilteredLine,
+    hidden_line: astrid_rules::rows::filtered_line::HiddenLine,
     list_picks: astrid_rules::rows::list_picks::ListPicks,
     list_toggles: astrid_rules::rows::list_picks::ListToggles,
     list_default_picks: astrid_rules::rows::list_default_picks::ListDefaultPicks,

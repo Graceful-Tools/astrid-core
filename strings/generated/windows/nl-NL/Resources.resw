@@ -1618,6 +1618,12 @@
   <data name="filtered_due_today" xml:space="preserve">
     <value>Vandaag verwacht</value>
   </data>
+  <data name="filtered_hide" xml:space="preserve">
+    <value>Verbergen</value>
+  </data>
+  <data name="filtered_hide_sentence" xml:space="preserve">
+    <value>Filterregel verbergen</value>
+  </data>
   <data name="filtered_label" xml:space="preserve">
     <value>Gefilterd:</value>
   </data>
