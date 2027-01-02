@@ -71,6 +71,7 @@ async fn adev_1556_my_tasks_takes_a_lists_other_filters() {
         [
             "filterCompletion",
             "filterDueDate",
+            "includeAssigned",
             "filterPriority",
             "filterAssignedBy",
             "filterHiddenStatuses",

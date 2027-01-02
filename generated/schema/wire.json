@@ -5282,6 +5282,13 @@
             "null"
           ]
         },
+        "includeAssigned": {
+          "description": "My Tasks only: what others gave the reader and the date filter must not hide (ADEV-1731),\n`recent` or `all`. Not one of the `filter*` fields, because it only ever adds, and never\nset on a list or a project. Read by [`crate::filters::include_assigned`].",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "invitations": {
           "items": {
             "$ref": "#/$defs/ListInvite"

@@ -454,6 +454,11 @@ pub struct TaskList {
     /// so a list's default view never carries it. Read through [`crate::filters::hidden_statuses`].
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filter_hidden_statuses: Option<String>,
+    /// My Tasks only: what others gave the reader and the date filter must not hide (ADEV-1731),
+    /// `recent` or `all`. Not one of the `filter*` fields, because it only ever adds, and never
+    /// set on a list or a project. Read by [`crate::filters::include_assigned`].
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub include_assigned: Option<String>,
 
     /// Project status board. A project holds both `listType: "regular"` (domain) lists and
     /// `listType: "status"` (board column) lists. Inbox and Done are virtual columns derived from

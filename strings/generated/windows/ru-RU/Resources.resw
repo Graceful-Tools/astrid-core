@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>Сообщить о проблеме</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>Всегда показывать все</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>По фильтру даты</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>Всегда показывать недавние</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>Назначено мне другими</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>Также в {0}</value>
   </data>

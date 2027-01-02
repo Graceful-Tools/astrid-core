@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>报告问题</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>始终显示全部</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>遵循日期筛选</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>始终显示最近的</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>他人分配给我的</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>同时在{0}中</value>
   </data>
