@@ -5477,7 +5477,7 @@
       "type": "object"
     },
     {
-      "description": "A project's board as iOS draws it: its columns in order, each with its cards in order —\nsee [`crate::board_cards`]. `custom_states` is the project's `customStates` as the wire\ncarries it; `board_list_id` the list whose manual order and Done window the board follows\n(none: store order, the default window).",
+      "description": "A project's board as iOS draws it: its columns in order, each with its cards in order —\nsee [`crate::board_cards`]. `custom_states` is the project's `customStates` as the wire\ncarries it; `board_list_id` the list whose sort, filters and Done window the board follows\n(none: store order, the default window).",
       "properties": {
         "boardListId": {
           "default": null,

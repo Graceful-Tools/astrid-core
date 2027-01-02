@@ -90,8 +90,8 @@ fn journal_kinds(app: &super::App) -> Vec<&'static str> {
         .collect()
 }
 
-/// D43: a column is in the opened list's manual order, the cards it does not name after the
-/// rest in iOS's store order; subtasks are not cards; and every card comes back.
+/// D43, D76: sorted by hand, a column is in the opened list's manual order, the cards it does not
+/// name after the rest, newest first; subtasks are not cards; and every card comes back.
 #[tokio::test]
 async fn aitd461_cards_are_top_level_in_the_manual_order_and_uncapped() {
     let mut tasks = vec![
@@ -107,7 +107,7 @@ async fn aitd461_cards_are_top_level_in_the_manual_order_and_uncapped() {
         ));
     }
     let app = board_with(
-        json!({ "manualSortOrder": ["b", "a"] }),
+        json!({ "sortBy": "manual", "manualSortOrder": ["b", "a"] }),
         Value::Array(tasks),
         json!([]),
     )
@@ -122,7 +122,7 @@ async fn aitd461_cards_are_top_level_in_the_manual_order_and_uncapped() {
         "no 50-card cap: iOS draws them all"
     );
 
-    // With no manual order, iOS's store order: newest first.
+    // With no saved sort, the list view's automatic order: oldest first at one priority (ADEV-1810).
     let app = board_with(
         json!({}),
         json!([
@@ -133,7 +133,7 @@ async fn aitd461_cards_are_top_level_in_the_manual_order_and_uncapped() {
     )
     .await;
     let drawn = columns(&app, json!({ "listId": "l1" })).await;
-    assert_eq!(column(&drawn, "__virtual_inbox__"), ["new", "old"]);
+    assert_eq!(column(&drawn, "__virtual_inbox__"), ["old", "new"]);
 }
 
 /// D43: Done holds recent work — the opened list's completion filter and window, timed by when a

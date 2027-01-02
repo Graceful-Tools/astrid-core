@@ -8,8 +8,9 @@
 //! that Swift, ported, and `docs/CONTRACTS.md` D43–D45 record where it differs from what this
 //! crate answered before:
 //!
-//! - a column's cards are in the board list's **manual order**, cards the order does not name
-//!   last, in iOS's store order ([`crate::filters::display_order`]);
+//! - a column's cards are in the order the board list's **list view** draws them
+//!   ([`crate::filters::sort_by_setting`]): in a manual order, cards it does not name come last,
+//!   newest first (ADEV-1810);
 //! - **Done shows recent work only**: the board list's completion filter and recently-completed
 //!   window, read the way iOS's board reads them ([`done_shows`]) — newest first by completion,
 //!   not in the manual order;
@@ -218,9 +219,9 @@ fn floats_attention(column: &BoardColumn) -> bool {
 /// One column's cards, in the order the board shows them (`boardColumnTasksSorted`).
 ///
 /// `cards` is [`cards`]' answer. Done keeps what [`done_shows`] lets through, newest first by when
-/// each card was finished (`completedAt`, else `updatedAt`). The manual order arranges every other
-/// column; a card it does not name goes after every card it does, keeping its place among the
-/// others.
+/// each card was finished (`completedAt`, else `updatedAt`). Every other column is in the order the
+/// list view draws ([`crate::filters::sort_by_setting`]); a lane is in its list's manual order. A
+/// card the manual order does not name goes after every card it does, newest first (ADEV-1810).
 pub fn column_cards<'a>(
     cards: &[&'a Task],
     column: &BoardColumn,
@@ -257,18 +258,19 @@ pub fn column_cards<'a>(
         held.sort_by_key(|card| std::cmp::Reverse(card.completed_at.or(card.updated_at)));
         return held;
     }
-    let sorted_by = list
-        .view
-        .and_then(|view| view.list.sort_by.as_deref())
-        // `list` groups the project view by list; inside a group the list's manual order applies.
-        .filter(|sort| !matches!(*sort, "manual" | "list"));
-    if let Some(sort) = sorted_by {
-        // The list's own sort, not the manual order (ADEV-695). Stable over the store order.
-        crate::filters::sort_by_setting(&mut held, Some(sort), None);
-    } else if let Some(order) = list.manual_order.filter(|order| !order.is_empty()) {
-        let place = crate::filters::manual_places(order);
-        // Stable, so the cards the order does not name keep their store order.
-        held.sort_by_key(|task| place.get(task.id.as_str()).copied().unwrap_or(usize::MAX));
+    match list.view.map(|view| view.list.sort_by.as_deref()) {
+        // The list's own sort by the rule its list view asks (`rows`), no saved sort included, so
+        // a list and its board are in one order (ADEV-695, ADEV-1810). Stable over the store order.
+        Some(sort) if sort != Some(crate::project_view::LIST_SORT) => {
+            crate::filters::sort_by_setting(&mut held, sort, list.manual_order);
+        }
+        // A lane: a board with no view, or a project grouped by list. Its list's manual order
+        // applies; with nothing arranged the cards keep their store order.
+        _ => {
+            if let Some(order) = list.manual_order.filter(|order| !order.is_empty()) {
+                crate::filters::sort_by_setting(&mut held, Some("manual"), Some(order));
+            }
+        }
     }
     if floats_attention(column) {
         // Cards that need a person come first, before any window cuts the column (ADEV-513).
@@ -949,5 +951,76 @@ mod tests {
             utc(),
         );
         assert_eq!(placed.manual_order, ["a", "hidden", "x", "b"]);
+    }
+
+    /// Cards every sort orders differently, only some of which a manual order places.
+    fn sortable() -> Vec<Task> {
+        vec![
+            task(
+                json!({ "id": "due", "priority": 1, "createdAt": "2023-11-02T09:00:00Z",
+                         "dueDateTime": "2023-11-20T09:00:00Z" }),
+            ),
+            task(json!({ "id": "urgent", "priority": 3, "createdAt": "2023-11-03T09:00:00Z" })),
+            task(json!({ "id": "newest", "createdAt": "2023-11-09T09:00:00Z" })),
+            task(json!({ "id": "placed", "createdAt": "2023-11-01T09:00:00Z" })),
+            task(json!({ "id": "first", "priority": 2, "createdAt": "2023-11-05T09:00:00Z" })),
+        ]
+    }
+
+    /// ADEV-1810: whatever the list's sort, or with none saved, its board's column is in the order
+    /// its list view (`rows`) draws the same tasks.
+    #[test]
+    fn adev1810_a_column_is_in_the_order_the_list_view_draws() {
+        let lists = vec![domain()];
+        let tasks = sortable();
+        for sort in [
+            None,
+            Some("auto"),
+            Some("manual"),
+            Some("priority"),
+            Some("when"),
+            Some("createdAt"),
+            Some("completedAt"),
+            Some("policy"),
+            Some("from_a_newer_build"),
+        ] {
+            for order in [json!([]), json!(["first", "placed"])] {
+                let opened = json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                     "sortBy": sort, "manualSortOrder": order });
+                let request = json!({ "kind": "rows", "idsOnly": true, "list": opened,
+                                      "tasks": tasks, "now": now().to_string() });
+                let answer: serde_json::Value =
+                    serde_json::from_str(&crate::rules::run_json(&request.to_string()))
+                        .expect("the door answers JSON");
+                let rows: Vec<String> =
+                    serde_json::from_value(answer["value"]["ids"].clone()).expect("ids");
+                assert_eq!(rows.len(), tasks.len());
+                assert_eq!(
+                    inbox_under(&tasks, &lists, &list(opened), "me"),
+                    rows,
+                    "{sort:?} with {order}"
+                );
+            }
+        }
+    }
+
+    /// ADEV-1810: a lane, which has no view of its own, keeps its list's manual order; the cards
+    /// nobody has placed come after it newest first, as the grouped list view draws them.
+    #[test]
+    fn adev1810_a_lane_puts_unplaced_cards_newest_first() {
+        let lists = vec![domain()];
+        let tasks = sortable();
+        let row = list(json!({ "id": "p1-list", "name": "List", "projectId": "p1",
+                                "manualSortOrder": ["placed"] }));
+        let columns = columns_with_rows(None, &lists);
+        let drawn = column_cards(
+            &cards(&tasks, &lists, "p1"),
+            &column(&columns, board::VIRTUAL_INBOX_COLUMN_ID),
+            &columns,
+            BoardList::of(Some(&row)),
+            now(),
+            utc(),
+        );
+        assert_eq!(ids(&drawn), ["placed", "newest", "first", "urgent", "due"]);
     }
 }

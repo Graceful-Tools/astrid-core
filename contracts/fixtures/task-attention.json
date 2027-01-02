@@ -822,7 +822,8 @@
               "plain1"
             ],
             "name": "Web",
-            "projectId": "p1"
+            "projectId": "p1",
+            "sortBy": "manual"
           }
         ],
         "now": "2026-11-12T12:00:00.000Z",

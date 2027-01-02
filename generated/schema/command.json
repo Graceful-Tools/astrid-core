@@ -4379,7 +4379,7 @@
       "type": "object"
     },
     {
-      "description": "The board a list belongs to: its columns, and the cards in each.\n\nAnswers with rows, so a card draws like a row — see [`crate::board`] for why a column id is\na role rather than a list id.\n\nThe cards are iOS's (AITD-461, `docs/CONTRACTS.md` D43): top-level tasks only, in the\nopened list's manual order, with Done holding recent work as that list's completion filter\nand window say. Every card comes back unless `limit` asks for a window.",
+      "description": "The board a list belongs to: its columns, and the cards in each.\n\nAnswers with rows, so a card draws like a row — see [`crate::board`] for why a column id is\na role rather than a list id.\n\nThe cards are iOS's (AITD-461, `docs/CONTRACTS.md` D43): top-level tasks only, in the\nopened list's sort (D76), with Done holding recent work as that list's completion filter\nand window say. Every card comes back unless `limit` asks for a window.",
       "properties": {
         "doneSince": {
           "default": null,
@@ -4410,7 +4410,7 @@
         },
         "listId": {
           "default": null,
-          "description": "The list the board was opened from: its project is the board, and its manual order\nand Done window arrange the cards.",
+          "description": "The list the board was opened from: its project is the board, and its sort,\nfilters and Done window arrange the cards.",
           "type": [
             "string",
             "null"

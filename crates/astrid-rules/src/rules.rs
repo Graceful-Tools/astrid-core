@@ -143,7 +143,7 @@ pub enum Rule {
     BrandColors { accent: String },
     /// A project's board as iOS draws it: its columns in order, each with its cards in order —
     /// see [`crate::board_cards`]. `custom_states` is the project's `customStates` as the wire
-    /// carries it; `board_list_id` the list whose manual order and Done window the board follows
+    /// carries it; `board_list_id` the list whose sort, filters and Done window the board follows
     /// (none: store order, the default window).
     Board {
         project_id: String,
@@ -2993,7 +2993,7 @@ mod tests {
         let answer = run_json(
             r#"{"kind":"board","projectId":"p","now":"2026-11-08T12:00:00.000Z",
                 "customStates":[{"role":"review","name":"Review","order":3},{"role":"doing","name":"In progress","order":1}],
-                "lists":[{"id":"l1","name":"iOS","projectId":"p","manualSortOrder":["b2","b1"]},{"id":"other","name":"Home"}],
+                "lists":[{"id":"l1","name":"iOS","projectId":"p","sortBy":"manual","manualSortOrder":["b2","b1"]},{"id":"other","name":"Home"}],
                 "boardListId":"l1",
                 "tasks":[{"id":"a","listIds":["l1"],"statusRole":"review"},{"id":"b1","listIds":["l1"]},{"id":"b2","listIds":["l1"],"statusRole":"gone"},
                          {"id":"c","listIds":["l1"],"completed":true,"updatedAt":"2026-11-08T11:00:00.000Z"},{"id":"sub","listIds":["l1"],"parentTaskId":"a"},

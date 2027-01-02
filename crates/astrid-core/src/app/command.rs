@@ -508,11 +508,11 @@ pub enum Command {
     /// a role rather than a list id.
     ///
     /// The cards are iOS's (AITD-461, `docs/CONTRACTS.md` D43): top-level tasks only, in the
-    /// opened list's manual order, with Done holding recent work as that list's completion filter
+    /// opened list's sort (D76), with Done holding recent work as that list's completion filter
     /// and window say. Every card comes back unless `limit` asks for a window.
     Board {
-        /// The list the board was opened from: its project is the board, and its manual order
-        /// and Done window arrange the cards.
+        /// The list the board was opened from: its project is the board, and its sort,
+        /// filters and Done window arrange the cards.
         #[serde(default)]
         list_id: Option<String>,
         /// The board itself, for a shell that knows the project but holds no list of it yet.

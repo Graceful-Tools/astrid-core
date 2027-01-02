@@ -21,11 +21,11 @@
             "kind": "inbox",
             "name": "Ideas/Inbox",
             "taskIds": [
-              "p1",
-              "p2-bug",
               "p3",
               "p3-ios",
-              "p3-you"
+              "p3-you",
+              "p2-bug",
+              "p1"
             ]
           },
           {
@@ -633,11 +633,11 @@
             "kind": "inbox",
             "name": "Ideas/Inbox",
             "taskIds": [
-              "p1",
-              "p2-bug",
               "p3",
               "p3-ios",
-              "p3-you"
+              "p3-you",
+              "p2-bug",
+              "p1"
             ]
           },
           {
@@ -932,6 +932,360 @@
             "name": "Web",
             "projectId": "p1",
             "sortBy": "manual"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "bug",
+            "listType": "label",
+            "name": "Bug",
+            "projectId": "p1"
+          }
+        ],
+        "now": "2026-11-12T12:00:00.000Z",
+        "projectId": "p1",
+        "tasks": [
+          {
+            "assigneeId": "me",
+            "id": "p1",
+            "listIds": [
+              "web"
+            ],
+            "priority": 1
+          },
+          {
+            "assigneeId": "me",
+            "id": "p3",
+            "listIds": [
+              "web"
+            ],
+            "priority": 3
+          },
+          {
+            "assigneeId": "you",
+            "id": "p3-you",
+            "listIds": [
+              "web"
+            ],
+            "priority": 3
+          },
+          {
+            "assigneeId": "me",
+            "id": "p3-ios",
+            "listIds": [
+              "web",
+              "ios"
+            ],
+            "priority": 3
+          },
+          {
+            "assigneeId": "me",
+            "id": "p2-bug",
+            "listIds": [
+              "web",
+              "bug"
+            ],
+            "priority": 2
+          }
+        ]
+      },
+      "rule": "boardView"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "emptyMessageKey": "board.empty.waiting",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting",
+            "taskIds": []
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "emptyMessageKey": "board.empty.inbox",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox",
+            "taskIds": [
+              "placed",
+              "newest",
+              "middle",
+              "dated"
+            ]
+          },
+          {
+            "description": "Time to get to work!",
+            "emptyMessageKey": "board.empty.ready",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready",
+            "taskIds": []
+          },
+          {
+            "description": "Active work in progress!",
+            "emptyMessageKey": "board.empty.doing",
+            "id": "doing",
+            "kind": "status",
+            "name": "Doing",
+            "taskIds": []
+          },
+          {
+            "description": "Complete — congrats!",
+            "emptyMessageKey": "board.empty.done",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done",
+            "taskIds": []
+          }
+        ]
+      },
+      "name": "view/a-manual-sort-puts-cards-nobody-placed-last-newest-first",
+      "request": {
+        "boardListId": "web",
+        "currentUserId": "me",
+        "kind": "board",
+        "lists": [
+          {
+            "id": "web",
+            "manualSortOrder": [
+              "placed"
+            ],
+            "name": "Web",
+            "projectId": "p1",
+            "sortBy": "manual"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "bug",
+            "listType": "label",
+            "name": "Bug",
+            "projectId": "p1"
+          }
+        ],
+        "now": "2026-11-12T12:00:00.000Z",
+        "projectId": "p1",
+        "tasks": [
+          {
+            "createdAt": "2026-11-02T09:00:00.000Z",
+            "dueDateTime": "2026-11-20T09:00:00.000Z",
+            "id": "dated",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-03T09:00:00.000Z",
+            "id": "middle",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-04T09:00:00.000Z",
+            "id": "newest",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-01T09:00:00.000Z",
+            "id": "placed",
+            "listIds": [
+              "web"
+            ]
+          }
+        ]
+      },
+      "rule": "boardView"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "emptyMessageKey": "board.empty.waiting",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting",
+            "taskIds": []
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "emptyMessageKey": "board.empty.inbox",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox",
+            "taskIds": [
+              "newest",
+              "middle",
+              "dated",
+              "placed"
+            ]
+          },
+          {
+            "description": "Time to get to work!",
+            "emptyMessageKey": "board.empty.ready",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready",
+            "taskIds": []
+          },
+          {
+            "description": "Active work in progress!",
+            "emptyMessageKey": "board.empty.doing",
+            "id": "doing",
+            "kind": "status",
+            "name": "Doing",
+            "taskIds": []
+          },
+          {
+            "description": "Complete — congrats!",
+            "emptyMessageKey": "board.empty.done",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done",
+            "taskIds": []
+          }
+        ]
+      },
+      "name": "view/a-manual-sort-with-nothing-placed-is-newest-first",
+      "request": {
+        "boardListId": "web",
+        "currentUserId": "me",
+        "kind": "board",
+        "lists": [
+          {
+            "id": "web",
+            "name": "Web",
+            "projectId": "p1",
+            "sortBy": "manual"
+          },
+          {
+            "id": "ios",
+            "name": "iOS",
+            "projectId": "p1"
+          },
+          {
+            "id": "bug",
+            "listType": "label",
+            "name": "Bug",
+            "projectId": "p1"
+          }
+        ],
+        "now": "2026-11-12T12:00:00.000Z",
+        "projectId": "p1",
+        "tasks": [
+          {
+            "createdAt": "2026-11-02T09:00:00.000Z",
+            "dueDateTime": "2026-11-20T09:00:00.000Z",
+            "id": "dated",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-03T09:00:00.000Z",
+            "id": "middle",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-04T09:00:00.000Z",
+            "id": "newest",
+            "listIds": [
+              "web"
+            ]
+          },
+          {
+            "createdAt": "2026-11-01T09:00:00.000Z",
+            "id": "placed",
+            "listIds": [
+              "web"
+            ]
+          }
+        ]
+      },
+      "rule": "boardView"
+    },
+    {
+      "answer": {
+        "ok": true,
+        "value": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "emptyMessageKey": "board.empty.waiting",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting",
+            "taskIds": []
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "emptyMessageKey": "board.empty.inbox",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox",
+            "taskIds": [
+              "p3",
+              "p3-ios",
+              "p3-you",
+              "p2-bug",
+              "p1"
+            ]
+          },
+          {
+            "description": "Time to get to work!",
+            "emptyMessageKey": "board.empty.ready",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready",
+            "taskIds": []
+          },
+          {
+            "description": "Active work in progress!",
+            "emptyMessageKey": "board.empty.doing",
+            "id": "doing",
+            "kind": "status",
+            "name": "Doing",
+            "taskIds": []
+          },
+          {
+            "description": "Complete — congrats!",
+            "emptyMessageKey": "board.empty.done",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done",
+            "taskIds": []
+          }
+        ]
+      },
+      "name": "view/no-saved-sort-is-automatic-whatever-the-manual-order",
+      "request": {
+        "boardListId": "web",
+        "currentUserId": "me",
+        "kind": "board",
+        "lists": [
+          {
+            "id": "web",
+            "manualSortOrder": [
+              "p1",
+              "p2-bug",
+              "p3"
+            ],
+            "name": "Web",
+            "projectId": "p1"
           },
           {
             "id": "ios",

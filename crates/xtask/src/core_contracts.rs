@@ -4301,7 +4301,8 @@ fn task_attention_cases() -> Vec<Case> {
                 in_web(json!({ "id": "esc", "attentionReason": "agent_stalled", "attentionAt": "2026-11-30T09:00:00.000Z" })),
                 in_web(json!({ "id": "plain2" })),
             ]),
-            json!([{ "id": "web", "name": "Web", "projectId": "p1", "manualSortOrder": ["plain2", "plain1"] }]),
+            json!([{ "id": "web", "name": "Web", "projectId": "p1", "sortBy": "manual",
+                     "manualSortOrder": ["plain2", "plain1"] }]),
         ),
         attention_inbox(json!(["esc", "plain2", "plain1"])),
     ));
@@ -4472,12 +4473,22 @@ fn board_view_cases() -> Vec<Case> {
             { "id": "p2-bug", "priority": 2, "assigneeId": "me", "listIds": ["web", "bug"] },
         ])
     };
+    // The store order leads with the dated card, so newest first is told apart from it.
+    let unplaced = || {
+        json!([
+            { "id": "dated", "createdAt": "2026-11-02T09:00:00.000Z",
+              "dueDateTime": "2026-11-20T09:00:00.000Z" },
+            { "id": "middle", "createdAt": "2026-11-03T09:00:00.000Z" },
+            { "id": "newest", "createdAt": "2026-11-04T09:00:00.000Z" },
+            { "id": "placed", "createdAt": "2026-11-01T09:00:00.000Z" },
+        ])
+    };
     vec![
         case(
             "view/no-filters-shows-every-open-card",
             rule,
             view_board(json!({}), plain()),
-            inbox_and_done(json!(["p1", "p2-bug", "p3", "p3-ios", "p3-you"]), json!([])),
+            inbox_and_done(json!(["p3", "p3-ios", "p3-you", "p2-bug", "p1"]), json!([])),
         ),
         case(
             "view/a-priority-filter-keeps-that-priority",
@@ -4513,7 +4524,7 @@ fn board_view_cases() -> Vec<Case> {
                 json!({ "filterInLists": "a_value_from_a_newer_build" }),
                 plain(),
             ),
-            inbox_and_done(json!(["p1", "p2-bug", "p3", "p3-ios", "p3-you"]), json!([])),
+            inbox_and_done(json!(["p3", "p3-ios", "p3-you", "p2-bug", "p1"]), json!([])),
         ),
         case(
             "view/a-sort-orders-the-column",
@@ -4529,6 +4540,31 @@ fn board_view_cases() -> Vec<Case> {
                 plain(),
             ),
             inbox_and_done(json!(["p2-bug", "p1", "p3", "p3-ios", "p3-you"]), json!([])),
+        ),
+        // The order `rows` draws the same list in (ADEV-1810).
+        case(
+            "view/a-manual-sort-puts-cards-nobody-placed-last-newest-first",
+            rule,
+            view_board(
+                json!({ "sortBy": "manual", "manualSortOrder": ["placed"] }),
+                unplaced(),
+            ),
+            inbox_and_done(json!(["placed", "newest", "middle", "dated"]), json!([])),
+        ),
+        case(
+            "view/a-manual-sort-with-nothing-placed-is-newest-first",
+            rule,
+            view_board(json!({ "sortBy": "manual" }), unplaced()),
+            inbox_and_done(json!(["newest", "middle", "dated", "placed"]), json!([])),
+        ),
+        case(
+            "view/no-saved-sort-is-automatic-whatever-the-manual-order",
+            rule,
+            view_board(
+                json!({ "manualSortOrder": ["p1", "p2-bug", "p3"] }),
+                plain(),
+            ),
+            inbox_and_done(json!(["p3", "p3-ios", "p3-you", "p2-bug", "p1"]), json!([])),
         ),
         case(
             "view/cards-that-need-a-person-float-above-the-sort",
