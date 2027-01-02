@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>Een probleem melden</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>Alles altijd tonen</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>Datumfilter volgen</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>Recente altijd tonen</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>Door anderen aan mij toegewezen</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>Ook in {0}</value>
   </data>

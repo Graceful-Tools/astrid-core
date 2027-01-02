@@ -150,6 +150,10 @@
     <string name="failure_timeout">リクエストがタイムアウトしました。もう一度お試しください。</string>
     <string name="failure_unauthorized">セッションの有効期限が切れました。もう一度サインインしてください。</string>
     <string name="failure_unreadable">サーバーの応答を読み取れませんでした。もう一度お試しください。</string>
+    <string name="filter_include_assigned_all">すべて常に表示</string>
+    <string name="filter_include_assigned_none">日付フィルターに従う</string>
+    <string name="filter_include_assigned_recent">最近のものは常に表示</string>
+    <string name="filter_include_assigned_title">他の人が自分に割り当て</string>
     <string name="filter_lists_also_in">%1$s にも含まれる</string>
     <string name="filter_lists_also_in_unavailable">表示できないリストにも含まれる</string>
     <string name="filter_lists_public">公開リスト内</string>

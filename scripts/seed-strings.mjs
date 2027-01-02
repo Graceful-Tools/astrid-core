@@ -148,8 +148,13 @@ const AUTHORED = {
   'tasks.addTaskShort': 'Add task',
   'tasks.addTaskToCurrentList': 'Add a task to this list',
   'tasks.addTaskToList': 'Add a task to {list}',
+  // My Tasks' "Assigned to me by others" (ADEV-1731).
+  'filter.include_assigned.title': 'Assigned to me by others',
+  'filter.include_assigned.none': 'Follow the date filter',
+  'filter.include_assigned.recent': 'Always show recent',
+  'filter.include_assigned.all': 'Always show all',
   // The "in lists" filter's per-list picks (ADEV-736).
-  'filter.lists.also_in': 'Also in {list}',
+  'filter.lists.also_in':'Also in {list}',
   'filter.lists.also_in_unavailable': "Also in a list you can't see",
   // What an empty list or project says (ADEV-945). The English is web's `emptyState.*`, word for
   // word, so the twelve languages are harvested from web; only the project's two lines are new.

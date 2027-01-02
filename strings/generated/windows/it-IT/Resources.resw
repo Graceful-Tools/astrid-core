@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>Segnala un problema</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>Mostra sempre tutte</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>Segui il filtro della data</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>Mostra sempre le recenti</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>Assegnate a me da altri</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>Anche in {0}</value>
   </data>

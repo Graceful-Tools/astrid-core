@@ -2052,8 +2052,17 @@ which said other words ("Any" where iOS says "All"). Now:
    `filterHiddenStatuses`, `filterRepeating` and `filterInLists`, each with a list's values. **One
    left out of a write is kept**, so an app that does not know it cannot clear it. Turning one off
    writes its off value (`all`, `dont_filter`, and `""` for board state).
+10. **My Tasks alone has "Assigned to me by others"** (ADEV-1731), under the date filter: field
+   `includeAssigned`, a preference beside the others and kept the same way. `recent` also shows what
+   somebody else assigned to the reader inside the recently-completed window (24 hours in My Tasks),
+   and `all` has no time limit; `none`, the default, changes nothing. It gets past the **date filter
+   only**, so it adds tasks and never makes `isFiltered` true, shows the "Filtered" line or is
+   cleared by it. Who assigned it is `assignedBy`, else the creator, so **a shell that hands the rules
+   door its own tasks must ask the server for `assignedBy`** (`?include=assignedBy`). A list and a
+   project do not have it: they hold other people's tasks too. Fixture:
+   `contracts/fixtures/my-tasks-include-assigned.json`.
 
-Locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
+Points 1 to 9 are locked by the core-first `contracts/fixtures/list-filter-options.json`. Web's
 `filter-options.tsx` offers the same values under its own words until it moves onto the rule.
 
 ## The orchestration policy (AWTD-1685, 2026-11-15)

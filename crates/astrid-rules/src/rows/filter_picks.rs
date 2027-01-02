@@ -15,7 +15,7 @@
 use serde::Serialize;
 
 use crate::board::BoardColumn;
-use crate::filters::{self, FilterField};
+use crate::filters::{self, include_assigned, FilterField};
 use crate::model::TaskList;
 
 /// One choice, and whether the list is set to it.
@@ -178,6 +178,14 @@ const ASSIGNED_BY: Choices = &[
     ("current_user", "lists.me"),
     ("not_current_user", "lists.not_me"),
 ];
+
+/// My Tasks' "Assigned to me by others" (ADEV-1731), drawn under the date filter it gets past.
+const INCLUDE_ASSIGNED: Choices = &[
+    (include_assigned::NONE, "filter.include_assigned.none"),
+    (include_assigned::RECENT, "filter.include_assigned.recent"),
+    (include_assigned::ALL, "filter.include_assigned.all"),
+];
+pub const INCLUDE_ASSIGNED_KEY: &str = "filter.include_assigned.title";
 
 const IN_LISTS: Choices = &[
     ("dont_filter", "lists.all_tasks"),
@@ -408,7 +416,21 @@ pub(super) fn filter_group(
     }
 }
 
-/// Every filter's group, in [`FilterField::ALL`]'s order.
+/// "Assigned to me by others", or `None` anywhere but My Tasks: a list and a project hold other
+/// people's tasks too, so neither has a "given to me" to add back.
+fn include_assigned_group(list: &TaskList) -> Option<FilterGroup> {
+    (list.id == filters::my_tasks::VIRTUAL_ID).then(|| {
+        group(
+            include_assigned::FIELD,
+            INCLUDE_ASSIGNED_KEY,
+            INCLUDE_ASSIGNED,
+            list.include_assigned.as_deref(),
+            include_assigned::NONE,
+        )
+    })
+}
+
+/// Every filter's group, in [`FilterField::ALL`]'s order, with My Tasks' own under the date's.
 fn filter_groups(
     list: &TaskList,
     others: &[TaskList],
@@ -416,7 +438,15 @@ fn filter_groups(
 ) -> Vec<FilterGroup> {
     FilterField::ALL
         .into_iter()
-        .filter_map(|field| filter_group(field, list, others, columns))
+        .flat_map(|field| {
+            let own = match field {
+                FilterField::DueDate => include_assigned_group(list),
+                _ => None,
+            };
+            filter_group(field, list, others, columns)
+                .into_iter()
+                .chain(own)
+        })
         .collect()
 }
 
@@ -494,7 +524,9 @@ pub fn keys() -> Vec<&'static str> {
         keys.push(group.title_key);
         keys.extend(group.picks.iter().map(|pick| pick.title_key));
     }
+    keys.extend(INCLUDE_ASSIGNED.iter().map(|(_, key)| *key));
     keys.extend([
+        INCLUDE_ASSIGNED_KEY,
         PUBLIC_LISTS_KEY,
         ALSO_IN_KEY,
         ALSO_IN_UNAVAILABLE_KEY,
@@ -1225,15 +1257,36 @@ mod tests {
         );
     }
 
+    /// ADEV-1731: My Tasks alone offers "Assigned to me by others", under the date filter. It adds
+    /// tasks, so it never says My Tasks is filtered.
+    #[test]
+    fn adev_1731_only_my_tasks_offers_what_others_assigned() {
+        let mut mine = TaskList::new(crate::filters::my_tasks::VIRTUAL_ID, "My Tasks");
+        let fields: Vec<_> = groups(&mine).iter().map(|group| group.field).collect();
+        let at = |name| fields.iter().position(|field| *field == name);
+        assert_eq!(at("includeAssigned"), at("filterDueDate").map(|at| at + 1));
+        assert_eq!(picked(&groups(&mine), "includeAssigned"), "none");
+
+        mine.include_assigned = Some("recent".into());
+        assert_eq!(picked(&groups(&mine), "includeAssigned"), "recent");
+        assert!(!is_filtered(&mine));
+
+        for sheet in [groups(&list()), project_view_groups(&list(), &[], true)] {
+            assert!(sheet.iter().all(|group| group.field != "includeAssigned"));
+        }
+    }
+
     /// ADEV-1556: My Tasks offers every sort and filter a list does but the assignee, which is what
-    /// My Tasks is (D25).
+    /// My Tasks is (D25), and one of its own (ADEV-1731).
     #[test]
     fn adev_1556_my_tasks_offers_a_lists_groups_but_the_assignee() {
         let others = [TaskList::new("l2", "Home")];
         let mine = TaskList::new(crate::filters::my_tasks::VIRTUAL_ID, "My Tasks");
         let mut expected = groups_among(&list(), &others);
         expected.retain(|group| group.field != "filterAssignee");
-        assert_eq!(groups_among(&mine, &others), expected);
+        let mut offered = groups_among(&mine, &others);
+        offered.retain(|group| group.field != "includeAssigned");
+        assert_eq!(offered, expected);
     }
 
     /// Virtual lists are not somewhere a card lives, so they are not offered.

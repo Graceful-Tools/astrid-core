@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>問題を報告</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>すべて常に表示</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>日付フィルターに従う</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>最近のものは常に表示</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>他の人が自分に割り当て</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>{0} にも含まれる</value>
   </data>

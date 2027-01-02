@@ -65,6 +65,10 @@ pub struct Preferences {
     pub filter_repeating: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filter_in_lists: Option<String>,
+    /// What others gave the reader and the date filter must not hide (ADEV-1731): `none`, `recent`
+    /// or `all` ([`super::include_assigned`]). Kept, and left out of a write, as the four above are.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub include_assigned: Option<String>,
 }
 
 impl Preferences {
@@ -78,6 +82,7 @@ impl Preferences {
             ),
             (&mut self.filter_repeating, &saved.filter_repeating),
             (&mut self.filter_in_lists, &saved.filter_in_lists),
+            (&mut self.include_assigned, &saved.include_assigned),
         ] {
             if field.is_none() {
                 field.clone_from(held);
@@ -112,6 +117,7 @@ impl Default for Preferences {
             filter_hidden_statuses: None,
             filter_repeating: None,
             filter_in_lists: None,
+            include_assigned: None,
         }
     }
 }
@@ -166,6 +172,9 @@ pub fn shape(preferences: &Preferences) -> crate::model::TaskList {
     shape
         .filter_in_lists
         .clone_from(&preferences.filter_in_lists);
+    shape
+        .include_assigned
+        .clone_from(&preferences.include_assigned);
     shape
 }
 
@@ -280,6 +289,25 @@ mod tests {
         assert_eq!(kept.filter_in_lists.as_deref(), Some("in_list"));
         assert_eq!(kept.filter_repeating.as_deref(), Some("all"));
         assert_eq!(kept.filter_due_date, "today");
+    }
+
+    /// ADEV-1731: an app that does not know the setting cannot turn it off, and one that turns it
+    /// off says so.
+    #[test]
+    fn adev_1731_include_assigned_is_kept_when_unsaid() {
+        let read = |json: serde_json::Value| -> Preferences {
+            serde_json::from_value(json).expect("preferences")
+        };
+        let saved = read(serde_json::json!({ "includeAssigned": "recent" }));
+        let older = read(serde_json::json!({ "filterDueDate": "today" }));
+        let written = serde_json::to_value(&older).expect("json");
+        assert!(written.get("includeAssigned").is_none(), "{written}");
+        let kept = older.keeping(&saved);
+        assert_eq!(kept.include_assigned.as_deref(), Some("recent"));
+
+        let off = read(serde_json::json!({ "includeAssigned": "none" }));
+        let kept = off.keeping(&saved);
+        assert_eq!(kept.include_assigned.as_deref(), Some("none"));
     }
 
     /// D25, resolved toward iOS (`TaskListView`'s inline My Tasks: `assigneeId == currentUserId`):

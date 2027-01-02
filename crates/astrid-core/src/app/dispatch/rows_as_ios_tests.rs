@@ -150,6 +150,32 @@ async fn aitd460_ties_fall_in_ios_store_order() {
     assert_eq!(rows, ["z-newer", "m-middle", "a-older"]);
 }
 
+/// ADEV-1731: "Assigned to me by others" chosen on the sheet adds back, from the cache, what an
+/// agent handed over and the date filter hides. Who assigned a task is not one of the cache's
+/// columns, so this fails if the answer comes from them.
+#[tokio::test]
+async fn adev_1731_my_tasks_shows_what_an_agent_handed_back_past_the_date_filter() {
+    let app = seeded(json!([
+        task("own", json!({ "assigneeId": "me", "creatorId": "me" })),
+        task(
+            "handed-back",
+            json!({ "assigneeId": "me", "creatorId": "me",
+                    "assignedBy": { "id": "ai-agent-claude", "isAIAgent": true },
+                    "assignedAt": "2026-08-01T00:00:00Z" })
+        ),
+    ]))
+    .await;
+    let set = |field: &'static str, value: &'static str| json!({ "kind": "setFilter", "listId": "virtual:my-tasks", "field": field, "value": value });
+    let mine = json!({ "listId": "virtual:my-tasks" });
+
+    call(&app, set("filterDueDate", "today")).await;
+    assert_eq!(ids(&app, mine.clone()).await, Vec::<String>::new());
+    call(&app, set("includeAssigned", "all")).await;
+    assert_eq!(ids(&app, mine.clone()).await, ["handed-back"]);
+    call(&app, set("includeAssigned", "none")).await;
+    assert_eq!(ids(&app, mine).await, Vec::<String>::new());
+}
+
 /// What the shell holds wins over the cache: who is signed in, My Tasks' filters, a device sort.
 #[tokio::test]
 async fn aitd460_the_shells_inputs_win_over_the_cache() {

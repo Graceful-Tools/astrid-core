@@ -22,6 +22,7 @@
 //! while keeping dated ones. Web keeps them; this follows iOS (`docs/CONTRACTS.md` D7, measured by
 //! `contracts/fixtures/filters.json`).
 
+pub mod include_assigned;
 pub mod my_tasks;
 pub mod recently_completed;
 pub mod subtasks;
@@ -167,7 +168,10 @@ impl FilterField {
         match self {
             FilterField::Completion => shown_by_completion(task, list, now, offset),
             FilterField::Assignee => matches_assignee(task, saved, current_user_id),
-            FilterField::DueDate => matches_due_date(task, saved, now, offset),
+            FilterField::DueDate => {
+                matches_due_date(task, saved, now, offset)
+                    || include_assigned::keeps(task, list, current_user_id, now, offset)
+            }
             FilterField::Priority => matches_priority(task, saved),
             FilterField::AssignedBy => matches_assigned_by(task, saved, current_user_id),
             FilterField::HiddenStatuses => matches_hidden_statuses(task, saved),
