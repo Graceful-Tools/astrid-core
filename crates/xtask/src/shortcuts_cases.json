@@ -1,0 +1,248 @@
+{
+  "$comment": "Cases for contracts/fixtures/shortcuts.json (ADEV-1799): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "shortcuts": [
+    {
+      "description": "New task",
+      "eventKey": "n",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onNewTask"
+      },
+      "key": "n"
+    },
+    {
+      "description": "Complete selected task",
+      "eventKey": "x",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onCompleteTask"
+      },
+      "key": "x"
+    },
+    {
+      "description": "Make due date one day earlier",
+      "eventKey": "ArrowLeft",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onMakeDueDateEarlier"
+      },
+      "key": "←"
+    },
+    {
+      "description": "Make due date one day later",
+      "eventKey": "ArrowRight",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onMakeDueDateLater"
+      },
+      "key": "→"
+    },
+    {
+      "description": "Jump to 'Date'",
+      "eventKey": "d",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onJumpToDate"
+      },
+      "key": "d"
+    },
+    {
+      "description": "Postpone task by one week",
+      "eventKey": "p",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onPostponeTask"
+      },
+      "key": "p"
+    },
+    {
+      "description": "Remove task due date",
+      "eventKey": "v",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onRemoveDueDate"
+      },
+      "key": "v"
+    },
+    {
+      "description": "Edit task lists",
+      "eventKey": "i",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onEditTaskLists"
+      },
+      "key": "i"
+    },
+    {
+      "description": "Edit task title",
+      "eventKey": "t",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onEditTaskTitle"
+      },
+      "key": "t"
+    },
+    {
+      "description": "Edit task description",
+      "eventKey": "s",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onEditTaskDescription"
+      },
+      "key": "s"
+    },
+    {
+      "description": "Add a new task comment",
+      "eventKey": "c",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onAddTaskComment"
+      },
+      "key": "c"
+    },
+    {
+      "description": "Assign task to 'No One'",
+      "eventKey": "e",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onAssignToNoOne"
+      },
+      "key": "e"
+    },
+    {
+      "description": "Set priority to ○ (None)",
+      "eventKey": "0",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onSetPriority(0)"
+      },
+      "key": "0"
+    },
+    {
+      "description": "Set priority to ! (Low)",
+      "eventKey": "1",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onSetPriority(1)"
+      },
+      "key": "1"
+    },
+    {
+      "description": "Set priority to !! (Medium)",
+      "eventKey": "2",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onSetPriority(2)"
+      },
+      "key": "2"
+    },
+    {
+      "description": "Set priority to !!! (High)",
+      "eventKey": "3",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onSetPriority(3)"
+      },
+      "key": "3"
+    },
+    {
+      "description": "Delete selected task",
+      "eventKey": "Delete",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onDeleteTask"
+      },
+      "key": "Delete"
+    },
+    {
+      "description": "Delete selected task (alternative)",
+      "eventKey": "Backspace",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onDeleteTask"
+      },
+      "key": "Backspace"
+    },
+    {
+      "description": "Open/close task edit panel",
+      "eventKey": "o",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onToggleTaskPanel"
+      },
+      "key": "o"
+    },
+    {
+      "description": "Cycle through list filters/tags",
+      "eventKey": "l",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onCycleListFilters"
+      },
+      "key": "l"
+    },
+    {
+      "description": "Select previous task",
+      "eventKey": "k",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onSelectPreviousTask"
+      },
+      "key": "k"
+    },
+    {
+      "description": "Select next task",
+      "eventKey": "j",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onSelectNextTask"
+      },
+      "key": "j"
+    },
+    {
+      "description": "Select previous task",
+      "eventKey": "ArrowUp",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onSelectPreviousTask"
+      },
+      "key": "↑"
+    },
+    {
+      "description": "Select next task",
+      "eventKey": "ArrowDown",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onSelectNextTask"
+      },
+      "key": "↓"
+    },
+    {
+      "description": "Move task out of its parent",
+      "eventKey": "[",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onOutdentTask"
+      },
+      "key": "["
+    },
+    {
+      "description": "Nest task under the task above",
+      "eventKey": "]",
+      "expect": {
+        "requiresSelection": true,
+        "webAction": "onIndentTask"
+      },
+      "key": "]"
+    },
+    {
+      "description": "Show hotkey listing",
+      "eventKey": "?",
+      "expect": {
+        "requiresSelection": false,
+        "webAction": "onShowHotkeyMenu"
+      },
+      "key": "?"
+    }
+  ]
+}

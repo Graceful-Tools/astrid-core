@@ -165,8 +165,7 @@ impl LeadingControl {
     ///
     /// Only the MARK changes. Someone else's task still opens the picker on a tap rather than
     /// reopening it: [`TaskRow::build`] decides the action from the assignee, not from this mark.
-    /// `contracts/fixtures/leading-control.json` is astrid-web's `taskLeadingControlKind` run over
-    /// the same table.
+    /// `contracts/fixtures/leading-control.json` is this rule run over the same table (ADEV-1799).
     ///
     /// **On a board card your own OPEN task is your photo** (ADEV-457; Jon, iOS ADEV-455), the
     /// same mark as anyone else's, so a card never mixes your checkbox with other people's faces.
