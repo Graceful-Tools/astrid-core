@@ -16,6 +16,9 @@ astrid-rules = { path = "../astrid-rules", version = "0.1.0" }
 # carries `schemars`.
 astrid-core = { path = "../astrid-core", version = "0.1.0", features = ["schema"] }
 serde = { workspace = true }
+# A series' end condition takes the zone it is read in, and the rules door has no request for it
+# alone (`repeating.json`, ADEV-1798).
+jiff = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 # `gen-brand` rasterises the brand icon for the platforms that cannot take a vector: the Windows

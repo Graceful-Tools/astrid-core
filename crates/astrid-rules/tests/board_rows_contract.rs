@@ -7,6 +7,8 @@
 //! Apple apps against the same door through UniFFI. D67 in `docs/CONTRACTS.md` records the rule
 //! for a row list from another project or from none.
 
+#![cfg(feature = "rules-shell")]
+
 use serde::Deserialize;
 
 const FIXTURE: &str = include_str!("../../../contracts/fixtures/board-rows.json");

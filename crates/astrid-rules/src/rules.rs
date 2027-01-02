@@ -100,6 +100,7 @@ pub enum Rule {
     /// What a search box asks for — `assignee:me priority:high overdue rollover` as a structured
     /// filter plus the free text — see [`crate::parse::search`]. Answers the parse in the web's
     /// field names with `isEmpty` beside it: whether the query asks for anything at all.
+    #[cfg(feature = "rules-shell")]
     SearchParse { query: String },
     /// A description, comment or chat message as blocks to draw — see [`crate::markdown`].
     /// With `identifiers` (the reader's project keys), task ids in the prose link as well —
@@ -169,6 +170,7 @@ pub enum Rule {
     /// added — see [`crate::board_rows`] (AWTD-1676). `saved_list_ids` is what
     /// `GET /api/v1/projects/{id}/board-rows` answered: absent or `null` for nothing saved (the
     /// project's own lists), `[]` for a board emptied on purpose.
+    #[cfg(feature = "rules-shell")]
     BoardRows {
         project_id: String,
         #[serde(default)]
@@ -193,7 +195,7 @@ pub enum Rule {
     /// `sidebar` answers the same over the cache; this one is for a shell that holds its own
     /// lists, as web does. `projects` is absent or `null` without Project Mode, and otherwise every
     /// project the reader can see. `badges` is the number per list id, as `listBadges` answers.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     Sidebar {
         #[serde(default)]
         lists: Vec<crate::model::TaskList>,
@@ -215,6 +217,7 @@ pub enum Rule {
     /// One row of the multi-list board: `row_list_id`'s cards under the project's columns, in
     /// [`Rule::Board`]'s shape — see [`crate::board_rows::row_columns`] (AWTD-1676, D67).
     /// `custom_states` is the PROJECT's; the row list's manual order and Done window arrange it.
+    #[cfg(feature = "rules-shell")]
     BoardRow {
         row_list_id: String,
         #[serde(default)]
@@ -282,6 +285,7 @@ pub enum Rule {
     },
     /// What a drop writes in the project view (spec rule 6). With `group_list_id` it is that list's
     /// reorder; without, a flat board: a status change, or nothing within a column.
+    #[cfg(feature = "rules-shell")]
     ProjectViewDrop {
         task: Box<Task>,
         column: String,
@@ -304,6 +308,7 @@ pub enum Rule {
     /// What dropping `task` on the column `column` (an id from [`Rule::Board`]) writes — see
     /// [`crate::board::resolve_move`]. A drop on Done answers `completed: true`; a shell completes
     /// through [`Rule::Completion`] so a repeating task rolls forward.
+    #[cfg(feature = "rules-shell")]
     BoardMove {
         task: Box<Task>,
         column: String,
@@ -419,7 +424,8 @@ pub enum Rule {
     },
     /// What one person may do with one comment — [`crate::comment_permissions::access`]
     /// (ADEV-1022). Answers `{ canEdit, canDelete }`. `commentAuthorId` is absent for a system
-    /// comment. In every build: the browser's comment menu asks it.
+    /// comment. Not in the browser build.
+    #[cfg(feature = "rules-shell")]
     CommentAccess {
         user_id: String,
         #[serde(default)]
@@ -441,11 +447,13 @@ pub enum Rule {
     SurfaceHeader(Box<crate::surface_header::Input>),
     /// Why a card is in front of a person — [`crate::attention::task_attention`] (ADEV-955).
     /// Answers `{ reason, at }` (`at` an instant or `null`), or `null` when the card carries none.
-    /// In every build: a card asks it while it draws.
+    /// Not in the browser build.
+    #[cfg(feature = "rules-shell")]
     TaskAttention { task: Box<Task> },
     /// The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).
-    /// Answers `{ kind, name? }`, or `null` when the row draws none. In every build: a row asks it
-    /// while it draws.
+    /// Answers `{ kind, name? }`, or `null` when the row draws none. Not in the browser
+    /// build.
+    #[cfg(feature = "rules-shell")]
     BoardStatus(Box<crate::board_status::Input>),
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
@@ -461,6 +469,7 @@ pub enum Rule {
     AgentRowStatus(Box<crate::agent_connections::StatusInput>),
     /// The agents that cannot work for this user, as mailboxes —
     /// [`crate::agent_connections::not_connected`].
+    #[cfg(feature = "rules-shell")]
     AgentNotConnected(Box<crate::agent_connections::NotConnectedInput>),
     /// The agent rows and the mailboxes each can author as — [`crate::agent_connections::rows`].
     AgentRows {},
@@ -554,6 +563,7 @@ pub enum Rule {
         now: Timestamp,
     },
     /// R7: the optional preset columns this board can still add — [`crate::board::available_presets`].
+    #[cfg(feature = "rules-shell")]
     BoardPresets {
         #[serde(default)]
         custom_states: Option<serde_json::Value>,
@@ -588,7 +598,7 @@ pub enum Rule {
     ///
     /// The fields are the list's `default*` columns as the wire spells them; all four are
     /// optional, because an unconfigured list has none of them and that is itself an answer.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     ListDefaultPicks {
         #[serde(default)]
         priority: Option<i64>,
@@ -669,6 +679,7 @@ pub enum Rule {
     /// The board's Done-since periods, the week they count in and, given the person's local
     /// `today`, where each period starts — [`crate::rows::view_options`] (ADEV-1043). The sort and
     /// filter option sets are `listFilterOptions`.
+    #[cfg(feature = "rules-shell")]
     ViewOptions {
         /// The saved period kind; absent is the default, `this_week`.
         #[serde(default)]
@@ -718,6 +729,7 @@ pub enum Rule {
     ProjectSourceConnectFields { service_key: String },
     /// Which way a goal's metric is better, from its target against its reading —
     /// [`crate::rows::list_settings::infer_goal_direction`] (ADEV-595). Web's `inferDirection`.
+    #[cfg(feature = "rules-shell")]
     ProjectGoalDirection {
         target: f64,
         #[serde(default)]
@@ -730,10 +742,12 @@ pub enum Rule {
     /// `75a27f7f`), which a search box calls as the person types, so it has to be synchronous.
     ///
     /// `null` is an answer, not a failure: a title is a normal thing to type into that box.
+    #[cfg(feature = "rules-shell")]
     IdentifierParse { value: String },
     /// Write an identifier out from parts somebody else holds —
     /// [`crate::identifier::format_identifier`]. The server is the only minter; this derives
     /// nothing.
+    #[cfg(feature = "rules-shell")]
     IdentifierFormat { key: String, sequence: u64 },
     /// What a dragged or indented row's drop means — [`crate::rows::nesting::outcome`]. iOS's
     /// `Filters/DragNesting.swift` and `SubtaskPromotion.swift` (task `75a27f7f`), called from a
@@ -741,7 +755,7 @@ pub enum Rule {
     ///
     /// `tasks` is the rows as drawn, and must include `dragged_id` — the whole answer turns on
     /// the dragged row's own parent, so a missing one is refused rather than answered `none`.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     Nesting {
         zone: NestingZone,
         dragged_id: String,
@@ -852,7 +866,7 @@ pub enum Rule {
     /// Suppression is part of the answer, not the caller's job: a key pressed into a text field or
     /// under a modal is text, and an unbound key is `null` too. A shell that decided that itself
     /// would be a second copy of the guard.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     Shortcut {
         /// The canonical key, an alias, or a Windows event name (`ArrowDown`).
         key: String,
@@ -986,6 +1000,7 @@ pub enum Rule {
     },
     /// What a hand-arranged order becomes once the list it names has moved on -
     /// [`crate::manual_order::reconcile`]. Asked on every drop, by a client that holds the list.
+    #[cfg(feature = "rules-shell")]
     ManualOrder {
         /// The order as the person left it.
         #[serde(default)]
@@ -1013,8 +1028,9 @@ pub enum Rule {
         targets: Vec<crate::selection::Target>,
     },
     /// A task row's swipe actions - [`crate::row_swipe::actions`] (ADEV-1100, D80). Answers
-    /// `{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). In every
-    /// build: the browser's phone and tablet rows ask it.
+    /// `{ leading, trailing }`, both always empty: no swipe deletes a task (ADEV-1262). Not in
+    /// the browser build.
+    #[cfg(feature = "rules-shell")]
     RowSwipe {
         row: crate::selection::Target,
         #[serde(default)]
@@ -1025,10 +1041,12 @@ pub enum Rule {
     /// `openingFor` left out is a list. In every build.
     ListOpening(crate::list_opening::Choice),
     /// Whether the live-updates connection is worth holding - [`crate::live_updates::connection`]
-    /// (ADEV-1673). Answers `{ connect, closesInSecs }`. In every build: the browser holds one too.
+    /// (ADEV-1673). Answers `{ connect, closesInSecs }`. Not in the browser build.
+    #[cfg(feature = "rules-shell")]
     LiveConnection(crate::live_updates::Presence),
     /// What to ask the live stream for on connecting again - [`crate::live_updates::resume`]
-    /// (ADEV-1673). Answers `{ sinceMs, readEverything }`. In every build.
+    /// (ADEV-1673). Answers `{ sinceMs, readEverything }`. Not in the browser build.
+    #[cfg(feature = "rules-shell")]
     LiveResume(crate::live_updates::Absence),
     /// Who answers a chat message as Astrid - [`crate::astrid_reply::reply`] (ADEV-1292). Answers
     /// `{ responder, prompt }`: `onDevice`, `server` (ask with `requestAstridResponse`) or
@@ -1036,8 +1054,9 @@ pub enum Rule {
     AstridReply(crate::astrid_reply::Message),
     /// What to call a personal agent - [`crate::personal_agents::name`] (ADEV-1376). Answers
     /// `{ chosen }`, or a pattern `key` with `owner` and `agent` as its arguments. `people` are the
-    /// people on the list it is shown on, so two Jons are told apart. In every build, as the four
-    /// rules below are.
+    /// people on the list it is shown on, so two Jons are told apart. Not in the browser build, and
+    /// neither are the four rules below.
+    #[cfg(feature = "rules-shell")]
     PersonalAgentName {
         agent: crate::personal_agents::PersonalAgent,
         #[serde(default)]
@@ -1045,6 +1064,7 @@ pub enum Rule {
     },
     /// The personal agents a "who" picker shows for one list, and why one can't be picked -
     /// [`crate::personal_agents::picker`].
+    #[cfg(feature = "rules-shell")]
     PersonalAgentPicker {
         list: crate::permissions::ListAccess,
         #[serde(default)]
@@ -1056,6 +1076,7 @@ pub enum Rule {
     },
     /// The owner's "Who can give it work" setting as rows -
     /// [`crate::personal_agents::work_from_setting`].
+    #[cfg(feature = "rules-shell")]
     PersonalAgentWorkFrom {
         #[serde(default)]
         chosen: Option<crate::personal_agents::WorkFrom>,
@@ -1066,6 +1087,7 @@ pub enum Rule {
     /// May this person give a personal agent work on this list -
     /// [`crate::personal_agents::may_give_work`]. Answers `{ allowed, reason }`. Nobody signed in
     /// may not. Not for the shared built-in agents, which have no owner.
+    #[cfg(feature = "rules-shell")]
     MayGiveWork {
         agent: crate::personal_agents::PersonalAgent,
         list: crate::permissions::ListAccess,
@@ -1076,6 +1098,7 @@ pub enum Rule {
     },
     /// May this person put a personal agent on this list - [`crate::personal_agents::may_add`].
     /// Answers `{ allowed, reason }`.
+    #[cfg(feature = "rules-shell")]
     MayAddAgent {
         agent: crate::personal_agents::PersonalAgent,
         list: crate::permissions::ListAccess,
@@ -1084,7 +1107,7 @@ pub enum Rule {
     },
     /// Who is on a list, in the Membership tab's two groups, and what the reader may do to each of
     /// them - [`crate::project_people::roster`] (ADEV-1579). `list` carries its `project` with the
-    /// project's people, as [`Rule::ListAccess`] takes it. In every build, as the four below are.
+    /// project's people, as [`Rule::ListAccess`] takes it. In every build.
     ListRoster {
         list: crate::permissions::ListAccess,
         #[serde(default)]
@@ -1094,6 +1117,7 @@ pub enum Rule {
     },
     /// A project's people, and what the reader may do to each of them -
     /// [`crate::project_people::people`].
+    #[cfg(feature = "rules-shell")]
     ProjectPeople {
         project: crate::permissions::ProjectAccess,
         #[serde(default)]
@@ -1133,6 +1157,7 @@ pub enum Rule {
         user_id: Option<String>,
     },
     /// When a snoozed reminder comes back - [`crate::reminders::snooze_until`].
+    #[cfg(feature = "rules-shell")]
     ReminderSnooze {
         #[cfg_attr(feature = "schema", schemars(with = "date::Timestamp"))]
         #[serde(with = "date::required")]
@@ -1143,6 +1168,7 @@ pub enum Rule {
     /// projects and tasks, best first. Without `projects` there are no `project` rows, so a shell
     /// meets that kind only once it sends them (ADEV-1690). [`Rule::PaletteRank`] is the scorer
     /// alone, for a palette that keeps its own rows.
+    #[cfg(feature = "rules-shell")]
     Palette {
         query: String,
         #[serde(default)]
@@ -1154,6 +1180,7 @@ pub enum Rule {
     },
     /// Every task reference in a text that the reader could follow -
     /// [`crate::identifier::find_links`].
+    #[cfg(feature = "rules-shell")]
     IdentifierLinks {
         text: String,
         #[serde(default)]
@@ -1213,7 +1240,7 @@ pub enum Rule {
     /// `TaskDetailProjectStateRow.isVisible`, tasks c8a1ff51, AITD-327/332/555).
     ///
     /// Asked on its own because the Apple detail views do not read the App door's `taskDetail`.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     DetailLayout {
         #[serde(default)]
         is_in_project: bool,
@@ -1225,7 +1252,7 @@ pub enum Rule {
     /// What the leading control's picker offers, and whose task this is -
     /// [`crate::rows::LeadingControl::picker_shows_project_state`] and
     /// [`crate::rows::LeadingControl::is_someone_elses_task`] (AWTD2-216; tasks AITD-375, 42013da7).
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     LeadingPicker {
         /// `listRow`, `boardCard` or `detail`; anything else reads as `listRow`.
         #[serde(default)]
@@ -1237,7 +1264,7 @@ pub enum Rule {
     },
     /// The lists a row draws as chips - [`crate::rows::list_chips`] (AWTD2-216; iOS's
     /// `chipListsForTaskRow`). `hidden_list_ids` are the lists the surrounding view already shows.
-    #[cfg(feature = "rules-browser-shell")]
+    #[cfg(feature = "rules-shell")]
     ListChips {
         #[serde(default)]
         list_ids: Vec<String>,
@@ -1307,6 +1334,7 @@ pub enum Rule {
     /// A read normalises: anything a newer build wrote reads as the default rather than as an
     /// error, because a value this build has not heard of must not leave somebody with an app
     /// that will not draw.
+    #[cfg(feature = "rules-shell")]
     Theme {
         #[serde(default)]
         stored: Option<String>,
@@ -1388,13 +1416,13 @@ struct ReminderTriageAnswer {
 /// one. `parent_id` is always present so a shell can read one shape rather than two.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-browser-shell")]
+#[cfg(feature = "rules-shell")]
 struct NestingAnswer {
     outcome: &'static str,
     parent_id: Option<String>,
 }
 
-#[cfg(feature = "rules-browser-shell")]
+#[cfg(feature = "rules-shell")]
 impl From<crate::rows::nesting::Outcome> for NestingAnswer {
     fn from(outcome: crate::rows::nesting::Outcome) -> Self {
         Self {
@@ -1512,6 +1540,7 @@ pub fn run(rule: Rule) -> Response {
             crate::parse::smart::Keywords::for_locale(locale.as_deref().unwrap_or("en")),
             today,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::SearchParse { query } => {
             let query = crate::parse::search::parse(&query);
             let is_empty = query.is_empty();
@@ -1596,6 +1625,7 @@ pub fn run(rule: Rule) -> Response {
                     .collect::<Vec<_>>(),
             )
         }
+        #[cfg(feature = "rules-shell")]
         Rule::BoardRows {
             project_id,
             saved_list_ids,
@@ -1622,7 +1652,7 @@ pub fn run(rule: Rule) -> Response {
             list.as_deref(),
             &projects,
         )),
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::Sidebar {
             lists,
             my_tasks,
@@ -1644,6 +1674,7 @@ pub fn run(rule: Rule) -> Response {
                     suggested: &public_lists,
                 }),
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::BoardRow {
             row_list_id,
             custom_states,
@@ -1690,10 +1721,12 @@ pub fn run(rule: Rule) -> Response {
                 Err(failure) => return Response::failed(failure),
             };
             let columns = crate::board_cards::columns_with_rows(custom_states.as_ref(), &lists);
-            let view = view.map(|view| *view).unwrap_or_else(|| {
-                serde_json::from_value(serde_json::json!({ "id": "project-view", "name": "" }))
-                    .expect("an empty view")
-            });
+            // `TaskList::new`, never `serde_json::from_value`: that one call compiles a second,
+            // complete `TaskList` decoder into what every browser downloads (ADEV-1794).
+            let view = view.map_or_else(
+                || crate::model::TaskList::new("project-view", ""),
+                |view| *view,
+            );
             Response::ok(crate::project_view::build(&crate::project_view::Request {
                 project_id: &project_id,
                 saved_list_ids: saved_list_ids.as_deref(),
@@ -1728,6 +1761,7 @@ pub fn run(rule: Rule) -> Response {
                 default_list_id.as_deref(),
             ))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::ProjectViewDrop {
             task,
             column,
@@ -1763,6 +1797,7 @@ pub fn run(rule: Rule) -> Response {
                 )),
             }
         }
+        #[cfg(feature = "rules-shell")]
         Rule::BoardMove {
             task,
             column,
@@ -1868,6 +1903,7 @@ pub fn run(rule: Rule) -> Response {
             surface,
             capabilities,
         } => Response::ok(crate::comment_attach_menu::menu(surface, capabilities)),
+        #[cfg(feature = "rules-shell")]
         Rule::CommentAccess {
             user_id,
             comment_author_id,
@@ -1880,6 +1916,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::Composer(input) => Response::ok(crate::composer::composer(&input)),
         Rule::EmptyState(input) => Response::ok(crate::empty_state::decide(&input)),
         Rule::SurfaceHeader(input) => Response::ok(crate::surface_header::controls(&input)),
+        #[cfg(feature = "rules-shell")]
         Rule::TaskAttention { task } => {
             Response::ok(crate::attention::task_attention(&task).map(|attention| {
                 serde_json::json!({
@@ -1888,6 +1925,7 @@ pub fn run(rule: Rule) -> Response {
                 })
             }))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::BoardStatus(input) => Response::ok(crate::board_status::in_view(&input)),
         Rule::AgentSection {
             connection_kind,
@@ -1899,6 +1937,7 @@ pub fn run(rule: Rule) -> Response {
             &agent_domain,
         )),
         Rule::AgentRowStatus(input) => Response::ok(crate::agent_connections::row_status(&input)),
+        #[cfg(feature = "rules-shell")]
         Rule::AgentNotConnected(input) => {
             Response::ok(crate::agent_connections::not_connected(&input))
         }
@@ -1977,6 +2016,7 @@ pub fn run(rule: Rule) -> Response {
                 }
             }
         }
+        #[cfg(feature = "rules-shell")]
         Rule::BoardPresets { custom_states } => {
             Response::ok(crate::board::available_presets(custom_states.as_ref()))
         }
@@ -1993,7 +2033,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::TradeoffGrid { rows } => Response::ok(crate::decisions::read_grid(&rows)),
         #[cfg(feature = "rules-decisions")]
         Rule::RatingKey => Response::ok(crate::decisions::rating_key()),
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::ListDefaultPicks {
             priority,
             repeating,
@@ -2064,6 +2104,7 @@ pub fn run(rule: Rule) -> Response {
                 wide,
             ))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::ViewOptions { done_since, today } => Response::ok(
             crate::rows::view_options::options(done_since.as_deref(), today.as_deref()),
         ),
@@ -2103,6 +2144,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::ProjectSourceConnectFields { service_key } => {
             Response::ok(crate::rows::list_settings::connect_fields(&service_key))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::ProjectGoalDirection {
             target,
             current,
@@ -2110,13 +2152,15 @@ pub fn run(rule: Rule) -> Response {
         } => Response::ok(crate::rows::list_settings::infer_goal_direction(
             target, current, previous,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::IdentifierParse { value } => {
             Response::ok(crate::identifier::parse_identifier(&value))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::IdentifierFormat { key, sequence } => {
             Response::ok(crate::identifier::format_identifier(&key, sequence))
         }
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::Nesting {
             zone,
             dragged_id,
@@ -2294,7 +2338,7 @@ pub fn run(rule: Rule) -> Response {
         }
         #[cfg(feature = "rules-shell")]
         Rule::PaletteRank { query, titles } => Response::ok(crate::palette::rank(&query, &titles)),
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::DetailLayout {
             is_in_project,
             is_read_only,
@@ -2311,7 +2355,7 @@ pub fn run(rule: Rule) -> Response {
                 has_blockers,
             ),
         }),
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::LeadingPicker {
             surface,
             assignee_id,
@@ -2329,7 +2373,7 @@ pub fn run(rule: Rule) -> Response {
                 is_someone_elses_task: is_someone_elses,
             })
         }
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::ListChips {
             list_ids,
             lists,
@@ -2460,6 +2504,7 @@ pub fn run(rule: Rule) -> Response {
             });
             Response::ok(crate::rows::json::answer(&assembled, ids_only))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::ManualOrder {
             requested,
             in_list_by_creation,
@@ -2481,14 +2526,19 @@ pub fn run(rule: Rule) -> Response {
         Rule::SelectionPlan { action, targets } => {
             Response::ok(crate::selection::plan(&action, &targets))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::RowSwipe { row, surface } => Response::ok(crate::row_swipe::actions(&row, surface)),
         Rule::ListOpening(choice) => Response::ok(crate::list_opening::opening(choice)),
+        #[cfg(feature = "rules-shell")]
         Rule::LiveConnection(presence) => Response::ok(crate::live_updates::connection(&presence)),
+        #[cfg(feature = "rules-shell")]
         Rule::LiveResume(absence) => Response::ok(crate::live_updates::resume(&absence)),
         Rule::AstridReply(message) => Response::ok(crate::astrid_reply::reply(&message)),
+        #[cfg(feature = "rules-shell")]
         Rule::PersonalAgentName { agent, people } => {
             Response::ok(crate::personal_agents::name(&agent, &people))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::PersonalAgentPicker {
             list,
             actor_id,
@@ -2500,9 +2550,11 @@ pub fn run(rule: Rule) -> Response {
             &list,
             &people,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::PersonalAgentWorkFrom { chosen, scope } => {
             Response::ok(crate::personal_agents::work_from_setting(chosen, scope))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::MayGiveWork {
             agent,
             list,
@@ -2514,6 +2566,7 @@ pub fn run(rule: Rule) -> Response {
             &list,
             &people,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::MayAddAgent {
             agent,
             list,
@@ -2532,6 +2585,7 @@ pub fn run(rule: Rule) -> Response {
             &list,
             project_kind,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::ProjectPeople {
             project,
             user_id,
@@ -2568,15 +2622,18 @@ pub fn run(rule: Rule) -> Response {
             &project,
             &lists,
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::ReminderSnooze { now, minutes } => {
             Response::ok(date::format(crate::reminders::snooze_until(now, minutes)))
         }
+        #[cfg(feature = "rules-shell")]
         Rule::Palette {
             query,
             lists,
             projects,
             tasks,
         } => Response::ok(crate::palette::search(&query, &lists, &projects, &tasks)),
+        #[cfg(feature = "rules-shell")]
         Rule::IdentifierLinks { text, context } => {
             Response::ok(crate::identifier::find_links(&text, &context))
         }
@@ -2604,10 +2661,11 @@ pub fn run(rule: Rule) -> Response {
             column_kind,
             name.as_deref(),
         )),
+        #[cfg(feature = "rules-shell")]
         Rule::Theme { stored } => {
             Response::ok(crate::theme::Theme::parse(stored.as_deref().unwrap_or_default()).wire())
         }
-        #[cfg(feature = "rules-browser-shell")]
+        #[cfg(feature = "rules-shell")]
         Rule::Shortcut {
             key,
             has_selection,
@@ -2672,7 +2730,7 @@ struct VisibleFile {
 /// [`Rule::Shortcut`]'s answer, when a key does something.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-browser-shell")]
+#[cfg(feature = "rules-shell")]
 struct ShortcutAnswer {
     action: &'static str,
     title: &'static str,
@@ -2682,7 +2740,7 @@ struct ShortcutAnswer {
 /// [`Rule::DetailLayout`]'s answer.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-browser-shell")]
+#[cfg(feature = "rules-shell")]
 struct DetailLayoutAnswer {
     /// Field names (`assignee`, `when`, `priority`, `lists`), top to bottom under the title.
     field_order: Vec<&'static str>,
@@ -2693,7 +2751,7 @@ struct DetailLayoutAnswer {
 /// [`Rule::LeadingPicker`]'s answer.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-browser-shell")]
+#[cfg(feature = "rules-shell")]
 struct LeadingPickerAnswer {
     picker_shows_project_state: bool,
     is_someone_elses_task: bool,
@@ -2760,6 +2818,7 @@ struct BoardColumnCards {
 /// What [`Rule::BoardRows`] answers: the rows to draw, in order, and the lists *Add list* offers.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
+#[cfg(feature = "rules-shell")]
 struct BoardRowsAnswer {
     row_list_ids: Vec<String>,
     candidate_list_ids: Vec<String>,
@@ -2927,10 +2986,10 @@ mod tests {
         .is_err());
     }
 
-    /// The Astrid Code project board asks the door for its columns and cards, and for what a
-    /// drop writes, instead of keeping its own copy of the board rules.
+    /// The Astrid Code project board asks the door for its columns and cards instead of keeping
+    /// its own copy of the board rules.
     #[test]
-    fn a_board_answers_its_columns_cards_and_moves() {
+    fn a_board_answers_its_columns_and_cards() {
         let answer = run_json(
             r#"{"kind":"board","projectId":"p","now":"2026-11-08T12:00:00.000Z",
                 "customStates":[{"role":"review","name":"Review","order":3},{"role":"doing","name":"In progress","order":1}],
@@ -2960,6 +3019,18 @@ mod tests {
         assert_eq!(columns[4]["taskIds"], serde_json::json!(["a"]));
         assert_eq!(columns[5]["taskIds"], serde_json::json!(["c"]));
 
+        // An offset too large to be one is refused, not overflowed.
+        let absurd: serde_json::Value = serde_json::from_str(&run_json(
+            r#"{"kind":"board","projectId":"p","now":"2026-11-08T12:00:00.000Z","utcOffsetMinutes":2147483647}"#,
+        ))
+        .unwrap();
+        assert_eq!(absurd["ok"], false);
+    }
+
+    /// And what a drop writes.
+    #[test]
+    #[cfg(feature = "rules-shell")]
+    fn a_board_answers_what_a_drop_writes() {
         let moved: serde_json::Value = serde_json::from_str(&run_json(
             r#"{"kind":"boardMove","task":{"id":"a","listIds":["l1"],"statusRole":"review"},"column":"__virtual_inbox__"}"#,
         )).unwrap();
@@ -2972,18 +3043,12 @@ mod tests {
         ))
         .unwrap();
         assert_eq!(refused["ok"], false);
-
-        // An offset too large to be one is refused, not overflowed.
-        let absurd: serde_json::Value = serde_json::from_str(&run_json(
-            r#"{"kind":"board","projectId":"p","now":"2026-11-08T12:00:00.000Z","utcOffsetMinutes":2147483647}"#,
-        ))
-        .unwrap();
-        assert_eq!(absurd["ok"], false);
     }
 
     /// AWTD-1676: the multi-list board asks the door which lists are rows and which could be
     /// added, instead of the Mac's Swift copy of web's `lib/project-board-rows.ts`.
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn the_board_rows_and_their_candidates_come_from_the_door_awtd_1676() {
         let lists = r#"[{"id":"web","name":"Web","projectId":"p1","createdAt":"2026-01-01T00:00:00.000Z"},
             {"id":"ios","name":"iOS","projectId":"p1","createdAt":"2026-02-01T00:00:00.000Z"},
@@ -3009,6 +3074,7 @@ mod tests {
     /// AWTD-1676: one row under the project's columns. A list from no project draws its cards,
     /// and a role the project has no column for is Inbox.
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn a_board_row_draws_its_list_under_the_projects_columns_awtd_1676() {
         let answer: serde_json::Value = serde_json::from_str(&run_json(
             r#"{"kind":"boardRow","rowListId":"home","now":"2026-11-08T12:00:00.000Z",
@@ -3051,6 +3117,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn adev955_task_attention_answers_through_the_door() {
         let reply = answer(json!({
             "kind": "taskAttention",
@@ -3070,6 +3137,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn adev955_board_status_answers_through_the_door() {
         let reply = answer(json!({
             "kind": "boardStatus",
@@ -3196,6 +3264,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn a_search_box_query_parses_to_its_filter_and_text() {
         let reply = answer(json!({
             "kind": "searchParse",
@@ -3213,6 +3282,7 @@ mod tests {
     }
 
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn an_empty_search_asks_for_nothing() {
         let reply = answer(json!({ "kind": "searchParse", "query": "   " }));
         assert_eq!(reply["value"]["text"], "");
@@ -3361,6 +3431,7 @@ mod tests {
     /// from a view body, so the door answers it synchronously rather than through an `App`
     /// command. Not an identifier is `null`, which is the answer a search box acts on.
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn task_75a27f7f_the_door_reads_an_identifier_into_its_parts() {
         assert_eq!(
             answer(json!({ "kind": "identifierParse", "value": " awtd-1007 " }))["value"],
@@ -3378,6 +3449,7 @@ mod tests {
     /// Task 75a27f7f: the other half of `TaskIdentifiers` — writing one out. The server is the
     /// only minter, so this formats parts somebody else already holds.
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn task_75a27f7f_the_door_writes_an_identifier_out() {
         assert_eq!(
             answer(json!({ "kind": "identifierFormat", "key": "awtd", "sequence": 1007 }))["value"],
@@ -4023,6 +4095,7 @@ mod tests {
 
     /// The four thin doors this task opened over rules that already existed.
     #[test]
+    #[cfg(feature = "rules-shell")]
     fn c2109ff8_the_remaining_list_rules_are_reachable_without_linking_rust() {
         // The whole palette, not just the scorer: commands, lists and tasks in one answer.
         let palette = answer(json!({

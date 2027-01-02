@@ -1,6 +1,7 @@
 //! The people in a project (ADEV-1579): replays `contracts/fixtures/project-people.json`, generated
-//! here by `cargo xtask gen-core-contracts`, through the stateless door. In every build, the
-//! browser's included. What must hold for any project and any person is in `properties.rs`.
+//! here by `cargo xtask gen-core-contracts`, through the stateless door. The browser build answers
+//! all but `projectPeople` (ADEV-1794). What must hold for any project and any person is in
+//! `properties.rs`.
 
 mod common;
 
@@ -17,6 +18,7 @@ fn cases() -> Vec<Value> {
 fn every_project_people_case_answers_as_recorded_adev_1579() {
     let failures: Vec<String> = cases()
         .iter()
+        .filter(|case| common::in_this_build(&case["request"]))
         .filter_map(|case| {
             let ours = common::ask(case["request"].clone());
             (ours != case["answer"]["value"]).then(|| {

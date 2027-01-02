@@ -218,21 +218,10 @@ fn each_rule_group_answers_only_where_its_feature_is_on_awtd2_162() {
 fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
     let mut expected = vec![
         "board",
-        "boardMove",
         "boardColumnSymbol",
-        "boardPresets",
-        "boardRow",
-        "boardRows",
-        "identifierFormat",
-        "identifierLinks",
-        "identifierParse",
         "listAccess",
-        "manualOrder",
-        "palette",
-        "reminderSnooze",
         // ADEV-441: the Agents & Connections page's shared rules.
         "agentIdentity",
-        "agentNotConnected",
         "agentRowStatus",
         "agentRows",
         "agentSection",
@@ -246,53 +235,30 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         // ADEV-709: the project view, drawn client-side beside the board rows.
         "projectView",
         "projectViewNewTask",
-        "projectViewDrop",
-        // ADEV-595: which way a goal's metric is better.
-        "projectGoalDirection",
         // ADEV-755: the comment bar's attach menu entries and their order.
         "commentAttachMenu",
-        "commentAccess",
         // ADEV-943: what the add-task input shows and does on one surface.
         "composer",
         // ADEV-945: what an empty list says, and the controls of each surface's header.
         "emptyState",
         "surfaceHeader",
-        // ADEV-955: a card's attention and a row's board status pill, asked while they draw.
-        "taskAttention",
-        "boardStatus",
         // ADEV-399: the comment composer's Reply, Reassign & Ready target.
         "replyHandBack",
         // ADEV-696: bulk edit by extending the selection, stepped client-side on every click.
         "selection",
         "selectionPlan",
-        // ADEV-1100: a task row's swipe actions, asked as the row draws.
-        "rowSwipe",
         // ADEV-1240: which view a chosen list opens in.
         "listOpening",
-        // ADEV-1673: when the page closes its live-updates connection, and what it asks on return.
-        "liveConnection",
-        "liveResume",
         // ADEV-1292: who answers a chat message as Astrid.
         "astridReply",
-        // ADEV-1376: personal agents, their names and who may give them work.
-        "personalAgentName",
-        "personalAgentPicker",
-        "personalAgentWorkFrom",
-        "mayGiveWork",
-        "mayAddAgent",
         // ADEV-1579: the people in a project, drawn client-side in the Membership tab.
         "listRoster",
-        "projectPeople",
         "projectPeopleChange",
         "projectAccessChange",
         "projectDeparture",
         "rows",
-        "searchParse",
         "smartParse",
-        "theme",
-        // ADEV-1043: the Done-since menu and the week start.
-        "viewOptions",
-        // ADEV-1053: the Sort & Filters sheet, drawn client-side as viewOptions is.
+        // ADEV-1053: the Sort & Filters sheet, drawn client-side.
         "listFilterOptions",
         // ADEV-1448: the same sheet for a project.
         "projectViewFilterOptions",
@@ -301,18 +267,13 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
         // ADEV-1751: whether one that was hidden still is.
         "filteredLineHidden",
     ];
-    // ADEV-944: the shell rules web re-decided in TypeScript. `astrid-rules-wasm` turns the
-    // feature on for the browser; a build of this crate without it refuses all nine by name.
+    // ADEV-944, ADEV-1189: the shell rules the browser asks. `astrid-rules-wasm` turns the feature
+    // on for the browser; a build of this crate without it refuses them by name.
     let browser_shell = [
         "copyOnly",
-        "detailLayout",
-        "leadingPicker",
-        "listChips",
-        "listDefaultPicks",
-        "nesting",
+        "listToggles",
         "quickAddDefaults",
-        "shortcut",
-        "sidebar",
+        "repeatOptions",
     ];
     if cfg!(feature = "rules-browser-shell") {
         expected.extend(browser_shell);
@@ -324,6 +285,72 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
     }
     expected.sort();
     assert_eq!(astrid_rules::rules::kinds(), expected);
+}
+
+/// ADEV-1794: everybody who opens astrid.cc waits for the browser build, so it leaves out the rules
+/// web's client-side code never asks. Every other build keeps them. To put one back, move its gate
+/// from `rules-shell` to `rules-browser-shell` in the change that adds the caller, and record its
+/// cost in the README's size table.
+#[test]
+fn the_browser_build_leaves_out_what_web_never_asks_adev_1794() {
+    let kinds = astrid_rules::rules::kinds();
+    for kind in [
+        "agentNotConnected",
+        "boardMove",
+        "boardPresets",
+        "boardRow",
+        "boardRows",
+        "boardStatus",
+        "commentAccess",
+        "detailLayout",
+        "identifierFormat",
+        "identifierLinks",
+        "identifierParse",
+        "leadingPicker",
+        "listChips",
+        "listDefaultPicks",
+        "liveConnection",
+        "liveResume",
+        "manualOrder",
+        "mayAddAgent",
+        "mayGiveWork",
+        "nesting",
+        "palette",
+        "personalAgentName",
+        "personalAgentPicker",
+        "personalAgentWorkFrom",
+        "projectGoalDirection",
+        "projectPeople",
+        "projectViewDrop",
+        "reminderSnooze",
+        "rowSwipe",
+        "searchParse",
+        "shortcut",
+        "sidebar",
+        "taskAttention",
+        "theme",
+        "viewOptions",
+    ] {
+        assert_eq!(
+            kinds.iter().any(|k| k == kind),
+            cfg!(feature = "rules-shell"),
+            "kinds() and {kind}"
+        );
+        if !cfg!(feature = "rules-shell") {
+            let reply = answer(json!({ "kind": kind }));
+            assert_eq!(
+                reply["ok"],
+                json!(false),
+                "{kind} should be refused: {reply}"
+            );
+            assert!(
+                reply["error"]
+                    .to_string()
+                    .contains(&format!("unknown variant `{kind}`")),
+                "the refusal has to name {kind}: {reply}"
+            );
+        }
+    }
 }
 
 /// The default build answers every rule it ever did: the groups are additive for every shell.

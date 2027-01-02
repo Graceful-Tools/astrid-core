@@ -56,6 +56,13 @@ client together, and the entry says which behaviour this crate currently follows
 > `smart.json`, `task-identifiers.json`, `markdown.json`, `decisions.json` and `decision-grid.json`
 > are generated here from the `*_cases.json` files in `crates/xtask/src`. The cases and answers are
 > web's last export, unchanged.
+>
+> **The list rules reached it too** (ADEV-1798, from ADEV-1792, 2027-01-02): filters and sorting,
+> manual order, My Tasks, reminders and repeating are canonical here, and `filters.json`,
+> `manual-order.json`, `my-tasks.json`, `reminders.json` and `repeating.json` are generated here by
+> `cargo xtask gen-core-contracts` from the `*_cases.json` files in `crates/xtask/src`. The cases
+> and answers are web's last export, unchanged. A change to one of these rules starts here: change
+> the rule and the case's `expect` together, regenerate, then re-pin the clients.
 
 > **Core-first: the Waiting lane is canonical here from day one** (Jon, 2026-11-12). There is no
 > web implementation to run: the rules are `astrid_rules::waiting` (R1–R5) and the presets in
@@ -68,9 +75,8 @@ client together, and the entry says which behaviour this crate currently follows
 
 Canonical: this crate's `nextOccurrence`, which web's server runs (see the note at the top). Since
 ADEV-306 (2026-11-26, step B for this rule) web has no TypeScript copy of the whole rule: a change
-starts here, and the fixture's `completions` and `zonedProgressions` are generated from this crate's
-own build as vendored in `astrid-web/packages/astrid-rules`. The fixture's older `simple` and
-`custom` sections still come from `astrid-web/types/repeating.ts`.
+starts here. Every section of `contracts/fixtures/repeating.json` is generated here since ADEV-1798
+(`cargo xtask gen-core-contracts`, from `crates/xtask/src/repeating_cases.json`).
 Apple: asks this crate (`rules` → `completion` / `nextOccurrence`) since 2026-09-28.
 Web: its server asks this crate (`rules` → `nextOccurrence`, WebAssembly) since AWTD-1063. When the
 core cannot answer, the completion is refused with a retryable 503, never a guessed date. The
@@ -82,8 +88,8 @@ Here: `astrid_core::repeating`.
 ask this crate for repeating math, so iOS's answer *is* this crate's answer. Web adopted it in
 AWTD-1063 (D1's timed-task zone, D3's whose-midnight, D4's server-zone dependence): its TypeScript
 now steps in a named zone exactly as this crate does, the browser sends its zone with a
-completion, and `repeating.json` locks the zoned answers (`completions`, `zonedProgressions`) from
-web's own calculator. Where this crate reproduces web deliberately (D5), iOS reproduces it
+completion, and `repeating.json` locks the zoned answers (`completions`, `zonedProgressions`).
+Where this crate reproduces web deliberately (D5), iOS reproduces it
 too, so there is no iOS-vs-core disagreement to resolve.
 
 ### D1 — Whose calendar a step is taken on
@@ -184,8 +190,8 @@ Clamping is very likely right in all four rows: an anniversary on February 29th 
 here alone would make the same task land on a different date depending on which app the user
 completed it in, which is worse than the inconsistency. It changes on web first, then everywhere.
 
-Evidence: the web half is **measured** — it is what `contracts/fixtures/repeating.json` records
-from running web's own calculator. The Apple column records the
+Evidence: the web half is **measured** — `contracts/fixtures/repeating.json` holds the answers web's
+own calculator gave. The Apple column records the
 pre-2026-09-28 Swift calculator (`RepeatingTaskHandler.swift`, now a facade over this crate), which used `Calendar.date(byAdding:)`; Foundation clamps an invalid
 result to the last valid day. Worth confirming on a device before the cross-repo fix, since the
 point of that fix is to make three clients agree.
@@ -481,14 +487,12 @@ visible — or the project relations join the payload, which this crate can now 
 
 ## 6. List filtering and sorting
 
-Canonical: `astrid-web`'s list view; shared on Apple by
-`astrid-ios/Astrid App/Core/Filters/ListTaskFiltering.swift`, which iOS and Mac both call. Here:
-[`astrid_core::filters`]. **Fixture-locked since 2026-10-03** by `contracts/fixtures/filters.json`
-(the due-date filter, the completion filter with every window kind, and the sort) and
-`manual-order.json`: the driver runs the pure functions web's list view calls
-(`hooks/useFilterState.ts` → `applyDateFilter`, `shouldShowCompletedByFilter`, `sortTasksForList`),
-since the hook itself cannot be imported. Where iOS and web disagree the core follows iOS and the
-cases sit in the fixture's `disputed` array under D7 and D33–D36.
+Canonical: this crate's [`astrid_core::filters`] (ADEV-1798; it was `astrid-web`'s list view);
+shared on Apple by `astrid-ios/Astrid App/Core/Filters/ListTaskFiltering.swift`, which iOS and Mac
+both call. **Fixture-locked since 2026-10-03** by `contracts/fixtures/filters.json` (the due-date
+filter, the completion filter with every window kind, and the sort), `manual-order.json` and
+`my-tasks.json`, generated here by `cargo xtask gen-core-contracts` from web's last export of each.
+Nothing in them is disputed: web adopted iOS's answers to D7, D25 and D33–D36 (AWTD-1583).
 
 The governing rule on all three clients is that **an unrecognised filter value keeps everything**.
 These values are stored on the server and synced between clients, so a build from six months ago
@@ -985,7 +989,8 @@ first and falls back to this cache offline.
 ## Phase 0: what the new fixtures found (2026-10-03)
 
 Four rules the core had ported with no fixture behind them — markdown, filters and date windows,
-manual order, reminders — are now locked by web-generated fixtures (`contracts/README.md`). Each
+manual order, reminders — were locked by web-generated fixtures (`contracts/README.md`; all but
+markdown are generated here since ADEV-1798). Each
 driver routes the cases where the core deliberately follows iOS to its fixture's `disputed` array,
 naming the entry below; the tests require each entry still to disagree with web somewhere, so an
 entry cannot outlive the divergence.
@@ -2236,8 +2241,8 @@ keys tie through `display_order`.
    `sortKey` is `i64[]`). Absent means unlabelled.
 
 Locked by the `sort/policy-…` cases of `contracts/fixtures/tradeoff.json`, **not** `filters.json`:
-that file is generated from web's implementation (`lib/task-sort.ts`), which has no policy sort,
-and `check-contracts` would refuse a core-only edit to it.
+that file was generated from web's implementation (`lib/task-sort.ts`), which had no policy sort,
+when these were written. It is generated here since ADEV-1798.
 
 ---
 
@@ -2392,8 +2397,8 @@ A project opens like a list whose tasks are the tasks of its lists (`project_vie
   by list has no List row: the lane is the list.
 - **Drops.** In a group, the reorder of that list (its manual order). In the flat board, another
   column changes status and the same column writes nothing; no order is stored on the project.
-- **Not here.** The sort name `list` in `filters.json` is web's exporter's (that file is generated
-  from web); the server columns for the person's view are astrid-web's.
+- **Not here.** The sort name `list` in `filters.json` came from web's exporter (its cases are kept
+  as they were, ADEV-1798); the server columns for the person's view are astrid-web's.
 - **App commands over the store (ADEV-782).** A shell that asks the core (Windows, Android) never
   gathers lists and tasks for these rules (ASTRID.md §0: no business logic in `app/`). It names the
   project:
