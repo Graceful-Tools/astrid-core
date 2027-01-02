@@ -1,0 +1,2049 @@
+{
+  "$comment": "Cases for contracts/fixtures/board.json (ADEV-1799): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "configurations": [
+    {
+      "cards": [
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "inbox-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "ready-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "custom-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "review"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "unknown-role-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "nowhere"
+        },
+        {
+          "completed": true,
+          "expect": {
+            "columnId": "__virtual_done__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "done-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "doing"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "stale-membership-card",
+          "listIds": [
+            "domain-1",
+            "stale-status"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "orphan-card",
+          "listIds": [
+            "stale-status"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "other-project-card",
+          "listIds": [
+            "elsewhere"
+          ],
+          "statusRole": null
+        }
+      ],
+      "customStates": null,
+      "expect": {
+        "columns": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting"
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox"
+          },
+          {
+            "description": "Time to get to work!",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready"
+          },
+          {
+            "description": "Active work in progress!",
+            "id": "doing",
+            "kind": "status",
+            "name": "Doing"
+          },
+          {
+            "description": "Complete — congrats!",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done"
+          }
+        ],
+        "creates": [
+          {
+            "columnId": "waiting",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "waiting"
+            },
+            "withoutDomainList": {
+              "statusRole": "waiting"
+            }
+          },
+          {
+            "columnId": "__virtual_inbox__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          },
+          {
+            "columnId": "ready",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "ready"
+            },
+            "withoutDomainList": {
+              "statusRole": "ready"
+            }
+          },
+          {
+            "columnId": "doing",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "doing"
+            },
+            "withoutDomainList": {
+              "statusRole": "doing"
+            }
+          },
+          {
+            "columnId": "__virtual_done__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          }
+        ]
+      },
+      "name": "defaults only"
+    },
+    {
+      "cards": [
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "inbox-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "ready-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "review",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "custom-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "review"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "unknown-role-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "nowhere"
+        },
+        {
+          "completed": true,
+          "expect": {
+            "columnId": "__virtual_done__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "done-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "doing"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "stale-membership-card",
+          "listIds": [
+            "domain-1",
+            "stale-status"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "orphan-card",
+          "listIds": [
+            "stale-status"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "other-project-card",
+          "listIds": [
+            "elsewhere"
+          ],
+          "statusRole": null
+        }
+      ],
+      "customStates": [
+        {
+          "description": "renamed default",
+          "name": "In progress",
+          "order": 1,
+          "role": "doing"
+        },
+        {
+          "description": "a board of our own",
+          "name": "In review",
+          "order": 5,
+          "role": "review"
+        }
+      ],
+      "expect": {
+        "columns": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting"
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox"
+          },
+          {
+            "description": "Time to get to work!",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready"
+          },
+          {
+            "description": "Active work in progress!",
+            "id": "doing",
+            "kind": "status",
+            "name": "In progress"
+          },
+          {
+            "description": "a board of our own",
+            "id": "review",
+            "kind": "status",
+            "name": "In review"
+          },
+          {
+            "description": "Complete — congrats!",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done"
+          }
+        ],
+        "creates": [
+          {
+            "columnId": "waiting",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "waiting"
+            },
+            "withoutDomainList": {
+              "statusRole": "waiting"
+            }
+          },
+          {
+            "columnId": "__virtual_inbox__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          },
+          {
+            "columnId": "ready",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "ready"
+            },
+            "withoutDomainList": {
+              "statusRole": "ready"
+            }
+          },
+          {
+            "columnId": "doing",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "doing"
+            },
+            "withoutDomainList": {
+              "statusRole": "doing"
+            }
+          },
+          {
+            "columnId": "review",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "review"
+            },
+            "withoutDomainList": {
+              "statusRole": "review"
+            }
+          },
+          {
+            "columnId": "__virtual_done__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          }
+        ]
+      },
+      "name": "a renamed default and a custom column"
+    },
+    {
+      "cards": [
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "inbox-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "ready-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "review",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "custom-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "review"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "unknown-role-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "nowhere"
+        },
+        {
+          "completed": true,
+          "expect": {
+            "columnId": "__virtual_done__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "done-card",
+          "listIds": [
+            "domain-1"
+          ],
+          "statusRole": "doing"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "ready",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "domain-1"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "stale-membership-card",
+          "listIds": [
+            "domain-1",
+            "stale-status"
+          ],
+          "statusRole": "ready"
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "orphan-card",
+          "listIds": [
+            "stale-status"
+          ],
+          "statusRole": null
+        },
+        {
+          "completed": false,
+          "expect": {
+            "columnId": "__virtual_inbox__",
+            "moves": [
+              {
+                "columnId": "waiting",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "waiting"
+                }
+              },
+              {
+                "columnId": "__virtual_inbox__",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              },
+              {
+                "columnId": "ready",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "ready"
+                }
+              },
+              {
+                "columnId": "doing",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "doing"
+                }
+              },
+              {
+                "columnId": "review",
+                "result": {
+                  "completed": false,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": "review"
+                }
+              },
+              {
+                "columnId": "__virtual_done__",
+                "result": {
+                  "completed": true,
+                  "listIds": [
+                    "elsewhere"
+                  ],
+                  "statusRole": null
+                }
+              }
+            ]
+          },
+          "id": "other-project-card",
+          "listIds": [
+            "elsewhere"
+          ],
+          "statusRole": null
+        }
+      ],
+      "customStates": [
+        {
+          "name": "In review",
+          "order": 0,
+          "role": "review"
+        },
+        {
+          "name": "Duplicate",
+          "order": 1,
+          "role": "review"
+        },
+        {
+          "name": "No role",
+          "order": 2,
+          "role": ""
+        },
+        {
+          "order": 3,
+          "role": "nameless"
+        },
+        "not an object"
+      ],
+      "expect": {
+        "columns": [
+          {
+            "description": "Paused until the circumstances are right.",
+            "id": "waiting",
+            "kind": "status",
+            "name": "Waiting"
+          },
+          {
+            "description": "Move them to \"Ready\" when they are... ready!",
+            "id": "__virtual_inbox__",
+            "kind": "inbox",
+            "name": "Ideas/Inbox"
+          },
+          {
+            "description": "Time to get to work!",
+            "id": "ready",
+            "kind": "status",
+            "name": "Ready"
+          },
+          {
+            "description": "Active work in progress!",
+            "id": "doing",
+            "kind": "status",
+            "name": "Doing"
+          },
+          {
+            "description": "",
+            "id": "review",
+            "kind": "status",
+            "name": "In review"
+          },
+          {
+            "description": "Complete — congrats!",
+            "id": "__virtual_done__",
+            "kind": "done",
+            "name": "Done"
+          }
+        ],
+        "creates": [
+          {
+            "columnId": "waiting",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "waiting"
+            },
+            "withoutDomainList": {
+              "statusRole": "waiting"
+            }
+          },
+          {
+            "columnId": "__virtual_inbox__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          },
+          {
+            "columnId": "ready",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "ready"
+            },
+            "withoutDomainList": {
+              "statusRole": "ready"
+            }
+          },
+          {
+            "columnId": "doing",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "doing"
+            },
+            "withoutDomainList": {
+              "statusRole": "doing"
+            }
+          },
+          {
+            "columnId": "review",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ],
+              "statusRole": "review"
+            },
+            "withoutDomainList": {
+              "statusRole": "review"
+            }
+          },
+          {
+            "columnId": "__virtual_done__",
+            "withDomainList": {
+              "listIds": [
+                "domain-1"
+              ]
+            },
+            "withoutDomainList": {}
+          }
+        ]
+      },
+      "name": "a configuration with unusable entries"
+    }
+  ],
+  "expect": {
+    "domainTaskIds": [
+      "inbox-card",
+      "ready-card",
+      "custom-card",
+      "unknown-role-card",
+      "done-card",
+      "stale-membership-card"
+    ],
+    "virtualDoneColumnId": "__virtual_done__",
+    "virtualInboxColumnId": "__virtual_inbox__"
+  },
+  "lists": [
+    {
+      "id": "domain-1",
+      "listType": "regular",
+      "name": "domain-1",
+      "projectId": "p1"
+    },
+    {
+      "id": "domain-2",
+      "listType": "regular",
+      "name": "domain-2",
+      "projectId": "p1"
+    },
+    {
+      "id": "stale-status",
+      "listType": "status",
+      "name": "stale-status",
+      "projectId": "p1"
+    },
+    {
+      "id": "elsewhere",
+      "listType": "regular",
+      "name": "elsewhere",
+      "projectId": "p2"
+    },
+    {
+      "id": "no-project",
+      "listType": "regular",
+      "name": "no-project",
+      "projectId": null
+    }
+  ],
+  "projectId": "p1"
+}

@@ -1,7 +1,7 @@
 //! The leading control is drawn and acts as astrid-web's does (ADEV-147).
 //!
-//! `contracts/fixtures/leading-control.json` is astrid-web's `lib/task-leading-control.ts` run over
-//! every assignee (none, `""`, the reader, someone else) × reader (signed in, not) × completed. Each
+//! `contracts/fixtures/leading-control.json` holds the answers of astrid-web's
+//! `lib/task-leading-control.ts` (generated here since ADEV-1799) over every assignee (none, `""`, the reader, someone else) × reader (signed in, not) × completed. Each
 //! case records the mark (`taskLeadingControlKind`) and whether a tap opens the picker rather than
 //! completing, on a list row and a board card (`leadingControlOpensOptions`). Every case runs here
 //! through [`LeadingControl::for_row`] and through a whole [`TaskRow::build`], which is what iOS
