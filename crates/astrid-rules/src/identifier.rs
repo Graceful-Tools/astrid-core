@@ -1,7 +1,7 @@
 //! The identifier format, and task ids written in prose.
 //!
-//! Mirrors astrid-web's `lib/task-identifier-core.ts` (the format) and
-//! `lib/task-identifier-links.ts` (the autolinker), locked by the `parse` and `autolink` halves of
+//! Ported from astrid-web's `lib/task-identifier-core.ts` (the format) and
+//! `lib/task-identifier-links.ts` (the autolinker), canonical here since ADEV-1800, locked by the `parse` and `autolink` halves of
 //! `contracts/fixtures/task-identifiers.json`. The spec is `docs/specs/TASK_IDENTIFIERS.md` §5.
 //! Where an id is *shown* is the other half, and lives in [`crate::rows::identifier`].
 //!

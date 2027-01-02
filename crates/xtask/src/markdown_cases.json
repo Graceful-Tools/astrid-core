@@ -1,0 +1,6312 @@
+{
+  "$comment": "Cases for contracts/fixtures/markdown.json (ADEV-1800): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "cases": [
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Buy oat milk"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Buy oat milk</p>\n",
+      "id": "plain",
+      "origin": "https://astrid.cc",
+      "text": "Buy oat milk"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "first line"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "second line"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "third"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>first line<br>second line<br>third</p>\n",
+      "id": "newline-is-a-break",
+      "origin": "https://astrid.cc",
+      "text": "first line\nsecond line\nthird"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "one"
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "two"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>one</p>\n<p>two</p>\n",
+      "id": "blank-line-is-a-paragraph",
+      "origin": "https://astrid.cc",
+      "text": "one\n\ntwo"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "b"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a<br>b</p>\n",
+      "id": "trailing-spaces-break",
+      "origin": "https://astrid.cc",
+      "text": "a  \nb"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "b"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a<br>b</p>\n",
+      "id": "backslash-break",
+      "origin": "https://astrid.cc",
+      "text": "a\\\nb"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Café ☕ — naïve 日本語 🎉"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Café ☕ — naïve 日本語 🎉</p>\n",
+      "id": "unicode",
+      "origin": "https://astrid.cc",
+      "text": "Café ☕ — naïve 日本語 🎉"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Fish & chips <3 & 5 > 4"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Fish &amp; chips &lt;3 &amp; 5 &gt; 4</p>\n",
+      "id": "entities",
+      "origin": "https://astrid.cc",
+      "text": "Fish &amp; chips &lt;3 & 5 > 4"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "*not italic* and 1. not a list"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>*not italic* and 1. not a list</p>\n",
+      "id": "escapes",
+      "origin": "https://astrid.cc",
+      "text": "\\*not italic\\* and 1\\. not a list"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "##title"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "bold"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": true,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "italics"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "(link)[https://google.com]"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>##title<br><strong>bold</strong><br><em>italics</em><br>(link)[<a>https://google.com]</a></p>\n",
+      "id": "reported-description",
+      "origin": "https://astrid.cc",
+      "text": "##title\n**bold**\n*italics*\n(link)[https://google.com]"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a "
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "bold"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a <strong>bold</strong> word</p>\n",
+      "id": "bold",
+      "origin": "https://astrid.cc",
+      "text": "a **bold** word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a "
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "bold"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a <strong>bold</strong> word</p>\n",
+      "id": "bold-underscore",
+      "origin": "https://astrid.cc",
+      "text": "a __bold__ word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "an "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": true,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "italic"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>an <em>italic</em> word</p>\n",
+      "id": "italic",
+      "origin": "https://astrid.cc",
+      "text": "an *italic* word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "an "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": true,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "italic"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>an <em>italic</em> word</p>\n",
+      "id": "italic-underscore",
+      "origin": "https://astrid.cc",
+      "text": "an _italic_ word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": true,
+                "code": false,
+                "italic": true,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "both"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " at once"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><em><strong>both</strong></em> at once</p>\n",
+      "id": "bold-italic",
+      "origin": "https://astrid.cc",
+      "text": "***both*** at once"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "bold with "
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": true,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "italic"
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " inside"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><strong>bold with <em>italic</em> inside</strong></p>\n",
+      "id": "nested-emphasis",
+      "origin": "https://astrid.cc",
+      "text": "**bold with *italic* inside**"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "snake_case_name stays"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>snake_case_name stays</p>\n",
+      "id": "intraword-underscore",
+      "origin": "https://astrid.cc",
+      "text": "snake_case_name stays"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "was "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": true,
+                "text": "wrong"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " right"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>was <del>wrong</del> right</p>\n",
+      "id": "strike-double",
+      "origin": "https://astrid.cc",
+      "text": "was ~~wrong~~ right"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "was "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": true,
+                "text": "wrong"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " right"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>was <del>wrong</del> right</p>\n",
+      "id": "strike-single",
+      "origin": "https://astrid.cc",
+      "text": "was ~wrong~ right"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a *dangling star"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a *dangling star</p>\n",
+      "id": "unclosed-emphasis",
+      "origin": "https://astrid.cc",
+      "text": "a *dangling star"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "run "
+              },
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "npm test"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " now"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>run <code>npm test</code> now</p>\n",
+      "id": "inline-code",
+      "origin": "https://astrid.cc",
+      "text": "run `npm test` now"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "literally "
+              },
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "**not bold**"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>literally <code>**not bold**</code></p>\n",
+      "id": "inline-code-with-stars",
+      "origin": "https://astrid.cc",
+      "text": "literally `**not bold**`"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a "
+              },
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "code with ` tick"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " here"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a <code>code with ` tick</code> here</p>\n",
+      "id": "inline-code-double-backtick",
+      "origin": "https://astrid.cc",
+      "text": "a `` code with ` tick `` here"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "const x = 1\n"
+          }
+        ]
+      },
+      "html": "<pre><code>const x = 1\n</code></pre>\n",
+      "id": "fenced-code",
+      "origin": "https://astrid.cc",
+      "text": "```\nconst x = 1\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": "ts",
+            "text": "const x: number = 1\n"
+          }
+        ]
+      },
+      "html": "<pre><code class=\"language-ts\">const x: number = 1\n</code></pre>\n",
+      "id": "fenced-code-language",
+      "origin": "https://astrid.cc",
+      "text": "```ts\nconst x: number = 1\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "plain\n"
+          }
+        ]
+      },
+      "html": "<pre><code>plain\n</code></pre>\n",
+      "id": "fenced-code-tilde",
+      "origin": "https://astrid.cc",
+      "text": "~~~\nplain\n~~~"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "line one\nline two\n"
+          }
+        ]
+      },
+      "html": "<pre><code>line one\nline two\n</code></pre>\n",
+      "id": "fenced-code-two-lines",
+      "origin": "https://astrid.cc",
+      "text": "```\nline one\nline two\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "code\n"
+          }
+        ]
+      },
+      "html": "<pre><code>code\n</code></pre>\n",
+      "id": "fenced-code-trailing-blank",
+      "origin": "https://astrid.cc",
+      "text": "```\ncode\n\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "code\n\n"
+          }
+        ]
+      },
+      "html": "<pre><code>code\n\n</code></pre>\n",
+      "id": "fenced-code-two-trailing-blanks",
+      "origin": "https://astrid.cc",
+      "text": "```\ncode\n\n\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": ""
+          }
+        ]
+      },
+      "html": "<pre><code></code></pre>\n",
+      "id": "fenced-code-empty",
+      "origin": "https://astrid.cc",
+      "text": "```\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "x = 1\n"
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "after"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<pre><code>x = 1\n</code></pre>\n<p>after</p>\n",
+      "id": "indented-code-trailing-blank",
+      "origin": "https://astrid.cc",
+      "text": "    x = 1\n\n\nafter"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "x = 1\n"
+          }
+        ]
+      },
+      "html": "<pre><code>x = 1\n</code></pre>\n",
+      "id": "indented-code-one-line",
+      "origin": "https://astrid.cc",
+      "text": "    x = 1"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "indented code\nmore\n"
+          }
+        ]
+      },
+      "html": "<pre><code>indented code\nmore\n</code></pre>\n",
+      "id": "indented-code",
+      "origin": "https://astrid.cc",
+      "text": "    indented code\n    more"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "One"
+              }
+            ],
+            "kind": "heading",
+            "level": 1
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Two"
+              }
+            ],
+            "kind": "heading",
+            "level": 2
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Three"
+              }
+            ],
+            "kind": "heading",
+            "level": 3
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Four"
+              }
+            ],
+            "kind": "heading",
+            "level": 4
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Five"
+              }
+            ],
+            "kind": "heading",
+            "level": 5
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Six"
+              }
+            ],
+            "kind": "heading",
+            "level": 6
+          }
+        ]
+      },
+      "html": "<h1>One</h1>\n<h2>Two</h2>\n<h3>Three</h3>\n<h4>Four</h4>\n<h5>Five</h5>\n<h6>Six</h6>\n",
+      "id": "headings",
+      "origin": "https://astrid.cc",
+      "text": "# One\n## Two\n### Three\n#### Four\n##### Five\n###### Six"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "##title"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>##title</p>\n",
+      "id": "heading-needs-space",
+      "origin": "https://astrid.cc",
+      "text": "##title"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Deeper"
+              }
+            ],
+            "kind": "heading",
+            "level": 3
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "body"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<h3>Deeper</h3>\n<p>body</p>\n",
+      "id": "heading-then-body",
+      "origin": "https://astrid.cc",
+      "text": "### Deeper\nbody"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Title"
+              }
+            ],
+            "kind": "heading",
+            "level": 1
+          }
+        ]
+      },
+      "html": "<h1>Title</h1>\n",
+      "id": "setext-heading",
+      "origin": "https://astrid.cc",
+      "text": "Title\n====="
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Plan for "
+              },
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "today"
+              }
+            ],
+            "kind": "heading",
+            "level": 2
+          }
+        ]
+      },
+      "html": "<h2>Plan for <strong>today</strong></h2>\n",
+      "id": "heading-with-emphasis",
+      "origin": "https://astrid.cc",
+      "text": "## Plan for **today**"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "one"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "two"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "three"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ul>\n",
+      "id": "bullets-dash",
+      "origin": "https://astrid.cc",
+      "text": "- one\n- two\n- three"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "one"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "two"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n",
+      "id": "bullets-star",
+      "origin": "https://astrid.cc",
+      "text": "* one\n* two"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "one"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "two"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li>one</li>\n<li>two</li>\n</ul>\n",
+      "id": "bullets-plus",
+      "origin": "https://astrid.cc",
+      "text": "+ one\n+ two"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "one"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "two"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": true,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ol>\n<li>one</li>\n<li>two</li>\n</ol>\n",
+      "id": "ordered",
+      "origin": "https://astrid.cc",
+      "text": "1. one\n2. two"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "three"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "four"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": true,
+            "start": 3
+          }
+        ]
+      },
+      "html": "<ol start=\"3\">\n<li>three</li>\n<li>four</li>\n</ol>\n",
+      "id": "ordered-start",
+      "origin": "https://astrid.cc",
+      "text": "3. three\n4. four"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "outer"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  },
+                  {
+                    "items": [
+                      {
+                        "blocks": [
+                          {
+                            "inlines": [
+                              {
+                                "bold": false,
+                                "code": false,
+                                "italic": false,
+                                "kind": "text",
+                                "link": null,
+                                "strike": false,
+                                "text": "inner"
+                              }
+                            ],
+                            "kind": "paragraph"
+                          }
+                        ],
+                        "checked": null
+                      }
+                    ],
+                    "kind": "list",
+                    "ordered": false,
+                    "start": 1
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "next"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li>outer<ul>\n<li>inner</li>\n</ul>\n</li>\n<li>next</li>\n</ul>\n",
+      "id": "nested-list",
+      "origin": "https://astrid.cc",
+      "text": "- outer\n  - inner\n- next"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "one"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "two"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li><p>one</p>\n</li>\n<li><p>two</p>\n</li>\n</ul>\n",
+      "id": "loose-list",
+      "origin": "https://astrid.cc",
+      "text": "- one\n\n- two"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "todo"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": false
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "done"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": true
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> todo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> done</li>\n</ul>\n",
+      "id": "task-list",
+      "origin": "https://astrid.cc",
+      "text": "- [ ] todo\n- [x] done"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "done"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": true
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> done</li>\n</ul>\n",
+      "id": "task-list-uppercase",
+      "origin": "https://astrid.cc",
+      "text": "- [X] done"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Groceries:"
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "milk"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "eggs"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<p>Groceries:</p>\n<ul>\n<li>milk</li>\n<li>eggs</li>\n</ul>\n",
+      "id": "list-after-paragraph",
+      "origin": "https://astrid.cc",
+      "text": "Groceries:\n- milk\n- eggs"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "first line"
+                      },
+                      {
+                        "kind": "lineBreak"
+                      },
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "continues"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li>first line<br>continues</li>\n</ul>\n",
+      "id": "list-item-two-lines",
+      "origin": "https://astrid.cc",
+      "text": "- first line\n  continues"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "items": [
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": true,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "bold"
+                      },
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": " item"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": true,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "code"
+                      },
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": " item"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "checked": null
+              }
+            ],
+            "kind": "list",
+            "ordered": false,
+            "start": 1
+          }
+        ]
+      },
+      "html": "<ul>\n<li><strong>bold</strong> item</li>\n<li><code>code</code> item</li>\n</ul>\n",
+      "id": "list-with-emphasis",
+      "origin": "https://astrid.cc",
+      "text": "- **bold** item\n- `code` item"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "blocks": [
+              {
+                "inlines": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "quoted"
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "kind": "quote"
+          }
+        ]
+      },
+      "html": "<blockquote>\n<p>quoted</p>\n</blockquote>\n",
+      "id": "quote",
+      "origin": "https://astrid.cc",
+      "text": "> quoted"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "blocks": [
+              {
+                "inlines": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "line one"
+                  },
+                  {
+                    "kind": "lineBreak"
+                  },
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "line two"
+                  }
+                ],
+                "kind": "paragraph"
+              }
+            ],
+            "kind": "quote"
+          }
+        ]
+      },
+      "html": "<blockquote>\n<p>line one<br>line two</p>\n</blockquote>\n",
+      "id": "quote-two-lines",
+      "origin": "https://astrid.cc",
+      "text": "> line one\n> line two"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "blocks": [
+              {
+                "inlines": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "outer"
+                  }
+                ],
+                "kind": "paragraph"
+              },
+              {
+                "blocks": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "inner"
+                      }
+                    ],
+                    "kind": "paragraph"
+                  }
+                ],
+                "kind": "quote"
+              }
+            ],
+            "kind": "quote"
+          }
+        ]
+      },
+      "html": "<blockquote>\n<p>outer</p>\n<blockquote>\n<p>inner</p>\n</blockquote>\n</blockquote>\n",
+      "id": "nested-quote",
+      "origin": "https://astrid.cc",
+      "text": "> outer\n>> inner"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "blocks": [
+              {
+                "items": [
+                  {
+                    "blocks": [
+                      {
+                        "inlines": [
+                          {
+                            "bold": false,
+                            "code": false,
+                            "italic": false,
+                            "kind": "text",
+                            "link": null,
+                            "strike": false,
+                            "text": "a"
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ],
+                    "checked": null
+                  },
+                  {
+                    "blocks": [
+                      {
+                        "inlines": [
+                          {
+                            "bold": false,
+                            "code": false,
+                            "italic": false,
+                            "kind": "text",
+                            "link": null,
+                            "strike": false,
+                            "text": "b"
+                          }
+                        ],
+                        "kind": "paragraph"
+                      }
+                    ],
+                    "checked": null
+                  }
+                ],
+                "kind": "list",
+                "ordered": false,
+                "start": 1
+              }
+            ],
+            "kind": "quote"
+          }
+        ]
+      },
+      "html": "<blockquote>\n<ul>\n<li>a</li>\n<li>b</li>\n</ul>\n</blockquote>\n",
+      "id": "quote-with-list",
+      "origin": "https://astrid.cc",
+      "text": "> - a\n> - b"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "above"
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "kind": "rule"
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "below"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>above</p>\n<hr>\n<p>below</p>\n",
+      "id": "rule-dashes",
+      "origin": "https://astrid.cc",
+      "text": "above\n\n---\n\nbelow"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "rule"
+          }
+        ]
+      },
+      "html": "<hr>\n",
+      "id": "rule-stars",
+      "origin": "https://astrid.cc",
+      "text": "***"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "a"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "b"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "1"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody></table>\n",
+      "id": "table",
+      "origin": "https://astrid.cc",
+      "text": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "left",
+              "center",
+              "right"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "l"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "c"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "r"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "1"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "2"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "3"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th align=\"left\">l</th>\n<th align=\"center\">c</th>\n<th align=\"right\">r</th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"left\">1</td>\n<td align=\"center\">2</td>\n<td align=\"right\">3</td>\n</tr>\n</tbody></table>\n",
+      "id": "table-aligned",
+      "origin": "https://astrid.cc",
+      "text": "| l | c | r |\n|:--|:-:|--:|\n| 1 | 2 | 3 |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "name"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "note"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": true,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Jo"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": true,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "x"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>name</th>\n<th>note</th>\n</tr>\n</thead>\n<tbody><tr>\n<td><strong>Jo</strong></td>\n<td><code>x</code></td>\n</tr>\n</tbody></table>\n",
+      "id": "table-inline",
+      "origin": "https://astrid.cc",
+      "text": "| name | note |\n|---|---|\n| **Jo** | `x` |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "see "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com/docs",
+                "strike": false,
+                "text": "the docs"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>see <a href=\"https://example.com/docs\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">the docs</a></p>\n",
+      "id": "link",
+      "origin": "https://astrid.cc",
+      "text": "see [the docs](https://example.com/docs)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "mailto:a@example.com",
+                "strike": false,
+                "text": "write"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"mailto:a@example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">write</a></p>\n",
+      "id": "link-mailto",
+      "origin": "https://astrid.cc",
+      "text": "[write](mailto:a@example.com)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "click"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>click</a></p>\n",
+      "id": "link-javascript",
+      "origin": "https://astrid.cc",
+      "text": "[click](javascript:alert(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://astrid.cc/lists/abc",
+                "strike": false,
+                "text": "home"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/lists/abc\">home</a></p>\n",
+      "id": "link-relative",
+      "origin": "https://astrid.cc",
+      "text": "[home](/lists/abc)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://www.example.com/a",
+                "strike": false,
+                "text": "site"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://www.example.com/a\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">site</a></p>\n",
+      "id": "link-http-www-upgraded",
+      "origin": "https://astrid.cc",
+      "text": "[site](http://www.example.com/a)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "bad"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>bad</a></p>\n",
+      "id": "link-unparseable-host",
+      "origin": "https://astrid.cc",
+      "text": "[bad](https://exa]mple.com/x)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "http://localhost:3000/x",
+                "strike": false,
+                "text": "local"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"http://localhost:3000/x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">local</a></p>\n",
+      "id": "link-port",
+      "origin": "https://astrid.cc",
+      "text": "[local](http://localhost:3000/x)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com",
+                "strike": false,
+                "text": "bold link"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\"><strong>bold link</strong></a></p>\n",
+      "id": "link-bold-text",
+      "origin": "https://astrid.cc",
+      "text": "[**bold link**](https://example.com)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com/a",
+                "strike": false,
+                "text": "https://example.com/a"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com/a\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://example.com/a</a></p>\n",
+      "id": "angle-autolink",
+      "origin": "https://astrid.cc",
+      "text": "<https://example.com/a>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "go to "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com/path?q=1",
+                "strike": false,
+                "text": "https://example.com/path?q=1"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " now"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>go to <a href=\"https://example.com/path?q=1\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://example.com/path?q=1</a> now</p>\n",
+      "id": "bare-https",
+      "origin": "https://astrid.cc",
+      "text": "go to https://example.com/path?q=1 now"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "http://example.com",
+                "strike": false,
+                "text": "http://example.com"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"http://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">http://example.com</a></p>\n",
+      "id": "bare-http",
+      "origin": "https://astrid.cc",
+      "text": "http://example.com"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "visit "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://www.example.com",
+                "strike": false,
+                "text": "www.example.com"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " today"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>visit <a href=\"https://www.example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">www.example.com</a> today</p>\n",
+      "id": "bare-www",
+      "origin": "https://astrid.cc",
+      "text": "visit www.example.com today"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://www.example.com/x",
+                "strike": false,
+                "text": "http://www.example.com/x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://www.example.com/x\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">http://www.example.com/x</a></p>\n",
+      "id": "bare-http-www-upgraded",
+      "origin": "https://astrid.cc",
+      "text": "http://www.example.com/x"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "See "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com",
+                "strike": false,
+                "text": "https://example.com"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "."
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>See <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://example.com</a>.</p>\n",
+      "id": "bare-trailing-period",
+      "origin": "https://astrid.cc",
+      "text": "See https://example.com."
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com",
+                "strike": false,
+                "text": "https://example.com"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": ", then"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://example.com</a>, then</p>\n",
+      "id": "bare-trailing-comma",
+      "origin": "https://astrid.cc",
+      "text": "https://example.com, then"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "("
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com/a",
+                "strike": false,
+                "text": "https://example.com/a"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": ")"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>(<a href=\"https://example.com/a\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://example.com/a</a>)</p>\n",
+      "id": "bare-in-parens",
+      "origin": "https://astrid.cc",
+      "text": "(https://example.com/a)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://en.wikipedia.org/wiki/Foo_(bar)",
+                "strike": false,
+                "text": "https://en.wikipedia.org/wiki/Foo_(bar)"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://en.wikipedia.org/wiki/Foo_(bar)\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">https://en.wikipedia.org/wiki/Foo_(bar)</a></p>\n",
+      "id": "bare-with-parens",
+      "origin": "https://astrid.cc",
+      "text": "https://en.wikipedia.org/wiki/Foo_(bar)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "mail "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "mailto:jon@example.com",
+                "strike": false,
+                "text": "jon@example.com"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " please"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>mail <a href=\"mailto:jon@example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">jon@example.com</a> please</p>\n",
+      "id": "bare-email",
+      "origin": "https://astrid.cc",
+      "text": "mail jon@example.com please"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "example.com is not a link"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>example.com is not a link</p>\n",
+      "id": "bare-domain-only",
+      "origin": "https://astrid.cc",
+      "text": "example.com is not a link"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Ask "
+              },
+              {
+                "id": "user-1",
+                "kind": "reference",
+                "label": "Jon Paris",
+                "reference": "user"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " about it"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Ask <a href=\"/u/user-1\" class=\"md-ref md-ref-mention\">@Jon Paris</a> about it</p>\n",
+      "id": "mention",
+      "origin": "https://astrid.cc",
+      "text": "Ask @[Jon Paris](user-1) about it"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Filed in "
+              },
+              {
+                "id": "list-1",
+                "kind": "reference",
+                "label": "Groceries",
+                "reference": "list"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Filed in <a href=\"/lists/list-1\" class=\"md-ref md-ref-list\">#Groceries</a></p>\n",
+      "id": "list-reference",
+      "origin": "https://astrid.cc",
+      "text": "Filed in #[Groceries](list-1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Blocked by "
+              },
+              {
+                "id": "task-1",
+                "kind": "reference",
+                "label": "Buy milk",
+                "reference": "task"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Blocked by <a href=\"/?task=task-1\" class=\"md-ref md-ref-task\">!Buy milk</a></p>\n",
+      "id": "task-reference",
+      "origin": "https://astrid.cc",
+      "text": "Blocked by ![Buy milk](task-1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "Ann",
+                "reference": "user"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " "
+              },
+              {
+                "id": "l1",
+                "kind": "reference",
+                "label": "Home",
+                "reference": "list"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " "
+              },
+              {
+                "id": "t1",
+                "kind": "reference",
+                "label": "Fix sink",
+                "reference": "task"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@Ann</a> <a href=\"/lists/l1\" class=\"md-ref md-ref-list\">#Home</a> <a href=\"/?task=t1\" class=\"md-ref md-ref-task\">!Fix sink</a></p>\n",
+      "id": "three-references",
+      "origin": "https://astrid.cc",
+      "text": "@[Ann](u1) #[Home](l1) ![Fix sink](t1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": true,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "ask "
+              },
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "Ann",
+                "reference": "user"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><strong>ask <a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@Ann</a></strong></p>\n",
+      "id": "reference-in-bold",
+      "origin": "https://astrid.cc",
+      "text": "**ask @[Ann](u1)**"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "@[Ann](u1)"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><code>@[Ann](u1)</code></p>\n",
+      "id": "reference-in-code-span",
+      "origin": "https://astrid.cc",
+      "text": "`@[Ann](u1)`"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "@[Ann](u1)\n"
+          }
+        ]
+      },
+      "html": "<pre><code>@[Ann](u1)\n</code></pre>\n",
+      "id": "reference-in-code-block",
+      "origin": "https://astrid.cc",
+      "text": "```\n@[Ann](u1)\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "*Ann*",
+                "reference": "user"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@*Ann*</a></p>\n",
+      "id": "reference-label-markdown",
+      "origin": "https://astrid.cc",
+      "text": "@[*Ann*](u1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "a b/c",
+                "kind": "reference",
+                "label": "Plan",
+                "reference": "task"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/?task=a%20b%2Fc\" class=\"md-ref md-ref-task\">!Plan</a></p>\n",
+      "id": "reference-id-needs-encoding",
+      "origin": "https://astrid.cc",
+      "text": "![Plan](a b/c)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "Ann",
+                "reference": "user"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com",
+                "strike": false,
+                "text": "docs"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@Ann</a> <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">docs</a></p>\n",
+      "id": "reference-then-link",
+      "origin": "https://astrid.cc",
+      "text": "@[Ann](u1) [docs](https://example.com)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "Ann",
+                "reference": "user"
+              },
+              {
+                "kind": "lineBreak"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "second line"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@Ann</a><br>second line</p>\n",
+      "id": "reference-at-line-start",
+      "origin": "https://astrid.cc",
+      "text": "@[Ann](u1)\nsecond line"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "@"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>@<a href=\"u1\"></a></p>\n",
+      "id": "not-a-reference-empty-label",
+      "origin": "https://astrid.cc",
+      "text": "@[](u1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a"
+              },
+              {
+                "id": "c",
+                "kind": "reference",
+                "label": "b",
+                "reference": "user"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a<a href=\"/u/c\" class=\"md-ref md-ref-mention\">@b</a></p>\n",
+      "id": "email-like-reference",
+      "origin": "https://astrid.cc",
+      "text": "a@[b](c)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "<p></p>\n",
+      "id": "image-syntax-empty",
+      "origin": "https://astrid.cc",
+      "text": "![](https://example.com/x.png)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a strong word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a strong word</p>\n",
+      "id": "html-inline-allowed",
+      "origin": "https://astrid.cc",
+      "text": "a <strong>strong</strong> word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a bold word"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a bold word</p>\n",
+      "id": "html-inline-disallowed",
+      "origin": "https://astrid.cc",
+      "text": "a <b>bold</b> word"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "html-script",
+      "origin": "https://astrid.cc",
+      "text": "<script>alert(1)</script>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "block text"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "block text",
+      "id": "html-block-div",
+      "origin": "https://astrid.cc",
+      "text": "<div>block text</div>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x  z"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>x  z</p>\n",
+      "id": "html-img",
+      "origin": "https://astrid.cc",
+      "text": "x <img src=\"y\" onerror=\"alert(1)\"> z"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a  b"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a  b</p>\n",
+      "id": "html-comment",
+      "origin": "https://astrid.cc",
+      "text": "a <!-- hidden --> b"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a  b"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a  b</p>\n",
+      "id": "html-inline-script",
+      "origin": "https://astrid.cc",
+      "text": "a <script>alert(1)</script> b"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "after"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>after</p>\n",
+      "id": "html-style-block",
+      "origin": "https://astrid.cc",
+      "text": "<style>p { color: red }</style>\n\nafter"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>x</a></p>\n",
+      "id": "xss-link-javascript-upper",
+      "origin": "https://astrid.cc",
+      "text": "[x](JAVASCRIPT:alert(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>x</a></p>\n",
+      "id": "xss-link-javascript-entity",
+      "origin": "https://astrid.cc",
+      "text": "[x](javascript&#58;alert(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>x</a></p>\n",
+      "id": "xss-link-data",
+      "origin": "https://astrid.cc",
+      "text": "[x](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>x</a></p>\n",
+      "id": "xss-link-vbscript",
+      "origin": "https://astrid.cc",
+      "text": "[x](vbscript:msgbox(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "javascript:alert(1)"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a>javascript:alert(1)</a></p>\n",
+      "id": "xss-autolink-javascript",
+      "origin": "https://astrid.cc",
+      "text": "<javascript:alert(1)>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://example.com",
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">x</a></p>\n",
+      "id": "xss-link-title-quote",
+      "origin": "https://astrid.cc",
+      "text": "[x](https://example.com \"a\\\" onmouseover=\\\"alert(1)\")"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>x</p>\n",
+      "id": "xss-html-anchor-javascript",
+      "origin": "https://astrid.cc",
+      "text": "<a href=\"javascript:alert(1)\">x</a>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "see x"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>see x</p>\n",
+      "id": "xss-html-anchor-onclick",
+      "origin": "https://astrid.cc",
+      "text": "see <a href=\"https://example.com\" onclick=\"alert(1)\">x</a>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "xss-html-iframe",
+      "origin": "https://astrid.cc",
+      "text": "<iframe src=\"https://evil.example\"></iframe>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a  b"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a  b</p>\n",
+      "id": "xss-html-svg-onload",
+      "origin": "https://astrid.cc",
+      "text": "a <svg onload=\"alert(1)\"><circle/></svg> b"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "xss-html-img-bare",
+      "origin": "https://astrid.cc",
+      "text": "<img src=x onerror=alert(1)>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "xss-html-form",
+      "origin": "https://astrid.cc",
+      "text": "<form action=\"https://evil.example\"><input type=\"submit\" value=\"go\"></form>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "styled"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "styled",
+      "id": "xss-html-style-attr",
+      "origin": "https://astrid.cc",
+      "text": "<p style=\"background:url(javascript:alert(1))\">styled</p>"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "<p></p>\n",
+      "id": "xss-html-object-embed",
+      "origin": "https://astrid.cc",
+      "text": "<object data=\"x\"></object><embed src=\"x\">"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "xss-html-meta-refresh",
+      "origin": "https://astrid.cc",
+      "text": "<meta http-equiv=\"refresh\" content=\"0;url=https://evil.example\">"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "a  typed box"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>a  typed box</p>\n",
+      "id": "xss-html-input",
+      "origin": "https://astrid.cc",
+      "text": "a <input type=\"checkbox\" checked> typed box"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1",
+                "kind": "reference",
+                "label": "x\" onmouseover=\"alert(1)",
+                "reference": "user"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@x\" onmouseover=\"alert(1)</a></p>\n",
+      "id": "xss-mention-label-quote",
+      "origin": "https://astrid.cc",
+      "text": "@[x\" onmouseover=\"alert(1)](u1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "u1\" onclick=\"alert(1",
+                "kind": "reference",
+                "label": "Ann",
+                "reference": "user"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": ")"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/u/u1%22%20onclick%3D%22alert(1\" class=\"md-ref md-ref-mention\">@Ann</a>)</p>\n",
+      "id": "xss-mention-id-quote",
+      "origin": "https://astrid.cc",
+      "text": "@[Ann](u1\" onclick=\"alert(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "javascript:alert(1",
+                "kind": "reference",
+                "label": "Plan",
+                "reference": "task"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": ")"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/?task=javascript%3Aalert(1\" class=\"md-ref md-ref-task\">!Plan</a>)</p>\n",
+      "id": "xss-task-id-javascript",
+      "origin": "https://astrid.cc",
+      "text": "![Plan](javascript:alert(1))"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "l1",
+                "kind": "reference",
+                "label": "<script>alert(1)</script>",
+                "reference": "list"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/lists/l1\" class=\"md-ref md-ref-list\">#&lt;script&gt;alert(1)&lt;/script&gt;</a></p>\n",
+      "id": "xss-list-label-script",
+      "origin": "https://astrid.cc",
+      "text": "#[<script>alert(1)</script>](l1)"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "<script>alert(1)</script>"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>&lt;script&gt;alert(1)&lt;/script&gt;</p>\n",
+      "id": "xss-entity-script",
+      "origin": "https://astrid.cc",
+      "text": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "<img src=x onerror=alert(1)>"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><code>&lt;img src=x onerror=alert(1)&gt;</code></p>\n",
+      "id": "xss-code-span-html",
+      "origin": "https://astrid.cc",
+      "text": "`<img src=x onerror=alert(1)>`"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "a"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                []
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>a</th>\n</tr>\n</thead>\n<tbody><tr>\n<td></td>\n</tr>\n</tbody></table>\n",
+      "id": "xss-html-in-table",
+      "origin": "https://astrid.cc",
+      "text": "| a |\n|---|\n| <img src=x onerror=alert(1)> |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Time"
+                }
+              ]
+            ],
+            "key": [
+              "poor",
+              "mixed",
+              "good",
+              "veryGood"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "veryGood"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "long flight"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Lisbon"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "fair"
+                      }
+                    ],
+                    "rating": "mixed"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "short"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Porto"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-2\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th><th role=\"columnheader\"><span class=\"tradeoff-col\">B</span> Time</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. Lisbon</td><td role=\"cell\" class=\"tradeoff-very-good\"><span class=\"sr-only\">Decisive. </span>cheap</td><td role=\"cell\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>long flight</td></tr><tr role=\"row\"><td role=\"rowheader\">2. Porto</td><td role=\"cell\" class=\"tradeoff-mixed\"><span class=\"sr-only\">Mixed. </span>fair</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>short</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-poor\"></span>Poor</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-mixed\"></span>Mixed</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-good\"></span>Decisive</span></p></div>",
+      "id": "grid",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost | Time |\n|---|---|---|\n| A. Lisbon | ++ cheap | - long flight |\n| B. Porto | ~ fair | + short |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Fun"
+                }
+              ]
+            ],
+            "key": [
+              "poor",
+              "mixed",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "dull"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Cabin"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "fair"
+                      }
+                    ],
+                    "rating": "mixed"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "meh"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Hotel"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-2\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th><th role=\"columnheader\"><span class=\"tradeoff-col\">B</span> Fun</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. Cabin</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>cheap</td><td role=\"cell\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>dull</td></tr><tr role=\"row\"><td role=\"rowheader\">2. Hotel</td><td role=\"cell\" class=\"tradeoff-mixed\"><span class=\"sr-only\">Mixed. </span>fair</td><td role=\"cell\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>meh</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-poor\"></span>Poor</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-mixed\"></span>Mixed</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-emoji",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost | Fun |\n|---|---|---|\n| Cabin | 🟢 cheap | 🔴 dull |\n| Hotel | 🟡 fair | - meh |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "A"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "B"
+                }
+              ]
+            ],
+            "key": [
+              "veryPoor",
+              "mixed",
+              "good",
+              "veryGood"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "++"
+                      }
+                    ],
+                    "rating": "veryGood"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "--"
+                      }
+                    ],
+                    "rating": "veryPoor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "~"
+                      }
+                    ],
+                    "rating": "mixed"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-2\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> A</th><th role=\"columnheader\"><span class=\"tradeoff-col\">B</span> B</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. One</td><td role=\"cell\" class=\"tradeoff-very-good\"><span class=\"sr-only\">Decisive. </span>++</td><td role=\"cell\" class=\"tradeoff-very-poor\"><span class=\"sr-only\">Disqualifying. </span>--</td></tr><tr role=\"row\"><td role=\"rowheader\">2. Two</td><td role=\"cell\" class=\"tradeoff-mixed\"><span class=\"sr-only\">Mixed. </span>~</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-poor\"></span>Disqualifying</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-mixed\"></span>Mixed</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-good\"></span>Decisive</span></p></div>",
+      "id": "grid-rating-only",
+      "origin": "https://astrid.cc",
+      "text": "| Option | A | B |\n|---|---|---|\n| One | ++ | -- |\n| Two | ~ | + |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Time"
+                }
+              ]
+            ],
+            "key": [
+              "veryPoor",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [],
+                    "rating": null
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [],
+                    "rating": null
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "slow"
+                      }
+                    ],
+                    "rating": "veryPoor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-2\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th><th role=\"columnheader\"><span class=\"tradeoff-col\">B</span> Time</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. One</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>cheap</td><td role=\"cell\"></td></tr><tr role=\"row\"><td role=\"rowheader\">2. Two</td><td role=\"cell\"></td><td role=\"cell\" class=\"tradeoff-very-poor\"><span class=\"sr-only\">Disqualifying. </span>slow</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-poor\"></span>Disqualifying</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-empty-cell",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost | Time |\n|---|---|---|\n| One | + cheap |  |\n| Two |  | -- slow |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "key": [
+              "veryPoor",
+              "mixed",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Cabin"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "fair"
+                      }
+                    ],
+                    "rating": "mixed"
+                  }
+                ],
+                "name": []
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cold"
+                      }
+                    ],
+                    "rating": "veryPoor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Tent"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "ok"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "I "
+                  },
+                  {
+                    "bold": true,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "am"
+                  },
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": " here"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-1\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. Cabin</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>cheap</td></tr><tr role=\"row\"><td role=\"rowheader\">2. </td><td role=\"cell\" class=\"tradeoff-mixed\"><span class=\"sr-only\">Mixed. </span>fair</td></tr><tr role=\"row\"><td role=\"rowheader\">3. Tent</td><td role=\"cell\" class=\"tradeoff-very-poor\"><span class=\"sr-only\">Disqualifying. </span>cold</td></tr><tr role=\"row\"><td role=\"rowheader\">4. I <strong>am</strong> here</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>ok</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-poor\"></span>Disqualifying</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-mixed\"></span>Mixed</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-row-markers",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost |\n|---|---|\n| **1)** Cabin | + cheap |\n| B | ~ fair |\n| C: Tent | -- cold |\n| I **am** here | + ok |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "key": [
+              "poor",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": true,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      },
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": " and "
+                      },
+                      {
+                        "bold": false,
+                        "code": true,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "fast"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "see "
+                      },
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": "https://example.com",
+                        "strike": false,
+                        "text": "docs"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-1\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. One</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span><strong>cheap</strong> and <code>fast</code></td></tr><tr role=\"row\"><td role=\"rowheader\">2. Two</td><td role=\"cell\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>see <a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"md-link\">docs</a></td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-poor\"></span>Poor</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-inline-reasons",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost |\n|---|---|\n| One | + **cheap** and `fast` |\n| Two | - see [docs](https://example.com) |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Who"
+                }
+              ]
+            ],
+            "key": [
+              "mixed",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "ask "
+                      },
+                      {
+                        "id": "u1",
+                        "kind": "reference",
+                        "label": "Ann",
+                        "reference": "user"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "id": "l1",
+                        "kind": "reference",
+                        "label": "Home",
+                        "reference": "list"
+                      }
+                    ],
+                    "rating": "mixed"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-1\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Who</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. One</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>ask <a href=\"/u/u1\" class=\"md-ref md-ref-mention\">@Ann</a></td></tr><tr role=\"row\"><td role=\"rowheader\">2. Two</td><td role=\"cell\" class=\"tradeoff-mixed\"><span class=\"sr-only\">Mixed. </span><a href=\"/lists/l1\" class=\"md-ref md-ref-list\">#Home</a></td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-mixed\"></span>Mixed</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-reference-in-reason",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Who |\n|---|---|\n| One | + ask @[Ann](u1) |\n| Two | ~ #[Home](l1) |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "left",
+              "center"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "key": [
+              "poor",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "dear"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-1\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\" align=\"left\">Option</th><th role=\"columnheader\" align=\"center\"><span class=\"tradeoff-col\">A</span> Cost</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\" align=\"left\">1. One</td><td role=\"cell\" align=\"center\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>cheap</td></tr><tr role=\"row\"><td role=\"rowheader\" align=\"left\">2. Two</td><td role=\"cell\" align=\"center\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>dear</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-poor\"></span>Poor</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div>",
+      "id": "grid-aligned",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost |\n|:--|:-:|\n| One | + cheap |\n| Two | - dear |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Weighing it:"
+              }
+            ],
+            "kind": "paragraph"
+          },
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "key": [
+              "poor",
+              "good"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "cheap"
+                      }
+                    ],
+                    "rating": "good"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "dear"
+                      }
+                    ],
+                    "rating": "poor"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Thoughts?"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Weighing it:</p>\n<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table role=\"table\" class=\"tradeoff-grid tradeoff-even tradeoff-cols-1\"><thead role=\"rowgroup\"><tr role=\"row\"><th role=\"columnheader\">Option</th><th role=\"columnheader\"><span class=\"tradeoff-col\">A</span> Cost</th></tr></thead><tbody role=\"rowgroup\"><tr role=\"row\"><td role=\"rowheader\">1. One</td><td role=\"cell\" class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>cheap</td></tr><tr role=\"row\"><td role=\"rowheader\">2. Two</td><td role=\"cell\" class=\"tradeoff-poor\"><span class=\"sr-only\">Poor. </span>dear</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-poor\"></span>Poor</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span></p></div><p>Thoughts?</p>\n",
+      "id": "grid-between-paragraphs",
+      "origin": "https://astrid.cc",
+      "text": "Weighing it:\n\n| Option | Cost |\n|---|---|\n| One | + cheap |\n| Two | - dear |\n\nThoughts?"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "a"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "b"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "c"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "d"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "e"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "f"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "g"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "h"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "i"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "j"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "k"
+                }
+              ]
+            ],
+            "key": [
+              "good",
+              "veryGood"
+            ],
+            "kind": "tradeoffGrid",
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "+"
+                      }
+                    ],
+                    "rating": "good"
+                  },
+                  {
+                    "inlines": [
+                      {
+                        "bold": false,
+                        "code": false,
+                        "italic": false,
+                        "kind": "text",
+                        "link": null,
+                        "strike": false,
+                        "text": "++"
+                      }
+                    ],
+                    "rating": "veryGood"
+                  }
+                ],
+                "name": [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "html": "<div class=\"tradeoff\"><span class=\"tradeoff-expand\" role=\"button\" tabindex=\"0\" data-tradeoff-expand=\"\">⤢ Full screen</span><div class=\"tradeoff-scroll\"><table class=\"tradeoff-grid\"><thead><tr><th>Option</th><th><span class=\"tradeoff-col\">A</span> a</th><th><span class=\"tradeoff-col\">B</span> b</th><th><span class=\"tradeoff-col\">C</span> c</th><th><span class=\"tradeoff-col\">D</span> d</th><th><span class=\"tradeoff-col\">E</span> e</th><th><span class=\"tradeoff-col\">F</span> f</th><th><span class=\"tradeoff-col\">G</span> g</th><th><span class=\"tradeoff-col\">H</span> h</th><th><span class=\"tradeoff-col\">I</span> i</th><th><span class=\"tradeoff-col\">J</span> j</th><th><span class=\"tradeoff-col\">K</span> k</th></tr></thead><tbody><tr><td>1. One</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-good\"><span class=\"sr-only\">Good. </span>+</td><td class=\"tradeoff-very-good\"><span class=\"sr-only\">Decisive. </span>++</td></tr></tbody></table></div><p class=\"tradeoff-key\"><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-good\"></span>Good</span><span class=\"tradeoff-key-item\"><span class=\"tradeoff-swatch tradeoff-very-good\"></span>Decisive</span></p></div>",
+      "id": "grid-eleven-criteria",
+      "origin": "https://astrid.cc",
+      "text": "| Option | a | b | c | d | e | f | g | h | i | j | k |\n|---|---|---|---|---|---|---|---|---|---|---|---|\n| One | + | + | + | + | + | + | + | + | + | + | ++ |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "+ cheap"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "dear"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Cost</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>One</td>\n<td>+ cheap</td>\n</tr>\n<tr>\n<td>Two</td>\n<td>dear</td>\n</tr>\n</tbody></table>\n",
+      "id": "table-not-all-rated",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost |\n|---|---|\n| One | + cheap |\n| Two | dear |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Time"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "-"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "-"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "Two"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "-"
+                  }
+                ],
+                []
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Cost</th>\n<th>Time</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>One</td>\n<td>-</td>\n<td>-</td>\n</tr>\n<tr>\n<td>Two</td>\n<td>-</td>\n<td></td>\n</tr>\n</tbody></table>\n",
+      "id": "table-all-bare-dash",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost | Time |\n|---|---|---|\n| One | - | - |\n| Two | - |  |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "alignments": [
+              "none",
+              "none"
+            ],
+            "header": [
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Option"
+                }
+              ],
+              [
+                {
+                  "bold": false,
+                  "code": false,
+                  "italic": false,
+                  "kind": "text",
+                  "link": null,
+                  "strike": false,
+                  "text": "Cost"
+                }
+              ]
+            ],
+            "kind": "table",
+            "rows": [
+              [
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "One"
+                  }
+                ],
+                [
+                  {
+                    "bold": false,
+                    "code": false,
+                    "italic": false,
+                    "kind": "text",
+                    "link": null,
+                    "strike": false,
+                    "text": "++cheap"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      },
+      "html": "<table>\n<thead>\n<tr>\n<th>Option</th>\n<th>Cost</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>One</td>\n<td>++cheap</td>\n</tr>\n</tbody></table>\n",
+      "id": "table-rating-needs-space",
+      "origin": "https://astrid.cc",
+      "text": "| Option | Cost |\n|---|---|\n| One | ++cheap |"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "kind": "code",
+            "language": null,
+            "text": "| Option | Cost |\n|---|---|\n| One | + cheap |\n"
+          }
+        ]
+      },
+      "html": "<pre><code>| Option | Cost |\n|---|---|\n| One | + cheap |\n</code></pre>\n",
+      "id": "grid-in-code-block",
+      "origin": "https://astrid.cc",
+      "text": "```\n| Option | Cost |\n|---|---|\n| One | + cheap |\n```"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "empty",
+      "origin": "https://astrid.cc",
+      "text": ""
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": []
+      },
+      "html": "",
+      "id": "whitespace-only",
+      "origin": "https://astrid.cc",
+      "text": "   \n  "
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Fixed by "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://astrid.cc/t/AWTD-12",
+                "strike": false,
+                "text": "AWTD-12"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " and "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://astrid.cc/t/AWTD-4",
+                "strike": false,
+                "text": "#4"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "; see "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://astrid.cc/t/OPS-3",
+                "strike": false,
+                "text": "OPS-3"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Fixed by <a href=\"/t/AWTD-12\" class=\"md-ref-identifier\">AWTD-12</a> and <a href=\"/t/AWTD-4\" class=\"md-ref-identifier\">#4</a>; see <a href=\"/t/OPS-3\" class=\"md-ref-identifier\">OPS-3</a></p>\n",
+      "id": "ids-with-context",
+      "origin": "https://astrid.cc",
+      "text": "Fixed by AWTD-12 and #4; see OPS-3"
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "OPS-9 is hidden, "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://astrid.cc/t/OPS-8",
+                "strike": false,
+                "text": "OPS-8"
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": " is not"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>OPS-9 is hidden, <a href=\"/t/OPS-8\" class=\"md-ref-identifier\">OPS-8</a> is not</p>\n",
+      "id": "ids-hidden-one",
+      "origin": "https://astrid.cc",
+      "text": "OPS-9 is hidden, OPS-8 is not"
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "UTF-8 and COVID-19 stay prose"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>UTF-8 and COVID-19 stay prose</p>\n",
+      "id": "ids-unknown-key",
+      "origin": "https://astrid.cc",
+      "text": "UTF-8 and COVID-19 stay prose"
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "id": "t1",
+                "kind": "reference",
+                "label": "Follow up AWTD-12",
+                "reference": "task"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/?task=t1\" class=\"md-ref md-ref-task\">!Follow up AWTD-12</a></p>\n",
+      "id": "ids-inside-task-pill",
+      "origin": "https://astrid.cc",
+      "text": "![Follow up AWTD-12](t1)"
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": true,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "AWTD-12"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><code>AWTD-12</code></p>\n",
+      "id": "ids-in-code",
+      "origin": "https://astrid.cc",
+      "text": "`AWTD-12`"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "AWTD-12 and #4"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>AWTD-12 and #4</p>\n",
+      "id": "ids-without-context",
+      "origin": "https://astrid.cc",
+      "text": "AWTD-12 and #4"
+    },
+    {
+      "context": null,
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://tasks.partner.example/lists/abc",
+                "strike": false,
+                "text": "home"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p><a href=\"/lists/abc\">home</a></p>\n",
+      "id": "link-relative-partner-origin",
+      "origin": "https://tasks.partner.example",
+      "text": "[home](/lists/abc)"
+    },
+    {
+      "context": {
+        "hidden": [
+          "OPS-9"
+        ],
+        "keys": [
+          "AWTD",
+          "OPS"
+        ],
+        "projectKey": "AWTD"
+      },
+      "expect": {
+        "blocks": [
+          {
+            "inlines": [
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": null,
+                "strike": false,
+                "text": "Fixed by "
+              },
+              {
+                "bold": false,
+                "code": false,
+                "italic": false,
+                "kind": "text",
+                "link": "https://tasks.partner.example/t/AWTD-12",
+                "strike": false,
+                "text": "AWTD-12"
+              }
+            ],
+            "kind": "paragraph"
+          }
+        ]
+      },
+      "html": "<p>Fixed by <a href=\"/t/AWTD-12\" class=\"md-ref-identifier\">AWTD-12</a></p>\n",
+      "id": "ids-partner-origin",
+      "origin": "https://tasks.partner.example",
+      "text": "Fixed by AWTD-12"
+    }
+  ]
+}

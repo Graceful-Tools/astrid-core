@@ -50,6 +50,12 @@ client together, and the entry says which behaviour this crate currently follows
 > canonical here outright, web's TypeScript rule is deleted (its browser and server both ask this
 > crate, and a question it can't answer is refused), and `permissions.json` is generated here —
 > §5.
+>
+> **The text rules reached it too** (ADEV-1800, from ADEV-1792, 2027-01-02): quick add (D11), task
+> numbers, markdown blocks (D38), decisions and the decision grid are canonical here, and
+> `smart.json`, `task-identifiers.json`, `markdown.json`, `decisions.json` and `decision-grid.json`
+> are generated here from the `*_cases.json` files in `crates/xtask/src`. The cases and answers are
+> web's last export, unchanged.
 
 > **Core-first: the Waiting lane is canonical here from day one** (Jon, 2026-11-12). There is no
 > web implementation to run: the rules are `astrid_rules::waiting` (R1–R5) and the presets in
@@ -666,18 +672,22 @@ this one corner, and only about the time of day of a task the person never gave 
 
 ## D11 — Smart parsing: closed 2026-09-11
 
+Canonical: this crate's `parse::smart` and its words, `crates/astrid-rules/src/parse/smart_keywords.json`
+(ADEV-1800; it was web's `parseTaskInput` and `lib/i18n/nlp-keywords.ts`). `smart.json` is generated
+here from both, and a change to a word or to a reading starts here.
+
 **This crate now reads what web reads.** `astrid_core::parse::smart`, applied in the `createTask`
 command when the title came from the quick-add box and the account's `smartTaskCreationEnabled`
 is on, ports `parseTaskInput` (`lib/task-manager-utils.ts`) in the web's order: `#list` tags,
 "weekly mon and wed", "daily" / "every month", "tomorrow" / "next week" / a weekday, and
-"urgent" / "high priority" — in all twelve languages, whose keyword tables are carried in
-`contracts/fixtures/smart.json` rather than retyped. The same fixture records the web's answers
-for 220 inputs under a pinned clock, and `tests/smart_contract.rs` replays them.
+"urgent" / "high priority" — in all twelve languages. `contracts/fixtures/smart.json` carries the
+words and the answers for 220 inputs under a pinned clock, and `tests/smart_contract.rs` replays
+them.
 
 Two things were found on the way and are reproduced faithfully rather than fixed here: "low
 priority" strips the words and sets **no** priority, because the web reads `priority || undefined`
 and zero is falsy; and "Daily Mail subscription" becomes "Mail subscription", repeating daily,
-because a keyword is matched wherever it sits on a word boundary. Both change on web first.
+because a keyword is matched wherever it sits on a word boundary. Both change here first.
 
 ### D12 — a date word is a calendar day here and an instant on web
 
@@ -1051,6 +1061,10 @@ agree on when a snooze comes back — now plus the minutes, within the v1 route'
 (its check loop is a stub), so `reminders::due_now` stays covered by its unit tests.
 
 ### D38 — markdown: what `marked` + DOMPurify and this crate read differently
+
+Canonical: this crate's `markdown::render` for the blocks (ADEV-1800). `markdown.json` is generated
+here. Each case's `html` is web's sanitiser's output, carried as written; web tests that half. What
+follows is how the two came to agree, when the fixture was still web's.
 
 The web renders HTML through `marked` and its sanitiser; this crate parses with pulldown-cmark
 into blocks, which the Apple apps draw (`CoreRules.markdown`) and Windows will. `markdown.json`

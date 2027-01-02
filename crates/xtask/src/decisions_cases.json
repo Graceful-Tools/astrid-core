@@ -1,0 +1,731 @@
+{
+  "$comment": "Cases for contracts/fixtures/decisions.json (ADEV-1800): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "columnLetters": [
+    {
+      "expect": {
+        "letter": "A"
+      },
+      "index": 0
+    },
+    {
+      "expect": {
+        "letter": "B"
+      },
+      "index": 1
+    },
+    {
+      "expect": {
+        "letter": "Z"
+      },
+      "index": 25
+    },
+    {
+      "expect": {
+        "letter": "AA"
+      },
+      "index": 26
+    },
+    {
+      "expect": {
+        "letter": "AB"
+      },
+      "index": 27
+    },
+    {
+      "expect": {
+        "letter": "AZ"
+      },
+      "index": 51
+    },
+    {
+      "expect": {
+        "letter": "BA"
+      },
+      "index": 52
+    },
+    {
+      "expect": {
+        "letter": "ZZ"
+      },
+      "index": 701
+    },
+    {
+      "expect": {
+        "letter": "AAA"
+      },
+      "index": 702
+    }
+  ],
+  "decisions": [
+    {
+      "expect": {
+        "parsed": {
+          "after": "| Option | Cost | Travel | Fun |\n|---|---|---|---|\n| 1. Lisbon | ~ $1,400 a person | - 9h door to door | ++ top pick in the team survey |\n| 2. Cabin | + $600 a person | + 3h drive | + hiking, small group |\n| 3. Do nothing | + $0 | + none | - no time together for a year |\n\n- **Cost:** what the company pays per person, all in.\n- **Travel:** door-to-door time for most of the team.\n- **Fun:** how much people will look forward to it.",
+          "before": "We recommend Lisbon (#1), accepting a 9-hour travel day for the offsite the team asked for most.",
+          "options": [
+            {
+              "letter": "1",
+              "number": 1,
+              "recommended": true,
+              "text": "Lisbon"
+            },
+            {
+              "letter": "2",
+              "number": 2,
+              "recommended": false,
+              "text": "Mountain cabin"
+            },
+            {
+              "letter": "3",
+              "number": 3,
+              "recommended": false,
+              "text": "Do nothing: no offsite this year"
+            }
+          ],
+          "prompt": "Where should we hold the team offsite?"
+        }
+      },
+      "name": "canonical example",
+      "note": "docs/DECISIONS.md",
+      "text": "We recommend Lisbon (#1), accepting a 9-hour travel day for the offsite the team asked for most.\n\n**Decision:** Where should we hold the team offsite?\n\n- **1.** Lisbon (recommended)\n- **2.** Mountain cabin\n- **3.** Do nothing: no offsite this year\n\n| Option | Cost | Travel | Fun |\n|---|---|---|---|\n| 1. Lisbon | ~ $1,400 a person | - 9h door to door | ++ top pick in the team survey |\n| 2. Cabin | + $600 a person | + 3h drive | + hiking, small group |\n| 3. Do nothing | + $0 | + none | - no time together for a year |\n\n- **Cost:** what the company pays per person, all in.\n- **Travel:** door-to-door time for most of the team.\n- **Fun:** how much people will look forward to it."
+    },
+    {
+      "expect": {
+        "parsed": {
+          "after": "",
+          "before": "",
+          "options": [
+            {
+              "letter": "A",
+              "number": 1,
+              "recommended": false,
+              "text": "dot"
+            },
+            {
+              "letter": "B",
+              "number": 2,
+              "recommended": false,
+              "text": "paren"
+            },
+            {
+              "letter": "C",
+              "number": 3,
+              "recommended": false,
+              "text": "colon"
+            },
+            {
+              "letter": "D",
+              "number": 4,
+              "recommended": false,
+              "text": "bare"
+            }
+          ],
+          "prompt": "Pick one"
+        }
+      },
+      "name": "option label forms",
+      "note": "A. / B) / C: / D with no punctuation, bullets or numbers. Numbered 1-4 in order.",
+      "text": "**Decision:** Pick one\n\n- **A.** dot\n* **B)** paren\n1. **C:** colon\n2. **D** bare"
+    },
+    {
+      "expect": {
+        "parsed": {
+          "after": "",
+          "before": "",
+          "options": [
+            {
+              "letter": "1",
+              "number": 1,
+              "recommended": false,
+              "text": "Go"
+            },
+            {
+              "letter": "2",
+              "number": 2,
+              "recommended": false,
+              "text": "Wait"
+            },
+            {
+              "letter": "3",
+              "number": 3,
+              "recommended": false,
+              "text": "Neither"
+            }
+          ],
+          "prompt": "Pick one"
+        }
+      },
+      "name": "numbered options",
+      "note": "**1.** / **2)** / **3** work like letters (up to two digits); the marker is kept as `letter`.",
+      "text": "**Decision:** Pick one\n\n- **1.** Go\n- **2)** Wait\n- **3** Neither"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "three-digit marker",
+      "note": "Not an option marker.",
+      "text": "**Decision:** Pick\n\n- **100.** a\n- **101.** b"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "one option",
+      "note": "Fewer than two options is not a Decision.",
+      "text": "**Decision:** Sure?\n\n- **A.** Yes"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "unlettered item",
+      "note": "Every item must start with a bold letter.",
+      "text": "**Decision:** Pick\n\n- **A.** one\n- two"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "fenced example",
+      "note": "A Decision inside a ``` or ~~~ fence is an example and stays code.",
+      "text": "Write it like this:\n\n```markdown\n**Decision:** Pick\n\n- **A.** one\n- **B.** two\n```"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "indented example",
+      "note": "Indented four spaces is code too.",
+      "text": "Like this:\n\n    **Decision:** Pick\n\n    - **A.** one\n    - **B.** two"
+    },
+    {
+      "expect": {
+        "parsed": {
+          "after": "",
+          "before": "Use ```**Decision:**``` to ask.",
+          "options": [
+            {
+              "letter": "A",
+              "number": 1,
+              "recommended": false,
+              "text": "one"
+            },
+            {
+              "letter": "B",
+              "number": 2,
+              "recommended": false,
+              "text": "two"
+            }
+          ],
+          "prompt": "Pick"
+        }
+      },
+      "name": "one-line code span",
+      "note": "A ```code span``` on one line is not a fence (a backtick fence's info string has no backtick).",
+      "text": "Use ```**Decision:**``` to ask.\n\n**Decision:** Pick\n\n- **A.** one\n- **B.** two"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "fence inside a list item",
+      "note": "A fence can open after a list marker; what it holds is code.",
+      "text": "- Like this:\n- ```markdown\n  **Decision:** Pick\n\n  - **A.** one\n  - **B.** two\n  ```"
+    },
+    {
+      "expect": {
+        "parsed": null
+      },
+      "name": "options indented as code",
+      "note": "A real heading whose options are an indented code block has no options.",
+      "text": "**Decision:** Pick\n\n    - **A.** one\n    - **B.** two"
+    },
+    {
+      "expect": {
+        "parsed": {
+          "after": "",
+          "before": "```\n**Decision:** Pick\n\n- **A.** one\n- **B.** two\n```",
+          "options": [
+            {
+              "letter": "A",
+              "number": 1,
+              "recommended": false,
+              "text": "this"
+            },
+            {
+              "letter": "B",
+              "number": 2,
+              "recommended": false,
+              "text": "that"
+            }
+          ],
+          "prompt": "Really pick"
+        }
+      },
+      "name": "after a fenced example",
+      "note": "A real Decision after a code example is still read; the example stays in `before`.",
+      "text": "```\n**Decision:** Pick\n\n- **A.** one\n- **B.** two\n```\n\n**Decision:** Really pick\n\n- **A.** this\n- **B.** that"
+    }
+  ],
+  "expect": {
+    "ratings": {
+      "+": {
+        "label": "Good",
+        "labelKey": "good",
+        "rank": 3
+      },
+      "++": {
+        "label": "Decisive",
+        "labelKey": "veryGood",
+        "rank": 4
+      },
+      "-": {
+        "label": "Poor",
+        "labelKey": "poor",
+        "rank": 1
+      },
+      "--": {
+        "label": "Disqualifying",
+        "labelKey": "veryPoor",
+        "rank": 0
+      },
+      "~": {
+        "label": "Mixed",
+        "labelKey": "mixed",
+        "rank": 2
+      },
+      "🔴": {
+        "label": "Poor",
+        "labelKey": "poor",
+        "rank": 1
+      },
+      "🟡": {
+        "label": "Mixed",
+        "labelKey": "mixed",
+        "rank": 2
+      },
+      "🟢": {
+        "label": "Good",
+        "labelKey": "good",
+        "rank": 3
+      }
+    },
+    "replyFormat": [
+      "1 — Lisbon",
+      "2 — Mountain cabin",
+      "3 — Do nothing: no offsite this year"
+    ]
+  },
+  "grids": [
+    {
+      "expect": {
+        "cells": [
+          [
+            {
+              "rating": "~",
+              "rest": "$1,400 a person"
+            },
+            {
+              "rating": "-",
+              "rest": "9h door to door"
+            },
+            {
+              "rating": "++",
+              "rest": "top pick in the team survey"
+            }
+          ],
+          [
+            {
+              "rating": "+",
+              "rest": "$600 a person"
+            },
+            {
+              "rating": "+",
+              "rest": "3h drive"
+            },
+            {
+              "rating": "+",
+              "rest": "hiking, small group"
+            }
+          ],
+          [
+            {
+              "rating": "+",
+              "rest": "$0"
+            },
+            {
+              "rating": "+",
+              "rest": "none"
+            },
+            {
+              "rating": "-",
+              "rest": "no time together for a year"
+            }
+          ]
+        ],
+        "isGrid": true,
+        "rowNames": [
+          "Lisbon",
+          "Cabin",
+          "Do nothing"
+        ]
+      },
+      "name": "canonical example",
+      "note": "docs/DECISIONS.md",
+      "rows": [
+        [
+          "1. Lisbon",
+          "~ $1,400 a person",
+          "- 9h door to door",
+          "++ top pick in the team survey"
+        ],
+        [
+          "2. Cabin",
+          "+ $600 a person",
+          "+ 3h drive",
+          "+ hiking, small group"
+        ],
+        [
+          "3. Do nothing",
+          "+ $0",
+          "+ none",
+          "- no time together for a year"
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "cells": [
+          [
+            {
+              "rating": "🟢",
+              "rest": "quick"
+            },
+            {
+              "rating": "🔴",
+              "rest": "risky"
+            }
+          ],
+          [
+            {
+              "rating": "🟡",
+              "rest": "fine"
+            },
+            {
+              "rating": "🟢",
+              "rest": "safe"
+            }
+          ]
+        ],
+        "isGrid": true,
+        "rowNames": [
+          "",
+          ""
+        ]
+      },
+      "name": "emoji ratings",
+      "note": "🔴 / 🟡 / 🟢 read as poor / mixed / good.",
+      "rows": [
+        [
+          "A",
+          "🟢 quick",
+          "🔴 risky"
+        ],
+        [
+          "B",
+          "🟡 fine",
+          "🟢 safe"
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "cells": [
+          [
+            {
+              "rating": "+",
+              "rest": "fast"
+            },
+            null
+          ]
+        ],
+        "isGrid": false,
+        "rowNames": [
+          ""
+        ]
+      },
+      "name": "unrated cell",
+      "note": "One body cell without a rating: not a grid.",
+      "rows": [
+        [
+          "A",
+          "+ fast",
+          "slow"
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "cells": [
+          [
+            {
+              "rating": "+",
+              "rest": "fast"
+            },
+            null
+          ],
+          [
+            null,
+            {
+              "rating": "-",
+              "rest": "slow"
+            }
+          ]
+        ],
+        "isGrid": true,
+        "rowNames": [
+          "",
+          ""
+        ]
+      },
+      "name": "empty cells",
+      "note": "An empty cell is allowed.",
+      "rows": [
+        [
+          "A",
+          "+ fast",
+          ""
+        ],
+        [
+          "B",
+          "",
+          "- slow"
+        ]
+      ]
+    },
+    {
+      "expect": {
+        "cells": [
+          [
+            {
+              "rating": "-",
+              "rest": ""
+            },
+            {
+              "rating": "-",
+              "rest": ""
+            }
+          ],
+          [
+            {
+              "rating": "-",
+              "rest": ""
+            },
+            {
+              "rating": "-",
+              "rest": ""
+            }
+          ]
+        ],
+        "isGrid": false,
+        "rowNames": [
+          "",
+          ""
+        ]
+      },
+      "name": "all bare dashes",
+      "note": "A table of plain \"-\" placeholders is not a grid.",
+      "rows": [
+        [
+          "A",
+          "-",
+          "-"
+        ],
+        [
+          "B",
+          "-",
+          "-"
+        ]
+      ]
+    }
+  ],
+  "replies": [
+    {
+      "expect": {
+        "chosenLettered": 1,
+        "chosenNumbered": 1
+      },
+      "reply": "1 — Lisbon"
+    },
+    {
+      "expect": {
+        "chosenLettered": 2,
+        "chosenNumbered": 2
+      },
+      "reply": "2"
+    },
+    {
+      "expect": {
+        "chosenLettered": 3,
+        "chosenNumbered": 3
+      },
+      "reply": "3."
+    },
+    {
+      "expect": {
+        "chosenLettered": 1,
+        "chosenNumbered": 1
+      },
+      "reply": "1) sure"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "4"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "0"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "2nd thoughts"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "10 minutes"
+    },
+    {
+      "expect": {
+        "chosenLettered": 1,
+        "chosenNumbered": null
+      },
+      "reply": "A — Lisbon"
+    },
+    {
+      "expect": {
+        "chosenLettered": 2,
+        "chosenNumbered": null
+      },
+      "reply": "b"
+    },
+    {
+      "expect": {
+        "chosenLettered": 3,
+        "chosenNumbered": null
+      },
+      "reply": "C."
+    },
+    {
+      "expect": {
+        "chosenLettered": 1,
+        "chosenNumbered": null
+      },
+      "reply": "A) sure"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "Lisbon please"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "AB"
+    },
+    {
+      "expect": {
+        "chosenLettered": 1,
+        "chosenNumbered": null
+      },
+      "reply": "  a, then b"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": ""
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "Béatrice doit vérifier"
+    },
+    {
+      "expect": {
+        "chosenLettered": null,
+        "chosenNumbered": null
+      },
+      "reply": "2ème avis nécessaire"
+    }
+  ],
+  "rowMarkers": [
+    {
+      "expect": {
+        "name": "Lisbon"
+      },
+      "text": "A. Lisbon"
+    },
+    {
+      "expect": {
+        "name": "Cabin"
+      },
+      "text": "2) Cabin"
+    },
+    {
+      "expect": {
+        "name": "Pizza"
+      },
+      "text": "C: Pizza"
+    },
+    {
+      "expect": {
+        "name": ""
+      },
+      "text": "B"
+    },
+    {
+      "expect": {
+        "name": "Twelve"
+      },
+      "text": "12. Twelve"
+    },
+    {
+      "expect": {
+        "name": "Pizza"
+      },
+      "text": "Pizza"
+    },
+    {
+      "expect": {
+        "name": "I am here"
+      },
+      "text": "I am here"
+    },
+    {
+      "expect": {
+        "name": "A.Lisbon"
+      },
+      "text": "A.Lisbon"
+    }
+  ]
+}

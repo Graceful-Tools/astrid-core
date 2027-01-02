@@ -1,5 +1,5 @@
-//! Replays the `showRule` half of `contracts/fixtures/task-identifiers.json` — astrid-web's own
-//! hand-authored case set (`docs/specs/TASK_IDENTIFIERS.md` §7) — against this crate's port.
+//! Replays the `showRule` half of `contracts/fixtures/task-identifiers.json` — a hand-authored case
+//! set (astrid-web `docs/specs/TASK_IDENTIFIERS.md` §7), kept here since ADEV-1800.
 //!
 //! Where an id is SHOWN is the kind of rule that drifts silently. Every client can read
 //! `task.identifier`, so every client can draw it, and three clients drawing it in three different

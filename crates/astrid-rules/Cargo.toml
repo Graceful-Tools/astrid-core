@@ -91,8 +91,7 @@ pulldown-cmark = { workspace = true, optional = true }
 strum = { workspace = true }
 schemars = { workspace = true, optional = true }
 
-# `build.rs` narrows `contracts/fixtures/smart.json` to its `keywords` before they are embedded
-# (task 4d05306d). It runs on the host at build time, so this is not a wasm or runtime dependency,
+# `build.rs` minifies `src/parse/smart_keywords.json` before it is embedded (task 4d05306d). It runs on the host at build time, so this is not a wasm or runtime dependency,
 # and it is a crate the lockfile already carries.
 [build-dependencies]
 serde_json = { workspace = true }

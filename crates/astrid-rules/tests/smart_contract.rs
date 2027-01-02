@@ -1,7 +1,7 @@
-//! The quick-add parser answers as astrid-web's `parseTaskInput` does, in every locale.
+//! The quick-add parser answers as `contracts/fixtures/smart.json` says, in every locale.
 //!
-//! `contracts/fixtures/smart.json` records the web's answers for a set of inputs under a pinned
-//! clock (a Wednesday, TZ=UTC). Each is parsed here on the same day and compared: the title, the
+//! The fixture is generated here since ADEV-1800. Its answers are astrid-web's `parseTaskInput`'s
+//! for a set of inputs under a pinned clock (a Wednesday, TZ=UTC). Each is parsed here on the same day and compared: the title, the
 //! lists, the priority, the repeat, the weekdays, and the calendar day of the date — a day rather
 //! than an instant, because the web stamps the moment and this crate stores the day (CONTRACTS.md
 //! D12).

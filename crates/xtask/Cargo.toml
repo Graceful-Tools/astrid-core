@@ -15,6 +15,7 @@ astrid-rules = { path = "../astrid-rules", version = "0.1.0" }
 # feature is the whole reason it exists: it is off everywhere else, so nothing a client ships
 # carries `schemars`.
 astrid-core = { path = "../astrid-core", version = "0.1.0", features = ["schema"] }
+serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = { workspace = true }
 # `gen-brand` rasterises the brand icon for the platforms that cannot take a vector: the Windows

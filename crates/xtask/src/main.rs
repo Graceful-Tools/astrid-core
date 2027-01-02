@@ -13,6 +13,7 @@ mod design;
 mod icons;
 mod schema;
 mod strings;
+mod text_fixtures;
 mod verify_rules;
 mod windows_releases;
 mod windows_strings;

@@ -2984,6 +2984,7 @@ dependencies = [
  "astrid-rules",
  "png",
  "resvg",
+ "serde",
  "serde_json",
  "sha2",
 ]

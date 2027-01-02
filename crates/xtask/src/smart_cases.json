@@ -1,0 +1,3373 @@
+{
+  "$comment": "Cases for contracts/fixtures/smart.json (ADEV-1800): the inputs, and under `expect` the answers a person stands behind, taken from astrid-web's last export. Edit here, then run `cargo xtask gen-core-contracts`.",
+  "cases": [
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Buy milk",
+        "weekdays": []
+      },
+      "input": "Buy milk",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Pushups",
+        "weekdays": []
+      },
+      "input": "Pushups #health",
+      "locale": "en",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "#health",
+        "weekdays": []
+      },
+      "input": "#health",
+      "locale": "en",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Call mum",
+        "weekdays": []
+      },
+      "input": "Call mum tomorrow",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Dentist",
+        "weekdays": []
+      },
+      "input": "Dentist next week",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Report",
+        "weekdays": []
+      },
+      "input": "Report this week",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Gym",
+        "weekdays": []
+      },
+      "input": "Gym friday",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Gym",
+        "weekdays": []
+      },
+      "input": "Gym fri",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Gym",
+        "weekdays": []
+      },
+      "input": "Gym wednesday",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "standup",
+        "weekdays": []
+      },
+      "input": "Monday standup",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "today",
+        "weekdays": []
+      },
+      "input": "today",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Standup",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Standup weekly monday",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Standup",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Standup weekly mon and wed",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Standup",
+        "weekdays": [
+          "monday",
+          "tuesday",
+          "thursday"
+        ]
+      },
+      "input": "Standup weekly Mon, Tue, Thu",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Standup",
+        "weekdays": [
+          "friday"
+        ]
+      },
+      "input": "Standup every week friday",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Water plants",
+        "weekdays": []
+      },
+      "input": "Water plants daily",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Water plants",
+        "weekdays": []
+      },
+      "input": "Water plants every day",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Rent",
+        "weekdays": []
+      },
+      "input": "Rent monthly",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Taxes",
+        "weekdays": []
+      },
+      "input": "Taxes yearly",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Taxes",
+        "weekdays": []
+      },
+      "input": "Taxes annually",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Pay rent",
+        "weekdays": []
+      },
+      "input": "Pay rent every month",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Standup",
+        "weekdays": []
+      },
+      "input": "Standup weekly",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Fix crash",
+        "weekdays": []
+      },
+      "input": "Fix crash urgent",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Fix crash",
+        "weekdays": []
+      },
+      "input": "Fix crash asap",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Read the paper",
+        "weekdays": []
+      },
+      "input": "Read the paper high priority",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Tidy the desk",
+        "weekdays": []
+      },
+      "input": "Tidy the desk low priority",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Sort photos",
+        "weekdays": []
+      },
+      "input": "Sort photos medium priority",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "s",
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Ship it",
+        "weekdays": []
+      },
+      "input": "Ship it today high priority #side-projects",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Ship it",
+        "weekdays": []
+      },
+      "input": "Ship it tomorrow urgent #side_projects",
+      "locale": "en",
+      "selectedListId": "today"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Tomorrowland tickets",
+        "weekdays": []
+      },
+      "input": "Tomorrowland tickets",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Mail subscription",
+        "weekdays": []
+      },
+      "input": "Daily Mail subscription",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "C# homework",
+        "weekdays": []
+      },
+      "input": "C# homework monthly",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Book flights",
+        "weekdays": []
+      },
+      "input": "Book flights TOMORROW",
+      "locale": "en",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task morgen",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "heute Task",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task diese woche",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task nächste woche",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task dienstag",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task sa",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Task wöchentlich montag",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Task wöchentlich montag and mittwoch",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task täglich",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task jeden tag",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task monatlich",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task jährlich",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task höchste priorität",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task hohe priorität",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mittlere priorität",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task niedrige priorität",
+      "locale": "de",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "morgen höchste priorität #health Task",
+      "locale": "de",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task demain",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "aujourd'hui Task",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task cette semaine",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task semaine prochaine",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mardi",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task sam",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Task hebdomadaire lundi",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Task hebdomadaire lundi and mercredi",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task quotidien",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task chaque jour",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mensuel",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task annuel",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task priorité maximale",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task haute priorité",
+        "weekdays": []
+      },
+      "input": "Task haute priorité",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task priorité moyenne",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task basse priorité",
+        "weekdays": []
+      },
+      "input": "Task basse priorité",
+      "locale": "fr",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "demain priorité maximale #health Task",
+      "locale": "fr",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mañana",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "hoy Task",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task esta semana",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task próxima semana",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task martes",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task sab",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Task semanal lunes",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Task semanal lunes and miércoles",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task diario",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task cada día",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mensual",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task anual",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task prioridad máxima",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task alta prioridad",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task prioridad media",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task baja prioridad",
+      "locale": "es",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "mañana prioridad máxima #health Task",
+      "locale": "es",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task domani",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "oggi Task",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task questa settimana",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task settimana prossima",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task martedì",
+        "weekdays": []
+      },
+      "input": "Task martedì",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task sab",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task lunedì",
+        "weekdays": []
+      },
+      "input": "Task settimanale lunedì",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task lunedì and mercoledì",
+        "weekdays": []
+      },
+      "input": "Task settimanale lunedì and mercoledì",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task giornaliero",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task ogni giorno",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mensile",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task annuale",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task massima priorità",
+        "weekdays": []
+      },
+      "input": "Task massima priorità",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task alta priorità",
+        "weekdays": []
+      },
+      "input": "Task alta priorità",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task priorità media",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task bassa priorità",
+        "weekdays": []
+      },
+      "input": "Task bassa priorità",
+      "locale": "it",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "massima priorità Task",
+        "weekdays": []
+      },
+      "input": "domani massima priorità #health Task",
+      "locale": "it",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task amanhã",
+        "weekdays": []
+      },
+      "input": "Task amanhã",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "hoje Task",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task esta semana",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task próxima semana",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task terça-feira",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task sab",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Task semanal segunda-feira",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Task semanal segunda-feira and quarta-feira",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task diário",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task todo dia",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task mensal",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task anual",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task prioridade máxima",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task alta prioridade",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task prioridade média",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task baixa prioridade",
+      "locale": "pt",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "amanhã Task",
+        "weekdays": []
+      },
+      "input": "amanhã prioridade máxima #health Task",
+      "locale": "pt",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task morgen",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "vandaag Task",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task deze week",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task volgende week",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task dinsdag",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task za",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday"
+        ]
+      },
+      "input": "Task wekelijks maandag",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "custom",
+        "title": "Task",
+        "weekdays": [
+          "monday",
+          "wednesday"
+        ]
+      },
+      "input": "Task wekelijks maandag and woensdag",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task dagelijks",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task elke dag",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task maandelijks",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task jaarlijks",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task hoogste prioriteit",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task hoge prioriteit",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task gemiddelde prioriteit",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task lage prioriteit",
+      "locale": "nl",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "morgen hoogste prioriteit #health Task",
+      "locale": "nl",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task завтра",
+        "weekdays": []
+      },
+      "input": "Task завтра",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "сегодня Task",
+        "weekdays": []
+      },
+      "input": "сегодня Task",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task эта неделя",
+        "weekdays": []
+      },
+      "input": "Task эта неделя",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task следующая неделя",
+        "weekdays": []
+      },
+      "input": "Task следующая неделя",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task вторник",
+        "weekdays": []
+      },
+      "input": "Task вторник",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task сб",
+        "weekdays": []
+      },
+      "input": "Task сб",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task еженедельно понедельник",
+        "weekdays": []
+      },
+      "input": "Task еженедельно понедельник",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task еженедельно понедельник and среда",
+        "weekdays": []
+      },
+      "input": "Task еженедельно понедельник and среда",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task ежедневно",
+        "weekdays": []
+      },
+      "input": "Task ежедневно",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task каждый день",
+        "weekdays": []
+      },
+      "input": "Task каждый день",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task ежемесячно",
+        "weekdays": []
+      },
+      "input": "Task ежемесячно",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task ежегодно",
+        "weekdays": []
+      },
+      "input": "Task ежегодно",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task наивысший приоритет",
+        "weekdays": []
+      },
+      "input": "Task наивысший приоритет",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task высокий приоритет",
+        "weekdays": []
+      },
+      "input": "Task высокий приоритет",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task средний приоритет",
+        "weekdays": []
+      },
+      "input": "Task средний приоритет",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task низкий приоритет",
+        "weekdays": []
+      },
+      "input": "Task низкий приоритет",
+      "locale": "ru",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "завтра наивысший приоритет Task",
+        "weekdays": []
+      },
+      "input": "завтра наивысший приоритет #health Task",
+      "locale": "ru",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 明日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "今日 Task",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 今週",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 来週",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 火曜日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 土",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 毎週 月曜日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task and 水曜日",
+        "weekdays": []
+      },
+      "input": "Task 毎週 月曜日 and 水曜日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 毎日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 毎日",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 毎月",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 毎年",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 最優先",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 高優先度",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 中優先度",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 低優先度",
+      "locale": "ja",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "明日 最優先 #health Task",
+      "locale": "ja",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 내일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "오늘 Task",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 이번 주",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 다음 주",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 화요일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 토",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 매주 월요일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task and 수요일",
+        "weekdays": []
+      },
+      "input": "Task 매주 월요일 and 수요일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 매일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 매일",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 매달",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 매년",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 최우선",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 높은 우선순위",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 보통 우선순위",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 낮은 우선순위",
+      "locale": "ko",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "내일 최우선 #health Task",
+      "locale": "ko",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 明天",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "今天 Task",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 本周",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 下周",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 星期二",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 週六",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每周 星期一",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task and 星期三",
+        "weekdays": []
+      },
+      "input": "Task 每周 星期一 and 星期三",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每天",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每天",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每月",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每年",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 最高优先级",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 高优先级",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 中等优先级",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 低优先级",
+      "locale": "zh-CN",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "明天 最高优先级 #health Task",
+      "locale": "zh-CN",
+      "selectedListId": "s"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 明天",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-09T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "今天 Task",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-11T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 本週",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-16T10:30:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 下週",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-15T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 星期二",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-12T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 周六",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每週 星期一",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-14T00:00:00.000Z",
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "weekly",
+        "title": "Task and 星期三",
+        "weekdays": []
+      },
+      "input": "Task 每週 星期一 and 星期三",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每天",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "daily",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每天",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "monthly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每月",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": "yearly",
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 每年",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 最高優先級",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 2,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 高優先級",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": 1,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 中等優先級",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": null,
+        "listIds": [
+          "h"
+        ],
+        "priority": null,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "Task 低優先級",
+      "locale": "zh-TW",
+      "selectedListId": "h"
+    },
+    {
+      "expect": {
+        "dueDate": "2026-09-10T10:30:00.000Z",
+        "listIds": [
+          "h",
+          "s"
+        ],
+        "priority": 3,
+        "repeating": null,
+        "title": "Task",
+        "weekdays": []
+      },
+      "input": "明天 最高優先級 #health Task",
+      "locale": "zh-TW",
+      "selectedListId": "s"
+    }
+  ],
+  "lists": [
+    {
+      "id": "h",
+      "isVirtual": false,
+      "name": "Health"
+    },
+    {
+      "id": "s",
+      "isVirtual": false,
+      "name": "Side Projects"
+    },
+    {
+      "id": "today",
+      "isVirtual": true,
+      "name": "Today"
+    }
+  ],
+  "now": "2026-09-09T10:30:00.000Z"
+}
