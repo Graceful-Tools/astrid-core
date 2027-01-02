@@ -1,17 +1,18 @@
 //! The keyboard scheme — a cross-platform contract, not a Windows convention.
 //!
-//! Ported from `astrid-ios/Astrid Mac/Keyboard/KeyboardShortcuts.swift`, which itself mirrors the
-//! canonical web set in `astrid-web/hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`). The
-//! scheme is single-key and modifier-less (Gmail-style) so muscle memory transfers 1:1 between web,
-//! Mac and Windows. Changing a binding means changing every platform in the same change.
+//! Canonical here (README rule 6). Ported from
+//! `astrid-ios/Astrid Mac/Keyboard/KeyboardShortcuts.swift`, which itself mirrored web's set in
+//! `astrid-web/hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`). The scheme
+//! is single-key and modifier-less (Gmail-style) so muscle memory transfers 1:1 between web, Mac
+//! and Windows. Changing a binding means changing every platform in the same change.
 //!
 //! Ctrl-menu equivalents, Ctrl+K for the command palette and Ctrl+1..9 for list jumps are ADDITIVE
 //! shell concerns and deliberately not in this table: a bare key here must never be shadowed by a
 //! Windows accelerator.
 //!
-//! The tests lock this table against `contracts/fixtures/shortcuts.json`, which is generated from
-//! the web source — so a web change fails this crate's tests rather than shipping a silent
-//! divergence.
+//! The tests lock this table against `contracts/fixtures/shortcuts.json`, which is still
+//! generated from web's table until its generator moves here — so a change on one side alone fails
+//! this crate's tests rather than shipping a silent divergence.
 
 /// One logical action a key can trigger. The name is stable and is what the shell dispatches on.
 pub mod chord;

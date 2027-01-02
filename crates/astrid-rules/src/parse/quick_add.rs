@@ -1,8 +1,8 @@
 //! The one add-task control: what it offers while you type.
 //!
-//! Ported from `astrid-web/lib/quick-add.ts` (task f699462a), which is already the canonical home
-//! for these rules — the component there is a rendering concern and everything that differs
-//! between placements is decided in that module. This crate takes the same split: the shell draws
+//! Canonical here (README rule 6). Ported from `astrid-web/lib/quick-add.ts` (task f699462a), where
+//! the component was a rendering concern and everything that differs between placements was decided
+//! in that module. This crate takes the same split: the shell draws
 //! a text box and a dropdown, and asks here what should be in them.
 //!
 //! The `#list` autocomplete came from a separate desktop input that was retired; keeping it in one

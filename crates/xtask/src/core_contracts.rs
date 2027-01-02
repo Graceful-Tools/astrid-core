@@ -1,12 +1,11 @@
 //! Fixtures generated FROM this crate: the core-first contracts.
 //!
-//! Every other fixture in `contracts/fixtures/` is generated in astrid-web by running web's
-//! implementation, and copied here. A rule that is canonical in core from its first day — the
-//! Waiting lane (Jon, 2026-11-12) — has no web implementation to run, so its fixture is generated
-//! here instead, by sending each case through the rules door (`astrid_rules::rules::run_json`,
-//! the very function the WebAssembly build exports as `runJson`) and recording the answer. The
-//! direction is reversed and nothing else is: web copies these files, and its TypeScript mirror
-//! (where it keeps one) must answer every case the same.
+//! Every shared rule is defined in core (ADEV-1797). These fixtures are generated here by sending
+//! each case through the rules door (`astrid_rules::rules::run_json`, the very function the
+//! WebAssembly build exports as `runJson`) and recording the answer. Web copies these files, and
+//! its TypeScript mirror (where it keeps one) must answer every case the same. The other fixtures
+//! in `contracts/fixtures/` are still generated in astrid-web and copied here: the wire ones,
+//! which stay there, and the rule ones whose generator has not moved yet (`contracts/README.md`).
 //!
 //! Each case also carries an `expect`: the part of the answer a person wrote down. Generation
 //! fails when the rule answers otherwise, so a regenerated fixture cannot quietly record a
@@ -1435,7 +1434,7 @@ fn cell(id: &str, task_ids: Value) -> Value {
 
 /// What the multi-list project board draws (AWTD-1676; web AWTD-1660).
 ///
-/// Web's TypeScript is canonical, so every `expect` here is one of web's own test assertions
+/// The rule came from web's TypeScript, so every `expect` here is one of web's own test assertions
 /// (`tests/lib/project-board-rows-awtd-1660.test.ts`) or the Mac's (`ProjectBoardRowsTests`),
 /// written out rather than computed. The last two cases are D67: a list with no board, and a role
 /// the project has no column for. The `rows/default-order-*` cases are ADEV-1278: one default

@@ -8,7 +8,7 @@
 //! for them; iOS and Android held their own copies. Four tables for one question is four places
 //! for a fifth option to be added in three.
 //!
-//! The canonical source is astrid-web's `components/list-admin/DefaultTaskSettingsSection.tsx`,
+//! The values came from astrid-web's `components/list-admin/DefaultTaskSettingsSection.tsx`,
 //! which spells the repeats and the when options out as inline `SelectItem`s rather than as a
 //! table a fixture generator could read. So this is a **core-first** contract
 //! (`contracts/README.md`): the rule is canonical here from its first day, and the generator
