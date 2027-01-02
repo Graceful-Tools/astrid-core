@@ -270,8 +270,12 @@ fn the_browser_build_answers_exactly_the_decided_rule_set_awtd2_162() {
     // ADEV-944, ADEV-1189: the shell rules the browser asks. `astrid-rules-wasm` turns the feature
     // on for the browser; a build of this crate without it refuses them by name.
     let browser_shell = [
+        // ADEV-1829: a list row's board state.
+        "boardStatus",
         "copyOnly",
         "listToggles",
+        // ADEV-1829: the `]` and `[` keys.
+        "nesting",
         "quickAddDefaults",
         "repeatOptions",
     ];
@@ -300,7 +304,6 @@ fn the_browser_build_leaves_out_what_web_never_asks_adev_1794() {
         "boardPresets",
         "boardRow",
         "boardRows",
-        "boardStatus",
         "commentAccess",
         "detailLayout",
         "identifierFormat",
@@ -314,7 +317,6 @@ fn the_browser_build_leaves_out_what_web_never_asks_adev_1794() {
         "manualOrder",
         "mayAddAgent",
         "mayGiveWork",
-        "nesting",
         "palette",
         "personalAgentName",
         "personalAgentPicker",

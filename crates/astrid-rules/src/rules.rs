@@ -451,9 +451,9 @@ pub enum Rule {
     #[cfg(feature = "rules-shell")]
     TaskAttention { task: Box<Task> },
     /// The board status pill a list row draws — [`crate::board_status::in_view`] (ADEV-955).
-    /// Answers `{ kind, name? }`, or `null` when the row draws none. Not in the browser
-    /// build.
-    #[cfg(feature = "rules-shell")]
+    /// Answers `{ kind, name? }`, or `null` when the row draws none. In the browser build too:
+    /// web's rows ask it (ADEV-1829).
+    #[cfg(feature = "rules-browser-shell")]
     BoardStatus(Box<crate::board_status::Input>),
     /// Agents & Connections (ADEV-441), in every build: the settings page asks them client-side.
     /// Which section a connection of `connectionKind` that works as `actsAs` is shown in —
@@ -755,7 +755,9 @@ pub enum Rule {
     ///
     /// `tasks` is the rows as drawn, and must include `dragged_id` — the whole answer turns on
     /// the dragged row's own parent, so a missing one is refused rather than answered `none`.
-    #[cfg(feature = "rules-shell")]
+    ///
+    /// In the browser build too: web's `]` and `[` keys ask it (ADEV-1829).
+    #[cfg(feature = "rules-browser-shell")]
     Nesting {
         zone: NestingZone,
         dragged_id: String,
@@ -1416,13 +1418,13 @@ struct ReminderTriageAnswer {
 /// one. `parent_id` is always present so a shell can read one shape rather than two.
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 struct NestingAnswer {
     outcome: &'static str,
     parent_id: Option<String>,
 }
 
-#[cfg(feature = "rules-shell")]
+#[cfg(feature = "rules-browser-shell")]
 impl From<crate::rows::nesting::Outcome> for NestingAnswer {
     fn from(outcome: crate::rows::nesting::Outcome) -> Self {
         Self {
@@ -1925,7 +1927,7 @@ pub fn run(rule: Rule) -> Response {
                 })
             }))
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::BoardStatus(input) => Response::ok(crate::board_status::in_view(&input)),
         Rule::AgentSection {
             connection_kind,
@@ -2160,7 +2162,7 @@ pub fn run(rule: Rule) -> Response {
         Rule::IdentifierFormat { key, sequence } => {
             Response::ok(crate::identifier::format_identifier(&key, sequence))
         }
-        #[cfg(feature = "rules-shell")]
+        #[cfg(feature = "rules-browser-shell")]
         Rule::Nesting {
             zone,
             dragged_id,
@@ -3137,7 +3139,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     fn adev955_board_status_answers_through_the_door() {
         let reply = answer(json!({
             "kind": "boardStatus",
@@ -3600,7 +3602,7 @@ mod tests {
     /// drop means while the drag is in flight, so this has to be synchronous too. A drop ON a
     /// row nests; a drop on the LINE leaves the parent; a cycle is refused.
     #[test]
-    #[cfg(feature = "rules-shell")]
+    #[cfg(feature = "rules-browser-shell")]
     fn task_75a27f7f_the_door_says_what_a_drop_nests() {
         let tasks = json!([
             { "id": "parent" },

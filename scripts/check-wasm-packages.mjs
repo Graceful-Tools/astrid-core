@@ -75,6 +75,8 @@ const browserKinds = [
   'projectViewNewTask', 'replyHandBack', 'rows', 'selection', 'selectionPlan', 'smartParse',
   // ADEV-944: shell rules the page asks too (`rules-browser-shell`).
   'copyOnly', 'quickAddDefaults',
+  // ADEV-1829: the `]` and `[` keys, and a list row's board state.
+  'nesting', 'boardStatus',
   // ADEV-943: what the add-task input shows and does on each surface.
   'composer',
   // ADEV-1053: the list Sort & Filters sheet. ADEV-1448: a project's.
@@ -96,9 +98,9 @@ const browserKinds = [
 const serverOnly = [
   'completion', 'nextOccurrence', 'waitingWrite', 'decision', 'dueDateOptions',
   // ADEV-1794: in the browser build until nothing in web's client was found to ask them.
-  'agentNotConnected', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'boardStatus', 'commentAccess',
+  'agentNotConnected', 'boardMove', 'boardPresets', 'boardRow', 'boardRows', 'commentAccess',
   'detailLayout', 'identifierFormat', 'identifierLinks', 'identifierParse', 'leadingPicker', 'listChips',
-  'listDefaultPicks', 'liveConnection', 'liveResume', 'manualOrder', 'mayAddAgent', 'mayGiveWork', 'nesting',
+  'listDefaultPicks', 'liveConnection', 'liveResume', 'manualOrder', 'mayAddAgent', 'mayGiveWork',
   'palette', 'personalAgentName', 'personalAgentPicker', 'personalAgentWorkFrom', 'projectGoalDirection',
   'projectPeople', 'projectViewDrop', 'reminderSnooze', 'rowSwipe', 'searchParse', 'shortcut', 'sidebar',
   'taskAttention', 'theme', 'viewOptions',
