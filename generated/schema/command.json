@@ -8749,7 +8749,7 @@
       "type": "object"
     },
     {
-      "description": "\"I run it\" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name },\nstatus }`. `status` is the one line a conversation shows — `{ state, agentName }`, where\n`state` is `waiting`, `working` or `offline` — or null when this person's computer has\nnothing open. With `channelId`, that channel's; without, any. Read it when a conversation\nopens, on a `chatComputer` change, after a reconnect, and about every 20 seconds while\n`status` is not null: a claim running out and a computer going offline have no event.\nA server without the route answers `enabled: false`. Online only.",
+      "description": "\"I run it\" for Messages (ADEV-1286): `{ enabled, computer: { online, lastSeenAt, name,\nharness }, status }`. `harness` is the agent that computer answers with (`claude`, `copilot`\nor `codex`), or null while unknown: start the \"Which agent\" picker on it, and on `claude`\nfor null (ADEV-1762). `status` is the one line a conversation shows — `{ state, agentName }`, where\n`state` is `waiting`, `working` or `offline` — or null when this person's computer has\nnothing open. With `channelId`, that channel's; without, any. Read it when a conversation\nopens, on a `chatComputer` change, after a reconnect, and about every 20 seconds while\n`status` is not null: a claim running out and a computer going offline have no event.\nA server without the route answers `enabled: false`. Online only.",
       "properties": {
         "channelId": {
           "default": null,

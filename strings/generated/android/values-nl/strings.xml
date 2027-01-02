@@ -89,6 +89,7 @@
     <string name="chat_computer_server_note">Antwoordt binnen enkele seconden. Gebruikt je API-sleutel.</string>
     <string name="chat_computer_step_run">Maak inloggegevens aan, voer dan deze opdracht uit op die computer en plak ze wanneer erom wordt gevraagd.</string>
     <string name="chat_computer_step_test">Controleer of je computer verbonden is.</string>
+    <string name="chat_computer_still_answers">Je computer antwoordt nog met %1$s. Voer daar de opdracht hieronder uit om dat te wijzigen.</string>
     <string name="chat_computer_waiting">Wachten op je computer…</string>
     <string name="chat_computer_which_agent">Welke agent</string>
     <string name="chat_hide_messages">Berichten verbergen</string>

@@ -89,6 +89,7 @@
     <string name="chat_computer_server_note">Replies in seconds. Uses your API key.</string>
     <string name="chat_computer_step_run">Create credentials, then run this command on that computer and paste them when it asks.</string>
     <string name="chat_computer_step_test">Check that your computer is connected.</string>
+    <string name="chat_computer_still_answers">Your computer still answers with %1$s. To change that, run the command below on it.</string>
     <string name="chat_computer_waiting">Waiting for your computer…</string>
     <string name="chat_computer_which_agent">Which agent</string>
     <string name="chat_hide_messages">Hide messages</string>

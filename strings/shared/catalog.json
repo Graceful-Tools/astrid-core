@@ -88,6 +88,11 @@
     "chat.computer.server_note": {},
     "chat.computer.step_run": {},
     "chat.computer.step_test": {},
+    "chat.computer.still_answers": {
+      "args": [
+        "agent"
+      ]
+    },
     "chat.computer.waiting": {},
     "chat.computer.which_agent": {},
     "chat.hide_messages": {},
