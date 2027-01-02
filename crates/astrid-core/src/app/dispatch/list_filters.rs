@@ -312,6 +312,9 @@ fn set_my_tasks_filter(
         "filterHiddenStatuses" => preferences.filter_hidden_statuses = Some(value.to_string()),
         "filterRepeating" => preferences.filter_repeating = Some(value.to_string()),
         "filterInLists" => preferences.filter_in_lists = Some(value.to_string()),
+        crate::filters::include_assigned::FIELD => {
+            preferences.include_assigned = Some(value.to_string())
+        }
         // The assignee is a list's own: My Tasks is one person's already. Quietly ignoring it
         // would look like a control that does nothing.
         other => return Err(Failure::not_found("myTasksFilter", other)),

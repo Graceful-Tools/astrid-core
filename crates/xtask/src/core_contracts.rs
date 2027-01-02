@@ -59,6 +59,7 @@ pub const CORE_OWNED: &[&str] = &[
     "astrid-reply.json",
     "personal-agents.json",
     "status-filter.json",
+    "my-tasks-include-assigned.json",
     "project-people.json",
     "filtered-line.json",
 ];
@@ -4712,6 +4713,114 @@ pub fn status_filter_fixture() -> Result<String, String> {
     )
 }
 
+/// My Tasks' "Assigned to me by others" (ADEV-1731), over the tasks of one reader, `me`.
+fn my_tasks_include_assigned_cases() -> Vec<Case> {
+    let rule = "filters::include_assigned";
+    let agent = json!({ "id": "ai-agent-claude", "name": "Claude Agent", "isAIAgent": true });
+    let old = "2026-10-01T12:00:00.000Z";
+    let recent = "2026-11-12T10:00:00.000Z";
+    let tasks = json!([
+        { "id": "due-today", "title": "t", "assigneeId": "me", "creatorId": "me",
+          "dueDateTime": "2026-11-12T00:00:00.000Z", "isAllDay": true, "createdAt": old },
+        { "id": "my-own-undated", "title": "t", "assigneeId": "me", "creatorId": "me",
+          "createdAt": recent },
+        { "id": "handed-back-now", "title": "t", "assigneeId": "me", "creatorId": "me",
+          "createdAt": "2026-10-04T12:00:00.000Z", "assignedBy": agent, "assignedAt": recent, "priority": 3 },
+        { "id": "handed-back-before", "title": "t", "assigneeId": "me", "creatorId": "me",
+          "createdAt": "2026-10-03T12:00:00.000Z", "assignedBy": agent, "assignedAt": "2026-11-02T10:00:00.000Z" },
+        { "id": "born-mine", "title": "t", "assigneeId": "me", "creatorId": "ann",
+          "createdAt": recent },
+        { "id": "taken-by-me", "title": "t", "assigneeId": "me", "creatorId": "ann",
+          "createdAt": recent, "assignedBy": { "id": "me" }, "assignedAt": recent },
+        { "id": "done-long-ago", "title": "t", "assigneeId": "me", "creatorId": "ann",
+          "createdAt": old, "assignedBy": agent, "assignedAt": recent,
+          "completed": true, "completedAt": old, "updatedAt": old },
+        { "id": "anns", "title": "t", "assigneeId": "ann", "creatorId": "ann",
+          "createdAt": recent, "assignedBy": agent, "assignedAt": recent },
+    ]);
+    let rows = |preferences: Value| {
+        json!({
+            "kind": "rows", "now": NOW, "idsOnly": true, "currentUserId": "me",
+            "myTasks": preferences, "tasks": tasks,
+        })
+    };
+    let today = |include: Value| {
+        rows(json!({ "filterDueDate": "today", "sortBy": "when", "includeAssigned": include }))
+    };
+    vec![
+        case(
+            "rows/unset-follows-the-date-filter",
+            rule,
+            rows(json!({ "filterDueDate": "today", "sortBy": "when" })),
+            shown_ids(json!(["due-today"])),
+        ),
+        case(
+            "rows/none-follows-the-date-filter",
+            rule,
+            today(json!("none")),
+            shown_ids(json!(["due-today"])),
+        ),
+        case(
+            "rows/recent-adds-what-others-gave-me-in-the-last-day",
+            rule,
+            today(json!("recent")),
+            shown_ids(json!(["due-today", "handed-back-now", "born-mine"])),
+        ),
+        case(
+            "rows/all-adds-it-whenever-it-was",
+            rule,
+            today(json!("all")),
+            shown_ids(json!([
+                "due-today",
+                "handed-back-now",
+                "born-mine",
+                "handed-back-before"
+            ])),
+        ),
+        case(
+            "rows/a-value-from-a-newer-build-adds-nothing",
+            rule,
+            today(json!("next_quarter")),
+            shown_ids(json!(["due-today"])),
+        ),
+        case(
+            "rows/the-other-filters-still-decide",
+            rule,
+            rows(json!({
+                "filterDueDate": "today", "sortBy": "when", "includeAssigned": "all",
+                "filterPriority": [3],
+            })),
+            shown_ids(json!(["handed-back-now"])),
+        ),
+        case(
+            "rows/it-takes-nothing-away-without-a-date-filter",
+            rule,
+            rows(json!({ "sortBy": "when", "includeAssigned": "recent", "filterPriority": [3] })),
+            shown_ids(json!(["handed-back-now"])),
+        ),
+        case(
+            "line/it-is-not-a-filter-to-clear",
+            rule,
+            json!({
+                "kind": "filteredLine",
+                "list": { "id": "virtual:my-tasks", "name": "My Tasks", "includeAssigned": "all" },
+            }),
+            ok(Value::Null),
+        ),
+    ]
+}
+
+/// The text of `my-tasks-include-assigned.json` (ADEV-1731).
+pub fn my_tasks_include_assigned_fixture() -> Result<String, String> {
+    render(
+        my_tasks_include_assigned_cases(),
+        "crates/astrid-rules/src/filters/include_assigned.rs",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/filters/include_assigned.rs, core-first (ADEV-1731). My Tasks' `includeAssigned` preference: `recent` and `all` show what somebody else assigned to the reader although the date filter hides it; `none`, unset and unknown values add nothing. Who assigned it is `assignedBy`, else the creator.",
+        }),
+    )
+}
+
 /// The project view (ADEV-709): a project opened like a list of its lists' tasks.
 fn project_view_cases() -> Vec<Case> {
     let rule = "projectView";
@@ -9301,6 +9410,10 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("astrid-reply.json", astrid_reply_fixture()?),
         ("personal-agents.json", personal_agents_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
+        (
+            "my-tasks-include-assigned.json",
+            my_tasks_include_assigned_fixture()?,
+        ),
         ("project-people.json", project_people_fixture()?),
     ])
 }

@@ -150,6 +150,10 @@
     <string name="failure_timeout">A solicitação expirou. Tente novamente.</string>
     <string name="failure_unauthorized">Sua sessão expirou. Entre novamente.</string>
     <string name="failure_unreadable">Não foi possível ler a resposta do servidor. Tente novamente.</string>
+    <string name="filter_include_assigned_all">Mostrar sempre todas</string>
+    <string name="filter_include_assigned_none">Seguir o filtro de data</string>
+    <string name="filter_include_assigned_recent">Mostrar sempre as recentes</string>
+    <string name="filter_include_assigned_title">Atribuídas a mim por outros</string>
     <string name="filter_lists_also_in">Também em %1$s</string>
     <string name="filter_lists_also_in_unavailable">Também numa lista que não pode ver</string>
     <string name="filter_lists_public">Numa lista pública</string>

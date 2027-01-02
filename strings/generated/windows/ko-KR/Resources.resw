@@ -1465,6 +1465,18 @@
   <data name="feedback_title" xml:space="preserve">
     <value>문제 신고</value>
   </data>
+  <data name="filter_include_assigned_all" xml:space="preserve">
+    <value>모두 항상 표시</value>
+  </data>
+  <data name="filter_include_assigned_none" xml:space="preserve">
+    <value>날짜 필터 따르기</value>
+  </data>
+  <data name="filter_include_assigned_recent" xml:space="preserve">
+    <value>최근 항목 항상 표시</value>
+  </data>
+  <data name="filter_include_assigned_title" xml:space="preserve">
+    <value>다른 사람이 나에게 할당함</value>
+  </data>
   <data name="filter_lists_also_in" xml:space="preserve">
     <value>{0}에도 포함</value>
   </data>

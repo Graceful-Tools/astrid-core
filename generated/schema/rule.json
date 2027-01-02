@@ -2743,6 +2743,13 @@
             "null"
           ]
         },
+        "includeAssigned": {
+          "description": "What others gave the reader and the date filter must not hide (ADEV-1731): `none`, `recent`\nor `all` ([`super::include_assigned`]). Kept, and left out of a write, as the four above are.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "manualSortOrder": {
           "default": [],
           "items": {
@@ -4428,6 +4435,13 @@
           "type": "string"
         },
         "imageUrl": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "includeAssigned": {
+          "description": "My Tasks only: what others gave the reader and the date filter must not hide (ADEV-1731),\n`recent` or `all`. Not one of the `filter*` fields, because it only ever adds, and never\nset on a list or a project. Read by [`crate::filters::include_assigned`].",
           "type": [
             "string",
             "null"
