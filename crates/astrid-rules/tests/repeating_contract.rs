@@ -1,12 +1,11 @@
-//! Replays `contracts/fixtures/repeating.json` — every case run through astrid-web's own
-//! calculator — against this crate's port.
+//! Replays `contracts/fixtures/repeating.json` against this crate.
 //!
-//! The unit tests in `src/repeating` say what the rules are. This says the rules agree with the
-//! server's, which is the only thing a user notices: two clients that disagree about when a
-//! repeating task is next due will overwrite each other, and the last writer wins.
+//! The unit tests in `src/repeating` say what the rules are. This holds them to the answers every
+//! client is tested against, which is the only thing a user notices: two clients that disagree
+//! about when a repeating task is next due will overwrite each other, and the last writer wins.
 //!
-//! Regenerate in astrid-web (`npm run export:contract-fixtures`) and copy them here; `cargo xtask check-contracts` fails when
-//! web has moved and this has not.
+//! The fixture is core-first since ADEV-1798: `cargo xtask gen-core-contracts` writes it from
+//! `crates/xtask/src/repeating_cases.json`, whose cases and answers are astrid-web's last export.
 //!
 //! `completions` and `zonedProgressions` go through the rules door itself (`nextOccurrence`, the
 //! request astrid-web's server sends since AWTD-1063) and carry the person's zone: web adopted this

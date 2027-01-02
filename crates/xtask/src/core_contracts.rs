@@ -15,6 +15,10 @@
 use serde_json::{json, Value};
 use std::path::Path;
 
+use crate::list_rule_fixtures::{
+    filters_fixture, manual_order_fixture, my_tasks_fixture, reminders_fixture, repeating_fixture,
+};
+
 /// The fixtures this repository generates, which `check-contracts` does not expect astrid-web to
 /// generate. Most come from [`generate_all`]; `repeat-summary-l10n.json` is written by the ignored
 /// `write_the_fixture_3564db06` test in `crates/astrid-rules/tests/repeat_summary_l10n.rs`
@@ -63,6 +67,11 @@ pub const CORE_OWNED: &[&str] = &[
     "my-tasks-include-assigned.json",
     "project-people.json",
     "filtered-line.json",
+    "filters.json",
+    "manual-order.json",
+    "my-tasks.json",
+    "reminders.json",
+    "repeating.json",
 ];
 
 const NOW: &str = "2026-11-12T12:00:00.000Z";
@@ -5800,7 +5809,7 @@ pub fn tradeoff_fixture() -> Result<String, String> {
         tradeoff_cases(),
         "crates/astrid-rules/src/tradeoff.rs, crates/astrid-rules/src/filters/mod.rs (the `policy` sort)",
         json!({
-            "canonicalSource": "astrid-core crates/astrid-rules/src/tradeoff.rs — core-first (ADEV-273); design in docs/GOAL_SIGNALS.md §2 and §5, decision records docs/CONTRACTS.md D72 and D75. The server stores each estimate's sort key and compares it; the `policy` sort cases are here rather than in filters.json because that file is generated from web's implementation, which has no policy sort yet.",
+            "canonicalSource": "astrid-core crates/astrid-rules/src/tradeoff.rs — core-first (ADEV-273); design in docs/GOAL_SIGNALS.md §2 and §5, decision records docs/CONTRACTS.md D72 and D75. The server stores each estimate's sort key and compares it; the `policy` sort cases are here rather than in filters.json because that file was generated from web's implementation, which had no policy sort, until ADEV-1798.",
         }),
     )
 }
@@ -9656,6 +9665,11 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
             my_tasks_include_assigned_fixture()?,
         ),
         ("project-people.json", project_people_fixture()?),
+        ("filters.json", filters_fixture()?),
+        ("manual-order.json", manual_order_fixture()?),
+        ("my-tasks.json", my_tasks_fixture()?),
+        ("reminders.json", reminders_fixture()?),
+        ("repeating.json", repeating_fixture()?),
     ])
 }
 
@@ -9726,6 +9740,26 @@ mod tests {
             CORE_OWNED.contains(&"repeat-summary-l10n.json"),
             "repeat-summary-l10n.json is written by astrid-rules' repeat_summary_l10n test, not web"
         );
+    }
+
+    /// ADEV-1798: the list rules are owned here, so their fixtures are generated here and
+    /// `check-contracts` no longer compares them with astrid-web's.
+    #[test]
+    fn adev_1798_the_list_rule_fixtures_are_generated_here() {
+        let generated = generate_all().expect("every case answers as expected");
+        for name in [
+            "filters.json",
+            "manual-order.json",
+            "my-tasks.json",
+            "reminders.json",
+            "repeating.json",
+        ] {
+            assert!(
+                generated.iter().any(|(held, _)| *held == name),
+                "{name} is not generated here"
+            );
+            assert!(CORE_OWNED.contains(&name), "{name} is not core-owned");
+        }
     }
 
     /// The committed core-first fixtures are what the rules answer today — so `cargo test` fails

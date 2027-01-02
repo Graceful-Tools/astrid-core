@@ -2982,6 +2982,7 @@ version = "0.1.0"
 dependencies = [
  "astrid-core",
  "astrid-rules",
+ "jiff",
  "png",
  "resvg",
  "serde_json",

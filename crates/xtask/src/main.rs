@@ -11,6 +11,7 @@ mod core_contracts;
 mod deny;
 mod design;
 mod icons;
+mod list_rule_fixtures;
 mod schema;
 mod strings;
 mod verify_rules;

@@ -47,8 +47,8 @@ other: two sites called the `/api/v1`-only rule rule 5 and a third called it rul
 1. **Backend writes go through a service** — never the API client from a shell or a worker.
 2. **Complete a task ONLY via `TaskService::complete`** (or `complete_as`) — `update_task(completed: true)`
    skips repeat rollover.
-3. **Next-occurrence math lives ONLY in `astrid_core::repeating`** — a change starts in
-   `astrid-web/types/repeating.ts` (rule 6); the clients take it by bumping their pinned revision.
+3. **Next-occurrence math lives ONLY in `astrid_core::repeating`** — a change starts here,
+   with its fixture (rule 6); the clients take it by bumping their pinned revision.
 4. **API paths are `/api/v1/...` only.** The request guard refuses anything else.
 5. **Preserve offline behaviour.** Task, list, comment, chat, attachment and account-settings
    writes journal through the Outbox. A write that is online-only on purpose says so in its
@@ -60,7 +60,8 @@ other: two sites called the `/api/v1`-only rule rule 5 and a third called it rul
    [docs/CONTRACTS.md](./docs/CONTRACTS.md)). **The exception is a core-first rule** — the
    Waiting lane (`astrid_rules::waiting`, Jon 2026-11-12): canonical here from day one, its
    fixture generated here (`cargo xtask gen-core-contracts`) and copied by web, whose TypeScript
-   mirrors it ([contracts/README.md](./contracts/README.md) "Core-first fixtures").
+   mirrors it ([contracts/README.md](./contracts/README.md) "Core-first fixtures"). The list rules
+   (filters, manual order, My Tasks, reminders, repeating) are core-first too, since ADEV-1798.
 7. **Port from Swift test-first.** The Swift tests are the specification: write the Rust tests
    red, port green, refactor. Do not improve behaviour while porting — a divergence found on the
    way goes in [docs/CONTRACTS.md](./docs/CONTRACTS.md), not into the code.
