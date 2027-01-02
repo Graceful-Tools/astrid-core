@@ -464,7 +464,7 @@ fn matches_in_lists(task: &Task, filter: Option<&str>) -> bool {
 
 /// Where a saved manual order puts each id, built once so a sort never searches the order per task
 /// (ADEV-1567). An id saved twice keeps its first place.
-pub(crate) fn manual_places(order: &[String]) -> std::collections::HashMap<&str, usize> {
+fn manual_places(order: &[String]) -> std::collections::HashMap<&str, usize> {
     let mut places = std::collections::HashMap::with_capacity(order.len());
     for (at, id) in order.iter().enumerate() {
         places.entry(id.as_str()).or_insert(at);

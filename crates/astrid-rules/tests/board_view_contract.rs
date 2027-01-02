@@ -51,6 +51,8 @@ fn the_fixture_covers_every_filter_and_the_two_exceptions_adev_695() {
         "unknown",
         "sort",
         "manual",
+        "nobody-placed",
+        "no-saved-sort",
         "float",
         "completion",
     ] {

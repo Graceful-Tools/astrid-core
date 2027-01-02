@@ -210,10 +210,10 @@ async fn a_board_of_ten_thousand_cards_is_fast() {
     // Every card's id, as the Apple boards ask (AITD-461), arranged by a manual order naming
     // them all.
     let order: Vec<String> = (0..TASKS).rev().map(|index| format!("t{index}")).collect();
-    let list: astrid_core::model::TaskList = serde_json::from_value(
-        json!({ "id": "l1", "name": "Everything", "projectId": "p1", "manualSortOrder": order }),
-    )
-    .expect("a list");
+    let list: astrid_core::model::TaskList =
+        serde_json::from_value(json!({ "id": "l1", "name": "Everything", "projectId": "p1",
+                 "sortBy": "manual", "manualSortOrder": order }))
+        .expect("a list");
     app.store().upsert_list(&list).expect("stores");
     let (elapsed, answer) = time(
         &app,

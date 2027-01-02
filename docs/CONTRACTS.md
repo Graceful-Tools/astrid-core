@@ -1198,7 +1198,7 @@ rows still come 50 a column unless `limit` says otherwise — a transport window
 draws the core's rows, not a limit on the board. A shell that has the project but no list of it may
 ask by `projectId`. Tests: `aitd461_cards_are_top_level_in_the_manual_order_and_uncapped`,
 `aitd461_done_holds_what_the_window_lets_through`, `aitd461_a_board_can_be_asked_for_by_project`,
-`board_cards::tests`.
+`board_cards::tests`. The order since follows the list's own sort: D76.
 
 **Done is newest first, and says when** (Jon, 2026-11-19: "always ordered with the most recently
 completed on top… consistent on all platforms"). Done no longer takes the manual order: its cards
@@ -2318,9 +2318,14 @@ rule takes `currentUserId` for the assignee filters). The fixture is
   keeps the card.
 - **Completion is the board's.** Done and its window decide which finished cards show; the list's
   completion filter does not. The other filters still apply to a finished card.
-- **Order.** A sort other than `manual` orders a column through `filters::sort_by_setting`; `manual`
-  or no sort keeps the manual order as before. Cards that need a person still float first in the
-  Inbox and Ready, above the sort and outside the written order (ADEV-514).
+- **Order.** Every sort orders a column through `filters::sort_by_setting`, the rule `rows` draws the
+  list view by (ADEV-1810). So `manual` puts the cards nobody has placed after the placed ones,
+  newest first, and a list with no saved sort is automatic, whatever manual order it has stored.
+  Until ADEV-1810 `manual` left unplaced cards in store order and no saved sort meant the manual
+  order, which web's board never did. Done keeps its own order (D43). Cards that need a person still
+  float first in the Inbox and Ready, above the sort and outside the written order (ADEV-514).
+- **A project's boards** (D78). The flat board is in the flat list's order, no saved sort included.
+  A lane keeps its list's manual order, unplaced cards newest first after it.
 - **Drops.** `reorder` is computed over the shown cards; a card the filter hides keeps its place in
   the stored order.
 - **In lists names a list.** `filterInLists` takes `list:<id>` (a regular list or a label) besides

@@ -295,8 +295,8 @@ fn status_outcome(outcome: crate::services::Result<crate::services::StatusOutcom
 /// control open the assignee picker rather than complete the task — tapping a face on a card is
 /// how you reassign it, and completing from a board is the Done column.
 ///
-/// The cards are the ones iOS draws, in iOS's order (AITD-461, D43): top-level tasks only, the
-/// opened list's manual order, and Done holding what that list's completion filter and window
+/// The cards are the ones iOS draws (AITD-461, D43): top-level tasks only, in the order the
+/// opened list's view draws them (D76), and Done holding what that list's completion filter and window
 /// let through. `ids_only` answers each column's ids instead of rows — every one of them unless
 /// `limit` asks for a window, as iOS draws every card; rows come [`BOARD_COLUMN_LIMIT`] at a time.
 pub(super) fn board(

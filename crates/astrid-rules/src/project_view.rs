@@ -278,6 +278,15 @@ pub fn build(request: &Request<'_>) -> ProjectView {
     };
     let grouped = sort_by.as_deref() == Some(LIST_SORT) && rows.len() > 1;
     let sole = (rows.len() == 1).then(|| rows[0].id.as_str());
+    // The view the boards follow, its sort the one in force: a wide screen with none saved is
+    // grouped by list. Ungrouped, `list` has no order to give, so the board falls back to automatic
+    // as the flat list below does (ADEV-1810).
+    let board_view = TaskList {
+        sort_by: sort_by
+            .clone()
+            .filter(|sort| grouped || sort.as_str() != LIST_SORT),
+        ..request.view.clone()
+    };
 
     let groups = if grouped {
         rows.iter()
@@ -289,7 +298,7 @@ pub fn build(request: &Request<'_>) -> ProjectView {
                     .collect();
                 // The row list's manual order arranges its cards, as the lane board does today.
                 let arrangement = BoardList::of(Some(row))
-                    .with_view(Some(request.view), request.current_user_id)
+                    .with_view(Some(&board_view), request.current_user_id)
                     .with_done_since(request.done_since);
                 let task_ids = section_ids(&cards, row, request);
                 Group {
@@ -317,7 +326,7 @@ pub fn build(request: &Request<'_>) -> ProjectView {
             .collect()
     } else {
         let arrangement = BoardList::of(None)
-            .with_view(Some(request.view), request.current_user_id)
+            .with_view(Some(&board_view), request.current_user_id)
             .with_done_since(request.done_since);
         let mut kept: Vec<&Task> = cards
             .iter()
@@ -631,5 +640,51 @@ mod tests {
             Some("ready")
         );
         assert_eq!(moved.manual_order, None);
+    }
+
+    /// ADEV-1810: the flat board's column and the flat list are in one order, with no sort saved
+    /// too. Sorted by List, saved or by default, a lane still follows its list's manual order.
+    #[test]
+    fn a_projects_board_and_list_are_in_one_order_adev_1810() {
+        let mut lists = lists();
+        lists[0].manual_sort_order = Some(vec!["low".into()]);
+        let tasks = vec![
+            task(json!({ "id": "low", "priority": 1, "listIds": ["web"],
+                          "createdAt": "2026-12-01T00:00:00Z" })),
+            task(json!({ "id": "due", "priority": 1, "listIds": ["web"],
+                         "createdAt": "2026-12-02T00:00:00Z",
+                         "dueDateTime": "2026-12-20T00:00:00Z" })),
+            task(json!({ "id": "high", "priority": 3, "listIds": ["web"],
+                          "createdAt": "2026-12-03T00:00:00Z" })),
+        ];
+        let columns = board::columns(None);
+        let inbox = |group: &Group| {
+            group
+                .columns
+                .iter()
+                .find(|held| held.column.id == board::VIRTUAL_INBOX_COLUMN_ID)
+                .expect("an inbox")
+                .task_ids
+                .clone()
+        };
+        let unset = list(json!({ "id": "view", "name": "view" }));
+        let by_list = list(json!({ "id": "view", "name": "view", "sortBy": "list" }));
+
+        let phone = build(&request(&lists, &tasks, &unset, &columns, false));
+        assert_eq!(phone.groups[0].task_ids, ["high", "due", "low"]);
+        assert_eq!(inbox(&phone.groups[0]), phone.groups[0].task_ids);
+
+        for view in [&unset, &by_list] {
+            let wide = build(&request(&lists, &tasks, view, &columns, true));
+            assert!(wide.grouped);
+            assert_eq!(wide.groups[0].task_ids, ["low", "high", "due"]);
+            assert_eq!(inbox(&wide.groups[0]), wide.groups[0].task_ids);
+        }
+
+        // One list is never grouped: the List sort falls back to automatic in both.
+        let sole = build(&request(&lists[..1], &tasks, &by_list, &columns, true));
+        assert!(!sole.grouped);
+        assert_eq!(sole.groups[0].task_ids, ["high", "due", "low"]);
+        assert_eq!(inbox(&sole.groups[0]), sole.groups[0].task_ids);
     }
 }
