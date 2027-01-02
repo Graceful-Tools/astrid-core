@@ -29,24 +29,24 @@ client together, and the entry says which behaviour this crate currently follows
 > required field with no default: both, list only or project only, the last two with the reason.
 > The worked example is *The settings of a list and of a project*, below.
 
+> **A shared rule changes in astrid-core first, then each client re-pins** (Jon, 2027-01-02,
+> astrid-web ADEV-1792). This crate is canonical for every shared rule, and web's TypeScript defines
+> none. Where a rule's fixture is still generated in astrid-web, its generator moves here as part of
+> the change (§7). Wire fixtures record what web's server sends; they are not rules and stay
+> generated in web. Pure layout and platform-only drawing do not belong here. The register of what
+> is left in web is astrid-web `docs/architecture/SHARED_RULE_OWNERSHIP.md`.
+
 > **On disagreement, follow iOS** (Jon, 2026-10-03). Where this crate's behaviour differs from the
 > iOS app's, the crate changes to iOS's behaviour, and the web adopts it as it moves onto the core.
-> This overrides "web is canonical" for *disputed* behaviour only: a rule the clients agree on
-> still changes on web first, and the fixtures in `contracts/fixtures/` are still generated from
-> web and never hand-edited. Entries settled this way say "Resolved 2026-10-03 toward iOS".
+> This decides what the behaviour is, not where it is written. Entries settled this way say
+> "Resolved 2026-10-03 toward iOS".
 
-> **Where web's server decides through this crate, this crate is canonical for behaviour**
-> (astrid-web AWTD-1591, 2026-11-11). That covers repeating rollover (§1), list permissions (§5),
-> search parsing (`searchParse`) and the project board (`board` / `boardMove`). Web's TypeScript
-> copy of each is now its browser's rule and its server's fail-safe, nothing more. A change to one
-> of these rules is made here and in web's TypeScript as one pair of PRs. The fixture is still
-> generated from web, so web's half lands first, as §7 says (`search.json` is the exception: since
-> ADEV-305 it is generated here and web has no search TypeScript). Each TypeScript copy retires on the
-> dated checklist in astrid-web
+> **Web's remaining TypeScript copies follow this crate** (astrid-web AWTD-1591, 2026-11-11). A copy
+> is its browser's backup or its server's fail-safe, nothing more: change the rule here first, then
+> the copy when web re-pins. Each TypeScript copy retires on the dated checklist in astrid-web
 > [`docs/architecture/CORE_RULES_FALLBACK_RETIREMENT.md`](https://github.com/Graceful-Tools/astrid-web/blob/main/docs/architecture/CORE_RULES_FALLBACK_RETIREMENT.md).
-> At that point the rule's fixture is generated from here.
 >
-> **List permissions reached that point** (astrid-web ADEV-304, 2026-11-26): `listAccess` is
+> **List permissions finished that checklist** (astrid-web ADEV-304, 2026-11-26): `listAccess` is
 > canonical here outright, web's TypeScript rule is deleted (its browser and server both ask this
 > crate, and a question it can't answer is refused), and `permissions.json` is generated here —
 > §5.
@@ -125,8 +125,8 @@ patterns with an interval above 1 move. `repeating.json` locks it (the `AITD-547
 
 Both web and Swift build this date from the first of the target month, which is midnight, and then
 add days — so a task due at 10am on the third Tuesday rolls over to midnight on the next third
-Tuesday. Same reasoning D2 had while it was open: dropping the time is web's to fix, and until then matching matters
-more.
+Tuesday. Same reasoning D2 had while it was open: fixing it means
+changing it here and re-pinning every client, and until then matching matters more.
 
 Whose midnight, though, is D1's question. Web's is UTC midnight, which in California is Monday
 evening — a "third Tuesday" task shown on a Monday. Swift's was local midnight, the Tuesday the
@@ -181,8 +181,9 @@ two ways a few files apart.
 
 Clamping is very likely right in all four rows: an anniversary on February 29th belongs on February
 28th, and a monthly task on the 31st belongs on the last day of the month. But changing any of them
-here alone would make the same task land on a different date depending on which app the user
-completed it in, which is worse than the inconsistency. It changes on web first, then everywhere.
+in one app alone would make the same task land on a different date depending on which app the user
+completed it in, which is worse than the inconsistency. It changes here first, then each client
+re-pins.
 
 Evidence: the web half is **measured** — `contracts/fixtures/repeating.json` holds the answers web's
 own calculator gave. The Apple column records the
@@ -230,8 +231,9 @@ for every client at once; until then web matches.
 
 ## 2. Keyboard shortcuts
 
-Canonical: `astrid-web/hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`).
-Locked by: `contracts/fixtures/shortcuts.json`, generated from that file — including the
+Canonical: `astrid_rules::keyboard`, asked through the rules door's `shortcut`.
+Locked by: `contracts/fixtures/shortcuts.json`, still generated in astrid-web from
+`hooks/useKeyboardShortcuts.ts` (`KEYBOARD_SHORTCUTS`) until it moves here — including the
 `if (selectedTask)` guard, which is read from the dispatch switch rather than the table.
 
 The scheme is bare-key and modifier-less, so muscle memory transfers between platforms. 27 keys
@@ -251,8 +253,8 @@ across 24 actions: Delete and Backspace share one, and `j`/down and `k`/up alias
 
 ## 3. The session credential
 
-Canonical: `astrid-ios/Astrid App/Core/Authentication/SessionCookie.swift`, ported here with its
-tests as `astrid_core::auth::session_cookie`.
+Canonical: `astrid_core::auth::session_cookie`, ported with its tests from
+`astrid-ios/Astrid App/Core/Authentication/SessionCookie.swift`.
 
 Secure storage holds a whole `Cookie` request header, not a bare token, and the server returns a
 bare JWT when it renews a session. The renewed value is swapped **inside** the stored header:
@@ -280,8 +282,8 @@ bare JWT when it renews a session. The renewed value is swapped **inside** the s
 
 ## 4. Desktop hand-off sign-in
 
-Canonical: `astrid-web/lib/auth/desktop-handoff.ts` and the two routes it serves.
-Here: `astrid_core::auth::desktop_handoff`.
+A wire protocol, not a shared rule: web's server defines it, in `astrid-web/lib/auth/desktop-handoff.ts`
+and the two routes it serves. Here: the client half, `astrid_core::auth::desktop_handoff`.
 
 The app cannot host the sign-in page, so it opens the system browser at `/auth/desktop`, the user
 signs in with whatever the web already supports, and the browser returns a one-time code through
@@ -578,12 +580,18 @@ until the connection comes back.
 
 ## 7. Adding a contract
 
-1. Change the implementation in astrid-web, with tests. For a rule web's server already runs
-   through this crate (the note at the top), change it here in the paired PR.
-2. Teach astrid-web's `scripts/export-contract-fixtures.ts` to export the cases, regenerate there, and copy them here.
-3. Port or update the Rust module until its tests pass against the new fixture.
-4. Bump astrid-ios's pinned revision, which covers both iOS and Mac; mirror only what Swift still owns.
+1. Write the rule here, test-first. If a client already has one, its tests are the specification.
+2. Add its cases to `crates/xtask/src/core_contracts.rs`, each with the `expect` a person wrote down,
+   and its name to `CORE_OWNED`; then `cargo xtask gen-core-contracts`. If the fixture is still
+   generated in astrid-web, move its generator here in the same change, with the same file name and
+   keys, because every client's tests read them.
+3. Add or update its row in [`contracts/README.md`](../contracts/README.md).
+4. Each client re-pins, astrid-web included, and deletes its copy of the rule. Bumping astrid-ios's
+   pin covers both iOS and Mac.
 5. Add a row to the contracts table in astrid-ios `ASTRID.md` §8.
+
+Something web's server sends is the wire, not a rule: it changes in astrid-web first, is deployed,
+and its wire fixture is regenerated there and copied here.
 
 If the clients cannot be aligned in one change, write the divergence down here — with which
 behaviour this crate follows and what it would take to close it. An undocumented divergence becomes
@@ -681,7 +689,8 @@ for 220 inputs under a pinned clock, and `tests/smart_contract.rs` replays them.
 Two things were found on the way and are reproduced faithfully rather than fixed here: "low
 priority" strips the words and sets **no** priority, because the web reads `priority || undefined`
 and zero is falsy; and "Daily Mail subscription" becomes "Mail subscription", repeating daily,
-because a keyword is matched wherever it sits on a word boundary. Both change on web first.
+because a keyword is matched wherever it sits on a word boundary. A change to either is made here
+first, then each client re-pins.
 
 ### D12 — a date word is a calendar day here and an instant on web
 
@@ -2254,9 +2263,9 @@ This is step B of astrid-web's `docs/architecture/CORE_RULES_FALLBACK_RETIREMENT
 
 ## Stuck-task attention is decided here for native boards (ADEV-513, ADEV-514, 2026-12-01)
 
-Canonical for native clients: `astrid_rules::attention::task_attention` (ADEV-513), the Inbox float in
-`board_cards::column_cards`, and `TaskRow.attention`. Web's `lib/task-attention.ts` is the
-behaviour they were ported from (spec: astrid-web `docs/specs/STUCK_TASK_ESCALATION.md`); the
+Canonical: `astrid_rules::attention::task_attention` (ADEV-513), the Inbox float in
+`board_cards::column_cards`, and `TaskRow.attention`. They were ported from web's
+`lib/task-attention.ts` (spec: astrid-web `docs/specs/STUCK_TASK_ESCALATION.md`); the
 fixture `contracts/fixtures/task-attention.json` is generated **here** (core-owned) and records the
 expectations of web's `taskAttention` and `floatAttentionFirst`.
 
