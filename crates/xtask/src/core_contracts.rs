@@ -59,6 +59,7 @@ pub const CORE_OWNED: &[&str] = &[
     "astrid-reply.json",
     "personal-agents.json",
     "status-filter.json",
+    "assigned-by-filter.json",
     "project-people.json",
     "filtered-line.json",
 ];
@@ -4712,6 +4713,106 @@ pub fn status_filter_fixture() -> Result<String, String> {
     )
 }
 
+/// The "Assigned by" filter (ADEV-1742), over the tasks of one reader, `me`.
+fn assigned_by_filter_cases() -> Vec<Case> {
+    let rule = "filters::matches_assigned_by";
+    let agent = json!({ "id": "ai-agent-claude", "name": "Claude Agent", "isAIAgent": true });
+    let tasks = json!([
+        { "id": "a-handed-back-to-me", "title": "t", "creatorId": "me", "assigneeId": "me", "assignedBy": agent },
+        { "id": "b-picked-up-by-an-agent", "title": "t", "creatorId": "me", "assigneeId": "ai-agent-claude", "assignedBy": agent },
+        { "id": "c-anns-i-gave-away", "title": "t", "creatorId": "ann", "assigneeId": "ai-agent-claude", "assignedBy": { "id": "me" } },
+        { "id": "d-anns-i-took", "title": "t", "creatorId": "ann", "assigneeId": "me", "assignedBy": { "id": "me" } },
+        { "id": "e-born-mine-from-ann", "title": "t", "creatorId": "ann", "assigneeId": "me", "assignedBy": null },
+        { "id": "f-my-own", "title": "t", "creatorId": "me", "assigneeId": "me" },
+        { "id": "g-nobodys", "title": "t", "creatorId": "me" },
+    ]);
+    let rows = |reader: Value, filters: Value| {
+        let mut list = json!({ "id": "l", "filterCompletion": "all" });
+        for (key, value) in filters.as_object().expect("filters are an object") {
+            list[key] = value.clone();
+        }
+        json!({
+            "kind": "rows", "now": NOW, "idsOnly": true, "currentUserId": reader,
+            "list": list, "tasks": tasks,
+        })
+    };
+    let by = |who: &str| json!({ "filterAssignedBy": who });
+    let from_others = json!([
+        "a-handed-back-to-me",
+        "d-anns-i-took",
+        "e-born-mine-from-ann"
+    ]);
+    vec![
+        case(
+            "rows/me-is-what-i-gave-or-made",
+            rule,
+            rows(json!("me"), by("current_user")),
+            shown_ids(json!([
+                "b-picked-up-by-an-agent",
+                "c-anns-i-gave-away",
+                "f-my-own",
+                "g-nobodys"
+            ])),
+        ),
+        case(
+            "rows/not-me-has-what-an-agent-handed-back",
+            rule,
+            rows(json!("me"), by("not_current_user")),
+            shown_ids(from_others.clone()),
+        ),
+        case(
+            "rows/one-person-by-id",
+            rule,
+            rows(json!("me"), by("ai-agent-claude")),
+            shown_ids(json!(["a-handed-back-to-me"])),
+        ),
+        case(
+            "rows/taking-a-task-leaves-its-creator-as-the-giver",
+            rule,
+            rows(json!("me"), by("ann")),
+            shown_ids(json!(["d-anns-i-took", "e-born-mine-from-ann"])),
+        ),
+        case(
+            "rows/ive-assigned-keeps-a-task-an-agent-picked-up",
+            rule,
+            rows(
+                json!("me"),
+                json!({ "filterAssignedBy": "current_user", "filterAssignee": "not_current_user" }),
+            ),
+            shown_ids(json!(["b-picked-up-by-an-agent", "c-anns-i-gave-away"])),
+        ),
+        case(
+            "rows/signed-out-gave-nothing",
+            rule,
+            rows(Value::Null, by("current_user")),
+            shown_ids(json!([])),
+        ),
+        case(
+            "board/reads-the-giver-too",
+            rule,
+            view_board(by("not_current_user"), tasks.clone()),
+            ok(json!([
+                cell("waiting", json!([])),
+                cell("__virtual_inbox__", from_others),
+                cell("ready", json!([])),
+                cell("doing", json!([])),
+                cell("__virtual_done__", json!([])),
+            ])),
+        ),
+    ]
+}
+
+/// The text of `assigned-by-filter.json` (ADEV-1742).
+pub fn assigned_by_filter_fixture() -> Result<String, String> {
+    render(
+        assigned_by_filter_cases(),
+        "crates/astrid-rules/src/filters/mod.rs (matches_assigned_by) and model/task.rs (Task::giver_id)",
+        json!({
+            "canonicalSource": "astrid-core crates/astrid-rules/src/model/task.rs (Task::giver_id), core-first (ADEV-1742). `filterAssignedBy` reads who gave the task to its assignee: `assignedBy` when the server sent it, else the creator. Somebody assigning a task to themselves did not give it, so its creator still did.",
+        }),
+    )
+}
+
 /// The project view (ADEV-709): a project opened like a list of its lists' tasks.
 fn project_view_cases() -> Vec<Case> {
     let rule = "projectView";
@@ -9301,6 +9402,7 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("astrid-reply.json", astrid_reply_fixture()?),
         ("personal-agents.json", personal_agents_fixture()?),
         ("status-filter.json", status_filter_fixture()?),
+        ("assigned-by-filter.json", assigned_by_filter_fixture()?),
         ("project-people.json", project_people_fixture()?),
     ])
 }

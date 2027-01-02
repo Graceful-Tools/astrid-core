@@ -120,8 +120,12 @@ pub(super) fn rows_for_list(
 
     // From the cache, the candidates are read as columns and only the window is decoded (task
     // `a09a1e2c`). Not when the caller handed the tasks over, and not for `public_lists`, which
-    // reads the nested lists a column does not keep (`filters::matches_in_lists`, D61).
-    if inputs.tasks.is_none() && list.filter_in_lists.as_deref() != Some("public_lists") {
+    // reads the nested lists a column does not keep (`filters::matches_in_lists`, D61), or for
+    // "Assigned by", which reads who assigned the task (ADEV-1742).
+    if inputs.tasks.is_none()
+        && list.filter_in_lists.as_deref() != Some("public_lists")
+        && !filters::FilterField::AssignedBy.narrows(&list)
+    {
         return bounded_rows_for_list(
             app,
             &list,

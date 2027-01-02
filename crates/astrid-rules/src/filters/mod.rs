@@ -389,14 +389,17 @@ fn matches_repeating(task: &Task, filter: Option<&str>) -> bool {
     }
 }
 
+/// Who gave the task ([`Task::giver_id`]), not who created it (ADEV-1742): a task the reader made
+/// and an agent handed back is the agent's doing.
 fn matches_assigned_by(task: &Task, filter: Option<&str>, current_user_id: Option<&str>) -> bool {
     let Some(filter) = filter.filter(|value| *value != "all") else {
         return true;
     };
+    let giver = task.giver_id();
     match filter {
-        "current_user" => current_user_id.is_some_and(|id| task.is_created_by(id)),
-        "not_current_user" => current_user_id.is_none_or(|id| !task.is_created_by(id)),
-        id => task.is_created_by(id),
+        "current_user" => current_user_id.is_some() && giver == current_user_id,
+        "not_current_user" => current_user_id.is_none() || giver != current_user_id,
+        id => giver == Some(id),
     }
 }
 

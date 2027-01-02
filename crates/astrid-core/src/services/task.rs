@@ -115,6 +115,7 @@ impl TaskChanges {
         if let Some(value) = self.completed_at {
             task.completed_at = value;
         }
+        let held_by = task.assignee_id.clone();
         if let Some(value) = &self.assignee_id {
             task.assignee_id = value.clone();
             if value.is_none() {
@@ -128,6 +129,11 @@ impl TaskChanges {
                 task.assignee = None;
             }
             task.assignee_ids = Some(value.clone());
+        }
+        if task.assignee_id != held_by {
+            // They name who gave it to the last person. The server's answer names the new giver.
+            task.assigned_by = None;
+            task.assigned_at = None;
         }
         if let Some(value) = self.repeating {
             task.repeating = value;
