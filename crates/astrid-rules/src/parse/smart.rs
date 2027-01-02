@@ -1,10 +1,10 @@
 //! What the quick-add box reads out of a sentence: "Call mum tomorrow urgent #health".
 //!
-//! Ported from `parseTaskInput` in `astrid-web/lib/task-manager-utils.ts`, with the keyword
-//! tables of `lib/i18n/nlp-keywords.ts` carried in `contracts/fixtures/smart.json` rather than
-//! retyped — twelve languages of "tomorrow" is not something to copy by hand — and locked by the
-//! same fixture, which records what the web's parser answers for a set of inputs under a pinned
-//! clock. This closes CONTRACTS.md D11; what still differs is written there (D12, D13).
+//! Ported from `parseTaskInput` in `astrid-web/lib/task-manager-utils.ts`, canonical here since
+//! ADEV-1800. The words, in twelve languages, are `smart_keywords.json` beside this file.
+//! `contracts/fixtures/smart.json` is generated from both: it carries the words for the other
+//! clients, and what this parser answers for a set of inputs under a pinned clock. See
+//! CONTRACTS.md D11; what still differs on web is written there (D12, D13).
 //!
 //! The pipeline, in the web's order, each step taking its words out of the title:
 //!
@@ -34,12 +34,8 @@ use serde::Deserialize;
 
 use crate::model::TaskList;
 
-/// The `keywords` object of `contracts/fixtures/smart.json`, minified, and nothing else of it.
-///
-/// `build.rs` extracts it so the fixture's test `cases` and provenance do not ride along in every
-/// binary on every platform — 84,448 bytes embedded to read 9 KB, which is what task `4d05306d`
-/// was about. The fixture itself stays the source; see `build.rs` for why it is narrowed there
-/// rather than committed twice.
+/// `smart_keywords.json`, minified by `build.rs`: only the words ship in a binary, never the
+/// fixture's test cases or the source file's whitespace (task `4d05306d`).
 const EMBEDDED_KEYWORDS: &str = include_str!(concat!(env!("OUT_DIR"), "/smart_keywords.json"));
 
 /// One locale's words.
@@ -54,7 +50,7 @@ fn tables() -> &'static HashMap<String, Keywords> {
     static TABLES: OnceLock<HashMap<String, Keywords>> = OnceLock::new();
     TABLES.get_or_init(|| {
         serde_json::from_str::<HashMap<String, Keywords>>(EMBEDDED_KEYWORDS)
-            .expect("contracts/fixtures/smart.json carries the keyword tables")
+            .expect("smart_keywords.json holds the keyword tables")
     })
 }
 
@@ -443,7 +439,7 @@ mod tests {
     /// client can reach. It mattered most for `astrid-rules-wasm`, which the browser has to
     /// download, but the Windows `astrid_ffi.dll` and the Apple and Android builds paid it too.
     ///
-    /// `build.rs` now re-emits only the `keywords` object, minified, so the budget below is the
+    /// `build.rs` now emits only `smart_keywords.json`, minified, so the budget below is the
     /// shape of the embedded blob rather than a size the next edit has to guess at. The `cases`
     /// are still checked — by `tests/smart_contract.rs`, which reads the fixture from disk, which
     /// is where a test's inputs belong.

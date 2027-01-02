@@ -19,6 +19,7 @@ use std::path::Path;
 use crate::list_rule_fixtures::{
     filters_fixture, manual_order_fixture, my_tasks_fixture, reminders_fixture, repeating_fixture,
 };
+use crate::text_fixtures;
 
 /// The fixtures this repository generates, which `check-contracts` does not expect astrid-web to
 /// generate. Most come from [`generate_all`]; `repeat-summary-l10n.json` is written by the ignored
@@ -61,6 +62,11 @@ pub const CORE_OWNED: &[&str] = &[
     "surface-header.json",
     "agents-connections.json",
     "search.json",
+    "smart.json",
+    "task-identifiers.json",
+    "markdown.json",
+    "decisions.json",
+    "decision-grid.json",
     "permissions.json",
     "list-settings.json",
     "selection.json",
@@ -9705,6 +9711,17 @@ pub fn generate_all() -> Result<Vec<(&'static str, String)>, String> {
         ("surface-header.json", surface_header_fixture()?),
         ("agents-connections.json", agents_connections_fixture()?),
         ("search.json", search_fixture()?),
+        ("smart.json", text_fixtures::smart_fixture()?),
+        (
+            "task-identifiers.json",
+            text_fixtures::task_identifiers_fixture()?,
+        ),
+        ("markdown.json", text_fixtures::markdown_fixture()?),
+        ("decisions.json", text_fixtures::decisions_fixture()?),
+        (
+            "decision-grid.json",
+            text_fixtures::decision_grid_fixture()?,
+        ),
         ("permissions.json", permissions_fixture()?),
         ("list-settings.json", list_settings_fixture()?),
         ("selection.json", selection_fixture()?),

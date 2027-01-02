@@ -6,8 +6,8 @@
 //! that means nothing to whoever is reading it is noise in the one position that matters most, at
 //! the head of the title.
 //!
-//! The rule is astrid-web's, locked by `contracts/fixtures/task-identifiers.json` → `showRule`, and
-//! it separates *shown* from *reachable*: a task keeps its id for links and search forever, so
+//! The rule was astrid-web's and is canonical here since ADEV-1800, locked by
+//! `contracts/fixtures/task-identifiers.json` → `showRule`. It separates *shown* from *reachable*: a task keeps its id for links and search forever, so
 //! copying it is always offered, while drawing it is not.
 
 use super::Surface;

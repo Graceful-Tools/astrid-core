@@ -1,6 +1,7 @@
 //! What a description, a comment or a chat message says, as blocks a screen can draw.
 //!
-//! Mirrors `astrid-web/lib/markdown.ts` — `renderMarkdownWithLinks` — which is what the web
+//! Canonical for the blocks since ADEV-1800 (`contracts/fixtures/markdown.json` is generated here).
+//! Ported from `astrid-web/lib/markdown.ts` — `renderMarkdownWithLinks` — which is what the web
 //! draws a task description, a comment and a chat bubble through (task 11cfaf6d). A description
 //! written on the web with any formatting read as line noise on Windows: `**bold**` with the
 //! asterisks, `## heading` with the hashes, a URL nobody could click.

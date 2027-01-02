@@ -2985,6 +2985,7 @@ dependencies = [
  "jiff",
  "png",
  "resvg",
+ "serde",
  "serde_json",
  "sha2",
 ]

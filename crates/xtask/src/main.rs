@@ -14,6 +14,7 @@ mod icons;
 mod list_rule_fixtures;
 mod schema;
 mod strings;
+mod text_fixtures;
 mod verify_rules;
 mod windows_releases;
 mod windows_strings;

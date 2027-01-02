@@ -27,6 +27,7 @@ pub mod comment_attach_menu;
 pub mod comment_permissions;
 pub mod composer;
 pub mod copy;
+pub mod decision_grid;
 pub mod decisions;
 pub mod editing;
 pub mod empathy;
