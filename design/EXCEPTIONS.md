@@ -58,6 +58,7 @@ row in *Recorded exceptions*, which needs a reason the platform cannot do the re
 | X22 | web | Four surfaces and the Radix dialogs stay centred modals, not bottom sheets (W28) | Each is a blocking confirm, a picker or a browse screen, not the sheet content core's detent and dim describe | agent, 2026-12-23 (ADEV-1120); Jon can override |
 | X24 | Windows | The leading control is 32 wide, not the compact `leading-control` 17 (WN5) | 32 is the pointer's click target, around a mark of about 20 to 24. At 17 the target would be smaller than the mark, or every mark would have to shrink | Jon, 2026-12-23 (ADEV-1086) |
 | X25 | Windows | The add-task box stays at the top of the list when the task pane is closed, though `composer` answers `columnFooter` for `regular` (WN24) | Desktop pointer layout, the way the Mac does it (X8). Windows takes the answer's words ("Add a task...") and not its place | agent, 2026-12-24 (ADEV-1211, from ADEV-1206); Jon can override |
+| X26 | web | Settings has an Import tasks page for CSV and Linear files; no other client has one | Not a platform limit: Jon chose one web screen. It is used once, by someone moving in, and the server does the work (`POST /api/v1/import/tasks`), so tasks imported on the web then appear in every app | Jon, 2027-01-02 (ADEV-1733, option 2, "one web screen"). Closes when the apps get the screen, or web drops it: ADEV-1733 says to remove it if almost nobody has used it by September 2027 |
 
 Closed, and their numbers are not reused:
 
